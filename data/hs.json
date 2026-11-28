@@ -4006,19 +4006,22 @@
   },
   {
    "a": {
-    "name": "Cary (Grove)",
-    "rec": "11-2"
+    "name": "New Lenox (Providence Catholic)",
+    "rec": "11-3",
+    "score": 42
    },
    "b": {
-    "name": "New Lenox (Providence Catholic)",
-    "rec": "11-3"
+    "name": "Cary (Grove)",
+    "rec": "11-2",
+    "score": 35
    },
    "cls": "5A",
    "date": "2026-11-28T10:00:00-06:00",
-   "final": false,
-   "finalAt": null,
+   "final": true,
+   "finalAt": "2026-11-28T14:28:52-06:00",
    "id": "fb-2026-27-5A-47",
    "neutral": true,
+   "ot": "",
    "round": "Championship",
    "site": "Normal (Hancock Stadium)",
    "sport": "fb"
@@ -6428,5 +6431,5 @@
   }
  ],
  "source": "IHSA",
- "updated": "2026-11-28T06:21:28-06:00"
+ "updated": "2026-11-28T14:28:52-06:00"
 }
