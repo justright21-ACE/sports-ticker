@@ -1571,6 +1571,7 @@
   .ptv .ld .p span { font-size: 2.2vh; color: #a5aec4; font-weight: 600; margin-left: 0.4vw; }
   .ptv .ld .v { font-size: 2.5vh; color: #c9d0e0; }
   .ptv .ln { margin-top: 1vh; padding-top: 1vh; border-top: 0.2vh solid #1b2338; font-size: 2.5vh; line-height: 3.5vh; }
+  .ptv .ln .mv { color: #9FA9BD; font-size: 0.85em; font-weight: 500; }
   .ptv .ln b { color: #f5b800; font-size: 2vh; letter-spacing: 0.15vw; margin-right: 0.6vw; }
   .ptv .ok { color: #7bd88f; font-weight: 600; }
   .ptv .count { font-size: 7vh; font-weight: 700; letter-spacing: 0.2vw; line-height: 8vh; }
@@ -3083,7 +3084,8 @@ function recordLine(ev, c) {
   else if (o.homeTeamOdds && o.spread !== undefined) { var hs = +o.spread; cur.hl = sg(hs); cur.al = sg(-hs); cur.hp = sg(o.homeTeamOdds.spreadOdds); cur.ap = sg(o.awayTeamOdds && o.awayTeamOdds.spreadOdds); }
   if (o.total && (o.total.over || o.total.under)) { cur.op = sg(cl(o.total.over).odds); cur.up = sg(cl(o.total.under).odds); }
   else { cur.op = sg(o.overOdds); cur.up = sg(o.underOdds); }
-  if (cur.line || cur.total || cur.mlH) rec.cur = cur;
+  var stt = ((ev.status || c.status || {}).type || {}).state;
+  if ((cur.line || cur.total || cur.mlH) && (stt === 'pre' || !rec.cur)) rec.cur = cur;   // frozen at kickoff: the line as of the start of the game, not live odds
   if (rec.line || rec.total || rec.cur) lines[key] = rec;
 }
 function lineSide(hl, al) {
@@ -3884,12 +3886,19 @@ function bet(e, lg) {
   }
   return b;
 }
+/* "Opened USC -11.5 · O/U 52.5": only the parts that moved; '' when nothing did */
+function openText(b) {
+  var p = [];
+  if (b.spFrom) p.push(b.openSp || b.spFrom);
+  if (b.totFrom) p.push('O/U ' + b.totFrom);
+  return p.length ? 'Opened ' + p.join(' · ') : '';
+}
 function lineFaces(e, lg) {
   var b = bet(e, lg), f = [], fin = isFinal(e);
   var mv = function (v) { return v ? '<span class="mv">from ' + esc(v) + '</span>' : ''; };
   if (!e.live && !fin) {
     if (b.spFrom || b.totFrom) {                       // the line moved: spread and total get their own views
-      if (b.sp) f.push({ lbl: 'LINE', left: esc(b.sp), right: b.spFrom ? '<span class="mv">opened ' + esc(b.spFrom) + '</span>' : '' });
+      if (b.sp) f.push({ lbl: 'LINE', left: esc(b.sp), right: b.spFrom ? '<span class="mv">opened ' + esc(b.openSp || b.spFrom) + '</span>' : '' });
       if (b.tot) f.push({ lbl: 'O/U', left: esc(b.tot), right: b.totFrom ? '<span class="mv">opened ' + esc(b.totFrom) + '</span>' : '' });
     } else if (b.sp || b.tot) f.push({ lbl: 'LINE', left: esc(b.sp), right: b.tot ? 'O/U ' + esc(b.tot) : '' });
     if (b.mlA && b.mlH) f.push({ lbl: 'ML', left: esc(e.teams.away.abbreviation + ' ' + b.mlA), right: esc(e.teams.home.abbreviation + ' ' + b.mlH) });
@@ -3897,6 +3906,7 @@ function lineFaces(e, lg) {
     if (b.sp) f.push({ lbl: 'ATS', left: esc(b.sp), right: b.cov ? '<span class="okc">' + esc(b.cov) + '</span>' : '' });
     if (b.tot) f.push({ lbl: 'O/U', left: esc(b.tot), right: b.ou ? esc(b.ou) : '' });
     if (b.wp) f.push({ lbl: 'WIN', left: esc(b.wp), right: '' });
+    if (b.spFrom || b.totFrom) f.push({ lbl: 'OPEN', left: esc(b.spFrom ? b.openSp : ''), right: b.totFrom ? 'O/U ' + esc(b.totFrom) : '' });   // where it opened, next to where it closed
   }
   return f;
 }
@@ -4932,6 +4942,11 @@ function muDecorate(pg) {                       // the real helmets on the big s
   if (!pv) return;
   pv.className += ' mu mu-' + pg.lg;
   var sides = ['away', 'home'];
+  if (pg.game.live || isFinal(pg.game)) {                               // during and after the game: the line under the clock (as of kickoff), where it opened, who's covering
+    var bm = bet(pg.game, pg.lg), mdd = pv.querySelector('.p2 > .dd');
+    if (mdd && (bm.sp || bm.tot)) mdd.innerHTML = esc([bm.sp, bm.tot ? 'O/U ' + bm.tot : ''].join(' · ').replace(/^ · | · $/g, '')) +
+      '<small>' + esc([openText(bm), bm.cov || ''].join(' · ').replace(/^ · | · $/g, '')) + '</small>';
+  }
   for (var i = 0; i < 2; i++) {
     var el = pv.querySelector('.band .side.' + sides[i]), t = pg.game.teams[sides[i]];
     if (!el) continue;
@@ -6329,7 +6344,7 @@ function ptHTML(g, kind, lg) {
   if (!pre) {
     var bt = bet(g, lg);
     if (bt.sp || bt.tot) {
-      ln = '<b>LINE</b>' + esc([bt.sp, bt.tot ? 'O/U ' + bt.tot : ''].join(' · ').replace(/^ · | · $/g, '')) +
+      ln = '<b>LINE</b>' + esc([bt.sp, bt.tot ? 'O/U ' + bt.tot : ''].join(' · ').replace(/^ · | · $/g, '')) + (openText(bt) ? ' <span class="mv">(' + esc(openText(bt).replace(/^Opened /, 'opened ')) + ')</span>' : '') +
            (bt.cov ? ' &nbsp;<span class="ok">' + esc(bt.cov) + '</span>' : '') + (bt.ou && isFinal(g) ? ' · ' + esc(bt.ou) : '') +
            (!isFinal(g) && bt.tot && (bt.pace || / OVER$/.test(bt.ou || '')) ? ' · ' + esc(bt.pace ? 'on pace for ' + bt.pace : 'over hit') : (bt.wp ? ' · ' + esc(bt.wp) + ' win' : ''));
     } else if (bt.wp) ln = '<b>WIN</b>' + esc(bt.wp);
@@ -6343,12 +6358,12 @@ function ptHTML(g, kind, lg) {
       var f = function (v) { return v > 0 ? '+' + v : '' + v; };
       ml = a.abbreviation + ' ' + f(o.awayTeamOdds.moneyLine) + ' · ' + h.abbreviation + ' ' + f(o.homeTeamOdds.moneyLine);
     }
-    var spr = open && spreadText(g) ? spreadText(g) : cur, tot2 = (open && open.total) || ou;
+    var bp = bet(g, lg), spr = bp.sp || cur, tot2 = bp.tot || ou;         // the line now, big; where it opened, under it
     p2 = '<div class="ph">' + startWord + ' IN</div><div class="count" id="ptCount" data-t="' + parseDate(g.date).getTime() + '">' + countdown(parseDate(g.date).getTime()) +
          '<small>HOURS · MIN · SEC</small></div>' +
-         '<div class="ph" style="margin-top:1vh">' + (open ? 'OPENING LINE' : 'LINE') + '</div>' +
+         '<div class="ph" style="margin-top:1vh">LINE</div>' +
          (spr || tot2 ? '<div class="dd">' + esc([spr, tot2 ? 'O/U ' + tot2 : ''].join(' · ').replace(/^ · | · $/g, '')) +
-           '<small>' + esc([cur && open && cur !== spr ? 'Now ' + cur : '', ou && open && open.total && +ou !== +open.total ? 'O/U now ' + ou : ''].join(' · ').replace(/^ · | · $/g, '')) + '</small></div>' : '') +
+           '<small>' + esc(openText(bp)) + '</small></div>' : '') +
          (ml ? '<div class="note"><b>MONEYLINE</b>' + esc(ml) + '</div>' : '') +
          (det.series ? '<div class="note"><b>SEASON SERIES</b>' + esc(det.series) + '</div>' : '') +
          (lg === 'nfl' && h2hText(g) ? '<div class="note"><b>LAST MEETING</b>' + esc(h2hText(g)) + '</div>' : '');
