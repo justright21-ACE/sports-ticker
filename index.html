@@ -2233,6 +2233,34 @@
   .nomotion #koframe, .nomotion #kofx *, .nomotion .kick.kot { -webkit-animation: none !important; animation: none !important; }
   .nomotion #kofx .kball, .nomotion #kofx .kflash { display: none; }
   .narrow #kofx .kword { font-size: 10vw; } .narrow #kofx .kt img { height: 13vh; }
+  /* =========== RECORD ALERT =========== */
+  #recfx { display: none; position: absolute; left: 0; right: 0; top: 9.35vh; bottom: 12.92vh; z-index: 76; pointer-events: none; overflow: hidden; text-align: center;
+           background: #07090f; -webkit-transition: opacity 0.6s; transition: opacity 0.6s; -webkit-animation: koIn 0.3s ease-out both; animation: koIn 0.3s ease-out both; }
+  #recfx.out { opacity: 0; }
+  @-webkit-keyframes koIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes koIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+  #recfx .rbg { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: -webkit-radial-gradient(center, ellipse, #3a2a00 0%, #07090f 70%); background: radial-gradient(ellipse at center, #3a2a00 0%, #07090f 70%); }
+  #recfx .krays { position: absolute; left: 50%; top: 50%; width: 160vw; height: 160vw; margin: -80vw 0 0 -80vw; -webkit-animation: koSpin 20s linear infinite; animation: koSpin 20s linear infinite; }
+  #recfx .rframe { position: absolute; left: 1vw; top: 1.5vh; right: 1vw; bottom: 1.5vh; border: 0.7vh solid #f5b800; -webkit-animation: koFlash 0.5s steps(1) 0.4s 8 both; animation: koFlash 0.5s steps(1) 0.4s 8 both; }
+  #recfx .rin { position: absolute; left: 4vw; right: 4vw; top: 50%; -webkit-transform: translateY(-50%); transform: translateY(-50%); }
+  #recfx .rtop { font-size: 3vh; font-weight: 800; letter-spacing: 0.5vw; color: #c9d0e0; }
+  #recfx .rword { font-size: 8.5vw; line-height: 1.1; font-weight: 900; letter-spacing: 0.5vw; color: #f5b800; white-space: nowrap; margin: 0.5vh 0 2vh;
+                  text-shadow: 0 0.7vh 0 #000, 0 0 6vh rgba(245,184,0,0.8);
+                  -webkit-animation: koSlam 0.55s cubic-bezier(.2,1.5,.4,1) 0.35s both, koFlashT 0.45s steps(1) 1s 10; animation: koSlam 0.55s cubic-bezier(.2,1.5,.4,1) 0.35s both, koFlashT 0.45s steps(1) 1s 10; }
+  #recfx .rrow { display: inline-block; text-align: left; white-space: nowrap; -webkit-animation: koRise 0.6s ease-out 0.9s both; animation: koRise 0.6s ease-out 0.9s both; }
+  @-webkit-keyframes koRise { 0% { opacity: 0; -webkit-transform: translateY(6vh); } 100% { opacity: 1; -webkit-transform: translateY(0); } }
+  @keyframes koRise { 0% { opacity: 0; transform: translateY(6vh); } 100% { opacity: 1; transform: translateY(0); } }
+  #recfx .rph { display: inline-block; vertical-align: middle; width: 22vh; height: 22vh; border-radius: 50%; overflow: hidden; background: #1b2236; border: 0.6vh solid #f5b800; margin-right: 2.5vw; }
+  #recfx .rph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+  #recfx .rph.wide { width: 34vh; border-radius: 1.2vh; }
+  #recfx .rtx { display: inline-block; vertical-align: middle; white-space: normal; max-width: 58vw; }
+  #recfx .rtx b { display: block; font-size: 6vh; line-height: 7vh; font-weight: 900; color: #ffffff; text-transform: uppercase; letter-spacing: 0.15vw; }
+  #recfx .rtx i { display: block; font-style: normal; font-size: 3.6vh; line-height: 4.6vh; font-weight: 600; color: #e6e9f2; margin-top: 0.6vh; }
+  #recfx .kflash { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #ffffff; opacity: 0; -webkit-animation: koWhite 0.7s ease-out 0.35s both; animation: koWhite 0.7s ease-out 0.35s both; }
+  #crawl .rcw { color: #f5b800; font-weight: 900; letter-spacing: 0.1vw; }
+  .nomotion #recfx, .nomotion #recfx * { -webkit-animation: none !important; animation: none !important; }
+  .nomotion #recfx .kflash { display: none; }
+  .narrow #recfx .rword { font-size: 9.5vw; } .narrow #recfx .rtx { max-width: 52vw; } .narrow #recfx .rph { width: 16vh; height: 16vh; } .narrow #recfx .rtx b { font-size: 4.6vh; line-height: 5.4vh; } .narrow #recfx .rtx i { font-size: 3vh; line-height: 3.8vh; }
 </style>
 </head>
 <body>
@@ -2261,6 +2289,7 @@
   <div id="tdrun"></div>
   <div id="koframe"></div>
   <div id="kofx"></div>
+  <div id="recfx"></div>
   <div id="holfx"></div>
   <div id="holcard"></div>
   <div id="muhol"><i></i><b></b></div>
@@ -2326,7 +2355,11 @@ var CONFIG = {
   wweCard: true,         // WWE premium live events: a MATCH CARD screen (from Wikipedia) on the COMBAT tab, results as they come in (?wwecard=0)
   wweCardSec: 25,
   kickoffAlert: true,    // a big-screen game about to start: the ticker goes to it kickoffAlertMin minutes out, the start time turns into a flashing countdown, the last 10 seconds count down big, and KICKOFF / TIP-OFF / PUCK DROP / FIRST PITCH bursts on at the start time (?kickoff=0 off)
-  kickoffAlertMin: 5,    // ...minutes before the start (?kickoffmin=)
+  kickoffAlertMin: 5,
+  records: true,         // a record broken or tied (league, national, conference, all-time; your teams' own records too), from ESPN's headlines: a RECORD BROKEN flash once, then the bottom bar's RECORD BOOK for the day (?records=0 off, ?rectest=<headline> to preview)
+  recordSec: 14,
+  recordMaxHrs: 4,       // ...only stories posted within this many hours flash
+  recTest: '',    // ...minutes before the start (?kickoffmin=)
   linesEveryMin: 15,     // how often to check for opening lines not captured yet
   rotateSec: 12,         // seconds each screen of cards stays up
   bigEvery: 3,           // while a big game (primetime / CLOSE / UPSET) is live, the big screens come back after this many sports (every screen of a sport counts as one; CR7, the race and MESSI together count as one) (?bigevery=)
@@ -2551,6 +2584,8 @@ function readParams() {
     if (k === 'smallpo') CONFIG.smallPo = v !== '0';
     if (k === 'wwecard') CONFIG.wweCard = v !== '0';
     if (k === 'kickoff') CONFIG.kickoffAlert = v !== '0';
+    if (k === 'records') CONFIG.records = v !== '0';
+    if (k === 'rectest') CONFIG.recTest = v;
     if (k === 'kickoffmin' && +v > 0) CONFIG.kickoffAlertMin = +v;
     if (k === 'bbmain') CONFIG.bbMain = v !== '0';
     if (k === 'nbaleaders') CONFIG.nbaLeaders = v !== '0';
@@ -11499,6 +11534,8 @@ function renderCrawl() {
   for (var smi = 0; smi < smsegs.length; smi++) groups.push([smsegs[smi]]);
   var hsseg = hsCrawlSeg();
   if (hsseg) groups.push([hsseg]);
+  var rcseg = recCrawlSeg();
+  if (rcseg) groups.push([rcseg]);
   if (CONFIG.crawlNews && news.items.length) {
     var ns = [];
     for (var n = 0; n < news.items.length; n += 3) {
@@ -11897,7 +11934,7 @@ function refreshAll() {
     // the extras in three waves, everything in a wave at once: the second needs the first (rankings, the season calendar,
     // the close-game lists, the missing odds), injuries need the game details
     runAll([loadTeams, loadNews, loadBreaking, loadNflPower, loadCfpOdds, loadPerf, loadH2h, loadGolf, loadEplTable, loadFighters, loadMajorCfb, loadMajorCbb,
-            loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadSmall, loadWweCards], function () {
+            loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadSmall, loadWweCards, loadRecords], function () {
     runAll([loadChampBackfill, loadCrawlFull, loadPtDetails, loadStandings, loadCfpConf], function () {
     loadInjuries(function () {
       soundCheck(); panelPhotoCheck();            // upset / close-game score / Bears TD / your team won; new highlight photo
@@ -12472,6 +12509,116 @@ function breakingNext() {
   }, CONFIG.breakingSec * 1000);
 }
 
+/* =================== RECORD ALERT ===================
+   ESPN's league news for the major sports, every 10 minutes. A story that says a record was just broken
+   or tied (league, national, conference, all-time: "sets NFL record", "breaks Big Ten single-season TD
+   record", "most goals in NHL history") flashes a RECORD BROKEN screen over the ticker for recordSec
+   seconds, once per story (remembered across reloads), and sits in the bottom bar's RECORD BOOK for the
+   rest of the day. Team / school / franchise records only count for your teams (the BREAKING teams).
+   Not "could break", "on pace for", "chasing", or a win-loss record. ?records=0 off,
+   ?rectest=<headline> shows one now. */
+var REC_LEAGUES = ['nfl', 'ncaaf', 'nba', 'ncaab', 'mlb', 'nhl', 'wnba', 'epl', 'ucl'];
+var REC_NEWS_PATH = { epl: 'soccer/eng.1', ucl: 'soccer/uefa.champions' };
+var REC_SPORT = { nfl: 'PRO FOOTBALL', ncaaf: 'COLLEGE FOOTBALL', nba: 'NBA', ncaab: 'COLLEGE BASKETBALL', mlb: 'BASEBALL', nhl: 'HOCKEY', wnba: 'WNBA', epl: 'PREMIER LEAGUE', ucl: 'CHAMPIONS LEAGUE' };
+var REC_RE = /\b(break(s|ing)?|broke|set(s|ting)?|shatter(s|ed|ing)?|smash(es|ed|ing)?|eclips(e|es|ed|ing)|surpass(es|ed|ing)?|pass(es|ed)|top(s|ped)|ti(e|es|ed)|tying|claim(s|ed)?|own(s|ed)?|new)\b[^.;:]{0,70}\brecords?\b|\brecord[- ](breaking|setting|tying)\b|\b(all-time|career) (leader|record)\b|\b(most|fastest|first|youngest|oldest)\b[^.;:]{0,60}\b(ever|in [\w.' -]{0,30}history)\b|\bmakes? history\b/i;
+var REC_NOT = /\?|\b(could|can|would|will|might|may|chas(e|es|ing)|on pace|near(s|ing)?|closing in|close to|eyes|eyeing|within|approach(es|ing)?|threat(en|ens)?|bid|shot at|path to|how|why|watch(ing)?|preview|odds|fantasy|bet(s|ting)?|picks?|predictions?|aims?|sights|looks? to|tries|try|chance|potential|projected|still|ranking|best (\w+ )?records?|worst (\w+ )?records?|record (deal|contract|crowd|attendance|ratings?|viewership|audience|revenue|label|signing|fee|transfer|haul|sales?)|\d+-\d+(-\d+)? record|records? (at|to|is|falls|improves|drops|moves)\b|on the record|off the record)\b/i;
+var REC_LG = /\b(NFL|NBA|MLB|NHL|WNBA|MLS|NCAA|FBS|FCS|AL|NL|American League|National League|Division I|[Cc]ollege [Ff]ootball|[Cc]ollege [Bb]asketball|[Mm]ajor [Ll]eague|Premier League|Champions League|[Ll]eague|Big Ten|SEC|ACC|Big 12|Big East|Pac-12|Mountain West|[Cc]onference|[Ww]orld|Olympic|Super Bowl|World Series|Stanley Cup|NBA Finals|[Pp]ostseason|[Pp]layoffs?|[Bb]owl|[Ee]ver|[Hh]istory)\b/;
+var REC_SMALL = /\b(school|program|franchise|team|club|stadium|arena|ballpark)\b/i;
+var REC_POSS = /([A-Z][\w.&-]*(?: [A-Z][\w.&-]*){0,3})'s? (all-time|career|single-season|single-game|season|freshman|rookie|postseason|passing|rushing|receiving|scoring)\b/g;
+var recs = { at: 0, queue: [], on: false, seen: {}, primed: false, list: [], timer: 0 }, REC_KEY = 'fcw_rec';
+try { var rk0 = JSON.parse(window.localStorage.getItem(REC_KEY)); if (rk0 && typeof rk0 === 'object') { recs.seen = rk0.seen || {}; recs.list = rk0.list || []; recs.primed = true; } } catch (e) {}
+function recSave() {
+  var now = new Date().getTime(), keep = {};
+  for (var k in recs.seen) if (now - recs.seen[k] < 4 * 86400000) keep[k] = recs.seen[k];
+  recs.seen = keep;
+  var L = [];
+  for (var i = 0; i < recs.list.length; i++) if (now - recs.list[i].at < 18 * 3600000) L.push(recs.list[i]);
+  recs.list = L;
+  try { window.localStorage.setItem(REC_KEY, JSON.stringify({ seen: keep, list: L })); } catch (e) {}
+}
+function recBig(hd) {                           // a league-wide / conference / all-time record, not one team's
+  if (!REC_LG.test(hd)) return false;
+  if (REC_SMALL.test(hd)) return false;
+  var m, re = new RegExp(REC_POSS.source, 'g');
+  while ((m = re.exec(hd))) if (!REC_LG.test(m[1])) return false;    // "Buckeyes' all-time", "Ohio State's career" (but "NFL's all-time" is fine)
+  return true;
+}
+function recKind(hd) {
+  if (/\b(ti(e|es|ed)|tying)\b[^.;:]{0,70}\brecords?\b|\brecord-tying\b/i.test(hd)) return 'RECORD TIED';
+  if (!/\brecords?\b|\ball-time\b|\bcareer leader\b|\b(most|fastest)\b[^.;:]{0,60}\bhistory\b/i.test(hd)) return 'HISTORY MADE';
+  return 'RECORD BROKEN';
+}
+function recOf(a, lg) {
+  var hd = String(a.headline || ''), ty = String(a.type || '');
+  if (!hd || /^(Media|Video|Preview)$/i.test(ty) || !REC_RE.test(hd) || REC_NOT.test(hd)) return null;
+  var cats = a.categories || [], mine = false, ath = null;
+  for (var i = 0; i < cats.length; i++) {
+    var c = cats[i], tid = String(c.teamId || (c.team && c.team.id) || '');
+    if (tid) for (var j = 0; j < NEWS_TEAMS.length; j++) if (NEWS_TEAMS[j][0] === lg && NEWS_TEAMS[j][2] === tid) mine = true;
+    if (!ath && c.type === 'athlete' && (c.athleteId || (c.athlete && c.athlete.id))) ath = { id: String(c.athleteId || c.athlete.id), name: c.description || (c.athlete && c.athlete.description) || '' };
+  }
+  if (!recBig(hd) && !mine) return null;                             // your teams: their own team / school records count too
+  var pub = parseDate(a.published || a.lastModified || '').getTime();
+  if (!pub || new Date().getTime() - pub > 18 * 3600000) return null;
+  var img = a.images && a.images[0] && a.images[0].url;
+  var photo = ath && HS_PATH[lg] ? 'https://a.espncdn.com/i/headshots/' + HS_PATH[lg] + '/players/full/' + ath.id + '.png' : '';
+  return { id: String(a.id || a.dataSourceIdentifier || hd), h: hd, lg: lg, at: pub, kind: recKind(hd), name: ath ? ath.name : '', photo: photo, img: img || '' };
+}
+function loadRecords(cb) {
+  var now = new Date().getTime();
+  if (DEMO || !CONFIG.records || now - recs.at < 10 * 60000) return cb();
+  recs.at = now;
+  var L = [], found = [], any = false;
+  for (var i = 0; i < REC_LEAGUES.length; i++) if (inList(CONFIG.leagues, REC_LEAGUES[i])) L.push(REC_LEAGUES[i]);
+  runEach(L.length, function (ix, step) {
+    var lg = L[ix], path = REC_NEWS_PATH[lg] || ESPN_ODDS_PATHS[lg] || ESPN_PATHS[lg];
+    if (!path) return step();
+    getJSON(ESPN_API + path + '/news?limit=30', function (err, data) {
+      var arts = (!err && data && data.articles) || [];
+      if (!err) any = true;
+      for (var j = 0; j < arts.length; j++) { var r = recOf(arts[j], lg); if (r) found.push(r); }
+      step();
+    });
+  }, function () {
+    found.sort(function (x, y) { return x.at - y.at; });
+    for (var f = 0; f < found.length; f++) {
+      if (recs.seen[found[f].id]) continue;
+      recs.seen[found[f].id] = now; recs.list.push(found[f]);
+      if (now - found[f].at < (recs.primed ? CONFIG.recordMaxHrs : 2) * 3600000) recs.queue.push(found[f]);   // first run ever: only the last 2 hours flash (the rest: the bottom bar)
+    }
+    if (any) { recs.primed = true; recSave(); }
+    recNext();
+    cb();
+  });
+}
+function recBusy() { return recs.on || hl.playing || tdr.on || bnews.on || koBusy() || CONFIG.view === 'matchup'; }
+function recNext() {
+  if (!recs.queue.length || recBusy()) return;
+  var r = recs.queue.shift(), el = $('recfx');
+  if (!el) return;
+  var big = r.photo || r.img;
+  el.innerHTML = '<div class="rbg"></div>' + koRays() + '<div class="rframe"></div>' +
+    '<div class="rin"><div class="rtop">' + esc(REC_SPORT[r.lg] || (LEAGUE_NAMES[r.lg] || '').toUpperCase()) + ' &middot; ' + esc(timeStr(new Date(r.at))) + '</div>' +
+    '<div class="rword">' + esc(r.kind) + '</div>' +
+    '<div class="rrow">' + (big ? '<span class="rph' + (r.photo ? '' : ' wide') + '"><img src="' + esc(big) + '" alt="" onerror="this.parentNode.style.display=\'none\'"></span>' : '') +
+    '<span class="rtx">' + (r.name ? '<b>' + esc(r.name) + '</b>' : '') + '<i>' + esc(r.h) + '</i></span></div></div><div class="kflash"></div>';
+  el.style.display = 'none'; void el.offsetWidth; el.className = ''; el.style.display = 'block';
+  recs.on = true;
+  clearTimeout(recs.timer);
+  recs.timer = setTimeout(function () {
+    el.className = 'out';
+    recs.timer = setTimeout(function () { el.style.display = 'none'; el.innerHTML = ''; recs.on = false; recs.timer = setTimeout(recNext, 3000); }, 700);
+  }, CONFIG.recordSec * 1000);
+}
+setInterval(function () { try { recNext(); } catch (e) {} }, 5000);   // waiting on a kickoff / highlight / touchdown run: try again
+function recCrawlSeg() {
+  if (!CONFIG.records || !recs.list.length) return null;
+  var now = new Date().getTime(), h = '', L = recs.list.slice().sort(function (x, y) { return y.at - x.at; });
+  for (var i = 0; i < L.length && i < 6; i++) if (now - L[i].at < 18 * 3600000)
+    h += '<span class="n"><span class="nl">' + leagueMarkHTML(L[i].lg, LEAGUE_NAMES[L[i].lg] || L[i].lg.toUpperCase(), 'llg sm') + '</span><span class="rcw">' + esc(L[i].kind) + '</span> ' + esc(L[i].h) + '</span>';
+  return h ? { label: 'RECORD BOOK', html: h } : null;
+}
+
 /* ---------- start ---------- */
 if (OUTER) buildFrame(); else {
 readParams();
@@ -12498,6 +12645,11 @@ if (CONFIG.tdTest) setTimeout(function () {                      // ?tdtest=CHI 
   for (var i = 0; i < L.length && !t; i++) { if (L[i].teams.away.abbreviation === ab) t = L[i].teams.away; else if (L[i].teams.home.abbreviation === ab) t = L[i].teams.home; }
   tdRun(t || { abbreviation: ab, name: ab, short: ab }, lg, null, null);
 }, 6000);
+if (CONFIG.recTest) setTimeout(function () {                    // ?rectest=<headline>: show the record flash once
+  var pr2 = CONFIG.recTest.split('|'), lg2 = pr2.length > 1 && REC_SPORT[pr2[0]] ? pr2.shift() : 'ncaaf';
+  recs.queue.push({ id: 'test', h: pr2[0], lg: lg2, at: new Date().getTime(), kind: recKind(pr2[0]), name: pr2[1] || '', photo: pr2[2] || '', img: '' });
+  recNext();
+}, 7000);
 verCheck(); setInterval(verCheck, 5 * 60000);
 if (CONFIG.fastRefreshSec) setInterval(fastRefresh, CONFIG.fastRefreshSec * 1000);   // Bears / USC live: every 10 s
 setTimeout(function () { window.location.reload(); }, 6 * 3600000); // fresh start every 6 hours
