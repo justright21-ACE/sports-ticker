@@ -2165,6 +2165,74 @@
   @keyframes tdLeap { from { transform: translateY(4vh) rotate(14deg); } to { transform: translateY(-6vh) rotate(-14deg); } }
   @-webkit-keyframes tdWobble { from { -webkit-transform: rotate(-8deg); } to { -webkit-transform: rotate(6deg) translateY(-2vh); } }
   @keyframes tdWobble { from { transform: rotate(-8deg); } to { transform: rotate(6deg) translateY(-2vh); } }
+  /* =========== KICKOFF ALERT (a big-screen game about to start) =========== */
+  .kick.kot { color: #f5b800; -webkit-animation: koBlink 1s ease-in-out infinite; animation: koBlink 1s ease-in-out infinite; }
+  .kick.kot.any { -webkit-animation: none; animation: none; font-size: 5vh; }
+  .clk.kol { color: #ffd34d; }
+  @-webkit-keyframes koBlink { 0%, 100% { color: #f5b800; text-shadow: 0 0 2.5vh rgba(245,184,0,0.85); } 50% { color: #ffffff; text-shadow: none; } }
+  @keyframes koBlink { 0%, 100% { color: #f5b800; text-shadow: 0 0 2.5vh rgba(245,184,0,0.85); } 50% { color: #ffffff; text-shadow: none; } }
+  #koframe { display: none; position: absolute; left: 0; right: 0; top: 9.35vh; bottom: 13.42vh; z-index: 65; pointer-events: none; border: 0.6vh solid #f5b800;
+             -webkit-animation: koPulse 1.6s ease-in-out infinite; animation: koPulse 1.6s ease-in-out infinite; }
+  #koframe.hot { border-width: 0.9vh; -webkit-animation: koFlash 0.6s steps(1) infinite; animation: koFlash 0.6s steps(1) infinite; }
+  .mview #koframe, .mview #kofx { top: 0; bottom: 0; }
+  @-webkit-keyframes koPulse { 0%, 100% { border-color: rgba(245,184,0,0.95); box-shadow: inset 0 0 4vh rgba(245,184,0,0.45); } 50% { border-color: rgba(245,184,0,0.2); box-shadow: inset 0 0 1vh rgba(245,184,0,0.1); } }
+  @keyframes koPulse { 0%, 100% { border-color: rgba(245,184,0,0.95); box-shadow: inset 0 0 4vh rgba(245,184,0,0.45); } 50% { border-color: rgba(245,184,0,0.2); box-shadow: inset 0 0 1vh rgba(245,184,0,0.1); } }
+  @-webkit-keyframes koFlash { 0% { border-color: #f5b800; box-shadow: inset 0 0 5vh rgba(245,184,0,0.6); } 50% { border-color: #e23d3d; box-shadow: inset 0 0 5vh rgba(226,61,61,0.5); } }
+  @keyframes koFlash { 0% { border-color: #f5b800; box-shadow: inset 0 0 5vh rgba(245,184,0,0.6); } 50% { border-color: #e23d3d; box-shadow: inset 0 0 5vh rgba(226,61,61,0.5); } }
+  #kofx { display: none; position: absolute; left: 0; right: 0; top: 9.35vh; bottom: 12.92vh; z-index: 75; pointer-events: none; overflow: hidden; text-align: center; }
+  #kofx.cnt { background: rgba(11,16,32,0.45); }
+  #kofx.cnt .kon { position: absolute; left: 0; right: 0; top: 50%; margin-top: -22vh; font-size: 36vh; line-height: 38vh; font-weight: 900; color: #f5b800;
+                   text-shadow: 0 0 4vh rgba(0,0,0,0.9), 0 0 9vh rgba(245,184,0,0.6); -webkit-animation: koPop 0.95s ease-out both; animation: koPop 0.95s ease-out both; }
+  #kofx.cnt span { position: absolute; left: 0; right: 0; top: 50%; margin-top: 16vh; font-size: 5vh; font-weight: 800; letter-spacing: 0.6vw; color: #ffffff; text-shadow: 0 0 2vh #000; }
+  @-webkit-keyframes koPop { 0% { -webkit-transform: scale(1.8); opacity: 0; } 25% { -webkit-transform: scale(1); opacity: 1; } 85% { opacity: 1; } 100% { -webkit-transform: scale(0.92); opacity: 0.7; } }
+  @keyframes koPop { 0% { transform: scale(1.8); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 85% { opacity: 1; } 100% { transform: scale(0.92); opacity: 0.7; } }
+  #kofx.boom { background: #0b1020; -webkit-transition: opacity 0.6s; transition: opacity 0.6s; }
+  #kofx.boom.out { opacity: 0; }
+  #kofx .kbg { position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 0.85; }
+  #kofx .krays { position: absolute; left: 50%; top: 50%; width: 160vw; height: 160vw; margin: -80vw 0 0 -80vw; -webkit-animation: koSpin 14s linear infinite; animation: koSpin 14s linear infinite; }
+  @-webkit-keyframes koSpin { from { -webkit-transform: rotate(0deg); } to { -webkit-transform: rotate(360deg); } }
+  @keyframes koSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  #kofx .kin { position: absolute; left: 0; right: 0; top: 50%; -webkit-transform: translateY(-50%); transform: translateY(-50%); }
+  #kofx .kteams { white-space: nowrap; }
+  #kofx .kt { display: inline-block; vertical-align: middle; min-width: 16vw; }
+  #kofx .kt img { display: block; height: 17vh; width: auto; max-width: 22vw; margin: 0 auto 0.6vh; -webkit-filter: drop-shadow(0 0.6vh 1.2vh rgba(0,0,0,0.7)); filter: drop-shadow(0 0.6vh 1.2vh rgba(0,0,0,0.7)); }
+  #kofx .kt b { display: block; font-size: 4.6vh; font-weight: 900; letter-spacing: 0.3vw; color: #ffffff; text-shadow: 0 0.4vh 1vh #000; }
+  #kofx .kt.l { -webkit-animation: koL 0.6s ease-out 0.1s both; animation: koL 0.6s ease-out 0.1s both; }
+  #kofx .kt.r { -webkit-animation: koR 0.6s ease-out 0.1s both; animation: koR 0.6s ease-out 0.1s both; }
+  #kofx .kteams i { display: inline-block; vertical-align: middle; font-style: normal; font-size: 5vh; font-weight: 800; color: #f5b800; margin: 0 3vw; }
+  @-webkit-keyframes koL { 0% { -webkit-transform: translateX(-60vw); } 100% { -webkit-transform: translateX(0); } }
+  @keyframes koL { 0% { transform: translateX(-60vw); } 100% { transform: translateX(0); } }
+  @-webkit-keyframes koR { 0% { -webkit-transform: translateX(60vw); } 100% { -webkit-transform: translateX(0); } }
+  @keyframes koR { 0% { transform: translateX(60vw); } 100% { transform: translateX(0); } }
+  #kofx .kword { font-size: 9vw; line-height: 1.1; font-weight: 900; letter-spacing: 0.6vw; color: #ffffff; margin-top: 1vh; white-space: nowrap;
+                 text-shadow: 0 0.7vh 0 #000, 0 0 6vh rgba(245,184,0,0.9);
+                 -webkit-animation: koSlam 0.55s cubic-bezier(.2,1.5,.4,1) 0.45s both, koFlashT 0.4s steps(1) 1s 12; animation: koSlam 0.55s cubic-bezier(.2,1.5,.4,1) 0.45s both, koFlashT 0.4s steps(1) 1s 12; }
+  @-webkit-keyframes koSlam { 0% { -webkit-transform: scale(3); opacity: 0; } 100% { -webkit-transform: scale(1); opacity: 1; } }
+  @keyframes koSlam { 0% { transform: scale(3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @-webkit-keyframes koFlashT { 0% { color: #ffffff; } 50% { color: #f5b800; } }
+  @keyframes koFlashT { 0% { color: #ffffff; } 50% { color: #f5b800; } }
+  #kofx .ksub { font-size: 4vh; font-weight: 800; letter-spacing: 0.3vw; color: #f5b800; text-transform: uppercase; margin-top: 0.6vh; text-shadow: 0 0.3vh 0.8vh #000; }
+  #kofx .ksub2 { font-size: 2.8vh; font-weight: 600; color: #c9d0e0; margin-top: 0.6vh; text-shadow: 0 0.3vh 0.8vh #000; }
+  #kofx .kflash { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #ffffff; opacity: 0; -webkit-animation: koWhite 0.7s ease-out 0.45s both; animation: koWhite 0.7s ease-out 0.45s both; }
+  @-webkit-keyframes koWhite { 0% { opacity: 0; } 12% { opacity: 0.85; } 100% { opacity: 0; } }
+  @keyframes koWhite { 0% { opacity: 0; } 12% { opacity: 0.85; } 100% { opacity: 0; } }
+  #kofx .kball { position: absolute; opacity: 0; width: 12vh; }
+  #kofx .kball svg { display: block; width: 100%; height: auto; }
+  #kofx .b-foot { left: 6vw; bottom: 4vh; -webkit-animation: koKick 1.9s ease-out 0.2s both; animation: koKick 1.9s ease-out 0.2s both; }
+  @-webkit-keyframes koKick { 0% { opacity: 1; -webkit-transform: translate(0, 0) rotate(0deg); } 55% { opacity: 1; -webkit-transform: translate(45vw, -60vh) rotate(700deg); } 100% { opacity: 0; -webkit-transform: translate(90vw, -20vh) rotate(1300deg); } }
+  @keyframes koKick { 0% { opacity: 1; transform: translate(0, 0) rotate(0deg); } 55% { opacity: 1; transform: translate(45vw, -60vh) rotate(700deg); } 100% { opacity: 0; transform: translate(90vw, -20vh) rotate(1300deg); } }
+  #kofx .b-hoop { left: 50%; margin-left: -6vh; bottom: -14vh; -webkit-animation: koToss 1.6s ease-out 0.2s both; animation: koToss 1.6s ease-out 0.2s both; }
+  @-webkit-keyframes koToss { 0% { opacity: 1; -webkit-transform: translateY(0) rotate(0deg); } 60% { opacity: 1; -webkit-transform: translateY(-80vh) rotate(300deg); } 100% { opacity: 0; -webkit-transform: translateY(-62vh) rotate(420deg); } }
+  @keyframes koToss { 0% { opacity: 1; transform: translateY(0) rotate(0deg); } 60% { opacity: 1; transform: translateY(-80vh) rotate(300deg); } 100% { opacity: 0; transform: translateY(-62vh) rotate(420deg); } }
+  #kofx .b-puck { left: 50%; margin-left: -6vh; top: -10vh; -webkit-animation: koDrop 1.2s ease-in 0.2s both; animation: koDrop 1.2s ease-in 0.2s both; }
+  @-webkit-keyframes koDrop { 0% { opacity: 1; -webkit-transform: translateY(0); } 85% { opacity: 1; -webkit-transform: translateY(78vh); } 100% { opacity: 0; -webkit-transform: translateY(74vh); } }
+  @keyframes koDrop { 0% { opacity: 1; transform: translateY(0); } 85% { opacity: 1; transform: translateY(78vh); } 100% { opacity: 0; transform: translateY(74vh); } }
+  #kofx .b-base { right: -12vh; top: 40%; width: 8vh; -webkit-animation: koPitch 1s linear 0.2s both; animation: koPitch 1s linear 0.2s both; }
+  @-webkit-keyframes koPitch { 0% { opacity: 1; -webkit-transform: translateX(0) rotate(0deg); } 100% { opacity: 1; -webkit-transform: translateX(-120vw) rotate(-900deg); } }
+  @keyframes koPitch { 0% { opacity: 1; transform: translateX(0) rotate(0deg); } 100% { opacity: 1; transform: translateX(-120vw) rotate(-900deg); } }
+  .nomotion #koframe, .nomotion #kofx *, .nomotion .kick.kot { -webkit-animation: none !important; animation: none !important; }
+  .nomotion #kofx .kball, .nomotion #kofx .kflash { display: none; }
+  .narrow #kofx .kword { font-size: 10vw; } .narrow #kofx .kt img { height: 13vh; }
 </style>
 </head>
 <body>
@@ -2191,6 +2259,8 @@
   <div id="stale"></div>
   <div id="breaking"></div>
   <div id="tdrun"></div>
+  <div id="koframe"></div>
+  <div id="kofx"></div>
   <div id="holfx"></div>
   <div id="holcard"></div>
   <div id="muhol"><i></i><b></b></div>
@@ -2255,6 +2325,8 @@ var CONFIG = {
   smallPo: true,         // FCS and Division II playoffs: their own tab, score pages and crawl stretch while games are on (?smallpo=0)
   wweCard: true,         // WWE premium live events: a MATCH CARD screen (from Wikipedia) on the COMBAT tab, results as they come in (?wwecard=0)
   wweCardSec: 25,
+  kickoffAlert: true,    // a big-screen game about to start: the ticker goes to it kickoffAlertMin minutes out, the start time turns into a flashing countdown, the last 10 seconds count down big, and KICKOFF / TIP-OFF / PUCK DROP / FIRST PITCH bursts on at the start time (?kickoff=0 off)
+  kickoffAlertMin: 5,    // ...minutes before the start (?kickoffmin=)
   linesEveryMin: 15,     // how often to check for opening lines not captured yet
   rotateSec: 12,         // seconds each screen of cards stays up
   bigEvery: 3,           // while a big game (primetime / CLOSE / UPSET) is live, the big screens come back after this many sports (every screen of a sport counts as one; CR7, the race and MESSI together count as one) (?bigevery=)
@@ -2478,6 +2550,8 @@ function readParams() {
     if (k === 'allbowls') CONFIG.allBowls = v !== '0';
     if (k === 'smallpo') CONFIG.smallPo = v !== '0';
     if (k === 'wwecard') CONFIG.wweCard = v !== '0';
+    if (k === 'kickoff') CONFIG.kickoffAlert = v !== '0';
+    if (k === 'kickoffmin' && +v > 0) CONFIG.kickoffAlertMin = +v;
     if (k === 'bbmain') CONFIG.bbMain = v !== '0';
     if (k === 'nbaleaders') CONFIG.nbaLeaders = v !== '0';
     if (k === 'bigevery' && +v >= 1) CONFIG.bigEvery = Math.round(+v);
@@ -6348,8 +6422,9 @@ function ptHTML(g, kind, lg) {
        poss && foot && CONFIG.redZone && redZoneOf(g, lg) ? '<div class="rzp">RED ZONE</div>' : '') + '</div></div>';
   }
   var center = pre
-    ? '<div class="clk" style="margin-top:2.4vh;letter-spacing:0.3vw">' + startWord + '</div><div class="kick">' + esc(timeStr(parseDate(g.date))) +
-      '</div><div class="clk">' + esc([bc, wx].join(' · ').replace(/^ · | · $/g, '')) + '</div>'
+    ? (koSoon(g) ? koCenter(g, startWord, [bc, wx].join(' · ').replace(/^ · | · $/g, '')) :
+      '<div class="clk" style="margin-top:2.4vh;letter-spacing:0.3vw">' + startWord + '</div><div class="kick">' + esc(timeStr(parseDate(g.date))) +
+      '</div><div class="clk">' + esc([bc, wx].join(' · ').replace(/^ · | · $/g, '')) + '</div>')
     : '<div class="bigsc' + (Math.max(num(scoreOf(g, 'away')), num(scoreOf(g, 'home'))) >= 100 ? ' b3' : '') + '"><b class="sa">' + esc(scoreOf(g, 'away')) + '</b><span>–</span><b class="sh">' + esc(scoreOf(g, 'home')) + '</b></div><div class="clk">' +
       (g.live ? (rvn ? '<span class="rvc">' + REVIEW_TV + 'VIDEO REVIEW</span>' : inj && !inj.side ? '<span class="injc">' + INJ_X + 'INJURY</span>' : '<span class="dot"></span>') + esc(clockText(g, lg)) : 'FINAL' + (/OT/i.test(g.detail) ? ' / OT' : '')) + '</div>';
   var band = '<div class="band">' + (hc ? '<div class="bstripe" style="background:#' + hc + '"></div>' : '') +
@@ -8211,7 +8286,7 @@ function fastRefresh() {
       soundCheck(); panelPhotoCheck();
       var hit = detectJump();
       buildPages();
-      var jumped = tdJump(hit) ? false : jumpTo(hit);
+      var jumped = koBusy() ? false : (tdJump(hit) ? false : jumpTo(hit));
       refreshRender(jumped); if (jumped && !hl.playing) scheduleRotate(); crunchJump();
       highlightCheck();
       fastBusy = false;
@@ -8893,7 +8968,8 @@ function wsHTML(g, kind) {
       '<div class="sub">' + sub + '</div></div></div>';
   }
   var center;
-  if (pre) center = '<div class="clk" style="margin-top:2.4vh;letter-spacing:0.3vw">FIRST PITCH</div><div class="kick">' + esc(timeStr(parseDate(g.date))) +
+  if (pre && koSoon(g)) center = koCenter(g, 'FIRST PITCH', [bc, wx].join(' · ').replace(/^ · | · $/g, ''));
+  else if (pre) center = '<div class="clk" style="margin-top:2.4vh;letter-spacing:0.3vw">FIRST PITCH</div><div class="kick">' + esc(timeStr(parseDate(g.date))) +
                     '</div><div class="clk">' + esc([bc, wx].join(' · ').replace(/^ · | · $/g, '')) + '</div>';
   else {
     var inn = String(g.detail || '').toUpperCase(), outs = s.outs !== undefined && g.live && !/^(MID|END)/i.test(g.detail || '') ? ' · ' + s.outs + ' OUT' : '';
@@ -8998,6 +9074,128 @@ setInterval(function () {                               // tick the kickoff coun
   var t = +el.getAttribute('data-t');
   if (el.firstChild && el.firstChild.nodeType === 3) el.firstChild.nodeValue = countdown(t);
 }, 1000);
+
+/* =================== KICKOFF ALERT ===================
+   A game with its own big screen (NFL primetime / special days, your teams' game days, featured and pinned
+   games, bowls, title-series games...) about to start. kickoffAlertMin minutes out the ticker goes to its
+   screen and stays through the start: the band's start time turns into a flashing countdown and a frame
+   pulses around the screen (hard flashes in the last minute). The last 10 seconds count down big, and at
+   the start time KICKOFF / TIP-OFF / PUCK DROP / FIRST PITCH slams on with both teams and the channel.
+   Two games at once: one after the other. The matchup screen gets the same on its own game (no jumping
+   there). ?kickoff=0 off, ?kickoffmin=10 starts it 10 minutes out. */
+var ko = { jumped: {}, back: {}, boom: {}, cnt: -1, boomUntil: 0 };
+function koWord(lg) {
+  if (lg === 'nfl' || lg === 'ncaaf' || lg === 'epl' || lg === 'ucl' || lg === 'mls') return 'KICKOFF';
+  if (lg === 'nba' || lg === 'ncaab' || lg === 'wnba' || lg === 'ncaaw') return 'TIP-OFF';
+  if (lg === 'nhl') return 'PUCK DROP';
+  if (lg === 'mlb') return 'FIRST PITCH';
+  return 'GAME TIME';
+}
+function koMs(g) { return parseDate(g.date).getTime() - new Date().getTime(); }
+function koSoon(g) {                            // not started, inside the window (or past the listed time while it hasn't started)
+  if (!CONFIG.kickoffAlert || !g || g.live || isFinal(g) || /postpon|delay|cancel|suspend/i.test(g.detail || '')) return false;
+  var ms = koMs(g);
+  return ms <= CONFIG.kickoffAlertMin * 60000 && ms > -15 * 60000;
+}
+function koLeft(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + pad(s % 60); }
+function koCenter(g, word, line) {              // the score band's middle while it's about to start
+  var ms = koMs(g);
+  return '<div class="clk kol" style="margin-top:2.4vh;letter-spacing:0.3vw">' + esc(word) + (ms > 0 ? ' IN' : '') + '</div>' +
+         '<div class="kick kot' + (ms > 0 ? '' : ' any') + '" id="koT" data-t="' + parseDate(g.date).getTime() + '" data-w="' + esc(word) + '">' + (ms > 0 ? koLeft(ms) : 'ANY MINUTE') + '</div>' +
+         '<div class="clk">' + esc(line) + '</div>';
+}
+function koTargets() {                          // the big screens whose game is about to start, soonest first (the Bears / USC first on a tie)
+  var out = [], seen = {};
+  for (var i = 0; i < state.pages.length; i++) {
+    var p = state.pages[i];
+    if (!p.pt || !p.game || seen[p.game.id] || !koSoon(p.game)) continue;
+    seen[p.game.id] = 1; out.push({ i: i, pg: p, g: p.game, ms: koMs(p.game), mw: isMustWatch(p.game, p.lg) ? 1 : 0 });
+  }
+  out.sort(function (a, b) { return Math.round((a.ms - b.ms) / 1000) || b.mw - a.mw; });
+  return out;
+}
+function koCur() { var p = state.pages[state.pageIndex]; return p && p.pt && p.game ? p : null; }
+function koGo(t, secs) {
+  var c = koCur();
+  if (!c || c.game.id !== t.g.id) { ptLastKey = ''; state.pageIndex = t.i; renderPage(); }
+  state.holdOnce = Math.round(secs); scheduleRotate();
+}
+function koBusy() {                             // the last seconds before a start and its burst: nothing else takes the screen
+  if (new Date().getTime() < ko.boomUntil) return true;
+  var c = koCur();
+  if (!c || !koSoon(c.game)) return false;
+  var ms = koMs(c.game);
+  return ms < 20000 && ms > -3000;
+}
+function koTeamHTML(t, lg, cls) {
+  return '<span class="kt ' + cls + '">' + (t.logo ? '<img src="' + esc(t.logo) + '" alt="" onerror="this.style.display=\'none\'">' : '') + '<b>' + esc(t.abbreviation || t.name || '') + '</b></span>';
+}
+var KO_BALLS = {
+  foot: FG_BALL,
+  hoop: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#e8742a" stroke="#3a1a06" stroke-width="3"/><path d="M4 50 H96 M50 4 V96 M18 18 Q40 50 18 82 M82 18 Q60 50 82 82" fill="none" stroke="#3a1a06" stroke-width="3"/></svg>',
+  puck: '<svg viewBox="0 0 100 50"><ellipse cx="50" cy="32" rx="46" ry="14" fill="#111"/><rect x="4" y="18" width="92" height="14" fill="#111"/><ellipse cx="50" cy="18" rx="46" ry="14" fill="#2a2a2a" stroke="#444" stroke-width="2"/></svg>',
+  base: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f6f3ea" stroke="#bbb" stroke-width="2"/><path d="M22 14 Q42 50 22 86 M78 14 Q58 50 78 86" fill="none" stroke="#d12b2b" stroke-width="3" stroke-dasharray="4 4"/></svg>'
+};
+function koRays() {
+  var w = '';
+  for (var i = 0; i < 18; i++) { var a1 = i * 20 * Math.PI / 180, a2 = (i * 20 + 9) * Math.PI / 180;
+    w += '<path d="M50 50 L' + (50 + 80 * Math.cos(a1)).toFixed(1) + ' ' + (50 + 80 * Math.sin(a1)).toFixed(1) + ' L' + (50 + 80 * Math.cos(a2)).toFixed(1) + ' ' + (50 + 80 * Math.sin(a2)).toFixed(1) + ' Z"/>'; }
+  return '<svg class="krays" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><g fill="#f5b800" opacity="0.13">' + w + '</g></svg>';
+}
+function koBoomHTML(pg) {
+  var g = pg.game, lg = pg.lg, a = g.teams.away, h = g.teams.home, c = compOf(g) || {};
+  var col = function (t) { var lk = teamLook(t, lg) || {}; return '#' + String(lk.color || homeColor(t, lg) || '1f2a44').replace('#', ''); };
+  var ca = col(a), ch = col(h), bg = ca + ' 0%, #0b1020 36%, #0b1020 64%, ' + ch + ' 100%';
+  var bc = (c.broadcasts && c.broadcasts[0] && c.broadcasts[0].names && c.broadcasts[0].names[0]) || c.broadcast || '';
+  var ven = c.venue ? c.venue.fullName || '' : '';
+  var foot = lg === 'nfl' || lg === 'ncaaf', ball = foot ? 'foot' : (lg === 'nba' || lg === 'ncaab' || lg === 'wnba' ? 'hoop' : (lg === 'nhl' ? 'puck' : (lg === 'mlb' ? 'base' : '')));
+  return '<div class="kbg" style="background:-webkit-linear-gradient(left, ' + bg + ');background:linear-gradient(to right, ' + bg + ')"></div>' + koRays() +
+    (ball ? '<div class="kball b-' + ball + '">' + KO_BALLS[ball] + '</div>' : '') +
+    '<div class="kin"><div class="kteams">' + koTeamHTML(a, lg, 'l') + '<i>' + (g.neutral ? 'VS' : '@') + '</i>' + koTeamHTML(h, lg, 'r') + '</div>' +
+    '<div class="kword">' + esc(koWord(lg)) + '</div>' +
+    '<div class="ksub">' + esc([pg.kind && pg.kind[1], bc ? 'ON ' + bc : ''].join(' · ').replace(/^ · | · $/g, '')) + '</div>' +
+    (ven ? '<div class="ksub2">' + esc(ven) + '</div>' : '') + '</div><div class="kflash"></div>';
+}
+function koCheck() {
+  var fr = $('koframe'), fx = $('kofx');
+  if (!fr || !fx) return;
+  var now = new Date().getTime(), mu = CONFIG.view === 'matchup';
+  if (!CONFIG.kickoffAlert || !state.pages.length) { fr.style.display = fx.style.display = 'none'; return; }
+  if (!mu && !hl.playing && !tdr.on && now >= ko.boomUntil) {          // go to the game: once when its window opens, again just before the start
+    var T = koTargets(), c0 = koCur(), cid = c0 && c0.game.id;
+    var held = c0 && ko.jumped[cid] && koSoon(c0.game) && koMs(c0.game) > -8000 && !ko.boom[cid];   // staying on one until its burst
+    for (var k = 0; k < T.length; k++) {
+      var t = T[k], id = t.g.id;
+      if (held && id !== cid) continue;
+      if (!ko.jumped[id] && t.ms > 15000) { ko.jumped[id] = 1; koGo(t, Math.max(30, t.ms / 1000 + 25)); break; }
+      if (!ko.back[id] && t.ms <= 15000 && t.ms > -60000) { ko.jumped[id] = ko.back[id] = 1; koGo(t, 40); break; }
+    }
+  }
+  var cur = koCur(), g = cur && cur.game, soon = !!(g && koSoon(g)), ms = soon ? koMs(g) : 0;
+  var kt = document.getElementById('koT');                             // the band's countdown
+  if (kt) {
+    var left = +kt.getAttribute('data-t') - now;
+    kt.innerHTML = left > 0 ? koLeft(left) : 'ANY MINUTE';
+    if (left <= 0 && kt.className.indexOf('any') < 0) { kt.className += ' any'; var lb = kt.previousSibling; if (lb) lb.innerHTML = esc(kt.getAttribute('data-w')); }
+  }
+  var showFr = soon && ms > 0;
+  fr.style.display = showFr ? 'block' : 'none';
+  if (showFr) { var fc = ms <= 60000 ? 'hot' : ''; if (fr.className !== fc) fr.className = fc; }
+  if (soon && ms <= 0 && ms > -60000 && !ko.boom[g.id] && now >= ko.boomUntil) {   // the start: the burst
+    ko.boom[g.id] = 1; ko.cnt = -1; ko.boomUntil = now + 7500;
+    fx.className = 'boom'; fx.innerHTML = koBoomHTML(cur); fx.style.display = 'block';
+    setTimeout(function () { if (fx.className === 'boom') fx.className = 'boom out'; }, 6800);
+    return;
+  }
+  if (now < ko.boomUntil) return;
+  if (soon && ms > 0 && ms <= 10000) {                                 // the last 10 seconds, big
+    var n = Math.ceil(ms / 1000);
+    if (n !== ko.cnt) { ko.cnt = n; fx.className = 'cnt'; fx.innerHTML = '<b class="kon">' + n + '</b><span>' + esc(koWord(cur.lg)) + '</span>'; fx.style.display = 'block'; }
+    return;
+  }
+  if (fx.style.display !== 'none') { fx.style.display = 'none'; fx.innerHTML = ''; fx.className = ''; ko.cnt = -1; }
+}
+setInterval(function () { try { koCheck(); } catch (e) {} }, 1000);
 
 /* =================== COLLEGE TOP 25 (CFP rankings once out, else AP; plus AP/Coaches column, ESPN) =================== */
 var RANK_PATHS = { ncaaf: 'football/college-football', ncaab: 'basketball/mens-college-basketball' };
@@ -11707,7 +11905,7 @@ function refreshAll() {
       try { bzbWatch(); } catch (e) {}              // basketball: a shot as time ran out?
       var hit = detectJump();                     // a big play, or a score in a CLOSE game: go straight to it
       buildPages(); tdPreload();
-      var jumped = tdJump(hit) ? false : jumpTo(hit);   // a touchdown elsewhere: the team's animal runs across first
+      var jumped = koBusy() ? false : (tdJump(hit) ? false : jumpTo(hit));   // a touchdown elsewhere: the team's animal runs across first
       if (!jumped && cr7Jump()) jumped = true;      // Ronaldo or Messi scored: his screen
       refreshRender(jumped); if (jumped && !hl.playing) scheduleRotate(); crunchJump(); renderCrawl(); renderFoot(errs);
       highlightCheck();                           // a new clip for the Bears / USC / Wisconsin / primetime: play it
@@ -11736,7 +11934,7 @@ function inCrunch(g, lg) {                      // the last 2:00 of a half / the
   return sec >= 0 && sec <= 120;
 }
 function crunchJump() {                         // the only live big game just hit its last 2:00: go now, don't wait out this screen
-  if (!CONFIG.crunch || hl.playing || tdr.on) return;
+  if (!CONFIG.crunch || hl.playing || tdr.on || koBusy()) return;
   if (CONFIG.view === 'matchup') {
     var cp = state.pages[state.pageIndex];
     if (cp && cp.pt && inCrunch(cp.game, cp.lg)) return;
