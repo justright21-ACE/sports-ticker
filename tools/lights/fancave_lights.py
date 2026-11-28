@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """FanCave lights: Kasa bulbs flash team colors when your teams score.
 
-Runs on any always-on Linux box at home (the Pixelbook's Linux). Watches ESPN's
+Runs on any always-on Linux box at home, or an Android tablet in Termux. Watches ESPN's
 scoreboards like the ticker does and talks to the bulbs straight over your Wi-Fi,
 so a score shows up in a few seconds. Your Kasa login stays in
 ~/fancave-lights/lights.json on this computer only (readable by you alone).
@@ -354,6 +354,19 @@ async def scan(base_ip, creds=None):
     return sorted(found, key=lambda x: ipaddress.ip_address(x[0]))
 
 
+def my_ip():
+    """This device's address on the home Wi-Fi (no traffic is sent)."""
+    import socket
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(('8.8.8.8', 53))
+        ip = s.getsockname()[0]
+        s.close()
+        return ip if ipaddress.ip_address(ip).is_private and not ip.startswith('100.115.') else ''
+    except Exception:
+        return ''
+
+
 def ask(q, default=''):
     a = input('%s%s: ' % (q, ' [%s]' % default if default else '')).strip()
     return a or default
@@ -367,9 +380,11 @@ async def cmd_setup():
     pw = getpass.getpass('Kasa app password (typing is hidden; Enter keeps the saved one): ')
     if pw:
         cfg['password'] = pw
-    print('\nThis Chromebook\'s Wi-Fi address: on ChromeOS, Settings > Network > Wi-Fi > your network > IP address')
-    print('(it looks like 192.168.1.37). Or type the bulbs\' addresses yourself, separated by spaces.')
-    a = ask('Address')
+    me = my_ip()
+    print('\nTo find the bulbs: this device\'s Wi-Fi address' + (' (found it: press Enter)' if me else
+          ' (Samsung: Settings > Connections > Wi-Fi > the gear by your network > IP address; it looks like 192.168.1.37)'))
+    print('Or type the bulbs\' addresses yourself, separated by spaces.')
+    a = ask('Address', me)
     ips = a.split()
     if len(ips) == 1:
         print('Looking for Kasa devices on %s.x (about 20 seconds)...' % '.'.join(ips[0].split('.')[:3]))
