@@ -1,13 +1,13 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # FanCave lights on an Android tablet (Termux). In Termux:
-#   pkg install -y curl && curl -fsSL https://raw.githubusercontent.com/justright21-ACE/sports-ticker/main/tools/lights/setup-android.sh | bash
+#   yes | pkg upgrade && curl -fsSL https://raw.githubusercontent.com/justright21-ACE/sports-ticker/main/tools/lights/setup-android.sh | bash
 # Run it again any time to update the program (your saved login and bulbs are kept; add --setup to redo them).
 set -e
 RAW=https://raw.githubusercontent.com/justright21-ACE/sports-ticker/main/tools/lights
 D="$HOME/fancave-lights"
 mkdir -p "$D" "$HOME/.termux/boot"
 echo "== Installing what it needs (5-10 minutes the first time)..."
-yes | pkg update -y >/dev/null 2>&1 || true
+yes | pkg upgrade -y -o Dpkg::Options::=--force-confnew >/dev/null 2>&1 || yes | pkg upgrade -y   # everything up to date together (a half-updated Termux breaks curl)
 pkg install -y python clang make libffi openssl curl termux-tools >/dev/null
 pkg install -y python-cryptography >/dev/null 2>&1 || pkg install -y rust >/dev/null
 export AIOHTTP_NO_EXTENSIONS=1 MULTIDICT_NO_EXTENSIONS=1 YARL_NO_EXTENSIONS=1 FROZENLIST_NO_EXTENSIONS=1 PROPCACHE_NO_EXTENSIONS=1
