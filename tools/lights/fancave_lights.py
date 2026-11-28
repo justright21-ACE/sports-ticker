@@ -331,27 +331,37 @@ class Watcher:
 
 # ---------------------------------------------------------------- commands
 async def scan(base_ip, creds=None):
+    """Every Kasa device on that network, asked one address at a time (twice, slowly) so a sleepy bulb isn't missed."""
     from kasa import Discover
     net = ipaddress.ip_network(base_ip + '/24', strict=False)
-    sem, found = asyncio.Semaphore(48), []
+    sem, found = asyncio.Semaphore(16), {}
 
     async def one(ip):
+        if str(ip) in found:
+            return
         async with sem:
             try:
-                d = await Discover.discover_single(str(ip), credentials=creds, discovery_timeout=2)
-                if d is None:
-                    return
-                try:
-                    await d.update()
-                    name = d.alias
-                except Exception:
-                    name = '(name needs your Kasa login)'
-                found.append((str(ip), d.model, name))
+                d = await Discover.discover_single(str(ip), credentials=creds, discovery_timeout=4)
+            except Exception:
+                return
+            if d is None:
+                return
+            name = ''
+            try:
+                await d.update()
+                name = d.alias or ''
+            except Exception as e:
+                msg = str(e).lower()
+                name = '(wrong Kasa email / password?)' if 'auth' in msg or 'credential' in msg or 'login' in msg else '(no name: %s)' % type(e).__name__
+            try:
+                await d.disconnect()
             except Exception:
                 pass
+            found[str(ip)] = (str(ip), str(d.model or '?'), name)
 
-    await asyncio.gather(*(one(ip) for ip in net.hosts()))
-    return sorted(found, key=lambda x: ipaddress.ip_address(x[0]))
+    for _ in range(2):
+        await asyncio.gather(*(one(ip) for ip in net.hosts()))
+    return sorted(found.values(), key=lambda x: ipaddress.ip_address(x[0]))
 
 
 def my_ip():
@@ -387,7 +397,7 @@ async def cmd_setup():
     a = ask('Address', me)
     ips = a.split()
     if len(ips) == 1:
-        print('Looking for Kasa devices on %s.x (about 20 seconds)...' % '.'.join(ips[0].split('.')[:3]))
+        print('Looking for Kasa devices on %s.x (about a minute)...' % '.'.join(ips[0].split('.')[:3]))
         creds = Credentials(cfg['email'], cfg['password']) if cfg['email'] else None
         found = await scan(ips[0], creds)
         if not found:
@@ -395,9 +405,16 @@ async def cmd_setup():
             return
         for i, (ip, model, name) in enumerate(found, 1):
             print('  %d. %-15s %-8s %s' % (i, ip, model, name))
-        bulbs = [f for f in found if str(f[1]).upper().startswith(('KL', 'LB'))]
+        bulbs = [f for f in found if str(f[1]).upper().startswith(('KL', 'LB', 'L5', 'L6', 'L9'))]
+        if not bulbs:
+            print('\nNo color bulbs answered (KL125s would show as KL125). Is every lamp with one in it switched on?')
+            print('Turn them on (the Kasa app should show them online), then run setup again. Nothing was changed.')
+            return
         pick = ask('Which ones flash? Numbers separated by spaces, or Enter for every bulb (%d)' % len(bulbs))
         ips = [found[int(x) - 1][0] for x in pick.split() if x.isdigit() and 0 < int(x) <= len(found)] if pick else [b[0] for b in bulbs]
+        if not ips:
+            print('No bulbs picked. Nothing was changed.')
+            return
     cfg['bulbs'] = ips
     save_cfg(cfg)
     print('\nSaved %d bulb(s): %s. Test flash (Bears colors) now...' % (len(ips), ', '.join(ips)))
