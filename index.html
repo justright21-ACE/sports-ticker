@@ -196,6 +196,19 @@
   .fight .fwrap + .abbr { max-width: 19vw; }
   .narrow .fight .fwrap + .abbr { max-width: 15.5vw; font-size: 2.9vh; }
   .fight .score { color: #f5b800; }
+  /* WWE match card screen */
+  .wwc { padding: 0.5vh 2vw 0; }
+  .wwc.two { -webkit-column-count: 2; column-count: 2; -webkit-column-gap: 2vw; column-gap: 2vw; }
+  .wwm { -webkit-column-break-inside: avoid; break-inside: avoid; background: #111829; border-left: 0.6vh solid #c8102e; border-radius: 0.6vh; padding: 0.9vh 1.2vw 1vh; margin-bottom: 1.1vh; }
+  .wwm.done { border-left-color: #f5c400; }
+  .wwm .wws { font-size: 1.8vh; font-weight: 800; letter-spacing: 0.18vw; color: #f5c400; text-transform: uppercase; }
+  .wwm .wws span { float: right; color: #9BA3B8; letter-spacing: 0.05vw; }
+  .wwm .wwn { margin-top: 0.4vh; font-size: 2.6vh; line-height: 3.2vh; font-weight: 600; color: #e8ecf4; }
+  .wwc.two .wwm .wwn { font-size: 2.2vh; line-height: 2.8vh; }
+  .wwc.big .wwm { padding: 1.4vh 1.4vw 1.5vh; margin-bottom: 1.6vh; } .wwc.big .wwm .wws { font-size: 2.2vh; } .wwc.big .wwm .wwn { font-size: 3.2vh; line-height: 4vh; margin-top: 0.6vh; }
+  .narrow .wwc.big .wwm { padding: 0.9vh 1.2vw 1vh; margin-bottom: 1vh; } .narrow .wwc.big .wwm .wwn { font-size: 2.5vh; line-height: 3.1vh; } .narrow .wwc.big .wwm .wws { font-size: 1.8vh; }
+  .wwm .wwn em { font-style: normal; font-weight: 900; color: #c8102e; margin: 0 0.3vw; }
+  .wwm.done .wwn { color: #8b95ab; } .wwm.done .wwn b { color: #ffffff; } .wwm.done .wwn em { color: #f5c400; }
   /* WWE premium live event card: the event's name on top, the venue under it */
   .showbox { height: 20vh; padding: 2.2vh 1.2vw 0; box-sizing: border-box; overflow: hidden; }
   .showbox .sn { font-size: 3.8vh; font-weight: 800; line-height: 4.6vh; max-height: 9.2vh; overflow: hidden; }
@@ -2240,6 +2253,8 @@ var CONFIG = {
   bowls: true,           // bowl season: every bowl game on the NCAAF scores screens, and a big screen for CFP games, New Year's Six bowls and bowls with a Top 25 team (?bowls=0 off)
   allBowls: true,        // every bowl and CFP game gets a big screen on its game day (?allbowls=0: only the Playoff, New Year's Six and ranked teams)
   smallPo: true,         // FCS and Division II playoffs: their own tab, score pages and crawl stretch while games are on (?smallpo=0)
+  wweCard: true,         // WWE premium live events: a MATCH CARD screen (from Wikipedia) on the COMBAT tab, results as they come in (?wwecard=0)
+  wweCardSec: 25,
   linesEveryMin: 15,     // how often to check for opening lines not captured yet
   rotateSec: 12,         // seconds each screen of cards stays up
   bigEvery: 3,           // while a big game (primetime / CLOSE / UPSET) is live, the big screens come back after this many sports (every screen of a sport counts as one; CR7, the race and MESSI together count as one) (?bigevery=)
@@ -2462,6 +2477,7 @@ function readParams() {
     if (k === 'rotate' && +v > 2) CONFIG.rotateSec = +v;
     if (k === 'allbowls') CONFIG.allBowls = v !== '0';
     if (k === 'smallpo') CONFIG.smallPo = v !== '0';
+    if (k === 'wwecard') CONFIG.wweCard = v !== '0';
     if (k === 'bbmain') CONFIG.bbMain = v !== '0';
     if (k === 'nbaleaders') CONFIG.nbaLeaders = v !== '0';
     if (k === 'bigevery' && +v >= 1) CONFIG.bigEvery = Math.round(+v);
@@ -3572,6 +3588,75 @@ function fromWrestling(ev, idx) {
     evLabel: 'WWE · ' + show + ' · ' + day, evTitle: show, evShort: show, evSub: 'WWE · Premium live event · ' + day
   };
 }
+/* =================== WWE MATCH CARD (Wikipedia) ===================
+   The matches slated for a premium live event, from its Wikipedia page ({{Pro wrestling results table}}:
+   matchN / stipN / timeN). Wikipedia's API allows calls from any page (origin=*). Upcoming matches read "A vs. B";
+   once a match is over the page says "A defeated B" with the time, and the screen shows that.
+   Looked up for events within 2 days; every 10 minutes on the day, every 3 hours before. ?wwecard=0 off. */
+var WIKI_API = 'https://en.wikipedia.org/w/api.php?format=json&origin=*&';
+var wweCards = {};
+function wweCardOf(g) { var c = wweCards[g.id]; return c && c.matches && c.matches.length ? c : null; }
+function wikiClean(t) {
+  t = String(t || '').replace(/<!--[\s\S]*?-->/g, '').replace(/<ref[^>]*\/>/g, '').replace(/<ref[\s\S]*?<\/ref>/g, '');
+  for (var n = 0; n < 4; n++) t = t.replace(/\{\{[^{}]*\}\}/g, '');
+  return t.replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, '$1').replace(/\[\[([^\]]*)\]\]/g, '$1').replace(/'{2,}/g, '').replace(/<[^>]+>/g, '')
+          .replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+}
+function wweParse(wt) {
+  var i = wt.search(/\{\{\s*Pro wrestling results table/i);
+  if (i < 0) return [];
+  var depth = 0, j = i;                                           // the whole template, nested braces and all
+  for (; j < wt.length - 1; j++) { if (wt.substr(j, 2) === '{{') { depth++; j++; } else if (wt.substr(j, 2) === '}}') { depth--; j++; if (!depth) break; } }
+  var body = wt.substring(i, j - 1), P = {}, re = /\n\s*\|\s*(match|stip|time)(\d+)\s*=([\s\S]*?)(?=\n\s*\|\s*[a-z]+\d*\s*=|\s*\}\}\s*$)/gi, m;
+  while ((m = re.exec(body + '\n}}'))) { P[m[1].toLowerCase() + m[2]] = m[3]; }
+  var out = [];
+  for (var k = 1; k <= 20; k++) {
+    if (P['match' + k] === undefined) continue;
+    var txt = wikiClean(P['match' + k]); if (!txt) continue;
+    var st = wikiClean(P['stip' + k]).replace(/\s*\(professional wrestling\)/gi, ''), tm = wikiClean(P['time' + k]);
+    var d = txt.match(/^(.*?)\s+defeated\s+(.*?)(?:\s+(by .*))?$/i);
+    out.push(d ? { win: d[1], lose: d[2], how: d[3] || '', stip: st, time: tm, done: true } : { a: txt, stip: st, time: tm, done: false });
+  }
+  return out;
+}
+function loadWweCards(cb) {
+  var d = state.data.ufc, now = new Date().getTime(), todo = [], i;
+  if (DEMO || !CONFIG.wweCard || !d || !d.games) return cb();
+  for (i = 0; i < d.games.length; i++) {
+    var g = d.games[i], t = parseDate(g.date).getTime(), c = wweCards[g.id];
+    if (!g.wwe || t - now > 2 * 86400000 || now - t > 12 * 3600000) continue;
+    var every = Math.abs(t - now) < 14 * 3600000 || g.live ? 10 * 60000 : 3 * 3600000;
+    if (!c || now - c.at > every) todo.push(g);
+  }
+  runEach(todo.length, function (ix, done) {
+    var g = todo[ix], yr = parseDate(g.date).getFullYear(), c = wweCards[g.id] || {};
+    c.at = now; wweCards[g.id] = c;
+    var fetchPage = function (title) {
+      getJSON(WIKI_API + 'action=parse&prop=wikitext&redirects=1&page=' + encodeURIComponent(title), function (err, data) {
+        var wt = !err && data && data.parse && data.parse.wikitext && data.parse.wikitext['*'];
+        if (wt) { var ms = wweParse(wt); if (ms.length) { c.matches = ms; c.title = title; } }
+        done();
+      });
+    };
+    if (c.title) return fetchPage(c.title);
+    getJSON(WIKI_API + 'action=query&list=search&srlimit=5&srsearch=' + encodeURIComponent(g.show + ' ' + yr + ' WWE'), function (err, data) {
+      var R = (!err && data && data.query && data.query.search) || [], key = String(g.show).toLowerCase().split(/[:\s]/)[0], pick = '';
+      for (var r = 0; r < R.length && !pick; r++) { var tt = R[r].title; if (tt.toLowerCase().indexOf(key) >= 0 && tt.indexOf(String(yr)) >= 0) pick = tt; }
+      if (!pick) return done();
+      fetchPage(pick);
+    });
+  }, cb);
+}
+function wweCardHTML(g) {
+  var c = wweCardOf(g), M = c.matches, h = '', two = M.length > 5;
+  for (var i = 0; i < M.length; i++) {
+    var m = M[i];
+    h += '<div class="wwm' + (m.done ? ' done' : '') + '"><div class="wws">' + esc(m.stip || 'Match') + (m.time ? '<span>' + esc(m.time) + '</span>' : '') + '</div>' +
+         (m.done ? '<div class="wwn"><b>' + esc(m.win) + '</b> <em>def.</em> ' + esc(m.lose) + '</div>'
+                 : '<div class="wwn">' + esc(m.a).replace(/\s+vs\.?\s+/gi, ' <em>vs.</em> ') + '</div>') + '</div>';
+  }
+  return '<div class="wwc' + (two ? ' two' : (M.length <= 4 ? ' big' : '')) + '">' + h + '</div>';
+}
 var KNOWN_AS = { 'canelo alvarez': 'Canelo', 'saul alvarez': 'Canelo', 'saul canelo alvarez': 'Canelo' };   // fighters known by one name
 function lastName(n) {
   var t = String(n || '').replace(/["']/g, '').replace(/^\s+|\s+$/g, ''), w = t.split(/\s+/);
@@ -4325,6 +4410,7 @@ function buildPages() {
           pages.push({ lg: lg, label: groups[e2], games: gg.slice(e3 * CONFIG.cardsPerPage, (e3 + 1) * CONFIG.cardsPerPage),
                        num: e3 + 1, of: np, key: 'ufc:' + e2 + ':' + (e3 + 1) });
         }
+        for (var e4 = 0; e4 < gg.length; e4++) if (gg[e4].wwe && wweCardOf(gg[e4])) pages.push({ lg: lg, wwecard: true, game: gg[e4], hold: CONFIG.wweCardSec, num: 'card', of: 1, games: [], key: 'wwe:' + gg[e4].id });   // the match card
       }
       continue;
     }
@@ -10950,6 +11036,16 @@ function renderPage() {
     $('cards').innerHTML = rankHTML(pg.lg, rk);
     return;
   }
+  if (pg.wwecard) {
+    renderTabs('ufc');
+    var wg0 = pg.game, wc0 = wweCardOf(wg0), wd0 = parseDate(wg0.date), wdone = 0;
+    for (var wi = 0; wi < wc0.matches.length; wi++) if (wc0.matches[wi].done) wdone++;
+    $('heading').innerHTML = '<span class="lg">WWE ' + esc(String(wg0.show).toUpperCase()) + '</span><span class="sub">' +
+      esc((wdone ? wdone + ' of ' + wc0.matches.length + ' matches done' : 'The card · ' + (ymd(wd0) === ymd(new Date()) ? 'Tonight ' : DAYS[wd0.getDay()].charAt(0) + DAYS[wd0.getDay()].substr(1).toLowerCase() + ' ') + timeStr(wd0)) +
+          (wg0.teams.home.name ? ' · ' + wg0.teams.home.name : '')) + '</span>';
+    try { $('cards').innerHTML = wweCardHTML(wg0); } catch (err) { $('cards').innerHTML = ''; }
+    return;
+  }
   if (pg.sm) {
     renderTabs('sm');
     var slive = 0; for (var si = 0; si < pg.games.length; si++) if (pg.games[si].live) slive++;
@@ -11603,7 +11699,7 @@ function refreshAll() {
     // the extras in three waves, everything in a wave at once: the second needs the first (rankings, the season calendar,
     // the close-game lists, the missing odds), injuries need the game details
     runAll([loadTeams, loadNews, loadBreaking, loadNflPower, loadCfpOdds, loadPerf, loadH2h, loadGolf, loadEplTable, loadFighters, loadMajorCfb, loadMajorCbb,
-            loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadSmall], function () {
+            loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadSmall, loadWweCards], function () {
     runAll([loadChampBackfill, loadCrawlFull, loadPtDetails, loadStandings, loadCfpConf], function () {
     loadInjuries(function () {
       soundCheck(); panelPhotoCheck();            // upset / close-game score / Bears TD / your team won; new highlight photo
