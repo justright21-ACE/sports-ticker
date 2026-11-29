@@ -937,6 +937,12 @@
   .ptv.mu .bbtl .tod b { display: inline-block; width: 1.3vh; height: 1.3vh; border-radius: 50%; margin: 0 0.25vh; border: 0.2vh solid rgba(255,255,255,0.45); vertical-align: middle; }
   .ptv.mu .bbtl .tod b.on { background: #f5b800; border-color: #f5b800; }
   .ptv.mu .bbtl .fl { margin-left: 1.2vw; } .ptv.mu .bbtl .fl em { font-style: normal; font-weight: 800; color: #fff; }
+  .bbtl .tod .tl { margin-right: 0.4vw; } .bbtl .tod em { font-style: normal; font-weight: 800; color: #fff; margin-left: 0.4vw; }
+  .ptv.mu .tch { font-size: 2.1vh; line-height: 3.2vh; font-weight: 700; letter-spacing: 0.1vw; color: #a5aec4; margin-top: 0.3vh; white-space: nowrap; }
+  .ptv.mu .tch .tci { display: block; margin: 0; }
+  .ptv.mu .tch em { font-style: normal; font-weight: 900; color: #ffffff; font-size: 2.7vh; margin-left: 0.5vw; }
+  .ptv.mu .tch .tbars .to { width: 1.6vw; height: 0.8vh; }
+  .ptv.mu .tch .tci.off { opacity: 0.45; }
   .ptv.mu .bbtl .bn { margin-left: 0.8vw; background: #f5b800; color: #111; font-weight: 800; padding: 0.1vh 0.6vw; border-radius: 0.5vh; font-size: 1.7vh; }
   .ptv.mu .bbp { position: absolute; left: 0; right: 0; top: 35vh; bottom: 1.5vh; z-index: 2; }
   .ptv.mu .bbl, .ptv.mu .bbc, .ptv.mu .bbr { position: absolute; top: 0; bottom: 0; }
@@ -5831,6 +5837,7 @@ function loadPtDetails(cb) {
         }
         if (data.drives && data.drives.current) det.drive = data.drives.current.description || '';
         det.tos = timeoutPlays(data, g);
+        det.chal = challengePlays(data, g);
         det.roster = rosterOf(data); det.scoring = data.scoringPlays || [];
         det.recent = recentPlays(data);
         var cd = data.drives && data.drives.current;
@@ -6087,7 +6094,7 @@ function bbTeamLine(bb, side, per, live) {
   var tl = bbTimeouts(bb, side, per), d = '';
   for (var i = 0; i < tl.max; i++) d += '<b' + (i < tl.left ? ' class="on"' : '') + '></b>';
   var bn = bbBonus(bb, side, per);
-  return '<div class="bbtl">' + (bb.poss === side && !isHalftime(bb.g || {}) ? '<span class="pos">BALL</span>' : '') + '<span class="tod">' + d + '</span><span class="fl">FOULS <em>' + bb.fouls[side] + '</em></span>' + (bn ? '<span class="bn">' + bn + '</span>' : '') + '</div>';
+  return '<div class="bbtl">' + (bb.poss === side && !isHalftime(bb.g || {}) ? '<span class="pos">BALL</span>' : '') + '<span class="tod"><span class="tl">TIMEOUTS</span>' + d + '<em>' + tl.left + '</em></span><span class="fl">FOULS <em>' + bb.fouls[side] + '</em></span>' + (bn ? '<span class="bn">' + bn + '</span>' : '') + '</div>';
 }
 /* Timeouts from ESPN's own play-by-play: every charged timeout this game, as { per, side }. The
    scoreboard's homeTimeouts / awayTimeouts can lag behind, so the big screen also counts them
@@ -6130,6 +6137,44 @@ function timeoutPlays(data, g) {
     out.push({ per: +((pl.period && pl.period.number) || 0), side: ia ? 'away' : 'home', n: nm ? +nm[1] : 0 });
   }
   return { list: out };
+}
+/* coach's challenges, NFL and college (2026 rules, the same for both): 2 a game, a 3rd for winning either of the first two
+   (most 3). From the play-by-play: "CHI challenged the pass completion ruling, and the play was REVERSED." A challenge still
+   under review counts as used. null = no plays yet (then nothing is shown). */
+function challengePlays(data, g) {
+  var dr = data && data.drives, plays = [], i, j;
+  if (!dr) return null;
+  var lists = (dr.previous || []).concat(dr.current ? [dr.current] : []);
+  for (i = 0; i < lists.length; i++) plays = plays.concat(lists[i].plays || []);
+  if (!plays.length) return null;
+  var names = { away: [], home: [] }, seen = {}, out = { away: { used: 0, won: 0, first2: 0 }, home: { used: 0, won: 0, first2: 0 } };
+  for (var sd in names) {
+    var t = g.teams[sd] || {}, c = [t.abbreviation, t.loc, t.short, t.name, schoolName(t), nickname(t.name)];
+    for (j = 0; j < c.length; j++) if (c[j] && String(c[j]).length > 1) names[sd].push(String(c[j]).toUpperCase());
+  }
+  var has = function (txt, list) {
+    for (var k = 0; k < list.length; k++) { var at = txt.lastIndexOf(list[k]);
+      if (at >= 0 && !/[A-Z0-9]/.test(txt.charAt(at - 1) || '') && !/[A-Z0-9]/.test(txt.charAt(at + list[k].length) || '')) return true; }
+    return false;
+  };
+  for (i = 0; i < plays.length; i++) {
+    var pl = plays[i] || {}, tx = String(pl.text || ''), m = tx.match(/^(.{0,200}?)\bchallenged\b/i);
+    if (!m || /replay official|booth/i.test(m[1].slice(-40))) continue;
+    var key = pl.id || tx;
+    if (seen[key]) continue;
+    seen[key] = 1;
+    var who = ' ' + m[1].slice(-40).toUpperCase().replace(/[.,]/g, ' ') + ' ', ia = has(who, names.away), ih = has(who, names.home);
+    if (ia === ih) continue;                                         // can't tell whose: skip it
+    var o = out[ia ? 'away' : 'home'];
+    o.used++;
+    if (wasReversed(tx) && o.used <= 2) o.first2++;
+  }
+  return out;
+}
+function challengesLeft(det, which) {
+  var c = det && det.chal && det.chal[which];
+  if (!c) return null;
+  return Math.max(0, (c.first2 > 0 ? 3 : 2) - c.used);
 }
 /* timeouts left for one side. ESPN's scoreboard has been sending 0 (or blank) for both college
    teams mid-game, so: the play-by-play count for this half when we have it; otherwise the
@@ -6467,14 +6512,22 @@ function ptHTML(g, kind, lg) {
     var poss = g.live && s.possession && String(s.possession) === String((cp.team || {}).id);
     var rec = recOf(cp, 'total'), split = pre ? recOf(cp, which === 'home' ? 'home' : 'road') : '';
     var subTxt = esc(t.short || nickname(t.name)) + (rec ? ' · ' + esc(rec) : '') + (split ? ' · ' + esc(split) + (which === 'home' ? ' home' : ' away') : '');
-    var tos = timeouts(timeoutsLeft(g, det, s, which));
+    var tLeft = timeoutsLeft(g, det, s, which), tos = timeouts(tLeft), tch = '';
+    if (CONFIG.view === 'matchup' && foot && g.live) {                 // the matchup screen: timeouts and challenges left, as numbers
+      var cLeft = challengesLeft(det, which), qn = quarterOf(g), ckm = String(((g.raw || {}).status || {}).displayClock || '').match(/^(\d+):/);
+      var booth = lg === 'nfl' && (qn > 4 || ((qn === 2 || qn === 4) && ckm && +ckm[1] < 2));   // NFL: no coach's challenges in the last 2 minutes of a half / OT
+      if (tos) tch += '<span class="tci">TIMEOUTS <span class="tbars">' + tos + '</span><em>' + tLeft + '</em></span>';
+      if (cLeft !== null) tch += '<span class="tci' + (booth || tLeft === 0 ? ' off' : '') + '">CHALLENGES <em>' + cLeft + '</em></span>';
+      if (tch) tch = '<div class="tch">' + tch + '</div>';
+      tos = '';
+    }
     var tint = which === 'home' && hc ? ' style="background:' + rgba(hc, 0.2) + '"' : '';
     var rk = apRank(t, lg), rkh = rk ? '<span class="prk">#' + rk + '</span>' : '';
     var wl = fin ? (num(scoreOf(g, which)) > num(scoreOf(g, which === 'home' ? 'away' : 'home')) ? ' win' : (num(scoreOf(g, which)) < num(scoreOf(g, which === 'home' ? 'away' : 'home')) ? ' lose' : '')) : '';
     return '<div class="side ' + which + wl + '"' + tint + '><div class="ptlogo">' + logoHTML(t, lg) + '</div><div class="txt">' +
       '<div class="nm">' + (which === 'home' && poss ? '<span class="ball"><b></b><i></i></span>' : '') + (which === 'away' ? rkh : '') + esc(t.abbreviation) + (which === 'home' ? rkh : '') +
       (which === 'away' && poss ? '<span class="ball"><b></b><i></i></span>' : '') + '</div>' +
-      '<div class="sub">' + (which === 'home' ? (tos ? tos + ' &nbsp; ' : '') + subTxt : subTxt + (tos ? ' &nbsp; ' + tos : '')) + '</div>' +
+      '<div class="sub">' + (which === 'home' ? (tos ? tos + ' &nbsp; ' : '') + subTxt : subTxt + (tos ? ' &nbsp; ' + tos : '')) + '</div>' + tch +
       (inj && inj.side === which ? '<div class="injp">' + INJ_X + 'INJURY' + (inj.name ? ' · ' + esc(String(inj.name).toUpperCase()) : '') + '</div>' :
        poss && foot && CONFIG.redZone && redZoneOf(g, lg) ? '<div class="rzp">RED ZONE</div>' : '') + '</div></div>';
   }
