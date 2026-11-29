@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
-"""FanCave lights: Kasa bulbs flash team colors when your teams score.
+"""FanCave lights: Kasa bulbs flash team colors when your teams score.  (FANCAVE_LIGHTS)
 
 Runs on any always-on Linux box at home, or an Android tablet in Termux. Watches ESPN's
 scoreboards like the ticker does and talks to the bulbs straight over your Wi-Fi,
 so a score shows up in a few seconds. Your Kasa login stays in
 ~/fancave-lights/lights.json on this computer only (readable by you alone).
 
-  python3 fancave_lights.py setup        ask for the Kasa login, find the bulbs, save
-  python3 fancave_lights.py test [team]  flash once (team: bears, usc, wisconsin, eagles,
-                                         bulls, spurs, whitesox, blackhawks, or td)
-  python3 fancave_lights.py find <ip>    list the Kasa devices on that network
-  python3 fancave_lights.py run          watch the games (what the background service runs)
+  python3 fancave_lights.py setup          ask for the Kasa login, find the bulbs, save
+  python3 fancave_lights.py test [what]    one show. what: a team (bears, usc, wisconsin, eagles, bulls,
+                                           spurs, whitesox, blackhawks) or a show (td, win, gw, turnover,
+                                           kick, record), or both: test usc win
+  python3 fancave_lights.py find <ip>      list the Kasa devices on that network
+  python3 fancave_lights.py run            watch the games (what the background service runs)
 
-What flashes (same rules as the ticker's old lights):
-  - your teams' games, every sport, and the NFL's prime-time / special-day games
-  - touchdown: the long show; field goal, safety, two points: a quick blast
-  - hockey goal: a quick blast; baseball: home runs only; basketball: your team winning
-  - only your team's scores in your teams' games ("opponents": true for both sides);
-    both teams in prime-time games neither of your teams is in
-After a show each bulb goes back to exactly how it was (color, white, brightness, off).
+What flashes:
+  - your teams' games, every sport: your team's scores (touchdown: the long show; field goal, safety,
+    two points, hockey goal, home run: a quick blast), your team winning (a victory show), the kickoff,
+    your defense taking the ball away (interception / fumble), and a game-winner in the last seconds
+  - the ticker's big games, either team: NFL prime time / special days, bowls and the CFP, the
+    World Series / NBA Finals / Stanley Cup Final, March Madness, and close or upset finishes
+    (NFL and Top 25 college football within 8 in the 4th, national-TV NBA within 5
+    in the last 5 minutes, a Top 25 team or an NFL favorite losing in the 2nd half)
+  - a record broken or tied (the ticker's record alerts): gold and white
+After a show each bulb goes back to exactly how it was. Updates itself from GitHub every 6 hours.
 """
 import asyncio
 import colorsys
@@ -34,14 +38,18 @@ import urllib.request
 HOME = os.path.expanduser('~/fancave-lights')
 CFG = os.path.join(HOME, 'lights.json')
 ESPN = 'https://site.api.espn.com/apis/site/v2/sports/'
+RAW = 'https://raw.githubusercontent.com/justright21-ACE/sports-ticker/main/tools/lights'
 LEAGUES = {'nfl': 'football/nfl', 'ncaaf': 'football/college-football', 'nba': 'basketball/nba',
-           'mlb': 'baseball/mlb', 'nhl': 'hockey/nhl'}
+           'mlb': 'baseball/mlb', 'nhl': 'hockey/nhl', 'ncaab': 'basketball/mens-college-basketball'}
 DEFAULTS = {
     'email': '', 'password': '',          # your Kasa (TP-Link) login: newer bulbs need it, kept on this computer only
     'bulbs': [],                          # the bulbs' IP addresses
     'teams': {'nfl': ['CHI', 'PHI'], 'ncaaf': ['USC', 'WIS'], 'nba': ['SA', 'CHI'],
               'mlb': ['CHW', 'CWS'], 'nhl': ['CHI']},
     'primetime_nfl': True,                # NFL night games and every non-Sunday game too
+    'big_games': True,                    # the ticker's big games (bowls / CFP, title series, March Madness, close and upset finishes), either team
+    'moments': {'wins': True, 'kickoff': True, 'turnovers': True, 'game_winners': True, 'records': True},
+    'auto_update': True,                  # pick up new versions from GitHub by itself
     'opponents': False,                   # in your teams' games: flash for the other team's scores too
     'delay_sec': 0,                       # TV a bit behind? wait this long before flashing (no spoilers)
     'quick_flashes': 4, 'td_flashes': 10, 'step_sec': 1.2,
@@ -64,10 +72,13 @@ def log(*a):
 
 
 def load_cfg():
-    cfg = dict(DEFAULTS)
+    cfg = json.loads(json.dumps(DEFAULTS))
     try:
         with open(CFG) as f:
-            cfg.update(json.load(f))
+            mine = json.load(f)
+        mom = mine.pop('moments', {})
+        cfg.update(mine)
+        cfg['moments'].update(mom if isinstance(mom, dict) else {})
     except FileNotFoundError:
         pass
     return cfg
@@ -152,6 +163,10 @@ class Bulbs:
         await asyncio.gather(*(one(ip) for ip in self.cfg['bulbs']))
 
     async def show(self, cols, n, label=''):
+        step = float(self.cfg['step_sec'])
+        await self.play([((cols[i % 2] or ''), step) for i in range(max(1, n))], label)
+
+    async def play(self, steps, label=''):
         from kasa import Module
         saved = {}
 
@@ -165,10 +180,8 @@ class Bulbs:
             saved[d.host] = (d.is_on, tuple(L.hsv) if not ct else None, ct, L.brightness)
 
         await self._each(keep)
-        log('show', label, 'x%d' % n, ' / '.join(c or 'normal' for c in cols))
-        step = float(self.cfg['step_sec'])
-        for i in range(max(1, n)):
-            c = cols[i % 2]
+        log('show', label, '(%d changes)' % len(steps))
+        for c, step in steps:
             t0 = time.time()
 
             async def paint(d, c=c):
@@ -225,94 +238,252 @@ def primetime(ev, tzname):
     return t.weekday() != 6 or t.hour >= 18 or t.hour < 11
 
 
+def clock_secs(comp):
+    try:
+        m, _, sec = str(comp['status'].get('displayClock', '')).partition(':')
+        return int(m) * 60 + int(float(sec or 0))
+    except (ValueError, KeyError, TypeError):
+        return -1
+
+
+def rank(c):
+    r = (c.get('curatedRank') or {}).get('current') or 99
+    return r if 0 < r <= 25 else 0
+
+
+def notes(ev, comp):
+    return ' '.join(str(n.get('headline', '')) for n in (comp.get('notes') or []) + (ev.get('notes') or []))
+
+
+def national_tv(comp):
+    for b in comp.get('geoBroadcasts') or []:
+        if ((b.get('market') or {}).get('type') or '').lower() == 'national':
+            return True
+    return False
+
+
+def nfl_fav(comp):
+    """The NFL favorite by the spread: (side, points), e.g. ('home', 7.5)."""
+    try:
+        o = (comp.get('odds') or [{}])[0]
+        det = str(o.get('details', ''))
+        ab, pts = det.split()[0], abs(float(det.split()[-1]))
+        for c in comp['competitors']:
+            if str(c['team'].get('abbreviation', '')).upper() == ab.upper():
+                return c['homeAway'], pts
+    except (ValueError, IndexError, KeyError, TypeError):
+        pass
+    return None, 0
+
+
+def big_game(lg, ev, comp, side, per, live, fin):
+    """The ticker's big screens: NFL prime time, bowls / CFP, title series, March Madness, and close or upset finishes."""
+    nt, a, h = notes(ev, comp), side['away'], side['home']
+    try:
+        sa, sh = int(a.get('score') or 0), int(h.get('score') or 0)
+    except ValueError:
+        return ''
+    season = (ev.get('season') or {}).get('type')
+    if lg == 'nfl' and primetime(ev, CFG_TZ[0]):
+        return 'prime time'
+    if lg == 'ncaaf' and (season == 3 or re_search(r'\bBowl\b|CFP|College Football Playoff|National Championship', nt)):
+        return 'bowl / CFP'
+    if re_search(r'World Series|NBA Finals|Stanley Cup Final', nt):
+        return 'title series'
+    if lg == 'ncaab' and re_search(r"Men's Basketball Championship|NCAA Tournament|First Four", nt):
+        return 'March Madness'
+    if not (live or fin):
+        return ''
+    margin, cs = abs(sa - sh), clock_secs(comp)
+    if lg in ('nfl', 'ncaaf') and per >= 4 and margin <= 8 and (lg == 'nfl' or rank(a) or rank(h)):
+        return 'close'                                              # (college: a Top 25 team in it, so a busy Saturday stays watchable)
+    if lg in ('nba', 'ncaab') and per >= 4 and (per > 4 or 0 <= cs <= 300) and margin <= 5 and (lg != 'nba' or national_tv(comp)):
+        return 'close'
+    if lg == 'ncaaf' and per >= 3 and sa != sh:                     # a Top 25 team losing to a lower-ranked / unranked team
+        lo, wi = (a, h) if sa < sh else (h, a)
+        if rank(lo) and not (rank(wi) and rank(wi) < rank(lo)):
+            return 'upset'
+    if lg == 'nfl' and per >= 3 and sa != sh:
+        fs, pts = nfl_fav(comp)
+        if fs and pts > 2.5 and (sa < sh if fs == 'away' else sh < sa):
+            return 'upset'
+    return ''
+
+
+def re_search(pat, txt):
+    import re
+    return re.search(pat, txt or '', re.I) is not None
+
+
+CFG_TZ = ['America/Chicago']
+SHOWS = {                             # name: what it looks like
+    'td': 'touchdown: the team colors back and forth, 10 changes',
+    'quick': 'field goal / goal / home run: 4 quick changes',
+    'win': 'your team wins: a white strobe, then the team colors 12 times',
+    'gw': 'a game-winner in the last seconds / overtime: a fast white strobe, then the team colors 14 times',
+    'turnover': 'interception / fumble recovery / pick-six: 6 fast changes',
+    'kick': 'kickoff / tip-off / first pitch: a slow pulse, one team then the other',
+    'record': 'a record broken: gold and white, 8 changes',
+}
+
+
+def pattern(kind, cols, cfg, cols2=None):
+    """The show as (color, seconds) steps; '' = the bulb's normal light."""
+    c1, c2, st = cols[0], cols[1], float(cfg['step_sec'])
+    alt = lambda n, sec: [((c1, c2)[i % 2] or '', sec) for i in range(n)]
+    strobe = lambda n, sec: [('ffffff' if i % 2 == 0 else '', sec) for i in range(n)]
+    if kind == 'td':
+        return alt(int(cfg['td_flashes']), st)
+    if kind == 'win':
+        return strobe(4, 0.35) + alt(12, st)
+    if kind == 'gw':
+        return strobe(6, 0.25) + alt(14, st * 0.8)
+    if kind == 'turnover':
+        return alt(6, 0.6)
+    if kind == 'kick':
+        o = cols2 or [c2, c1]
+        return [(c1, 2.0), ('', 1.0), (o[0], 2.0), ('', 1.0), (c1, 2.0), (o[0], 2.0)]
+    if kind == 'record':
+        return [(('ffb400', 'ffffff')[i % 2], 0.8) for i in range(8)]
+    return alt(int(cfg['quick_flashes']), st)
+
+
 class Watcher:
     def __init__(self, cfg, bulbs):
         self.cfg, self.bulbs = cfg, bulbs
-        self.seen, self.last, self.next_at = {}, {}, {}
-        self.queue = asyncio.Queue()
+        self.seen, self.last, self.next_at, self.plays = {}, {}, {}, {}
+        self.queue, self.seq = asyncio.PriorityQueue(), 0
+        CFG_TZ[0] = cfg['timezone']
 
     def mine(self, lg, ab):
         return str(ab).upper() in [x.upper() for x in self.cfg['teams'].get(lg, [])]
 
     def check(self, lg, data, first=False):
-        """One scoreboard: what scored since the last look. Returns True if a watched game is live."""
-        live = False
+        """One scoreboard: what happened since the last look. Returns True if a game it watches is live."""
+        live_any, M = False, self.cfg['moments']
         for ev in data.get('events', []):
             try:
                 comp = ev['competitions'][0]
                 side = {c['homeAway']: c for c in comp['competitors']}
                 a, h = side['away'], side['home']
-                state = comp.get('status', ev.get('status', {}))['type']['state']
-            except (KeyError, IndexError, TypeError):
-                continue
-            ours = [s for s in ('away', 'home') if self.mine(lg, side[s]['team'].get('abbreviation'))]
-            pt = lg == 'nfl' and self.cfg['primetime_nfl'] and primetime(ev, self.cfg['timezone'])
-            if not ours and not pt:
+                stt = comp.get('status') or ev.get('status') or {}
+                state, per = stt['type']['state'], int(stt.get('period') or 0)
+                comp.setdefault('status', stt)
+            except (KeyError, IndexError, TypeError, ValueError):
                 continue
             try:
                 sa, sh = int(a.get('score') or 0), int(h.get('score') or 0)
             except ValueError:
                 continue
-            gid, fin = str(ev.get('id')), state == 'post'
-            if state == 'in':
-                live = True
+            live, fin = state == 'in', state == 'post'
+            ours = [x for x in ('away', 'home') if self.mine(lg, side[x]['team'].get('abbreviation'))]
+            big = big_game(lg, ev, comp, side, per, live, fin) if self.cfg['big_games'] else ''
+            if lg == 'nfl' and not self.cfg['primetime_nfl'] and big == 'prime time':
+                big = ''
+            if not ours and not big:
+                if str(ev.get('id')) in self.seen:                      # keep its score current (it may turn into a close game)
+                    self.seen[str(ev.get('id'))].update({'a': sa, 'h': sh, 'fin': fin, 'state': state})
+                else:
+                    self.seen[str(ev.get('id'))] = {'a': sa, 'h': sh, 'fin': fin, 'state': state, 'per': per}
+                continue
+            gid = str(ev.get('id'))
+            if live:
+                live_any = True
             p = self.seen.get(gid)
-            self.seen[gid] = {'a': sa, 'h': sh, 'fin': fin}
+            self.seen[gid] = {'a': sa, 'h': sh, 'fin': fin, 'state': state, 'per': per}
+            sit = comp.get('situation') or {}
+            lp = sit.get('lastPlay') or {}
+            prev_play = self.plays.get(gid)
+            self.plays[gid] = str(lp.get('id') or lp.get('text') or '')
             if first or p is None:                                    # first look at this game: its score is the starting point
                 continue
+            prio = 0 if ours else 1
             sides = ours if ours and not self.cfg['opponents'] else ['away', 'home']
-            if lg in ('nba', 'ncaab', 'wnba'):                        # basketball: only the winner, when it goes final
-                if fin and not p['fin'] and sa != sh:
-                    w = 'away' if sa > sh else 'home'
-                    if w in sides:
-                        self.add(lg, gid, side[w]['team'], 'win', self.cfg['quick_flashes'])
+            tag = (' (' + big + ')') if big and not ours else ''
+            # kickoff / tip-off
+            if M.get('kickoff') and p['state'] == 'pre' and live and (ours or big in ('prime time', 'bowl / CFP', 'title series')):
+                t1 = side[ours[0]]['team'] if ours else a['team']
+                t2 = (h if (not ours or ours[0] == 'away') else a)['team']
+                self.add(lg, gid + ':kick', t1, 'kickoff' + tag, 'kick', prio, cols2=team_colors(lg, t2))
+            basket = lg in ('nba', 'ncaab', 'wnba')
+            if basket or not (live or fin):
+                self.final(lg, gid, side, sa, sh, fin, p, ours, sides, basket, tag, prio)
                 continue
-            if not (state == 'in' or fin):
-                continue
-            for s, d in (('away', sa - p['a']), ('home', sh - p['h'])):
-                if d <= 0 or s not in sides:
+            # turnovers (football): an interception or fumble recovery, from the last play
+            if lg in ('nfl', 'ncaaf') and M.get('turnovers') and self.plays[gid] and self.plays[gid] != prev_play:
+                txt = (str(lp.get('text', '')) + ' ' + str((lp.get('type') or {}).get('text', ''))).lower()
+                if any(k in txt for k in ('intercept', 'fumble recovery', 'recovered by', 'fumble return', 'pick six', 'pick-six')) and 'no play' not in txt:
+                    took = str((sit.get('possession') or (lp.get('end') or {}).get('team', {}).get('id') or ''))
+                    for x in ('away', 'home'):
+                        if str(side[x]['team'].get('id')) == took and x in sides:
+                            self.add(lg, gid + ':to:' + self.plays[gid], side[x]['team'], 'turnover' + tag, 'turnover', prio, gap=0)
+            # scores
+            for x, d in (('away', sa - p['a']), ('home', sh - p['h'])):
+                if d <= 0 or x not in sides:
                     continue
-                n, what = self.cfg['quick_flashes'], 'goal'
+                kind, what = 'quick', 'goal'
                 if lg in ('nfl', 'ncaaf'):
                     if d < 2:
                         continue                                      # the extra point: part of the touchdown
                     if d >= 6:
-                        n, what = self.cfg['td_flashes'], 'touchdown'
+                        kind, what = 'td', 'touchdown'
                     else:
                         what = 'field goal' if d == 3 else 'two points'
                 elif lg == 'mlb':
-                    lp = (comp.get('situation') or {}).get('lastPlay') or {}
                     txt = str(lp.get('text', '')) + ' ' + str((lp.get('type') or {}).get('text', ''))
                     if not any(k in txt.lower() for k in ('home run', 'homer', 'grand slam')):
                         continue                                      # baseball: home runs only
                     what = 'home run'
-                self.add(lg, gid + ':' + s, side[s]['team'], what, n)
-        return live
+                # a game-winner: takes the lead (or wins it) in the last 10 seconds, overtime, or a walk-off
+                mine_now, theirs_now = (sa, sh) if x == 'away' else (sh, sa)
+                mine_was, theirs_was = (p['a'], p['h']) if x == 'away' else (p['h'], p['a'])
+                late = fin or (per >= 4 and 0 <= clock_secs(comp) <= 10) or (lg in ('nfl', 'ncaaf') and per > 4)
+                if lg == 'mlb':
+                    late = fin and x == 'home'
+                if M.get('game_winners') and late and mine_now > theirs_now and mine_was <= theirs_was:
+                    kind, what = 'gw', 'GAME-WINNING ' + what
+                self.add(lg, gid + ':' + x, side[x]['team'], what + tag, kind, prio)
+            self.final(lg, gid, side, sa, sh, fin, p, ours, sides, basket, tag, prio)   # (after the winning score's own show)
+        return live_any
 
-    def add(self, lg, key, team, what, n):
+    def final(self, lg, gid, side, sa, sh, fin, p, ours, sides, basket, tag, prio):
+        """The final: your team won (every sport): the victory show; big basketball games: the winner."""
+        if not fin or p['fin'] or sa == sh:
+            return
+        w = 'away' if sa > sh else 'home'
+        if ours and w in ours and self.cfg['moments'].get('wins'):
+            self.add(lg, gid + ':win', side[w]['team'], 'WIN', 'win', 0)
+        elif basket and w in sides:
+            self.add(lg, gid + ':win', side[w]['team'], 'win' + tag, 'quick', prio)
+
+    def add(self, lg, key, team, what, kind, prio, cols2=None, gap=75):
         now = time.time()
-        if now - self.last.get(key, 0) < 75:                         # the same team again within a minute: one show
+        if gap and now - self.last.get(key, 0) < gap and kind not in ('gw', 'win'):   # the same team again within a minute: one show
             return
         self.last[key] = now
         label = '%s %s %s' % (lg.upper(), team.get('abbreviation', ''), what)
-        self.queue.put_nowait((now + float(self.cfg['delay_sec']), team_colors(lg, team), int(n), label))
-        log('score:', label)
+        self.seq += 1
+        self.queue.put_nowait((prio, self.seq, now + float(self.cfg['delay_sec']), now, kind, team_colors(lg, team), cols2, label))
+        log('score:' if prio == 0 else 'big game:', label)
 
     async def poll(self):
         first = {lg: True for lg in LEAGUES}
         while True:
             now = time.time()
             for lg, path in LEAGUES.items():
-                if not self.cfg['teams'].get(lg) and not (lg == 'nfl' and self.cfg['primetime_nfl']):
+                mine = bool(self.cfg['teams'].get(lg))
+                if lg == 'ncaab' and not (self.cfg['big_games'] and datetime.date.today().month in (3, 4)):
+                    continue                                          # college basketball: March Madness only
+                if not mine and not self.cfg['big_games'] and not (lg == 'nfl' and self.cfg['primetime_nfl']):
                     continue
                 if now < self.next_at.get(lg, 0):
                     continue
-                url = ESPN + path + '/scoreboard' + ('?groups=80&limit=300' if lg == 'ncaaf' else '?limit=200')
+                q = {'ncaaf': '?groups=80&limit=300', 'ncaab': '?groups=100&limit=300'}.get(lg, '?limit=200')
                 try:
-                    data = await asyncio.to_thread(get_json, url)
+                    data = await asyncio.to_thread(get_json, ESPN + path + '/scoreboard' + q)
                     live = self.check(lg, data, first[lg])
                     first[lg] = False
-                    self.next_at[lg] = now + (8 if live else 90)      # a game of yours on: every 8 seconds
+                    self.next_at[lg] = now + (8 if live else 60)      # a game it's watching is on: every 8 seconds
                 except Exception as e:
                     log('ESPN', lg, 'failed:', type(e).__name__, e)
                     self.next_at[lg] = now + 30
@@ -320,13 +491,98 @@ class Watcher:
 
     async def shows(self):
         while True:
-            at, cols, n, label = await self.queue.get()
+            prio, _, at, made, kind, cols, cols2, label = await self.queue.get()
+            if prio > 0 and time.time() - made > 90:                  # a big-game show that waited too long behind others: skip it
+                log('skipped (too late):', label)
+                continue
             if at > time.time():
                 await asyncio.sleep(at - time.time())
             try:
-                await self.bulbs.show(cols, n, label)
+                await self.bulbs.play(pattern(kind, cols, self.cfg, cols2), label)
             except Exception as e:
                 log('show failed:', type(e).__name__, e)
+
+    async def records(self):
+        """Record alerts, like the ticker's: a record broken or tied in the major sports (ESPN's headlines), gold and white."""
+        path = os.path.join(HOME, 'records-seen.json')
+        try:
+            with open(path) as f:
+                seen = json.load(f)
+            primed = True
+        except Exception:
+            seen, primed = {}, False
+        news = {'nfl': 'football/nfl', 'ncaaf': 'football/college-football', 'nba': 'basketball/nba', 'ncaab': 'basketball/mens-college-basketball',
+                'mlb': 'baseball/mlb', 'nhl': 'hockey/nhl', 'wnba': 'basketball/wnba'}
+        while True:
+            if self.cfg['moments'].get('records'):
+                for lg, pth in news.items():
+                    try:
+                        arts = (await asyncio.to_thread(get_json, ESPN + pth + '/news?limit=30')).get('articles', [])
+                    except Exception:
+                        continue
+                    for art in arts:
+                        r = record_of(art, lg)
+                        if not r or r[0] in seen:
+                            continue
+                        seen[r[0]] = time.time()
+                        if primed and time.time() - r[1] < 4 * 3600:
+                            self.seq += 1
+                            self.queue.put_nowait((1, self.seq, time.time(), time.time(), 'record', ['ffb400', 'ffffff'], None, 'RECORD: ' + r[2]))
+                            log('record:', r[2])
+                cut = time.time() - 5 * 86400
+                seen = {k: v for k, v in seen.items() if v > cut}
+                try:
+                    with open(path, 'w') as f:
+                        json.dump(seen, f)
+                    primed = True
+                except Exception:
+                    pass
+            await asyncio.sleep(600)
+
+    async def updates(self):
+        """Every 6 hours: a newer version of this program on GitHub? Save it and restart into it (the starter brings it back)."""
+        me = os.path.abspath(__file__)
+        while True:
+            await asyncio.sleep(6 * 3600)
+            if not self.cfg.get('auto_update', True):
+                continue
+            try:
+                new = await asyncio.to_thread(lambda: urllib.request.urlopen(RAW + '/fancave_lights.py', timeout=20).read().decode('utf-8'))
+                with open(me) as f:
+                    cur = f.read()
+                if new != cur and 'FANCAVE_LIGHTS' in new:
+                    compile(new, me, 'exec')                           # only a version that runs
+                    with open(me, 'w') as f:
+                        f.write(new)
+                    log('updated to the newest version: restarting')
+                    os._exit(0)
+            except Exception as e:
+                log('update check failed:', type(e).__name__, e)
+
+
+import re as _re
+REC_RE = _re.compile(r"\b(break(s|ing)?|broke|set(s|ting)?|shatter(s|ed|ing)?|smash(es|ed|ing)?|eclips(e|es|ed|ing)|surpass(es|ed|ing)?|pass(es|ed)|top(s|ped)|ti(e|es|ed)|tying|claim(s|ed)?|own(s|ed)?|new)\b[^.;:]{0,70}\brecords?\b|\brecord[- ](breaking|setting|tying)\b|\b(all-time|career) (leader|record)\b|\b(most|fastest|first|youngest|oldest)\b[^.;:]{0,60}\b(ever|in [\w.' -]{0,30}history)\b|\bmakes? history\b", _re.I)
+REC_NOT = _re.compile(r"\?|\b(could|can|would|will|might|may|chas(e|es|ing)|on pace|near(s|ing)?|closing in|close to|eyes|eyeing|within|approach(es|ing)?|threat(en|ens)?|bid|shot at|path to|how|why|watch(ing)?|preview|odds|fantasy|bet(s|ting)?|picks?|predictions?|aims?|sights|looks? to|tries|try|chance|potential|projected|still|ranking|best (\w+ )?records?|worst (\w+ )?records?|record (deal|contract|crowd|attendance|ratings?|viewership|audience|revenue|label|signing|fee|transfer|haul|sales?)|\d+-\d+(-\d+)? record|records? (at|to|is|falls|improves|drops|moves)\b|on the record|off the record)\b", _re.I)
+REC_LG = _re.compile(r"\b(NFL|NBA|MLB|NHL|WNBA|MLS|NCAA|FBS|FCS|AL|NL|American League|National League|Division I|[Cc]ollege [Ff]ootball|[Cc]ollege [Bb]asketball|[Mm]ajor [Ll]eague|Premier League|Champions League|[Ll]eague|Big Ten|SEC|ACC|Big 12|Big East|Pac-12|Mountain West|[Cc]onference|[Ww]orld|Olympic|Super Bowl|World Series|Stanley Cup|NBA Finals|[Pp]ostseason|[Pp]layoffs?|[Bb]owl|[Ee]ver|[Hh]istory)\b")
+REC_SMALL = _re.compile(r"\b(school|program|franchise|team|club|stadium|arena|ballpark)\b", _re.I)
+REC_POSS = _re.compile(r"([A-Z][\w.&-]*(?: [A-Z][\w.&-]*){0,3})'s? (all-time|career|single-season|single-game|season|freshman|rookie|postseason|passing|rushing|receiving|scoring)\b")
+MY_TEAM_IDS = {'nfl': ('3', '21'), 'ncaaf': ('30', '275'), 'nba': ('4', '24'), 'mlb': ('4',), 'nhl': ('4',)}
+
+
+def record_of(art, lg):
+    """(id, published time, headline) for a story about a record just broken or tied, else None."""
+    hd = str(art.get('headline') or '')
+    if not hd or str(art.get('type', '')).lower() in ('media', 'video', 'preview') or not REC_RE.search(hd) or REC_NOT.search(hd):
+        return None
+    mine = any(str(c.get('teamId') or (c.get('team') or {}).get('id') or '') in MY_TEAM_IDS.get(lg, ()) for c in art.get('categories') or [])
+    big = bool(REC_LG.search(hd)) and not REC_SMALL.search(hd) and all(REC_LG.search(m.group(1)) for m in REC_POSS.finditer(hd))
+    if not (big or mine):
+        return None
+    try:
+        pub = datetime.datetime.fromisoformat(str(art.get('published') or art.get('lastModified')).replace('Z', '+00:00')).timestamp()
+    except Exception:
+        return None
+    return (str(art.get('id') or hd), pub, hd)
 
 
 # ---------------------------------------------------------------- commands
@@ -390,6 +646,9 @@ async def cmd_setup():
     pw = getpass.getpass('Kasa app password (typing is hidden; Enter keeps the saved one): ')
     if pw:
         cfg['password'] = pw
+    if '@' not in cfg['email']:
+        print('That email doesn\'t look right. Run setup again.')
+        return
     me = my_ip()
     print('\nTo find the bulbs: this device\'s Wi-Fi address' + (' (found it: press Enter)' if me else
           ' (Samsung: Settings > Connections > Wi-Fi > the gear by your network > IP address; it looks like 192.168.1.37)'))
@@ -422,13 +681,15 @@ async def cmd_setup():
     print('Done. Tip: in your router, reserve these addresses for the bulbs so they never change.')
 
 
-async def cmd_test(arg):
+async def cmd_test(args):
     cfg = load_cfg()
     if not cfg['bulbs']:
         sys.exit('No bulbs saved yet: run  python3 fancave_lights.py setup')
-    key = NICK.get((arg or 'bears').lower(), 'nfl:CHI')
-    n = cfg['td_flashes'] if arg == 'td' else cfg['quick_flashes']
-    await Bulbs(cfg).show(COLORS[key], n, 'TEST ' + (arg or 'bears'))
+    words = [w.lower() for w in args]
+    key = next((NICK[w] for w in words if w in NICK), 'nfl:CHI')
+    kind = next((w for w in words if w in SHOWS), 'quick')
+    other = COLORS['nfl:CHI'] if key != 'nfl:CHI' else COLORS['nfl:PHI']
+    await Bulbs(cfg).play(pattern(kind, COLORS[key], cfg, other), 'TEST %s %s' % (key, kind))
 
 
 async def cmd_run():
@@ -437,8 +698,9 @@ async def cmd_run():
         sys.exit('No bulbs saved yet: run  python3 fancave_lights.py setup')
     log('watching:', ', '.join('%s %s' % (k.upper(), '/'.join(v)) for k, v in cfg['teams'].items() if v),
         '+ NFL prime time' if cfg['primetime_nfl'] else '', '| bulbs:', ', '.join(cfg['bulbs']))
+    log('also:', 'the ticker\'s big games' if cfg['big_games'] else '', '| moments:', ', '.join(k for k, v in cfg['moments'].items() if v))
     w = Watcher(cfg, Bulbs(cfg))
-    await asyncio.gather(w.poll(), w.shows())
+    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates())
 
 
 def main():
@@ -446,7 +708,7 @@ def main():
     if cmd == 'setup':
         asyncio.run(cmd_setup())
     elif cmd == 'test':
-        asyncio.run(cmd_test(sys.argv[2] if len(sys.argv) > 2 else ''))
+        asyncio.run(cmd_test(sys.argv[2:]))
     elif cmd == 'find' and len(sys.argv) > 2:
         for f in asyncio.run(scan(sys.argv[2])):
             print('%-15s %-8s %s' % f)
