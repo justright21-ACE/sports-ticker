@@ -4810,19 +4810,22 @@
   },
   {
    "a": {
-    "name": "Oak Park (Fenwick)",
-    "rec": "10-3"
+    "name": "LaGrange Park (Nazareth Academy)",
+    "rec": "9-5",
+    "score": 42
    },
    "b": {
-    "name": "LaGrange Park (Nazareth Academy)",
-    "rec": "9-5"
+    "name": "Oak Park (Fenwick)",
+    "rec": "10-3",
+    "score": 0
    },
    "cls": "6A",
    "date": "2026-11-28T13:00:00-06:00",
-   "final": false,
-   "finalAt": null,
+   "final": true,
+   "finalAt": "2026-11-28T19:34:23-06:00",
    "id": "fb-2026-27-6A-47",
    "neutral": true,
+   "ot": "",
    "round": "Championship",
    "site": "Normal (Hancock Stadium)",
    "sport": "fb"
@@ -5612,18 +5615,21 @@
   {
    "a": {
     "name": "Chicago (Brother Rice)",
-    "rec": "11-2"
+    "rec": "11-2",
+    "score": 42
    },
    "b": {
     "name": "Arlington Heights (Hersey)",
-    "rec": "13-0"
+    "rec": "13-0",
+    "score": 14
    },
    "cls": "7A",
    "date": "2026-11-28T16:00:00-06:00",
-   "final": false,
-   "finalAt": null,
+   "final": true,
+   "finalAt": "2026-11-28T19:34:23-06:00",
    "id": "fb-2026-27-7A-47",
    "neutral": true,
+   "ot": "",
    "round": "Championship",
    "site": "Normal (Hancock Stadium)",
    "sport": "fb"
@@ -6431,5 +6437,5 @@
   }
  ],
  "source": "IHSA",
- "updated": "2026-11-28T14:28:52-06:00"
+ "updated": "2026-11-28T19:34:23-06:00"
 }
