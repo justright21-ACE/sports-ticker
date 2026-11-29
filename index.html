@@ -942,6 +942,9 @@
   .ptv.mu .tch .tci { display: block; margin: 0; }
   .ptv.mu .tch em { font-style: normal; font-weight: 900; color: #ffffff; font-size: 2.7vh; margin-left: 0.5vw; }
   .ptv.mu .tch .tbars .to { width: 1.6vw; height: 0.8vh; }
+  .ptv.mu .band .side.away.hastch .txt { right: 3vw; } .ptv.mu .band .side.home.hastch .txt { left: 3vw; }   /* clear of the drive row in the middle */
+  .ptv.mu .p2 > .drv { width: 40vw !important; } .ptv.mu .p2 > .drv .dc b { font-size: 3.2vh; }
+  .ptv.mu .p2 > .drv .dc { width: 23%; } .ptv.mu .p2 > .drv .ph + .dc { width: 31%; }
   .ptv.mu .tch .tci.off { opacity: 0.45; }
   .ptv.mu .bbtl .bn { margin-left: 0.8vw; background: #f5b800; color: #111; font-weight: 800; padding: 0.1vh 0.6vw; border-radius: 0.5vh; font-size: 1.7vh; }
   .ptv.mu .bbp { position: absolute; left: 0; right: 0; top: 35vh; bottom: 1.5vh; z-index: 2; }
@@ -6524,7 +6527,7 @@ function ptHTML(g, kind, lg) {
     var tint = which === 'home' && hc ? ' style="background:' + rgba(hc, 0.2) + '"' : '';
     var rk = apRank(t, lg), rkh = rk ? '<span class="prk">#' + rk + '</span>' : '';
     var wl = fin ? (num(scoreOf(g, which)) > num(scoreOf(g, which === 'home' ? 'away' : 'home')) ? ' win' : (num(scoreOf(g, which)) < num(scoreOf(g, which === 'home' ? 'away' : 'home')) ? ' lose' : '')) : '';
-    return '<div class="side ' + which + wl + '"' + tint + '><div class="ptlogo">' + logoHTML(t, lg) + '</div><div class="txt">' +
+    return '<div class="side ' + which + wl + (tch ? ' hastch' : '') + '"' + tint + '><div class="ptlogo">' + logoHTML(t, lg) + '</div><div class="txt">' +
       '<div class="nm">' + (which === 'home' && poss ? '<span class="ball"><b></b><i></i></span>' : '') + (which === 'away' ? rkh : '') + esc(t.abbreviation) + (which === 'home' ? rkh : '') +
       (which === 'away' && poss ? '<span class="ball"><b></b><i></i></span>' : '') + '</div>' +
       '<div class="sub">' + (which === 'home' ? (tos ? tos + ' &nbsp; ' : '') + subTxt : subTxt + (tos ? ' &nbsp; ' + tos : '')) + '</div>' + tch +
