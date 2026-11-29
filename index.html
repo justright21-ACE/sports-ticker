@@ -2382,6 +2382,7 @@ var CONFIG = {
   realHelmets: true,     // real helmet pictures (NFL) / the team logo (college, Washington) in place of the drawn helmets (?helmets=0)        // the touchdown run / package use real cut-out animal photos (img/td/), not the drawings (?tdphotos=0)
   tdRun: true,           // a touchdown in a game with its own big screen, while that screen isn't up: the team's animal (or helmet) runs across and sweeps onto the game (?tdrun=0 off; ?tdtest=CHI to preview one)
   fighterPics: true,     // COMBAT cards: each fighter's photo and country flag (?fighterpics=0 off)
+  muRedZone: '2027-02-15',  // matchup screen: red zone style whenever football is on (NFL + college), until this day (the day after the Super Bowl); a one-day switch in MU_ONCE still wins (?redzone=0 off)
   hockeyLast: true,      // matchup screen: while football is in season, any other game beats a hockey game (?hockeylast=0)
   hs: true,              // Illinois high school (IHSA) playoff games: a screen and a crawl line (data/hs.json, kept up to date by a GitHub job) (?hs=0)
   cr7: true,             // Cristiano Ronaldo's chase to 1,000 career goals: a screen, a crawl line, a jump to it when he scores (?cr7=0)
@@ -2640,6 +2641,7 @@ function readParams() {
     if (k === 'cfpodds') CONFIG.cfpOdds = v !== '0';
     if (k === 'hs') CONFIG.hs = v !== '0';
     if (k === 'hockeylast') CONFIG.hockeyLast = v !== '0';
+    if (k === 'redzone' && v === '0') CONFIG.muRedZone = '';
     if (k === 'fighterpics') CONFIG.fighterPics = v !== '0';
     if (k === 'tdrun') CONFIG.tdRun = v !== '0';
     if (k === 'tdfx') CONFIG.tdFx = v !== '0';
@@ -4680,6 +4682,25 @@ try { gotd = JSON.parse(window.localStorage.getItem(GOTD_KEY)); } catch (e) {}
    { use: 'redzone', lg: 'ncaaf', lgs: ['ncaaf', 'nfl'] } = like the RedZone channel: any game in lgs with a team inside the 20, else the 'best' pick */
 var MU_ONCE = { '2026-11-19': { use: 'gotd', skip: ['SA'] }, '2026-11-20': { use: 'team', team: 'wyo' }, '2026-11-21': { use: 'team', team: ['ariz'], lg: 'ncaaf', then: 'close', hold: 90 }, '2026-11-25': { use: 'team', team: 'sa', lg: 'nba', then: 'best' }, '2026-11-27': { use: 'redzone', lg: 'ncaaf', lgs: ['ncaaf'] } };
 function muOnce() { var o = MU_ONCE[gotdDay()]; return !o ? null : (typeof o === 'string' ? { use: o, skip: [] } : o); }
+/* the season default: red zone style while football is on (live NFL / college); nobody inside the 20: the best live football
+   game (the Bears / USC first), staying on it till a drive gets close; no football on: the usual picks */
+function muRzSeason() { return !!CONFIG.muRedZone && gotdDay() < CONFIG.muRedZone && !footballOff(new Date()) && !CONFIG.muTeam; }
+function muFootballLive() { var A = muAll(); for (var i = 0; i < A.length; i++) if ((A[i].lg === 'nfl' || A[i].lg === 'ncaaf') && A[i].g.live) return true; return false; }
+var muRzBest = '';
+function muBestFootball() {
+  var A = muAll(), best = null, bq = -1e9, keep = null;
+  for (var i = 0; i < A.length; i++) {
+    var x = A[i], g = x.g;
+    if ((x.lg !== 'nfl' && x.lg !== 'ncaaf') || !g.live || muSkipped(g)) continue;
+    if (g.id === muRzBest) keep = x;
+    var q = gotdQuality(g, x.lg) + (g.teams.away.rank && g.teams.away.rank <= 25 ? (26 - g.teams.away.rank) * 1.5 : 0) + (g.teams.home.rank && g.teams.home.rank <= 25 ? (26 - g.teams.home.rank) * 1.5 : 0);
+    if (isMustWatch(g, x.lg)) q += 1000;                              // the Bears / USC first
+    if (q > bq) { bq = q; best = x; }
+  }
+  if (keep && !(best && isMustWatch(best.g, best.lg) && !isMustWatch(keep.g, keep.lg))) best = keep;   // stays on its game (unless the Bears / USC kick off)
+  muRzBest = best ? best.g.id : '';
+  return best;
+}
 function muSkipped(g) { var o = muOnce(), sk = (o && o.skip) || []; for (var i = 0; i < sk.length; i++) if (muIs(g.teams.away, String(sk[i]).toLowerCase()) || muIs(g.teams.home, String(sk[i]).toLowerCase())) return true; return false; }
 var GOTD_FAVS = { ncaab: ['USC', 'WIS'] };                              // + the favorites list (Bulls, Spurs, Hawks, Sox...)
 function gotdDay() { return ymd(new Date(new Date().getTime() - 4 * 3600000)); }
@@ -4810,6 +4831,7 @@ function muPages() {
   var now = new Date().getTime(), i;
   if (new Date().getDay() === 6) muFetch();                           // Saturday: the whole college slate, for the ABC night game
   var once = muOnce();
+  if (!once && muRzSeason() && muFootballLive()) once = { use: 'redzone', lgs: ['nfl', 'ncaaf'], auto: true };   // the season default (football on)
   if (once && once.use === 'close' && !CONFIG.muTeam) {                // a one-night switch: every close college game, in turn (none close: the best game on)
     muFetch();
     var CL = muCloseList(once), co = [];
@@ -4859,7 +4881,7 @@ function muPages() {
       return [muPage(rzIn[0].x, 60)];
     }
     muRz = {};
-    var rb = muBest(null, once.lg || 'ncaaf', true);
+    var rb = once.auto ? muBestFootball() : muBest(null, once.lg || 'ncaaf', true);
     if (rb) return [muPage(rb, 60)];
   }
   if (once && once.use === 'best' && !CONFIG.muTeam) {                 // a one-day switch: the best-rated game in one league (college football...), one after another; when that league is done for the day, the usual picks
