@@ -6419,23 +6419,26 @@
   {
    "a": {
     "name": "Chicago (Mt. Carmel)",
-    "rec": "11-2"
+    "rec": "11-2",
+    "score": 42
    },
    "b": {
     "name": "Winnetka (New Trier)",
-    "rec": "12-1"
+    "rec": "12-1",
+    "score": 7
    },
    "cls": "8A",
    "date": "2026-11-28T19:00:00-06:00",
-   "final": false,
-   "finalAt": null,
+   "final": true,
+   "finalAt": "2026-11-29T03:26:04-06:00",
    "id": "fb-2026-27-8A-47",
    "neutral": true,
+   "ot": "",
    "round": "Championship",
    "site": "Normal (Hancock Stadium)",
    "sport": "fb"
   }
  ],
  "source": "IHSA",
- "updated": "2026-11-28T19:34:23-06:00"
+ "updated": "2026-11-29T03:26:04-06:00"
 }
