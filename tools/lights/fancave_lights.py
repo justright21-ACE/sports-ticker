@@ -17,6 +17,7 @@ What flashes:
   - your teams' games, every sport: your team's scores (touchdown: the long show; field goal, safety,
     two points, hockey goal, home run: a quick blast), your team winning (a victory show), the kickoff,
     your defense taking the ball away (interception / fumble), and a game-winner in the last seconds
+  - a day the Bears / Eagles don't play: every NFL game kicking off at 3 PM or later, either team
   - the ticker's big games, either team: NFL prime time / special days, bowls and the CFP, the
     World Series / NBA Finals / Stanley Cup Final, March Madness, and close or upset finishes
     (NFL and Top 25 college football within 8 in the 4th, national-TV NBA within 5
@@ -47,6 +48,7 @@ DEFAULTS = {
     'teams': {'nfl': ['CHI', 'PHI'], 'ncaaf': ['USC', 'WIS'], 'nba': ['SA', 'CHI'],
               'mlb': ['CHW', 'CWS'], 'nhl': ['CHI']},
     'primetime_nfl': True,                # NFL night games and every non-Sunday game too
+    'nfl_late_window': True,              # a day the Bears / Eagles don't play: every NFL game kicking off at 3 PM or later, either team
     'big_games': True,                    # the ticker's big games (bowls / CFP, title series, March Madness, close and upset finishes), either team
     'moments': {'wins': True, 'kickoff': True, 'turnovers': True, 'game_winners': True, 'records': True},
     'auto_update': True,                  # pick up new versions from GitHub by itself
@@ -361,6 +363,14 @@ class Watcher:
     def check(self, lg, data, first=False):
         """One scoreboard: what happened since the last look. Returns True if a game it watches is live."""
         live_any, M = False, self.cfg['moments']
+        my_days = set()                                               # the days your NFL teams play (this week's games)
+        if lg == 'nfl':
+            for ev in data.get('events', []):
+                try:
+                    if any(self.mine('nfl', c['team'].get('abbreviation')) for c in ev['competitions'][0]['competitors']):
+                        my_days.add(local_time(ev['date'], self.cfg['timezone']).date())
+                except (KeyError, IndexError, TypeError, ValueError):
+                    pass
         for ev in data.get('events', []):
             try:
                 comp = ev['competitions'][0]
@@ -380,6 +390,13 @@ class Watcher:
             big = big_game(lg, ev, comp, side, per, live, fin) if self.cfg['big_games'] else ''
             if lg == 'nfl' and not self.cfg['primetime_nfl'] and big == 'prime time':
                 big = ''
+            if lg == 'nfl' and not big and not ours and self.cfg.get('nfl_late_window'):
+                try:
+                    kt = local_time(ev['date'], self.cfg['timezone'])
+                    if kt.hour >= 15 and kt.date() not in my_days:
+                        big = 'late game'                             # no Bears / Eagles today: the 3 PM games and later count
+                except (KeyError, ValueError, TypeError):
+                    pass
             if not ours and not big:
                 if str(ev.get('id')) in self.seen:                      # keep its score current (it may turn into a close game)
                     self.seen[str(ev.get('id'))].update({'a': sa, 'h': sh, 'fin': fin, 'state': state})
