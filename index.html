@@ -2406,6 +2406,10 @@
   #statsv .stbar > * { margin-right: 1.4vw; } #statsv .stsegs > * { margin-right: 1.4vw; }
   #statsv .stpill { background: #f5b800; color: #0b1020; padding: .4vh .9vw; border-radius: .4vh; font-weight: 900; letter-spacing: .3vw; }
   #statsv .stsegs b { color: #fff; border-bottom: .4vh solid #f5b800; } #statsv .stfol { margin-left: auto; margin-right: 0; color: #7fdcff; }
+  #statsv .stprog { position: absolute; left: 2vw; right: 2vw; top: 22.4vh; height: .6vh; background: #1d2645; border-radius: .3vh; overflow: hidden; }
+  #statsv .stprog b { display: block; height: 100%; background: #f5b800; -webkit-transform-origin: 0 50%; transform-origin: 0 50%; -webkit-animation: stFill linear 1 both; animation: stFill linear 1 both; }
+  @-webkit-keyframes stFill { from { -webkit-transform: scaleX(0); } to { -webkit-transform: scaleX(1); } }
+  @keyframes stFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   #statsv .stmain { position: absolute; left: 2vw; right: 2vw; top: 24vh; bottom: 3vh; overflow: hidden; }
   #statsv .stfit { position: absolute; left: 0; top: 0; -webkit-transform-origin: 0 0; transform-origin: 0 0; }
   #statsv .stk { font-size: 2.1vh; font-weight: 900; letter-spacing: .35vw; color: #f5b800; margin-bottom: 1.2vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -2428,6 +2432,7 @@
   #statsv .stwl { width: 3.8vh; height: 3.8vh; line-height: 3.8vh; border-radius: .6vh; text-align: center; font-weight: 900; font-size: 2.2vh; margin-right: 1vw; background: #5d6888; color: #0b1020; flex: none; }
   #statsv .stwl.w { background: #3ddc84; } #statsv .stwl.l { background: #ff6b6b; }
   #statsv .stmd { color: #9aa6c4; width: 22%; flex: none; }
+  #statsv .stfd { color: #9aa6c4; width: 5.2em; flex: none; font-weight: 700; }
   #statsv .stinj .stk0 { color: #c9d0e0; }
   #statsv .stir { display: flex; align-items: center; font-size: 2.3vh; font-weight: 700; padding: .75vh 0; border-top: .2vh solid #26304f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #statsv .sttag { font-size: 1.5vh; font-weight: 900; letter-spacing: .08vw; padding: .3vh .4vw; border-radius: .35vh; width: 9.5vw; text-align: center; flex: none; white-space: nowrap; overflow: hidden; margin-right: 1vw; }
@@ -5443,12 +5448,13 @@ function statsPanelHTML(kind, pg, s) {
     var fcol = function (sd) {
       var t = s.teams[sd], F = stForm(s, sd), w = 0, l = 0, rows = '';
       for (var j = 0; j < F.length; j++) { if (F[j].res === 'W') w++; else if (F[j].res === 'L') l++;
-        rows += '<div class="stchip"><span class="stwl ' + String(F[j].res).toLowerCase() + '">' + esc(F[j].res) + '</span>' + (F[j].home ? 'vs ' : 'at ') + esc(F[j].opp) + '<em>' + F[j].us + '–' + F[j].them + (F[j].ot ? ' OT' : '') + '</em></div>'; }
+        var fd = new Date(F[j].t);
+        rows += '<div class="stchip"><span class="stwl ' + String(F[j].res).toLowerCase() + '">' + esc(F[j].res) + '</span>' + (isNaN(fd.getTime()) ? '' : '<span class="stfd">' + esc(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][fd.getMonth()] + ' ' + fd.getDate()) + '</span>') + (F[j].home ? 'vs ' : 'at ') + esc(F[j].opp) + '<em>' + F[j].us + '–' + F[j].them + (F[j].ot ? ' OT' : '') + '</em></div>'; }
       return '<div class="stpanel stform"><div class="stt">' + esc(String(wrapCollege(lg) ? (t.loc || t.name) : (t.nick || t.name)).toUpperCase()) + (F.length ? ' · ' + w + '–' + l + ' LAST ' + F.length : '') + '</div>' + (rows || '<div class="stchip">No games yet</div>') + '</div>';
     };
     var Mt = stMeetings(s), mh = '';
     for (i = 0; i < Mt.length; i++) { var md = new Date(Mt[i].t); mh += '<div class="stchip"><span class="stmd">' + esc(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][md.getMonth()] + ' ' + md.getDate() + ', ' + md.getFullYear()) + '</span>' + esc(Mt[i].win || 'Tie') + ' ' + Mt[i].hi + '–' + Mt[i].lo + (Mt[i].ot ? ' (OT)' : '') + '<em>at ' + esc(Mt[i].at) + '</em></div>'; }
-    return '<div class="stk">LAST 5 GAMES</div><div class="sttwo">' + fcol('away') + fcol('home') + '</div><div class="stk stk2">HEAD TO HEAD' + (s.series && s.series.summary ? ' · ' + esc(String(s.series.summary).toUpperCase()) : '') + '</div><div class="stpanel sth2h">' +
+    return '<div class="stk">LAST 5 GAMES \u00b7 MOST RECENT FIRST</div><div class="sttwo">' + fcol('away') + fcol('home') + '</div><div class="stk stk2">HEAD TO HEAD' + (s.series && s.series.summary ? ' · ' + esc(String(s.series.summary).toUpperCase()) : '') + '</div><div class="stpanel sth2h">' +
            (mh || '<div class="stchip">' + (s.series ? esc(s.series.title) + ': first meeting this season' : 'No meetings in the last two seasons') + '</div>') + '</div>';
   }
   if (kind === 'context') {
@@ -5564,6 +5570,11 @@ function statsFit() {                                // grow (or shrink) a panel
   tall(k);
   f.style.webkitTransform = f.style.transform = 'scale(' + k.toFixed(3) + ')';
 }
+function statsProg(list) {                           // a bar under the panel names that fills up until the next panel
+  if (list.length < 2 || CONFIG.statsPanel) return '';
+  var per = CONFIG.statsPanelSec * 1000, done = (new Date().getTime() % per) / 1000, st = 'animation-duration:' + CONFIG.statsPanelSec + 's;animation-delay:-' + done.toFixed(2) + 's;';
+  return '<div class="stprog"><b style="' + st + '-webkit-' + st + '"></b></div>';
+}
 function statsRender() {
   var el = $('statsv');
   if (!el) { el = document.createElement('div'); el.id = 'statsv'; document.body.appendChild(el); }
@@ -5575,7 +5586,7 @@ function statsRender() {
   var body = '';
   if (!s) body = '<div class="stempty">' + (stv.busy || stv.gid !== g.id ? 'Loading the matchup…' : 'No detailed stats for this game') + '</div>';
   else { try { body = statsPanelHTML(list[pi][0], pg, s); } catch (e) { body = '<div class="stempty">Stats are on their way…</div>'; } }
-  el.innerHTML = statsHead(pg, s, ph) + '<div class="stbar"><span class="stpill">MATCHUP STATS</span><span class="stsegs">' + segs + '</span><span class="stfol">&#9679; FOLLOWING MATCHUP</span></div><div class="stmain">' + (/^<div class="stempty"/.test(body) ? body : '<div class="stfit">' + body + '</div>') + '</div>';
+  el.innerHTML = statsHead(pg, s, ph) + '<div class="stbar"><span class="stpill">MATCHUP STATS</span><span class="stsegs">' + segs + '</span><span class="stfol">&#9679; FOLLOWING MATCHUP</span></div>' + statsProg(list) + '<div class="stmain">' + (/^<div class="stempty"/.test(body) ? body : '<div class="stfit">' + body + '</div>') + '</div>';
   statsFit();
 }
 function statsTick() {
