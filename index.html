@@ -2633,7 +2633,7 @@ var CONFIG = {
   windowHours: 24,       // screens show live games and games starting within this many hours...
   resultsHours: 12,      // ...plus results of games that ended within this many hours
   wrapPreview: '',       // THE WIRE WRAP preview: ?wrap=1 (morning or night by the time of day), ?wrap=morning, ?wrap=night
-  wrapLive: false,       // ...on the schedule (Morning Wrap 6-10 AM, Nightcap after the night's last game till 2 AM): not yet
+  wrapLive: true,        // ...on the schedule: Morning Wrap 6-10 AM, Nightcap after the night's last game till 2 AM (on since Nov 29; ?wrap=0 turns it off on one TV)
   idleHideHours: 72,     // a sport with nothing live, nothing starting within this many hours and no result in the last resultsHours: no tab at all (no standings / rankings screens either) (?idlehide=0 off)
   cardsPerPage: 6,       // 2 rows of 3 (bigger cards, easier to read from across the room)
   lookbackDays: 7,       // if a league has no games today, show its most recent results
@@ -2771,7 +2771,7 @@ function readParams() {
     if (k === 'cfpodds') CONFIG.cfpOdds = v !== '0';
     if (k === 'hs') CONFIG.hs = v !== '0';
     if (k === 'idlehide') CONFIG.idleHideHours = +v || 0;
-    if (k === 'wrap') CONFIG.wrapPreview = v === '0' ? '' : (v || '1');
+    if (k === 'wrap') { CONFIG.wrapPreview = v === '0' ? '' : (v || '1'); if (v === '0') CONFIG.wrapLive = false; }
     if (k === 'hsfb') CONFIG.hsFootball = v === '1';
     if (k === 'hockeylast') CONFIG.hockeyLast = v !== '0';
     if (k === 'redzone' && v === '0') CONFIG.muRedZone = '';
