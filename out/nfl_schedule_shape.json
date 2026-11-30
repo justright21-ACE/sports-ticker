@@ -1,0 +1,147 @@
+{
+ "timestamp": "2026-11-30T03:49:12Z",
+ "status": "success",
+ "season": {
+  "year": 2026,
+  "type": 2,
+  "name": "Regular Season",
+  "displayName": "2026",
+  "half": 1
+ },
+ "team": {
+  "id": "5",
+  "abbreviation": "CLE",
+  "location": "Cleveland",
+  "name": "Browns",
+  "displayName": "Cleveland Browns",
+  "clubhouse": "https://www.espn.com/nfl/team/_/name/cle/cleveland-browns",
+  "color": "472a08",
+  "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+  "logoDark": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/cle.png",
+  "recordSummary": "6-4",
+  "seasonSummary": "2026",
+  "standingSummary": "3rd in AFC North",
+  "groups": {
+   "id": "12",
+   "parent": {
+    "id": "8"
+   },
+   "isConference": false
+  }
+ },
+ "events": [
+  {
+   "id": "401872922",
+   "date": "2026-09-13T17:00Z",
+   "name": "Cleveland Browns at Jacksonville Jaguars",
+   "shortName": "CLE @ JAX",
+   "season": {
+    "year": 2026,
+    "displayName": "2026"
+   },
+   "seasonType": {
+    "id": "2",
+    "type": 2,
+    "name": "Regular Season",
+    "abbreviation": "reg"
+   },
+   "week": {
+    "number": 1,
+    "text": "Week 1"
+   },
+   "timeValid": true,
+   "competitions": [
+    {
+     "id": "401872922",
+     "date": "2026-09-13T17:00Z",
+     "attendance": 41156,
+     "type": {
+      "id": "1",
+      "text": "Standard",
+      "abbreviation": "STD",
+      "slug": "standard",
+      "type": "standard"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "boxscoreAvailable": true,
+     "ticketsAvailable": false,
+     "venue": {
+      "fullName": "EverBank Stadium",
+      "address": {
+       "city": "...",
+       "state": "...",
+       "zipCode": "...",
+       "country": "..."
+      }
+     },
+     "competitors": [
+      {
+       "id": "...",
+       "type": "...",
+       "order": "...",
+       "homeAway": "...",
+       "winner": "...",
+       "team": "...",
+       "score": "...",
+       "record": "...",
+       "curatedRank": "..."
+      },
+      "len=2"
+     ],
+     "notes": [],
+     "broadcasts": [
+      {
+       "type": "...",
+       "market": "...",
+       "media": "...",
+       "lang": "...",
+       "region": "...",
+       "partnered": "..."
+      },
+      "len=1"
+     ],
+     "status": {
+      "clock": 0.0,
+      "displayClock": "0:00",
+      "period": 4,
+      "type": {
+       "id": "...",
+       "name": "...",
+       "state": "...",
+       "completed": "...",
+       "description": "...",
+       "detail": "...",
+       "shortDetail": "..."
+      },
+      "isTBDFlex": false
+     }
+    },
+    "len=1"
+   ],
+   "links": [
+    {
+     "language": "en-US",
+     "rel": [
+      "summary",
+      "len=3"
+     ],
+     "href": "https://www.espn.com/nfl/game/_/gameId/401872922/browns-jaguars",
+     "text": "Gamecast",
+     "shortText": "Summary",
+     "isExternal": false,
+     "isPremium": false
+    },
+    "len=14"
+   ]
+  },
+  "len=17"
+ ],
+ "requestedSeason": {
+  "year": 2026,
+  "type": 2,
+  "name": "Regular Season",
+  "displayName": "2026"
+ },
+ "byeWeek": 11
+}

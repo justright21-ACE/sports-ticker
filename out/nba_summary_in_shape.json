@@ -1,0 +1,1193 @@
+{
+ "boxscore": {
+  "teams": [
+   {
+    "team": {
+     "id": "16",
+     "uid": "s:40~l:46~t:16",
+     "slug": "minnesota-timberwolves",
+     "location": "Minnesota",
+     "name": "Timberwolves",
+     "abbreviation": "MIN",
+     "displayName": "Minnesota Timberwolves",
+     "shortDisplayName": "Timberwolves",
+     "color": "266092",
+     "alternateColor": "79bc43",
+     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png"
+    },
+    "statistics": [
+     {
+      "name": "fieldGoalsMade-fieldGoalsAttempted",
+      "displayValue": "31-64",
+      "label": "FG"
+     },
+     "len=25"
+    ],
+    "displayOrder": 1,
+    "homeAway": "away"
+   },
+   "len=2"
+  ],
+  "players": [
+   {
+    "team": {
+     "id": "16",
+     "uid": "s:40~l:46~t:16",
+     "slug": "minnesota-timberwolves",
+     "location": "Minnesota",
+     "name": "Timberwolves",
+     "abbreviation": "MIN",
+     "displayName": "Minnesota Timberwolves",
+     "shortDisplayName": "Timberwolves",
+     "color": "266092",
+     "alternateColor": "79bc43",
+     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png"
+    },
+    "statistics": [
+     {
+      "names": [
+       "...",
+       "len=14"
+      ],
+      "keys": [
+       "...",
+       "len=14"
+      ],
+      "labels": [
+       "...",
+       "len=14"
+      ],
+      "descriptions": [
+       "...",
+       "len=14"
+      ],
+      "athletes": [
+       "...",
+       "len=12"
+      ],
+      "totals": [
+       "...",
+       "len=14"
+      ]
+     },
+     "len=1"
+    ],
+    "displayOrder": 1
+   },
+   "len=2"
+  ]
+ },
+ "format": {
+  "regulation": {
+   "periods": 4,
+   "displayName": "Quarter",
+   "slug": "quarter",
+   "clock": 720.0
+  },
+  "overtime": {
+   "displayName": "Quarter",
+   "slug": "quarter",
+   "clock": 300.0
+  }
+ },
+ "gameInfo": {
+  "venue": {
+   "id": "5310",
+   "guid": "10b47d7b-2f1a-36cb-85d6-432f27d95d5b",
+   "fullName": "Golden 1 Center",
+   "address": {
+    "city": "Sacramento",
+    "state": "CA"
+   },
+   "grass": false,
+   "images": [
+    {
+     "href": "https://a.espncdn.com/i/venues/nba/day/5310.jpg",
+     "width": 2000,
+     "height": 1125,
+     "alt": "",
+     "rel": [
+      "full",
+      "len=2"
+     ]
+    },
+    "len=1"
+   ]
+  },
+  "officials": [
+   {
+    "fullName": "Curtis Blair",
+    "displayName": "Curtis Blair",
+    "position": {
+     "name": "Referee",
+     "displayName": "Referee",
+     "id": "40"
+    },
+    "order": 1
+   },
+   "len=3"
+  ]
+ },
+ "leaders": [
+  {
+   "team": {
+    "id": "23",
+    "uid": "s:40~l:46~t:23",
+    "displayName": "Sacramento Kings",
+    "abbreviation": "SAC",
+    "links": [
+     {
+      "href": "https://www.espn.com/nba/team/_/name/sac/sacramento-kings",
+      "text": "Clubhouse"
+     },
+     "len=2"
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "...",
+       "len=2"
+      ],
+      "lastUpdated": "2024-06-25T21:17Z"
+     },
+     "len=4"
+    ]
+   },
+   "leaders": [
+    {
+     "name": "points",
+     "displayName": "Points",
+     "leaders": [
+      {
+       "displayValue": "...",
+       "value": "...",
+       "athlete": "...",
+       "statistics": "...",
+       "mainStat": "...",
+       "summary": "..."
+      },
+      "len=1"
+     ]
+    },
+    "len=3"
+   ]
+  },
+  "len=2"
+ ],
+ "seasonseries": [
+  {
+   "type": "season",
+   "title": "Regular Season Series",
+   "description": "Regular Season Series",
+   "summary": "",
+   "completed": false,
+   "totalCompetitions": 4,
+   "seriesLabel": "Regular Season",
+   "seriesScore": "0-0",
+   "shortSummary": "Season Matchup",
+   "events": [
+    {
+     "id": "401910060",
+     "uid": "s:40~l:46~e:401910060~c:401910060",
+     "date": "2026-11-30T02:00:00Z",
+     "timeValid": true,
+     "status": "in",
+     "statusType": {
+      "id": "2",
+      "name": "STATUS_IN_PROGRESS",
+      "state": "in",
+      "completed": false,
+      "description": "In Progress",
+      "detail": "2:46 - 3rd Quarter",
+      "shortDetail": "2:46 - 3rd",
+      "statusPrimary": "2:46",
+      "statusSecondary": "3rd"
+     },
+     "neutralSite": false,
+     "broadcasts": [
+      {
+       "type": "...",
+       "market": "...",
+       "media": "...",
+       "lang": "...",
+       "region": "..."
+      },
+      "len=1"
+     ],
+     "competitors": [
+      {
+       "homeAway": "...",
+       "team": "...",
+       "score": "..."
+      },
+      "len=2"
+     ],
+     "links": [
+      {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "..."
+      },
+      "len=2"
+     ]
+    },
+    "len=4"
+   ]
+  },
+  "len=1"
+ ],
+ "injuries": [
+  {
+   "team": {
+    "id": "23",
+    "uid": "s:40~l:46~t:23",
+    "displayName": "Sacramento Kings",
+    "abbreviation": "SAC",
+    "links": [
+     {
+      "href": "https://www.espn.com/nba/team/_/name/sac/sacramento-kings",
+      "text": "Clubhouse"
+     },
+     "len=2"
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "...",
+       "len=2"
+      ],
+      "lastUpdated": "2024-06-25T21:17Z"
+     },
+     "len=4"
+    ]
+   },
+   "injuries": [
+    {
+     "status": "Out",
+     "date": "2026-11-29T19:50Z",
+     "athlete": {
+      "id": "3064440",
+      "uid": "s:40~l:46~a:3064440",
+      "guid": "dba79cae-3f61-b87b-37d9-223f39b4f516",
+      "lastName": "LaVine",
+      "fullName": "Zach LaVine",
+      "displayName": "Zach LaVine",
+      "shortName": "Z. LaVine",
+      "links": [
+       "...",
+       "len=1"
+      ],
+      "headshot": {
+       "href": "...",
+       "alt": "..."
+      },
+      "jersey": "8",
+      "position": {
+       "name": "...",
+       "displayName": "...",
+       "abbreviation": "..."
+      },
+      "collegeAthlete": {
+       "$ref": "..."
+      },
+      "status": {
+       "id": "...",
+       "name": "...",
+       "type": "...",
+       "abbreviation": "..."
+      }
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "...",
+       "abbreviation": "...",
+       "displayDescription": "..."
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Soreness",
+      "side": "Right",
+      "returnDate": "2026-11-30"
+     }
+    },
+    "len=3"
+   ]
+  },
+  "len=2"
+ ],
+ "broadcasts": [
+  {
+   "type": {
+    "id": "4",
+    "shortName": "Streaming",
+    "longName": "Streaming",
+    "slug": "streaming"
+   },
+   "station": "DAZN MIN",
+   "market": {
+    "id": "3",
+    "type": "Away"
+   },
+   "media": {
+    "callLetters": "DAZN MIN",
+    "name": "DAZN MIN",
+    "shortName": "DAZN MIN"
+   },
+   "lang": "en",
+   "region": "us",
+   "isNational": false
+  },
+  "len=1"
+ ],
+ "pickcenter": [
+  {
+   "provider": {
+    "id": "100",
+    "name": "Draft Kings",
+    "priority": 1,
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/betting/Draftkings_Light.svg",
+      "rel": [
+       "...",
+       "len=1"
+      ]
+     },
+     "len=2"
+    ]
+   },
+   "details": "MIN -9.5",
+   "overUnder": 217.5,
+   "spread": 9.5,
+   "overOdds": -115.0,
+   "underOdds": -105.0,
+   "awayTeamOdds": {
+    "favorite": true,
+    "underdog": false,
+    "moneyLine": -396,
+    "spreadOdds": -111.0,
+    "team": {
+     "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/te"
+    },
+    "teamId": "16",
+    "favoriteAtOpen": true
+   },
+   "homeTeamOdds": {
+    "favorite": false,
+    "underdog": true,
+    "moneyLine": 312,
+    "spreadOdds": -108.0,
+    "team": {
+     "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/te"
+    },
+    "teamId": "23",
+    "favoriteAtOpen": false
+   },
+   "links": [
+    {
+     "language": "en-US",
+     "rel": [
+      "home",
+      "len=4"
+     ],
+     "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn",
+     "text": "Home Bet",
+     "shortText": "Home Bet",
+     "isExternal": true,
+     "isPremium": false,
+     "tracking": {
+      "campaign": "betting-integrations",
+      "tags": {
+       "league": "...",
+       "sport": "...",
+       "gameId": "...",
+       "betSide": "...",
+       "betType": "..."
+      }
+     }
+    },
+    "len=7"
+   ],
+   "moneyline": {
+    "displayName": "Moneyline",
+    "shortDisplayName": "ML",
+    "home": {
+     "close": {
+      "odds": "+312",
+      "link": {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "...",
+       "tracking": "..."
+      }
+     },
+     "open": {
+      "odds": "+284"
+     },
+     "live": {
+      "odds": "+2800",
+      "link": {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "...",
+       "tracking": "..."
+      }
+     }
+    },
+    "away": {
+     "close": {
+      "odds": "-396",
+      "link": {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "...",
+       "tracking": "..."
+      }
+     },
+     "open": {
+      "odds": "-356"
+     },
+     "live": {
+      "odds": "-20000",
+      "link": {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "...",
+       "tracking": "..."
+      }
+     }
+    }
+   },
+   "pointSpread": {
+    "displayName": "Spread",
+    "shortDisplayName": "Spread",
+    "home": {
+     "close": {
+      "line": "+9.5",
+      "odds": "-108",
+      "link": {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "...",
+       "tracking": "..."
+      }
+     },
+     "open": {
+      "line": "+7.5",
+      "odds": "-110"
+     },
+     "live": {
+      "line": "+19.5",
+      "odds": "-115",
+      "link": {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "...",
+       "tracking": "..."
+      }
+     }
+    },
+    "away": {
+     "close": {
+      "line": "-9.5",
+      "odds": "-111",
+      "link": {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "...",
+       "tracking": "..."
+      }
+     },
+     "open": {
+      "line": "-7.5",
+      "odds": "-110"
+     },
+     "live": {
+      "line": "-19.5",
+      "odds": "-115",
+      "link": {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "...",
+       "tracking": "..."
+      }
+     }
+    }
+   },
+   "total": {
+    "displayName": "Total",
+    "shortDisplayName": "Total",
+    "over": {
+     "close": {
+      "line": "o217.5",
+      "odds": "-115",
+      "link": {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "...",
+       "tracking": "..."
+      }
+     },
+     "open": {
+      "line": "o220.5",
+      "odds": "-110"
+     },
+     "live": {
+      "line": "o210.5",
+      "odds": "-125",
+      "link": {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "...",
+       "tracking": "..."
+      }
+     }
+    },
+    "under": {
+     "close": {
+      "line": "u217.5",
+      "odds": "-105",
+      "link": {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "...",
+       "tracking": "..."
+      }
+     },
+     "open": {
+      "line": "u220.5",
+      "odds": "-110"
+     },
+     "live": {
+      "line": "u210.5",
+      "odds": "-105",
+      "link": {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "...",
+       "tracking": "..."
+      }
+     }
+    }
+   },
+   "link": {
+    "language": "en-US",
+    "rel": [
+     "odds",
+     "len=3"
+    ],
+    "href": "https://www.espn.com/nba/odds/_/gameId/401910060",
+    "text": "See More Odds and Props",
+    "shortText": "Odds",
+    "isExternal": false,
+    "isPremium": false
+   },
+   "header": {
+    "logo": {
+     "dark": "https://a.espncdn.com/i/espnbet/dark/espn-bet-square-off.svg",
+     "light": "https://a.espncdn.com/i/espnbet/espn-bet-square-off.svg",
+     "exclusivesLogoDark": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg",
+     "exclusivesLogoLight": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg"
+    },
+    "text": "Game Odds"
+   },
+   "footer": {
+    "disclaimer": "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 1-800-MY-RESET, (800) 327-5050 or visit "
+   }
+  },
+  "len=1"
+ ],
+ "odds": [],
+ "againstTheSpread": [
+  {
+   "team": {
+    "id": "16",
+    "uid": "s:40~l:46~t:16",
+    "displayName": "Minnesota Timberwolves",
+    "abbreviation": "MIN",
+    "links": [
+     {
+      "href": "https://www.espn.com/nba/team/_/name/min/minnesota-timberwolves",
+      "text": "Clubhouse"
+     },
+     "len=2"
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "...",
+       "len=2"
+      ],
+      "lastUpdated": "2026-06-22T17:28Z"
+     },
+     "len=4"
+    ]
+   },
+   "records": []
+  },
+  "len=2"
+ ],
+ "news": {
+  "header": "NBA News",
+  "link": {
+   "language": "en",
+   "rel": [
+    "index",
+    "len=3"
+   ],
+   "href": "https://www.espn.com/nba/",
+   "text": "All NBA News",
+   "shortText": "All News",
+   "isExternal": false,
+   "isPremium": false
+  },
+  "articles": [
+   {
+    "id": 50641144,
+    "nowId": "1-50641144",
+    "contentKey": "50641144-1-5-1",
+    "dataSourceIdentifier": "15731ae8b3d9d",
+    "type": "HeadlineNews",
+    "headline": "Spurs' Victor Wembanyama valuing consistency with fourth 40-10-5 game",
+    "description": "Victor Wembanyama on Sunday logged his fourth performance this season with at le",
+    "lastModified": "2026-11-30T03:34:39Z",
+    "published": "2026-11-30T03:34:39Z",
+    "images": [
+     {
+      "dataSourceIdentifier": "86e8e4c1785b2",
+      "id": 50641132,
+      "type": "header",
+      "name": "261129 Happy Wemby - news [600x400]",
+      "credit": "Adam Pantozzi/NBAE via Getty Images",
+      "height": 400,
+      "width": 600,
+      "url": "https://a.espncdn.com/photo/2026/1130/r1753410_600x400_3-2.jpg"
+     },
+     "len=2"
+    ],
+    "categories": [
+     {
+      "id": 409224,
+      "type": "topic",
+      "guid": "52313677-19f8-b106-ec91-d8d17e6087fe",
+      "description": "news",
+      "sportId": 0,
+      "topicId": 781
+     },
+     "len=5"
+    ],
+    "byline": "Michael C. Wright",
+    "links": {
+     "api": {
+      "self": {
+       "href": "..."
+      }
+     },
+     "app": {
+      "sportscenter": {
+       "href": "..."
+      }
+     },
+     "mobile": {
+      "href": "http://m.espn.go.com/nba/story?storyId=50641144"
+     },
+     "web": {
+      "href": "https://www.espn.com/nba/story/_/id/50641144/spurs-victor-wembanyama-consistency"
+     }
+    },
+    "premium": false
+   },
+   "len=6"
+  ]
+ },
+ "videos": [
+  {
+   "id": 50640778,
+   "cerebroId": "6b0cdfb0845861627a047f88",
+   "source": "espn",
+   "headline": "Malik Monk drills 3-point shot vs. Minnesota Timberwolves",
+   "description": "Malik Monk drills 3-point shot vs. Minnesota Timberwolves",
+   "lastModified": "2026-11-30T02:30:17Z",
+   "originalPublishDate": "2026-11-30T02:30:09Z",
+   "duration": 19,
+   "timeRestrictions": {
+    "embargoDate": "2026-11-30T02:30:02Z",
+    "expirationDate": "2027-07-31T04:00:00Z"
+   },
+   "deviceRestrictions": {
+    "devices": [
+     "settop",
+     "len=5"
+    ],
+    "type": "whitelist"
+   },
+   "geoRestrictions": {
+    "countries": [
+     "PR",
+     "len=104"
+    ],
+    "type": "whitelist"
+   },
+   "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1130/9bf740f3-697",
+   "links": {
+    "api": {
+     "artwork": {
+      "href": "https://artwork.api.espn.com/artwork/collections/media/10d255f7-1dbb-40f9-968a-8"
+     },
+     "self": {
+      "href": "https://content.core.api.espn.com/v1/video/clips/50640778"
+     }
+    },
+    "mobile": {
+     "href": "https://watch.auth.api.espn.com/video/auth/brightcove/10d255f7-1dbb-40f9-968a-8e",
+     "alert": {
+      "href": "https://m.espn.com/general/video/videoAlert?vid=50640778"
+     },
+     "progressiveDownload": {
+      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/10d255f7-1dbb-40f9-968a-8e"
+     },
+     "source": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1130/9bf740f3-6971-"
+     },
+     "streaming": {
+      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/10d255f7-1dbb-40f9-968a-8e"
+     }
+    },
+    "source": {
+     "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1130/9bf740f3-6971-",
+     "HD": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1130/9bf740f3-6971-"
+     },
+     "HLS": {
+      "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1130/9bf740f3-6971-43a1-",
+      "9x16": {
+       "href": "..."
+      },
+      "HD": {
+       "href": "..."
+      },
+      "cmaf": {
+       "href": "...",
+       "9x16": "...",
+       "cmb": "..."
+      },
+      "cmb": {
+       "href": "..."
+      },
+      "shield": {
+       "href": "..."
+      }
+     },
+     "flash": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1130/9bf740f3-6971-"
+     },
+     "full": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1130/9bf740f3-6971-"
+     },
+     "mezzanine": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1130/9bf740f3-6971-"
+     }
+    },
+    "sportscenter": {
+     "href": "sportscenter://x-callback-url/showVideo?videoID=50640778&videoDSI=d4ebf80e9a499"
+    },
+    "web": {
+     "href": "https://www.espn.com/video/clip/_/id/50640778/malik-monk-drills-3-point-shot-vs-",
+     "self": {
+      "href": "https://www.espn.com/video/clip/_/id/50640778/malik-monk-drills-3-point-shot-vs-",
+      "dsi": {
+       "href": "..."
+      }
+     }
+    }
+   },
+   "ad": {
+    "bundle": "nba_top_plays",
+    "sport": "nba"
+   },
+   "tracking": {
+    "coverageType": "OnePlay",
+    "leagueName": "NBA",
+    "program": "NBA",
+    "sportName": "basketball",
+    "trackingId": "dm_20261130_NBA_malik_monk_drills_3point_shot_vs_minnesota_timberwolves",
+    "trackingName": "NBA_One-Play (Malik Monk drills 3-point shot vs. Minnesota Timberwolves) 2026/11"
+   }
+  },
+  "len=3"
+ ],
+ "header": {
+  "id": "401910060",
+  "uid": "s:40~l:46~e:401910060",
+  "season": {
+   "year": 2027,
+   "current": true,
+   "type": 2
+  },
+  "timeValid": true,
+  "competitions": [
+   {
+    "id": "401910060",
+    "uid": "s:40~l:46~e:401910060~c:401910060",
+    "date": "2026-11-30T02:00Z",
+    "neutralSite": false,
+    "conferenceCompetition": false,
+    "boxscoreAvailable": true,
+    "commentaryAvailable": false,
+    "liveAvailable": true,
+    "shotChartAvailable": true,
+    "timeoutsAvailable": true,
+    "possessionArrowAvailable": false,
+    "onWatchESPN": false,
+    "recent": true,
+    "wallclockAvailable": true,
+    "boxscoreSource": "full",
+    "playByPlaySource": "full",
+    "competitors": [
+     {
+      "id": "23",
+      "uid": "s:40~l:46~t:23",
+      "order": 0,
+      "homeAway": "home",
+      "team": {
+       "id": "...",
+       "guid": "...",
+       "uid": "...",
+       "location": "...",
+       "name": "...",
+       "abbreviation": "...",
+       "displayName": "...",
+       "color": "...",
+       "alternateColor": "...",
+       "logos": "...",
+       "links": "..."
+      },
+      "score": "62",
+      "linescores": [
+       "...",
+       "len=3"
+      ],
+      "record": [
+       "...",
+       "len=3"
+      ],
+      "timeoutsUsed": 1,
+      "timeoutsRemaining": 2,
+      "fouls": {
+       "teamFouls": "...",
+       "teamFoulsCurrent": "...",
+       "foulsToGive": "...",
+       "bonusState": "..."
+      },
+      "possession": false
+     },
+     "len=2"
+    ],
+    "status": {
+     "displayClock": "2:46",
+     "period": 3,
+     "type": {
+      "id": "2",
+      "name": "STATUS_IN_PROGRESS",
+      "state": "in",
+      "completed": false,
+      "description": "In Progress",
+      "detail": "2:46 - 3rd Quarter",
+      "shortDetail": "2:46 - 3rd",
+      "statusPrimary": "2:46",
+      "statusSecondary": "3rd"
+     },
+     "displayPeriod": "3rd"
+    },
+    "odds": [
+     {
+      "awayTeamOdds": {
+       "favorite": "...",
+       "underdog": "...",
+       "moneyLine": "...",
+       "spreadOdds": "...",
+       "open": "...",
+       "close": "...",
+       "current": "...",
+       "team": "..."
+      },
+      "homeTeamOdds": {
+       "favorite": "...",
+       "underdog": "...",
+       "moneyLine": "...",
+       "spreadOdds": "...",
+       "open": "...",
+       "close": "...",
+       "current": "...",
+       "team": "..."
+      },
+      "close": {
+       "over": "...",
+       "under": "...",
+       "total": "..."
+      },
+      "current": {
+       "over": "...",
+       "under": "...",
+       "total": "..."
+      },
+      "propBets": [
+       "...",
+       "len=25"
+      ]
+     },
+     "len=2"
+    ],
+    "broadcasts": [
+     {
+      "type": {
+       "id": "...",
+       "shortName": "..."
+      },
+      "market": {
+       "id": "...",
+       "type": "..."
+      },
+      "media": {
+       "shortName": "..."
+      },
+      "lang": "en",
+      "region": "us",
+      "isNational": false
+     },
+     "len=1"
+    ],
+    "series": [
+     {
+      "type": "season",
+      "title": "Regular Season Series",
+      "description": "Regular Season Series",
+      "summary": "",
+      "completed": false,
+      "totalCompetitions": 4,
+      "competitors": [
+       "...",
+       "len=2"
+      ],
+      "events": [
+       "...",
+       "len=4"
+      ],
+      "startDate": "2026-11-30T02:00Z"
+     },
+     "len=1"
+    ],
+    "boxscoreMinutes": true
+   },
+   "len=1"
+  ],
+  "links": [
+   {
+    "rel": [
+     "live",
+     "len=3"
+    ],
+    "href": "https://www.espn.com/nba/game?gameId=401910060",
+    "text": "Gamecast",
+    "shortText": "Gamecast",
+    "isExternal": false,
+    "isPremium": false
+   },
+   "len=6"
+  ],
+  "league": {
+   "id": "46",
+   "uid": "s:40~l:46",
+   "name": "National Basketball Association",
+   "abbreviation": "NBA",
+   "shortName": "NBA",
+   "slug": "nba",
+   "isTournament": false,
+   "links": [
+    {
+     "rel": [
+      "index",
+      "len=3"
+     ],
+     "href": "https://www.espn.com/nba/",
+     "text": "Index"
+    },
+    "len=19"
+   ],
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
+     "rel": [
+      "full",
+      "len=2"
+     ]
+    },
+    "len=2"
+   ]
+  }
+ },
+ "plays": [
+  {
+   "id": "4019100604",
+   "sequenceNumber": "4",
+   "type": {
+    "id": "615",
+    "text": "Jumpball"
+   },
+   "text": "Rudy Gobert vs. Domantas Sabonis (De'Andre Hunter gains possession)",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st Quarter"
+   },
+   "clock": {
+    "displayValue": "12:00"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "team": {
+    "id": "23"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3155942"
+     }
+    },
+    "len=3"
+   ],
+   "wallclock": "2026-11-30T02:10:14Z",
+   "shootingPlay": false,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "pointsAttempted": 0,
+   "shortDescription": "Jump Ball"
+  },
+  "len=350"
+ ],
+ "wallclockAvailable": true,
+ "meta": {
+  "gp_topic": "gp-basketball-nba-401910060",
+  "gameSwitcherEnabled": true,
+  "picker_topic": "picker-basketball-nba",
+  "lastUpdatedAt": "2026-11-30T03:47:12Z",
+  "firstPlayWallClock": "2026-11-30T02:10:14Z",
+  "lastPlayWallClock": "2026-11-30T03:47:12Z",
+  "gameState": "in",
+  "syncUrl": "https://client.espncdn.com/fauxcast/stats/46/401910060/en/us/"
+ },
+ "winprobability": [
+  {
+   "homeWinPercentage": 0.25,
+   "tiePercentage": 0.0,
+   "playId": "4019100604"
+  },
+  "len=350"
+ ],
+ "standings": {
+  "fullViewLink": {
+   "text": "Full Standings",
+   "href": "https://www.espn.com/nba/standings"
+  },
+  "header": "2026-27 Standings",
+  "groups": [
+   {
+    "standings": {
+     "entries": [
+      {
+       "team": "...",
+       "link": "...",
+       "id": "...",
+       "uid": "...",
+       "stats": "...",
+       "logo": "..."
+      },
+      "len=5"
+     ]
+    },
+    "header": "2026-27 Northwest Standings",
+    "href": "https://www.espn.com/nba/standings/_/group/11",
+    "conferenceHeader": "Western Conference",
+    "divisionHeader": "Northwest"
+   },
+   "len=2"
+  ],
+  "isSameConference": true
+ }
+}

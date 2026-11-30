@@ -1,0 +1,55 @@
+{
+ "status": "success",
+ "results": {
+  "stats": {
+   "id": "0",
+   "name": "All Splits",
+   "abbreviation": "Total",
+   "categories": [
+    {
+     "name": "general",
+     "displayName": "General",
+     "abbreviation": "gen",
+     "stats": [
+      {
+       "name": "avgRebounds",
+       "displayName": "Rebounds Per Game",
+       "shortDisplayName": "RPG",
+       "description": "The average rebounds per game.",
+       "abbreviation": "REB",
+       "value": 45.157894,
+       "displayValue": "45.2"
+      },
+      "len=9"
+     ]
+    },
+    "len=3"
+   ]
+  }
+ },
+ "season": {
+  "year": 2027,
+  "type": 2,
+  "name": "Regular Season",
+  "displayName": "2026-27"
+ },
+ "requestedSeason": {
+  "year": 2027,
+  "type": 2,
+  "name": "Regular Season",
+  "displayName": "2026-27",
+  "qualifiedPostSeason": false
+ },
+ "team": {
+  "id": "5",
+  "abbreviation": "CLE",
+  "location": "Cleveland",
+  "name": "Cavaliers",
+  "displayName": "Cleveland Cavaliers",
+  "color": "860038",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png",
+  "recordSummary": "9-11",
+  "seasonSummary": "2026-27",
+  "standingSummary": "2nd in Central Division"
+ }
+}

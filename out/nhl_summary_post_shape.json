@@ -1,0 +1,1228 @@
+{
+ "boxscore": {
+  "teams": [
+   {
+    "team": {
+     "id": "30",
+     "uid": "s:70~l:90~t:30",
+     "slug": "minnesota-wild",
+     "location": "Minnesota",
+     "name": "Wild",
+     "abbreviation": "MIN",
+     "displayName": "Minnesota Wild",
+     "shortDisplayName": "Wild",
+     "color": "124734",
+     "alternateColor": "ae122a",
+     "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/min.png"
+    },
+    "statistics": [
+     {
+      "name": "blockedShots",
+      "abbreviation": "BS",
+      "displayValue": "12",
+      "label": "Blocked Shots"
+     },
+     "len=14"
+    ],
+    "displayOrder": 1,
+    "homeAway": "away"
+   },
+   "len=2"
+  ],
+  "players": [
+   {
+    "team": {
+     "id": "30",
+     "uid": "s:70~l:90~t:30",
+     "slug": "minnesota-wild",
+     "location": "Minnesota",
+     "name": "Wild",
+     "abbreviation": "MIN",
+     "displayName": "Minnesota Wild",
+     "shortDisplayName": "Wild",
+     "color": "124734",
+     "alternateColor": "ae122a",
+     "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/min.png"
+    },
+    "statistics": [
+     {
+      "name": "forwards",
+      "keys": [
+       "...",
+       "len=21"
+      ],
+      "labels": [
+       "...",
+       "len=21"
+      ],
+      "descriptions": [
+       "...",
+       "len=21"
+      ],
+      "athletes": [
+       "...",
+       "len=12"
+      ]
+     },
+     "len=4"
+    ],
+    "displayOrder": 1
+   },
+   "len=2"
+  ]
+ },
+ "format": {
+  "regulation": {
+   "periods": 3,
+   "displayName": "Period",
+   "slug": "period",
+   "clock": 1200.0
+  }
+ },
+ "gameInfo": {
+  "venue": {
+   "id": "1847",
+   "fullName": "United Center",
+   "address": {
+    "city": "Chicago",
+    "state": "IL",
+    "country": "USA"
+   },
+   "grass": false,
+   "images": [
+    {
+     "href": "https://a.espncdn.com/i/venues/nhl/day/1847.jpg",
+     "width": 2000,
+     "height": 1125,
+     "alt": "",
+     "rel": [
+      "full",
+      "len=2"
+     ]
+    },
+    "len=1"
+   ]
+  },
+  "attendance": 18867,
+  "officials": [
+   {
+    "fullName": "Wes McCauley",
+    "displayName": "Wes McCauley",
+    "position": {
+     "name": "Referee",
+     "displayName": "Referee",
+     "id": "24"
+    },
+    "order": 0
+   },
+   "len=4"
+  ]
+ },
+ "leaders": [
+  {
+   "team": {
+    "id": "4",
+    "uid": "s:70~l:90~t:4",
+    "displayName": "Chicago Blackhawks",
+    "abbreviation": "CHI",
+    "links": [
+     {
+      "href": "https://www.espn.com/nhl/team/_/name/chi/chicago-blackhawks",
+      "text": "Clubhouse"
+     },
+     "len=2"
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/chi.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nhl/500/chi.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "...",
+       "len=2"
+      ],
+      "lastUpdated": "2024-07-02T15:51Z"
+     },
+     "len=4"
+    ]
+   },
+   "leaders": [
+    {
+     "name": "goals",
+     "displayName": "Goals",
+     "leaders": [
+      {
+       "displayValue": "...",
+       "value": "...",
+       "athlete": "..."
+      },
+      "len=1"
+     ]
+    },
+    "len=3"
+   ]
+  },
+  "len=2"
+ ],
+ "seasonseries": [
+  {
+   "type": "season",
+   "title": "Regular Season Series",
+   "description": "Regular Season Series",
+   "summary": "CHI leads series 1-0",
+   "completed": false,
+   "totalCompetitions": 4,
+   "seriesLabel": "Regular Season",
+   "seriesScore": "1-0",
+   "shortSummary": "CHI leads season",
+   "events": [
+    {
+     "id": "401892823",
+     "uid": "s:70~l:90~e:401892823~c:401892823",
+     "date": "2026-11-29T19:00:00Z",
+     "timeValid": true,
+     "status": "post",
+     "statusType": {
+      "id": "3",
+      "name": "STATUS_FINAL",
+      "state": "post",
+      "completed": true,
+      "description": "Final",
+      "detail": "Final",
+      "shortDetail": "Final"
+     },
+     "neutralSite": false,
+     "competitors": [
+      {
+       "homeAway": "...",
+       "winner": "...",
+       "team": "...",
+       "score": "..."
+      },
+      "len=2"
+     ],
+     "links": [
+      {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "..."
+      },
+      "len=2"
+     ]
+    },
+    "len=4"
+   ]
+  },
+  "len=1"
+ ],
+ "injuries": [
+  {
+   "team": {
+    "id": "4",
+    "uid": "s:70~l:90~t:4",
+    "displayName": "Chicago Blackhawks",
+    "abbreviation": "CHI",
+    "links": [
+     {
+      "href": "https://www.espn.com/nhl/team/_/name/chi/chicago-blackhawks",
+      "text": "Clubhouse"
+     },
+     "len=2"
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/chi.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nhl/500/chi.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "...",
+       "len=2"
+      ],
+      "lastUpdated": "2024-07-02T15:51Z"
+     },
+     "len=4"
+    ]
+   },
+   "injuries": [
+    {
+     "status": "Out",
+     "date": "2026-11-29T17:39Z",
+     "athlete": {
+      "id": "3042056",
+      "uid": "s:70~l:90~a:3042056",
+      "guid": "50755306-4ed0-23c5-0875-94f1777c53bd",
+      "lastName": "Bertuzzi",
+      "fullName": "Tyler Bertuzzi",
+      "displayName": "Tyler Bertuzzi",
+      "shortName": "T. Bertuzzi",
+      "links": [
+       "...",
+       "len=1"
+      ],
+      "headshot": {
+       "href": "...",
+       "alt": "..."
+      },
+      "jersey": "59",
+      "position": {
+       "name": "...",
+       "displayName": "...",
+       "abbreviation": "..."
+      },
+      "status": {
+       "id": "...",
+       "name": "...",
+       "type": "...",
+       "abbreviation": "..."
+      }
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "...",
+       "abbreviation": "...",
+       "displayDescription": "..."
+      },
+      "type": "Illness",
+      "returnDate": "2026-11-30"
+     }
+    },
+    "len=5"
+   ]
+  },
+  "len=2"
+ ],
+ "broadcasts": [],
+ "pickcenter": [
+  {
+   "provider": {
+    "id": "100",
+    "name": "Draft Kings",
+    "priority": 1,
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/betting/Draftkings_Light.svg",
+      "rel": [
+       "...",
+       "len=1"
+      ]
+     },
+     "len=2"
+    ]
+   },
+   "details": "MIN -238",
+   "overUnder": 5.5,
+   "spread": 1.5,
+   "overOdds": -125.0,
+   "underOdds": 105.0,
+   "awayTeamOdds": {
+    "favorite": true,
+    "underdog": false,
+    "moneyLine": -238,
+    "spreadOdds": 110.0,
+    "team": {
+     "$ref": "http://sports.core.api.espn.pvt/v2/sports/hockey/leagues/nhl/seasons/2027/teams/"
+    },
+    "teamId": "30",
+    "favoriteAtOpen": true
+   },
+   "homeTeamOdds": {
+    "favorite": false,
+    "underdog": true,
+    "moneyLine": 195,
+    "spreadOdds": -130.0,
+    "team": {
+     "$ref": "http://sports.core.api.espn.pvt/v2/sports/hockey/leagues/nhl/seasons/2027/teams/"
+    },
+    "teamId": "4",
+    "favoriteAtOpen": false
+   },
+   "links": [
+    {
+     "language": "en-US",
+     "rel": [
+      "home",
+      "len=4"
+     ],
+     "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn",
+     "text": "Home Bet",
+     "shortText": "Home Bet",
+     "isExternal": true,
+     "isPremium": false
+    },
+    "len=7"
+   ],
+   "moneyline": {
+    "displayName": "Moneyline",
+    "shortDisplayName": "ML",
+    "home": {
+     "close": {
+      "odds": "+195"
+     },
+     "open": {
+      "odds": "+195"
+     }
+    },
+    "away": {
+     "close": {
+      "odds": "-238"
+     },
+     "open": {
+      "odds": "-238"
+     }
+    }
+   },
+   "pointSpread": {
+    "displayName": "Spread",
+    "shortDisplayName": "Spread",
+    "home": {
+     "close": {
+      "line": "+1.5",
+      "odds": "-130"
+     },
+     "open": {
+      "line": "+1.5",
+      "odds": "-122"
+     }
+    },
+    "away": {
+     "close": {
+      "line": "-1.5",
+      "odds": "+110"
+     },
+     "open": {
+      "line": "-1.5",
+      "odds": "+102"
+     }
+    }
+   },
+   "total": {
+    "displayName": "Total",
+    "shortDisplayName": "Total",
+    "over": {
+     "close": {
+      "line": "o5.5",
+      "odds": "-125"
+     },
+     "open": {
+      "line": "o6.5",
+      "odds": "+114"
+     }
+    },
+    "under": {
+     "close": {
+      "line": "u5.5",
+      "odds": "+105"
+     },
+     "open": {
+      "line": "u6.5",
+      "odds": "-135"
+     }
+    }
+   },
+   "link": {
+    "text": "See More Odds",
+    "language": "en-US",
+    "rel": [
+     "main",
+     "len=3"
+    ],
+    "href": "https://sportsbook.draftkings.com",
+    "isExternal": true,
+    "isPremium": false
+   },
+   "header": {
+    "logo": {
+     "dark": "https://a.espncdn.com/i/espnbet/dark/espn-bet-square-off.svg",
+     "light": "https://a.espncdn.com/i/espnbet/espn-bet-square-off.svg",
+     "exclusivesLogoDark": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg",
+     "exclusivesLogoLight": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg"
+    },
+    "text": "Game Odds"
+   },
+   "footer": {
+    "disclaimer": "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 1-800-MY-RESET, (800) 327-5050 or visit "
+   }
+  },
+  "len=1"
+ ],
+ "odds": [],
+ "againstTheSpread": [
+  {
+   "team": {
+    "id": "30",
+    "uid": "s:70~l:90~t:30",
+    "displayName": "Minnesota Wild",
+    "abbreviation": "MIN",
+    "links": [
+     {
+      "href": "https://www.espn.com/nhl/team/_/name/min/minnesota-wild",
+      "text": "Clubhouse"
+     },
+     "len=2"
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/min.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nhl/500/min.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "...",
+       "len=2"
+      ],
+      "lastUpdated": "2024-07-02T15:51Z"
+     },
+     "len=4"
+    ]
+   },
+   "records": []
+  },
+  "len=2"
+ ],
+ "news": {
+  "header": "NHL News",
+  "link": {
+   "language": "en",
+   "rel": [
+    "index",
+    "len=3"
+   ],
+   "href": "https://www.espn.com/nhl/",
+   "text": "All NHL News",
+   "shortText": "All News",
+   "isExternal": false,
+   "isPremium": false
+  },
+  "articles": [
+   {
+    "id": 50640211,
+    "nowId": "1-50640211",
+    "contentKey": "50640211-1-293-1",
+    "dataSourceIdentifier": "3377e8bc3e596",
+    "type": "Media",
+    "headline": "Vancouver Canucks vs. Boston Bruins: Game Highlights",
+    "description": "Vancouver Canucks vs. Boston Bruins: Game Highlights",
+    "lastModified": "2026-11-30T01:16:14Z",
+    "published": "2026-11-30T01:16:14Z",
+    "images": [
+     {
+      "name": "Vancouver Canucks vs. Boston Bruins: Game Highlights",
+      "caption": "Vancouver Canucks vs. Boston Bruins: Game Highlights",
+      "alt": "",
+      "height": 324,
+      "width": 576,
+      "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1130/5fc0ac8e-6ae"
+     },
+     "len=1"
+    ],
+    "categories": [
+     {
+      "id": 6578,
+      "type": "team",
+      "uid": "s:70~l:90~t:22",
+      "guid": "64856285-41c1-61e8-4b7f-72a347c8c018",
+      "description": "Vancouver Canucks",
+      "sportId": 90,
+      "teamId": 22,
+      "team": {
+       "id": "...",
+       "description": "...",
+       "abbreviation": "...",
+       "shortDisplayName": "...",
+       "links": "..."
+      }
+     },
+     "len=13"
+    ],
+    "links": {
+     "api": {
+      "artwork": {
+       "href": "..."
+      },
+      "self": {
+       "href": "..."
+      }
+     },
+     "sportscenter": {
+      "href": "sportscenter://x-callback-url/showVideo?videoID=50640211&videoDSI=3377e8bc3e596"
+     },
+     "web": {
+      "href": "https://www.espn.com/video/clip/_/id/50640211/game-highlights",
+      "self": {
+       "href": "...",
+       "dsi": "..."
+      }
+     }
+    },
+    "premium": false
+   },
+   "len=6"
+  ]
+ },
+ "header": {
+  "id": "401892823",
+  "uid": "s:70~l:90~e:401892823",
+  "season": {
+   "year": 2027,
+   "current": true,
+   "type": 2
+  },
+  "timeValid": true,
+  "competitions": [
+   {
+    "id": "401892823",
+    "uid": "s:70~l:90~e:401892823~c:401892823",
+    "date": "2026-11-29T19:00Z",
+    "neutralSite": false,
+    "boxscoreAvailable": true,
+    "commentaryAvailable": false,
+    "liveAvailable": false,
+    "shotChartAvailable": true,
+    "onWatchESPN": false,
+    "recent": true,
+    "wallclockAvailable": true,
+    "boxscoreSource": "full",
+    "playByPlaySource": "full",
+    "competitors": [
+     {
+      "id": "4",
+      "uid": "s:70~l:90~t:4",
+      "order": 0,
+      "homeAway": "home",
+      "winner": true,
+      "team": {
+       "id": "...",
+       "guid": "...",
+       "uid": "...",
+       "location": "...",
+       "name": "...",
+       "nickname": "...",
+       "abbreviation": "...",
+       "displayName": "...",
+       "color": "...",
+       "alternateColor": "...",
+       "logos": "...",
+       "links": "..."
+      },
+      "score": "3",
+      "linescores": [
+       "...",
+       "len=3"
+      ],
+      "record": [
+       "...",
+       "len=2"
+      ],
+      "possession": false
+     },
+     "len=2"
+    ],
+    "status": {
+     "type": {
+      "id": "3",
+      "name": "STATUS_FINAL",
+      "state": "post",
+      "completed": true,
+      "description": "Final",
+      "detail": "Final",
+      "shortDetail": "Final"
+     },
+     "featuredAthletes": [
+      {
+       "name": "...",
+       "displayName": "...",
+       "playerId": "...",
+       "athlete": "...",
+       "team": "..."
+      },
+      "len=5"
+     ]
+    },
+    "broadcasts": [
+     {
+      "type": {
+       "id": "...",
+       "shortName": "..."
+      },
+      "market": {
+       "id": "...",
+       "type": "..."
+      },
+      "media": {
+       "shortName": "..."
+      },
+      "lang": "en",
+      "region": "us",
+      "isNational": true
+     },
+     "len=3"
+    ],
+    "series": [
+     {
+      "type": "season",
+      "title": "Regular Season Series",
+      "description": "Regular Season Series",
+      "summary": "CHI leads series 1-0",
+      "completed": false,
+      "totalCompetitions": 4,
+      "competitors": [
+       "...",
+       "len=2"
+      ],
+      "events": [
+       "...",
+       "len=4"
+      ],
+      "startDate": "2026-11-29T19:00Z"
+     },
+     "len=1"
+    ],
+    "boxscoreMinutes": true
+   },
+   "len=1"
+  ],
+  "links": [
+   {
+    "rel": [
+     "summary",
+     "len=3"
+    ],
+    "href": "https://www.espn.com/nhl/game/_/gameId/401892823/wild-blackhawks",
+    "text": "Gamecast",
+    "shortText": "Gamecast",
+    "isExternal": false,
+    "isPremium": false
+   },
+   "len=6"
+  ],
+  "league": {
+   "id": "90",
+   "uid": "s:70~l:90",
+   "name": "National Hockey League",
+   "abbreviation": "NHL",
+   "shortName": "NHL",
+   "slug": "nhl",
+   "isTournament": false,
+   "links": [
+    {
+     "rel": [
+      "index",
+      "len=3"
+     ],
+     "href": "https://www.espn.com/nhl/",
+     "text": "Index"
+    },
+    "len=19"
+   ],
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png",
+     "rel": [
+      "full",
+      "len=2"
+     ]
+    },
+    "len=2"
+   ]
+  },
+  "standings": [
+   {
+    "team": "Minnesota",
+    "link": "https://www.espn.com/nhl/team/_/name/min/minnesota-wild",
+    "id": "30",
+    "uid": "s:70~l:90~t:30",
+    "stats": [
+     {
+      "name": "otLosses",
+      "displayName": "Overtime Losses",
+      "shortDisplayName": "OTL",
+      "description": "Number of Overtime Losses",
+      "abbreviation": "OTL",
+      "type": "otlosses",
+      "value": 6.0,
+      "displayValue": "6"
+     },
+     "len=4"
+    ],
+    "logo": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nhl/500/min.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "...",
+       "len=2"
+      ],
+      "lastUpdated": "2024-07-02T15:51Z"
+     },
+     "len=2"
+    ]
+   },
+   "len=2"
+  ]
+ },
+ "plays": [
+  {
+   "id": "401892823000000520",
+   "sequenceNumber": "2",
+   "type": {
+    "id": "518",
+    "text": "Period Start",
+    "abbreviation": "period-start"
+   },
+   "text": "Start of 1st Period",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-11-30T03:30Z",
+   "wallclock": "2026-11-29T19:08:49Z",
+   "shootingPlay": true,
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  "len=292"
+ ],
+ "article": {
+  "id": 50637794,
+  "nowId": "1-50637794",
+  "contentKey": "50637794-1-21-1",
+  "dataSourceIdentifier": "ea11b4e83157a",
+  "publishedkey": "nhl401892823",
+  "type": "Recap",
+  "gameId": "401892823",
+  "headline": "Kaiser's late goal lifts the Blackhawks past the Wild 3-2 for a fifth straight w",
+  "description": "\u2014 Wyatt Kaiser scored the winning goal with less than four minutes to play, Teuv",
+  "linkText": "Kaiser's late goal lifts the Blackhawks past the Wild 3-2 for a fifth straight w",
+  "categorized": "2026-11-29T22:00:34Z",
+  "originallyPosted": "2026-11-29T22:00:32Z",
+  "lastModified": "2026-11-29T22:00:33Z",
+  "published": "2026-11-29T22:00:32Z",
+  "section": "NHL",
+  "source": "AP",
+  "images": [
+   {
+    "type": "Media",
+    "name": "Minnesota Wild vs. Chicago Blackhawks: Game Highlights",
+    "caption": "Minnesota Wild vs. Chicago Blackhawks: Game Highlights",
+    "height": 324,
+    "width": 576,
+    "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/5d356a01-dde"
+   },
+   "len=1"
+  ],
+  "video": [
+   {
+    "id": 50637766,
+    "dataSourceIdentifier": "f4338b70ea6e1",
+    "cerebroId": "6b0c9f51845861627a045811",
+    "pccId": "f2bf1060-efec-4a4b-9fa5-647f07bb041f",
+    "source": "espn",
+    "headline": "Minnesota Wild vs. Chicago Blackhawks: Game Highlights",
+    "shortHeadline": "Minnesota Wild vs. Chicago Blackhawks: Game Highlights",
+    "caption": "Minnesota Wild vs. Chicago Blackhawks: Game Highlights",
+    "title": "Minnesota Wild vs. Chicago Blackhawks: Game Highlights",
+    "description": "Minnesota Wild vs. Chicago Blackhawks: Game Highlights",
+    "shortDescription": "Minnesota Wild vs. Chicago Blackhawks: Game Highlights",
+    "lastModified": "2026-11-29T21:55:38Z",
+    "originalPublishDate": "2026-11-29T21:55:30Z",
+    "premium": false,
+    "syndicatable": true,
+    "duration": 79,
+    "videoRatio": "16:9,9:16",
+    "timeRestrictions": {
+     "embargoDate": "2026-11-29T21:55:22Z",
+     "expirationDate": "2027-07-31T04:00:00Z"
+    },
+    "deviceRestrictions": {
+     "devices": [
+      "settop",
+      "len=5"
+     ],
+     "type": "whitelist"
+    },
+    "geoRestrictions": {
+     "countries": [
+      "PR",
+      "len=105"
+     ],
+     "type": "whitelist"
+    },
+    "gameId": 401892823,
+    "plays": [
+     {
+      "id": 401892823000001090
+     },
+     "len=1"
+    ],
+    "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/5d356a01-dde",
+    "images": [
+     {
+      "name": "Poster Image",
+      "caption": "",
+      "alt": "",
+      "credit": "",
+      "height": 324,
+      "width": 576,
+      "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/5d356a01-dde"
+     },
+     "len=1"
+    ],
+    "posterImages": {
+     "default": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/5d356a01-dde",
+      "width": 576,
+      "height": 324
+     },
+     "firstFrame": {
+      "href": "https://cmp-espn.media.dssott.com/opp/img/espn/wsc/2026/1129/5d356a01-ddef-4783-"
+     },
+     "full": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/5d356a01-dde"
+     },
+     "square": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/5d356a01-dde"
+     },
+     "vertical": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/5d356a01-dde"
+     },
+     "verticalFirstFrame": {
+      "href": "https://cmp-espn.media.dssott.com/opp/img/espn/9x16/wsc/2026/1129/5d356a01-ddef-"
+     },
+     "wide": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/5d356a01-dde"
+     }
+    },
+    "links": {
+     "api": {
+      "artwork": {
+       "href": "..."
+      },
+      "self": {
+       "href": "..."
+      }
+     },
+     "mobile": {
+      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/f2bf1060-efec-4a4b-9fa5-64",
+      "alert": {
+       "href": "..."
+      },
+      "progressiveDownload": {
+       "href": "..."
+      },
+      "source": {
+       "href": "..."
+      },
+      "streaming": {
+       "href": "..."
+      }
+     },
+     "source": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1129/5d356a01-ddef-",
+      "HD": {
+       "href": "..."
+      },
+      "HLS": {
+       "href": "...",
+       "9x16": "...",
+       "HD": "...",
+       "cmaf": "...",
+       "cmb": "...",
+       "shield": "..."
+      },
+      "flash": {
+       "href": "..."
+      },
+      "full": {
+       "href": "..."
+      },
+      "mezzanine": {
+       "href": "..."
+      }
+     },
+     "sportscenter": {
+      "href": "sportscenter://x-callback-url/showVideo?videoID=50637766&videoDSI=f4338b70ea6e1"
+     },
+     "web": {
+      "href": "https://www.espn.com/video/clip/_/id/50637766/game-highlights",
+      "self": {
+       "href": "...",
+       "dsi": "..."
+      }
+     }
+    },
+    "categories": [
+     {
+      "id": 112320,
+      "type": "athlete",
+      "uid": "s:70~l:90~a:2562600",
+      "guid": "3d64b5f9-58f6-6d6d-1257-33caf7119789",
+      "description": "Jonas Brodin",
+      "sportId": 90,
+      "athleteId": 2562600,
+      "athlete": {
+       "id": "...",
+       "description": "...",
+       "links": "..."
+      }
+     },
+     "len=14"
+    ],
+    "ad": {
+     "bundle": "sportscenter",
+     "sport": "nhl"
+    },
+    "contributingPartner": "wsc",
+    "contributingSystem": "wsc",
+    "tracking": {
+     "coverageType": "Final Game Highlight",
+     "leagueName": "NHL",
+     "program": "NHL NET",
+     "sportName": "hockey",
+     "trackingId": "dm_20261129_NHL_minnesota_wild_vs_chicago_blackhawks_game_highlights",
+     "trackingName": "NHL_One-Play (Minnesota Wild vs. Chicago Blackhawks: Game Highlights) 2026/11/29"
+    }
+   },
+   "len=1"
+  ],
+  "categories": [
+   {
+    "id": 9580,
+    "type": "league",
+    "uid": "s:70~l:90",
+    "guid": "1a5f0227-a13e-396c-8cea-8961bc288666",
+    "description": "NHL",
+    "sportId": 90,
+    "leagueId": 90,
+    "league": {
+     "id": 90,
+     "description": "NHL",
+     "abbreviation": "NHL",
+     "links": {
+      "mobile": {
+       "leagues": "..."
+      },
+      "web": {
+       "leagues": "..."
+      }
+     }
+    }
+   },
+   "len=4"
+  ],
+  "keywords": [
+   "NHL",
+   "len=4"
+  ],
+  "story": "CHICAGO -- \u2014 Wyatt Kaiser scored the winning goal with less than four minutes to",
+  "allowComments": true,
+  "allowContentReactions": false,
+  "allowSearch": true,
+  "isLiveBlog": false,
+  "links": {
+   "api": {
+    "self": {
+     "href": "https://content.core.api.espn.com/v1/sports/news/50637794"
+    }
+   },
+   "app": {
+    "sportscenter": {
+     "href": "sportscenter://x-callback-url/showStory?uid=50637794"
+    }
+   },
+   "mobile": {
+    "href": "http://m.espn.go.com/nhl/story?storyId=50637794"
+   },
+   "web": {
+    "href": "http://www.espn.com/nhl/recap?gameId=401892823"
+   }
+  },
+  "premium": false
+ },
+ "videos": [
+  {
+   "id": 50635722,
+   "cerebroId": "6b0c7b68d2c45f12af097554",
+   "source": "espn",
+   "headline": "Teuvo Teravainen lights the lamp",
+   "description": "Teuvo Teravainen lights the lamp",
+   "lastModified": "2026-11-29T19:22:24Z",
+   "originalPublishDate": "2026-11-29T19:22:17Z",
+   "duration": 47,
+   "timeRestrictions": {
+    "embargoDate": "2026-11-29T19:22:10Z",
+    "expirationDate": "2027-07-31T04:00:00Z"
+   },
+   "deviceRestrictions": {
+    "devices": [
+     "settop",
+     "len=5"
+    ],
+    "type": "whitelist"
+   },
+   "geoRestrictions": {
+    "countries": [
+     "PR",
+     "len=105"
+    ],
+    "type": "whitelist"
+   },
+   "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/99944b6d-3bd",
+   "links": {
+    "api": {
+     "self": {
+      "href": "https://content.core.api.espn.com/v1/video/clips/50635722"
+     }
+    },
+    "mobile": {
+     "alert": {
+      "href": "https://m.espn.com/general/video/videoAlert?vid=50635722"
+     },
+     "source": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1129/99944b6d-3bd6-"
+     }
+    },
+    "source": {
+     "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1129/99944b6d-3bd6-",
+     "HD": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1129/99944b6d-3bd6-"
+     },
+     "HLS": {
+      "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1129/99944b6d-3bd6-47b1-",
+      "9x16": {
+       "href": "..."
+      },
+      "HD": {
+       "href": "..."
+      },
+      "cmaf": {
+       "href": "...",
+       "9x16": "...",
+       "cmb": "..."
+      },
+      "cmb": {
+       "href": "..."
+      }
+     },
+     "flash": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1129/99944b6d-3bd6-"
+     },
+     "full": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1129/99944b6d-3bd6-"
+     },
+     "mezzanine": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1129/99944b6d-3bd6-"
+     }
+    },
+    "sportscenter": {
+     "href": "sportscenter://x-callback-url/showVideo?videoID=50635722&videoDSI=03e019ef87ff7"
+    },
+    "web": {
+     "href": "https://www.espn.com/video/clip/_/id/50635722/teuvo-teravainen-lights-lamp",
+     "self": {
+      "href": "https://www.espn.com/video/clip/_/id/50635722/teuvo-teravainen-lights-lamp",
+      "dsi": {
+       "href": "..."
+      }
+     }
+    }
+   },
+   "ad": {
+    "bundle": "sportscenter",
+    "sport": "nhl"
+   },
+   "tracking": {
+    "coverageType": "OnePlay",
+    "leagueName": "NHL",
+    "program": "NHL NET",
+    "sportName": "hockey",
+    "trackingId": "dm_20261129_NHL_teuvo_teravainen_lights_the_lamp",
+    "trackingName": "NHL_One-Play (Teuvo Teravainen lights the lamp) 2026/11/29 ESHEET"
+   }
+  },
+  "len=6"
+ ],
+ "wallclockAvailable": true,
+ "onIce": [
+  {
+   "entries": [
+    {
+     "whereabouts": {
+      "id": "1",
+      "description": "In Play",
+      "name": "ROSTER_WHEREABOUTS_IN_PLAY"
+     },
+     "projections": {
+      "$ref": "http://sports.core.api.espn.pvt/v2/sports/hockey/leagues/nhl/events/401892823/co"
+     },
+     "athleteid": "4991"
+    },
+    "len=6"
+   ],
+   "teamId": "4"
+  },
+  "len=2"
+ ],
+ "meta": {
+  "gp_topic": "gp-hockey-nhl-401892823",
+  "gameSwitcherEnabled": true,
+  "picker_topic": "picker-hockey-nhl",
+  "lastUpdatedAt": "2026-11-29T21:37:41Z",
+  "firstPlayWallClock": "2026-11-29T19:08:49Z",
+  "lastPlayWallClock": "2026-11-29T21:37:41Z",
+  "gameState": "post",
+  "syncUrl": "https://client.espncdn.com/fauxcast/stats/90/401892823/en/us/"
+ },
+ "standings": {
+  "fullViewLink": {
+   "text": "Full Standings",
+   "href": "https://www.espn.com/nhl/standings"
+  },
+  "groups": [
+   {
+    "standings": {
+     "entries": [
+      {
+       "team": "...",
+       "link": "...",
+       "id": "...",
+       "uid": "...",
+       "stats": "...",
+       "logo": "..."
+      },
+      "len=8"
+     ]
+    },
+    "header": "2026-27 Central Division Standings",
+    "href": "https://www.espn.com/nhl/standings/_/group/31"
+   },
+   "len=1"
+  ]
+ }
+}

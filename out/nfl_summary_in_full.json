@@ -1,0 +1,7876 @@
+{
+ "boxscore": {
+  "teams": [
+   {
+    "team": {
+     "id": "13",
+     "uid": "s:20~l:28~t:13",
+     "slug": "las-vegas-raiders",
+     "location": "Las Vegas",
+     "name": "Raiders",
+     "abbreviation": "LV",
+     "displayName": "Las Vegas Raiders",
+     "shortDisplayName": "Raiders",
+     "color": "000000",
+     "alternateColor": "a5acaf",
+     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png"
+    },
+    "statistics": [
+     {
+      "name": "firstDowns",
+      "displayValue": "9",
+      "value": 9.0,
+      "label": "1st Downs"
+     },
+     {
+      "name": "firstDownsPassing",
+      "displayValue": "5",
+      "value": 5.0,
+      "label": "Passing 1st downs"
+     },
+     {
+      "name": "firstDownsRushing",
+      "displayValue": "4",
+      "value": 4.0,
+      "label": "Rushing 1st downs"
+     },
+     {
+      "name": "firstDownsPenalty",
+      "displayValue": "0",
+      "value": 0.0,
+      "label": "1st downs from penalties"
+     },
+     {
+      "name": "thirdDownEff",
+      "displayValue": "3-10",
+      "value": 0.3,
+      "label": "3rd down efficiency"
+     },
+     {
+      "name": "fourthDownEff",
+      "displayValue": "0-0",
+      "value": "-",
+      "label": "4th down efficiency"
+     },
+     {
+      "name": "totalOffensivePlays",
+      "displayValue": "40",
+      "value": 40.0,
+      "label": "Total Plays"
+     },
+     {
+      "name": "totalYards",
+      "displayValue": "160",
+      "value": "-",
+      "label": "Total Yards"
+     },
+     {
+      "name": "yardsPerPlay",
+      "displayValue": "4.0",
+      "value": 4,
+      "label": "Yards per Play"
+     },
+     {
+      "name": "totalDrives",
+      "displayValue": "9",
+      "value": 9.0,
+      "label": "Total Drives"
+     },
+     {
+      "name": "netPassingYards",
+      "displayValue": "95",
+      "value": 95.0,
+      "label": "Passing"
+     },
+     {
+      "name": "completionAttempts",
+      "displayValue": "9/11",
+      "value": "-",
+      "label": "Comp/Att"
+     },
+     {
+      "name": "yardsPerPass",
+      "displayValue": "6.3",
+      "value": 6.333333333333333,
+      "label": "Yards per pass"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "0",
+      "value": 0.0,
+      "label": "Interceptions thrown"
+     },
+     {
+      "name": "sacksYardsLost",
+      "displayValue": "4-24",
+      "value": "-",
+      "label": "Sacks-Yards Lost"
+     },
+     {
+      "name": "rushingYards",
+      "displayValue": "65",
+      "value": 65.0,
+      "label": "Rushing"
+     },
+     {
+      "name": "rushingAttempts",
+      "displayValue": "25",
+      "value": 25.0,
+      "label": "Rushing Attempts"
+     },
+     {
+      "name": "yardsPerRushAttempt",
+      "displayValue": "2.6",
+      "value": 2.6,
+      "label": "Yards per rush"
+     },
+     {
+      "name": "redZoneAttempts",
+      "displayValue": "0-0",
+      "value": "-",
+      "label": "Red Zone (Made-Att)"
+     },
+     {
+      "name": "totalPenaltiesYards",
+      "displayValue": "5-40",
+      "value": "-",
+      "label": "Penalties"
+     },
+     {
+      "name": "turnovers",
+      "displayValue": "0",
+      "value": "-",
+      "label": "Turnovers"
+     },
+     {
+      "name": "fumblesLost",
+      "displayValue": "0",
+      "value": 0.0,
+      "label": "Fumbles lost"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "0",
+      "value": 0.0,
+      "label": "Interceptions thrown"
+     },
+     {
+      "name": "defensiveTouchdowns",
+      "displayValue": "0",
+      "value": 0.0,
+      "label": "Defensive / Special Teams TDs"
+     },
+     {
+      "name": "possessionTime",
+      "displayValue": "23:33",
+      "value": 1413,
+      "label": "Possession"
+     }
+    ],
+    "displayOrder": 1,
+    "homeAway": "away"
+   },
+   {
+    "team": {
+     "id": "5",
+     "uid": "s:20~l:28~t:5",
+     "slug": "cleveland-browns",
+     "location": "Cleveland",
+     "name": "Browns",
+     "abbreviation": "CLE",
+     "displayName": "Cleveland Browns",
+     "shortDisplayName": "Browns",
+     "color": "472a08",
+     "alternateColor": "ff3c00",
+     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
+    },
+    "statistics": [
+     {
+      "name": "firstDowns",
+      "displayValue": "17",
+      "value": 17.0,
+      "label": "1st Downs"
+     },
+     {
+      "name": "firstDownsPassing",
+      "displayValue": "11",
+      "value": 11.0,
+      "label": "Passing 1st downs"
+     },
+     {
+      "name": "firstDownsRushing",
+      "displayValue": "4",
+      "value": 4.0,
+      "label": "Rushing 1st downs"
+     },
+     {
+      "name": "firstDownsPenalty",
+      "displayValue": "2",
+      "value": 2.0,
+      "label": "1st downs from penalties"
+     },
+     {
+      "name": "thirdDownEff",
+      "displayValue": "2-9",
+      "value": 0.2222222222,
+      "label": "3rd down efficiency"
+     },
+     {
+      "name": "fourthDownEff",
+      "displayValue": "0-0",
+      "value": "-",
+      "label": "4th down efficiency"
+     },
+     {
+      "name": "totalOffensivePlays",
+      "displayValue": "49",
+      "value": 49.0,
+      "label": "Total Plays"
+     },
+     {
+      "name": "totalYards",
+      "displayValue": "279",
+      "value": "-",
+      "label": "Total Yards"
+     },
+     {
+      "name": "yardsPerPlay",
+      "displayValue": "5.7",
+      "value": 5.693877551,
+      "label": "Yards per Play"
+     },
+     {
+      "name": "totalDrives",
+      "displayValue": "9",
+      "value": 9.0,
+      "label": "Total Drives"
+     },
+     {
+      "name": "netPassingYards",
+      "displayValue": "212",
+      "value": 212.0,
+      "label": "Passing"
+     },
+     {
+      "name": "completionAttempts",
+      "displayValue": "20/29",
+      "value": "-",
+      "label": "Comp/Att"
+     },
+     {
+      "name": "yardsPerPass",
+      "displayValue": "7.1",
+      "value": 7.066666666666666,
+      "label": "Yards per pass"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "0",
+      "value": 0.0,
+      "label": "Interceptions thrown"
+     },
+     {
+      "name": "sacksYardsLost",
+      "displayValue": "1-6",
+      "value": "-",
+      "label": "Sacks-Yards Lost"
+     },
+     {
+      "name": "rushingYards",
+      "displayValue": "67",
+      "value": 67.0,
+      "label": "Rushing"
+     },
+     {
+      "name": "rushingAttempts",
+      "displayValue": "19",
+      "value": 19.0,
+      "label": "Rushing Attempts"
+     },
+     {
+      "name": "yardsPerRushAttempt",
+      "displayValue": "3.5",
+      "value": 3.526,
+      "label": "Yards per rush"
+     },
+     {
+      "name": "redZoneAttempts",
+      "displayValue": "1-2",
+      "value": 0.5,
+      "label": "Red Zone (Made-Att)"
+     },
+     {
+      "name": "totalPenaltiesYards",
+      "displayValue": "7-45",
+      "value": "-",
+      "label": "Penalties"
+     },
+     {
+      "name": "turnovers",
+      "displayValue": "1",
+      "value": "-",
+      "label": "Turnovers"
+     },
+     {
+      "name": "fumblesLost",
+      "displayValue": "1",
+      "value": 1.0,
+      "label": "Fumbles lost"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "0",
+      "value": 0.0,
+      "label": "Interceptions thrown"
+     },
+     {
+      "name": "defensiveTouchdowns",
+      "displayValue": "0",
+      "value": 0.0,
+      "label": "Defensive / Special Teams TDs"
+     },
+     {
+      "name": "possessionTime",
+      "displayValue": "24:53",
+      "value": 1493,
+      "label": "Possession"
+     }
+    ],
+    "displayOrder": 2,
+    "homeAway": "home"
+   }
+  ],
+  "players": [
+   {
+    "team": {
+     "id": "13",
+     "uid": "s:20~l:28~t:13",
+     "slug": "las-vegas-raiders",
+     "location": "Las Vegas",
+     "name": "Raiders",
+     "abbreviation": "LV",
+     "displayName": "Las Vegas Raiders",
+     "shortDisplayName": "Raiders",
+     "color": "000000",
+     "alternateColor": "a5acaf",
+     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png"
+    },
+    "statistics": [
+     {
+      "name": "passing",
+      "keys": [
+       "completions/passingAttempts",
+       "passingYards",
+       "yardsPerPassAttempt",
+       "passingTouchdowns",
+       "interceptions",
+       "sacks-sackYardsLost",
+       "adjQBR",
+       "QBRating"
+      ],
+      "text": "Las Vegas Passing",
+      "labels": [
+       "C/ATT",
+       "YDS",
+       "AVG",
+       "TD",
+       "INT",
+       "SACKS",
+       "RTG"
+      ],
+      "descriptions": [
+       "Completions/Attempts",
+       "Yards",
+       "Yards Per Pass Attempt",
+       "Touchdowns",
+       "Interceptions",
+       "Sacks",
+       "Passer Rating"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4837248",
+         "uid": "s:20~l:28~a:4837248",
+         "guid": "2d69f2b3-fc07-332b-bd84-8793a3a1b74a",
+         "firstName": "Fernando",
+         "lastName": "Mendoza",
+         "displayName": "Fernando Mendoza",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4837248/fernando-mendoza",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4837248.png",
+          "alt": "Fernando Mendoza"
+         },
+         "jersey": "15"
+        },
+        "stats": [
+         "9/11",
+         "119",
+         "10.8",
+         "1",
+         "0",
+         "4-24",
+         "142.0"
+        ]
+       }
+      ],
+      "totals": [
+       "9/11",
+       "95",
+       "10.8",
+       "1",
+       "0",
+       "4-24",
+       "142.0"
+      ]
+     },
+     {
+      "name": "rushing",
+      "keys": [
+       "rushingAttempts",
+       "rushingYards",
+       "yardsPerRushAttempt",
+       "rushingTouchdowns",
+       "longRushing"
+      ],
+      "text": "Las Vegas Rushing",
+      "labels": [
+       "CAR",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG"
+      ],
+      "descriptions": [
+       "Rushing Attempts",
+       "Yards",
+       "Yards Per Rushing Attempt",
+       "Touchdowns",
+       "Longest Run"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4890973",
+         "uid": "s:20~l:28~a:4890973",
+         "guid": "fb81ea34-8566-3bda-9997-f9bf0a4ba991",
+         "firstName": "Ashton",
+         "lastName": "Jeanty",
+         "displayName": "Ashton Jeanty",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4890973/ashton-jeanty",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4890973.png",
+          "alt": "Ashton Jeanty"
+         },
+         "jersey": "2"
+        },
+        "stats": [
+         "13",
+         "34",
+         "2.6",
+         "0",
+         "13"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4686658",
+         "uid": "s:20~l:28~a:4686658",
+         "guid": "18b8cb76-503f-37a9-a8aa-bd58c10567d3",
+         "firstName": "Mike",
+         "lastName": "Washington Jr.",
+         "displayName": "Mike Washington Jr.",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4686658/mike-washington-jr",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4686658.png",
+          "alt": "Mike Washington Jr."
+         },
+         "jersey": "4"
+        },
+        "stats": [
+         "7",
+         "19",
+         "2.7",
+         "0",
+         "11"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4837248",
+         "uid": "s:20~l:28~a:4837248",
+         "guid": "2d69f2b3-fc07-332b-bd84-8793a3a1b74a",
+         "firstName": "Fernando",
+         "lastName": "Mendoza",
+         "displayName": "Fernando Mendoza",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4837248/fernando-mendoza",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4837248.png",
+          "alt": "Fernando Mendoza"
+         },
+         "jersey": "15"
+        },
+        "stats": [
+         "4",
+         "10",
+         "2.5",
+         "0",
+         "8"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4241961",
+         "uid": "s:20~l:28~a:4241961",
+         "guid": "5b7cb7c9-a24d-0ff0-659c-ada8656e1788",
+         "firstName": "Connor",
+         "lastName": "Heyward",
+         "displayName": "Connor Heyward",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4241961/connor-heyward",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4241961.png",
+          "alt": "Connor Heyward"
+         },
+         "jersey": "34"
+        },
+        "stats": [
+         "1",
+         "2",
+         "2.0",
+         "0",
+         "2"
+        ]
+       }
+      ],
+      "totals": [
+       "25",
+       "65",
+       "2.6",
+       "0",
+       "13"
+      ]
+     },
+     {
+      "name": "receiving",
+      "keys": [
+       "receptions",
+       "receivingYards",
+       "yardsPerReception",
+       "receivingTouchdowns",
+       "longReception",
+       "receivingTargets"
+      ],
+      "text": "Las Vegas Receiving",
+      "labels": [
+       "REC",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG",
+       "TGTS"
+      ],
+      "descriptions": [
+       "Receptions",
+       "Yards",
+       "Yards Per Reception",
+       "Touchdowns",
+       "Longest Reception",
+       "Receiving Targets"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4429086",
+         "uid": "s:20~l:28~a:4429086",
+         "guid": "a1368d48-6e19-3f5e-8ccb-69e7e93dedac",
+         "firstName": "Michael",
+         "lastName": "Mayer",
+         "displayName": "Michael Mayer",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4429086/michael-mayer",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4429086.png",
+          "alt": "Michael Mayer"
+         },
+         "jersey": "87"
+        },
+        "stats": [
+         "5",
+         "73",
+         "14.6",
+         "1",
+         "23",
+         "5"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4890973",
+         "uid": "s:20~l:28~a:4890973",
+         "guid": "fb81ea34-8566-3bda-9997-f9bf0a4ba991",
+         "firstName": "Ashton",
+         "lastName": "Jeanty",
+         "displayName": "Ashton Jeanty",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4890973/ashton-jeanty",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4890973.png",
+          "alt": "Ashton Jeanty"
+         },
+         "jersey": "2"
+        },
+        "stats": [
+         "2",
+         "35",
+         "17.5",
+         "0",
+         "25",
+         "2"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4241961",
+         "uid": "s:20~l:28~a:4241961",
+         "guid": "5b7cb7c9-a24d-0ff0-659c-ada8656e1788",
+         "firstName": "Connor",
+         "lastName": "Heyward",
+         "displayName": "Connor Heyward",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4241961/connor-heyward",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4241961.png",
+          "alt": "Connor Heyward"
+         },
+         "jersey": "34"
+        },
+        "stats": [
+         "1",
+         "8",
+         "8.0",
+         "0",
+         "8",
+         "2"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4603186",
+         "uid": "s:20~l:28~a:4603186",
+         "guid": "2d7c3bac-016c-3e57-b2c2-b12e051d8de0",
+         "firstName": "Jack",
+         "lastName": "Bech",
+         "displayName": "Jack Bech",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4603186/jack-bech",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4603186.png",
+          "alt": "Jack Bech"
+         },
+         "jersey": "18"
+        },
+        "stats": [
+         "1",
+         "3",
+         "3.0",
+         "0",
+         "3",
+         "1"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4428718",
+         "uid": "s:20~l:28~a:4428718",
+         "guid": "15bfb7ca-25d2-f438-132b-d3a3b328b092",
+         "firstName": "Tre",
+         "lastName": "Tucker",
+         "displayName": "Tre Tucker",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4428718/tre-tucker",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4428718.png",
+          "alt": "Tre Tucker"
+         },
+         "jersey": "1"
+        },
+        "stats": [
+         "0",
+         "0",
+         "0.0",
+         "0",
+         "0",
+         "1"
+        ]
+       }
+      ],
+      "totals": [
+       "9",
+       "119",
+       "13.2",
+       "1",
+       "25",
+       "11"
+      ]
+     },
+     {
+      "name": "fumbles",
+      "keys": [
+       "fumbles",
+       "fumblesLost",
+       "fumblesRecovered"
+      ],
+      "text": "Las Vegas Fumbles",
+      "labels": [
+       "FUM",
+       "LOST",
+       "REC"
+      ],
+      "descriptions": [
+       "Fumbles",
+       "Fumbles Lost",
+       "Fumbles Recovered"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4259632",
+         "uid": "s:20~l:28~a:4259632",
+         "guid": "b389c12f-a9a6-147d-5897-d733d3d19699",
+         "firstName": "Isaiah",
+         "lastName": "Pola-Mao",
+         "displayName": "Isaiah Pola-Mao",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4259632/isaiah-pola-mao",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4259632.png",
+          "alt": "Isaiah Pola-Mao"
+         },
+         "jersey": "20"
+        },
+        "stats": [
+         "0",
+         "0",
+         "1"
+        ]
+       }
+      ],
+      "totals": [
+       "0",
+       "0",
+       "1"
+      ]
+     },
+     {
+      "name": "defensive",
+      "keys": [
+       "totalTackles",
+       "soloTackles",
+       "sacks",
+       "tacklesForLoss",
+       "passesDefended",
+       "QBHits",
+       "defensiveTouchdowns"
+      ],
+      "text": "Las Vegas Defense",
+      "labels": [
+       "TOT",
+       "SOLO",
+       "SACKS",
+       "TFL",
+       "PD",
+       "QB HTS",
+       "TD"
+      ],
+      "descriptions": [
+       "Tackles",
+       "Solo Tackles",
+       "Sacks",
+       "Tackles For Loss",
+       "Passes Defended",
+       "Quarterback Hits",
+       "Touchdowns"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4426340",
+         "uid": "s:20~l:28~a:4426340",
+         "guid": "e36c925b-d493-de94-32cc-1048741e72ec",
+         "firstName": "Nakobe",
+         "lastName": "Dean",
+         "displayName": "Nakobe Dean",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4426340/nakobe-dean",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4426340.png",
+          "alt": "Nakobe Dean"
+         },
+         "jersey": "17"
+        },
+        "stats": [
+         "10",
+         "5",
+         "0",
+         "1",
+         "1",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4430330",
+         "uid": "s:20~l:28~a:4430330",
+         "guid": "2f475dbd-0f93-2da1-e290-edae98e3dd2d",
+         "firstName": "Darien",
+         "lastName": "Porter",
+         "displayName": "Darien Porter",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4430330/darien-porter",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4430330.png",
+          "alt": "Darien Porter"
+         },
+         "jersey": "26"
+        },
+        "stats": [
+         "7",
+         "6",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "3121003",
+         "uid": "s:20~l:28~a:3121003",
+         "guid": "f128b030-5819-7afc-fc49-8b0985108b9f",
+         "firstName": "Taron",
+         "lastName": "Johnson",
+         "displayName": "Taron Johnson",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/3121003/taron-johnson",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3121003.png",
+          "alt": "Taron Johnson"
+         },
+         "jersey": "3"
+        },
+        "stats": [
+         "6",
+         "2",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4697757",
+         "uid": "s:20~l:28~a:4697757",
+         "guid": "e2f79a16-7196-3415-9471-1a3a4e67e4eb",
+         "firstName": "Treydan",
+         "lastName": "Stukes",
+         "displayName": "Treydan Stukes",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4697757/treydan-stukes",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4697757.png",
+          "alt": "Treydan Stukes"
+         },
+         "jersey": "31"
+        },
+        "stats": [
+         "5",
+         "3",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4379416",
+         "uid": "s:20~l:28~a:4379416",
+         "guid": "f6bbc526-4329-b8c6-79f8-fe717fa9ae15",
+         "firstName": "Quay",
+         "lastName": "Walker",
+         "displayName": "Quay Walker",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4379416/quay-walker",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4379416.png",
+          "alt": "Quay Walker"
+         },
+         "jersey": "7"
+        },
+        "stats": [
+         "5",
+         "2",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4043169",
+         "uid": "s:20~l:28~a:4043169",
+         "guid": "897c6445-2a73-465e-850c-a4b8149afad0",
+         "firstName": "Jeremy",
+         "lastName": "Chinn",
+         "displayName": "Jeremy Chinn",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4043169/jeremy-chinn",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4043169.png",
+          "alt": "Jeremy Chinn"
+         },
+         "jersey": "11"
+        },
+        "stats": [
+         "4",
+         "3",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4034530",
+         "uid": "s:20~l:28~a:4034530",
+         "guid": "12ec6422-e158-97d7-1f55-c40b93a77b3f",
+         "firstName": "Chris",
+         "lastName": "Williams",
+         "displayName": "Chris Williams",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4034530/chris-williams",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4034530.png",
+          "alt": "Chris Williams"
+         },
+         "jersey": "72"
+        },
+        "stats": [
+         "2",
+         "2",
+         "1",
+         "1",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "3045172",
+         "uid": "s:20~l:28~a:3045172",
+         "guid": "8736c578-20c2-1ce7-1611-4aaa7ccfbe87",
+         "firstName": "Folorunso",
+         "lastName": "Fatukasi",
+         "displayName": "Folorunso Fatukasi",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/3045172/folorunso-fatukasi",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3045172.png",
+          "alt": "Folorunso Fatukasi"
+         },
+         "jersey": "94"
+        },
+        "stats": [
+         "2",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4259561",
+         "uid": "s:20~l:28~a:4259561",
+         "guid": "da3ff606-0d2c-85be-921c-5a7d05ebdb7a",
+         "firstName": "Eric",
+         "lastName": "Stokes",
+         "displayName": "Eric Stokes",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4259561/eric-stokes",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4259561.png",
+          "alt": "Eric Stokes"
+         },
+         "jersey": "5"
+        },
+        "stats": [
+         "2",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4258194",
+         "uid": "s:20~l:28~a:4258194",
+         "guid": "4afb5219-ab94-2b8b-4233-8348ed8cec23",
+         "firstName": "Kwity",
+         "lastName": "Paye",
+         "displayName": "Kwity Paye",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4258194/kwity-paye",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4258194.png",
+          "alt": "Kwity Paye"
+         },
+         "jersey": "95"
+        },
+        "stats": [
+         "2",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4372378",
+         "uid": "s:20~l:28~a:4372378",
+         "guid": "af3a3223-41ad-f974-572b-e18fcfcde446",
+         "firstName": "Anthony",
+         "lastName": "Goodlow",
+         "displayName": "Anthony Goodlow",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4372378/anthony-goodlow",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4372378.png",
+          "alt": "Anthony Goodlow"
+         },
+         "jersey": "96"
+        },
+        "stats": [
+         "2",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "3916655",
+         "uid": "s:20~l:28~a:3916655",
+         "guid": "edb9517c-ee97-3c68-ce94-2d1309042d04",
+         "firstName": "Maxx",
+         "lastName": "Crosby",
+         "displayName": "Maxx Crosby",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/3916655/maxx-crosby",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3916655.png",
+          "alt": "Maxx Crosby"
+         },
+         "jersey": "98"
+        },
+        "stats": [
+         "1",
+         "1",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4241961",
+         "uid": "s:20~l:28~a:4241961",
+         "guid": "5b7cb7c9-a24d-0ff0-659c-ada8656e1788",
+         "firstName": "Connor",
+         "lastName": "Heyward",
+         "displayName": "Connor Heyward",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4241961/connor-heyward",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4241961.png",
+          "alt": "Connor Heyward"
+         },
+         "jersey": "34"
+        },
+        "stats": [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4250393",
+         "uid": "s:20~l:28~a:4250393",
+         "guid": "74bbac8f-1e9c-af80-b70f-2839697775f5",
+         "firstName": "Tristin",
+         "lastName": "McCollum",
+         "displayName": "Tristin McCollum",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4250393/tristin-mccollum",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4250393.png",
+          "alt": "Tristin McCollum"
+         },
+         "jersey": "27"
+        },
+        "stats": [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4360749",
+         "uid": "s:20~l:28~a:4360749",
+         "guid": "aaaad9b5-dc2a-d77b-6008-7d77e8653a50",
+         "firstName": "Thomas",
+         "lastName": "Booker IV",
+         "displayName": "Thomas Booker IV",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4360749/thomas-booker-iv",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4360749.png",
+          "alt": "Thomas Booker IV"
+         },
+         "jersey": "99"
+        },
+        "stats": [
+         "1",
+         "1",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4401805",
+         "uid": "s:20~l:28~a:4401805",
+         "guid": "ad2f7a38-33dc-3e1d-58b2-0e1600db6337",
+         "firstName": "Dareke",
+         "lastName": "Young",
+         "displayName": "Dareke Young",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4401805/dareke-young",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4401805.png",
+          "alt": "Dareke Young"
+         },
+         "jersey": "81"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4429560",
+         "uid": "s:20~l:28~a:4429560",
+         "guid": "999b02f3-41ae-c512-05a1-fcb26322aa2b",
+         "firstName": "Tommy",
+         "lastName": "Eichenberg",
+         "displayName": "Tommy Eichenberg",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4429560/tommy-eichenberg",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4429560.png",
+          "alt": "Tommy Eichenberg"
+         },
+         "jersey": "44"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "53",
+       "29",
+       "1",
+       "6",
+       "1",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "name": "interceptions",
+      "keys": [
+       "interceptions",
+       "interceptionYards",
+       "interceptionTouchdowns"
+      ],
+      "text": "Las Vegas Interceptions",
+      "labels": [
+       "INT",
+       "YDS",
+       "TD"
+      ],
+      "descriptions": [
+       "Interceptions",
+       "Yards",
+       "Touchdowns"
+      ],
+      "athletes": [],
+      "totals": []
+     },
+     {
+      "name": "kickReturns",
+      "keys": [
+       "kickReturns",
+       "kickReturnYards",
+       "yardsPerKickReturn",
+       "longKickReturn",
+       "kickReturnTouchdowns"
+      ],
+      "text": "Las Vegas Kick Returns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "descriptions": [
+       "Kick Returns",
+       "Yards",
+       "Yards Per Kick Return",
+       "Longest Kick Return",
+       "Touchdowns"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4366963",
+         "uid": "s:20~l:28~a:4366963",
+         "guid": "65d66e18-b341-e631-044b-6cfeae571979",
+         "firstName": "Dylan",
+         "lastName": "Laube",
+         "displayName": "Dylan Laube",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4366963/dylan-laube",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4366963.png",
+          "alt": "Dylan Laube"
+         },
+         "jersey": "23"
+        },
+        "stats": [
+         "2",
+         "64",
+         "32.0",
+         "36",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "2",
+       "64",
+       "32.0",
+       "36",
+       "0"
+      ]
+     },
+     {
+      "name": "puntReturns",
+      "keys": [
+       "puntReturns",
+       "puntReturnYards",
+       "yardsPerPuntReturn",
+       "longPuntReturn",
+       "puntReturnTouchdowns"
+      ],
+      "text": "Las Vegas Punt Returns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "descriptions": [
+       "Punt Returns",
+       "Yards",
+       "Yards Per Punt Return",
+       "Longest Punt Return",
+       "Touchdowns"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5150247",
+         "uid": "s:20~l:28~a:5150247",
+         "guid": "2de73f11-3f6a-3317-a615-63199769f8fd",
+         "firstName": "Malik",
+         "lastName": "Benson",
+         "displayName": "Malik Benson",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/5150247/malik-benson",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/5150247.png",
+          "alt": "Malik Benson"
+         },
+         "jersey": "19"
+        },
+        "stats": [
+         "1",
+         "11",
+         "11.0",
+         "11",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "1",
+       "11",
+       "11.0",
+       "11",
+       "0"
+      ]
+     },
+     {
+      "name": "kicking",
+      "keys": [
+       "fieldGoalsMade/fieldGoalAttempts",
+       "fieldGoalPct",
+       "longFieldGoalMade",
+       "extraPointsMade/extraPointAttempts",
+       "totalKickingPoints"
+      ],
+      "text": "Las Vegas Kicking",
+      "labels": [
+       "FG",
+       "PCT",
+       "LONG",
+       "XP",
+       "PTS"
+      ],
+      "descriptions": [
+       "Field Goals Made/Attempts",
+       "Field Goal Percentage",
+       "Longest Field Goal Made",
+       "Extra Points Made/Attempts",
+       "Kicking Points"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4249087",
+         "uid": "s:20~l:28~a:4249087",
+         "guid": "086cd877-8c16-25b3-2951-1bb478991e00",
+         "firstName": "Matt",
+         "lastName": "Gay",
+         "displayName": "Matt Gay",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4249087/matt-gay",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4249087.png",
+          "alt": "Matt Gay"
+         },
+         "jersey": "14"
+        },
+        "stats": [
+         "2/2",
+         "100.0",
+         "54",
+         "1/1",
+         "7"
+        ]
+       }
+      ],
+      "totals": [
+       "2/2",
+       "100.0",
+       "54",
+       "1/1",
+       "7"
+      ]
+     },
+     {
+      "name": "punting",
+      "keys": [
+       "punts",
+       "puntYards",
+       "grossAvgPuntYards",
+       "touchbacks",
+       "puntsInside20",
+       "longPunt"
+      ],
+      "text": "Las Vegas Punting",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "TB",
+       "In 20",
+       "LONG"
+      ],
+      "descriptions": [
+       "Punts",
+       "Yards",
+       "Average Punt Yards",
+       "Touchbacks",
+       "Punts Inside 20",
+       "Longest Punt"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "3686689",
+         "uid": "s:20~l:28~a:3686689",
+         "guid": "1e41e5c0-d32d-89d6-3ee6-205cea91ba8d",
+         "firstName": "AJ",
+         "lastName": "Cole",
+         "displayName": "AJ Cole",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/3686689/aj-cole",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3686689.png",
+          "alt": "AJ Cole"
+         },
+         "jersey": "6"
+        },
+        "stats": [
+         "5",
+         "229",
+         "45.8",
+         "0",
+         "2",
+         "54"
+        ]
+       }
+      ],
+      "totals": [
+       "5",
+       "229",
+       "45.8",
+       "0",
+       "2",
+       "54"
+      ]
+     }
+    ],
+    "displayOrder": 1
+   },
+   {
+    "team": {
+     "id": "5",
+     "uid": "s:20~l:28~t:5",
+     "slug": "cleveland-browns",
+     "location": "Cleveland",
+     "name": "Browns",
+     "abbreviation": "CLE",
+     "displayName": "Cleveland Browns",
+     "shortDisplayName": "Browns",
+     "color": "472a08",
+     "alternateColor": "ff3c00",
+     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
+    },
+    "statistics": [
+     {
+      "name": "passing",
+      "keys": [
+       "completions/passingAttempts",
+       "passingYards",
+       "yardsPerPassAttempt",
+       "passingTouchdowns",
+       "interceptions",
+       "sacks-sackYardsLost",
+       "adjQBR",
+       "QBRating"
+      ],
+      "text": "Cleveland Passing",
+      "labels": [
+       "C/ATT",
+       "YDS",
+       "AVG",
+       "TD",
+       "INT",
+       "SACKS",
+       "RTG"
+      ],
+      "descriptions": [
+       "Completions/Attempts",
+       "Yards",
+       "Yards Per Pass Attempt",
+       "Touchdowns",
+       "Interceptions",
+       "Sacks",
+       "Passer Rating"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "3122840",
+         "uid": "s:20~l:28~a:3122840",
+         "guid": "b6ec8e9e-3d85-a1de-9d0a-5a51621a9c20",
+         "firstName": "Deshaun",
+         "lastName": "Watson",
+         "displayName": "Deshaun Watson",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/3122840/deshaun-watson",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3122840.png",
+          "alt": "Deshaun Watson"
+         },
+         "jersey": "4"
+        },
+        "stats": [
+         "20/29",
+         "218",
+         "7.5",
+         "1",
+         "0",
+         "1-6",
+         "102.4"
+        ]
+       }
+      ],
+      "totals": [
+       "20/29",
+       "212",
+       "7.5",
+       "1",
+       "0",
+       "1-6",
+       "102.4"
+      ]
+     },
+     {
+      "name": "rushing",
+      "keys": [
+       "rushingAttempts",
+       "rushingYards",
+       "yardsPerRushAttempt",
+       "rushingTouchdowns",
+       "longRushing"
+      ],
+      "text": "Cleveland Rushing",
+      "labels": [
+       "CAR",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG"
+      ],
+      "descriptions": [
+       "Rushing Attempts",
+       "Yards",
+       "Yards Per Rushing Attempt",
+       "Touchdowns",
+       "Longest Run"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4685702",
+         "uid": "s:20~l:28~a:4685702",
+         "guid": "d5a1025a-0474-3cc4-90d2-99ebf41df879",
+         "firstName": "Quinshon",
+         "lastName": "Judkins",
+         "displayName": "Quinshon Judkins",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4685702/quinshon-judkins",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4685702.png",
+          "alt": "Quinshon Judkins"
+         },
+         "jersey": "10"
+        },
+        "stats": [
+         "12",
+         "42",
+         "3.5",
+         "0",
+         "11"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "3122840",
+         "uid": "s:20~l:28~a:3122840",
+         "guid": "b6ec8e9e-3d85-a1de-9d0a-5a51621a9c20",
+         "firstName": "Deshaun",
+         "lastName": "Watson",
+         "displayName": "Deshaun Watson",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/3122840/deshaun-watson",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3122840.png",
+          "alt": "Deshaun Watson"
+         },
+         "jersey": "4"
+        },
+        "stats": [
+         "2",
+         "16",
+         "8.0",
+         "0",
+         "11"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5081397",
+         "uid": "s:20~l:28~a:5081397",
+         "guid": "a4e5aba0-47c3-3698-ba26-87310d8d1d30",
+         "firstName": "Dylan",
+         "lastName": "Sampson",
+         "displayName": "Dylan Sampson",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/5081397/dylan-sampson",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/5081397.png",
+          "alt": "Dylan Sampson"
+         },
+         "jersey": "22"
+        },
+        "stats": [
+         "3",
+         "11",
+         "3.7",
+         "0",
+         "12"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4870653",
+         "uid": "s:20~l:28~a:4870653",
+         "guid": "0385d73f-aa41-3619-868a-98942554ba97",
+         "firstName": "KC",
+         "lastName": "Concepcion",
+         "displayName": "KC Concepcion",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4870653/kc-concepcion",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4870653.png",
+          "alt": "KC Concepcion"
+         },
+         "jersey": "1"
+        },
+        "stats": [
+         "1",
+         "1",
+         "1.0",
+         "0",
+         "1"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5083076",
+         "uid": "s:20~l:28~a:5083076",
+         "guid": "32593c89-2e72-352a-a204-a2e034ca9a81",
+         "firstName": "Harold",
+         "lastName": "Fannin Jr.",
+         "displayName": "Harold Fannin Jr.",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/5083076/harold-fannin-jr",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/5083076.png",
+          "alt": "Harold Fannin Jr."
+         },
+         "jersey": "44"
+        },
+        "stats": [
+         "1",
+         "-3",
+         "-3.0",
+         "0",
+         "-3"
+        ]
+       }
+      ],
+      "totals": [
+       "19",
+       "67",
+       "3.5",
+       "0",
+       "12"
+      ]
+     },
+     {
+      "name": "receiving",
+      "keys": [
+       "receptions",
+       "receivingYards",
+       "yardsPerReception",
+       "receivingTouchdowns",
+       "longReception",
+       "receivingTargets"
+      ],
+      "text": "Cleveland Receiving",
+      "labels": [
+       "REC",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG",
+       "TGTS"
+      ],
+      "descriptions": [
+       "Receptions",
+       "Yards",
+       "Yards Per Reception",
+       "Touchdowns",
+       "Longest Reception",
+       "Receiving Targets"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4241463",
+         "uid": "s:20~l:28~a:4241463",
+         "guid": "a6f54531-6f5b-5d5d-2026-28a308e5cb59",
+         "firstName": "Jerry",
+         "lastName": "Jeudy",
+         "displayName": "Jerry Jeudy",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4241463/jerry-jeudy",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4241463.png",
+          "alt": "Jerry Jeudy"
+         },
+         "jersey": "3"
+        },
+        "stats": [
+         "5",
+         "70",
+         "14.0",
+         "1",
+         "22",
+         "8"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4870653",
+         "uid": "s:20~l:28~a:4870653",
+         "guid": "0385d73f-aa41-3619-868a-98942554ba97",
+         "firstName": "KC",
+         "lastName": "Concepcion",
+         "displayName": "KC Concepcion",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4870653/kc-concepcion",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4870653.png",
+          "alt": "KC Concepcion"
+         },
+         "jersey": "1"
+        },
+        "stats": [
+         "5",
+         "62",
+         "12.4",
+         "0",
+         "35",
+         "6"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5083076",
+         "uid": "s:20~l:28~a:5083076",
+         "guid": "32593c89-2e72-352a-a204-a2e034ca9a81",
+         "firstName": "Harold",
+         "lastName": "Fannin Jr.",
+         "displayName": "Harold Fannin Jr.",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/5083076/harold-fannin-jr",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/5083076.png",
+          "alt": "Harold Fannin Jr."
+         },
+         "jersey": "44"
+        },
+        "stats": [
+         "4",
+         "32",
+         "8.0",
+         "0",
+         "11",
+         "4"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4685702",
+         "uid": "s:20~l:28~a:4685702",
+         "guid": "d5a1025a-0474-3cc4-90d2-99ebf41df879",
+         "firstName": "Quinshon",
+         "lastName": "Judkins",
+         "displayName": "Quinshon Judkins",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4685702/quinshon-judkins",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4685702.png",
+          "alt": "Quinshon Judkins"
+         },
+         "jersey": "10"
+        },
+        "stats": [
+         "2",
+         "24",
+         "12.0",
+         "0",
+         "13",
+         "2"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5081397",
+         "uid": "s:20~l:28~a:5081397",
+         "guid": "a4e5aba0-47c3-3698-ba26-87310d8d1d30",
+         "firstName": "Dylan",
+         "lastName": "Sampson",
+         "displayName": "Dylan Sampson",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/5081397/dylan-sampson",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/5081397.png",
+          "alt": "Dylan Sampson"
+         },
+         "jersey": "22"
+        },
+        "stats": [
+         "3",
+         "20",
+         "6.7",
+         "0",
+         "12",
+         "4"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4241424",
+         "uid": "s:20~l:28~a:4241424",
+         "guid": "f931655c-94e2-0c7c-1fbb-c8caef258bf7",
+         "firstName": "Tylan",
+         "lastName": "Wallace",
+         "displayName": "Tylan Wallace",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4241424/tylan-wallace",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4241424.png",
+          "alt": "Tylan Wallace"
+         },
+         "jersey": "16"
+        },
+        "stats": [
+         "1",
+         "10",
+         "10.0",
+         "0",
+         "10",
+         "3"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4362018",
+         "uid": "s:20~l:28~a:4362018",
+         "guid": "f183a787-3a2d-48c3-9e68-c2c11b8be162",
+         "firstName": "Blake",
+         "lastName": "Whiteheart",
+         "displayName": "Blake Whiteheart",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4362018/blake-whiteheart",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4362018.png",
+          "alt": "Blake Whiteheart"
+         },
+         "jersey": "86"
+        },
+        "stats": [
+         "0",
+         "0",
+         "0.0",
+         "0",
+         "0",
+         "1"
+        ]
+       }
+      ],
+      "totals": [
+       "20",
+       "218",
+       "10.9",
+       "1",
+       "35",
+       "28"
+      ]
+     },
+     {
+      "name": "fumbles",
+      "keys": [
+       "fumbles",
+       "fumblesLost",
+       "fumblesRecovered"
+      ],
+      "text": "Cleveland Fumbles",
+      "labels": [
+       "FUM",
+       "LOST",
+       "REC"
+      ],
+      "descriptions": [
+       "Fumbles",
+       "Fumbles Lost",
+       "Fumbles Recovered"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4613104",
+         "uid": "s:20~l:28~a:4613104",
+         "guid": "a63d2bd9-8318-332e-93d4-4e3f012161f5",
+         "firstName": "Malachi",
+         "lastName": "Corley",
+         "displayName": "Malachi Corley",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4613104/malachi-corley",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4613104.png",
+          "alt": "Malachi Corley"
+         },
+         "jersey": "11"
+        },
+        "stats": [
+         "1",
+         "1",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4808839",
+         "uid": "s:20~l:28~a:4808839",
+         "guid": "5b3ecef9-96f9-36c1-bcba-5f9452c45c81",
+         "firstName": "Isaiah",
+         "lastName": "Bond",
+         "displayName": "Isaiah Bond",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4808839/isaiah-bond",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4808839.png",
+          "alt": "Isaiah Bond"
+         },
+         "jersey": "0"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4876006",
+         "uid": "s:20~l:28~a:4876006",
+         "guid": "ca6eb884-2b8f-3a24-b52c-9e120c177bbc",
+         "firstName": "Zaire",
+         "lastName": "Mitchell-Paden",
+         "displayName": "Zaire Mitchell-Paden",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4876006/zaire-mitchell-paden",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4876006.png",
+          "alt": "Zaire Mitchell-Paden"
+         },
+         "jersey": "80"
+        },
+        "stats": [
+         "0",
+         "0",
+         "1"
+        ]
+       }
+      ],
+      "totals": [
+       "2",
+       "1",
+       "1"
+      ]
+     },
+     {
+      "name": "defensive",
+      "keys": [
+       "totalTackles",
+       "soloTackles",
+       "sacks",
+       "tacklesForLoss",
+       "passesDefended",
+       "QBHits",
+       "defensiveTouchdowns"
+      ],
+      "text": "Cleveland Defense",
+      "labels": [
+       "TOT",
+       "SOLO",
+       "SACKS",
+       "TFL",
+       "PD",
+       "QB HTS",
+       "TD"
+      ],
+      "descriptions": [
+       "Tackles",
+       "Solo Tackles",
+       "Sacks",
+       "Tackles For Loss",
+       "Passes Defended",
+       "Quarterback Hits",
+       "Touchdowns"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4876017",
+         "uid": "s:20~l:28~a:4876017",
+         "guid": "265dea72-f88b-38e4-be49-2a85cc9e0181",
+         "firstName": "Carson",
+         "lastName": "Schwesinger",
+         "displayName": "Carson Schwesinger",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4876017/carson-schwesinger",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4876017.png",
+          "alt": "Carson Schwesinger"
+         },
+         "jersey": "49"
+        },
+        "stats": [
+         "10",
+         "4",
+         "1",
+         "1",
+         "1",
+         "1",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4242208",
+         "uid": "s:20~l:28~a:4242208",
+         "guid": "a779bb68-fefd-f56b-6f64-bad23a1063d7",
+         "firstName": "Grant",
+         "lastName": "Delpit",
+         "displayName": "Grant Delpit",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4242208/grant-delpit",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4242208.png",
+          "alt": "Grant Delpit"
+         },
+         "jersey": "9"
+        },
+        "stats": [
+         "6",
+         "3",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4569620",
+         "uid": "s:20~l:28~a:4569620",
+         "guid": "c06119aa-1159-aac5-8817-9697b1f82326",
+         "firstName": "Ronnie",
+         "lastName": "Hickman",
+         "displayName": "Ronnie Hickman",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4569620/ronnie-hickman",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4569620.png",
+          "alt": "Ronnie Hickman"
+         },
+         "jersey": "33"
+        },
+        "stats": [
+         "5",
+         "3",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4873232",
+         "uid": "s:20~l:28~a:4873232",
+         "guid": "9167867c-52d4-3d9e-982c-f4b7ad9f259b",
+         "firstName": "Mason",
+         "lastName": "Graham",
+         "displayName": "Mason Graham",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4873232/mason-graham",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4873232.png",
+          "alt": "Mason Graham"
+         },
+         "jersey": "94"
+        },
+        "stats": [
+         "5",
+         "3",
+         "0",
+         "2",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "3110565",
+         "uid": "s:20~l:28~a:3110565",
+         "guid": "d36a4fb5-1473-99ba-4388-d46ae05054fb",
+         "firstName": "Quincy",
+         "lastName": "Williams",
+         "displayName": "Quincy Williams",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/3110565/quincy-williams",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3110565.png",
+          "alt": "Quincy Williams"
+         },
+         "jersey": "5"
+        },
+        "stats": [
+         "4",
+         "3",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4837186",
+         "uid": "s:20~l:28~a:4837186",
+         "guid": "4f7f3680-fcb2-3a1f-a474-c578525bef08",
+         "firstName": "Emmanuel",
+         "lastName": "McNeil-Warren",
+         "displayName": "Emmanuel McNeil-Warren",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4837186/emmanuel-mcneil-warren",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4837186.png",
+          "alt": "Emmanuel McNeil-Warren"
+         },
+         "jersey": "28"
+        },
+        "stats": [
+         "4",
+         "3",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "3040471",
+         "uid": "s:20~l:28~a:3040471",
+         "guid": "138412a8-726d-c360-74c9-7cad706112a8",
+         "firstName": "Maliek",
+         "lastName": "Collins",
+         "displayName": "Maliek Collins",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/3040471/maliek-collins",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3040471.png",
+          "alt": "Maliek Collins"
+         },
+         "jersey": "96"
+        },
+        "stats": [
+         "4",
+         "2",
+         "2",
+         "1",
+         "0",
+         "3",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4427963",
+         "uid": "s:20~l:28~a:4427963",
+         "guid": "b300b6e5-47a7-5f58-c938-3795674da9d0",
+         "firstName": "Isaiah",
+         "lastName": "McGuire",
+         "displayName": "Isaiah McGuire",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4427963/isaiah-mcguire",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4427963.png",
+          "alt": "Isaiah McGuire"
+         },
+         "jersey": "57"
+        },
+        "stats": [
+         "3",
+         "1",
+         "0",
+         "1",
+         "0",
+         "1",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4695783",
+         "uid": "s:20~l:28~a:4695783",
+         "guid": "e8e65c70-6780-3165-a4c7-bf12252b4351",
+         "firstName": "Myles",
+         "lastName": "Harden",
+         "displayName": "Myles Harden",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4695783/myles-harden",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4695783.png",
+          "alt": "Myles Harden"
+         },
+         "jersey": "26"
+        },
+        "stats": [
+         "3",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4605792",
+         "uid": "s:20~l:28~a:4605792",
+         "guid": "c662a696-b466-34d3-8ce2-965e6d7f2e2f",
+         "firstName": "Adin",
+         "lastName": "Huntington",
+         "displayName": "Adin Huntington",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4605792/adin-huntington",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4605792.png",
+          "alt": "Adin Huntington"
+         },
+         "jersey": "98"
+        },
+        "stats": [
+         "2",
+         "2",
+         "1",
+         "2",
+         "0",
+         "1",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5085888",
+         "uid": "s:20~l:28~a:5085888",
+         "guid": "ff811ebc-2005-32cc-a69a-a133f34e00be",
+         "firstName": "Easton",
+         "lastName": "Mascarenas-Arnold",
+         "displayName": "Easton Mascarenas-Arnold",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/5085888/easton-mascarenas-arnold",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/5085888.png",
+          "alt": "Easton Mascarenas-Arnold"
+         },
+         "jersey": "42"
+        },
+        "stats": [
+         "2",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4033855",
+         "uid": "s:20~l:28~a:4033855",
+         "guid": "3f647d6a-b5c0-787b-a393-54473c9f5183",
+         "firstName": "Sam",
+         "lastName": "Kamara",
+         "displayName": "Sam Kamara",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4033855/sam-kamara",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4033855.png",
+          "alt": "Sam Kamara"
+         },
+         "jersey": "92"
+        },
+        "stats": [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4362018",
+         "uid": "s:20~l:28~a:4362018",
+         "guid": "f183a787-3a2d-48c3-9e68-c2c11b8be162",
+         "firstName": "Blake",
+         "lastName": "Whiteheart",
+         "displayName": "Blake Whiteheart",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4362018/blake-whiteheart",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4362018.png",
+          "alt": "Blake Whiteheart"
+         },
+         "jersey": "86"
+        },
+        "stats": [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "3915535",
+         "uid": "s:20~l:28~a:3915535",
+         "guid": "95f2a31d-db2e-076e-b5a9-26005a9bdfd6",
+         "firstName": "Denzel",
+         "lastName": "Ward",
+         "displayName": "Denzel Ward",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/3915535/denzel-ward",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3915535.png",
+          "alt": "Denzel Ward"
+         },
+         "jersey": "21"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4251125",
+         "uid": "s:20~l:28~a:4251125",
+         "guid": "ac3fda1f-ece6-b6ba-1de7-4721cded4555",
+         "firstName": "Winston",
+         "lastName": "Reid",
+         "displayName": "Winston Reid",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4251125/winston-reid",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4251125.png",
+          "alt": "Winston Reid"
+         },
+         "jersey": "59"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4567242",
+         "uid": "s:20~l:28~a:4567242",
+         "guid": "030235b2-19ec-d391-8cec-490cc45098fd",
+         "firstName": "Sam",
+         "lastName": "Williams",
+         "displayName": "Sam Williams",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4567242/sam-williams",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4567242.png",
+          "alt": "Sam Williams"
+         },
+         "jersey": "54"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4578085",
+         "uid": "s:20~l:28~a:4578085",
+         "guid": "766e5e7b-7a10-7546-f027-91f35983a982",
+         "firstName": "Jared",
+         "lastName": "Verse",
+         "displayName": "Jared Verse",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4578085/jared-verse",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4578085.png",
+          "alt": "Jared Verse"
+         },
+         "jersey": "8"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "54",
+       "27",
+       "4",
+       "9",
+       "2",
+       "6",
+       "0"
+      ]
+     },
+     {
+      "name": "interceptions",
+      "keys": [
+       "interceptions",
+       "interceptionYards",
+       "interceptionTouchdowns"
+      ],
+      "text": "Cleveland Interceptions",
+      "labels": [
+       "INT",
+       "YDS",
+       "TD"
+      ],
+      "descriptions": [
+       "Interceptions",
+       "Yards",
+       "Touchdowns"
+      ],
+      "athletes": [],
+      "totals": []
+     },
+     {
+      "name": "kickReturns",
+      "keys": [
+       "kickReturns",
+       "kickReturnYards",
+       "yardsPerKickReturn",
+       "longKickReturn",
+       "kickReturnTouchdowns"
+      ],
+      "text": "Cleveland Kick Returns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "descriptions": [
+       "Kick Returns",
+       "Yards",
+       "Yards Per Kick Return",
+       "Longest Kick Return",
+       "Touchdowns"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4613104",
+         "uid": "s:20~l:28~a:4613104",
+         "guid": "a63d2bd9-8318-332e-93d4-4e3f012161f5",
+         "firstName": "Malachi",
+         "lastName": "Corley",
+         "displayName": "Malachi Corley",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4613104/malachi-corley",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4613104.png",
+          "alt": "Malachi Corley"
+         },
+         "jersey": "11"
+        },
+        "stats": [
+         "2",
+         "32",
+         "16.0",
+         "22",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4808839",
+         "uid": "s:20~l:28~a:4808839",
+         "guid": "5b3ecef9-96f9-36c1-bcba-5f9452c45c81",
+         "firstName": "Isaiah",
+         "lastName": "Bond",
+         "displayName": "Isaiah Bond",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4808839/isaiah-bond",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4808839.png",
+          "alt": "Isaiah Bond"
+         },
+         "jersey": "0"
+        },
+        "stats": [
+         "1",
+         "24",
+         "24.0",
+         "24",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "3",
+       "56",
+       "18.7",
+       "24",
+       "0"
+      ]
+     },
+     {
+      "name": "puntReturns",
+      "keys": [
+       "puntReturns",
+       "puntReturnYards",
+       "yardsPerPuntReturn",
+       "longPuntReturn",
+       "puntReturnTouchdowns"
+      ],
+      "text": "Cleveland Punt Returns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "descriptions": [
+       "Punt Returns",
+       "Yards",
+       "Yards Per Punt Return",
+       "Longest Punt Return",
+       "Touchdowns"
+      ],
+      "athletes": [],
+      "totals": []
+     },
+     {
+      "name": "kicking",
+      "keys": [
+       "fieldGoalsMade/fieldGoalAttempts",
+       "fieldGoalPct",
+       "longFieldGoalMade",
+       "extraPointsMade/extraPointAttempts",
+       "totalKickingPoints"
+      ],
+      "text": "Cleveland Kicking",
+      "labels": [
+       "FG",
+       "PCT",
+       "LONG",
+       "XP",
+       "PTS"
+      ],
+      "descriptions": [
+       "Field Goals Made/Attempts",
+       "Field Goal Percentage",
+       "Longest Field Goal Made",
+       "Extra Points Made/Attempts",
+       "Kicking Points"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4258620",
+         "uid": "s:20~l:28~a:4258620",
+         "guid": "99e25216-f4cd-9f29-51ed-1acfff24ce9d",
+         "firstName": "Andre",
+         "lastName": "Szmyt",
+         "displayName": "Andre Szmyt",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4258620/andre-szmyt",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4258620.png",
+          "alt": "Andre Szmyt"
+         },
+         "jersey": "25"
+        },
+        "stats": [
+         "2/2",
+         "100.0",
+         "48",
+         "1/1",
+         "7"
+        ]
+       }
+      ],
+      "totals": [
+       "2/2",
+       "100.0",
+       "48",
+       "1/1",
+       "7"
+      ]
+     },
+     {
+      "name": "punting",
+      "keys": [
+       "punts",
+       "puntYards",
+       "grossAvgPuntYards",
+       "touchbacks",
+       "puntsInside20",
+       "longPunt"
+      ],
+      "text": "Cleveland Punting",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "TB",
+       "In 20",
+       "LONG"
+      ],
+      "descriptions": [
+       "Punts",
+       "Yards",
+       "Average Punt Yards",
+       "Touchbacks",
+       "Punts Inside 20",
+       "Longest Punt"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4039396",
+         "uid": "s:20~l:28~a:4039396",
+         "guid": "692267f8-81f9-fbb1-b73c-4a0e7aef9197",
+         "firstName": "Corey",
+         "lastName": "Bojorquez",
+         "displayName": "Corey Bojorquez",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/nfl/player/_/id/4039396/corey-bojorquez",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4039396.png",
+          "alt": "Corey Bojorquez"
+         },
+         "jersey": "13"
+        },
+        "stats": [
+         "5",
+         "209",
+         "41.8",
+         "0",
+         "3",
+         "52"
+        ]
+       }
+      ],
+      "totals": [
+       "5",
+       "209",
+       "41.8",
+       "0",
+       "3",
+       "52"
+      ]
+     }
+    ],
+    "displayOrder": 2
+   }
+  ]
+ },
+ "leaders": [
+  {
+   "team": {
+    "id": "5",
+    "uid": "s:20~l:28~t:5",
+    "displayName": "Cleveland Browns",
+    "abbreviation": "CLE",
+    "links": [
+     {
+      "href": "https://www.espn.com/nfl/team/_/name/cle/cleveland-browns",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/nfl/team/schedule/_/name/cle",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     }
+    ]
+   },
+   "leaders": [
+    {
+     "name": "passingYards",
+     "displayName": "Passing Yards",
+     "leaders": [
+      {
+       "displayValue": "20/29, 218 YDS, 1 TD",
+       "value": 218.0,
+       "athlete": {
+        "id": "3122840",
+        "uid": "s:20~l:28~a:3122840",
+        "guid": "b6ec8e9e-3d85-a1de-9d0a-5a51621a9c20",
+        "lastName": "Watson",
+        "fullName": "Deshaun Watson",
+        "displayName": "Deshaun Watson",
+        "shortName": "D. Watson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/nfl/player/_/id/3122840/deshaun-watson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3122840.png",
+         "alt": "Deshaun Watson"
+        },
+        "jersey": "4",
+        "position": {
+         "name": "Quarterback",
+         "displayName": "Quarterback",
+         "abbreviation": "QB"
+        },
+        "team": {
+         "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+        },
+        "status": "Active",
+        "injuries": {
+         "status": "Active",
+         "date": "2026-11-16T00:06Z",
+         "type": {
+          "id": "0",
+          "name": "INJURY_STATUS_ACTIVE",
+          "description": "active",
+          "abbreviation": "A"
+         }
+        }
+       },
+       "mainStat": {
+        "value": "218",
+        "label": "YDS"
+       },
+       "summary": "20/29, 1 TD"
+      }
+     ]
+    },
+    {
+     "name": "rushingYards",
+     "displayName": "Rushing Yards",
+     "leaders": [
+      {
+       "displayValue": "12 CAR, 42 YDS",
+       "value": 42.0,
+       "athlete": {
+        "id": "4685702",
+        "uid": "s:20~l:28~a:4685702",
+        "guid": "d5a1025a-0474-3cc4-90d2-99ebf41df879",
+        "lastName": "Judkins",
+        "fullName": "Quinshon Judkins",
+        "displayName": "Quinshon Judkins",
+        "shortName": "Q. Judkins",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/nfl/player/_/id/4685702/quinshon-judkins",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4685702.png",
+         "alt": "Quinshon Judkins"
+        },
+        "jersey": "10",
+        "position": {
+         "name": "Running Back",
+         "displayName": "Running Back",
+         "abbreviation": "RB"
+        },
+        "team": {
+         "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+        },
+        "status": "Active",
+        "injuries": {
+         "status": "Active",
+         "date": "2026-11-15T23:37Z",
+         "type": {
+          "id": "0",
+          "name": "INJURY_STATUS_ACTIVE",
+          "description": "active",
+          "abbreviation": "A"
+         }
+        }
+       },
+       "mainStat": {
+        "value": "42",
+        "label": "YDS"
+       },
+       "summary": "12 CAR"
+      }
+     ]
+    },
+    {
+     "name": "receivingYards",
+     "displayName": "Receiving Yards",
+     "leaders": [
+      {
+       "displayValue": "5 REC, 70 YDS, 1 TD",
+       "value": 70.0,
+       "athlete": {
+        "id": "4241463",
+        "uid": "s:20~l:28~a:4241463",
+        "guid": "a6f54531-6f5b-5d5d-2026-28a308e5cb59",
+        "lastName": "Jeudy",
+        "fullName": "Jerry Jeudy",
+        "displayName": "Jerry Jeudy",
+        "shortName": "J. Jeudy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/nfl/player/_/id/4241463/jerry-jeudy",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4241463.png",
+         "alt": "Jerry Jeudy"
+        },
+        "jersey": "3",
+        "position": {
+         "name": "Wide Receiver",
+         "displayName": "Wide Receiver",
+         "abbreviation": "WR"
+        },
+        "team": {
+         "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+        },
+        "status": "Active",
+        "injuries": {
+         "status": "Active",
+         "date": "2026-11-16T01:53Z",
+         "type": {
+          "id": "0",
+          "name": "INJURY_STATUS_ACTIVE",
+          "description": "active",
+          "abbreviation": "A"
+         }
+        }
+       },
+       "mainStat": {
+        "value": "70",
+        "label": "YDS"
+       },
+       "summary": "5 REC, 1 TD"
+      }
+     ]
+    },
+    {
+     "name": "sacks",
+     "displayName": "Sacks",
+     "leaders": [
+      {
+       "displayValue": "2",
+       "value": 2.0,
+       "athlete": {
+        "id": "3040471",
+        "uid": "s:20~l:28~a:3040471",
+        "guid": "138412a8-726d-c360-74c9-7cad706112a8",
+        "lastName": "Collins",
+        "fullName": "Maliek Collins",
+        "displayName": "Maliek Collins",
+        "shortName": "M. Collins",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/nfl/player/_/id/3040471/maliek-collins",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3040471.png",
+         "alt": "Maliek Collins"
+        },
+        "jersey": "96",
+        "position": {
+         "name": "Defensive Tackle",
+         "displayName": "Defensive Tackle",
+         "abbreviation": "DT"
+        },
+        "team": {
+         "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+        },
+        "status": "Active",
+        "injuries": {
+         "status": "Active",
+         "date": "2026-11-13T21:38Z",
+         "type": {
+          "id": "0",
+          "name": "INJURY_STATUS_ACTIVE",
+          "description": "active",
+          "abbreviation": "A"
+         }
+        }
+       },
+       "mainStat": {
+        "value": "2",
+        "label": "SACKS"
+       },
+       "summary": ""
+      }
+     ]
+    },
+    {
+     "name": "totalTackles",
+     "displayName": "Tackles",
+     "leaders": [
+      {
+       "displayValue": "10",
+       "value": 10.0,
+       "athlete": {
+        "id": "4876017",
+        "uid": "s:20~l:28~a:4876017",
+        "guid": "265dea72-f88b-38e4-be49-2a85cc9e0181",
+        "lastName": "Schwesinger",
+        "fullName": "Carson Schwesinger",
+        "displayName": "Carson Schwesinger",
+        "shortName": "C. Schwesinger",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/nfl/player/_/id/4876017/carson-schwesinger",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4876017.png",
+         "alt": "Carson Schwesinger"
+        },
+        "jersey": "49",
+        "position": {
+         "name": "Linebacker",
+         "displayName": "Linebacker",
+         "abbreviation": "LB"
+        },
+        "team": {
+         "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+        },
+        "status": "Active",
+        "injuries": {
+         "status": "Active",
+         "date": "2026-11-19T02:49Z",
+         "type": {
+          "id": "0",
+          "name": "INJURY_STATUS_ACTIVE",
+          "description": "active",
+          "abbreviation": "A"
+         }
+        }
+       },
+       "mainStat": {
+        "value": "10",
+        "label": "TOT"
+       },
+       "summary": "4 SOLO"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "13",
+    "uid": "s:20~l:28~t:13",
+    "displayName": "Las Vegas Raiders",
+    "abbreviation": "LV",
+    "links": [
+     {
+      "href": "https://www.espn.com/nfl/team/_/name/lv/las-vegas-raiders",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/nfl/team/schedule/_/name/lv",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2024-09-22T22:51Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:59Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard"
+      ],
+      "lastUpdated": "2024-06-25T18:51Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:59Z"
+     }
+    ]
+   },
+   "leaders": [
+    {
+     "name": "passingYards",
+     "displayName": "Passing Yards",
+     "leaders": [
+      {
+       "displayValue": "9/11, 119 YDS, 1 TD",
+       "value": 119.0,
+       "athlete": {
+        "id": "4837248",
+        "uid": "s:20~l:28~a:4837248",
+        "guid": "2d69f2b3-fc07-332b-bd84-8793a3a1b74a",
+        "lastName": "Mendoza",
+        "fullName": "Fernando Mendoza",
+        "displayName": "Fernando Mendoza",
+        "shortName": "F. Mendoza",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/nfl/player/_/id/4837248/fernando-mendoza",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4837248.png",
+         "alt": "Fernando Mendoza"
+        },
+        "jersey": "15",
+        "position": {
+         "name": "Quarterback",
+         "displayName": "Quarterback",
+         "abbreviation": "QB"
+        },
+        "team": {
+         "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/13?lang=en&region=us"
+        },
+        "status": "Active",
+        "injuries": {
+         "status": "Active",
+         "date": "2026-11-23T02:09Z",
+         "type": {
+          "id": "0",
+          "name": "INJURY_STATUS_ACTIVE",
+          "description": "active",
+          "abbreviation": "A"
+         }
+        }
+       },
+       "mainStat": {
+        "value": "119",
+        "label": "YDS"
+       },
+       "summary": "9/11, 1 TD"
+      }
+     ]
+    },
+    {
+     "name": "rushingYards",
+     "displayName": "Rushing Yards",
+     "leaders": [
+      {
+       "displayValue": "13 CAR, 34 YDS",
+       "value": 34.0,
+       "athlete": {
+        "id": "4890973",
+        "uid": "s:20~l:28~a:4890973",
+        "guid": "fb81ea34-8566-3bda-9997-f9bf0a4ba991",
+        "lastName": "Jeanty",
+        "fullName": "Ashton Jeanty",
+        "displayName": "Ashton Jeanty",
+        "shortName": "A. Jeanty",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/nfl/player/_/id/4890973/ashton-jeanty",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4890973.png",
+         "alt": "Ashton Jeanty"
+        },
+        "jersey": "2",
+        "position": {
+         "name": "Running Back",
+         "displayName": "Running Back",
+         "abbreviation": "RB"
+        },
+        "team": {
+         "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/13?lang=en&region=us"
+        },
+        "status": "Active",
+        "injuries": {
+         "status": "Active",
+         "date": "2026-11-23T01:44Z",
+         "type": {
+          "id": "0",
+          "name": "INJURY_STATUS_ACTIVE",
+          "description": "active",
+          "abbreviation": "A"
+         }
+        }
+       },
+       "mainStat": {
+        "value": "34",
+        "label": "YDS"
+       },
+       "summary": "13 CAR"
+      }
+     ]
+    },
+    {
+     "name": "receivingYards",
+     "displayName": "Receiving Yards",
+     "leaders": [
+      {
+       "displayValue": "5 REC, 73 YDS, 1 TD",
+       "value": 73.0,
+       "athlete": {
+        "id": "4429086",
+        "uid": "s:20~l:28~a:4429086",
+        "guid": "a1368d48-6e19-3f5e-8ccb-69e7e93dedac",
+        "lastName": "Mayer",
+        "fullName": "Michael Mayer",
+        "displayName": "Michael Mayer",
+        "shortName": "M. Mayer",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/nfl/player/_/id/4429086/michael-mayer",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4429086.png",
+         "alt": "Michael Mayer"
+        },
+        "jersey": "87",
+        "position": {
+         "name": "Tight End",
+         "displayName": "Tight End",
+         "abbreviation": "TE"
+        },
+        "team": {
+         "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/13?lang=en&region=us"
+        },
+        "status": "Active",
+        "injuries": {
+         "status": "Active",
+         "date": "2026-11-23T02:20Z",
+         "type": {
+          "id": "0",
+          "name": "INJURY_STATUS_ACTIVE",
+          "description": "active",
+          "abbreviation": "A"
+         }
+        }
+       },
+       "mainStat": {
+        "value": "73",
+        "label": "YDS"
+       },
+       "summary": "5 REC, 1 TD"
+      }
+     ]
+    },
+    {
+     "name": "sacks",
+     "displayName": "Sacks",
+     "leaders": [
+      {
+       "displayValue": "1",
+       "value": 1.0,
+       "athlete": {
+        "id": "4034530",
+        "uid": "s:20~l:28~a:4034530",
+        "guid": "12ec6422-e158-97d7-1f55-c40b93a77b3f",
+        "lastName": "Williams",
+        "fullName": "Chris Williams",
+        "displayName": "Chris Williams",
+        "shortName": "C. Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/nfl/player/_/id/4034530/chris-williams",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4034530.png",
+         "alt": "Chris Williams"
+        },
+        "jersey": "72",
+        "position": {
+         "name": "Defensive Tackle",
+         "displayName": "Defensive Tackle",
+         "abbreviation": "DT"
+        },
+        "team": {
+         "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/13?lang=en&region=us"
+        },
+        "status": {
+         "id": "1",
+         "name": "Active",
+         "type": "active",
+         "abbreviation": "Active"
+        }
+       },
+       "mainStat": {
+        "value": "1",
+        "label": "SACKS"
+       },
+       "summary": ""
+      }
+     ]
+    },
+    {
+     "name": "totalTackles",
+     "displayName": "Tackles",
+     "leaders": [
+      {
+       "displayValue": "10",
+       "value": 10.0,
+       "athlete": {
+        "id": "4426340",
+        "uid": "s:20~l:28~a:4426340",
+        "guid": "e36c925b-d493-de94-32cc-1048741e72ec",
+        "lastName": "Dean",
+        "fullName": "Nakobe Dean",
+        "displayName": "Nakobe Dean",
+        "shortName": "N. Dean",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/nfl/player/_/id/4426340/nakobe-dean",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4426340.png",
+         "alt": "Nakobe Dean"
+        },
+        "jersey": "17",
+        "position": {
+         "name": "Linebacker",
+         "displayName": "Linebacker",
+         "abbreviation": "LB"
+        },
+        "team": {
+         "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/13?lang=en&region=us"
+        },
+        "status": "Active",
+        "injuries": {
+         "status": "Active",
+         "date": "2026-11-24T04:34Z",
+         "type": {
+          "id": "0",
+          "name": "INJURY_STATUS_ACTIVE",
+          "description": "active",
+          "abbreviation": "A"
+         }
+        }
+       },
+       "mainStat": {
+        "value": "10",
+        "label": "TOT"
+       },
+       "summary": "5 SOLO"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lastFiveGames": null,
+ "injuries": [
+  {
+   "team": {
+    "id": "5",
+    "uid": "s:20~l:28~t:5",
+    "displayName": "Cleveland Browns",
+    "abbreviation": "CLE",
+    "links": [
+     {
+      "href": "https://www.espn.com/nfl/team/_/name/cle/cleveland-browns",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/nfl/team/schedule/_/name/cle",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     }
+    ]
+   },
+   "injuries": [
+    {
+     "status": "Questionable",
+     "date": "2026-11-30T03:33Z",
+     "athlete": {
+      "id": "4613104",
+      "uid": "s:20~l:28~a:4613104",
+      "guid": "a63d2bd9-8318-332e-93d4-4e3f012161f5",
+      "lastName": "Corley",
+      "fullName": "Malachi Corley",
+      "displayName": "Malachi Corley",
+      "shortName": "M. Corley",
+      "links": [
+       {
+        "rel": [
+         "playercard",
+         "desktop",
+         "athlete"
+        ],
+        "href": "https://www.espn.com/nfl/player/_/id/4613104/malachi-corley",
+        "text": "Player Card"
+       }
+      ],
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4613104.png",
+       "alt": "Malachi Corley"
+      },
+      "jersey": "11",
+      "position": {
+       "name": "Wide Receiver",
+       "displayName": "Wide Receiver",
+       "abbreviation": "WR"
+      },
+      "collegeAthlete": {
+       "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4613104?lang=en&region=us"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "type": {
+      "id": "2",
+      "name": "INJURY_STATUS_QUESTIONABLE",
+      "description": "questionable",
+      "abbreviation": "Q"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "QUESTIONABLE",
+       "abbreviation": "QUESTIONABLE",
+       "displayDescription": "Questionable"
+      },
+      "type": "Thigh",
+      "location": "Leg",
+      "returnDate": "2026-11-29"
+     }
+    },
+    {
+     "status": "Out",
+     "date": "2026-11-30T00:08Z",
+     "athlete": {
+      "id": "4427238",
+      "uid": "s:20~l:28~a:4427238",
+      "guid": "2126efde-bc9b-0168-dd5a-49fe11331807",
+      "lastName": "Gabriel",
+      "fullName": "Dillon Gabriel",
+      "displayName": "Dillon Gabriel",
+      "shortName": "D. Gabriel",
+      "links": [
+       {
+        "rel": [
+         "playercard",
+         "desktop",
+         "athlete"
+        ],
+        "href": "https://www.espn.com/nfl/player/_/id/4427238/dillon-gabriel",
+        "text": "Player Card"
+       }
+      ],
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4427238.png",
+       "alt": "Dillon Gabriel"
+      },
+      "jersey": "6",
+      "position": {
+       "name": "Quarterback",
+       "displayName": "Quarterback",
+       "abbreviation": "QB"
+      },
+      "collegeAthlete": {
+       "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4427238?lang=en&region=us"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "INACTIVE",
+       "abbreviation": "INACTIVE",
+       "displayDescription": "Inactive"
+      },
+      "type": "Coach's Decision",
+      "location": "Other",
+      "detail": "Not Specified",
+      "side": "Not Specified",
+      "returnDate": "2026-12-06"
+     }
+    },
+    {
+     "status": "Out",
+     "date": "2026-11-29T23:58Z",
+     "athlete": {
+      "id": "4832800",
+      "uid": "s:20~l:28~a:4832800",
+      "guid": "1cb83812-2715-3ded-bb86-4c276fc0060c",
+      "lastName": "Boston",
+      "fullName": "Denzel Boston",
+      "displayName": "Denzel Boston",
+      "shortName": "D. Boston",
+      "links": [
+       {
+        "rel": [
+         "playercard",
+         "desktop",
+         "athlete"
+        ],
+        "href": "https://www.espn.com/nfl/player/_/id/4832800/denzel-boston",
+        "text": "Player Card"
+       }
+      ],
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4832800.png",
+       "alt": "Denzel Boston"
+      },
+      "jersey": "12",
+      "position": {
+       "name": "Wide Receiver",
+       "displayName": "Wide Receiver",
+       "abbreviation": "WR"
+      },
+      "collegeAthlete": {
+       "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4832800?lang=en&region=us"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "INACTIVE",
+       "abbreviation": "INACTIVE",
+       "displayDescription": "Inactive"
+      },
+      "type": "Quadriceps",
+      "location": "Leg",
+      "detail": "Not Specified",
+      "side": "Not Specified",
+      "returnDate": "2026-12-06"
+     }
+    },
+    {
+     "status": "Out",
+     "date": "2026-11-29T23:52Z",
+     "athlete": {
+      "id": "4242516",
+      "uid": "s:20~l:28~a:4242516",
+      "guid": "ddab1ac7-0b9a-37d8-43a2-b5f926307c85",
+      "lastName": "Igbinoghene",
+      "fullName": "Noah Igbinoghene",
+      "displayName": "Noah Igbinoghene",
+      "shortName": "N. Igbinoghene",
+      "links": [
+       {
+        "rel": [
+         "playercard",
+         "desktop",
+         "athlete"
+        ],
+        "href": "https://www.espn.com/nfl/player/_/id/4242516/noah-igbinoghene",
+        "text": "Player Card"
+       }
+      ],
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4242516.png",
+       "alt": "Noah Igbinoghene"
+      },
+      "jersey": "20",
+      "position": {
+       "name": "Cornerback",
+       "displayName": "Cornerback",
+       "abbreviation": "CB"
+      },
+      "collegeAthlete": {
+       "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4242516?lang=en&region=us"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "INACTIVE",
+       "abbreviation": "INACTIVE",
+       "displayDescription": "Inactive"
+      },
+      "type": "Coach's Decision",
+      "location": "Other",
+      "detail": "Not Specified",
+      "side": "Not Specified",
+      "returnDate": "2026-12-06"
+     }
+    },
+    {
+     "status": "Out",
+     "date": "2026-11-29T23:52Z",
+     "athlete": {
+      "id": "4372463",
+      "uid": "s:20~l:28~a:4372463",
+      "guid": "40bf15a1-b444-283a-b4b2-2c438e85fb77",
+      "lastName": "Kromah",
+      "fullName": "Jamree Kromah",
+      "displayName": "Jamree Kromah",
+      "shortName": "J. Kromah",
+      "links": [
+       {
+        "rel": [
+         "playercard",
+         "desktop",
+         "athlete"
+        ],
+        "href": "https://www.espn.com/nfl/player/_/id/4372463/jamree-kromah",
+        "text": "Player Card"
+       }
+      ],
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4372463.png",
+       "alt": "Jamree Kromah"
+      },
+      "position": {
+       "name": "Defensive End",
+       "displayName": "Defensive End",
+       "abbreviation": "DE"
+      },
+      "collegeAthlete": {
+       "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4372463?lang=en&region=us"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "INACTIVE",
+       "abbreviation": "INACTIVE",
+       "displayDescription": "Inactive"
+      },
+      "type": "Coach's Decision",
+      "location": "Other",
+      "detail": "Not Specified",
+      "side": "Not Specified",
+      "returnDate": "2026-12-06"
+     }
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "13",
+    "uid": "s:20~l:28~t:13",
+    "displayName": "Las Vegas Raiders",
+    "abbreviation": "LV",
+    "links": [
+     {
+      "href": "https://www.espn.com/nfl/team/_/name/lv/las-vegas-raiders",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/nfl/team/schedule/_/name/lv",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2024-09-22T22:51Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:59Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard"
+      ],
+      "lastUpdated": "2024-06-25T18:51Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:59Z"
+     }
+    ]
+   },
+   "injuries": [
+    {
+     "status": "Questionable",
+     "date": "2026-11-30T02:53Z",
+     "athlete": {
+      "id": "4045305",
+      "uid": "s:20~l:28~a:4045305",
+      "guid": "62bc4ac2-150d-f17b-f2d2-823883131c3d",
+      "lastName": "Thomas",
+      "fullName": "Ian Thomas",
+      "displayName": "Ian Thomas",
+      "shortName": "I. Thomas",
+      "links": [
+       {
+        "rel": [
+         "playercard",
+         "desktop",
+         "athlete"
+        ],
+        "href": "https://www.espn.com/nfl/player/_/id/4045305/ian-thomas",
+        "text": "Player Card"
+       }
+      ],
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4045305.png",
+       "alt": "Ian Thomas"
+      },
+      "jersey": "80",
+      "position": {
+       "name": "Tight End",
+       "displayName": "Tight End",
+       "abbreviation": "TE"
+      },
+      "collegeAthlete": {
+       "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4045305?lang=en&region=us"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "type": {
+      "id": "2",
+      "name": "INJURY_STATUS_QUESTIONABLE",
+      "description": "questionable",
+      "abbreviation": "Q"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "QUESTIONABLE",
+       "abbreviation": "QUESTIONABLE",
+       "displayDescription": "Questionable"
+      },
+      "type": "Ankle",
+      "location": "Leg",
+      "returnDate": "2026-11-29"
+     }
+    },
+    {
+     "status": "Questionable",
+     "date": "2026-11-30T02:47Z",
+     "athlete": {
+      "id": "5157289",
+      "uid": "s:20~l:28~a:5157289",
+      "guid": "bdb7fee9-c6ad-3975-8252-21a396d6b154",
+      "lastName": "McCoy",
+      "fullName": "Jermod McCoy",
+      "displayName": "Jermod McCoy",
+      "shortName": "J. McCoy",
+      "links": [
+       {
+        "rel": [
+         "playercard",
+         "desktop",
+         "athlete"
+        ],
+        "href": "https://www.espn.com/nfl/player/_/id/5157289/jermod-mccoy",
+        "text": "Player Card"
+       }
+      ],
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nfl/players/full/5157289.png",
+       "alt": "Jermod McCoy"
+      },
+      "jersey": "28",
+      "position": {
+       "name": "Cornerback",
+       "displayName": "Cornerback",
+       "abbreviation": "CB"
+      },
+      "collegeAthlete": {
+       "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/5157289?lang=en&region=us"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "type": {
+      "id": "2",
+      "name": "INJURY_STATUS_QUESTIONABLE",
+      "description": "questionable",
+      "abbreviation": "Q"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "QUESTIONABLE",
+       "abbreviation": "QUESTIONABLE",
+       "displayDescription": "Questionable"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "returnDate": "2026-11-29"
+     }
+    },
+    {
+     "status": "Out",
+     "date": "2026-11-30T00:32Z",
+     "athlete": {
+      "id": "4430896",
+      "uid": "s:20~l:28~a:4430896",
+      "guid": "04ac04e2-8480-3d56-a665-e3836ed62b0f",
+      "lastName": "Pegues",
+      "fullName": "JJ Pegues",
+      "displayName": "JJ Pegues",
+      "shortName": "J. Pegues",
+      "links": [
+       {
+        "rel": [
+         "playercard",
+         "desktop",
+         "athlete"
+        ],
+        "href": "https://www.espn.com/nfl/player/_/id/4430896/jj-pegues",
+        "text": "Player Card"
+       }
+      ],
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4430896.png",
+       "alt": "JJ Pegues"
+      },
+      "jersey": "92",
+      "position": {
+       "name": "Defensive Tackle",
+       "displayName": "Defensive Tackle",
+       "abbreviation": "DT"
+      },
+      "collegeAthlete": {
+       "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4430896?lang=en&region=us"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "INACTIVE",
+       "abbreviation": "INACTIVE",
+       "displayDescription": "Inactive"
+      },
+      "type": "Elbow",
+      "location": "Arm",
+      "detail": "Not Specified",
+      "side": "Not Specified",
+      "returnDate": "2026-12-13"
+     }
+    },
+    {
+     "status": "Out",
+     "date": "2026-11-30T00:00Z",
+     "athlete": {
+      "id": "4432775",
+      "uid": "s:20~l:28~a:4432775",
+      "guid": "aac52bc9-b0cc-3d98-a406-f7ca48dfbc7a",
+      "lastName": "Thornton Jr.",
+      "fullName": "Dont'e Thornton Jr.",
+      "displayName": "Dont'e Thornton Jr.",
+      "shortName": "D. Thornton Jr.",
+      "links": [
+       {
+        "rel": [
+         "playercard",
+         "desktop",
+         "athlete"
+        ],
+        "href": "https://www.espn.com/nfl/player/_/id/4432775/donte-thornton-jr",
+        "text": "Player Card"
+       }
+      ],
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4432775.png",
+       "alt": "Dont'e Thornton Jr."
+      },
+      "jersey": "10",
+      "position": {
+       "name": "Wide Receiver",
+       "displayName": "Wide Receiver",
+       "abbreviation": "WR"
+      },
+      "collegeAthlete": {
+       "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4432775?lang=en&region=us"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "INACTIVE",
+       "abbreviation": "INACTIVE",
+       "displayDescription": "Inactive"
+      },
+      "type": "Coach's Decision",
+      "location": "Other",
+      "detail": "Not Specified",
+      "side": "Not Specified",
+      "returnDate": "2026-12-13"
+     }
+    },
+    {
+     "status": "Out",
+     "date": "2026-11-30T00:00Z",
+     "athlete": {
+      "id": "4429109",
+      "uid": "s:20~l:28~a:4429109",
+      "guid": "5e1bd5c6-f9ba-3fa6-9632-862dd1843f68",
+      "lastName": "Hemingway",
+      "fullName": "Tonka Hemingway",
+      "displayName": "Tonka Hemingway",
+      "shortName": "T. Hemingway",
+      "links": [
+       {
+        "rel": [
+         "playercard",
+         "desktop",
+         "athlete"
+        ],
+        "href": "https://www.espn.com/nfl/player/_/id/4429109/tonka-hemingway",
+        "text": "Player Card"
+       }
+      ],
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4429109.png",
+       "alt": "Tonka Hemingway"
+      },
+      "jersey": "97",
+      "position": {
+       "name": "Defensive Tackle",
+       "displayName": "Defensive Tackle",
+       "abbreviation": "DT"
+      },
+      "collegeAthlete": {
+       "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4429109?lang=en&region=us"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "INACTIVE",
+       "abbreviation": "INACTIVE",
+       "displayDescription": "Inactive"
+      },
+      "type": "Upper Body",
+      "location": "Torso",
+      "detail": "Stinger",
+      "side": "Not Specified",
+      "returnDate": "2026-12-13"
+     }
+    }
+   ]
+  }
+ ],
+ "seasonseries": null,
+ "scoringPlays": [
+  {
+   "id": "4018730861528",
+   "type": {
+    "id": "59",
+    "text": "Field Goal Good",
+    "abbreviation": "FG"
+   },
+   "text": "Andre Szmyt 36 Yd Field Goal ",
+   "awayScore": 0,
+   "homeScore": 3,
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 290.0,
+    "displayValue": "4:50"
+   },
+   "team": {
+    "id": "5",
+    "uid": "s:20~l:28~t:5",
+    "displayName": "Cleveland Browns",
+    "abbreviation": "CLE",
+    "links": [
+     {
+      "href": "https://www.espn.com/nfl/team/_/name/cle/cleveland-browns",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/nfl/team/schedule/_/name/cle",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     }
+    ]
+   },
+   "scoringType": {
+    "name": "field-goal",
+    "displayName": "Field Goal",
+    "abbreviation": "FG"
+   }
+  },
+  {
+   "id": "4018730861727",
+   "type": {
+    "id": "59",
+    "text": "Field Goal Good",
+    "abbreviation": "FG"
+   },
+   "text": "Matt Gay 54 Yd Field Goal",
+   "awayScore": 3,
+   "homeScore": 3,
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 68.0,
+    "displayValue": "1:08"
+   },
+   "team": {
+    "id": "13",
+    "uid": "s:20~l:28~t:13",
+    "displayName": "Las Vegas Raiders",
+    "abbreviation": "LV",
+    "links": [
+     {
+      "href": "https://www.espn.com/nfl/team/_/name/lv/las-vegas-raiders",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/nfl/team/schedule/_/name/lv",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2024-09-22T22:51Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:59Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard"
+      ],
+      "lastUpdated": "2024-06-25T18:51Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:59Z"
+     }
+    ]
+   },
+   "scoringType": {
+    "name": "field-goal",
+    "displayName": "Field Goal",
+    "abbreviation": "FG"
+   }
+  },
+  {
+   "id": "4018730862033",
+   "type": {
+    "id": "67",
+    "text": "Passing Touchdown",
+    "abbreviation": "TD"
+   },
+   "text": "Jerry Jeudy 4 Yd pass from Deshaun Watson (Andre Szmyt Kick)",
+   "awayScore": 3,
+   "homeScore": 10,
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4.0,
+    "displayValue": "0:04"
+   },
+   "team": {
+    "id": "5",
+    "uid": "s:20~l:28~t:5",
+    "displayName": "Cleveland Browns",
+    "abbreviation": "CLE",
+    "links": [
+     {
+      "href": "https://www.espn.com/nfl/team/_/name/cle/cleveland-browns",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/nfl/team/schedule/_/name/cle",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     }
+    ]
+   },
+   "scoringType": {
+    "name": "touchdown",
+    "displayName": "Touchdown",
+    "abbreviation": "TD"
+   }
+  },
+  {
+   "id": "4018730862258",
+   "type": {
+    "id": "67",
+    "text": "Passing Touchdown",
+    "abbreviation": "TD"
+   },
+   "text": "Michael Mayer 22 Yd pass from Fernando Mendoza (Matt Gay Kick)",
+   "awayScore": 10,
+   "homeScore": 10,
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "value": 801.0,
+    "displayValue": "13:21"
+   },
+   "team": {
+    "id": "13",
+    "uid": "s:20~l:28~t:13",
+    "displayName": "Las Vegas Raiders",
+    "abbreviation": "LV",
+    "links": [
+     {
+      "href": "https://www.espn.com/nfl/team/_/name/lv/las-vegas-raiders",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/nfl/team/schedule/_/name/lv",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2024-09-22T22:51Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:59Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard"
+      ],
+      "lastUpdated": "2024-06-25T18:51Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:59Z"
+     }
+    ]
+   },
+   "scoringType": {
+    "name": "touchdown",
+    "displayName": "Touchdown",
+    "abbreviation": "TD"
+   }
+  },
+  {
+   "id": "4018730862745",
+   "type": {
+    "id": "59",
+    "text": "Field Goal Good",
+    "abbreviation": "FG"
+   },
+   "text": "Andre Szmyt 48 Yd Field Goal ",
+   "awayScore": 10,
+   "homeScore": 13,
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "value": 237.0,
+    "displayValue": "3:57"
+   },
+   "team": {
+    "id": "5",
+    "uid": "s:20~l:28~t:5",
+    "displayName": "Cleveland Browns",
+    "abbreviation": "CLE",
+    "links": [
+     {
+      "href": "https://www.espn.com/nfl/team/_/name/cle/cleveland-browns",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/nfl/team/schedule/_/name/cle",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     }
+    ]
+   },
+   "scoringType": {
+    "name": "field-goal",
+    "displayName": "Field Goal",
+    "abbreviation": "FG"
+   }
+  },
+  {
+   "id": "4018730863068",
+   "type": {
+    "id": "59",
+    "text": "Field Goal Good",
+    "abbreviation": "FG"
+   },
+   "text": "Matt Gay 38 Yd Field Goal",
+   "awayScore": 13,
+   "homeScore": 13,
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "value": 854.0,
+    "displayValue": "14:14"
+   },
+   "team": {
+    "id": "13",
+    "uid": "s:20~l:28~t:13",
+    "displayName": "Las Vegas Raiders",
+    "abbreviation": "LV",
+    "links": [
+     {
+      "href": "https://www.espn.com/nfl/team/_/name/lv/las-vegas-raiders",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/nfl/team/schedule/_/name/lv",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2024-09-22T22:51Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:59Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard"
+      ],
+      "lastUpdated": "2024-06-25T18:51Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:59Z"
+     }
+    ]
+   },
+   "scoringType": {
+    "name": "field-goal",
+    "displayName": "Field Goal",
+    "abbreviation": "FG"
+   }
+  }
+ ],
+ "winprobability": [
+  {
+   "homeWinPercentage": 0.6706,
+   "tiePercentage": 0.0,
+   "playId": "4018730861"
+  },
+  {
+   "homeWinPercentage": 0.6464,
+   "tiePercentage": 0.0,
+   "playId": "40187308640"
+  },
+  {
+   "homeWinPercentage": 0.6307,
+   "tiePercentage": 0.0,
+   "playId": "40187308663"
+  },
+  "len=143"
+ ],
+ "header": {
+  "id": "401873086",
+  "uid": "s:20~l:28~e:401873086",
+  "season": {
+   "year": 2026,
+   "current": true,
+   "type": 2
+  },
+  "timeValid": true,
+  "competitions": [
+   {
+    "id": "401873086",
+    "uid": "s:20~l:28~e:401873086~c:401873086",
+    "date": "2026-11-30T01:20Z",
+    "neutralSite": false,
+    "conferenceCompetition": false,
+    "boxscoreAvailable": true,
+    "commentaryAvailable": false,
+    "liveAvailable": true,
+    "onWatchESPN": false,
+    "recent": true,
+    "wallclockAvailable": true,
+    "boxscoreSource": "full",
+    "playByPlaySource": "full",
+    "competitors": [
+     {
+      "id": "5",
+      "uid": "s:20~l:28~t:5",
+      "order": 0,
+      "homeAway": "home",
+      "team": {
+       "id": "5",
+       "guid": "539babc5-e5fb-753b-8ae1-c15032a91ef4",
+       "uid": "s:20~l:28~t:5",
+       "location": "Cleveland",
+       "name": "Browns",
+       "nickname": "Browns",
+       "abbreviation": "CLE",
+       "displayName": "Cleveland Browns",
+       "color": "472a08",
+       "alternateColor": "ff3c00",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-06-25T18:47Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/cle.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2024-06-25T18:47Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "scoreboard"
+         ],
+         "lastUpdated": "2024-06-25T18:47Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/cle.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ],
+         "lastUpdated": "2024-06-25T18:47Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/grayscale.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "grayscale"
+         ],
+         "lastUpdated": "2026-03-30T20:28Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/primary_logo_on_white_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_white_color"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/primary_logo_on_black_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_black_color"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/primary_logo_on_primary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_primary_color"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/primary_logo_on_secondary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_secondary_color"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/primary_logo_black.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_black"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/primary_logo_white.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_white"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/secondary_logo_on_white_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_white_color"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/secondary_logo_on_black_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_black_color"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/secondary_logo_on_primary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_primary_color"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/secondary_logo_on_secondary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_secondary_color"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/secondary_logo_black.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_black"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/secondary_logo_white.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_white"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        }
+       ],
+       "links": [
+        {
+         "rel": [
+          "clubhouse",
+          "desktop",
+          "team"
+         ],
+         "href": "https://www.espn.com/nfl/team/_/name/cle/cleveland-browns",
+         "text": "Clubhouse"
+        }
+       ]
+      },
+      "score": "13",
+      "linescores": [
+       {
+        "displayValue": "0"
+       },
+       {
+        "displayValue": "10"
+       },
+       {
+        "displayValue": "3"
+       },
+       {
+        "displayValue": "0"
+       }
+      ],
+      "record": [
+       {
+        "type": "total",
+        "summary": "6-4",
+        "displayValue": "6-4"
+       },
+       {
+        "type": "home",
+        "summary": "4-0",
+        "displayValue": "4-0"
+       },
+       {
+        "type": "vsconf",
+        "summary": "4-3",
+        "displayValue": "4-3"
+       }
+      ],
+      "timeoutsUsed": 0,
+      "possession": false
+     },
+     {
+      "id": "13",
+      "uid": "s:20~l:28~t:13",
+      "order": 1,
+      "homeAway": "away",
+      "team": {
+       "id": "13",
+       "guid": "b18540eb-6f2b-534c-e7f9-9bd930518da9",
+       "uid": "s:20~l:28~t:13",
+       "location": "Las Vegas",
+       "name": "Raiders",
+       "nickname": "Raiders",
+       "abbreviation": "LV",
+       "displayName": "Las Vegas Raiders",
+       "color": "000000",
+       "alternateColor": "a5acaf",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-09-22T22:51Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/lv.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2024-06-25T18:59Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lv.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "scoreboard"
+         ],
+         "lastUpdated": "2024-06-25T18:51Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lv.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ],
+         "lastUpdated": "2024-06-25T18:59Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/b18540eb-6f2b-534c-e7f9-9bd930518da9/logos/grayscale.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "grayscale"
+         ],
+         "lastUpdated": "2026-03-31T12:53Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/b18540eb-6f2b-534c-e7f9-9bd930518da9/logos/primary_logo_on_white_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_white_color"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/b18540eb-6f2b-534c-e7f9-9bd930518da9/logos/primary_logo_on_black_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_black_color"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/b18540eb-6f2b-534c-e7f9-9bd930518da9/logos/primary_logo_on_primary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_primary_color"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/b18540eb-6f2b-534c-e7f9-9bd930518da9/logos/primary_logo_on_secondary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_secondary_color"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/b18540eb-6f2b-534c-e7f9-9bd930518da9/logos/primary_logo_black.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_black"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/b18540eb-6f2b-534c-e7f9-9bd930518da9/logos/primary_logo_white.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_white"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/b18540eb-6f2b-534c-e7f9-9bd930518da9/logos/secondary_logo_on_white_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_white_color"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/b18540eb-6f2b-534c-e7f9-9bd930518da9/logos/secondary_logo_on_black_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_black_color"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/b18540eb-6f2b-534c-e7f9-9bd930518da9/logos/secondary_logo_on_primary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_primary_color"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/b18540eb-6f2b-534c-e7f9-9bd930518da9/logos/secondary_logo_on_secondary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_secondary_color"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/b18540eb-6f2b-534c-e7f9-9bd930518da9/logos/secondary_logo_black.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_black"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/b18540eb-6f2b-534c-e7f9-9bd930518da9/logos/secondary_logo_white.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_white"
+         ],
+         "lastUpdated": "2026-07-22T20:30Z"
+        }
+       ],
+       "links": [
+        {
+         "rel": [
+          "clubhouse",
+          "desktop",
+          "team"
+         ],
+         "href": "https://www.espn.com/nfl/team/_/name/lv/las-vegas-raiders",
+         "text": "Clubhouse"
+        }
+       ]
+      },
+      "score": "13",
+      "linescores": [
+       {
+        "displayValue": "0"
+       },
+       {
+        "displayValue": "3"
+       },
+       {
+        "displayValue": "7"
+       },
+       {
+        "displayValue": "3"
+       }
+      ],
+      "record": [
+       {
+        "type": "total",
+        "summary": "4-7",
+        "displayValue": "4-7"
+       },
+       {
+        "type": "road",
+        "summary": "3-3",
+        "displayValue": "3-3"
+       },
+       {
+        "type": "vsconf",
+        "summary": "3-4",
+        "displayValue": "3-4"
+       }
+      ],
+      "timeoutsUsed": 0,
+      "possession": true
+     }
+    ],
+    "status": {
+     "displayClock": "11:34",
+     "period": 4,
+     "type": {
+      "id": "2",
+      "name": "STATUS_IN_PROGRESS",
+      "state": "in",
+      "completed": false,
+      "description": "In Progress",
+      "detail": "11:34 - 4th Quarter",
+      "shortDetail": "11:34 - 4th",
+      "statusPrimary": "11:34",
+      "statusSecondary": "4th"
+     },
+     "isTBDFlex": false,
+     "displayPeriod": "4th"
+    },
+    "odds": [
+     {
+      "awayTeamOdds": {
+       "favorite": false,
+       "underdog": true,
+       "moneyLine": 214,
+       "spreadOdds": -109.0,
+       "open": {
+        "favorite": false,
+        "pointSpread": {
+         "alternateDisplayValue": "+2.5",
+         "american": "+2.5"
+        },
+        "spread": {
+         "value": 1.86,
+         "displayValue": "20/23",
+         "alternateDisplayValue": "-115",
+         "decimal": 1.86,
+         "fraction": "20/23",
+         "american": "-115"
+        },
+        "moneyLine": {
+         "value": 2.1,
+         "displayValue": "11/10",
+         "alternateDisplayValue": "+110",
+         "decimal": 2.1,
+         "fraction": "11/10",
+         "american": "+110"
+        }
+       },
+       "close": {
+        "pointSpread": {
+         "alternateDisplayValue": "+6.5",
+         "american": "+6.5"
+        },
+        "spread": {
+         "value": 1.91,
+         "displayValue": "100/109",
+         "alternateDisplayValue": "-109",
+         "decimal": 1.91,
+         "fraction": "100/109",
+         "american": "-109"
+        },
+        "moneyLine": {
+         "value": 3.14,
+         "displayValue": "107/50",
+         "alternateDisplayValue": "+214",
+         "decimal": 3.14,
+         "fraction": "107/50",
+         "american": "+214"
+        }
+       },
+       "current": {
+        "pointSpread": {
+         "alternateDisplayValue": "+6.5",
+         "american": "+6.5"
+        },
+        "spread": {
+         "value": 1.91,
+         "displayValue": "100/109",
+         "alternateDisplayValue": "-109",
+         "decimal": 1.91,
+         "fraction": "100/109",
+         "american": "-109"
+        },
+        "moneyLine": {
+         "value": 3.14,
+         "displayValue": "107/50",
+         "alternateDisplayValue": "+214",
+         "decimal": 3.14,
+         "fraction": "107/50",
+         "american": "+214"
+        }
+       },
+       "team": {
+        "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/13?lang=en&region=us"
+       }
+      },
+      "homeTeamOdds": {
+       "favorite": true,
+       "underdog": false,
+       "moneyLine": -259,
+       "spreadOdds": -110.0,
+       "open": {
+        "favorite": true,
+        "pointSpread": {
+         "alternateDisplayValue": "-2.5",
+         "american": "-2.5"
+        },
+        "spread": {
+         "value": 1.95,
+         "displayValue": "20/21",
+         "alternateDisplayValue": "-105",
+         "decimal": 1.95,
+         "fraction": "20/21",
+         "american": "-105"
+        },
+        "moneyLine": {
+         "value": 1.76,
+         "displayValue": "10/13",
+         "alternateDisplayValue": "-130",
+         "decimal": 1.76,
+         "fraction": "10/13",
+         "american": "-130"
+        }
+       },
+       "close": {
+        "pointSpread": {
+         "alternateDisplayValue": "-6.5",
+         "american": "-6.5"
+        },
+        "spread": {
+         "value": 1.9,
+         "displayValue": "10/11",
+         "alternateDisplayValue": "-110",
+         "decimal": 1.9,
+         "fraction": "10/11",
+         "american": "-110"
+        },
+        "moneyLine": {
+         "value": 1.38,
+         "displayValue": "100/259",
+         "alternateDisplayValue": "-259",
+         "decimal": 1.38,
+         "fraction": "100/259",
+         "american": "-259"
+        }
+       },
+       "current": {
+        "pointSpread": {
+         "alternateDisplayValue": "-6.5",
+         "american": "-6.5"
+        },
+        "spread": {
+         "value": 1.9,
+         "displayValue": "10/11",
+         "alternateDisplayValue": "-110",
+         "decimal": 1.9,
+         "fraction": "10/11",
+         "american": "-110"
+        },
+        "moneyLine": {
+         "value": 1.38,
+         "displayValue": "100/259",
+         "alternateDisplayValue": "-259",
+         "decimal": 1.38,
+         "fraction": "100/259",
+         "american": "-259"
+        }
+       },
+       "team": {
+        "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+       }
+      },
+      "close": {
+       "over": {
+        "value": 1.88,
+        "displayValue": "100/113",
+        "alternateDisplayValue": "-113",
+        "decimal": 1.88,
+        "fraction": "100/113",
+        "american": "-113"
+       },
+       "under": {
+        "value": 1.94,
+        "displayValue": "50/53",
+        "alternateDisplayValue": "-106",
+        "decimal": 1.94,
+        "fraction": "50/53",
+        "american": "-106"
+       },
+       "total": {
+        "alternateDisplayValue": "36.5",
+        "american": "36.5"
+       }
+      },
+      "current": {
+       "over": {
+        "value": 1.88,
+        "displayValue": "100/113",
+        "alternateDisplayValue": "-113",
+        "decimal": 1.88,
+        "fraction": "100/113",
+        "american": "-113"
+       },
+       "under": {
+        "value": 1.94,
+        "displayValue": "50/53",
+        "alternateDisplayValue": "-106",
+        "decimal": 1.94,
+        "fraction": "50/53",
+        "american": "-106"
+       },
+       "total": {
+        "alternateDisplayValue": "36.5",
+        "american": "36.5"
+       }
+      },
+      "propBets": [
+       {
+        "type": {
+         "id": "8",
+         "name": "Total Passing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "8",
+         "name": "Total Passing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "8",
+         "name": "Total Passing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "8",
+         "name": "Total Passing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "9",
+         "name": "Total Pass Completions (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "9",
+         "name": "Total Pass Completions (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "9",
+         "name": "Total Pass Completions (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "9",
+         "name": "Total Pass Completions (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "10",
+         "name": "Total Passing Touchdowns (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "10",
+         "name": "Total Passing Touchdowns (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "10",
+         "name": "Total Passing Touchdowns (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "10",
+         "name": "Total Passing Touchdowns (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "11",
+         "name": "Total Carries (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "11",
+         "name": "Total Carries (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "11",
+         "name": "Total Carries (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "11",
+         "name": "Total Carries (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "11",
+         "name": "Total Carries (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "11",
+         "name": "Total Carries (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "11",
+         "name": "Total Carries (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "11",
+         "name": "Total Carries (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "11",
+         "name": "Total Carries (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "11",
+         "name": "Total Carries (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "12",
+         "name": "Total Rushing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "12",
+         "name": "Total Rushing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "12",
+         "name": "Total Rushing Yards (incl. overtime)"
+        }
+       }
+      ]
+     },
+     {
+      "awayTeamOdds": {
+       "favorite": false,
+       "underdog": true,
+       "moneyLine": 172,
+       "spreadOdds": -165.0,
+       "open": {
+        "favorite": false,
+        "pointSpread": {
+         "alternateDisplayValue": "+5.5",
+         "american": "+5.5"
+        },
+        "spread": {
+         "value": 1.93,
+         "displayValue": "100/107",
+         "alternateDisplayValue": "-107",
+         "decimal": 1.93,
+         "fraction": "100/107",
+         "american": "-107"
+        },
+        "moneyLine": {
+         "value": 3.06,
+         "displayValue": "103/50",
+         "alternateDisplayValue": "+206",
+         "decimal": 3.06,
+         "fraction": "103/50",
+         "american": "+206"
+        }
+       },
+       "current": {
+        "pointSpread": {
+         "alternateDisplayValue": "+3.5",
+         "american": "+3.5"
+        },
+        "spread": {
+         "value": 1.6,
+         "displayValue": "20/33",
+         "alternateDisplayValue": "-165",
+         "decimal": 1.6,
+         "fraction": "20/33",
+         "american": "-165"
+        },
+        "moneyLine": {
+         "value": 2.72,
+         "displayValue": "43/25",
+         "alternateDisplayValue": "+172",
+         "decimal": 2.72,
+         "fraction": "43/25",
+         "american": "+172"
+        }
+       },
+       "team": {
+        "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/13?lang=en&region=us"
+       }
+      },
+      "homeTeamOdds": {
+       "favorite": true,
+       "underdog": false,
+       "moneyLine": -233,
+       "spreadOdds": 124.0,
+       "open": {
+        "favorite": true,
+        "pointSpread": {
+         "alternateDisplayValue": "-5.5",
+         "american": "-5.5"
+        },
+        "spread": {
+         "value": 1.81,
+         "displayValue": "100/123",
+         "alternateDisplayValue": "-123",
+         "decimal": 1.81,
+         "fraction": "100/123",
+         "american": "-123"
+        },
+        "moneyLine": {
+         "value": 1.37,
+         "displayValue": "50/133",
+         "alternateDisplayValue": "-266",
+         "decimal": 1.37,
+         "fraction": "50/133",
+         "american": "-266"
+        }
+       },
+       "current": {
+        "pointSpread": {
+         "alternateDisplayValue": "-3.5",
+         "american": "-3.5"
+        },
+        "spread": {
+         "value": 2.24,
+         "displayValue": "31/25",
+         "alternateDisplayValue": "+124",
+         "decimal": 2.24,
+         "fraction": "31/25",
+         "american": "+124"
+        },
+        "moneyLine": {
+         "value": 1.42,
+         "displayValue": "100/233",
+         "alternateDisplayValue": "-233",
+         "decimal": 1.42,
+         "fraction": "100/233",
+         "american": "-233"
+        }
+       },
+       "team": {
+        "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+       }
+      },
+      "current": {
+       "over": {
+        "value": 2.0,
+        "displayValue": "1/1",
+        "alternateDisplayValue": "+100",
+        "decimal": 2.0,
+        "fraction": "1/1",
+        "american": "+100"
+       },
+       "under": {
+        "value": 1.75,
+        "displayValue": "25/33",
+        "alternateDisplayValue": "-132",
+        "decimal": 1.75,
+        "fraction": "25/33",
+        "american": "-132"
+       },
+       "total": {
+        "alternateDisplayValue": "35.5",
+        "american": "35.5"
+       }
+      },
+      "propBets": [
+       {
+        "type": {
+         "id": "8",
+         "name": "Total Passing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "8",
+         "name": "Total Passing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "8",
+         "name": "Total Passing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "8",
+         "name": "Total Passing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "10",
+         "name": "Total Passing Touchdowns (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "10",
+         "name": "Total Passing Touchdowns (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "10",
+         "name": "Total Passing Touchdowns (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "10",
+         "name": "Total Passing Touchdowns (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "12",
+         "name": "Total Rushing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "12",
+         "name": "Total Rushing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "12",
+         "name": "Total Rushing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "12",
+         "name": "Total Rushing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "12",
+         "name": "Total Rushing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "12",
+         "name": "Total Rushing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "12",
+         "name": "Total Rushing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "12",
+         "name": "Total Rushing Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "13",
+         "name": "Total Receiving Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "13",
+         "name": "Total Receiving Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "13",
+         "name": "Total Receiving Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "13",
+         "name": "Total Receiving Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "13",
+         "name": "Total Receiving Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "13",
+         "name": "Total Receiving Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "13",
+         "name": "Total Receiving Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "13",
+         "name": "Total Receiving Yards (incl. overtime)"
+        }
+       },
+       {
+        "type": {
+         "id": "13",
+         "name": "Total Receiving Yards (incl. overtime)"
+        }
+       }
+      ]
+     }
+    ],
+    "broadcasts": [
+     {
+      "type": {
+       "id": "1",
+       "shortName": "TV"
+      },
+      "market": {
+       "id": "1",
+       "type": "National"
+      },
+      "media": {
+       "shortName": "NBC"
+      },
+      "lang": "en",
+      "region": "us",
+      "isNational": true
+     }
+    ],
+    "boxscoreMinutes": true
+   }
+  ],
+  "links": [
+   {
+    "rel": [
+     "live",
+     "desktop",
+     "event"
+    ],
+    "href": "https://www.espn.com/nfl/game?gameId=401873086",
+    "text": "Gamecast",
+    "shortText": "Gamecast",
+    "isExternal": false,
+    "isPremium": false
+   },
+   {
+    "rel": [
+     "boxscore",
+     "desktop",
+     "event"
+    ],
+    "href": "https://www.espn.com/nfl/boxscore/_/gameId/401873086",
+    "text": "Box Score",
+    "shortText": "Box Score",
+    "isExternal": false,
+    "isPremium": false
+   },
+   {
+    "rel": [
+     "pbp",
+     "desktop",
+     "event"
+    ],
+    "href": "https://www.espn.com/nfl/playbyplay/_/gameId/401873086",
+    "text": "Play-by-Play",
+    "shortText": "Play-by-Play",
+    "isExternal": false,
+    "isPremium": false
+   },
+   {
+    "rel": [
+     "teamstats",
+     "desktop",
+     "event"
+    ],
+    "href": "https://www.espn.com/nfl/matchup?gameId=401873086",
+    "text": "Team Stats",
+    "shortText": "Team Stats",
+    "isExternal": false,
+    "isPremium": false
+   },
+   {
+    "rel": [
+     "odds",
+     "desktop",
+     "event"
+    ],
+    "href": "https://www.espn.com/nfl/odds/_/gameId/401873086",
+    "text": "Odds",
+    "shortText": "Odds",
+    "isExternal": false,
+    "isPremium": false
+   }
+  ],
+  "week": 12,
+  "league": {
+   "id": "28",
+   "uid": "s:20~l:28",
+   "name": "National Football League",
+   "abbreviation": "NFL",
+   "shortName": "NFL",
+   "slug": "nfl",
+   "isTournament": false,
+   "links": [
+    {
+     "rel": [
+      "index",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/nfl/",
+     "text": "Index"
+    },
+    {
+     "rel": [
+      "index",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:28",
+     "text": "Index"
+    },
+    {
+     "rel": [
+      "schedule",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/nfl/schedule",
+     "text": "Schedule"
+    },
+    {
+     "rel": [
+      "schedule",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:28&section=scores",
+     "text": "Schedule"
+    },
+    {
+     "rel": [
+      "standings",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/nfl/standings",
+     "text": "Standings"
+    },
+    {
+     "rel": [
+      "standings",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:28&section=standings",
+     "text": "Standings"
+    },
+    {
+     "rel": [
+      "rankings",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/nfl/powerrankings",
+     "text": "Power Rankings"
+    },
+    {
+     "rel": [
+      "scores",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/nfl/scoreboard",
+     "text": "Scores"
+    },
+    {
+     "rel": [
+      "scores",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:28&section=scores",
+     "text": "Scores"
+    },
+    {
+     "rel": [
+      "stats",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/nfl/stats",
+     "text": "Stats"
+    },
+    {
+     "rel": [
+      "stats",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:28&section=stats",
+     "text": "Stats"
+    },
+    {
+     "rel": [
+      "teams",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/nfl/teams",
+     "text": "Teams"
+    },
+    {
+     "rel": [
+      "athletes",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/nfl/players",
+     "text": "Players"
+    },
+    {
+     "rel": [
+      "injuries",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/nfl/injuries",
+     "text": "Injuries"
+    },
+    {
+     "rel": [
+      "odds",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/nfl/odds",
+     "text": "Odds"
+    },
+    {
+     "rel": [
+      "odds",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:28&section=odds",
+     "text": "Odds"
+    },
+    {
+     "rel": [
+      "playoff-bracket",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/nfl/playoff-bracket",
+     "text": "Bracket"
+    },
+    {
+     "rel": [
+      "playoff-bracket",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:28&section=bracket",
+     "text": "Bracket"
+    },
+    {
+     "rel": [
+      "freeagency",
+      "desktop",
+      "league"
+     ],
+     "href": "https://insider.espn.com/nfl/freeagency/",
+     "text": "Freeagency"
+    }
+   ],
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    },
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/leagues/500-dark/nfl.png",
+     "rel": [
+      "full",
+      "dark"
+     ]
+    }
+   ]
+  }
+ },
+ "predictor": null,
+ "againstTheSpread": [
+  {
+   "team": {
+    "id": "13",
+    "uid": "s:20~l:28~t:13",
+    "displayName": "Las Vegas Raiders",
+    "abbreviation": "LV",
+    "links": [
+     {
+      "href": "https://www.espn.com/nfl/team/_/name/lv/las-vegas-raiders",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/nfl/team/schedule/_/name/lv",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2024-09-22T22:51Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:59Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard"
+      ],
+      "lastUpdated": "2024-06-25T18:51Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lv.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:59Z"
+     }
+    ]
+   },
+   "records": []
+  },
+  {
+   "team": {
+    "id": "5",
+    "uid": "s:20~l:28~t:5",
+    "displayName": "Cleveland Browns",
+    "abbreviation": "CLE",
+    "links": [
+     {
+      "href": "https://www.espn.com/nfl/team/_/name/cle/cleveland-browns",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/nfl/team/schedule/_/name/cle",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "scoreboard",
+       "dark"
+      ],
+      "lastUpdated": "2024-06-25T18:47Z"
+     }
+    ]
+   },
+   "records": []
+  }
+ ],
+ "standings": {
+  "fullViewLink": {
+   "text": "Full Standings",
+   "href": "https://www.espn.com/nfl/standings"
+  },
+  "header": "2026 Standings",
+  "groups": [
+   {
+    "standings": {
+     "entries": [
+      {
+       "team": "Denver",
+       "link": "https://www.espn.com/nfl/team/_/name/den/denver-broncos",
+       "id": "7",
+       "uid": "s:20~l:28~t:7",
+       "stats": [
+        {
+         "name": "losses",
+         "displayName": "Losses",
+         "shortDisplayName": "L",
+         "description": "Losses",
+         "abbreviation": "L",
+         "type": "losses",
+         "value": 3.0,
+         "displayValue": "3"
+        },
+        {
+         "name": "pointsAgainst",
+         "displayName": "Points Against",
+         "shortDisplayName": "PA",
+         "description": "Total Points Against",
+         "abbreviation": "PA",
+         "type": "pointsagainst",
+         "value": 237.0,
+         "displayValue": "237"
+        },
+        {
+         "name": "pointsFor",
+         "displayName": "Points For",
+         "shortDisplayName": "PF",
+         "description": "Total Points For",
+         "abbreviation": "PF",
+         "type": "pointsfor",
+         "value": 241.0,
+         "displayValue": "241"
+        },
+        {
+         "name": "ties",
+         "displayName": "Ties",
+         "shortDisplayName": "T",
+         "description": "Ties",
+         "abbreviation": "T",
+         "type": "ties",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "winPercent",
+         "displayName": "Win Percentage",
+         "shortDisplayName": "PCT",
+         "description": "Winning Percentage",
+         "abbreviation": "PCT",
+         "type": "winpercent",
+         "value": 0.72727275,
+         "displayValue": ".727"
+        },
+        {
+         "name": "wins",
+         "displayName": "Wins",
+         "shortDisplayName": "W",
+         "description": "Wins",
+         "abbreviation": "W",
+         "type": "wins",
+         "value": 8.0,
+         "displayValue": "8"
+        },
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "Any",
+         "type": "total",
+         "summary": "8-3",
+         "displayValue": "8-3"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-06-25T18:48Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/den.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ],
+         "lastUpdated": "2024-06-25T18:59Z"
+        }
+       ]
+      },
+      {
+       "team": "Kansas City",
+       "link": "https://www.espn.com/nfl/team/_/name/kc/kansas-city-chiefs",
+       "id": "12",
+       "uid": "s:20~l:28~t:12",
+       "stats": [
+        {
+         "name": "losses",
+         "displayName": "Losses",
+         "shortDisplayName": "L",
+         "description": "Losses",
+         "abbreviation": "L",
+         "type": "losses",
+         "value": 3.0,
+         "displayValue": "3"
+        },
+        {
+         "name": "pointsAgainst",
+         "displayName": "Points Against",
+         "shortDisplayName": "PA",
+         "description": "Total Points Against",
+         "abbreviation": "PA",
+         "type": "pointsagainst",
+         "value": 176.0,
+         "displayValue": "176"
+        },
+        {
+         "name": "pointsFor",
+         "displayName": "Points For",
+         "shortDisplayName": "PF",
+         "description": "Total Points For",
+         "abbreviation": "PF",
+         "type": "pointsfor",
+         "value": 281.0,
+         "displayValue": "281"
+        },
+        {
+         "name": "ties",
+         "displayName": "Ties",
+         "shortDisplayName": "T",
+         "description": "Ties",
+         "abbreviation": "T",
+         "type": "ties",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "winPercent",
+         "displayName": "Win Percentage",
+         "shortDisplayName": "PCT",
+         "description": "Winning Percentage",
+         "abbreviation": "PCT",
+         "type": "winpercent",
+         "value": 0.72727275,
+         "displayValue": ".727"
+        },
+        {
+         "name": "wins",
+         "displayName": "Wins",
+         "shortDisplayName": "W",
+         "description": "Wins",
+         "abbreviation": "W",
+         "type": "wins",
+         "value": 8.0,
+         "displayValue": "8"
+        },
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "Any",
+         "type": "total",
+         "summary": "8-3",
+         "displayValue": "8-3"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-06-25T18:51Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/kc.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ],
+         "lastUpdated": "2024-06-25T18:51Z"
+        }
+       ]
+      },
+      {
+       "team": "Las Vegas",
+       "link": "https://www.espn.com/nfl/team/_/name/lv/las-vegas-raiders",
+       "id": "13",
+       "uid": "s:20~l:28~t:13",
+       "stats": [
+        {
+         "name": "losses",
+         "displayName": "Losses",
+         "shortDisplayName": "L",
+         "description": "Losses",
+         "abbreviation": "L",
+         "type": "losses",
+         "value": 7.0,
+         "displayValue": "7"
+        },
+        {
+         "name": "pointsAgainst",
+         "displayName": "Points Against",
+         "shortDisplayName": "PA",
+         "description": "Total Points Against",
+         "abbreviation": "PA",
+         "type": "pointsagainst",
+         "value": 327.0,
+         "displayValue": "327"
+        },
+        {
+         "name": "pointsFor",
+         "displayName": "Points For",
+         "shortDisplayName": "PF",
+         "description": "Total Points For",
+         "abbreviation": "PF",
+         "type": "pointsfor",
+         "value": 275.0,
+         "displayValue": "275"
+        },
+        {
+         "name": "ties",
+         "displayName": "Ties",
+         "shortDisplayName": "T",
+         "description": "Ties",
+         "abbreviation": "T",
+         "type": "ties",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "winPercent",
+         "displayName": "Win Percentage",
+         "shortDisplayName": "PCT",
+         "description": "Winning Percentage",
+         "abbreviation": "PCT",
+         "type": "winpercent",
+         "value": 0.36363637,
+         "displayValue": ".364"
+        },
+        {
+         "name": "wins",
+         "displayName": "Wins",
+         "shortDisplayName": "W",
+         "description": "Wins",
+         "abbreviation": "W",
+         "type": "wins",
+         "value": 4.0,
+         "displayValue": "4"
+        },
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "Any",
+         "type": "total",
+         "summary": "4-7",
+         "displayValue": "4-7"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-09-22T22:51Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lv.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ],
+         "lastUpdated": "2024-06-25T18:59Z"
+        }
+       ]
+      },
+      {
+       "team": "Los Angeles",
+       "link": "https://www.espn.com/nfl/team/_/name/lac/los-angeles-chargers",
+       "id": "24",
+       "uid": "s:20~l:28~t:24",
+       "stats": [
+        {
+         "name": "losses",
+         "displayName": "Losses",
+         "shortDisplayName": "L",
+         "description": "Losses",
+         "abbreviation": "L",
+         "type": "losses",
+         "value": 10.0,
+         "displayValue": "10"
+        },
+        {
+         "name": "pointsAgainst",
+         "displayName": "Points Against",
+         "shortDisplayName": "PA",
+         "description": "Total Points Against",
+         "abbreviation": "PA",
+         "type": "pointsagainst",
+         "value": 301.0,
+         "displayValue": "301"
+        },
+        {
+         "name": "pointsFor",
+         "displayName": "Points For",
+         "shortDisplayName": "PF",
+         "description": "Total Points For",
+         "abbreviation": "PF",
+         "type": "pointsfor",
+         "value": 178.0,
+         "displayValue": "178"
+        },
+        {
+         "name": "ties",
+         "displayName": "Ties",
+         "shortDisplayName": "T",
+         "description": "Ties",
+         "abbreviation": "T",
+         "type": "ties",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "winPercent",
+         "displayName": "Win Percentage",
+         "shortDisplayName": "PCT",
+         "description": "Winning Percentage",
+         "abbreviation": "PCT",
+         "type": "winpercent",
+         "value": 0.09090909,
+         "displayValue": ".091"
+        },
+        {
+         "name": "wins",
+         "displayName": "Wins",
+         "shortDisplayName": "W",
+         "description": "Wins",
+         "abbreviation": "W",
+         "type": "wins",
+         "value": 1.0,
+         "displayValue": "1"
+        },
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "Any",
+         "type": "total",
+         "summary": "1-10",
+         "displayValue": "1-10"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-06-25T18:52Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lac.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ],
+         "lastUpdated": "2024-06-25T18:52Z"
+        }
+       ]
+      }
+     ]
+    },
+    "header": "2026 AFC West Standings",
+    "href": "https://www.espn.com/nfl/standings/_/group/6",
+    "conferenceHeader": "American Football Conference",
+    "divisionHeader": "AFC West"
+   },
+   {
+    "standings": {
+     "entries": [
+      {
+       "team": "Cincinnati",
+       "link": "https://www.espn.com/nfl/team/_/name/cin/cincinnati-bengals",
+       "id": "4",
+       "uid": "s:20~l:28~t:4",
+       "stats": [
+        {
+         "name": "losses",
+         "displayName": "Losses",
+         "shortDisplayName": "L",
+         "description": "Losses",
+         "abbreviation": "L",
+         "type": "losses",
+         "value": 3.0,
+         "displayValue": "3"
+        },
+        {
+         "name": "pointsAgainst",
+         "displayName": "Points Against",
+         "shortDisplayName": "PA",
+         "description": "Total Points Against",
+         "abbreviation": "PA",
+         "type": "pointsagainst",
+         "value": 224.0,
+         "displayValue": "224"
+        },
+        {
+         "name": "pointsFor",
+         "displayName": "Points For",
+         "shortDisplayName": "PF",
+         "description": "Total Points For",
+         "abbreviation": "PF",
+         "type": "pointsfor",
+         "value": 317.0,
+         "displayValue": "317"
+        },
+        {
+         "name": "ties",
+         "displayName": "Ties",
+         "shortDisplayName": "T",
+         "description": "Ties",
+         "abbreviation": "T",
+         "type": "ties",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "winPercent",
+         "displayName": "Win Percentage",
+         "shortDisplayName": "PCT",
+         "description": "Winning Percentage",
+         "abbreviation": "PCT",
+         "type": "winpercent",
+         "value": 0.72727275,
+         "displayValue": ".727"
+        },
+        {
+         "name": "wins",
+         "displayName": "Wins",
+         "shortDisplayName": "W",
+         "description": "Wins",
+         "abbreviation": "W",
+         "type": "wins",
+         "value": 8.0,
+         "displayValue": "8"
+        },
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "Any",
+         "type": "total",
+         "summary": "8-3",
+         "displayValue": "8-3"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-06-25T18:46Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/cin.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ],
+         "lastUpdated": "2024-06-25T18:46Z"
+        }
+       ]
+      },
+      {
+       "team": "Pittsburgh",
+       "link": "https://www.espn.com/nfl/team/_/name/pit/pittsburgh-steelers",
+       "id": "23",
+       "uid": "s:20~l:28~t:23",
+       "stats": [
+        {
+         "name": "losses",
+         "displayName": "Losses",
+         "shortDisplayName": "L",
+         "description": "Losses",
+         "abbreviation": "L",
+         "type": "losses",
+         "value": 4.0,
+         "displayValue": "4"
+        },
+        {
+         "name": "pointsAgainst",
+         "displayName": "Points Against",
+         "shortDisplayName": "PA",
+         "description": "Total Points Against",
+         "abbreviation": "PA",
+         "type": "pointsagainst",
+         "value": 206.0,
+         "displayValue": "206"
+        },
+        {
+         "name": "pointsFor",
+         "displayName": "Points For",
+         "shortDisplayName": "PF",
+         "description": "Total Points For",
+         "abbreviation": "PF",
+         "type": "pointsfor",
+         "value": 241.0,
+         "displayValue": "241"
+        },
+        {
+         "name": "ties",
+         "displayName": "Ties",
+         "shortDisplayName": "T",
+         "description": "Ties",
+         "abbreviation": "T",
+         "type": "ties",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "winPercent",
+         "displayName": "Win Percentage",
+         "shortDisplayName": "PCT",
+         "description": "Winning Percentage",
+         "abbreviation": "PCT",
+         "type": "winpercent",
+         "value": 0.6363636,
+         "displayValue": ".636"
+        },
+        {
+         "name": "wins",
+         "displayName": "Wins",
+         "shortDisplayName": "W",
+         "description": "Wins",
+         "abbreviation": "W",
+         "type": "wins",
+         "value": 7.0,
+         "displayValue": "7"
+        },
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "Any",
+         "type": "total",
+         "summary": "7-4",
+         "displayValue": "7-4"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-06-25T18:56Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/pit.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ],
+         "lastUpdated": "2024-06-25T18:56Z"
+        }
+       ]
+      },
+      {
+       "team": "Cleveland",
+       "link": "https://www.espn.com/nfl/team/_/name/cle/cleveland-browns",
+       "id": "5",
+       "uid": "s:20~l:28~t:5",
+       "stats": [
+        {
+         "name": "losses",
+         "displayName": "Losses",
+         "shortDisplayName": "L",
+         "description": "Losses",
+         "abbreviation": "L",
+         "type": "losses",
+         "value": 4.0,
+         "displayValue": "4"
+        },
+        {
+         "name": "pointsAgainst",
+         "displayName": "Points Against",
+         "shortDisplayName": "PA",
+         "description": "Total Points Against",
+         "abbreviation": "PA",
+         "type": "pointsagainst",
+         "value": 220.0,
+         "displayValue": "220"
+        },
+        {
+         "name": "pointsFor",
+         "displayName": "Points For",
+         "shortDisplayName": "PF",
+         "description": "Total Points For",
+         "abbreviation": "PF",
+         "type": "pointsfor",
+         "value": 188.0,
+         "displayValue": "188"
+        },
+        {
+         "name": "ties",
+         "displayName": "Ties",
+         "shortDisplayName": "T",
+         "description": "Ties",
+         "abbreviation": "T",
+         "type": "ties",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "winPercent",
+         "displayName": "Win Percentage",
+         "shortDisplayName": "PCT",
+         "description": "Winning Percentage",
+         "abbreviation": "PCT",
+         "type": "winpercent",
+         "value": 0.6,
+         "displayValue": ".600"
+        },
+        {
+         "name": "wins",
+         "displayName": "Wins",
+         "shortDisplayName": "W",
+         "description": "Wins",
+         "abbreviation": "W",
+         "type": "wins",
+         "value": 6.0,
+         "displayValue": "6"
+        },
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "Any",
+         "type": "total",
+         "summary": "6-4",
+         "displayValue": "6-4"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-06-25T18:47Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/cle.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ],
+         "lastUpdated": "2024-06-25T18:47Z"
+        }
+       ]
+      },
+      {
+       "team": "Baltimore",
+       "link": "https://www.espn.com/nfl/team/_/name/bal/baltimore-ravens",
+       "id": "33",
+       "uid": "s:20~l:28~t:33",
+       "stats": [
+        {
+         "name": "losses",
+         "displayName": "Losses",
+         "shortDisplayName": "L",
+         "description": "Losses",
+         "abbreviation": "L",
+         "type": "losses",
+         "value": 8.0,
+         "displayValue": "8"
+        },
+        {
+         "name": "pointsAgainst",
+         "displayName": "Points Against",
+         "shortDisplayName": "PA",
+         "description": "Total Points Against",
+         "abbreviation": "PA",
+         "type": "pointsagainst",
+         "value": 320.0,
+         "displayValue": "320"
+        },
+        {
+         "name": "pointsFor",
+         "displayName": "Points For",
+         "shortDisplayName": "PF",
+         "description": "Total Points For",
+         "abbreviation": "PF",
+         "type": "pointsfor",
+         "value": 265.0,
+         "displayValue": "265"
+        },
+        {
+         "name": "ties",
+         "displayName": "Ties",
+         "shortDisplayName": "T",
+         "description": "Ties",
+         "abbreviation": "T",
+         "type": "ties",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "winPercent",
+         "displayName": "Win Percentage",
+         "shortDisplayName": "PCT",
+         "description": "Winning Percentage",
+         "abbreviation": "PCT",
+         "type": "winpercent",
+         "value": 0.33333334,
+         "displayValue": ".333"
+        },
+        {
+         "name": "wins",
+         "displayName": "Wins",
+         "shortDisplayName": "W",
+         "description": "Wins",
+         "abbreviation": "W",
+         "type": "wins",
+         "value": 4.0,
+         "displayValue": "4"
+        },
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "Any",
+         "type": "total",
+         "summary": "4-8",
+         "displayValue": "4-8"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-06-25T18:44Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/bal.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ],
+         "lastUpdated": "2024-06-25T18:44Z"
+        }
+       ]
+      }
+     ]
+    },
+    "header": "2026 AFC North Standings",
+    "href": "https://www.espn.com/nfl/standings/_/group/12",
+    "conferenceHeader": "American Football Conference",
+    "divisionHeader": "AFC North"
+   }
+  ],
+  "isSameConference": true
+ }
+}

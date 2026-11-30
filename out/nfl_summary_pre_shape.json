@@ -1,0 +1,968 @@
+{
+ "boxscore": {
+  "teams": [
+   {
+    "team": {
+     "id": "29",
+     "uid": "s:20~l:28~t:29",
+     "slug": "carolina-panthers",
+     "location": "Carolina",
+     "name": "Panthers",
+     "abbreviation": "CAR",
+     "displayName": "Carolina Panthers",
+     "shortDisplayName": "Panthers",
+     "color": "0085ca",
+     "alternateColor": "000000",
+     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png"
+    },
+    "statistics": [
+     {
+      "name": "totalPointsPerGame",
+      "displayValue": "25.4",
+      "label": "Points Per Game"
+     },
+     "len=8"
+    ],
+    "displayOrder": 1,
+    "homeAway": "away"
+   },
+   "len=2"
+  ]
+ },
+ "format": {
+  "regulation": {
+   "periods": 4,
+   "displayName": "Quarter",
+   "slug": "quarter",
+   "clock": 900.0
+  },
+  "overtime": {
+   "periods": 1,
+   "displayName": "sudden-death",
+   "slug": "sudden-death",
+   "clock": 600.0
+  },
+  "suddenDeath": {
+   "periods": 1,
+   "clock": 600.0
+  }
+ },
+ "gameInfo": {
+  "venue": {
+   "id": "3886",
+   "guid": "aab423e5-c4ef-3dd1-a6fb-cf7efdbe0be8",
+   "fullName": "Raymond James Stadium",
+   "address": {
+    "city": "Tampa",
+    "state": "FL",
+    "zipCode": "33607",
+    "country": "USA"
+   },
+   "grass": true,
+   "images": [
+    {
+     "href": "https://a.espncdn.com/i/venues/nfl/day/3886.jpg",
+     "width": 2000,
+     "height": 1125,
+     "alt": "",
+     "rel": [
+      "full",
+      "len=2"
+     ]
+    },
+    "len=2"
+   ]
+  },
+  "weather": {
+   "temperature": 67,
+   "highTemperature": 67,
+   "lowTemperature": 67,
+   "conditionId": "7",
+   "gust": 10,
+   "precipitation": 47,
+   "link": {
+    "language": "en-US",
+    "rel": [
+     "33607",
+     "len=1"
+    ],
+    "href": "http://www.accuweather.com/en/us/raymond-james-stadium-fl/33602/hourly-weather-f",
+    "text": "Weather",
+    "shortText": "Weather",
+    "isExternal": true,
+    "isPremium": false
+   }
+  }
+ },
+ "lastFiveGames": [
+  {
+   "displayOrder": 2,
+   "team": {
+    "id": "27",
+    "uid": "s:20~l:28~t:27",
+    "displayName": "Tampa Bay Buccaneers",
+    "abbreviation": "TB",
+    "links": [
+     {
+      "href": "https://www.espn.com/nfl/team/_/name/tb/tampa-bay-buccaneers",
+      "text": "Clubhouse"
+     },
+     "len=2"
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "...",
+       "len=2"
+      ],
+      "lastUpdated": "2024-06-25T18:57Z"
+     },
+     "len=4"
+    ]
+   },
+   "events": [
+    {
+     "id": "401873002",
+     "links": [
+      {
+       "href": "...",
+       "text": "..."
+      },
+      "len=1"
+     ],
+     "week": 6,
+     "atVs": "vs",
+     "gameDate": "2026-10-18T17:00Z",
+     "score": "26-19 OT",
+     "homeTeamId": "27",
+     "awayTeamId": "23",
+     "homeTeamScore": "19",
+     "awayTeamScore": "26",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "0",
+     "awayShootoutScore": "0",
+     "gameResult": "L",
+     "leagueName": "National Football League",
+     "leagueAbbreviation": "NFL",
+     "opponent": {
+      "id": "23",
+      "uid": "s:20~l:28~t:23",
+      "displayName": "Pittsburgh Steelers",
+      "abbreviation": "PIT",
+      "links": [
+       "...",
+       "len=2"
+      ],
+      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+      "logos": [
+       "...",
+       "len=4"
+      ]
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+    },
+    "len=5"
+   ]
+  },
+  "len=2"
+ ],
+ "leaders": [
+  {
+   "team": {
+    "id": "27",
+    "uid": "s:20~l:28~t:27",
+    "displayName": "Tampa Bay Buccaneers",
+    "abbreviation": "TB",
+    "links": [
+     {
+      "href": "https://www.espn.com/nfl/team/_/name/tb/tampa-bay-buccaneers",
+      "text": "Clubhouse"
+     },
+     "len=2"
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "...",
+       "len=2"
+      ],
+      "lastUpdated": "2024-06-25T18:57Z"
+     },
+     "len=4"
+    ]
+   },
+   "leaders": [
+    {
+     "name": "passingYards",
+     "displayName": "Passing Yards",
+     "leaders": [
+      {
+       "displayValue": "...",
+       "value": "...",
+       "athlete": "...",
+       "mainStat": "...",
+       "summary": "..."
+      },
+      "len=1"
+     ]
+    },
+    "len=5"
+   ]
+  },
+  "len=2"
+ ],
+ "injuries": [
+  {
+   "team": {
+    "id": "27",
+    "uid": "s:20~l:28~t:27",
+    "displayName": "Tampa Bay Buccaneers",
+    "abbreviation": "TB",
+    "links": [
+     {
+      "href": "https://www.espn.com/nfl/team/_/name/tb/tampa-bay-buccaneers",
+      "text": "Clubhouse"
+     },
+     "len=2"
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "...",
+       "len=2"
+      ],
+      "lastUpdated": "2024-06-25T18:57Z"
+     },
+     "len=4"
+    ]
+   },
+   "injuries": [
+    {
+     "status": "Injured Reserve",
+     "date": "2026-11-29T01:35Z",
+     "athlete": {
+      "id": "4248533",
+      "uid": "s:20~l:28~a:4248533",
+      "guid": "7f497b8b-164f-bea7-7ab1-6e7dbca3fffc",
+      "lastName": "Hayes",
+      "fullName": "Josh Hayes",
+      "displayName": "Josh Hayes",
+      "shortName": "J. Hayes",
+      "links": [
+       "...",
+       "len=1"
+      ],
+      "headshot": {
+       "href": "...",
+       "alt": "..."
+      },
+      "jersey": "32",
+      "position": {
+       "name": "...",
+       "displayName": "...",
+       "abbreviation": "..."
+      },
+      "collegeAthlete": {
+       "$ref": "..."
+      },
+      "status": {
+       "id": "...",
+       "name": "...",
+       "type": "...",
+       "abbreviation": "..."
+      }
+     },
+     "type": {
+      "id": "5",
+      "name": "INJURY_STATUS_IR",
+      "description": "Injured Reserve",
+      "abbreviation": "IR"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "...",
+       "abbreviation": "...",
+       "displayDescription": "..."
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Surgery",
+      "side": "Not Specified",
+      "returnDate": "2026-12-06"
+     }
+    },
+    "len=5"
+   ]
+  },
+  "len=2"
+ ],
+ "broadcasts": [],
+ "pickcenter": [
+  {
+   "provider": {
+    "id": "100",
+    "name": "Draft Kings",
+    "priority": 1,
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/betting/Draftkings_Light.svg",
+      "rel": [
+       "...",
+       "len=1"
+      ]
+     },
+     "len=2"
+    ]
+   },
+   "details": "TB -3.5",
+   "overUnder": 43.5,
+   "spread": -3.5,
+   "overOdds": -110.0,
+   "underOdds": -109.0,
+   "awayTeamOdds": {
+    "favorite": false,
+    "underdog": true,
+    "moneyLine": 147,
+    "spreadOdds": -118.0,
+    "team": {
+     "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/team"
+    },
+    "teamId": "29",
+    "favoriteAtOpen": false
+   },
+   "homeTeamOdds": {
+    "favorite": true,
+    "underdog": false,
+    "moneyLine": -174,
+    "spreadOdds": -101.0,
+    "team": {
+     "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/team"
+    },
+    "teamId": "27",
+    "favoriteAtOpen": true
+   },
+   "links": [
+    {
+     "language": "en-US",
+     "rel": [
+      "home",
+      "len=4"
+     ],
+     "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn",
+     "text": "Home Bet",
+     "shortText": "Home Bet",
+     "isExternal": true,
+     "isPremium": false,
+     "tracking": {
+      "campaign": "betting-integrations",
+      "tags": {
+       "league": "...",
+       "sport": "...",
+       "gameId": "...",
+       "betSide": "...",
+       "betType": "..."
+      }
+     }
+    },
+    "len=7"
+   ],
+   "moneyline": {
+    "displayName": "Moneyline",
+    "shortDisplayName": "ML",
+    "home": {
+     "close": {
+      "odds": "-174",
+      "link": {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "...",
+       "tracking": "..."
+      }
+     },
+     "open": {
+      "odds": "-192"
+     }
+    },
+    "away": {
+     "close": {
+      "odds": "+147",
+      "link": {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "...",
+       "tracking": "..."
+      }
+     },
+     "open": {
+      "odds": "+160"
+     }
+    }
+   },
+   "pointSpread": {
+    "displayName": "Spread",
+    "shortDisplayName": "Spread",
+    "home": {
+     "close": {
+      "line": "-3.5",
+      "odds": "-101",
+      "link": {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "...",
+       "tracking": "..."
+      }
+     },
+     "open": {
+      "line": "-3.5",
+      "odds": "-110"
+     }
+    },
+    "away": {
+     "close": {
+      "line": "+3.5",
+      "odds": "-118",
+      "link": {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "...",
+       "tracking": "..."
+      }
+     },
+     "open": {
+      "line": "+3.5",
+      "odds": "-110"
+     }
+    }
+   },
+   "total": {
+    "displayName": "Total",
+    "shortDisplayName": "Total",
+    "over": {
+     "close": {
+      "line": "o43.5",
+      "odds": "-110",
+      "link": {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "...",
+       "tracking": "..."
+      }
+     },
+     "open": {
+      "line": "o44.5",
+      "odds": "-110"
+     }
+    },
+    "under": {
+     "close": {
+      "line": "u43.5",
+      "odds": "-109",
+      "link": {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "...",
+       "tracking": "..."
+      }
+     },
+     "open": {
+      "line": "u44.5",
+      "odds": "-110"
+     }
+    }
+   },
+   "link": {
+    "language": "en-US",
+    "rel": [
+     "odds",
+     "len=3"
+    ],
+    "href": "https://www.espn.com/nfl/odds/_/gameId/401873094",
+    "text": "See More Odds and Props",
+    "shortText": "Odds",
+    "isExternal": false,
+    "isPremium": false
+   },
+   "header": {
+    "logo": {
+     "dark": "https://a.espncdn.com/i/espnbet/dark/espn-bet-square-off.svg",
+     "light": "https://a.espncdn.com/i/espnbet/espn-bet-square-off.svg",
+     "exclusivesLogoDark": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg",
+     "exclusivesLogoLight": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg"
+    },
+    "text": "Game Odds"
+   },
+   "footer": {
+    "disclaimer": "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 1-800-MY-RESET, (800) 327-5050 or visit "
+   }
+  },
+  "len=1"
+ ],
+ "odds": [],
+ "againstTheSpread": [
+  {
+   "team": {
+    "id": "29",
+    "uid": "s:20~l:28~t:29",
+    "displayName": "Carolina Panthers",
+    "abbreviation": "CAR",
+    "links": [
+     {
+      "href": "https://www.espn.com/nfl/team/_/name/car/carolina-panthers",
+      "text": "Clubhouse"
+     },
+     "len=2"
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "...",
+       "len=2"
+      ],
+      "lastUpdated": "2024-06-25T18:45Z"
+     },
+     "len=4"
+    ]
+   },
+   "records": []
+  },
+  "len=2"
+ ],
+ "predictor": {
+  "header": "Matchup Predictor",
+  "homeTeam": {
+   "id": "27",
+   "gameProjection": "67.4"
+  },
+  "awayTeam": {
+   "id": "29",
+   "gameProjection": "32.3"
+  }
+ },
+ "winprobability": [],
+ "news": {
+  "header": "NFL News",
+  "link": {
+   "language": "en",
+   "rel": [
+    "index",
+    "len=3"
+   ],
+   "href": "https://www.espn.com/nfl/",
+   "text": "All NFL News",
+   "shortText": "All News",
+   "isExternal": false,
+   "isPremium": false
+  },
+  "articles": [
+   {
+    "id": 50633042,
+    "nowId": "1-50633042",
+    "contentKey": "50633042-1-6-1",
+    "dataSourceIdentifier": "c4cc745b00069",
+    "type": "Story",
+    "headline": "Week 12 NFL highlights: Best plays, moments, touchdowns, more",
+    "description": "Check here for all of the top moments, TDs and analysis from Sunday's games.",
+    "lastModified": "2026-11-30T03:19:04Z",
+    "published": "2026-11-30T03:19:04Z",
+    "images": [
+     {
+      "dataSourceIdentifier": "2df36c21be78d",
+      "id": 50641175,
+      "type": "header",
+      "name": "Fernando Mendoza [608x342]",
+      "credit": "Jason Miller/Getty Images",
+      "height": 342,
+      "width": 608,
+      "url": "https://a.espncdn.com/photo/2026/1130/r1753412_608x342_16-9.jpg"
+     },
+     "len=7"
+    ],
+    "categories": [
+     {
+      "id": 1583,
+      "type": "team",
+      "uid": "s:20~l:28~t:22",
+      "guid": "8fc7b962-95e1-3cb8-6a7d-b499de9ad546",
+      "description": "Arizona Cardinals",
+      "sportId": 28,
+      "teamId": 22,
+      "team": {
+       "id": "...",
+       "description": "...",
+       "abbreviation": "...",
+       "shortDisplayName": "...",
+       "links": "..."
+      }
+     },
+     "len=21"
+    ],
+    "byline": "NFL Nation",
+    "links": {
+     "api": {
+      "self": {
+       "href": "..."
+      }
+     },
+     "app": {
+      "sportscenter": {
+       "href": "..."
+      }
+     },
+     "mobile": {
+      "href": "http://m.espn.go.com/nfl/story?storyId=50633042"
+     },
+     "web": {
+      "href": "https://www.espn.com/nfl/story/_/id/50633042/week-12-highlights-sunday-best-play"
+     }
+    },
+    "premium": false
+   },
+   "len=6"
+  ]
+ },
+ "header": {
+  "id": "401873094",
+  "uid": "s:20~l:28~e:401873094",
+  "season": {
+   "year": 2026,
+   "current": true,
+   "type": 2
+  },
+  "timeValid": true,
+  "competitions": [
+   {
+    "id": "401873094",
+    "uid": "s:20~l:28~e:401873094~c:401873094",
+    "date": "2026-12-01T01:15Z",
+    "neutralSite": false,
+    "conferenceCompetition": false,
+    "boxscoreAvailable": false,
+    "commentaryAvailable": false,
+    "liveAvailable": false,
+    "onWatchESPN": true,
+    "recent": false,
+    "wallclockAvailable": false,
+    "boxscoreSource": "none",
+    "playByPlaySource": "none",
+    "competitors": [
+     {
+      "id": "27",
+      "uid": "s:20~l:28~t:27",
+      "order": 0,
+      "homeAway": "home",
+      "team": {
+       "id": "...",
+       "guid": "...",
+       "uid": "...",
+       "location": "...",
+       "name": "...",
+       "nickname": "...",
+       "abbreviation": "...",
+       "displayName": "...",
+       "color": "...",
+       "alternateColor": "...",
+       "logos": "...",
+       "links": "..."
+      },
+      "record": [
+       "...",
+       "len=3"
+      ],
+      "possession": false
+     },
+     "len=2"
+    ],
+    "status": {
+     "type": {
+      "id": "1",
+      "name": "STATUS_SCHEDULED",
+      "state": "pre",
+      "completed": false,
+      "description": "Scheduled",
+      "detail": "Mon, November 30th at 8:15 PM EST",
+      "shortDetail": "11/30 - 8:15 PM EST"
+     },
+     "isTBDFlex": false
+    },
+    "odds": [
+     {
+      "awayTeamOdds": {
+       "favorite": "...",
+       "underdog": "...",
+       "moneyLine": "...",
+       "spreadOdds": "...",
+       "open": "...",
+       "current": "...",
+       "team": "..."
+      },
+      "homeTeamOdds": {
+       "favorite": "...",
+       "underdog": "...",
+       "moneyLine": "...",
+       "spreadOdds": "...",
+       "open": "...",
+       "current": "...",
+       "team": "..."
+      },
+      "current": {
+       "over": "...",
+       "under": "...",
+       "total": "..."
+      },
+      "propBets": [
+       "...",
+       "len=25"
+      ]
+     },
+     "len=1"
+    ],
+    "broadcasts": [
+     {
+      "type": {
+       "id": "...",
+       "shortName": "..."
+      },
+      "market": {
+       "id": "...",
+       "type": "..."
+      },
+      "media": {
+       "shortName": "..."
+      },
+      "lang": "en",
+      "region": "us",
+      "isNational": true
+     },
+     "len=1"
+    ],
+    "boxscoreMinutes": false
+   },
+   "len=1"
+  ],
+  "links": [
+   {
+    "rel": [
+     "summary",
+     "len=3"
+    ],
+    "href": "https://www.espn.com/nfl/game/_/gameId/401873094/panthers-buccaneers",
+    "text": "Gamecast",
+    "shortText": "Summary",
+    "isExternal": false,
+    "isPremium": false
+   },
+   "len=4"
+  ],
+  "week": 12,
+  "league": {
+   "id": "28",
+   "uid": "s:20~l:28",
+   "name": "National Football League",
+   "abbreviation": "NFL",
+   "shortName": "NFL",
+   "slug": "nfl",
+   "isTournament": false,
+   "links": [
+    {
+     "rel": [
+      "index",
+      "len=3"
+     ],
+     "href": "https://www.espn.com/nfl/",
+     "text": "Index"
+    },
+    "len=19"
+   ],
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png",
+     "rel": [
+      "full",
+      "len=2"
+     ]
+    },
+    "len=2"
+   ]
+  }
+ },
+ "article": {
+  "id": 50600479,
+  "nowId": "1-50600479",
+  "contentKey": "50600479-1-22-1",
+  "dataSourceIdentifier": "816b761024efc",
+  "publishedkey": "nfl401873094",
+  "type": "Preview",
+  "gameId": "401873094",
+  "headline": "Buccaneers will need more from Baker Mayfield and struggling passing attack to b",
+  "description": "\u2014 The Tampa Bay Buccaneers didn't need much from Baker Mayfield to rout the Caro",
+  "title": "Buccaneers will need more from Baker Mayfield and struggling passing attack to b",
+  "linkText": "Buccaneers will need more from Baker Mayfield and struggling passing attack to b",
+  "categorized": "2026-11-26T02:24:54Z",
+  "originallyPosted": "2026-11-26T02:24:53Z",
+  "lastModified": "2026-11-26T02:24:54Z",
+  "published": "2026-11-26T02:24:53Z",
+  "root": "nfl",
+  "section": "NFL",
+  "source": "AP",
+  "images": [],
+  "video": [],
+  "categories": [
+   {
+    "id": 9572,
+    "type": "league",
+    "uid": "s:20~l:28",
+    "guid": "ad4c3bd2-ddb6-3f8c-8abf-744855a08fa4",
+    "description": "NFL",
+    "sportId": 28,
+    "leagueId": 28,
+    "league": {
+     "id": 28,
+     "description": "NFL",
+     "abbreviation": "NFL",
+     "links": {
+      "mobile": {
+       "leagues": "..."
+      },
+      "web": {
+       "leagues": "..."
+      }
+     }
+    }
+   },
+   "len=4"
+  ],
+  "keywords": [
+   "NFL",
+   "len=4"
+  ],
+  "story": "TAMPA, Fla. -- \u2014 The <a href=\"http://www.espn.com/nfl/team/_/name/tb/tampa-bay-b",
+  "allowContentReactions": false,
+  "allowSearch": true,
+  "isLiveBlog": false,
+  "links": {
+   "api": {
+    "self": {
+     "href": "https://content.core.api.espn.com/v1/sports/news/50600479"
+    }
+   },
+   "app": {
+    "sportscenter": {
+     "href": "sportscenter://x-callback-url/showStory?uid=50600479"
+    }
+   },
+   "mobile": {
+    "href": "http://m.espn.go.com/nfl/story?storyId=50600479"
+   },
+   "web": {
+    "href": "http://www.espn.com/nfl/preview?gameId=401873094"
+   }
+  },
+  "premium": false
+ },
+ "wallclockAvailable": false,
+ "ticketsInfo": {
+  "tickets": [
+   {
+    "ticketName": "All NFL Tickets",
+    "ticketLink": "https://www.vividseats.com/nfl/?wsUser=717",
+    "type": "league"
+   },
+   "len=9"
+  ],
+  "seatSituation": {
+   "opponentTeamName": "Panthers",
+   "currentTeamName": "Buccaneers",
+   "venueName": "Raymond James Stadium",
+   "summary": "Tickets as low as $46",
+   "date": "2026-12-01T01:15Z",
+   "dateDay": "Mon",
+   "homeAway": "home",
+   "eventLink": "https://www.vividseats.com/tampa-bay-buccaneers-tickets-tampa-raymond-james-stad",
+   "venueLink": "https://www.vividseats.com/raymond-james-stadium-tickets/venue/1391?wsUser=717",
+   "genericLink": "https://www.vividseats.com/?wsUser=717",
+   "teamLink": "https://www.vividseats.com/tampa-bay-buccaneers-tickets--sports-nfl-football/per",
+   "timeValid": true
+  }
+ },
+ "meta": {
+  "gp_topic": "gp-football-nfl-401873094",
+  "gameSwitcherEnabled": true,
+  "picker_topic": "picker-football-nfl",
+  "gameState": "pre"
+ },
+ "standings": {
+  "fullViewLink": {
+   "text": "Full Standings",
+   "href": "https://www.espn.com/nfl/standings"
+  },
+  "header": "2026 Standings",
+  "groups": [
+   {
+    "standings": {
+     "entries": [
+      {
+       "team": "...",
+       "link": "...",
+       "id": "...",
+       "uid": "...",
+       "stats": "...",
+       "logo": "..."
+      },
+      "len=4"
+     ]
+    },
+    "header": "2026 NFC South Standings",
+    "href": "https://www.espn.com/nfl/standings/_/group/11",
+    "conferenceHeader": "National Football Conference",
+    "divisionHeader": "NFC South"
+   },
+   "len=1"
+  ],
+  "isSameConference": true
+ }
+}

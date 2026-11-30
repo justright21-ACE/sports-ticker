@@ -1,0 +1,3491 @@
+{
+ "status": "success",
+ "results": {
+  "stats": {
+   "id": "0",
+   "name": "Season",
+   "abbreviation": "Season",
+   "categories": [
+    {
+     "name": "passing",
+     "displayName": "Passing",
+     "abbreviation": "pass",
+     "stats": [
+      {
+       "name": "completionPct",
+       "displayName": "Completion Percentage",
+       "shortDisplayName": "CMP%",
+       "description": "The percentage of completed passes.",
+       "abbreviation": "CMP%",
+       "value": 61.0,
+       "displayValue": "61.0"
+      },
+      {
+       "name": "completions",
+       "displayName": "Completions",
+       "shortDisplayName": "CMP",
+       "description": "The times a player completes a pass to another player who is eligible to catch a pass.",
+       "abbreviation": "CMP",
+       "value": 249.0,
+       "displayValue": "249"
+      },
+      {
+       "name": "interceptionPct",
+       "displayName": "Interception Percentage",
+       "shortDisplayName": "INT%",
+       "description": "The percentage of passes thrown that were intercepted by the opposing team.",
+       "abbreviation": "INT%",
+       "value": 1.7,
+       "displayValue": "1.70"
+      },
+      {
+       "name": "interceptions",
+       "displayName": "Interceptions",
+       "shortDisplayName": "INT",
+       "description": "The number of passes thrown that were intercepted by the opposing team.",
+       "abbreviation": "INT",
+       "value": 7.0,
+       "displayValue": "7"
+      },
+      {
+       "name": "longPassing",
+       "displayName": "Longest Pass",
+       "shortDisplayName": "LONG",
+       "description": "The longest pass play completed in terms of yards.",
+       "abbreviation": "LNG",
+       "value": 45.0,
+       "displayValue": "45"
+      },
+      {
+       "name": "netPassingYards",
+       "displayName": "Net Passing Yards",
+       "shortDisplayName": "NYDS",
+       "description": "The amount of net passing yards.",
+       "abbreviation": "NYDS",
+       "value": 2257.0,
+       "displayValue": "2,257"
+      },
+      {
+       "name": "netPassingYardsPerGame",
+       "displayName": "Net Passing Yards Per Game",
+       "shortDisplayName": "NYDS/G",
+       "description": "The amount of net passing yards per game.",
+       "abbreviation": "NYDS/G",
+       "value": 188.08333,
+       "displayValue": "188.1"
+      },
+      {
+       "name": "passingAttempts",
+       "displayName": "Passing Attempts",
+       "shortDisplayName": "ATT",
+       "description": "The number of times a pass is attempted.",
+       "abbreviation": "ATT",
+       "value": 408.0,
+       "displayValue": "408"
+      },
+      {
+       "name": "passingTouchdownPct",
+       "displayName": "Passing Touchdown %",
+       "shortDisplayName": "TD%",
+       "description": "The percentage of passes that result in a touchdown.",
+       "abbreviation": "TD%",
+       "value": 3.4,
+       "displayValue": "3.40"
+      },
+      {
+       "name": "passingTouchdowns",
+       "displayName": "Passing Touchdowns",
+       "shortDisplayName": "Touchdowns",
+       "description": "The total number of passing touchdowns.",
+       "abbreviation": "TD",
+       "value": 14.0,
+       "displayValue": "14"
+      },
+      {
+       "name": "QBRating",
+       "displayName": "Passer Rating",
+       "shortDisplayName": "RTG",
+       "description": "Passer Rating",
+       "abbreviation": "RTG",
+       "value": 115.12353,
+       "displayValue": "115.1"
+      },
+      {
+       "name": "sacks",
+       "displayName": "Total Sacks",
+       "shortDisplayName": "Sacks",
+       "description": "The total number of sacks.",
+       "abbreviation": "SACK",
+       "value": 23.0,
+       "displayValue": "23"
+      },
+      {
+       "name": "sackYardsLost",
+       "displayName": "Sack Yards Lost",
+       "shortDisplayName": "SYL",
+       "description": "The amount of yards lost due to sacks.",
+       "abbreviation": "SYL",
+       "value": 220.0,
+       "displayValue": "220"
+      },
+      {
+       "name": "yardsPerPassAttempt",
+       "displayName": "Yards Per Pass Attempt",
+       "shortDisplayName": "AVG",
+       "description": "The average number yards per pass attempt.",
+       "abbreviation": "AVG",
+       "value": 5.5,
+       "displayValue": "5.5"
+      },
+      {
+       "name": "passingYards",
+       "displayName": "Passing Yards",
+       "shortDisplayName": "Pass Yards",
+       "description": "The total passing yards.",
+       "abbreviation": "YDS",
+       "value": 2257.0,
+       "displayValue": "2,257"
+      },
+      {
+       "name": "passingFumblesLost",
+       "displayName": "Passing Fumbles Lost",
+       "shortDisplayName": "FL",
+       "description": "The number of times the ball has been fumbled and lost to the opposing team after a completed pass.",
+       "abbreviation": "FL",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "teamGamesPlayed",
+       "displayName": "Team Games Played",
+       "shortDisplayName": "TGP",
+       "description": "The amount of games played.",
+       "abbreviation": "TGP",
+       "value": 12.0,
+       "displayValue": "12"
+      },
+      {
+       "name": "yardsPerGame",
+       "displayName": "Yards Per Game",
+       "shortDisplayName": "YDS/G",
+       "description": "The average number of yards per game.",
+       "abbreviation": "YDS/G",
+       "value": 300.7,
+       "displayValue": "300.7"
+      },
+      {
+       "name": "totalPointsPerGame",
+       "displayName": "Total Points Per Game",
+       "shortDisplayName": "TP/G",
+       "description": "The number of points scored per game.",
+       "abbreviation": "TP",
+       "value": 20.25,
+       "displayValue": "20.3"
+      },
+      {
+       "name": "totalPoints",
+       "displayName": "Total Points",
+       "shortDisplayName": "TP",
+       "description": "The number of total points scored.",
+       "abbreviation": "PTS",
+       "value": 243.0,
+       "displayValue": "243"
+      },
+      {
+       "name": "totalTouchdowns",
+       "displayName": "Total Touchdowns",
+       "shortDisplayName": "TTD",
+       "description": "The number of touchdowns scored in total.",
+       "abbreviation": "TD",
+       "value": 30.0,
+       "displayValue": "30"
+      },
+      {
+       "name": "passingYardsPerGame",
+       "displayName": "Passing Yards Per Game",
+       "shortDisplayName": "PYDS/G",
+       "description": "The number of passing yards per game.",
+       "abbreviation": "YDS/G",
+       "value": 188.1,
+       "displayValue": "188.1"
+      },
+      {
+       "name": "completionAttempts",
+       "displayName": "Comp-Att",
+       "description": "Comp-Att",
+       "abbreviation": "CMP-ATT",
+       "displayValue": "249-408"
+      },
+      {
+       "name": "sacksYardsLost",
+       "displayName": "Sacks-Yards Lost",
+       "description": "Sacks-Yards Lost",
+       "abbreviation": "SYL",
+       "displayValue": "23-220"
+      }
+     ]
+    },
+    {
+     "name": "rushing",
+     "displayName": "Rushing",
+     "abbreviation": "rush",
+     "stats": [
+      {
+       "name": "rushingAttempts",
+       "displayName": "Rushing Attempts",
+       "shortDisplayName": "Rushing Attempts",
+       "description": "The total number of attempted rushes.",
+       "abbreviation": "CAR",
+       "value": 370.0,
+       "displayValue": "370"
+      },
+      {
+       "name": "rushingYards",
+       "displayName": "Rushing Yards",
+       "shortDisplayName": "Rush Yards",
+       "description": "The total rushing yards.",
+       "abbreviation": "YDS",
+       "value": 1351.0,
+       "displayValue": "1,351"
+      },
+      {
+       "name": "yardsPerRushAttempt",
+       "displayName": "Yards Per Rush Attempt",
+       "shortDisplayName": "YDS/RA",
+       "description": "The average number of yards per rush attempt.",
+       "abbreviation": "AVG",
+       "value": 3.7,
+       "displayValue": "3.7"
+      },
+      {
+       "name": "longRushing",
+       "displayName": "Long Rushing",
+       "shortDisplayName": "LONG",
+       "description": "The amount of yards for the longest run.",
+       "abbreviation": "LNG",
+       "value": 61.0,
+       "displayValue": "61"
+      },
+      {
+       "name": "rushingBigPlays",
+       "displayName": "20+ Yard Rushing Plays",
+       "shortDisplayName": "BIG",
+       "description": "The number of rushing big plays gained.",
+       "abbreviation": "BIG",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "rushingTouchdowns",
+       "displayName": "Rushing Touchdowns",
+       "shortDisplayName": "Rushing Touchdowns",
+       "description": "The total number of rushing touchdowns.",
+       "abbreviation": "TD",
+       "value": 14.0,
+       "displayValue": "14"
+      },
+      {
+       "name": "rushingYardsPerGame",
+       "displayName": "Rushing Yards Per Game",
+       "shortDisplayName": "YDS/G",
+       "description": "The average number of rushing yards per game.",
+       "abbreviation": "YDS/G",
+       "value": 112.6,
+       "displayValue": "112.6"
+      },
+      {
+       "name": "rushingFumbles",
+       "displayName": "Rushing Fumbles",
+       "shortDisplayName": "F",
+       "description": "The number of times there is a run and then the ball is fumbled.",
+       "abbreviation": "FUM",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "rushingFumblesLost",
+       "displayName": "Rushing Fumbles Lost",
+       "shortDisplayName": "FL",
+       "description": "The number of times there is a run and then the ball is fumbled.",
+       "abbreviation": "LST",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "rushingFirstDowns",
+       "displayName": "Rushing 1st downs",
+       "shortDisplayName": "FIRST",
+       "description": "The number of times a first down is picked up by a run.",
+       "abbreviation": "FD",
+       "value": 88.0,
+       "displayValue": "88"
+      },
+      {
+       "name": "teamGamesPlayed",
+       "displayName": "Team Games Played",
+       "shortDisplayName": "GP",
+       "description": "The numbers of team games played.",
+       "abbreviation": "GP",
+       "value": 12.0,
+       "displayValue": "12"
+      },
+      {
+       "name": "totalYards",
+       "displayName": "Total Yards",
+       "shortDisplayName": "TYDS",
+       "description": "The number of total yards gained.",
+       "abbreviation": "TYDS",
+       "value": 3608.0,
+       "displayValue": "3,608"
+      },
+      {
+       "name": "totalOffensivePlays",
+       "displayName": "Total Offensive Plays",
+       "shortDisplayName": "OP",
+       "description": "The number of offenseive plays run.",
+       "abbreviation": "OP",
+       "value": 801.0,
+       "displayValue": "801"
+      },
+      {
+       "name": "totalPointsPerGame",
+       "displayName": "Total Points Per Game",
+       "shortDisplayName": "TP/G",
+       "description": "The average number of points scored per game.",
+       "abbreviation": "TP/G",
+       "value": 20.25,
+       "displayValue": "20.3"
+      },
+      {
+       "name": "totalPoints",
+       "displayName": "Total Points",
+       "shortDisplayName": "TP",
+       "description": "The number of total points earned.",
+       "abbreviation": "PTS",
+       "value": 243.0,
+       "displayValue": "243"
+      },
+      {
+       "name": "totalTouchdowns",
+       "displayName": "Total Touchdowns",
+       "shortDisplayName": "TTD",
+       "description": "The number of total Touchdowns scored.",
+       "abbreviation": "TD",
+       "value": 30.0,
+       "displayValue": "30"
+      }
+     ]
+    },
+    {
+     "name": "receiving",
+     "displayName": "Receiving",
+     "abbreviation": "rec",
+     "stats": [
+      {
+       "name": "receptions",
+       "displayName": "Receptions",
+       "shortDisplayName": "Receptions",
+       "description": "The total number of receptions.",
+       "abbreviation": "REC",
+       "value": 249.0,
+       "displayValue": "249"
+      },
+      {
+       "name": "receivingTargets",
+       "displayName": "Receiving Targets",
+       "shortDisplayName": "TGT",
+       "description": "The number of times a receiver is thrown to.",
+       "abbreviation": "TGTS",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "receivingYards",
+       "displayName": "Receiving Yards",
+       "shortDisplayName": "Rec. Yards",
+       "description": "The total receiving yards.",
+       "abbreviation": "YDS",
+       "value": 2257.0,
+       "displayValue": "2,257"
+      },
+      {
+       "name": "receivingYards",
+       "displayName": "Receiving Yards",
+       "shortDisplayName": "Rec. Yards",
+       "description": "The total receiving yards.",
+       "abbreviation": "YDS",
+       "value": 2257.0,
+       "displayValue": "2,257"
+      },
+      {
+       "name": "receivingTouchdowns",
+       "displayName": "Receiving Touchdowns",
+       "shortDisplayName": "Receiving Touchdowns",
+       "description": "The total number of receiving touchdowns.",
+       "abbreviation": "TD",
+       "value": 14.0,
+       "displayValue": "14"
+      },
+      {
+       "name": "longReception",
+       "displayName": "Long Reception",
+       "shortDisplayName": "LONG",
+       "description": "The amount of yards for the longest reception.",
+       "abbreviation": "LNG",
+       "value": 45.0,
+       "displayValue": "45"
+      },
+      {
+       "name": "receivingBigPlays",
+       "displayName": "20+ Yard Receiving Plays",
+       "shortDisplayName": "BIG",
+       "description": "The number of receiving big plays gained.",
+       "abbreviation": "BIG",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "receivingYardsPerGame",
+       "displayName": "Receiving Yards Per Game",
+       "shortDisplayName": "YDS/G",
+       "description": "The average number of receiving yards per game.",
+       "abbreviation": "YDS/G",
+       "value": 188.08,
+       "displayValue": "188.1"
+      },
+      {
+       "name": "receivingFumbles",
+       "displayName": "Receiving Fumbles",
+       "shortDisplayName": "F",
+       "description": "The number of times a reception is made and then the ball is fumbled.",
+       "abbreviation": "FUM",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "receivingFumblesLost",
+       "displayName": "Receiving Fumbles Lost",
+       "shortDisplayName": "FL",
+       "description": "The number of times a reception is made and the balled is fumbled and recovered by the opposing team.",
+       "abbreviation": "LST",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "receivingYardsAfterCatch",
+       "displayName": "Receiving Yards After Catch",
+       "shortDisplayName": "YAC",
+       "description": "The number of yards gained after the catch has been made.",
+       "abbreviation": "YAC",
+       "value": 1317.0,
+       "displayValue": "1317"
+      },
+      {
+       "name": "receivingFirstDowns",
+       "displayName": "Receiving First Downs",
+       "shortDisplayName": "FIRST",
+       "description": "The number of times a first down is picked up by a reception.",
+       "abbreviation": "FD",
+       "value": 102.0,
+       "displayValue": "102"
+      },
+      {
+       "name": "teamGamesPlayed",
+       "displayName": "Team Games Played",
+       "shortDisplayName": "GP",
+       "description": "The numbers of team games played.",
+       "abbreviation": "GP",
+       "value": 12.0,
+       "displayValue": "12"
+      },
+      {
+       "name": "yardsPerReception",
+       "displayName": "Yards Per Reception",
+       "shortDisplayName": "YDS/R",
+       "description": "The average number of yards per reception.",
+       "abbreviation": "AVG",
+       "value": 9.1,
+       "displayValue": "9.1"
+      },
+      {
+       "name": "totalPointsPerGame",
+       "displayName": "Total Points Per Game",
+       "shortDisplayName": "TP/G",
+       "description": "The average number of points scored per game.",
+       "abbreviation": "TP/G",
+       "value": 20.25,
+       "displayValue": "20.3"
+      },
+      {
+       "name": "totalPoints",
+       "displayName": "Total Points",
+       "shortDisplayName": "TP",
+       "description": "The number of total points earned.",
+       "abbreviation": "PTS",
+       "value": 243.0,
+       "displayValue": "243"
+      },
+      {
+       "name": "totalTouchdowns",
+       "displayName": "Total Touchdowns",
+       "shortDisplayName": "TTD",
+       "description": "The number of total Touchdowns scored.",
+       "abbreviation": "TD",
+       "value": 30.0,
+       "displayValue": "30"
+      }
+     ]
+    },
+    {
+     "name": "miscellaneous",
+     "displayName": "Miscellaneous",
+     "abbreviation": "misc",
+     "stats": [
+      {
+       "name": "firstDowns",
+       "displayName": "Total 1st downs",
+       "shortDisplayName": "FIRST",
+       "description": "The the number of first downs.",
+       "abbreviation": "CMP",
+       "value": 221.0,
+       "displayValue": "221"
+      },
+      {
+       "name": "firstDownsRushing",
+       "displayName": "Rushing 1st downs",
+       "shortDisplayName": "FDR",
+       "description": "The number of times a rush results in a first down.",
+       "abbreviation": "FDR",
+       "value": 88.0,
+       "displayValue": "88"
+      },
+      {
+       "name": "firstDownsPassing",
+       "displayName": "Passing 1st downs",
+       "shortDisplayName": "FDP",
+       "description": "The number of times a pass results in a first down.",
+       "abbreviation": "FDP",
+       "value": 102.0,
+       "displayValue": "102"
+      },
+      {
+       "name": "firstDownsPenalty",
+       "displayName": "1st downs by penalty",
+       "shortDisplayName": "FDPEN",
+       "description": "The number of times a penalty results in a first down.",
+       "abbreviation": "FDPEN",
+       "value": 32.0,
+       "displayValue": "32"
+      },
+      {
+       "name": "thirdDownConvs",
+       "displayName": "Third Down Conversions",
+       "shortDisplayName": "3RDC",
+       "description": "The number of 3rd down conversions.",
+       "abbreviation": "3RDC",
+       "value": 57.0,
+       "displayValue": "57"
+      },
+      {
+       "name": "thirdDownAttempts",
+       "displayName": "Third Down Attempts",
+       "shortDisplayName": "3RDA",
+       "description": "The number of 3rd down attempts.",
+       "abbreviation": "3RDA",
+       "value": 167.0,
+       "displayValue": "167"
+      },
+      {
+       "name": "thirdDownConvPct",
+       "displayName": "3rd down %",
+       "shortDisplayName": "3RDC%",
+       "description": "The percentage of 3rd downs that are converted.",
+       "abbreviation": "3RDC%",
+       "value": 34.131737,
+       "displayValue": "34.13"
+      },
+      {
+       "name": "fourthDownConvs",
+       "displayName": "Fourth Down Conversions",
+       "shortDisplayName": "4THC",
+       "description": "The number of times a fourth down is converted.",
+       "abbreviation": "4THC",
+       "value": 13.0,
+       "displayValue": "13"
+      },
+      {
+       "name": "fourthDownAttempts",
+       "displayName": "First Downs Attempts",
+       "shortDisplayName": "FDA",
+       "description": "The number of attempts at getting a first down.",
+       "abbreviation": "FDA",
+       "value": 25.0,
+       "displayValue": "25"
+      },
+      {
+       "name": "fourthDownConvPct",
+       "displayName": "4th down %",
+       "shortDisplayName": "4THC%",
+       "description": "The percentage of fourth down attempts that are converted.",
+       "abbreviation": "4THC%",
+       "value": 52.0,
+       "displayValue": "52.00"
+      },
+      {
+       "name": "totalPenalties",
+       "displayName": "Total Penalties",
+       "shortDisplayName": "TPEN",
+       "description": "The total number of total penalties.",
+       "abbreviation": "TPEN",
+       "value": 63.0,
+       "displayValue": "63"
+      },
+      {
+       "name": "totalPenaltyYards",
+       "displayName": "Total Penalty Yards",
+       "shortDisplayName": "TPY",
+       "description": "The total number of penalty yards.",
+       "abbreviation": "TPY",
+       "value": 556.0,
+       "displayValue": "556"
+      },
+      {
+       "name": "possessionTimeSeconds",
+       "displayName": "Possession Time Seconds",
+       "shortDisplayName": "POSS",
+       "description": "The total time of possession in seconds.",
+       "abbreviation": "POSS",
+       "value": 21418.0,
+       "displayValue": "21418"
+      },
+      {
+       "name": "redzoneFieldGoalPct",
+       "displayName": "Red Zone Field Goal Percentage",
+       "shortDisplayName": "RZFG%",
+       "description": "The percentage of red zone trips that end in a field goal.",
+       "abbreviation": "RZFG%",
+       "value": 0.0,
+       "displayValue": "0.00"
+      },
+      {
+       "name": "redzoneScoringPct",
+       "displayName": "Red Zone Scoring Percentage",
+       "shortDisplayName": "RZ%",
+       "description": "The percentage of red zone trips that result in a score.",
+       "abbreviation": "RZ%",
+       "value": 0.0,
+       "displayValue": "0.00"
+      },
+      {
+       "name": "redzoneEfficiencyPct",
+       "displayName": "Red Zone Efficiency Percentage",
+       "shortDisplayName": "RZ%",
+       "description": "The percentage of red zone attempts that are converted.",
+       "abbreviation": "CMP",
+       "value": 0.0,
+       "displayValue": "0.00"
+      },
+      {
+       "name": "redzoneTouchdownPct",
+       "displayName": "Red Zone Touchdown Percentage",
+       "shortDisplayName": "RZTD%",
+       "description": "The percentage of red zone trips that result in a touchdown.",
+       "abbreviation": "RZTD%",
+       "value": 0.0,
+       "displayValue": "0.00"
+      },
+      {
+       "name": "totalTakeaways",
+       "displayName": "Total Takeaways",
+       "shortDisplayName": "TT",
+       "description": "The total number of takeaways.",
+       "abbreviation": "TT",
+       "value": 16.0,
+       "displayValue": "16"
+      },
+      {
+       "name": "totalGiveaways",
+       "displayName": "Total Giveaways",
+       "shortDisplayName": "TGV",
+       "description": "The total number of giveaways.",
+       "abbreviation": "TGV",
+       "value": 13.0,
+       "displayValue": "13"
+      },
+      {
+       "name": "turnOverDifferential",
+       "displayName": "Turnover Ratio",
+       "shortDisplayName": "DIFF",
+       "description": "Difference between take-aways and give-aways",
+       "abbreviation": "DIFF",
+       "value": 3.0,
+       "displayValue": "3"
+      },
+      {
+       "name": "fumblesLost",
+       "displayName": "Fumbles Lost",
+       "shortDisplayName": "FL",
+       "description": "The number of times the ball has been fumbled and lost to the opposing team .",
+       "abbreviation": "LST",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "thirdDownEff",
+       "displayName": "3rd down efficiency",
+       "description": "3rd down efficiency",
+       "abbreviation": "3RDEFF",
+       "displayValue": "57-167"
+      },
+      {
+       "name": "fourthDownEff",
+       "displayName": "4th down efficiency",
+       "description": "4th down efficiency",
+       "abbreviation": "4THEFF",
+       "displayValue": "13-25"
+      },
+      {
+       "name": "totalPenaltiesYards",
+       "displayName": "Total-Yards",
+       "description": "Total-Yards",
+       "abbreviation": "TPYDS",
+       "displayValue": "63-556"
+      }
+     ]
+    },
+    {
+     "name": "defensive",
+     "displayName": "Defense",
+     "abbreviation": "def",
+     "stats": [
+      {
+       "name": "soloTackles",
+       "displayName": "Solo Tackles",
+       "shortDisplayName": "SOLO",
+       "description": "The number of times a tackle was made unassisted.",
+       "abbreviation": "SOLO",
+       "value": 356.0,
+       "displayValue": "356"
+      },
+      {
+       "name": "assistTackles",
+       "displayName": "Assist Tackles",
+       "shortDisplayName": "AST",
+       "description": "The number of assists on tackles.",
+       "abbreviation": "AST",
+       "value": 440.0,
+       "displayValue": "440"
+      },
+      {
+       "name": "totalTackles",
+       "displayName": "Total Tackles",
+       "shortDisplayName": "Tackles",
+       "description": "The total number of tackles.",
+       "abbreviation": "TOT",
+       "value": 796.0,
+       "displayValue": "796"
+      },
+      {
+       "name": "sacks",
+       "displayName": "Sacks",
+       "shortDisplayName": "Sacks",
+       "description": "The total number of sacks.",
+       "abbreviation": "SACK",
+       "value": 19.0,
+       "displayValue": "19"
+      },
+      {
+       "name": "sackYards",
+       "displayName": "Sack Yards",
+       "shortDisplayName": "SCKYDS",
+       "description": "The number of yards lost from sacks.",
+       "abbreviation": "SCKYDS",
+       "value": 129.0,
+       "displayValue": "129"
+      },
+      {
+       "name": "stuffs",
+       "displayName": "Stuffs",
+       "shortDisplayName": "STF",
+       "description": "The number of times that a runner is stuffed at or behind the line of scrimmage.",
+       "abbreviation": "STF",
+       "value": 84.0,
+       "displayValue": "84"
+      },
+      {
+       "name": "passesDefended",
+       "displayName": "Passes Defended",
+       "shortDisplayName": "Passes Defended",
+       "description": "The total number of passes defended.",
+       "abbreviation": "PD",
+       "value": 43.0,
+       "displayValue": "43"
+      },
+      {
+       "name": "avgInterceptionYards",
+       "displayName": "Average Interception Yards",
+       "shortDisplayName": "YDS/INT",
+       "description": "The average number of return yards per interception.",
+       "abbreviation": "AVG",
+       "value": 12.5,
+       "displayValue": "12.5"
+      },
+      {
+       "name": "longInterception",
+       "displayName": "Long Interception",
+       "shortDisplayName": "LNGINT",
+       "description": "The amount of yards of the longest interception return.",
+       "abbreviation": "LNG",
+       "value": 35.0,
+       "displayValue": "35"
+      },
+      {
+       "name": "miscTouchdowns",
+       "displayName": "Miscellaneous Touchdowns",
+       "shortDisplayName": "MISCTD",
+       "description": "The number of miscellaneous touchdowns.",
+       "abbreviation": "MISCTD",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "kicksBlocked",
+       "displayName": "Kicks Blocked",
+       "shortDisplayName": "KBLK",
+       "description": "The number of times a kick was blocked.",
+       "abbreviation": "KB",
+       "value": 1.0,
+       "displayValue": "1"
+      },
+      {
+       "name": "tacklesForLoss",
+       "displayName": "Tackles For Loss",
+       "shortDisplayName": "TFL",
+       "description": "The number of tackles that result in a loss of yardage.",
+       "abbreviation": "TFL",
+       "value": 38.0,
+       "displayValue": "38"
+      },
+      {
+       "name": "teamGamesPlayed",
+       "displayName": "Team Games Played",
+       "shortDisplayName": "GP",
+       "description": "The numbers of team games played.",
+       "abbreviation": "GP",
+       "value": 12.0,
+       "displayValue": "12"
+      }
+     ]
+    },
+    {
+     "name": "defensiveInterceptions",
+     "displayName": "Defensive Interceptions",
+     "abbreviation": "defint",
+     "stats": [
+      {
+       "name": "interceptions",
+       "displayName": "Interceptions",
+       "shortDisplayName": "Interceptions",
+       "description": "The total number of interceptions.",
+       "abbreviation": "INT",
+       "value": 6.0,
+       "displayValue": "6"
+      },
+      {
+       "name": "interceptionYards",
+       "displayName": "Interception Yards",
+       "shortDisplayName": "INTYDS",
+       "description": "The number of yards gained after an interception.",
+       "abbreviation": "YDS",
+       "value": 75.0,
+       "displayValue": "75"
+      },
+      {
+       "name": "interceptionTouchdowns",
+       "displayName": "Interception Touchdowns",
+       "shortDisplayName": "INTTD",
+       "description": "The number of times an interception is returned for a touchdown.",
+       "abbreviation": "TD",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "totalInterceptionsYards",
+       "displayName": "INT: Total",
+       "description": "INT: Total",
+       "abbreviation": "INTT",
+       "displayValue": "6-75"
+      }
+     ]
+    },
+    {
+     "name": "general",
+     "displayName": "General",
+     "abbreviation": "gen",
+     "stats": [
+      {
+       "name": "fumbles",
+       "displayName": "Fumbles",
+       "shortDisplayName": "F",
+       "description": "The number of times a player/team has fumbled the ball",
+       "abbreviation": "FUM",
+       "value": 8.0,
+       "displayValue": "8"
+      },
+      {
+       "name": "fumblesForced",
+       "displayName": "Forced Fumbles",
+       "shortDisplayName": "Forced Fumbles",
+       "description": "The total number of forced fumbles.",
+       "abbreviation": "FF",
+       "value": 8.0,
+       "displayValue": "8"
+      },
+      {
+       "name": "fumblesRecovered",
+       "displayName": "Fumbles Recovered",
+       "shortDisplayName": "FR",
+       "description": "The number of fumbles recovered.",
+       "abbreviation": "FR",
+       "value": 9.0,
+       "displayValue": "9"
+      },
+      {
+       "name": "fumblesTouchdowns",
+       "displayName": "Fumbles Touchdowns",
+       "shortDisplayName": "FTD",
+       "description": "The number of times a fumbles is recovered and returned for a touchdown.",
+       "abbreviation": "FTD",
+       "value": 2.0,
+       "displayValue": "2"
+      },
+      {
+       "name": "gamesPlayed",
+       "displayName": "Games Played",
+       "shortDisplayName": "GP",
+       "description": "Games Played",
+       "abbreviation": "GP",
+       "value": 12.0,
+       "displayValue": "12"
+      },
+      {
+       "name": "fumblesAndLost",
+       "displayName": "Fumbles-Lost",
+       "description": "Fumbles-Lost",
+       "abbreviation": "F-L",
+       "displayValue": "8-0"
+      }
+     ]
+    },
+    {
+     "name": "returning",
+     "displayName": "Returning",
+     "abbreviation": "ret",
+     "stats": [
+      {
+       "name": "kickReturns",
+       "displayName": "Kick Returns",
+       "shortDisplayName": "KR",
+       "description": "The number of kick returns.",
+       "abbreviation": "ATT",
+       "value": 20.0,
+       "displayValue": "20"
+      },
+      {
+       "name": "kickReturnYards",
+       "displayName": "Kick Return Yards",
+       "shortDisplayName": "KRYDS",
+       "description": "The total yardage of kick returns.",
+       "abbreviation": "YDS",
+       "value": 367.0,
+       "displayValue": "367"
+      },
+      {
+       "name": "yardsPerKickReturn",
+       "displayName": "Yards Per Kick Return",
+       "shortDisplayName": "YDS/KR",
+       "description": "The average number of yards per kick return.",
+       "abbreviation": "AVG",
+       "value": 18.35,
+       "displayValue": "18.4"
+      },
+      {
+       "name": "longKickReturn",
+       "displayName": "Long Kick Return",
+       "shortDisplayName": "LGKR",
+       "description": "The longest kick return in yards.",
+       "abbreviation": "LNG",
+       "value": 40.0,
+       "displayValue": "40"
+      },
+      {
+       "name": "kickReturnTouchdowns",
+       "displayName": "Kick Return Touchdowns",
+       "shortDisplayName": "KRTD",
+       "description": "The number of kick return touchdowns.",
+       "abbreviation": "TD",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "puntReturns",
+       "displayName": "Punt Returns",
+       "shortDisplayName": "PR",
+       "description": "The number of punt returns.",
+       "abbreviation": "ATT",
+       "value": 12.0,
+       "displayValue": "12"
+      },
+      {
+       "name": "puntReturnYards",
+       "displayName": "Punt Return Yards",
+       "shortDisplayName": "PRYDS",
+       "description": "The total yardage of punt returns.",
+       "abbreviation": "YDS",
+       "value": 78.0,
+       "displayValue": "78"
+      },
+      {
+       "name": "yardsPerPuntReturn",
+       "displayName": "Yards Per Punt Return",
+       "shortDisplayName": "YDS/PR",
+       "description": "The average number of yards per punt return.",
+       "abbreviation": "AVG",
+       "value": 6.5,
+       "displayValue": "6.5"
+      },
+      {
+       "name": "longPuntReturn",
+       "displayName": "Long Punt Return",
+       "shortDisplayName": "LGPR",
+       "description": "The longest punt return in yards.",
+       "abbreviation": "LNG",
+       "value": 30.0,
+       "displayValue": "30"
+      },
+      {
+       "name": "puntReturnTouchdowns",
+       "displayName": "Punt Return Touchdowns",
+       "shortDisplayName": "PRTD",
+       "description": "The number of punt return touchdowns.",
+       "abbreviation": "TD",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "puntReturnFairCatches",
+       "displayName": "Punt Return Fair Catches",
+       "shortDisplayName": "PRFC",
+       "description": "The number of punt return fair catches.",
+       "abbreviation": "FC",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "kickReturnFumblesLost",
+       "displayName": "Kick Return Fumbles Lost",
+       "shortDisplayName": "KRFL",
+       "description": "The number of kick return fumbles that are lost.",
+       "abbreviation": "KRFL",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "puntReturnFumblesLost",
+       "displayName": "Punt Return Fumbles Lost",
+       "shortDisplayName": "PRFL",
+       "description": "The number of punt return fumbles that are lost.",
+       "abbreviation": "PRFL",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "teamGamesPlayed",
+       "displayName": "Team Games Played",
+       "shortDisplayName": "GP",
+       "description": "The numbers of team games played.",
+       "abbreviation": "GP",
+       "value": 12.0,
+       "displayValue": "12"
+      },
+      {
+       "name": "totalPuntReturnsYards",
+       "displayName": "Punt: Total",
+       "description": "Punt: Total",
+       "abbreviation": "PRYDS",
+       "displayValue": "12-78"
+      }
+     ]
+    },
+    {
+     "name": "kicking",
+     "displayName": "Kicking",
+     "abbreviation": "kick",
+     "stats": [
+      {
+       "name": "fieldGoalsMade",
+       "displayName": "Field Goal Made",
+       "shortDisplayName": "FGM",
+       "description": "The number of times a field goal is made.",
+       "abbreviation": "FGM",
+       "value": 12.0,
+       "displayValue": "12",
+       "perGameValue": 1.0,
+       "perGameDisplayValue": "1"
+      },
+      {
+       "name": "fieldGoalAttempts",
+       "displayName": "Field Goal Attempts",
+       "shortDisplayName": "FGA",
+       "description": "The number of times a field goal is attempted.",
+       "abbreviation": "FGA",
+       "value": 16.0,
+       "displayValue": "16",
+       "perGameValue": 1.0,
+       "perGameDisplayValue": "1"
+      },
+      {
+       "name": "fieldGoalPct",
+       "displayName": "Field Goal Percentage",
+       "shortDisplayName": "FG%",
+       "description": "The percentage of field goals attempted that are made.",
+       "abbreviation": "FG%",
+       "value": 75.0,
+       "displayValue": "75.0",
+       "perGameValue": 39.58300018310547,
+       "perGameDisplayValue": "39.583"
+      },
+      {
+       "name": "longFieldGoalMade",
+       "displayName": "Long Field Goal Made",
+       "shortDisplayName": "LFGM",
+       "description": "The distance of the longest field goal made.",
+       "abbreviation": "LNG",
+       "value": 51.0,
+       "displayValue": "51",
+       "perGameValue": 19.0,
+       "perGameDisplayValue": "19"
+      },
+      {
+       "name": "fieldGoalAttempts1_19",
+       "displayName": "Field Goal Attempts 1-19",
+       "shortDisplayName": "FGA 1-19",
+       "description": "The number of field goals attempted from 1-19 yards.",
+       "abbreviation": "FGA 1-19",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "fieldGoalAttempts20_29",
+       "displayName": "Field Goal Attempts 20-29",
+       "shortDisplayName": "FGA 20-29",
+       "description": "The number of field goals attempted from 20-29 yards.",
+       "abbreviation": "FGA 20-29",
+       "value": 6.0,
+       "displayValue": "6"
+      },
+      {
+       "name": "fieldGoalAttempts30_39",
+       "displayName": "Field Goal Attempts 30-39",
+       "shortDisplayName": "FGA 30-39",
+       "description": "The number of field goals attempted from 30-39 yards.",
+       "abbreviation": "FGA 30-39",
+       "value": 3.0,
+       "displayValue": "3"
+      },
+      {
+       "name": "fieldGoalAttempts40_49",
+       "displayName": "Field Goal Attempts 40-49",
+       "shortDisplayName": "FGA 40-49",
+       "description": "The number of field goals attempted from 40-49 yards.",
+       "abbreviation": "FGA 40-49",
+       "value": 5.0,
+       "displayValue": "5"
+      },
+      {
+       "name": "fieldGoalAttempts50",
+       "displayName": "Field Goal Attempts 50+",
+       "shortDisplayName": "FGA 50+",
+       "description": "The number of field goals attempted from 50+ yards.",
+       "abbreviation": "FGA 50+",
+       "value": 2.0,
+       "displayValue": "2"
+      },
+      {
+       "name": "extraPointsMade",
+       "displayName": "Extra Points Made",
+       "shortDisplayName": "XPM",
+       "description": "The number of extra point attempts made.",
+       "abbreviation": "XPM",
+       "value": 27.0,
+       "displayValue": "27",
+       "perGameValue": 2.0,
+       "perGameDisplayValue": "2"
+      },
+      {
+       "name": "extraPointAttempts",
+       "displayName": "Extra Point Attempts",
+       "shortDisplayName": "XPA",
+       "description": "The number of extra point attempts.",
+       "abbreviation": "XPA",
+       "value": 28.0,
+       "displayValue": "28",
+       "perGameValue": 2.0,
+       "perGameDisplayValue": "2"
+      },
+      {
+       "name": "extraPointPct",
+       "displayName": "Extra Point Percentage",
+       "shortDisplayName": "XP%",
+       "description": "The percentage of extra point attempts that are converted.",
+       "abbreviation": "XP%",
+       "value": 96.42857,
+       "displayValue": "96.4",
+       "perGameValue": 97.2229995727539,
+       "perGameDisplayValue": "97.223"
+      },
+      {
+       "name": "fieldGoalsMade1_19",
+       "displayName": "Field Goals Made 1-19",
+       "shortDisplayName": "FGM 1-19",
+       "description": "The number of field goals made from 1-19 yards.",
+       "abbreviation": "FGM 1-19",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "fieldGoalsMade20_29",
+       "displayName": "Field Goals Made 20-29",
+       "shortDisplayName": "FGM 20-29",
+       "description": "The number of field goals made from 20-29 yards.",
+       "abbreviation": "FGM 20-29",
+       "value": 5.0,
+       "displayValue": "5"
+      },
+      {
+       "name": "fieldGoalsMade30_39",
+       "displayName": "Field Goals Made 30-39",
+       "shortDisplayName": "FGM 30-39",
+       "description": "The number of field goals made from 30-39 yards.",
+       "abbreviation": "FGM 30-39",
+       "value": 3.0,
+       "displayValue": "3"
+      },
+      {
+       "name": "fieldGoalsMade40_49",
+       "displayName": "Field Goals Made 40-49",
+       "shortDisplayName": "FGM 40-49",
+       "description": "The number of field goals made from 40-49 yards.",
+       "abbreviation": "FGM 40-49",
+       "value": 3.0,
+       "displayValue": "3"
+      },
+      {
+       "name": "fieldGoalsMade50",
+       "displayName": "Field Goals Made 50+",
+       "shortDisplayName": "FGM 50+",
+       "description": "The number of field goals made from 50+ yards.",
+       "abbreviation": "50+",
+       "value": 1.0,
+       "displayValue": "1"
+      },
+      {
+       "name": "totalKickingPoints",
+       "displayName": "Total Kicking Points",
+       "shortDisplayName": "TP",
+       "description": "The number of total points earned kicking.",
+       "abbreviation": "PTS",
+       "value": 63.0,
+       "displayValue": "63",
+       "perGameValue": 5.0,
+       "perGameDisplayValue": "5"
+      },
+      {
+       "name": "teamGamesPlayed",
+       "displayName": "Team Games Played",
+       "shortDisplayName": "GP",
+       "description": "The numbers of team games played.",
+       "abbreviation": "GP",
+       "value": 12.0,
+       "displayValue": "12"
+      },
+      {
+       "name": "touchbackPct",
+       "displayName": "Touchback Percentage",
+       "shortDisplayName": "TB%",
+       "description": "The percentage of kickoffs that are touchbacks.",
+       "abbreviation": "TB%",
+       "value": 60.377357,
+       "displayValue": "60",
+       "perGameValue": 63.96799850463867,
+       "perGameDisplayValue": "63.968"
+      },
+      {
+       "name": "avgKickoffReturnYards",
+       "displayName": "Average Kickoff Return Yards",
+       "shortDisplayName": "YDS/KR",
+       "description": "The average number of yards per kickoff return.",
+       "abbreviation": "YDS/KR",
+       "value": 0.0,
+       "displayValue": "0.0",
+       "perGameValue": 13.75,
+       "perGameDisplayValue": "13.75"
+      },
+      {
+       "name": "kickoffReturnYards",
+       "displayName": "Kickoff Return Yards",
+       "shortDisplayName": "KRYDS",
+       "description": "The total amount of yardage of kick returns.",
+       "abbreviation": "KRYDS",
+       "value": 0.0,
+       "displayValue": "0",
+       "perGameValue": 30.0,
+       "perGameDisplayValue": "30"
+      },
+      {
+       "name": "kickoffReturns",
+       "displayName": "Kickoff Returns",
+       "shortDisplayName": "KR",
+       "description": "The number of times a kickoff was returned.",
+       "abbreviation": "KR",
+       "value": 0.0,
+       "displayValue": "0",
+       "perGameValue": 1.0,
+       "perGameDisplayValue": "1"
+      },
+      {
+       "name": "totalKickoffYards",
+       "displayName": "Kickoffs: Total",
+       "description": "Kickoffs: Total",
+       "abbreviation": "KOT",
+       "displayValue": "0-0"
+      },
+      {
+       "name": "totalGoalsVsAttemps",
+       "displayName": "FG: Good-Attempts",
+       "description": "FG: Good-Attempts",
+       "abbreviation": "G-ATT",
+       "displayValue": "12-16"
+      }
+     ]
+    },
+    {
+     "name": "punting",
+     "displayName": "Punting",
+     "abbreviation": "punt",
+     "stats": [
+      {
+       "name": "punts",
+       "displayName": "Punts",
+       "shortDisplayName": "P",
+       "description": "The number of punts taken.",
+       "abbreviation": "PUNTS",
+       "value": 57.0,
+       "displayValue": "57"
+      },
+      {
+       "name": "puntYards",
+       "displayName": "Punt Yards",
+       "shortDisplayName": "PYDS",
+       "description": "The total amount of yardage of punts.",
+       "abbreviation": "YDS",
+       "value": 2542.0,
+       "displayValue": "2,542"
+      },
+      {
+       "name": "longPunt",
+       "displayName": "Long Punt",
+       "shortDisplayName": "LP",
+       "description": "The distance of the longest punt.",
+       "abbreviation": "LNG",
+       "value": 62.0,
+       "displayValue": "62"
+      },
+      {
+       "name": "grossAvgPuntYards",
+       "displayName": "Gross Average Punt Yards",
+       "shortDisplayName": "GYDS/P",
+       "description": "The average gross number of yards per punt.",
+       "abbreviation": "AVG",
+       "value": 44.596493,
+       "displayValue": "44.6"
+      },
+      {
+       "name": "netAvgPuntYards",
+       "displayName": "Net Average Punt Yards",
+       "shortDisplayName": "NYDS/P",
+       "description": "The average net number of yards per punt.",
+       "abbreviation": "NET",
+       "value": 44.596493,
+       "displayValue": "44.6"
+      },
+      {
+       "name": "puntsBlocked",
+       "displayName": "Punts Blocked",
+       "shortDisplayName": "PBLK",
+       "description": "The number of times a punt was blocked.",
+       "abbreviation": "PBLK",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "puntsInside20",
+       "displayName": "Punts Inside 20",
+       "shortDisplayName": "P 20",
+       "description": "The number of times a punt is downed inside the 20.",
+       "abbreviation": "IN20",
+       "value": 23.0,
+       "displayValue": "23"
+      },
+      {
+       "name": "touchbacks",
+       "displayName": "Touchbacks",
+       "shortDisplayName": "TB",
+       "description": "The number of kickoffs that result in touchbacks.",
+       "abbreviation": "TB",
+       "value": 3.0,
+       "displayValue": "3"
+      },
+      {
+       "name": "fairCatches",
+       "displayName": "Fair Catches",
+       "shortDisplayName": "FC",
+       "description": "The number of fair catches.",
+       "abbreviation": "FC",
+       "value": 14.0,
+       "displayValue": "14"
+      },
+      {
+       "name": "puntReturns",
+       "displayName": "Punt Returns",
+       "shortDisplayName": "PR",
+       "description": "The number of times a punt was returned.",
+       "abbreviation": "ATT",
+       "value": 15.0,
+       "displayValue": "15"
+      },
+      {
+       "name": "puntReturnYards",
+       "displayName": "Punt Return Yards",
+       "shortDisplayName": "PRYDS",
+       "description": "The total amount of yardage of punt returns.",
+       "abbreviation": "YDS",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "avgPuntReturnYards",
+       "displayName": "Average Punt Return Yards",
+       "shortDisplayName": "YDS/PPR",
+       "description": "The average number of yards per punt return.",
+       "abbreviation": "AVG",
+       "value": 0.0,
+       "displayValue": "0.0"
+      },
+      {
+       "name": "teamGamesPlayed",
+       "displayName": "Team Games Played",
+       "shortDisplayName": "GP",
+       "description": "The numbers of team games played.",
+       "abbreviation": "GP",
+       "value": 12.0,
+       "displayValue": "12"
+      },
+      {
+       "name": "totalPuntsYards",
+       "displayName": "Punt: Total Yards",
+       "description": "Punt: Total Yards",
+       "abbreviation": "PTYDS",
+       "displayValue": "57-2,542"
+      }
+     ]
+    },
+    {
+     "name": "scoring",
+     "displayName": "Scoring",
+     "abbreviation": "s",
+     "stats": [
+      {
+       "name": "rushingTouchdowns",
+       "displayName": "Rushing Touchdowns",
+       "shortDisplayName": "RUSTD",
+       "description": "The total number of rushing touchdowns.",
+       "abbreviation": "RUSH",
+       "value": 14.0,
+       "displayValue": "14"
+      },
+      {
+       "name": "receivingTouchdowns",
+       "displayName": "Receiving Touchdowns",
+       "shortDisplayName": "RECTD",
+       "description": "The total number of receiving touchdowns.",
+       "abbreviation": "REC",
+       "value": 14.0,
+       "displayValue": "14"
+      },
+      {
+       "name": "returnTouchdowns",
+       "displayName": "Return Touchdowns",
+       "shortDisplayName": "RETTD",
+       "description": "The total number of return touchdowns.",
+       "abbreviation": "RET",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "totalTouchdowns",
+       "displayName": "Total Touchdowns",
+       "shortDisplayName": "TTD",
+       "description": "The number of touchdowns scored in total.",
+       "abbreviation": "TD",
+       "value": 30.0,
+       "displayValue": "30"
+      },
+      {
+       "name": "fieldGoals",
+       "displayName": "Field Goals",
+       "shortDisplayName": "FG",
+       "description": "The number of field goals made.",
+       "abbreviation": "FG",
+       "value": 12.0,
+       "displayValue": "12"
+      },
+      {
+       "name": "kickExtraPoints",
+       "displayName": "Kick Extra Points",
+       "shortDisplayName": "XP",
+       "description": "The number of extra points made.",
+       "abbreviation": "PAT",
+       "value": 27.0,
+       "displayValue": "27"
+      },
+      {
+       "name": "totalTwoPointConvs",
+       "displayName": "Total Two Point Conversions",
+       "shortDisplayName": "2PTC",
+       "description": "The number of times a 2-point conversion is successful.",
+       "abbreviation": "2PT",
+       "value": 0.0,
+       "displayValue": "0"
+      },
+      {
+       "name": "totalPoints",
+       "displayName": "Total Points",
+       "shortDisplayName": "TP",
+       "description": "The number of total points scored.",
+       "abbreviation": "PTS",
+       "value": 243.0,
+       "displayValue": "243"
+      },
+      {
+       "name": "totalPointsPerGame",
+       "displayName": "Total Points Per Game",
+       "shortDisplayName": "TP/G",
+       "description": "The number of points scored per game.",
+       "abbreviation": "TP/G",
+       "value": 20.25,
+       "displayValue": "20.3"
+      }
+     ]
+    }
+   ]
+  },
+  "opponent": [
+   {
+    "name": "passing",
+    "displayName": "Passing",
+    "abbreviation": "pass",
+    "stats": [
+     {
+      "name": "completionPct",
+      "displayName": "Completion Percentage",
+      "shortDisplayName": "CMP%",
+      "description": "The percentage of completed passes.",
+      "abbreviation": "CMP%",
+      "value": 65.396,
+      "displayValue": "65.4",
+      "rank": 118,
+      "rankDisplayValue": "118th"
+     },
+     {
+      "name": "completions",
+      "displayName": "Completions",
+      "shortDisplayName": "CMP",
+      "description": "The times a player completes a pass to another player who is eligible to catch a pass.",
+      "abbreviation": "CMP",
+      "value": 223.0,
+      "displayValue": "223",
+      "rank": 77,
+      "rankDisplayValue": "Tied-77th"
+     },
+     {
+      "name": "interceptionPct",
+      "displayName": "Interception Percentage",
+      "shortDisplayName": "INT%",
+      "description": "The percentage of passes thrown that were intercepted by the opposing team.",
+      "abbreviation": "INT%",
+      "value": 1.76,
+      "displayValue": "1.76",
+      "rank": 104,
+      "rankDisplayValue": "104th"
+     },
+     {
+      "name": "interceptions",
+      "displayName": "Interceptions",
+      "shortDisplayName": "INT",
+      "description": "The number of passes thrown that were intercepted by the opposing team.",
+      "abbreviation": "INT",
+      "value": 6.0,
+      "displayValue": "6",
+      "rank": 98,
+      "rankDisplayValue": "Tied-98th"
+     },
+     {
+      "name": "longPassing",
+      "displayName": "Longest Pass",
+      "shortDisplayName": "LONG",
+      "description": "The longest pass play completed in terms of yards.",
+      "abbreviation": "LNG",
+      "value": 78.0,
+      "displayValue": "78",
+      "rank": 106,
+      "rankDisplayValue": "Tied-106th"
+     },
+     {
+      "name": "netPassingYards",
+      "displayName": "Net Passing Yards",
+      "shortDisplayName": "NYDS",
+      "description": "The amount of net passing yards.",
+      "abbreviation": "NYDS",
+      "value": 2697.0,
+      "displayValue": "2,697",
+      "rank": 91,
+      "rankDisplayValue": "91st"
+     },
+     {
+      "name": "netPassingYardsPerGame",
+      "displayName": "Net Passing Yards Per Game",
+      "shortDisplayName": "NYDS/G",
+      "description": "The amount of net passing yards per game.",
+      "abbreviation": "NYDS/G",
+      "value": 224.75,
+      "displayValue": "224.8",
+      "rank": 99,
+      "rankDisplayValue": "99th"
+     },
+     {
+      "name": "passingAttempts",
+      "displayName": "Passing Attempts",
+      "shortDisplayName": "ATT",
+      "description": "The number of times a pass is attempted.",
+      "abbreviation": "ATT",
+      "value": 341.0,
+      "displayValue": "341",
+      "rank": 49,
+      "rankDisplayValue": "Tied-49th"
+     },
+     {
+      "name": "passingTouchdownPct",
+      "displayName": "Passing Touchdown %",
+      "shortDisplayName": "TD%",
+      "description": "The percentage of passes that result in a touchdown.",
+      "abbreviation": "TD%",
+      "value": 4.692,
+      "displayValue": "4.69",
+      "rank": 74,
+      "rankDisplayValue": "74th"
+     },
+     {
+      "name": "passingTouchdowns",
+      "displayName": "Passing Touchdowns",
+      "shortDisplayName": "Touchdowns",
+      "description": "The total number of passing touchdowns.",
+      "abbreviation": "TD",
+      "value": 16.0,
+      "displayValue": "16",
+      "rank": 52,
+      "rankDisplayValue": "Tied-52nd"
+     },
+     {
+      "name": "QBRating",
+      "displayName": "Passer Rating",
+      "shortDisplayName": "RTG",
+      "description": "Passer Rating",
+      "abbreviation": "RTG",
+      "value": 143.79547,
+      "displayValue": "143.8",
+      "rank": 1259,
+      "rankDisplayValue": "1,259th"
+     },
+     {
+      "name": "sacks",
+      "displayName": "Total Sacks",
+      "shortDisplayName": "Sacks",
+      "description": "The total number of sacks.",
+      "abbreviation": "SACK",
+      "value": 19.0,
+      "displayValue": "19",
+      "rank": 29,
+      "rankDisplayValue": "Tied-29th"
+     },
+     {
+      "name": "sackYardsLost",
+      "displayName": "Sack Yards Lost",
+      "shortDisplayName": "SYL",
+      "description": "The amount of yards lost due to sacks.",
+      "abbreviation": "SYL",
+      "value": 129.0,
+      "displayValue": "129",
+      "rank": 102,
+      "rankDisplayValue": "102nd"
+     },
+     {
+      "name": "yardsPerPassAttempt",
+      "displayName": "Yards Per Pass Attempt",
+      "shortDisplayName": "AVG",
+      "description": "The average number yards per pass attempt.",
+      "abbreviation": "AVG",
+      "value": 7.909,
+      "displayValue": "7.9",
+      "rank": 119,
+      "rankDisplayValue": "119th"
+     },
+     {
+      "name": "passingYards",
+      "displayName": "Passing Yards",
+      "shortDisplayName": "Pass Yards",
+      "description": "The total passing yards.",
+      "abbreviation": "YDS",
+      "value": 2697.0,
+      "displayValue": "2,697",
+      "rank": 91,
+      "rankDisplayValue": "91st"
+     },
+     {
+      "name": "passingFumblesLost",
+      "displayName": "Passing Fumbles Lost",
+      "shortDisplayName": "FL",
+      "description": "The number of times the ball has been fumbled and lost to the opposing team after a completed pass.",
+      "abbreviation": "FL",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "teamGamesPlayed",
+      "displayName": "Team Games Played",
+      "shortDisplayName": "TGP",
+      "description": "The amount of games played.",
+      "abbreviation": "TGP",
+      "value": 12.0,
+      "displayValue": "12",
+      "rank": 16,
+      "rankDisplayValue": "Tied-16th"
+     },
+     {
+      "name": "yardsPerGame",
+      "displayName": "Yards Per Game",
+      "shortDisplayName": "YDS/G",
+      "description": "The average number of yards per game.",
+      "abbreviation": "YDS/G",
+      "value": 371.167,
+      "displayValue": "371.2",
+      "rank": 82,
+      "rankDisplayValue": "82nd"
+     },
+     {
+      "name": "totalPointsPerGame",
+      "displayName": "Total Points Per Game",
+      "shortDisplayName": "TP/G",
+      "description": "The number of points scored per game.",
+      "abbreviation": "TP",
+      "value": 26.0,
+      "displayValue": "26.0",
+      "rank": 78,
+      "rankDisplayValue": "78th"
+     },
+     {
+      "name": "totalPoints",
+      "displayName": "Total Points",
+      "shortDisplayName": "TP",
+      "description": "The number of total points scored.",
+      "abbreviation": "PTS",
+      "value": 312.0,
+      "displayValue": "312",
+      "rank": 78,
+      "rankDisplayValue": "78th"
+     },
+     {
+      "name": "totalTouchdowns",
+      "displayName": "Total Touchdowns",
+      "shortDisplayName": "TTD",
+      "description": "The number of touchdowns scored in total.",
+      "abbreviation": "TD",
+      "value": 40.0,
+      "displayValue": "40",
+      "rank": 85,
+      "rankDisplayValue": "Tied-85th"
+     },
+     {
+      "name": "passingYardsPerGame",
+      "displayName": "Passing Yards Per Game",
+      "shortDisplayName": "PYDS/G",
+      "description": "The number of passing yards per game.",
+      "abbreviation": "YDS/G",
+      "value": 224.75,
+      "displayValue": "224.8",
+      "rank": 91,
+      "rankDisplayValue": "91st"
+     },
+     {
+      "name": "completionAttempts",
+      "displayName": "Comp-Att",
+      "description": "Comp-Att",
+      "abbreviation": "CMP-ATT",
+      "displayValue": "223-341"
+     },
+     {
+      "name": "sacksYardsLost",
+      "displayName": "Sacks-Yards Lost",
+      "description": "Sacks-Yards Lost",
+      "abbreviation": "SYL",
+      "displayValue": "19-129"
+     }
+    ]
+   },
+   {
+    "name": "rushing",
+    "displayName": "Rushing",
+    "abbreviation": "rush",
+    "stats": [
+     {
+      "name": "rushingAttempts",
+      "displayName": "Rushing Attempts",
+      "shortDisplayName": "Rushing Attempts",
+      "description": "The total number of attempted rushes.",
+      "abbreviation": "CAR",
+      "value": 412.0,
+      "displayValue": "412",
+      "rank": 54,
+      "rankDisplayValue": "Tied-54th"
+     },
+     {
+      "name": "rushingYards",
+      "displayName": "Rushing Yards",
+      "shortDisplayName": "Rush Yards",
+      "description": "The total rushing yards.",
+      "abbreviation": "YDS",
+      "value": 1757.0,
+      "displayValue": "1,757",
+      "rank": 72,
+      "rankDisplayValue": "72nd"
+     },
+     {
+      "name": "yardsPerRushAttempt",
+      "displayName": "Yards Per Rush Attempt",
+      "shortDisplayName": "YDS/RA",
+      "description": "The average number of yards per rush attempt.",
+      "abbreviation": "AVG",
+      "value": 4.265,
+      "displayValue": "4.3",
+      "rank": 81,
+      "rankDisplayValue": "81st"
+     },
+     {
+      "name": "longRushing",
+      "displayName": "Long Rushing",
+      "shortDisplayName": "LONG",
+      "description": "The amount of yards for the longest run.",
+      "abbreviation": "LNG",
+      "value": 72.0,
+      "displayValue": "72",
+      "rank": 87,
+      "rankDisplayValue": "Tied-87th"
+     },
+     {
+      "name": "rushingBigPlays",
+      "displayName": "20+ Yard Rushing Plays",
+      "shortDisplayName": "BIG",
+      "description": "The number of rushing big plays gained.",
+      "abbreviation": "BIG",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "rushingTouchdowns",
+      "displayName": "Rushing Touchdowns",
+      "shortDisplayName": "Rushing Touchdowns",
+      "description": "The total number of rushing touchdowns.",
+      "abbreviation": "TD",
+      "value": 18.0,
+      "displayValue": "18",
+      "rank": 75,
+      "rankDisplayValue": "Tied-75th"
+     },
+     {
+      "name": "rushingYardsPerGame",
+      "displayName": "Rushing Yards Per Game",
+      "shortDisplayName": "YDS/G",
+      "description": "The average number of rushing yards per game.",
+      "abbreviation": "YDS/G",
+      "value": 146.417,
+      "displayValue": "146.4",
+      "rank": 72,
+      "rankDisplayValue": "72nd"
+     },
+     {
+      "name": "rushingFumbles",
+      "displayName": "Rushing Fumbles",
+      "shortDisplayName": "F",
+      "description": "The number of times there is a run and then the ball is fumbled.",
+      "abbreviation": "FUM",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "rushingFumblesLost",
+      "displayName": "Rushing Fumbles Lost",
+      "shortDisplayName": "FL",
+      "description": "The number of times there is a run and then the ball is fumbled.",
+      "abbreviation": "LST",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "rushingFirstDowns",
+      "displayName": "Rushing 1st downs",
+      "shortDisplayName": "FIRST",
+      "description": "The number of times a first down is picked up by a run.",
+      "abbreviation": "FD",
+      "value": 91.0,
+      "displayValue": "91",
+      "rank": 51,
+      "rankDisplayValue": "Tied-51st"
+     },
+     {
+      "name": "teamGamesPlayed",
+      "displayName": "Team Games Played",
+      "shortDisplayName": "GP",
+      "description": "The numbers of team games played.",
+      "abbreviation": "GP",
+      "value": 12.0,
+      "displayValue": "12",
+      "rank": 16,
+      "rankDisplayValue": "Tied-16th"
+     },
+     {
+      "name": "totalYards",
+      "displayName": "Total Yards",
+      "shortDisplayName": "TYDS",
+      "description": "The number of total yards gained.",
+      "abbreviation": "TYDS",
+      "value": 4454.0,
+      "displayValue": "4,454",
+      "rank": 84,
+      "rankDisplayValue": "84th"
+     },
+     {
+      "name": "totalOffensivePlays",
+      "displayName": "Total Offensive Plays",
+      "shortDisplayName": "OP",
+      "description": "The number of offenseive plays run.",
+      "abbreviation": "OP",
+      "value": 772.0,
+      "displayValue": "772",
+      "rank": 132,
+      "rankDisplayValue": "Tied-132nd"
+     },
+     {
+      "name": "totalPointsPerGame",
+      "displayName": "Total Points Per Game",
+      "shortDisplayName": "TP/G",
+      "description": "The average number of points scored per game.",
+      "abbreviation": "TP/G",
+      "value": 26.0,
+      "displayValue": "26.0",
+      "rank": 78,
+      "rankDisplayValue": "78th"
+     },
+     {
+      "name": "totalPoints",
+      "displayName": "Total Points",
+      "shortDisplayName": "TP",
+      "description": "The number of total points earned.",
+      "abbreviation": "PTS",
+      "value": 312.0,
+      "displayValue": "312",
+      "rank": 78,
+      "rankDisplayValue": "78th"
+     },
+     {
+      "name": "totalTouchdowns",
+      "displayName": "Total Touchdowns",
+      "shortDisplayName": "TTD",
+      "description": "The number of total Touchdowns scored.",
+      "abbreviation": "TD",
+      "value": 40.0,
+      "displayValue": "40",
+      "rank": 85,
+      "rankDisplayValue": "Tied-85th"
+     }
+    ]
+   },
+   {
+    "name": "receiving",
+    "displayName": "Receiving",
+    "abbreviation": "rec",
+    "stats": [
+     {
+      "name": "receptions",
+      "displayName": "Receptions",
+      "shortDisplayName": "Receptions",
+      "description": "The total number of receptions.",
+      "abbreviation": "REC",
+      "value": 223.0,
+      "displayValue": "223",
+      "rank": 77,
+      "rankDisplayValue": "Tied-77th"
+     },
+     {
+      "name": "receivingTargets",
+      "displayName": "Receiving Targets",
+      "shortDisplayName": "TGT",
+      "description": "The number of times a receiver is thrown to.",
+      "abbreviation": "TGTS",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "receivingYards",
+      "displayName": "Receiving Yards",
+      "shortDisplayName": "Rec. Yards",
+      "description": "The total receiving yards.",
+      "abbreviation": "YDS",
+      "value": 2697.0,
+      "displayValue": "2,697",
+      "rank": 91,
+      "rankDisplayValue": "91st"
+     },
+     {
+      "name": "receivingYards",
+      "displayName": "Receiving Yards",
+      "shortDisplayName": "Rec. Yards",
+      "description": "The total receiving yards.",
+      "abbreviation": "YDS",
+      "value": 2697.0,
+      "displayValue": "2,697",
+      "rank": 91,
+      "rankDisplayValue": "91st"
+     },
+     {
+      "name": "receivingTouchdowns",
+      "displayName": "Receiving Touchdowns",
+      "shortDisplayName": "Receiving Touchdowns",
+      "description": "The total number of receiving touchdowns.",
+      "abbreviation": "TD",
+      "value": 16.0,
+      "displayValue": "16",
+      "rank": 52,
+      "rankDisplayValue": "Tied-52nd"
+     },
+     {
+      "name": "longReception",
+      "displayName": "Long Reception",
+      "shortDisplayName": "LONG",
+      "description": "The amount of yards for the longest reception.",
+      "abbreviation": "LNG",
+      "value": 78.0,
+      "displayValue": "78",
+      "rank": 106,
+      "rankDisplayValue": "Tied-106th"
+     },
+     {
+      "name": "receivingBigPlays",
+      "displayName": "20+ Yard Receiving Plays",
+      "shortDisplayName": "BIG",
+      "description": "The number of receiving big plays gained.",
+      "abbreviation": "BIG",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "receivingYardsPerGame",
+      "displayName": "Receiving Yards Per Game",
+      "shortDisplayName": "YDS/G",
+      "description": "The average number of receiving yards per game.",
+      "abbreviation": "YDS/G",
+      "value": 224.75,
+      "displayValue": "224.8",
+      "rank": 91,
+      "rankDisplayValue": "91st"
+     },
+     {
+      "name": "receivingFumbles",
+      "displayName": "Receiving Fumbles",
+      "shortDisplayName": "F",
+      "description": "The number of times a reception is made and then the ball is fumbled.",
+      "abbreviation": "FUM",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "receivingFumblesLost",
+      "displayName": "Receiving Fumbles Lost",
+      "shortDisplayName": "FL",
+      "description": "The number of times a reception is made and the balled is fumbled and recovered by the opposing team.",
+      "abbreviation": "LST",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "receivingYardsAfterCatch",
+      "displayName": "Receiving Yards After Catch",
+      "shortDisplayName": "YAC",
+      "description": "The number of yards gained after the catch has been made.",
+      "abbreviation": "YAC",
+      "value": 1215.0,
+      "displayValue": "1215",
+      "rank": 96,
+      "rankDisplayValue": "96th"
+     },
+     {
+      "name": "receivingFirstDowns",
+      "displayName": "Receiving First Downs",
+      "shortDisplayName": "FIRST",
+      "description": "The number of times a first down is picked up by a reception.",
+      "abbreviation": "FD",
+      "value": 117.0,
+      "displayValue": "117",
+      "rank": 82,
+      "rankDisplayValue": "Tied-82nd"
+     },
+     {
+      "name": "teamGamesPlayed",
+      "displayName": "Team Games Played",
+      "shortDisplayName": "GP",
+      "description": "The numbers of team games played.",
+      "abbreviation": "GP",
+      "value": 12.0,
+      "displayValue": "12",
+      "rank": 16,
+      "rankDisplayValue": "Tied-16th"
+     },
+     {
+      "name": "yardsPerReception",
+      "displayName": "Yards Per Reception",
+      "shortDisplayName": "YDS/R",
+      "description": "The average number of yards per reception.",
+      "abbreviation": "AVG",
+      "value": 12.094,
+      "displayValue": "12.1",
+      "rank": 91,
+      "rankDisplayValue": "91st"
+     },
+     {
+      "name": "totalPointsPerGame",
+      "displayName": "Total Points Per Game",
+      "shortDisplayName": "TP/G",
+      "description": "The average number of points scored per game.",
+      "abbreviation": "TP/G",
+      "value": 26.0,
+      "displayValue": "26.0",
+      "rank": 78,
+      "rankDisplayValue": "78th"
+     },
+     {
+      "name": "totalPoints",
+      "displayName": "Total Points",
+      "shortDisplayName": "TP",
+      "description": "The number of total points earned.",
+      "abbreviation": "PTS",
+      "value": 312.0,
+      "displayValue": "312",
+      "rank": 78,
+      "rankDisplayValue": "78th"
+     },
+     {
+      "name": "totalTouchdowns",
+      "displayName": "Total Touchdowns",
+      "shortDisplayName": "TTD",
+      "description": "The number of total Touchdowns scored.",
+      "abbreviation": "TD",
+      "value": 40.0,
+      "displayValue": "40",
+      "rank": 85,
+      "rankDisplayValue": "Tied-85th"
+     }
+    ]
+   },
+   {
+    "name": "miscellaneous",
+    "displayName": "Miscellaneous",
+    "abbreviation": "misc",
+    "stats": [
+     {
+      "name": "firstDowns",
+      "displayName": "Total 1st downs",
+      "shortDisplayName": "FIRST",
+      "description": "The the number of first downs.",
+      "abbreviation": "CMP",
+      "value": 227.0,
+      "displayValue": "227",
+      "rank": 58,
+      "rankDisplayValue": "Tied-58th"
+     },
+     {
+      "name": "firstDownsRushing",
+      "displayName": "Rushing 1st downs",
+      "shortDisplayName": "FDR",
+      "description": "The number of times a rush results in a first down.",
+      "abbreviation": "FDR",
+      "value": 91.0,
+      "displayValue": "91",
+      "rank": 51,
+      "rankDisplayValue": "Tied-51st"
+     },
+     {
+      "name": "firstDownsPassing",
+      "displayName": "Passing 1st downs",
+      "shortDisplayName": "FDP",
+      "description": "The number of times a pass results in a first down.",
+      "abbreviation": "FDP",
+      "value": 117.0,
+      "displayValue": "117",
+      "rank": 82,
+      "rankDisplayValue": "Tied-82nd"
+     },
+     {
+      "name": "firstDownsPenalty",
+      "displayName": "1st downs by penalty",
+      "shortDisplayName": "FDPEN",
+      "description": "The number of times a penalty results in a first down.",
+      "abbreviation": "FDPEN",
+      "value": 18.0,
+      "displayValue": "18",
+      "rank": 30,
+      "rankDisplayValue": "Tied-30th"
+     },
+     {
+      "name": "thirdDownConvs",
+      "displayName": "Third Down Conversions",
+      "shortDisplayName": "3RDC",
+      "description": "The number of 3rd down conversions.",
+      "abbreviation": "3RDC",
+      "value": 62.0,
+      "displayValue": "62",
+      "rank": 61,
+      "rankDisplayValue": "Tied-61st"
+     },
+     {
+      "name": "thirdDownAttempts",
+      "displayName": "Third Down Attempts",
+      "shortDisplayName": "3RDA",
+      "description": "The number of 3rd down attempts.",
+      "abbreviation": "3RDA",
+      "value": 155.0,
+      "displayValue": "155",
+      "rank": 35,
+      "rankDisplayValue": "Tied-35th"
+     },
+     {
+      "name": "thirdDownConvPct",
+      "displayName": "3rd down %",
+      "shortDisplayName": "3RDC%",
+      "description": "The percentage of 3rd downs that are converted.",
+      "abbreviation": "3RDC%",
+      "value": 40.0,
+      "displayValue": "40.00",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "fourthDownConvs",
+      "displayName": "Fourth Down Conversions",
+      "shortDisplayName": "4THC",
+      "description": "The number of times a fourth down is converted.",
+      "abbreviation": "4THC",
+      "value": 15.0,
+      "displayValue": "15",
+      "rank": 105,
+      "rankDisplayValue": "Tied-105th"
+     },
+     {
+      "name": "fourthDownAttempts",
+      "displayName": "First Downs Attempts",
+      "shortDisplayName": "FDA",
+      "description": "The number of attempts at getting a first down.",
+      "abbreviation": "FDA",
+      "value": 27.0,
+      "displayValue": "27",
+      "rank": 106,
+      "rankDisplayValue": "Tied-106th"
+     },
+     {
+      "name": "fourthDownConvPct",
+      "displayName": "4th down %",
+      "shortDisplayName": "4THC%",
+      "description": "The percentage of fourth down attempts that are converted.",
+      "abbreviation": "4THC%",
+      "value": 55.555557,
+      "displayValue": "55.56",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "totalPenalties",
+      "displayName": "Total Penalties",
+      "shortDisplayName": "TPEN",
+      "description": "The total number of total penalties.",
+      "abbreviation": "TPEN",
+      "value": 83.0,
+      "displayValue": "83",
+      "rank": 103,
+      "rankDisplayValue": "Tied-103rd"
+     },
+     {
+      "name": "totalPenaltyYards",
+      "displayName": "Total Penalty Yards",
+      "shortDisplayName": "TPY",
+      "description": "The total number of penalty yards.",
+      "abbreviation": "TPY",
+      "value": 740.0,
+      "displayValue": "740",
+      "rank": 112,
+      "rankDisplayValue": "112th"
+     },
+     {
+      "name": "possessionTimeSeconds",
+      "displayName": "Possession Time Seconds",
+      "shortDisplayName": "POSS",
+      "description": "The total time of possession in seconds.",
+      "abbreviation": "POSS",
+      "value": 21608.0,
+      "displayValue": "21608",
+      "rank": 78,
+      "rankDisplayValue": "78th"
+     },
+     {
+      "name": "redzoneFieldGoalPct",
+      "displayName": "Red Zone Field Goal Percentage",
+      "shortDisplayName": "RZFG%",
+      "description": "The percentage of red zone trips that end in a field goal.",
+      "abbreviation": "RZFG%",
+      "value": 0.0,
+      "displayValue": "0.00",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "redzoneScoringPct",
+      "displayName": "Red Zone Scoring Percentage",
+      "shortDisplayName": "RZ%",
+      "description": "The percentage of red zone trips that result in a score.",
+      "abbreviation": "RZ%",
+      "value": 0.0,
+      "displayValue": "0.00",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "redzoneEfficiencyPct",
+      "displayName": "Red Zone Efficiency Percentage",
+      "shortDisplayName": "RZ%",
+      "description": "The percentage of red zone attempts that are converted.",
+      "abbreviation": "CMP",
+      "value": 0.0,
+      "displayValue": "0.00",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "redzoneTouchdownPct",
+      "displayName": "Red Zone Touchdown Percentage",
+      "shortDisplayName": "RZTD%",
+      "description": "The percentage of red zone trips that result in a touchdown.",
+      "abbreviation": "RZTD%",
+      "value": 0.0,
+      "displayValue": "0.00",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "totalTakeaways",
+      "displayName": "Total Takeaways",
+      "shortDisplayName": "TT",
+      "description": "The total number of takeaways.",
+      "abbreviation": "TT",
+      "value": 13.0,
+      "displayValue": "13",
+      "rank": 22,
+      "rankDisplayValue": "Tied-22nd"
+     },
+     {
+      "name": "totalGiveaways",
+      "displayName": "Total Giveaways",
+      "shortDisplayName": "TGV",
+      "description": "The total number of giveaways.",
+      "abbreviation": "TGV",
+      "value": 15.0,
+      "displayValue": "15",
+      "rank": 57,
+      "rankDisplayValue": "Tied-57th"
+     },
+     {
+      "name": "turnOverDifferential",
+      "displayName": "Turnover Ratio",
+      "shortDisplayName": "DIFF",
+      "description": "Difference between take-aways and give-aways",
+      "abbreviation": "DIFF",
+      "value": -2.0,
+      "displayValue": "-2",
+      "rank": 35,
+      "rankDisplayValue": "35th"
+     },
+     {
+      "name": "fumblesLost",
+      "displayName": "Fumbles Lost",
+      "shortDisplayName": "FL",
+      "description": "The number of times the ball has been fumbled and lost to the opposing team .",
+      "abbreviation": "LST",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "thirdDownEff",
+      "displayName": "3rd down efficiency",
+      "description": "3rd down efficiency",
+      "abbreviation": "3RDEFF",
+      "displayValue": "62-155"
+     },
+     {
+      "name": "fourthDownEff",
+      "displayName": "4th down efficiency",
+      "description": "4th down efficiency",
+      "abbreviation": "4THEFF",
+      "displayValue": "15-27"
+     },
+     {
+      "name": "totalPenaltiesYards",
+      "displayName": "Total-Yards",
+      "description": "Total-Yards",
+      "abbreviation": "TPYDS",
+      "displayValue": "83-740"
+     }
+    ]
+   },
+   {
+    "name": "defensive",
+    "displayName": "Defense",
+    "abbreviation": "def",
+    "stats": [
+     {
+      "name": "soloTackles",
+      "displayName": "Solo Tackles",
+      "shortDisplayName": "SOLO",
+      "description": "The number of times a tackle was made unassisted.",
+      "abbreviation": "SOLO",
+      "value": 332.0,
+      "displayValue": "332",
+      "rank": 81,
+      "rankDisplayValue": "Tied-81st"
+     },
+     {
+      "name": "assistTackles",
+      "displayName": "Assist Tackles",
+      "shortDisplayName": "AST",
+      "description": "The number of assists on tackles.",
+      "abbreviation": "AST",
+      "value": 502.0,
+      "displayValue": "502",
+      "rank": 95,
+      "rankDisplayValue": "Tied-95th"
+     },
+     {
+      "name": "totalTackles",
+      "displayName": "Total Tackles",
+      "shortDisplayName": "Tackles",
+      "description": "The total number of tackles.",
+      "abbreviation": "TOT",
+      "value": 834.0,
+      "displayValue": "834",
+      "rank": 176,
+      "rankDisplayValue": "Tied-176th"
+     },
+     {
+      "name": "sacks",
+      "displayName": "Sacks",
+      "shortDisplayName": "Sacks",
+      "description": "The total number of sacks.",
+      "abbreviation": "SACK",
+      "value": 23.0,
+      "displayValue": "23",
+      "rank": 64,
+      "rankDisplayValue": "Tied-64th"
+     },
+     {
+      "name": "sackYards",
+      "displayName": "Sack Yards",
+      "shortDisplayName": "SCKYDS",
+      "description": "The number of yards lost from sacks.",
+      "abbreviation": "SCKYDS",
+      "value": 220.0,
+      "displayValue": "220",
+      "rank": 119,
+      "rankDisplayValue": "Tied-119th"
+     },
+     {
+      "name": "stuffs",
+      "displayName": "Stuffs",
+      "shortDisplayName": "STF",
+      "description": "The number of times that a runner is stuffed at or behind the line of scrimmage.",
+      "abbreviation": "STF",
+      "value": 75.0,
+      "displayValue": "75",
+      "rank": 29,
+      "rankDisplayValue": "Tied-29th"
+     },
+     {
+      "name": "passesDefended",
+      "displayName": "Passes Defended",
+      "shortDisplayName": "Passes Defended",
+      "description": "The total number of passes defended.",
+      "abbreviation": "PD",
+      "value": 45.0,
+      "displayValue": "45",
+      "rank": 98,
+      "rankDisplayValue": "Tied-98th"
+     },
+     {
+      "name": "avgInterceptionYards",
+      "displayName": "Average Interception Yards",
+      "shortDisplayName": "YDS/INT",
+      "description": "The average number of return yards per interception.",
+      "abbreviation": "AVG",
+      "value": 10.571428,
+      "displayValue": "10.6",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "longInterception",
+      "displayName": "Long Interception",
+      "shortDisplayName": "LNGINT",
+      "description": "The amount of yards of the longest interception return.",
+      "abbreviation": "LNG",
+      "value": 50.0,
+      "displayValue": "50",
+      "rank": 90,
+      "rankDisplayValue": "Tied-90th"
+     },
+     {
+      "name": "miscTouchdowns",
+      "displayName": "Miscellaneous Touchdowns",
+      "shortDisplayName": "MISCTD",
+      "description": "The number of miscellaneous touchdowns.",
+      "abbreviation": "MISCTD",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "kicksBlocked",
+      "displayName": "Kicks Blocked",
+      "shortDisplayName": "KBLK",
+      "description": "The number of times a kick was blocked.",
+      "abbreviation": "KB",
+      "value": 4.0,
+      "displayValue": "4",
+      "rank": 132,
+      "rankDisplayValue": "Tied-132nd"
+     },
+     {
+      "name": "tacklesForLoss",
+      "displayName": "Tackles For Loss",
+      "shortDisplayName": "TFL",
+      "description": "The number of tackles that result in a loss of yardage.",
+      "abbreviation": "TFL",
+      "value": 50.0,
+      "displayValue": "50",
+      "rank": 75,
+      "rankDisplayValue": "Tied-75th"
+     },
+     {
+      "name": "teamGamesPlayed",
+      "displayName": "Team Games Played",
+      "shortDisplayName": "GP",
+      "description": "The numbers of team games played.",
+      "abbreviation": "GP",
+      "value": 12.0,
+      "displayValue": "12",
+      "rank": 16,
+      "rankDisplayValue": "Tied-16th"
+     }
+    ]
+   },
+   {
+    "name": "defensiveInterceptions",
+    "displayName": "Defensive Interceptions",
+    "abbreviation": "defint",
+    "stats": [
+     {
+      "name": "interceptions",
+      "displayName": "Interceptions",
+      "shortDisplayName": "Interceptions",
+      "description": "The total number of interceptions.",
+      "abbreviation": "INT",
+      "value": 7.0,
+      "displayValue": "7",
+      "rank": 40,
+      "rankDisplayValue": "Tied-40th"
+     },
+     {
+      "name": "interceptionYards",
+      "displayName": "Interception Yards",
+      "shortDisplayName": "INTYDS",
+      "description": "The number of yards gained after an interception.",
+      "abbreviation": "YDS",
+      "value": 74.0,
+      "displayValue": "74",
+      "rank": 56,
+      "rankDisplayValue": "Tied-56th"
+     },
+     {
+      "name": "interceptionTouchdowns",
+      "displayName": "Interception Touchdowns",
+      "shortDisplayName": "INTTD",
+      "description": "The number of times an interception is returned for a touchdown.",
+      "abbreviation": "TD",
+      "value": 1.0,
+      "displayValue": "1",
+      "rank": 60,
+      "rankDisplayValue": "Tied-60th"
+     },
+     {
+      "name": "totalInterceptionsYards",
+      "displayName": "INT: Total",
+      "description": "INT: Total",
+      "abbreviation": "INTT",
+      "displayValue": "7-74"
+     }
+    ]
+   },
+   {
+    "name": "general",
+    "displayName": "General",
+    "abbreviation": "gen",
+    "stats": [
+     {
+      "name": "fumbles",
+      "displayName": "Fumbles",
+      "shortDisplayName": "F",
+      "description": "The number of times a player/team has fumbled the ball",
+      "abbreviation": "FUM",
+      "value": 13.0,
+      "displayValue": "13",
+      "rank": 55,
+      "rankDisplayValue": "Tied-55th"
+     },
+     {
+      "name": "fumblesForced",
+      "displayName": "Forced Fumbles",
+      "shortDisplayName": "Forced Fumbles",
+      "description": "The total number of forced fumbles.",
+      "abbreviation": "FF",
+      "value": 7.0,
+      "displayValue": "7",
+      "rank": 49,
+      "rankDisplayValue": "Tied-49th"
+     },
+     {
+      "name": "fumblesRecovered",
+      "displayName": "Fumbles Recovered",
+      "shortDisplayName": "FR",
+      "description": "The number of fumbles recovered.",
+      "abbreviation": "FR",
+      "value": 7.0,
+      "displayValue": "7",
+      "rank": 50,
+      "rankDisplayValue": "Tied-50th"
+     },
+     {
+      "name": "fumblesTouchdowns",
+      "displayName": "Fumbles Touchdowns",
+      "shortDisplayName": "FTD",
+      "description": "The number of times a fumbles is recovered and returned for a touchdown.",
+      "abbreviation": "FTD",
+      "value": 2.0,
+      "displayValue": "2",
+      "rank": 121,
+      "rankDisplayValue": "Tied-121st"
+     },
+     {
+      "name": "gamesPlayed",
+      "displayName": "Games Played",
+      "shortDisplayName": "GP",
+      "description": "Games Played",
+      "abbreviation": "GP",
+      "value": 12.0,
+      "displayValue": "12",
+      "rank": 16,
+      "rankDisplayValue": "Tied-16th"
+     },
+     {
+      "name": "fumblesAndLost",
+      "displayName": "Fumbles-Lost",
+      "description": "Fumbles-Lost",
+      "abbreviation": "F-L",
+      "displayValue": "13-0"
+     }
+    ]
+   },
+   {
+    "name": "returning",
+    "displayName": "Returning",
+    "abbreviation": "ret",
+    "stats": [
+     {
+      "name": "kickReturns",
+      "displayName": "Kick Returns",
+      "shortDisplayName": "KR",
+      "description": "The number of kick returns.",
+      "abbreviation": "ATT",
+      "value": 15.0,
+      "displayValue": "15",
+      "rank": 46,
+      "rankDisplayValue": "Tied-46th"
+     },
+     {
+      "name": "kickReturnYards",
+      "displayName": "Kick Return Yards",
+      "shortDisplayName": "KRYDS",
+      "description": "The total yardage of kick returns.",
+      "abbreviation": "YDS",
+      "value": 440.0,
+      "displayValue": "440",
+      "rank": 93,
+      "rankDisplayValue": "93rd"
+     },
+     {
+      "name": "yardsPerKickReturn",
+      "displayName": "Yards Per Kick Return",
+      "shortDisplayName": "YDS/KR",
+      "description": "The average number of yards per kick return.",
+      "abbreviation": "AVG",
+      "value": 29.333334,
+      "displayValue": "29.3",
+      "rank": 2,
+      "rankDisplayValue": "Tied-2nd"
+     },
+     {
+      "name": "longKickReturn",
+      "displayName": "Long Kick Return",
+      "shortDisplayName": "LGKR",
+      "description": "The longest kick return in yards.",
+      "abbreviation": "LNG",
+      "value": 100.0,
+      "displayValue": "100",
+      "rank": 124,
+      "rankDisplayValue": "Tied-124th"
+     },
+     {
+      "name": "kickReturnTouchdowns",
+      "displayName": "Kick Return Touchdowns",
+      "shortDisplayName": "KRTD",
+      "description": "The number of kick return touchdowns.",
+      "abbreviation": "TD",
+      "value": 2.0,
+      "displayValue": "2",
+      "rank": 137,
+      "rankDisplayValue": "Tied-137th"
+     },
+     {
+      "name": "puntReturns",
+      "displayName": "Punt Returns",
+      "shortDisplayName": "PR",
+      "description": "The number of punt returns.",
+      "abbreviation": "ATT",
+      "value": 13.0,
+      "displayValue": "13",
+      "rank": 63,
+      "rankDisplayValue": "Tied-63rd"
+     },
+     {
+      "name": "puntReturnYards",
+      "displayName": "Punt Return Yards",
+      "shortDisplayName": "PRYDS",
+      "description": "The total yardage of punt returns.",
+      "abbreviation": "YDS",
+      "value": 109.0,
+      "displayValue": "109",
+      "rank": 66,
+      "rankDisplayValue": "66th"
+     },
+     {
+      "name": "yardsPerPuntReturn",
+      "displayName": "Yards Per Punt Return",
+      "shortDisplayName": "YDS/PR",
+      "description": "The average number of yards per punt return.",
+      "abbreviation": "AVG",
+      "value": 8.384615,
+      "displayValue": "8.4",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "longPuntReturn",
+      "displayName": "Long Punt Return",
+      "shortDisplayName": "LGPR",
+      "description": "The longest punt return in yards.",
+      "abbreviation": "LNG",
+      "value": 31.0,
+      "displayValue": "31",
+      "rank": 75,
+      "rankDisplayValue": "Tied-75th"
+     },
+     {
+      "name": "puntReturnTouchdowns",
+      "displayName": "Punt Return Touchdowns",
+      "shortDisplayName": "PRTD",
+      "description": "The number of punt return touchdowns.",
+      "abbreviation": "TD",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "puntReturnFairCatches",
+      "displayName": "Punt Return Fair Catches",
+      "shortDisplayName": "PRFC",
+      "description": "The number of punt return fair catches.",
+      "abbreviation": "FC",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "kickReturnFumblesLost",
+      "displayName": "Kick Return Fumbles Lost",
+      "shortDisplayName": "KRFL",
+      "description": "The number of kick return fumbles that are lost.",
+      "abbreviation": "KRFL",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "puntReturnFumblesLost",
+      "displayName": "Punt Return Fumbles Lost",
+      "shortDisplayName": "PRFL",
+      "description": "The number of punt return fumbles that are lost.",
+      "abbreviation": "PRFL",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "teamGamesPlayed",
+      "displayName": "Team Games Played",
+      "shortDisplayName": "GP",
+      "description": "The numbers of team games played.",
+      "abbreviation": "GP",
+      "value": 12.0,
+      "displayValue": "12",
+      "rank": 16,
+      "rankDisplayValue": "Tied-16th"
+     },
+     {
+      "name": "totalPuntReturnsYards",
+      "displayName": "Punt: Total",
+      "description": "Punt: Total",
+      "abbreviation": "PRYDS",
+      "displayValue": "13-109"
+     }
+    ]
+   },
+   {
+    "name": "kicking",
+    "displayName": "Kicking",
+    "abbreviation": "kick",
+    "stats": [
+     {
+      "name": "fieldGoalsMade",
+      "displayName": "Field Goal Made",
+      "shortDisplayName": "FGM",
+      "description": "The number of times a field goal is made.",
+      "abbreviation": "FGM",
+      "value": 12.0,
+      "displayValue": "12",
+      "rank": 6,
+      "rankDisplayValue": "Tied-6th"
+     },
+     {
+      "name": "fieldGoalAttempts",
+      "displayName": "Field Goal Attempts",
+      "shortDisplayName": "FGA",
+      "description": "The number of times a field goal is attempted.",
+      "abbreviation": "FGA",
+      "value": 15.0,
+      "displayValue": "15",
+      "rank": 4,
+      "rankDisplayValue": "Tied-4th"
+     },
+     {
+      "name": "fieldGoalPct",
+      "displayName": "Field Goal Percentage",
+      "shortDisplayName": "FG%",
+      "description": "The percentage of field goals attempted that are made.",
+      "abbreviation": "FG%",
+      "value": 80.0,
+      "displayValue": "80.0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "longFieldGoalMade",
+      "displayName": "Long Field Goal Made",
+      "shortDisplayName": "LFGM",
+      "description": "The distance of the longest field goal made.",
+      "abbreviation": "LNG",
+      "value": 49.0,
+      "displayValue": "49",
+      "rank": 4,
+      "rankDisplayValue": "Tied-4th"
+     },
+     {
+      "name": "fieldGoalAttempts1_19",
+      "displayName": "Field Goal Attempts 1-19",
+      "shortDisplayName": "FGA 1-19",
+      "description": "The number of field goals attempted from 1-19 yards.",
+      "abbreviation": "FGA 1-19",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "fieldGoalAttempts20_29",
+      "displayName": "Field Goal Attempts 20-29",
+      "shortDisplayName": "FGA 20-29",
+      "description": "The number of field goals attempted from 20-29 yards.",
+      "abbreviation": "FGA 20-29",
+      "value": 2.0,
+      "displayValue": "2",
+      "rank": 1,
+      "rankDisplayValue": "1st"
+     },
+     {
+      "name": "fieldGoalAttempts30_39",
+      "displayName": "Field Goal Attempts 30-39",
+      "shortDisplayName": "FGA 30-39",
+      "description": "The number of field goals attempted from 30-39 yards.",
+      "abbreviation": "FGA 30-39",
+      "value": 3.0,
+      "displayValue": "3",
+      "rank": 3,
+      "rankDisplayValue": "Tied-3rd"
+     },
+     {
+      "name": "fieldGoalAttempts40_49",
+      "displayName": "Field Goal Attempts 40-49",
+      "shortDisplayName": "FGA 40-49",
+      "description": "The number of field goals attempted from 40-49 yards.",
+      "abbreviation": "FGA 40-49",
+      "value": 8.0,
+      "displayValue": "8",
+      "rank": 10,
+      "rankDisplayValue": "Tied-10th"
+     },
+     {
+      "name": "fieldGoalAttempts50",
+      "displayName": "Field Goal Attempts 50+",
+      "shortDisplayName": "FGA 50+",
+      "description": "The number of field goals attempted from 50+ yards.",
+      "abbreviation": "FGA 50+",
+      "value": 2.0,
+      "displayValue": "2",
+      "rank": 6,
+      "rankDisplayValue": "Tied-6th"
+     },
+     {
+      "name": "extraPointsMade",
+      "displayName": "Extra Points Made",
+      "shortDisplayName": "XPM",
+      "description": "The number of extra point attempts made.",
+      "abbreviation": "XPM",
+      "value": 36.0,
+      "displayValue": "36",
+      "rank": 9,
+      "rankDisplayValue": "9th"
+     },
+     {
+      "name": "extraPointAttempts",
+      "displayName": "Extra Point Attempts",
+      "shortDisplayName": "XPA",
+      "description": "The number of extra point attempts.",
+      "abbreviation": "XPA",
+      "value": 36.0,
+      "displayValue": "36",
+      "rank": 9,
+      "rankDisplayValue": "9th"
+     },
+     {
+      "name": "extraPointPct",
+      "displayName": "Extra Point Percentage",
+      "shortDisplayName": "XP%",
+      "description": "The percentage of extra point attempts that are converted.",
+      "abbreviation": "XP%",
+      "value": 100.0,
+      "displayValue": "100.0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "fieldGoalsMade1_19",
+      "displayName": "Field Goals Made 1-19",
+      "shortDisplayName": "FGM 1-19",
+      "description": "The number of field goals made from 1-19 yards.",
+      "abbreviation": "FGM 1-19",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "fieldGoalsMade20_29",
+      "displayName": "Field Goals Made 20-29",
+      "shortDisplayName": "FGM 20-29",
+      "description": "The number of field goals made from 20-29 yards.",
+      "abbreviation": "FGM 20-29",
+      "value": 2.0,
+      "displayValue": "2",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "fieldGoalsMade30_39",
+      "displayName": "Field Goals Made 30-39",
+      "shortDisplayName": "FGM 30-39",
+      "description": "The number of field goals made from 30-39 yards.",
+      "abbreviation": "FGM 30-39",
+      "value": 3.0,
+      "displayValue": "3",
+      "rank": 4,
+      "rankDisplayValue": "Tied-4th"
+     },
+     {
+      "name": "fieldGoalsMade40_49",
+      "displayName": "Field Goals Made 40-49",
+      "shortDisplayName": "FGM 40-49",
+      "description": "The number of field goals made from 40-49 yards.",
+      "abbreviation": "FGM 40-49",
+      "value": 7.0,
+      "displayValue": "7",
+      "rank": 13,
+      "rankDisplayValue": "13th"
+     },
+     {
+      "name": "fieldGoalsMade50",
+      "displayName": "Field Goals Made 50+",
+      "shortDisplayName": "FGM 50+",
+      "description": "The number of field goals made from 50+ yards.",
+      "abbreviation": "50+",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "totalKickingPoints",
+      "displayName": "Total Kicking Points",
+      "shortDisplayName": "TP",
+      "description": "The number of total points earned kicking.",
+      "abbreviation": "PTS",
+      "value": 72.0,
+      "displayValue": "72",
+      "rank": 5,
+      "rankDisplayValue": "5th"
+     },
+     {
+      "name": "teamGamesPlayed",
+      "displayName": "Team Games Played",
+      "shortDisplayName": "GP",
+      "description": "The numbers of team games played.",
+      "abbreviation": "GP",
+      "value": 12.0,
+      "displayValue": "12",
+      "rank": 16,
+      "rankDisplayValue": "Tied-16th"
+     },
+     {
+      "name": "touchbackPct",
+      "displayName": "Touchback Percentage",
+      "shortDisplayName": "TB%",
+      "description": "The percentage of kickoffs that are touchbacks.",
+      "abbreviation": "TB%",
+      "value": 51.6129,
+      "displayValue": "52",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "avgKickoffReturnYards",
+      "displayName": "Average Kickoff Return Yards",
+      "shortDisplayName": "YDS/KR",
+      "description": "The average number of yards per kickoff return.",
+      "abbreviation": "YDS/KR",
+      "value": 0.0,
+      "displayValue": "0.0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "kickoffReturnYards",
+      "displayName": "Kickoff Return Yards",
+      "shortDisplayName": "KRYDS",
+      "description": "The total amount of yardage of kick returns.",
+      "abbreviation": "KRYDS",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "kickoffReturns",
+      "displayName": "Kickoff Returns",
+      "shortDisplayName": "KR",
+      "description": "The number of times a kickoff was returned.",
+      "abbreviation": "KR",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "totalKickoffYards",
+      "displayName": "Kickoffs: Total",
+      "description": "Kickoffs: Total",
+      "abbreviation": "KOT",
+      "displayValue": "0-0"
+     },
+     {
+      "name": "totalGoalsVsAttemps",
+      "displayName": "FG: Good-Attempts",
+      "description": "FG: Good-Attempts",
+      "abbreviation": "G-ATT",
+      "displayValue": "12-15"
+     }
+    ]
+   },
+   {
+    "name": "punting",
+    "displayName": "Punting",
+    "abbreviation": "punt",
+    "stats": [
+     {
+      "name": "punts",
+      "displayName": "Punts",
+      "shortDisplayName": "P",
+      "description": "The number of punts taken.",
+      "abbreviation": "PUNTS",
+      "value": 47.0,
+      "displayValue": "47",
+      "rank": 41,
+      "rankDisplayValue": "Tied-41st"
+     },
+     {
+      "name": "puntYards",
+      "displayName": "Punt Yards",
+      "shortDisplayName": "PYDS",
+      "description": "The total amount of yardage of punts.",
+      "abbreviation": "YDS",
+      "value": 1893.0,
+      "displayValue": "1,893",
+      "rank": 27,
+      "rankDisplayValue": "27th"
+     },
+     {
+      "name": "longPunt",
+      "displayName": "Long Punt",
+      "shortDisplayName": "LP",
+      "description": "The distance of the longest punt.",
+      "abbreviation": "LNG",
+      "value": 59.0,
+      "displayValue": "59",
+      "rank": 18,
+      "rankDisplayValue": "Tied-18th"
+     },
+     {
+      "name": "grossAvgPuntYards",
+      "displayName": "Gross Average Punt Yards",
+      "shortDisplayName": "GYDS/P",
+      "description": "The average gross number of yards per punt.",
+      "abbreviation": "AVG",
+      "value": 40.276596,
+      "displayValue": "40.3",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "netAvgPuntYards",
+      "displayName": "Net Average Punt Yards",
+      "shortDisplayName": "NYDS/P",
+      "description": "The average net number of yards per punt.",
+      "abbreviation": "NET",
+      "value": 40.276596,
+      "displayValue": "40.3",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "puntsBlocked",
+      "displayName": "Punts Blocked",
+      "shortDisplayName": "PBLK",
+      "description": "The number of times a punt was blocked.",
+      "abbreviation": "PBLK",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "puntsInside20",
+      "displayName": "Punts Inside 20",
+      "shortDisplayName": "P 20",
+      "description": "The number of times a punt is downed inside the 20.",
+      "abbreviation": "IN20",
+      "value": 18.0,
+      "displayValue": "18",
+      "rank": 70,
+      "rankDisplayValue": "Tied-70th"
+     },
+     {
+      "name": "touchbacks",
+      "displayName": "Touchbacks",
+      "shortDisplayName": "TB",
+      "description": "The number of kickoffs that result in touchbacks.",
+      "abbreviation": "TB",
+      "value": 3.0,
+      "displayValue": "3",
+      "rank": 58,
+      "rankDisplayValue": "Tied-58th"
+     },
+     {
+      "name": "fairCatches",
+      "displayName": "Fair Catches",
+      "shortDisplayName": "FC",
+      "description": "The number of fair catches.",
+      "abbreviation": "FC",
+      "value": 23.0,
+      "displayValue": "23",
+      "rank": 110,
+      "rankDisplayValue": "Tied-110th"
+     },
+     {
+      "name": "puntReturns",
+      "displayName": "Punt Returns",
+      "shortDisplayName": "PR",
+      "description": "The number of times a punt was returned.",
+      "abbreviation": "ATT",
+      "value": 13.0,
+      "displayValue": "13",
+      "rank": 41,
+      "rankDisplayValue": "Tied-41st"
+     },
+     {
+      "name": "puntReturnYards",
+      "displayName": "Punt Return Yards",
+      "shortDisplayName": "PRYDS",
+      "description": "The total amount of yardage of punt returns.",
+      "abbreviation": "YDS",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "avgPuntReturnYards",
+      "displayName": "Average Punt Return Yards",
+      "shortDisplayName": "YDS/PPR",
+      "description": "The average number of yards per punt return.",
+      "abbreviation": "AVG",
+      "value": 0.0,
+      "displayValue": "0.0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "teamGamesPlayed",
+      "displayName": "Team Games Played",
+      "shortDisplayName": "GP",
+      "description": "The numbers of team games played.",
+      "abbreviation": "GP",
+      "value": 12.0,
+      "displayValue": "12",
+      "rank": 16,
+      "rankDisplayValue": "Tied-16th"
+     },
+     {
+      "name": "totalPuntsYards",
+      "displayName": "Punt: Total Yards",
+      "description": "Punt: Total Yards",
+      "abbreviation": "PTYDS",
+      "displayValue": "47-1,893"
+     }
+    ]
+   },
+   {
+    "name": "scoring",
+    "displayName": "Scoring",
+    "abbreviation": "s",
+    "stats": [
+     {
+      "name": "rushingTouchdowns",
+      "displayName": "Rushing Touchdowns",
+      "shortDisplayName": "RUSTD",
+      "description": "The total number of rushing touchdowns.",
+      "abbreviation": "RUSH",
+      "value": 18.0,
+      "displayValue": "18",
+      "rank": 75,
+      "rankDisplayValue": "Tied-75th"
+     },
+     {
+      "name": "receivingTouchdowns",
+      "displayName": "Receiving Touchdowns",
+      "shortDisplayName": "RECTD",
+      "description": "The total number of receiving touchdowns.",
+      "abbreviation": "REC",
+      "value": 16.0,
+      "displayValue": "16",
+      "rank": 52,
+      "rankDisplayValue": "Tied-52nd"
+     },
+     {
+      "name": "returnTouchdowns",
+      "displayName": "Return Touchdowns",
+      "shortDisplayName": "RETTD",
+      "description": "The total number of return touchdowns.",
+      "abbreviation": "RET",
+      "value": 2.0,
+      "displayValue": "2",
+      "rank": 125,
+      "rankDisplayValue": "Tied-125th"
+     },
+     {
+      "name": "totalTouchdowns",
+      "displayName": "Total Touchdowns",
+      "shortDisplayName": "TTD",
+      "description": "The number of touchdowns scored in total.",
+      "abbreviation": "TD",
+      "value": 38.0,
+      "displayValue": "38",
+      "rank": 82,
+      "rankDisplayValue": "Tied-82nd"
+     },
+     {
+      "name": "fieldGoals",
+      "displayName": "Field Goals",
+      "shortDisplayName": "FG",
+      "description": "The number of field goals made.",
+      "abbreviation": "FG",
+      "value": 12.0,
+      "displayValue": "12",
+      "rank": 45,
+      "rankDisplayValue": "Tied-45th"
+     },
+     {
+      "name": "kickExtraPoints",
+      "displayName": "Kick Extra Points",
+      "shortDisplayName": "XP",
+      "description": "The number of extra points made.",
+      "abbreviation": "PAT",
+      "value": 36.0,
+      "displayValue": "36",
+      "rank": 86,
+      "rankDisplayValue": "Tied-86th"
+     },
+     {
+      "name": "totalTwoPointConvs",
+      "displayName": "Total Two Point Conversions",
+      "shortDisplayName": "2PTC",
+      "description": "The number of times a 2-point conversion is successful.",
+      "abbreviation": "2PT",
+      "value": 0.0,
+      "displayValue": "0",
+      "rank": 1,
+      "rankDisplayValue": "Tied-1st"
+     },
+     {
+      "name": "totalPoints",
+      "displayName": "Total Points",
+      "shortDisplayName": "TP",
+      "description": "The number of total points scored.",
+      "abbreviation": "PTS",
+      "value": 312.0,
+      "displayValue": "312",
+      "rank": 78,
+      "rankDisplayValue": "78th"
+     },
+     {
+      "name": "totalPointsPerGame",
+      "displayName": "Total Points Per Game",
+      "shortDisplayName": "TP/G",
+      "description": "The number of points scored per game.",
+      "abbreviation": "TP/G",
+      "value": 26.0,
+      "displayValue": "26.0",
+      "rank": 78,
+      "rankDisplayValue": "78th"
+     }
+    ]
+   }
+  ]
+ },
+ "season": {
+  "year": 2026,
+  "type": 2,
+  "name": "Regular Season",
+  "displayName": "2026"
+ },
+ "requestedSeason": {
+  "year": 2026,
+  "type": 2,
+  "name": "Regular Season",
+  "displayName": "2026",
+  "qualifiedPostSeason": false
+ },
+ "team": {
+  "id": "2199",
+  "abbreviation": "EMU",
+  "location": "Eastern Michigan",
+  "name": "Eagles",
+  "displayName": "Eastern Michigan Eagles",
+  "color": "006938",
+  "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2199.png",
+  "recordSummary": "5-7",
+  "seasonSummary": "2026",
+  "standingSummary": "6th in MAC"
+ }
+}

@@ -1,0 +1,1234 @@
+{
+ "boxscore": {
+  "teams": [
+   {
+    "team": {
+     "id": "14",
+     "uid": "s:40~l:46~t:14",
+     "slug": "miami-heat",
+     "location": "Miami",
+     "name": "Heat",
+     "abbreviation": "MIA",
+     "displayName": "Miami Heat",
+     "shortDisplayName": "Heat",
+     "color": "98002e",
+     "alternateColor": "000000",
+     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png"
+    },
+    "statistics": [
+     {
+      "name": "fieldGoalsMade-fieldGoalsAttempted",
+      "displayValue": "42-81",
+      "label": "FG"
+     },
+     "len=25"
+    ],
+    "displayOrder": 1,
+    "homeAway": "away"
+   },
+   "len=2"
+  ],
+  "players": [
+   {
+    "team": {
+     "id": "14",
+     "uid": "s:40~l:46~t:14",
+     "slug": "miami-heat",
+     "location": "Miami",
+     "name": "Heat",
+     "abbreviation": "MIA",
+     "displayName": "Miami Heat",
+     "shortDisplayName": "Heat",
+     "color": "98002e",
+     "alternateColor": "000000",
+     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png"
+    },
+    "statistics": [
+     {
+      "names": [
+       "...",
+       "len=14"
+      ],
+      "keys": [
+       "...",
+       "len=14"
+      ],
+      "labels": [
+       "...",
+       "len=14"
+      ],
+      "descriptions": [
+       "...",
+       "len=14"
+      ],
+      "athletes": [
+       "...",
+       "len=14"
+      ],
+      "totals": [
+       "...",
+       "len=14"
+      ]
+     },
+     "len=1"
+    ],
+    "displayOrder": 1
+   },
+   "len=2"
+  ]
+ },
+ "format": {
+  "regulation": {
+   "periods": 4,
+   "displayName": "Quarter",
+   "slug": "quarter",
+   "clock": 720.0
+  },
+  "overtime": {
+   "displayName": "Quarter",
+   "slug": "quarter",
+   "clock": 300.0
+  }
+ },
+ "gameInfo": {
+  "venue": {
+   "id": "3417",
+   "guid": "dffac965-fed5-320b-80c5-10e6bf0052aa",
+   "fullName": "Rocket Arena",
+   "shortName": "Rocket Mortgage FieldHouse",
+   "address": {
+    "city": "Cleveland",
+    "state": "OH"
+   },
+   "grass": false,
+   "images": [
+    {
+     "href": "https://a.espncdn.com/i/venues/nba/day/3417.jpg",
+     "width": 2000,
+     "height": 1125,
+     "alt": "",
+     "rel": [
+      "full",
+      "len=2"
+     ]
+    },
+    "len=1"
+   ]
+  },
+  "attendance": 19432,
+  "officials": [
+   {
+    "fullName": "Eric Dalen",
+    "displayName": "Eric Dalen",
+    "position": {
+     "name": "Referee",
+     "displayName": "Referee",
+     "id": "40"
+    },
+    "order": 1
+   },
+   "len=3"
+  ]
+ },
+ "leaders": [
+  {
+   "team": {
+    "id": "5",
+    "uid": "s:40~l:46~t:5",
+    "displayName": "Cleveland Cavaliers",
+    "abbreviation": "CLE",
+    "links": [
+     {
+      "href": "https://www.espn.com/nba/team/_/name/cle/cleveland-cavaliers",
+      "text": "Clubhouse"
+     },
+     "len=2"
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "...",
+       "len=2"
+      ],
+      "lastUpdated": "2024-06-25T21:17Z"
+     },
+     "len=4"
+    ]
+   },
+   "leaders": [
+    {
+     "name": "points",
+     "displayName": "Points",
+     "leaders": [
+      {
+       "displayValue": "...",
+       "value": "...",
+       "athlete": "...",
+       "statistics": "...",
+       "mainStat": "...",
+       "summary": "..."
+      },
+      "len=1"
+     ]
+    },
+    "len=3"
+   ]
+  },
+  "len=2"
+ ],
+ "seasonseries": [
+  {
+   "type": "season",
+   "title": "Regular Season Series",
+   "description": "Regular Season Series",
+   "summary": "MIA leads series 2-0",
+   "completed": false,
+   "totalCompetitions": 4,
+   "seriesLabel": "Regular Season",
+   "seriesScore": "2-0",
+   "shortSummary": "MIA leads season",
+   "events": [
+    {
+     "id": "401909298",
+     "uid": "s:40~l:46~e:401909298~c:401909298",
+     "date": "2026-11-14T01:00:00Z",
+     "timeValid": true,
+     "status": "post",
+     "statusType": {
+      "id": "3",
+      "name": "STATUS_FINAL",
+      "state": "post",
+      "completed": true,
+      "description": "Final",
+      "detail": "Final",
+      "shortDetail": "Final"
+     },
+     "neutralSite": false,
+     "competitors": [
+      {
+       "homeAway": "...",
+       "winner": "...",
+       "team": "...",
+       "score": "..."
+      },
+      "len=2"
+     ],
+     "links": [
+      {
+       "language": "...",
+       "rel": "...",
+       "href": "...",
+       "text": "...",
+       "shortText": "...",
+       "isExternal": "...",
+       "isPremium": "..."
+      },
+      "len=2"
+     ]
+    },
+    "len=4"
+   ]
+  },
+  "len=1"
+ ],
+ "injuries": [
+  {
+   "team": {
+    "id": "5",
+    "uid": "s:40~l:46~t:5",
+    "displayName": "Cleveland Cavaliers",
+    "abbreviation": "CLE",
+    "links": [
+     {
+      "href": "https://www.espn.com/nba/team/_/name/cle/cleveland-cavaliers",
+      "text": "Clubhouse"
+     },
+     "len=2"
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "...",
+       "len=2"
+      ],
+      "lastUpdated": "2024-06-25T21:17Z"
+     },
+     "len=4"
+    ]
+   },
+   "injuries": [
+    {
+     "status": "Out",
+     "date": "2026-11-29T01:45Z",
+     "athlete": {
+      "id": "5106268",
+      "uid": "s:40~l:46~a:5106268",
+      "guid": "cd020aab-9483-3614-a103-edcf4bf8ad74",
+      "lastName": "Tomlin",
+      "fullName": "Nae'Qwan Tomlin",
+      "displayName": "Nae'Qwan Tomlin",
+      "shortName": "N. Tomlin",
+      "links": [
+       "...",
+       "len=1"
+      ],
+      "headshot": {
+       "href": "...",
+       "alt": "..."
+      },
+      "jersey": "35",
+      "position": {
+       "name": "...",
+       "displayName": "...",
+       "abbreviation": "..."
+      },
+      "collegeAthlete": {
+       "$ref": "..."
+      },
+      "status": {
+       "id": "...",
+       "name": "...",
+       "type": "...",
+       "abbreviation": "..."
+      }
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "...",
+       "abbreviation": "...",
+       "displayDescription": "..."
+      },
+      "type": "Back",
+      "location": "Torso",
+      "returnDate": "2026-12-15"
+     }
+    },
+    "len=2"
+   ]
+  },
+  "len=2"
+ ],
+ "broadcasts": [
+  {
+   "type": {
+    "id": "4",
+    "shortName": "Streaming",
+    "longName": "Streaming",
+    "slug": "streaming"
+   },
+   "station": "DAZN CLE",
+   "market": {
+    "id": "2",
+    "type": "Home"
+   },
+   "media": {
+    "callLetters": "DAZN CLE",
+    "name": "DAZN CLE",
+    "shortName": "DAZN CLE"
+   },
+   "lang": "en",
+   "region": "us",
+   "isNational": false
+  },
+  "len=1"
+ ],
+ "pickcenter": [
+  {
+   "provider": {
+    "id": "100",
+    "name": "Draft Kings",
+    "priority": 1,
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/betting/Draftkings_Light.svg",
+      "rel": [
+       "...",
+       "len=1"
+      ]
+     },
+     "len=2"
+    ]
+   },
+   "details": "CLE -1.5",
+   "overUnder": 241.5,
+   "spread": -1.5,
+   "overOdds": -110.0,
+   "underOdds": -110.0,
+   "awayTeamOdds": {
+    "favorite": false,
+    "underdog": true,
+    "moneyLine": -101,
+    "spreadOdds": -113.0,
+    "team": {
+     "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/te"
+    },
+    "teamId": "14",
+    "favoriteAtOpen": false
+   },
+   "homeTeamOdds": {
+    "favorite": true,
+    "underdog": false,
+    "moneyLine": -117,
+    "spreadOdds": -107.0,
+    "team": {
+     "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/te"
+    },
+    "teamId": "5",
+    "favoriteAtOpen": true
+   },
+   "links": [
+    {
+     "language": "en-US",
+     "rel": [
+      "home",
+      "len=4"
+     ],
+     "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn",
+     "text": "Home Bet",
+     "shortText": "Home Bet",
+     "isExternal": true,
+     "isPremium": false
+    },
+    "len=7"
+   ],
+   "moneyline": {
+    "displayName": "Moneyline",
+    "shortDisplayName": "ML",
+    "home": {
+     "close": {
+      "odds": "-117"
+     },
+     "open": {
+      "odds": "-119"
+     }
+    },
+    "away": {
+     "close": {
+      "odds": "-101"
+     },
+     "open": {
+      "odds": "+101"
+     }
+    }
+   },
+   "pointSpread": {
+    "displayName": "Spread",
+    "shortDisplayName": "Spread",
+    "home": {
+     "close": {
+      "line": "-1.5",
+      "odds": "-107"
+     },
+     "open": {
+      "line": "-1.5",
+      "odds": "-110"
+     }
+    },
+    "away": {
+     "close": {
+      "line": "+1.5",
+      "odds": "-113"
+     },
+     "open": {
+      "line": "+1.5",
+      "odds": "-110"
+     }
+    }
+   },
+   "total": {
+    "displayName": "Total",
+    "shortDisplayName": "Total",
+    "over": {
+     "close": {
+      "line": "o241.5",
+      "odds": "-110"
+     },
+     "open": {
+      "line": "o238.5",
+      "odds": "-110"
+     }
+    },
+    "under": {
+     "close": {
+      "line": "u241.5",
+      "odds": "-110"
+     },
+     "open": {
+      "line": "u238.5",
+      "odds": "-110"
+     }
+    }
+   },
+   "link": {
+    "text": "See More Odds",
+    "language": "en-US",
+    "rel": [
+     "main",
+     "len=3"
+    ],
+    "href": "https://sportsbook.draftkings.com",
+    "isExternal": true,
+    "isPremium": false
+   },
+   "header": {
+    "logo": {
+     "dark": "https://a.espncdn.com/i/espnbet/dark/espn-bet-square-off.svg",
+     "light": "https://a.espncdn.com/i/espnbet/espn-bet-square-off.svg",
+     "exclusivesLogoDark": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg",
+     "exclusivesLogoLight": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg"
+    },
+    "text": "Game Odds"
+   },
+   "footer": {
+    "disclaimer": "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 1-800-MY-RESET, (800) 327-5050 or visit "
+   }
+  },
+  "len=1"
+ ],
+ "odds": [],
+ "againstTheSpread": [
+  {
+   "team": {
+    "id": "14",
+    "uid": "s:40~l:46~t:14",
+    "displayName": "Miami Heat",
+    "abbreviation": "MIA",
+    "links": [
+     {
+      "href": "https://www.espn.com/nba/team/_/name/mia/miami-heat",
+      "text": "Clubhouse"
+     },
+     "len=2"
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "...",
+       "len=2"
+      ],
+      "lastUpdated": "2024-06-25T21:17Z"
+     },
+     "len=4"
+    ]
+   },
+   "records": []
+  },
+  "len=2"
+ ],
+ "news": {
+  "header": "NBA News",
+  "link": {
+   "language": "en",
+   "rel": [
+    "index",
+    "len=3"
+   ],
+   "href": "https://www.espn.com/nba/",
+   "text": "All NBA News",
+   "shortText": "All News",
+   "isExternal": false,
+   "isPremium": false
+  },
+  "articles": [
+   {
+    "id": 50641144,
+    "nowId": "1-50641144",
+    "contentKey": "50641144-1-5-1",
+    "dataSourceIdentifier": "15731ae8b3d9d",
+    "type": "HeadlineNews",
+    "headline": "Spurs' Victor Wembanyama valuing consistency with fourth 40-10-5 game",
+    "description": "Victor Wembanyama on Sunday logged his fourth performance this season with at le",
+    "lastModified": "2026-11-30T03:34:39Z",
+    "published": "2026-11-30T03:34:39Z",
+    "images": [
+     {
+      "dataSourceIdentifier": "86e8e4c1785b2",
+      "id": 50641132,
+      "type": "header",
+      "name": "261129 Happy Wemby - news [600x400]",
+      "credit": "Adam Pantozzi/NBAE via Getty Images",
+      "height": 400,
+      "width": 600,
+      "url": "https://a.espncdn.com/photo/2026/1130/r1753410_600x400_3-2.jpg"
+     },
+     "len=2"
+    ],
+    "categories": [
+     {
+      "id": 409224,
+      "type": "topic",
+      "guid": "52313677-19f8-b106-ec91-d8d17e6087fe",
+      "description": "news",
+      "sportId": 0,
+      "topicId": 781
+     },
+     "len=5"
+    ],
+    "byline": "Michael C. Wright",
+    "links": {
+     "api": {
+      "self": {
+       "href": "..."
+      }
+     },
+     "app": {
+      "sportscenter": {
+       "href": "..."
+      }
+     },
+     "mobile": {
+      "href": "http://m.espn.go.com/nba/story?storyId=50641144"
+     },
+     "web": {
+      "href": "https://www.espn.com/nba/story/_/id/50641144/spurs-victor-wembanyama-consistency"
+     }
+    },
+    "premium": false
+   },
+   "len=6"
+  ]
+ },
+ "article": {
+  "id": 50639020,
+  "nowId": "1-50639020",
+  "contentKey": "50639020-1-21-1",
+  "dataSourceIdentifier": "96d070af18410",
+  "publishedkey": "nba401910054",
+  "type": "Recap",
+  "gameId": "401910054",
+  "headline": "Antetokounmpo scores 36 in rare reserve appearance, leads Heat to 124-119 win ov",
+  "description": "\u2014 Giannis Antetokounmpo scored 36 points after coming off the bench for the firs",
+  "linkText": "Antetokounmpo scores 36 in rare reserve appearance, leads Heat to 124-119 win ov",
+  "categorized": "2026-11-30T01:58:21Z",
+  "originallyPosted": "2026-11-29T23:31:32Z",
+  "lastModified": "2026-11-29T23:31:33Z",
+  "published": "2026-11-29T23:31:32Z",
+  "section": "NBA",
+  "source": "AP",
+  "images": [
+   {
+    "type": "Media",
+    "name": "Miami Heat vs. Cleveland Cavaliers: Game Highlights",
+    "caption": "Miami Heat vs. Cleveland Cavaliers: Game Highlights",
+    "height": 324,
+    "width": 576,
+    "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/28878f8c-c8b"
+   },
+   "len=1"
+  ],
+  "video": [
+   {
+    "id": 50638899,
+    "dataSourceIdentifier": "cc4e3008126e9",
+    "cerebroId": "6b0cb347c740145206cec449",
+    "pccId": "00d9f9e3-6c16-4a57-8127-f571d1a73e57",
+    "source": "espn",
+    "headline": "Miami Heat vs. Cleveland Cavaliers: Game Highlights",
+    "shortHeadline": "Miami Heat vs. Cleveland Cavaliers: Game Highlights",
+    "caption": "Miami Heat vs. Cleveland Cavaliers: Game Highlights",
+    "title": "Miami Heat vs. Cleveland Cavaliers: Game Highlights",
+    "description": "Miami Heat vs. Cleveland Cavaliers: Game Highlights",
+    "shortDescription": "Miami Heat vs. Cleveland Cavaliers: Game Highlights",
+    "lastModified": "2026-11-30T01:58:19Z",
+    "originalPublishDate": "2026-11-29T23:20:39Z",
+    "premium": false,
+    "syndicatable": true,
+    "duration": 74,
+    "videoRatio": "16:9,9:16",
+    "timeRestrictions": {
+     "embargoDate": "2026-11-29T23:20:31Z",
+     "expirationDate": "2027-07-31T04:00:00Z"
+    },
+    "deviceRestrictions": {
+     "devices": [
+      "settop",
+      "len=5"
+     ],
+     "type": "whitelist"
+    },
+    "geoRestrictions": {
+     "countries": [
+      "PR",
+      "len=104"
+     ],
+     "type": "whitelist"
+    },
+    "gameId": 401910054,
+    "plays": [
+     {
+      "id": 40191005466
+     },
+     "len=1"
+    ],
+    "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/28878f8c-c8b",
+    "images": [
+     {
+      "name": "Poster Image",
+      "caption": "",
+      "alt": "",
+      "credit": "",
+      "height": 324,
+      "width": 576,
+      "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/28878f8c-c8b"
+     },
+     "len=1"
+    ],
+    "posterImages": {
+     "default": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/28878f8c-c8b",
+      "width": 576,
+      "height": 324
+     },
+     "firstFrame": {
+      "href": "https://cmp-espn.media.dssott.com/opp/img/espn/wsc/2026/1129/28878f8c-c8b1-49e6-"
+     },
+     "full": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/28878f8c-c8b"
+     },
+     "square": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/28878f8c-c8b"
+     },
+     "vertical": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/28878f8c-c8b"
+     },
+     "verticalFirstFrame": {
+      "href": "https://cmp-espn.media.dssott.com/opp/img/espn/9x16/wsc/2026/1129/28878f8c-c8b1-"
+     },
+     "wide": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/28878f8c-c8b"
+     }
+    },
+    "links": {
+     "api": {
+      "artwork": {
+       "href": "..."
+      },
+      "self": {
+       "href": "..."
+      }
+     },
+     "mobile": {
+      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/00d9f9e3-6c16-4a57-8127-f5",
+      "alert": {
+       "href": "..."
+      },
+      "progressiveDownload": {
+       "href": "..."
+      },
+      "source": {
+       "href": "..."
+      },
+      "streaming": {
+       "href": "..."
+      }
+     },
+     "source": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1129/28878f8c-c8b1-",
+      "HD": {
+       "href": "..."
+      },
+      "HLS": {
+       "href": "...",
+       "9x16": "...",
+       "HD": "...",
+       "cmaf": "...",
+       "cmb": "...",
+       "shield": "..."
+      },
+      "flash": {
+       "href": "..."
+      },
+      "full": {
+       "href": "..."
+      },
+      "mezzanine": {
+       "href": "..."
+      }
+     },
+     "sportscenter": {
+      "href": "sportscenter://x-callback-url/showVideo?videoID=50638899&videoDSI=cc4e3008126e9"
+     },
+     "web": {
+      "href": "https://www.espn.com/video/clip/_/id/50638899/game-highlights",
+      "self": {
+       "href": "...",
+       "dsi": "..."
+      }
+     }
+    },
+    "categories": [
+     {
+      "id": 168848,
+      "type": "athlete",
+      "uid": "s:40~l:46~a:3908809",
+      "guid": "6482ece5-f903-92e2-ffdd-13901fdd3a49",
+      "description": "Donovan Mitchell",
+      "sportId": 46,
+      "athleteId": 3908809,
+      "athlete": {
+       "id": "...",
+       "description": "...",
+       "links": "..."
+      }
+     },
+     "len=15"
+    ],
+    "ad": {
+     "bundle": "nba_top_plays",
+     "sport": "nba"
+    },
+    "contributingPartner": "wsc",
+    "contributingSystem": "wsc",
+    "tracking": {
+     "coverageType": "Final Game Highlight",
+     "leagueName": "NBA",
+     "program": "NBA",
+     "sportName": "basketball",
+     "trackingId": "dm_20261129_NBA_miami_heat_vs_cleveland_cavaliers_game_highlights",
+     "trackingName": "NBA_One-Play (Miami Heat vs. Cleveland Cavaliers: Game Highlights) 2026/11/29 ES"
+    }
+   },
+   "len=1"
+  ],
+  "categories": [
+   {
+    "id": 9577,
+    "type": "league",
+    "uid": "s:40~l:46",
+    "guid": "7b3729c9-7f69-308a-bf8a-ee15a6aba154",
+    "description": "NBA",
+    "sportId": 46,
+    "leagueId": 46,
+    "league": {
+     "id": 46,
+     "description": "NBA",
+     "abbreviation": "NBA",
+     "links": {
+      "mobile": {
+       "leagues": "..."
+      },
+      "web": {
+       "leagues": "..."
+      }
+     }
+    }
+   },
+   "len=4"
+  ],
+  "keywords": [
+   "NBA",
+   "len=4"
+  ],
+  "story": "CLEVELAND -- \u2014 <a href=\"http://www.espn.com/nba/player/_/id/3032977/giannis-ante",
+  "allowComments": true,
+  "allowContentReactions": false,
+  "allowSearch": true,
+  "isLiveBlog": false,
+  "links": {
+   "api": {
+    "self": {
+     "href": "https://content.core.api.espn.com/v1/sports/news/50639020"
+    }
+   },
+   "app": {
+    "sportscenter": {
+     "href": "sportscenter://x-callback-url/showStory?uid=50639020"
+    }
+   },
+   "mobile": {
+    "href": "http://m.espn.go.com/nba/story?storyId=50639020"
+   },
+   "web": {
+    "href": "http://www.espn.com/nba/recap?gameId=401910054"
+   }
+  },
+  "premium": false
+ },
+ "videos": [
+  {
+   "id": 50637159,
+   "cerebroId": "6b0c95d7845861627a04529f",
+   "source": "espn",
+   "headline": "Donovan Mitchell gets the hoop and the harm",
+   "description": "Donovan Mitchell gets the hoop and the harm",
+   "lastModified": "2026-11-29T21:15:12Z",
+   "originalPublishDate": "2026-11-29T21:15:03Z",
+   "duration": 19,
+   "timeRestrictions": {
+    "embargoDate": "2026-11-29T21:14:56Z",
+    "expirationDate": "2027-07-31T04:00:00Z"
+   },
+   "deviceRestrictions": {
+    "devices": [
+     "settop",
+     "len=5"
+    ],
+    "type": "whitelist"
+   },
+   "geoRestrictions": {
+    "countries": [
+     "PR",
+     "len=104"
+    ],
+    "type": "whitelist"
+   },
+   "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1129/e11fe5fe-6a9",
+   "links": {
+    "api": {
+     "artwork": {
+      "href": "https://artwork.api.espn.com/artwork/collections/media/fe1f53d7-b07b-4ed3-8c18-a"
+     },
+     "self": {
+      "href": "https://content.core.api.espn.com/v1/video/clips/50637159"
+     }
+    },
+    "mobile": {
+     "href": "https://watch.auth.api.espn.com/video/auth/brightcove/fe1f53d7-b07b-4ed3-8c18-a2",
+     "alert": {
+      "href": "https://m.espn.com/general/video/videoAlert?vid=50637159"
+     },
+     "progressiveDownload": {
+      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/fe1f53d7-b07b-4ed3-8c18-a2"
+     },
+     "source": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1129/e11fe5fe-6a9f-"
+     },
+     "streaming": {
+      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/fe1f53d7-b07b-4ed3-8c18-a2"
+     }
+    },
+    "source": {
+     "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1129/e11fe5fe-6a9f-",
+     "HD": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1129/e11fe5fe-6a9f-"
+     },
+     "HLS": {
+      "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1129/e11fe5fe-6a9f-431f-",
+      "9x16": {
+       "href": "..."
+      },
+      "HD": {
+       "href": "..."
+      },
+      "cmaf": {
+       "href": "...",
+       "9x16": "...",
+       "cmb": "..."
+      },
+      "cmb": {
+       "href": "..."
+      },
+      "shield": {
+       "href": "..."
+      }
+     },
+     "flash": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1129/e11fe5fe-6a9f-"
+     },
+     "full": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1129/e11fe5fe-6a9f-"
+     },
+     "mezzanine": {
+      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1129/e11fe5fe-6a9f-"
+     }
+    },
+    "sportscenter": {
+     "href": "sportscenter://x-callback-url/showVideo?videoID=50637159&videoDSI=29d86a4bdbb2c"
+    },
+    "web": {
+     "href": "https://www.espn.com/video/clip/_/id/50637159/donovan-mitchell-gets-hoop-harm",
+     "self": {
+      "href": "https://www.espn.com/video/clip/_/id/50637159/donovan-mitchell-gets-hoop-harm",
+      "dsi": {
+       "href": "..."
+      }
+     }
+    }
+   },
+   "ad": {
+    "bundle": "nba_top_plays",
+    "sport": "nba"
+   },
+   "tracking": {
+    "coverageType": "OnePlay",
+    "leagueName": "NBA",
+    "program": "NBA",
+    "sportName": "basketball",
+    "trackingId": "dm_20261129_NBA_donovan_mitchell_gets_the_hoop_and_the_harm",
+    "trackingName": "NBA_One-Play (Donovan Mitchell gets the hoop and the harm) 2026/11/29 ESHEET"
+   }
+  },
+  "len=5"
+ ],
+ "winprobability": [
+  {
+   "homeWinPercentage": 0.638,
+   "tiePercentage": 0.0,
+   "playId": "4019100544"
+  },
+  "len=494"
+ ],
+ "header": {
+  "id": "401910054",
+  "uid": "s:40~l:46~e:401910054",
+  "season": {
+   "year": 2027,
+   "current": true,
+   "type": 2
+  },
+  "timeValid": true,
+  "competitions": [
+   {
+    "id": "401910054",
+    "uid": "s:40~l:46~e:401910054~c:401910054",
+    "date": "2026-11-29T20:30Z",
+    "neutralSite": false,
+    "conferenceCompetition": false,
+    "boxscoreAvailable": true,
+    "commentaryAvailable": false,
+    "liveAvailable": false,
+    "shotChartAvailable": true,
+    "timeoutsAvailable": true,
+    "possessionArrowAvailable": false,
+    "onWatchESPN": false,
+    "recent": true,
+    "wallclockAvailable": true,
+    "boxscoreSource": "full",
+    "playByPlaySource": "full",
+    "competitors": [
+     {
+      "id": "5",
+      "uid": "s:40~l:46~t:5",
+      "order": 0,
+      "homeAway": "home",
+      "winner": false,
+      "team": {
+       "id": "...",
+       "guid": "...",
+       "uid": "...",
+       "location": "...",
+       "name": "...",
+       "abbreviation": "...",
+       "displayName": "...",
+       "color": "...",
+       "alternateColor": "...",
+       "logos": "...",
+       "links": "..."
+      },
+      "score": "119",
+      "linescores": [
+       "...",
+       "len=4"
+      ],
+      "record": [
+       "...",
+       "len=3"
+      ],
+      "possession": false
+     },
+     "len=2"
+    ],
+    "status": {
+     "type": {
+      "id": "3",
+      "name": "STATUS_FINAL",
+      "state": "post",
+      "completed": true,
+      "description": "Final",
+      "detail": "Final",
+      "shortDetail": "Final"
+     }
+    },
+    "broadcasts": [
+     {
+      "type": {
+       "id": "...",
+       "shortName": "..."
+      },
+      "market": {
+       "id": "...",
+       "type": "..."
+      },
+      "media": {
+       "shortName": "..."
+      },
+      "lang": "en",
+      "region": "us",
+      "isNational": false
+     },
+     "len=1"
+    ],
+    "series": [
+     {
+      "type": "season",
+      "title": "Regular Season Series",
+      "description": "Regular Season Series",
+      "summary": "MIA leads series 2-0",
+      "completed": false,
+      "totalCompetitions": 4,
+      "competitors": [
+       "...",
+       "len=2"
+      ],
+      "events": [
+       "...",
+       "len=4"
+      ],
+      "startDate": "2026-11-14T01:00Z"
+     },
+     "len=1"
+    ],
+    "boxscoreMinutes": true
+   },
+   "len=1"
+  ],
+  "links": [
+   {
+    "rel": [
+     "summary",
+     "len=3"
+    ],
+    "href": "https://www.espn.com/nba/game/_/gameId/401910054/heat-cavaliers",
+    "text": "Gamecast",
+    "shortText": "Summary",
+    "isExternal": false,
+    "isPremium": false
+   },
+   "len=6"
+  ],
+  "league": {
+   "id": "46",
+   "uid": "s:40~l:46",
+   "name": "National Basketball Association",
+   "abbreviation": "NBA",
+   "shortName": "NBA",
+   "slug": "nba",
+   "isTournament": false,
+   "links": [
+    {
+     "rel": [
+      "index",
+      "len=3"
+     ],
+     "href": "https://www.espn.com/nba/",
+     "text": "Index"
+    },
+    "len=19"
+   ],
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
+     "rel": [
+      "full",
+      "len=2"
+     ]
+    },
+    "len=2"
+   ]
+  }
+ },
+ "plays": [
+  {
+   "id": "4019100544",
+   "sequenceNumber": "4",
+   "type": {
+    "id": "615",
+    "text": "Jumpball"
+   },
+   "text": "Bam Adebayo vs. Jarrett Allen (James Harden gains possession)",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st Quarter"
+   },
+   "clock": {
+    "displayValue": "12:00"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "team": {
+    "id": "5"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066328"
+     }
+    },
+    "len=3"
+   ],
+   "wallclock": "2026-11-29T20:42:02Z",
+   "shootingPlay": false,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "pointsAttempted": 0,
+   "shortDescription": "Jump Ball"
+  },
+  "len=494"
+ ],
+ "wallclockAvailable": true,
+ "meta": {
+  "gp_topic": "gp-basketball-nba-401910054",
+  "gameSwitcherEnabled": true,
+  "picker_topic": "picker-basketball-nba",
+  "lastUpdatedAt": "2026-11-29T23:09:28Z",
+  "firstPlayWallClock": "2026-11-29T20:42:02Z",
+  "lastPlayWallClock": "2026-11-29T23:09:28Z",
+  "gameState": "post",
+  "syncUrl": "https://client.espncdn.com/fauxcast/stats/46/401910054/en/us/"
+ },
+ "standings": {
+  "fullViewLink": {
+   "text": "Full Standings",
+   "href": "https://www.espn.com/nba/standings"
+  },
+  "header": "2026-27 Standings",
+  "groups": [
+   {
+    "standings": {
+     "entries": [
+      {
+       "team": "...",
+       "link": "...",
+       "id": "...",
+       "uid": "...",
+       "stats": "...",
+       "logo": "..."
+      },
+      "len=5"
+     ]
+    },
+    "header": "2026-27 Southeast Standings",
+    "href": "https://www.espn.com/nba/standings/_/group/9",
+    "conferenceHeader": "Eastern Conference",
+    "divisionHeader": "Southeast"
+   },
+   "len=2"
+  ],
+  "isSameConference": true
+ }
+}

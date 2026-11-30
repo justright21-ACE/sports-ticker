@@ -1,0 +1,81 @@
+{
+ "status": "success",
+ "results": {
+  "stats": {
+   "id": "0",
+   "name": "All Splits",
+   "abbreviation": "Any",
+   "categories": [
+    {
+     "name": "passing",
+     "displayName": "Passing",
+     "abbreviation": "pass",
+     "stats": [
+      {
+       "name": "completionPct",
+       "displayName": "Completion Percentage",
+       "shortDisplayName": "CMP%",
+       "description": "The percentage of completed passes.",
+       "abbreviation": "CMP%",
+       "value": 65.0,
+       "displayValue": "65.0",
+       "perGameValue": 65.125,
+       "perGameDisplayValue": "65.125"
+      },
+      "len=24"
+     ]
+    },
+    "len=11"
+   ]
+  },
+  "opponent": [
+   {
+    "name": "passing",
+    "displayName": "Passing",
+    "abbreviation": "pass",
+    "stats": [
+     {
+      "name": "completionPct",
+      "displayName": "Completion Percentage",
+      "shortDisplayName": "CMP%",
+      "description": "The percentage of completed passes.",
+      "abbreviation": "CMP%",
+      "value": 58.806,
+      "displayValue": "58.8",
+      "perGameValue": 58.805999755859375,
+      "perGameDisplayValue": "58.806",
+      "rank": 2,
+      "rankDisplayValue": "2nd"
+     },
+     "len=24"
+    ]
+   },
+   "len=11"
+  ]
+ },
+ "season": {
+  "year": 2026,
+  "type": 2,
+  "name": "Regular Season",
+  "displayName": "2026"
+ },
+ "requestedSeason": {
+  "year": 2026,
+  "type": 2,
+  "name": "Regular Season",
+  "displayName": "2026",
+  "qualifiedPostSeason": false
+ },
+ "team": {
+  "id": "5",
+  "abbreviation": "CLE",
+  "location": "Cleveland",
+  "name": "Browns",
+  "displayName": "Cleveland Browns",
+  "color": "472a08",
+  "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+  "recordSummary": "6-4",
+  "seasonSummary": "2026",
+  "standingSummary": "3rd in AFC North"
+ }
+}

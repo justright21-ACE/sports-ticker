@@ -1,0 +1,6079 @@
+{
+ "boxscore": {
+  "teams": [
+   {
+    "team": {
+     "id": "2309",
+     "uid": "s:20~l:23~t:2309",
+     "slug": "kent-state-golden-flashes",
+     "location": "Kent State",
+     "name": "Golden Flashes",
+     "abbreviation": "KENT",
+     "displayName": "Kent State Golden Flashes",
+     "shortDisplayName": "Kent State",
+     "color": "002664",
+     "alternateColor": "eaab00",
+     "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png"
+    },
+    "statistics": [
+     {
+      "name": "firstDowns",
+      "displayValue": "15",
+      "value": 15.0,
+      "label": "1st Downs"
+     },
+     {
+      "name": "thirdDownEff",
+      "displayValue": "3-12",
+      "value": 0.25,
+      "label": "3rd down efficiency"
+     },
+     {
+      "name": "fourthDownEff",
+      "displayValue": "0-2",
+      "value": 0,
+      "label": "4th down efficiency"
+     },
+     {
+      "name": "totalYards",
+      "displayValue": "305",
+      "value": "-",
+      "label": "Total Yards"
+     },
+     {
+      "name": "netPassingYards",
+      "displayValue": "234",
+      "value": 234.0,
+      "label": "Passing"
+     },
+     {
+      "name": "completionAttempts",
+      "displayValue": "16/27",
+      "value": "-",
+      "label": "Comp/Att"
+     },
+     {
+      "name": "yardsPerPass",
+      "displayValue": "8.7",
+      "value": 8.667,
+      "label": "Yards per pass"
+     },
+     {
+      "name": "rushingYards",
+      "displayValue": "71",
+      "value": 71.0,
+      "label": "Rushing"
+     },
+     {
+      "name": "rushingAttempts",
+      "displayValue": "30",
+      "value": 30.0,
+      "label": "Rushing Attempts"
+     },
+     {
+      "name": "yardsPerRushAttempt",
+      "displayValue": "2.4",
+      "value": 2.367,
+      "label": "Yards per rush"
+     },
+     {
+      "name": "totalPenaltiesYards",
+      "displayValue": "4-32",
+      "value": "-",
+      "label": "Penalties"
+     },
+     {
+      "name": "turnovers",
+      "displayValue": "3",
+      "value": "-",
+      "label": "Turnovers"
+     },
+     {
+      "name": "fumblesLost",
+      "displayValue": "1",
+      "value": 1.0,
+      "label": "Fumbles lost"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "2",
+      "value": 2.0,
+      "label": "Interceptions thrown"
+     },
+     {
+      "name": "possessionTime",
+      "displayValue": "29:50",
+      "value": 1790,
+      "label": "Possession"
+     }
+    ],
+    "displayOrder": 1,
+    "homeAway": "away"
+   },
+   {
+    "team": {
+     "id": "2199",
+     "uid": "s:20~l:23~t:2199",
+     "slug": "eastern-michigan-eagles",
+     "location": "Eastern Michigan",
+     "name": "Eagles",
+     "abbreviation": "EMU",
+     "displayName": "Eastern Michigan Eagles",
+     "shortDisplayName": "E Michigan",
+     "color": "006938",
+     "alternateColor": "ffffff",
+     "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2199.png"
+    },
+    "statistics": [
+     {
+      "name": "firstDowns",
+      "displayValue": "14",
+      "value": 14.0,
+      "label": "1st Downs"
+     },
+     {
+      "name": "thirdDownEff",
+      "displayValue": "4-15",
+      "value": 0.2666666667,
+      "label": "3rd down efficiency"
+     },
+     {
+      "name": "fourthDownEff",
+      "displayValue": "1-2",
+      "value": 0.5,
+      "label": "4th down efficiency"
+     },
+     {
+      "name": "totalYards",
+      "displayValue": "234",
+      "value": "-",
+      "label": "Total Yards"
+     },
+     {
+      "name": "netPassingYards",
+      "displayValue": "95",
+      "value": 95.0,
+      "label": "Passing"
+     },
+     {
+      "name": "completionAttempts",
+      "displayValue": "12/27",
+      "value": "-",
+      "label": "Comp/Att"
+     },
+     {
+      "name": "yardsPerPass",
+      "displayValue": "3.5",
+      "value": 3.519,
+      "label": "Yards per pass"
+     },
+     {
+      "name": "rushingYards",
+      "displayValue": "139",
+      "value": 139.0,
+      "label": "Rushing"
+     },
+     {
+      "name": "rushingAttempts",
+      "displayValue": "37",
+      "value": 37.0,
+      "label": "Rushing Attempts"
+     },
+     {
+      "name": "yardsPerRushAttempt",
+      "displayValue": "3.8",
+      "value": 3.757,
+      "label": "Yards per rush"
+     },
+     {
+      "name": "totalPenaltiesYards",
+      "displayValue": "3-25",
+      "value": "-",
+      "label": "Penalties"
+     },
+     {
+      "name": "turnovers",
+      "displayValue": "0",
+      "value": "-",
+      "label": "Turnovers"
+     },
+     {
+      "name": "fumblesLost",
+      "displayValue": "0",
+      "value": 0.0,
+      "label": "Fumbles lost"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "0",
+      "value": 0.0,
+      "label": "Interceptions thrown"
+     },
+     {
+      "name": "possessionTime",
+      "displayValue": "30:10",
+      "value": 1810,
+      "label": "Possession"
+     }
+    ],
+    "displayOrder": 2,
+    "homeAway": "home"
+   }
+  ],
+  "players": [
+   {
+    "team": {
+     "id": "2309",
+     "uid": "s:20~l:23~t:2309",
+     "slug": "kent-state-golden-flashes",
+     "location": "Kent State",
+     "name": "Golden Flashes",
+     "abbreviation": "KENT",
+     "displayName": "Kent State Golden Flashes",
+     "shortDisplayName": "Kent State",
+     "color": "002664",
+     "alternateColor": "eaab00",
+     "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png"
+    },
+    "statistics": [
+     {
+      "name": "passing",
+      "keys": [
+       "completions/passingAttempts",
+       "passingYards",
+       "yardsPerPassAttempt",
+       "passingTouchdowns",
+       "interceptions",
+       "adjQBR"
+      ],
+      "text": "Kent State Passing",
+      "labels": [
+       "C/ATT",
+       "YDS",
+       "AVG",
+       "TD",
+       "INT",
+       "QBR"
+      ],
+      "descriptions": [
+       "Completions/Attempts",
+       "Yards",
+       "Yards Per Pass Attempt",
+       "Touchdowns",
+       "Interceptions",
+       "Adjusted QBR"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5388310",
+         "uid": "s:20~l:23~a:5388310",
+         "guid": "1d3cee1c-0f30-36c8-b309-03cecbb65377",
+         "firstName": "Ethan",
+         "lastName": "Thanthanavong",
+         "displayName": "Ethan Thanthanavong",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5388310/ethan-thanthanavong",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5388310.png",
+          "alt": "Ethan Thanthanavong"
+         },
+         "jersey": "10"
+        },
+        "stats": [
+         "16/27",
+         "234",
+         "8.7",
+         "1",
+         "2",
+         "23.6"
+        ]
+       }
+      ],
+      "totals": [
+       "16/27",
+       "234",
+       "8.7",
+       "1",
+       "2",
+       "--"
+      ]
+     },
+     {
+      "name": "rushing",
+      "keys": [
+       "rushingAttempts",
+       "rushingYards",
+       "yardsPerRushAttempt",
+       "rushingTouchdowns",
+       "longRushing"
+      ],
+      "text": "Kent State Rushing",
+      "labels": [
+       "CAR",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG"
+      ],
+      "descriptions": [
+       "Rushing Attempts",
+       "Yards",
+       "Yards Per Rushing Attempt",
+       "Touchdowns",
+       "Longest Run"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5126524",
+         "uid": "s:20~l:23~a:5126524",
+         "guid": "791e1230-e216-3d23-8efc-35d93bfc3f99",
+         "firstName": "Jakorion",
+         "lastName": "Caffey",
+         "displayName": "Jakorion Caffey",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5126524/jakorion-caffey",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5126524.png",
+          "alt": "Jakorion Caffey"
+         },
+         "jersey": "5"
+        },
+        "stats": [
+         "13",
+         "60",
+         "4.6",
+         "0",
+         "13"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5327601",
+         "uid": "s:20~l:23~a:5327601",
+         "guid": "9ab73fc8-0cbd-35d5-9fcd-be4ebff4ba40",
+         "firstName": "Brandon",
+         "lastName": "White",
+         "displayName": "Brandon White",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5327601/brandon-white",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5327601.png",
+          "alt": "Brandon White"
+         },
+         "jersey": "22"
+        },
+        "stats": [
+         "9",
+         "23",
+         "2.6",
+         "0",
+         "9"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5388310",
+         "uid": "s:20~l:23~a:5388310",
+         "guid": "1d3cee1c-0f30-36c8-b309-03cecbb65377",
+         "firstName": "Ethan",
+         "lastName": "Thanthanavong",
+         "displayName": "Ethan Thanthanavong",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5388310/ethan-thanthanavong",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5388310.png",
+          "alt": "Ethan Thanthanavong"
+         },
+         "jersey": "10"
+        },
+        "stats": [
+         "8",
+         "-12",
+         "-1.5",
+         "0",
+         "6"
+        ]
+       }
+      ],
+      "totals": [
+       "30",
+       "71",
+       "2.4",
+       "0",
+       "13"
+      ]
+     },
+     {
+      "name": "receiving",
+      "keys": [
+       "receptions",
+       "receivingYards",
+       "yardsPerReception",
+       "receivingTouchdowns",
+       "longReception"
+      ],
+      "text": "Kent State Receiving",
+      "labels": [
+       "REC",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG"
+      ],
+      "descriptions": [
+       "Receptions",
+       "Yards",
+       "Yards Per Reception",
+       "Touchdowns",
+       "Longest Reception"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5147053",
+         "uid": "s:20~l:23~a:5147053",
+         "guid": "2dbab43b-6576-393f-a3eb-5fac744e87ab",
+         "firstName": "Wayne",
+         "lastName": "Harris",
+         "displayName": "Wayne Harris",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5147053/wayne-harris",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5147053.png",
+          "alt": "Wayne Harris"
+         },
+         "jersey": "6"
+        },
+        "stats": [
+         "5",
+         "125",
+         "25.0",
+         "0",
+         "47"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5291801",
+         "uid": "s:20~l:23~a:5291801",
+         "guid": "62d54d2d-b067-3bbc-ba27-a60087ecc692",
+         "firstName": "Brendyn",
+         "lastName": "Smith",
+         "displayName": "Brendyn Smith",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5291801/brendyn-smith",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5291801.png",
+          "alt": "Brendyn Smith"
+         },
+         "jersey": "85"
+        },
+        "stats": [
+         "2",
+         "23",
+         "11.5",
+         "1",
+         "17"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5083407",
+         "uid": "s:20~l:23~a:5083407",
+         "guid": "9259ed16-8a49-3306-aa37-a9806aebe24a",
+         "firstName": "Hunter",
+         "lastName": "Hopperton",
+         "displayName": "Hunter Hopperton",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5083407/hunter-hopperton",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5083407.png",
+          "alt": "Hunter Hopperton"
+         },
+         "jersey": "18"
+        },
+        "stats": [
+         "2",
+         "23",
+         "11.5",
+         "0",
+         "15"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5088143",
+         "uid": "s:20~l:23~a:5088143",
+         "guid": "98fac2c7-69ba-32ef-8f07-eaaddc820b84",
+         "firstName": "Terik",
+         "lastName": "Mulder",
+         "displayName": "Terik Mulder",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5088143/terik-mulder",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5088143.png",
+          "alt": "Terik Mulder"
+         },
+         "jersey": "89"
+        },
+        "stats": [
+         "2",
+         "21",
+         "10.5",
+         "0",
+         "21"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5327601",
+         "uid": "s:20~l:23~a:5327601",
+         "guid": "9ab73fc8-0cbd-35d5-9fcd-be4ebff4ba40",
+         "firstName": "Brandon",
+         "lastName": "White",
+         "displayName": "Brandon White",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5327601/brandon-white",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5327601.png",
+          "alt": "Brandon White"
+         },
+         "jersey": "22"
+        },
+        "stats": [
+         "2",
+         "16",
+         "8.0",
+         "0",
+         "9"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5295590",
+         "uid": "s:20~l:23~a:5295590",
+         "guid": "0f14fc1f-8e72-39c9-afc7-841ee4e9ce6f",
+         "firstName": "Da'Realyst",
+         "lastName": "Clark",
+         "displayName": "Da'Realyst Clark",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5295590/darealyst-clark",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5295590.png",
+          "alt": "Da'Realyst Clark"
+         },
+         "jersey": "8"
+        },
+        "stats": [
+         "1",
+         "14",
+         "14.0",
+         "0",
+         "14"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5027432",
+         "uid": "s:20~l:23~a:5027432",
+         "guid": "e8a64afd-a110-345d-8cb6-4df88f8c2b13",
+         "firstName": "Ardell",
+         "lastName": "Banks",
+         "displayName": "Ardell Banks",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5027432/ardell-banks",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5027432.png",
+          "alt": "Ardell Banks"
+         },
+         "jersey": "1"
+        },
+        "stats": [
+         "1",
+         "11",
+         "11.0",
+         "0",
+         "11"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5126524",
+         "uid": "s:20~l:23~a:5126524",
+         "guid": "791e1230-e216-3d23-8efc-35d93bfc3f99",
+         "firstName": "Jakorion",
+         "lastName": "Caffey",
+         "displayName": "Jakorion Caffey",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5126524/jakorion-caffey",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5126524.png",
+          "alt": "Jakorion Caffey"
+         },
+         "jersey": "5"
+        },
+        "stats": [
+         "1",
+         "1",
+         "1.0",
+         "0",
+         "1"
+        ]
+       }
+      ],
+      "totals": [
+       "16",
+       "234",
+       "14.6",
+       "1",
+       "47"
+      ]
+     },
+     {
+      "name": "fumbles",
+      "keys": [
+       "fumbles",
+       "fumblesLost",
+       "fumblesRecovered"
+      ],
+      "text": "Kent State Fumbles",
+      "labels": [
+       "FUM",
+       "LOST",
+       "REC"
+      ],
+      "descriptions": [
+       "Fumbles",
+       "Fumbles Lost",
+       "Fumbles Recovered"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5083407",
+         "uid": "s:20~l:23~a:5083407",
+         "guid": "9259ed16-8a49-3306-aa37-a9806aebe24a",
+         "firstName": "Hunter",
+         "lastName": "Hopperton",
+         "displayName": "Hunter Hopperton",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5083407/hunter-hopperton",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5083407.png",
+          "alt": "Hunter Hopperton"
+         },
+         "jersey": "18"
+        },
+        "stats": [
+         "1",
+         "1",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "1",
+       "1",
+       "0"
+      ]
+     },
+     {
+      "name": "defensive",
+      "keys": [
+       "totalTackles",
+       "soloTackles",
+       "sacks",
+       "tacklesForLoss",
+       "passesDefended",
+       "hurries",
+       "defensiveTouchdowns"
+      ],
+      "text": "Kent State Defense",
+      "labels": [
+       "TOT",
+       "SOLO",
+       "SACKS",
+       "TFL",
+       "PD",
+       "QB HUR",
+       "TD"
+      ],
+      "descriptions": [
+       "Tackles",
+       "Solo Tackles",
+       "Sacks",
+       "Tackles For Loss",
+       "Passes Defended",
+       "Quarterback Hurries",
+       "Touchdowns"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5154316",
+         "uid": "s:20~l:23~a:5154316",
+         "guid": "b0410804-8554-33e7-ba42-9434858c9004",
+         "firstName": "Thomas",
+         "lastName": "Aden",
+         "displayName": "Thomas Aden",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5154316/thomas-aden",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5154316.png",
+          "alt": "Thomas Aden"
+         },
+         "jersey": "5"
+        },
+        "stats": [
+         "8",
+         "3",
+         "1",
+         "1",
+         "0",
+         "1",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5160198",
+         "uid": "s:20~l:23~a:5160198",
+         "guid": "77d7d3b7-9efc-32e3-a4a1-1db9a79ce2d9",
+         "firstName": "Hayden",
+         "lastName": "Dawahare",
+         "displayName": "Hayden Dawahare",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5160198/hayden-dawahare",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5160198.png",
+          "alt": "Hayden Dawahare"
+         },
+         "jersey": "10"
+        },
+        "stats": [
+         "8",
+         "3",
+         "0.5",
+         "0.5",
+         "0",
+         "3",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5082969",
+         "uid": "s:20~l:23~a:5082969",
+         "guid": "585d6247-a901-3325-91e6-984e2d1a7b9c",
+         "firstName": "Rocco",
+         "lastName": "Nicholl",
+         "displayName": "Rocco Nicholl",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5082969/rocco-nicholl",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5082969.png",
+          "alt": "Rocco Nicholl"
+         },
+         "jersey": "4"
+        },
+        "stats": [
+         "7",
+         "1",
+         "0.5",
+         "1.5",
+         "0",
+         "2",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5211905",
+         "uid": "s:20~l:23~a:5211905",
+         "guid": "32a62987-4b7d-3e70-8e3c-56569d33b231",
+         "firstName": "Joel",
+         "lastName": "Cordoba",
+         "displayName": "Joel Cordoba",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5211905/joel-cordoba",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5211905.png",
+          "alt": "Joel Cordoba"
+         },
+         "jersey": "2"
+        },
+        "stats": [
+         "6",
+         "3",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5243578",
+         "uid": "s:20~l:23~a:5243578",
+         "guid": "ce99d220-a31c-3bca-8b31-f20526226a5f",
+         "firstName": "Darian",
+         "lastName": "Blachewicz",
+         "displayName": "Darian Blachewicz",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5243578/darian-blachewicz",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5243578.png",
+          "alt": "Darian Blachewicz"
+         },
+         "jersey": "0"
+        },
+        "stats": [
+         "5",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5147050",
+         "uid": "s:20~l:23~a:5147050",
+         "guid": "4f5aa53e-60fd-3176-acb4-d56b9cb380a2",
+         "firstName": "Josue",
+         "lastName": "Cordoba",
+         "displayName": "Josue Cordoba",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5147050/josue-cordoba",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5147050.png",
+          "alt": "Josue Cordoba"
+         },
+         "jersey": "8"
+        },
+        "stats": [
+         "5",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5193532",
+         "uid": "s:20~l:23~a:5193532",
+         "guid": "a713b911-6b4e-38a6-9797-ec103e50623f",
+         "firstName": "Martell",
+         "lastName": "Buchanan",
+         "displayName": "Martell Buchanan",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5193532/martell-buchanan",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5193532.png",
+          "alt": "Martell Buchanan"
+         },
+         "jersey": "25"
+        },
+        "stats": [
+         "4",
+         "2",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5089863",
+         "uid": "s:20~l:23~a:5089863",
+         "guid": "dc21c665-bf21-3c8f-b75f-09fe644f23c5",
+         "firstName": "Norey",
+         "lastName": "Johnson",
+         "displayName": "Norey Johnson",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5089863/norey-johnson",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5089863.png",
+          "alt": "Norey Johnson"
+         },
+         "jersey": "18"
+        },
+        "stats": [
+         "4",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5222389",
+         "uid": "s:20~l:23~a:5222389",
+         "guid": "eb1d688f-76b9-3e51-9c09-7bbebd3d264a",
+         "firstName": "Antonio",
+         "lastName": "Bottiggi",
+         "displayName": "Antonio Bottiggi",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5222389/antonio-bottiggi",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5222389.png",
+          "alt": "Antonio Bottiggi"
+         },
+         "jersey": "44"
+        },
+        "stats": [
+         "3",
+         "1",
+         "1",
+         "1",
+         "0",
+         "1",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5215187",
+         "uid": "s:20~l:23~a:5215187",
+         "guid": "fe9cd382-d24b-37a4-ba29-b591838a12f1",
+         "firstName": "Trey",
+         "lastName": "Rubinstein",
+         "displayName": "Trey Rubinstein",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5215187/trey-rubinstein",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5215187.png",
+          "alt": "Trey Rubinstein"
+         },
+         "jersey": "32"
+        },
+        "stats": [
+         "3",
+         "1",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5222390",
+         "uid": "s:20~l:23~a:5222390",
+         "guid": "a30d7f4f-eb43-33b9-b41a-1f239bc96aea",
+         "firstName": "Aiden",
+         "lastName": "Burgess",
+         "displayName": "Aiden Burgess",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5222390/aiden-burgess",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5222390.png",
+          "alt": "Aiden Burgess"
+         },
+         "jersey": "52"
+        },
+        "stats": [
+         "3",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5222397",
+         "uid": "s:20~l:23~a:5222397",
+         "guid": "d4b2f6be-47ba-3292-b68f-665368bf38bd",
+         "firstName": "Jaihien",
+         "lastName": "Roy",
+         "displayName": "Jaihien Roy",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5222397/jaihien-roy",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5222397.png",
+          "alt": "Jaihien Roy"
+         },
+         "jersey": "33"
+        },
+        "stats": [
+         "3",
+         "0",
+         "0",
+         "0",
+         "0",
+         "3",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5146577",
+         "uid": "s:20~l:23~a:5146577",
+         "guid": "54a55940-f059-3607-8f36-dd530b8593d3",
+         "firstName": "Davion",
+         "lastName": "Pritchard",
+         "displayName": "Davion Pritchard",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5146577/davion-pritchard",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5146577.png",
+          "alt": "Davion Pritchard"
+         },
+         "jersey": "22"
+        },
+        "stats": [
+         "2",
+         "2",
+         "0",
+         "0",
+         "1",
+         "1",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5227192",
+         "uid": "s:20~l:23~a:5227192",
+         "guid": "300ad9b8-6448-3927-a528-1aca285645a1",
+         "firstName": "Camdon",
+         "lastName": "Wilborn",
+         "displayName": "Camdon Wilborn",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5227192/camdon-wilborn",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5227192.png",
+          "alt": "Camdon Wilborn"
+         },
+         "jersey": "11"
+        },
+        "stats": [
+         "2",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5027432",
+         "uid": "s:20~l:23~a:5027432",
+         "guid": "e8a64afd-a110-345d-8cb6-4df88f8c2b13",
+         "firstName": "Ardell",
+         "lastName": "Banks",
+         "displayName": "Ardell Banks",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5027432/ardell-banks",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5027432.png",
+          "alt": "Ardell Banks"
+         },
+         "jersey": "1"
+        },
+        "stats": [
+         "1",
+         "1",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5212938",
+         "uid": "s:20~l:23~a:5212938",
+         "guid": "935c4ccf-598e-31be-955a-9b3f608dc50f",
+         "firstName": "Teaunn",
+         "lastName": "Hunter",
+         "displayName": "Teaunn Hunter",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5212938/teaunn-hunter",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5212938.png",
+          "alt": "Teaunn Hunter"
+         },
+         "jersey": "80"
+        },
+        "stats": [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5295590",
+         "uid": "s:20~l:23~a:5295590",
+         "guid": "0f14fc1f-8e72-39c9-afc7-841ee4e9ce6f",
+         "firstName": "Da'Realyst",
+         "lastName": "Clark",
+         "displayName": "Da'Realyst Clark",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5295590/darealyst-clark",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5295590.png",
+          "alt": "Da'Realyst Clark"
+         },
+         "jersey": "8"
+        },
+        "stats": [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5295594",
+         "uid": "s:20~l:23~a:5295594",
+         "guid": "3fdad0ec-8e6a-3ae9-ad57-df52565cbc04",
+         "firstName": "Derrick",
+         "lastName": "Jackson III",
+         "displayName": "Derrick Jackson III",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5295594/derrick-jackson-iii",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5295594.png",
+          "alt": "Derrick Jackson III"
+         },
+         "jersey": "3"
+        },
+        "stats": [
+         "1",
+         "1",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5302915",
+         "uid": "s:20~l:23~a:5302915",
+         "guid": "649fb2f5-36f1-305e-933d-f35b53b189a1",
+         "firstName": "Lionel",
+         "lastName": "Burns III",
+         "displayName": "Lionel Burns III",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5302915/lionel-burns-iii",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5302915.png",
+          "alt": "Lionel Burns III"
+         },
+         "jersey": "12"
+        },
+        "stats": [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4912559",
+         "uid": "s:20~l:23~a:4912559",
+         "guid": "52796807-4f7a-3bdf-ab88-bd0de66ee869",
+         "firstName": "Mohammed",
+         "lastName": "Hazime",
+         "displayName": "Mohammed Hazime",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/4912559/mohammed-hazime",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4912559.png",
+          "alt": "Mohammed Hazime"
+         },
+         "jersey": "88"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5082292",
+         "uid": "s:20~l:23~a:5082292",
+         "guid": "719f9ca5-cab7-3940-bb70-2a3d93d723f2",
+         "firstName": "A'tiq",
+         "lastName": "Muhammad",
+         "displayName": "A'tiq Muhammad",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5082292/atiq-muhammad",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5082292.png",
+          "alt": "A'tiq Muhammad"
+         },
+         "jersey": "1"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5165755",
+         "uid": "s:20~l:23~a:5165755",
+         "guid": "e6431388-3320-3ef0-9a69-3980dc19008d",
+         "firstName": "DJ",
+         "lastName": "Barnes",
+         "displayName": "DJ Barnes",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5165755/dj-barnes",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5165755.png",
+          "alt": "DJ Barnes"
+         },
+         "jersey": "19"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5189754",
+         "uid": "s:20~l:23~a:5189754",
+         "guid": "57024500-3337-367f-a330-153ba6c19497",
+         "firstName": "Brodyn",
+         "lastName": "Bishop",
+         "displayName": "Brodyn Bishop",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5189754/brodyn-bishop",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5189754.png",
+          "alt": "Brodyn Bishop"
+         },
+         "jersey": "28"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5287857",
+         "uid": "s:20~l:23~a:5287857",
+         "guid": "d0ce442f-3ea5-3524-aadc-2068e415f058",
+         "firstName": "Lennox",
+         "lastName": "Lemon",
+         "displayName": "Lennox Lemon",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5287857/lennox-lemon",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5287857.png",
+          "alt": "Lennox Lemon"
+         },
+         "jersey": "27"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5291801",
+         "uid": "s:20~l:23~a:5291801",
+         "guid": "62d54d2d-b067-3bbc-ba27-a60087ecc692",
+         "firstName": "Brendyn",
+         "lastName": "Smith",
+         "displayName": "Brendyn Smith",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5291801/brendyn-smith",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5291801.png",
+          "alt": "Brendyn Smith"
+         },
+         "jersey": "85"
+        },
+        "stats": [
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "1"
+        ]
+       }
+      ],
+      "totals": [
+       "73",
+       "23",
+       "3",
+       "6",
+       "3",
+       "13",
+       "1"
+      ]
+     },
+     {
+      "name": "interceptions",
+      "keys": [
+       "interceptions",
+       "interceptionYards",
+       "interceptionTouchdowns"
+      ],
+      "text": "Kent State Interceptions",
+      "labels": [
+       "INT",
+       "YDS",
+       "TD"
+      ],
+      "descriptions": [
+       "Interceptions",
+       "Yards",
+       "Touchdowns"
+      ],
+      "athletes": [],
+      "totals": []
+     },
+     {
+      "name": "kickReturns",
+      "keys": [
+       "kickReturns",
+       "kickReturnYards",
+       "yardsPerKickReturn",
+       "longKickReturn",
+       "kickReturnTouchdowns"
+      ],
+      "text": "Kent State Kick Returns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "descriptions": [
+       "Kick Returns",
+       "Yards",
+       "Yards Per Kick Return",
+       "Longest Kick Return",
+       "Touchdowns"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5291801",
+         "uid": "s:20~l:23~a:5291801",
+         "guid": "62d54d2d-b067-3bbc-ba27-a60087ecc692",
+         "firstName": "Brendyn",
+         "lastName": "Smith",
+         "displayName": "Brendyn Smith",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5291801/brendyn-smith",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5291801.png",
+          "alt": "Brendyn Smith"
+         },
+         "jersey": "85"
+        },
+        "stats": [
+         "2",
+         "126",
+         "63.0",
+         "100",
+         "1"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5295590",
+         "uid": "s:20~l:23~a:5295590",
+         "guid": "0f14fc1f-8e72-39c9-afc7-841ee4e9ce6f",
+         "firstName": "Da'Realyst",
+         "lastName": "Clark",
+         "displayName": "Da'Realyst Clark",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5295590/darealyst-clark",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5295590.png",
+          "alt": "Da'Realyst Clark"
+         },
+         "jersey": "8"
+        },
+        "stats": [
+         "1",
+         "19",
+         "19.0",
+         "19",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "3",
+       "145",
+       "48.3",
+       "100",
+       "1"
+      ]
+     },
+     {
+      "name": "puntReturns",
+      "keys": [
+       "puntReturns",
+       "puntReturnYards",
+       "yardsPerPuntReturn",
+       "longPuntReturn",
+       "puntReturnTouchdowns"
+      ],
+      "text": "Kent State Punt Returns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "descriptions": [
+       "Punt Returns",
+       "Yards",
+       "Yards Per Punt Return",
+       "Longest Punt Return",
+       "Touchdowns"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5147053",
+         "uid": "s:20~l:23~a:5147053",
+         "guid": "2dbab43b-6576-393f-a3eb-5fac744e87ab",
+         "firstName": "Wayne",
+         "lastName": "Harris",
+         "displayName": "Wayne Harris",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5147053/wayne-harris",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5147053.png",
+          "alt": "Wayne Harris"
+         },
+         "jersey": "6"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0.0",
+         "0",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "1",
+       "0",
+       "0.0",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "name": "kicking",
+      "keys": [
+       "fieldGoalsMade/fieldGoalAttempts",
+       "fieldGoalPct",
+       "longFieldGoalMade",
+       "extraPointsMade/extraPointAttempts",
+       "totalKickingPoints"
+      ],
+      "text": "Kent State Kicking",
+      "labels": [
+       "FG",
+       "PCT",
+       "LONG",
+       "XP",
+       "PTS"
+      ],
+      "descriptions": [
+       "Field Goals Made/Attempts",
+       "Field Goal Percentage",
+       "Longest Field Goal Made",
+       "Extra Points Made/Attempts",
+       "Kicking Points"
+      ],
+      "athletes": [],
+      "totals": []
+     },
+     {
+      "name": "punting",
+      "keys": [
+       "punts",
+       "puntYards",
+       "grossAvgPuntYards",
+       "touchbacks",
+       "puntsInside20",
+       "longPunt"
+      ],
+      "text": "Kent State Punting",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "TB",
+       "In 20",
+       "LONG"
+      ],
+      "descriptions": [
+       "Punts",
+       "Yards",
+       "Average Punt Yards",
+       "Touchbacks",
+       "Punts Inside 20",
+       "Longest Punt"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5295596",
+         "uid": "s:20~l:23~a:5295596",
+         "guid": "1e90a612-1d30-3158-a925-64bba0fbcc63",
+         "firstName": "Jake",
+         "lastName": "Stoeckel",
+         "displayName": "Jake Stoeckel",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5295596/jake-stoeckel",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5295596.png",
+          "alt": "Jake Stoeckel"
+         },
+         "jersey": "97"
+        },
+        "stats": [
+         "6",
+         "248",
+         "41.3",
+         "0",
+         "1",
+         "48"
+        ]
+       }
+      ],
+      "totals": [
+       "6",
+       "248",
+       "41.3",
+       "0",
+       "1",
+       "48"
+      ]
+     }
+    ],
+    "displayOrder": 1
+   },
+   {
+    "team": {
+     "id": "2199",
+     "uid": "s:20~l:23~t:2199",
+     "slug": "eastern-michigan-eagles",
+     "location": "Eastern Michigan",
+     "name": "Eagles",
+     "abbreviation": "EMU",
+     "displayName": "Eastern Michigan Eagles",
+     "shortDisplayName": "E Michigan",
+     "color": "006938",
+     "alternateColor": "ffffff",
+     "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2199.png"
+    },
+    "statistics": [
+     {
+      "name": "passing",
+      "keys": [
+       "completions/passingAttempts",
+       "passingYards",
+       "yardsPerPassAttempt",
+       "passingTouchdowns",
+       "interceptions",
+       "adjQBR"
+      ],
+      "text": "Eastern Michigan Passing",
+      "labels": [
+       "C/ATT",
+       "YDS",
+       "AVG",
+       "TD",
+       "INT",
+       "QBR"
+      ],
+      "descriptions": [
+       "Completions/Attempts",
+       "Yards",
+       "Yards Per Pass Attempt",
+       "Touchdowns",
+       "Interceptions",
+       "Adjusted QBR"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5094040",
+         "uid": "s:20~l:23~a:5094040",
+         "guid": "8d0b8a36-9b92-3f0a-bde0-bab246682a8d",
+         "firstName": "Brogan",
+         "lastName": "McCaughey",
+         "displayName": "Brogan McCaughey",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5094040/brogan-mccaughey",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5094040.png",
+          "alt": "Brogan McCaughey"
+         },
+         "jersey": "10"
+        },
+        "stats": [
+         "12/27",
+         "95",
+         "3.5",
+         "0",
+         "0",
+         "5.9"
+        ]
+       }
+      ],
+      "totals": [
+       "12/27",
+       "95",
+       "3.5",
+       "0",
+       "0",
+       "--"
+      ]
+     },
+     {
+      "name": "rushing",
+      "keys": [
+       "rushingAttempts",
+       "rushingYards",
+       "yardsPerRushAttempt",
+       "rushingTouchdowns",
+       "longRushing"
+      ],
+      "text": "Eastern Michigan Rushing",
+      "labels": [
+       "CAR",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG"
+      ],
+      "descriptions": [
+       "Rushing Attempts",
+       "Yards",
+       "Yards Per Rushing Attempt",
+       "Touchdowns",
+       "Longest Run"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5222594",
+         "uid": "s:20~l:23~a:5222594",
+         "guid": "028c3d31-67ac-32de-b370-80028c18f2e8",
+         "firstName": "Amareon",
+         "lastName": "Blue",
+         "displayName": "Amareon Blue",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5222594/amareon-blue",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5222594.png",
+          "alt": "Amareon Blue"
+         },
+         "jersey": "15"
+        },
+        "stats": [
+         "20",
+         "137",
+         "6.9",
+         "1",
+         "61"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5271174",
+         "uid": "s:20~l:23~a:5271174",
+         "guid": "f4820e3d-e167-3b65-abd5-cd64ae3e4246",
+         "firstName": "Decorie",
+         "lastName": "Johnson",
+         "displayName": "Decorie Johnson",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5271174/decorie-johnson",
+           "text": "Player Card"
+          }
+         ],
+         "jersey": "22"
+        },
+        "stats": [
+         "8",
+         "33",
+         "4.1",
+         "1",
+         "7"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4608922",
+         "uid": "s:20~l:23~a:4608922",
+         "guid": "dec273b1-81a3-3ac9-9cee-e8a629c9e200",
+         "firstName": "Braydon",
+         "lastName": "Bennett",
+         "displayName": "Braydon Bennett",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/4608922/braydon-bennett",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4608922.png",
+          "alt": "Braydon Bennett"
+         },
+         "jersey": "28"
+        },
+        "stats": [
+         "4",
+         "7",
+         "1.8",
+         "0",
+         "4"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "-5878",
+         "uid": "s:20~l:23~a:-5878",
+         "firstName": "",
+         "lastName": "Team",
+         "displayName": " Team",
+         "links": []
+        },
+        "stats": [
+         "1",
+         "-3",
+         "-3.0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5094040",
+         "uid": "s:20~l:23~a:5094040",
+         "guid": "8d0b8a36-9b92-3f0a-bde0-bab246682a8d",
+         "firstName": "Brogan",
+         "lastName": "McCaughey",
+         "displayName": "Brogan McCaughey",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5094040/brogan-mccaughey",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5094040.png",
+          "alt": "Brogan McCaughey"
+         },
+         "jersey": "10"
+        },
+        "stats": [
+         "4",
+         "-35",
+         "-8.8",
+         "0",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "37",
+       "139",
+       "3.8",
+       "2",
+       "61"
+      ]
+     },
+     {
+      "name": "receiving",
+      "keys": [
+       "receptions",
+       "receivingYards",
+       "yardsPerReception",
+       "receivingTouchdowns",
+       "longReception"
+      ],
+      "text": "Eastern Michigan Receiving",
+      "labels": [
+       "REC",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG"
+      ],
+      "descriptions": [
+       "Receptions",
+       "Yards",
+       "Yards Per Reception",
+       "Touchdowns",
+       "Longest Reception"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5295525",
+         "uid": "s:20~l:23~a:5295525",
+         "guid": "82f7ba03-e44f-3fff-be90-ad4fac58f150",
+         "firstName": "Benson",
+         "lastName": "Prosper",
+         "displayName": "Benson Prosper",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5295525/benson-prosper",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5295525.png",
+          "alt": "Benson Prosper"
+         },
+         "jersey": "3"
+        },
+        "stats": [
+         "6",
+         "64",
+         "10.7",
+         "0",
+         "45"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5295531",
+         "uid": "s:20~l:23~a:5295531",
+         "guid": "28b77a2d-098b-3a0c-96b7-f70295421743",
+         "firstName": "Kozy",
+         "lastName": "Isaac",
+         "displayName": "Kozy Isaac",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5295531/kozy-isaac",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5295531.png",
+          "alt": "Kozy Isaac"
+         },
+         "jersey": "85"
+        },
+        "stats": [
+         "1",
+         "12",
+         "12.0",
+         "0",
+         "12"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5295532",
+         "uid": "s:20~l:23~a:5295532",
+         "guid": "77414d4a-17cb-39cc-b60c-72d8006f6b87",
+         "firstName": "Joshua",
+         "lastName": "Long",
+         "displayName": "Joshua Long",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5295532/joshua-long",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5295532.png",
+          "alt": "Joshua Long"
+         },
+         "jersey": "9"
+        },
+        "stats": [
+         "1",
+         "9",
+         "9.0",
+         "0",
+         "9"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5083205",
+         "uid": "s:20~l:23~a:5083205",
+         "guid": "524dcd0b-b859-3907-8369-6c6fc9518e02",
+         "firstName": "Nick",
+         "lastName": "Devereaux",
+         "displayName": "Nick Devereaux",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5083205/nick-devereaux",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5083205.png",
+          "alt": "Nick Devereaux"
+         },
+         "jersey": "2"
+        },
+        "stats": [
+         "1",
+         "6",
+         "6.0",
+         "0",
+         "6"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5211694",
+         "uid": "s:20~l:23~a:5211694",
+         "guid": "13580036-ff65-3a0e-889e-dd18342ddffb",
+         "firstName": "Harold",
+         "lastName": "Mack",
+         "displayName": "Harold Mack",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5211694/harold-mack",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5211694.png",
+          "alt": "Harold Mack"
+         },
+         "jersey": "5"
+        },
+        "stats": [
+         "1",
+         "4",
+         "4.0",
+         "0",
+         "4"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5222594",
+         "uid": "s:20~l:23~a:5222594",
+         "guid": "028c3d31-67ac-32de-b370-80028c18f2e8",
+         "firstName": "Amareon",
+         "lastName": "Blue",
+         "displayName": "Amareon Blue",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5222594/amareon-blue",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5222594.png",
+          "alt": "Amareon Blue"
+         },
+         "jersey": "15"
+        },
+        "stats": [
+         "2",
+         "0",
+         "0.0",
+         "0",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "12",
+       "95",
+       "7.9",
+       "0",
+       "45"
+      ]
+     },
+     {
+      "name": "fumbles",
+      "keys": [
+       "fumbles",
+       "fumblesLost",
+       "fumblesRecovered"
+      ],
+      "text": "Eastern Michigan Fumbles",
+      "labels": [
+       "FUM",
+       "LOST",
+       "REC"
+      ],
+      "descriptions": [
+       "Fumbles",
+       "Fumbles Lost",
+       "Fumbles Recovered"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5209964",
+         "uid": "s:20~l:23~a:5209964",
+         "guid": "d35557f1-04ca-3716-b662-cfc5ab715310",
+         "firstName": "Quincy",
+         "lastName": "Byas",
+         "displayName": "Quincy Byas",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5209964/quincy-byas",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5209964.png",
+          "alt": "Quincy Byas"
+         },
+         "jersey": "54"
+        },
+        "stats": [
+         "1",
+         "0",
+         "2"
+        ]
+       }
+      ],
+      "totals": [
+       "1",
+       "0",
+       "2"
+      ]
+     },
+     {
+      "name": "defensive",
+      "keys": [
+       "totalTackles",
+       "soloTackles",
+       "sacks",
+       "tacklesForLoss",
+       "passesDefended",
+       "hurries",
+       "defensiveTouchdowns"
+      ],
+      "text": "Eastern Michigan Defense",
+      "labels": [
+       "TOT",
+       "SOLO",
+       "SACKS",
+       "TFL",
+       "PD",
+       "QB HUR",
+       "TD"
+      ],
+      "descriptions": [
+       "Tackles",
+       "Solo Tackles",
+       "Sacks",
+       "Tackles For Loss",
+       "Passes Defended",
+       "Quarterback Hurries",
+       "Touchdowns"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5086872",
+         "uid": "s:20~l:23~a:5086872",
+         "guid": "5545935e-cfdc-3812-8c9e-2ca0d6d8a44e",
+         "firstName": "Bryce",
+         "lastName": "Llewellyn",
+         "displayName": "Bryce Llewellyn",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5086872/bryce-llewellyn",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5086872.png",
+          "alt": "Bryce Llewellyn"
+         },
+         "jersey": "6"
+        },
+        "stats": [
+         "9",
+         "4",
+         "0",
+         "0.5",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5141666",
+         "uid": "s:20~l:23~a:5141666",
+         "guid": "75b793d8-e5d7-3ab6-82f9-aa536e0398dc",
+         "firstName": "Donmiel",
+         "lastName": "Rogers",
+         "displayName": "Donmiel Rogers",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5141666/donmiel-rogers",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5141666.png",
+          "alt": "Donmiel Rogers"
+         },
+         "jersey": "29"
+        },
+        "stats": [
+         "8",
+         "5",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5295533",
+         "uid": "s:20~l:23~a:5295533",
+         "guid": "72c6fe72-156f-3465-ac71-4cb6578444f0",
+         "firstName": "Ronn",
+         "lastName": "Hardin",
+         "displayName": "Ronn Hardin",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5295533/ronn-hardin",
+           "text": "Player Card"
+          }
+         ],
+         "jersey": "88"
+        },
+        "stats": [
+         "7",
+         "2",
+         "1",
+         "1",
+         "1",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5220054",
+         "uid": "s:20~l:23~a:5220054",
+         "guid": "9d7e7d03-2f0c-3e95-94d9-3ebdf500a249",
+         "firstName": "Ray",
+         "lastName": "Hester",
+         "displayName": "Ray Hester",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5220054/ray-hester",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5220054.png",
+          "alt": "Ray Hester"
+         },
+         "jersey": "20"
+        },
+        "stats": [
+         "6",
+         "3",
+         "0",
+         "1",
+         "1",
+         "1",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5387662",
+         "uid": "s:20~l:23~a:5387662",
+         "guid": "b7589f93-f081-3541-b9fe-6718e3799f65",
+         "firstName": "Elgin",
+         "lastName": "McDuffey",
+         "displayName": "Elgin McDuffey",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5387662/elgin-mcduffey",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5387662.png",
+          "alt": "Elgin McDuffey"
+         },
+         "jersey": "51"
+        },
+        "stats": [
+         "5",
+         "0",
+         "0",
+         "0",
+         "0",
+         "2",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5295526",
+         "uid": "s:20~l:23~a:5295526",
+         "guid": "c95ceffb-a1e6-3d59-9c08-8a2ae5df0a41",
+         "firstName": "Juan",
+         "lastName": "Salas",
+         "displayName": "Juan Salas",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5295526/juan-salas",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5295526.png",
+          "alt": "Juan Salas"
+         },
+         "jersey": "4"
+        },
+        "stats": [
+         "4",
+         "2",
+         "1",
+         "1",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4875731",
+         "uid": "s:20~l:23~a:4875731",
+         "guid": "a3ab375c-bef9-3a48-83bd-06c3db66d7da",
+         "firstName": "Zach",
+         "lastName": "Mowchan",
+         "displayName": "Zach Mowchan",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/4875731/zach-mowchan",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4875731.png",
+          "alt": "Zach Mowchan"
+         },
+         "jersey": "11"
+        },
+        "stats": [
+         "4",
+         "2",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5083935",
+         "uid": "s:20~l:23~a:5083935",
+         "guid": "b0f774db-9af1-3a42-bb5b-779996ed135c",
+         "firstName": "Makhi",
+         "lastName": "Gilbert",
+         "displayName": "Makhi Gilbert",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5083935/makhi-gilbert",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5083935.png",
+          "alt": "Makhi Gilbert"
+         },
+         "jersey": "5"
+        },
+        "stats": [
+         "4",
+         "1",
+         "0.5",
+         "1.5",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5209964",
+         "uid": "s:20~l:23~a:5209964",
+         "guid": "d35557f1-04ca-3716-b662-cfc5ab715310",
+         "firstName": "Quincy",
+         "lastName": "Byas",
+         "displayName": "Quincy Byas",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5209964/quincy-byas",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5209964.png",
+          "alt": "Quincy Byas"
+         },
+         "jersey": "54"
+        },
+        "stats": [
+         "4",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5192778",
+         "uid": "s:20~l:23~a:5192778",
+         "guid": "6d1510f3-c38a-3b22-95c3-54b4e12d347e",
+         "firstName": "Joseph",
+         "lastName": "Oluwayemi",
+         "displayName": "Joseph Oluwayemi",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5192778/joseph-oluwayemi",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5192778.png",
+          "alt": "Joseph Oluwayemi"
+         },
+         "jersey": "98"
+        },
+        "stats": [
+         "3",
+         "1",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5216633",
+         "uid": "s:20~l:23~a:5216633",
+         "guid": "47d0e084-5e96-3768-b572-edec25e0fd54",
+         "firstName": "Hector",
+         "lastName": "Gonzalez",
+         "displayName": "Hector Gonzalez",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5216633/hector-gonzalez",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5216633.png",
+          "alt": "Hector Gonzalez"
+         },
+         "jersey": "90"
+        },
+        "stats": [
+         "3",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4612605",
+         "uid": "s:20~l:23~a:4612605",
+         "guid": "75325225-ab15-3ade-bcee-df51ea663171",
+         "firstName": "Carter",
+         "lastName": "Evans",
+         "displayName": "Carter Evans",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/4612605/carter-evans",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4612605.png",
+          "alt": "Carter Evans"
+         },
+         "jersey": "33"
+        },
+        "stats": [
+         "2",
+         "1",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4965577",
+         "uid": "s:20~l:23~a:4965577",
+         "guid": "e88f68c6-a68f-33e1-b17e-42fce217e37b",
+         "firstName": "Rayquan",
+         "lastName": "Adkins",
+         "displayName": "Rayquan Adkins",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/4965577/rayquan-adkins",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4965577.png",
+          "alt": "Rayquan Adkins"
+         },
+         "jersey": "25"
+        },
+        "stats": [
+         "2",
+         "1",
+         "0.5",
+         "0.5",
+         "1",
+         "1",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5302835",
+         "uid": "s:20~l:23~a:5302835",
+         "guid": "fbb6e405-88f8-39ac-89ea-fbb08365959d",
+         "firstName": "Aaron",
+         "lastName": "Kearse",
+         "displayName": "Aaron Kearse",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5302835/aaron-kearse",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5302835.png",
+          "alt": "Aaron Kearse"
+         },
+         "jersey": "57"
+        },
+        "stats": [
+         "2",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5084768",
+         "uid": "s:20~l:23~a:5084768",
+         "guid": "cff4bc77-9bab-3bd5-add1-3ebfd2c05c36",
+         "firstName": "Warren-Stevens",
+         "lastName": "Tayou",
+         "displayName": "Warren-Stevens Tayou",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5084768/warren-stevens-tayou",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5084768.png",
+          "alt": "Warren-Stevens Tayou"
+         },
+         "jersey": "99"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5154956",
+         "uid": "s:20~l:23~a:5154956",
+         "guid": "2a66b17e-fcc8-374a-8edb-3cbfe0ce2edf",
+         "firstName": "Peyton",
+         "lastName": "Christian",
+         "displayName": "Peyton Christian",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5154956/peyton-christian",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5154956.png",
+          "alt": "Peyton Christian"
+         },
+         "jersey": "58"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0",
+         "0.5",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5211747",
+         "uid": "s:20~l:23~a:5211747",
+         "guid": "23d633d4-8ef8-35b4-aa4f-93335a2b27cd",
+         "firstName": "Tylan",
+         "lastName": "Boykin",
+         "displayName": "Tylan Boykin",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5211747/tylan-boykin",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5211747.png",
+          "alt": "Tylan Boykin"
+         },
+         "jersey": "10"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5302838",
+         "uid": "s:20~l:23~a:5302838",
+         "guid": "6d8f2490-119d-369e-8d12-333070a7d997",
+         "firstName": "Davontey",
+         "lastName": "Oliver",
+         "displayName": "Davontey Oliver",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5302838/davontey-oliver",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5302838.png",
+          "alt": "Davontey Oliver"
+         },
+         "jersey": "28"
+        },
+        "stats": [
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "67",
+       "23",
+       "3",
+       "6",
+       "3",
+       "7",
+       "0"
+      ]
+     },
+     {
+      "name": "interceptions",
+      "keys": [
+       "interceptions",
+       "interceptionYards",
+       "interceptionTouchdowns"
+      ],
+      "text": "Eastern Michigan Interceptions",
+      "labels": [
+       "INT",
+       "YDS",
+       "TD"
+      ],
+      "descriptions": [
+       "Interceptions",
+       "Yards",
+       "Touchdowns"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5086872",
+         "uid": "s:20~l:23~a:5086872",
+         "guid": "5545935e-cfdc-3812-8c9e-2ca0d6d8a44e",
+         "firstName": "Bryce",
+         "lastName": "Llewellyn",
+         "displayName": "Bryce Llewellyn",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5086872/bryce-llewellyn",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5086872.png",
+          "alt": "Bryce Llewellyn"
+         },
+         "jersey": "6"
+        },
+        "stats": [
+         "2",
+         "35",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "2",
+       "35",
+       "0"
+      ]
+     },
+     {
+      "name": "kickReturns",
+      "keys": [
+       "kickReturns",
+       "kickReturnYards",
+       "yardsPerKickReturn",
+       "longKickReturn",
+       "kickReturnTouchdowns"
+      ],
+      "text": "Eastern Michigan Kick Returns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "descriptions": [
+       "Kick Returns",
+       "Yards",
+       "Yards Per Kick Return",
+       "Longest Kick Return",
+       "Touchdowns"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5083205",
+         "uid": "s:20~l:23~a:5083205",
+         "guid": "524dcd0b-b859-3907-8369-6c6fc9518e02",
+         "firstName": "Nick",
+         "lastName": "Devereaux",
+         "displayName": "Nick Devereaux",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5083205/nick-devereaux",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5083205.png",
+          "alt": "Nick Devereaux"
+         },
+         "jersey": "2"
+        },
+        "stats": [
+         "2",
+         "45",
+         "22.5",
+         "24",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "2",
+       "45",
+       "22.5",
+       "24",
+       "0"
+      ]
+     },
+     {
+      "name": "puntReturns",
+      "keys": [
+       "puntReturns",
+       "puntReturnYards",
+       "yardsPerPuntReturn",
+       "longPuntReturn",
+       "puntReturnTouchdowns"
+      ],
+      "text": "Eastern Michigan Punt Returns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "descriptions": [
+       "Punt Returns",
+       "Yards",
+       "Yards Per Punt Return",
+       "Longest Punt Return",
+       "Touchdowns"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4917422",
+         "uid": "s:20~l:23~a:4917422",
+         "guid": "e01efdc7-2b9e-380d-a78f-1be89cd28a9b",
+         "firstName": "Quinn",
+         "lastName": "Fracassi",
+         "displayName": "Quinn Fracassi",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/4917422/quinn-fracassi",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4917422.png",
+          "alt": "Quinn Fracassi"
+         },
+         "jersey": "4"
+        },
+        "stats": [
+         "2",
+         "6",
+         "3.0",
+         "6",
+         "0"
+        ]
+       }
+      ],
+      "totals": [
+       "2",
+       "6",
+       "3.0",
+       "6",
+       "0"
+      ]
+     },
+     {
+      "name": "kicking",
+      "keys": [
+       "fieldGoalsMade/fieldGoalAttempts",
+       "fieldGoalPct",
+       "longFieldGoalMade",
+       "extraPointsMade/extraPointAttempts",
+       "totalKickingPoints"
+      ],
+      "text": "Eastern Michigan Kicking",
+      "labels": [
+       "FG",
+       "PCT",
+       "LONG",
+       "XP",
+       "PTS"
+      ],
+      "descriptions": [
+       "Field Goals Made/Attempts",
+       "Field Goal Percentage",
+       "Longest Field Goal Made",
+       "Extra Points Made/Attempts",
+       "Kicking Points"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5220057",
+         "uid": "s:20~l:23~a:5220057",
+         "guid": "7cf24de8-4021-3d3f-9e68-ee2b155fa4c8",
+         "firstName": "Rudy",
+         "lastName": "Kessinger",
+         "displayName": "Rudy Kessinger",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5220057/rudy-kessinger",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5220057.png",
+          "alt": "Rudy Kessinger"
+         },
+         "jersey": "46"
+        },
+        "stats": [
+         "1/2",
+         "50.0",
+         "28",
+         "2/2",
+         "5"
+        ]
+       }
+      ],
+      "totals": [
+       "1/2",
+       "50.0",
+       "28",
+       "2/2",
+       "5"
+      ]
+     },
+     {
+      "name": "punting",
+      "keys": [
+       "punts",
+       "puntYards",
+       "grossAvgPuntYards",
+       "touchbacks",
+       "puntsInside20",
+       "longPunt"
+      ],
+      "text": "Eastern Michigan Punting",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "TB",
+       "In 20",
+       "LONG"
+      ],
+      "descriptions": [
+       "Punts",
+       "Yards",
+       "Average Punt Yards",
+       "Touchbacks",
+       "Punts Inside 20",
+       "Longest Punt"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5175094",
+         "uid": "s:20~l:23~a:5175094",
+         "guid": "176a26cf-e59d-3c23-b7d9-260cb9b6a013",
+         "firstName": "Daniel",
+         "lastName": "Hull",
+         "displayName": "Daniel Hull",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/college-football/player/_/id/5175094/daniel-hull",
+           "text": "Player Card"
+          }
+         ],
+         "headshot": {
+          "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5175094.png",
+          "alt": "Daniel Hull"
+         },
+         "jersey": "39"
+        },
+        "stats": [
+         "7",
+         "339",
+         "48.4",
+         "0",
+         "6",
+         "56"
+        ]
+       }
+      ],
+      "totals": [
+       "7",
+       "339",
+       "48.4",
+       "0",
+       "6",
+       "56"
+      ]
+     }
+    ],
+    "displayOrder": 2
+   }
+  ]
+ },
+ "leaders": [
+  {
+   "team": {
+    "id": "2199",
+    "uid": "s:20~l:23~t:2199",
+    "displayName": "Eastern Michigan Eagles",
+    "abbreviation": "EMU",
+    "links": [
+     {
+      "href": "https://www.espn.com/college-football/team/_/id/2199/eastern-michigan-eagles",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/college-football/team/schedule/_/id/2199",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2199.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2199.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2026-07-01T04:35Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2199.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2026-07-01T04:34Z"
+     }
+    ]
+   },
+   "leaders": [
+    {
+     "name": "passingYards",
+     "displayName": "Passing Yards",
+     "leaders": [
+      {
+       "displayValue": "12/27, 95 YDS",
+       "value": 95.0,
+       "athlete": {
+        "id": "5094040",
+        "uid": "s:20~l:23~a:5094040",
+        "guid": "8d0b8a36-9b92-3f0a-bde0-bab246682a8d",
+        "lastName": "McCaughey",
+        "fullName": "Brogan McCaughey",
+        "displayName": "Brogan McCaughey",
+        "shortName": "B. McCaughey",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5094040/brogan-mccaughey",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5094040.png",
+         "alt": "Brogan McCaughey"
+        },
+        "jersey": "10",
+        "position": {
+         "name": "Quarterback",
+         "displayName": "Quarterback",
+         "abbreviation": "QB"
+        },
+        "status": {
+         "id": "1",
+         "name": "Active",
+         "type": "active",
+         "abbreviation": "Active"
+        }
+       },
+       "mainStat": {
+        "value": "95",
+        "label": "YDS"
+       },
+       "summary": "12/27"
+      }
+     ]
+    },
+    {
+     "name": "rushingYards",
+     "displayName": "Rushing Yards",
+     "leaders": [
+      {
+       "displayValue": "20 CAR, 137 YDS, 1 TD",
+       "value": 137.0,
+       "athlete": {
+        "id": "5222594",
+        "uid": "s:20~l:23~a:5222594",
+        "guid": "028c3d31-67ac-32de-b370-80028c18f2e8",
+        "lastName": "Blue",
+        "fullName": "Amareon Blue",
+        "displayName": "Amareon Blue",
+        "shortName": "A. Blue",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5222594/amareon-blue",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5222594.png",
+         "alt": "Amareon Blue"
+        },
+        "jersey": "15",
+        "position": {
+         "name": "Running Back",
+         "displayName": "Running Back",
+         "abbreviation": "RB"
+        },
+        "status": {
+         "id": "1",
+         "name": "Active",
+         "type": "active",
+         "abbreviation": "Active"
+        }
+       },
+       "mainStat": {
+        "value": "137",
+        "label": "YDS"
+       },
+       "summary": "20 CAR, 1 TD"
+      }
+     ]
+    },
+    {
+     "name": "receivingYards",
+     "displayName": "Receiving Yards",
+     "leaders": [
+      {
+       "displayValue": "6 REC, 64 YDS",
+       "value": 64.0,
+       "athlete": {
+        "id": "5295525",
+        "uid": "s:20~l:23~a:5295525",
+        "guid": "82f7ba03-e44f-3fff-be90-ad4fac58f150",
+        "lastName": "Prosper",
+        "fullName": "Benson Prosper",
+        "displayName": "Benson Prosper",
+        "shortName": "B. Prosper",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5295525/benson-prosper",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5295525.png",
+         "alt": "Benson Prosper"
+        },
+        "jersey": "3",
+        "position": {
+         "name": "Wide Receiver",
+         "displayName": "Wide Receiver",
+         "abbreviation": "WR"
+        },
+        "status": {
+         "id": "1",
+         "name": "Active",
+         "type": "active",
+         "abbreviation": "Active"
+        }
+       },
+       "mainStat": {
+        "value": "64",
+        "label": "YDS"
+       },
+       "summary": "6 REC"
+      }
+     ]
+    },
+    {
+     "name": "sacks",
+     "displayName": "Sacks",
+     "leaders": [
+      {
+       "displayValue": "1",
+       "value": 1.0,
+       "athlete": {
+        "id": "5295526",
+        "uid": "s:20~l:23~a:5295526",
+        "guid": "c95ceffb-a1e6-3d59-9c08-8a2ae5df0a41",
+        "lastName": "Salas",
+        "fullName": "Juan Salas",
+        "displayName": "Juan Salas",
+        "shortName": "J. Salas",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5295526/juan-salas",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5295526.png",
+         "alt": "Juan Salas"
+        },
+        "jersey": "4",
+        "position": {
+         "name": "Defensive Back",
+         "displayName": "Defensive Back",
+         "abbreviation": "DB"
+        },
+        "status": {
+         "id": "1",
+         "name": "Active",
+         "type": "active",
+         "abbreviation": "Active"
+        }
+       },
+       "mainStat": {
+        "value": "1",
+        "label": "SACKS"
+       },
+       "summary": ""
+      }
+     ]
+    },
+    {
+     "name": "totalTackles",
+     "displayName": "Tackles",
+     "leaders": [
+      {
+       "displayValue": "9",
+       "value": 9.0,
+       "athlete": {
+        "id": "5086872",
+        "uid": "s:20~l:23~a:5086872",
+        "guid": "5545935e-cfdc-3812-8c9e-2ca0d6d8a44e",
+        "lastName": "Llewellyn",
+        "fullName": "Bryce Llewellyn",
+        "displayName": "Bryce Llewellyn",
+        "shortName": "B. Llewellyn",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5086872/bryce-llewellyn",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5086872.png",
+         "alt": "Bryce Llewellyn"
+        },
+        "jersey": "6",
+        "position": {
+         "name": "Defensive Back",
+         "displayName": "Defensive Back",
+         "abbreviation": "DB"
+        },
+        "status": {
+         "id": "1",
+         "name": "Active",
+         "type": "active",
+         "abbreviation": "Active"
+        }
+       },
+       "mainStat": {
+        "value": "9",
+        "label": "TOT"
+       },
+       "summary": "4 SOLO"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "2309",
+    "uid": "s:20~l:23~t:2309",
+    "displayName": "Kent State Golden Flashes",
+    "abbreviation": "KENT",
+    "links": [
+     {
+      "href": "https://www.espn.com/college-football/team/_/id/2309/kent-state-golden-flashes",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/college-football/team/schedule/_/id/2309",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2025-12-24T20:19Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2309.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2025-12-24T20:18Z"
+     }
+    ]
+   },
+   "leaders": [
+    {
+     "name": "passingYards",
+     "displayName": "Passing Yards",
+     "leaders": [
+      {
+       "displayValue": "16/27, 234 YDS, 1 TD, 2 INT",
+       "value": 234.0,
+       "athlete": {
+        "id": "5388310",
+        "uid": "s:20~l:23~a:5388310",
+        "guid": "1d3cee1c-0f30-36c8-b309-03cecbb65377",
+        "lastName": "Thanthanavong",
+        "fullName": "Ethan Thanthanavong",
+        "displayName": "Ethan Thanthanavong",
+        "shortName": "E. Thanthanavong",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5388310/ethan-thanthanavong",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5388310.png",
+         "alt": "Ethan Thanthanavong"
+        },
+        "jersey": "10",
+        "position": {
+         "name": "Quarterback",
+         "displayName": "Quarterback",
+         "abbreviation": "QB"
+        },
+        "status": {
+         "id": "1",
+         "name": "Active",
+         "type": "active",
+         "abbreviation": "Active"
+        }
+       },
+       "mainStat": {
+        "value": "234",
+        "label": "YDS"
+       },
+       "summary": "16/27, 1 TD, 2 INT"
+      }
+     ]
+    },
+    {
+     "name": "rushingYards",
+     "displayName": "Rushing Yards",
+     "leaders": [
+      {
+       "displayValue": "13 CAR, 60 YDS",
+       "value": 60.0,
+       "athlete": {
+        "id": "5126524",
+        "uid": "s:20~l:23~a:5126524",
+        "guid": "791e1230-e216-3d23-8efc-35d93bfc3f99",
+        "lastName": "Caffey",
+        "fullName": "Jakorion Caffey",
+        "displayName": "Jakorion Caffey",
+        "shortName": "J. Caffey",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5126524/jakorion-caffey",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5126524.png",
+         "alt": "Jakorion Caffey"
+        },
+        "jersey": "5",
+        "position": {
+         "name": "Running Back",
+         "displayName": "Running Back",
+         "abbreviation": "RB"
+        },
+        "status": {
+         "id": "1",
+         "name": "Active",
+         "type": "active",
+         "abbreviation": "Active"
+        }
+       },
+       "mainStat": {
+        "value": "60",
+        "label": "YDS"
+       },
+       "summary": "13 CAR"
+      }
+     ]
+    },
+    {
+     "name": "receivingYards",
+     "displayName": "Receiving Yards",
+     "leaders": [
+      {
+       "displayValue": "5 REC, 125 YDS",
+       "value": 125.0,
+       "athlete": {
+        "id": "5147053",
+        "uid": "s:20~l:23~a:5147053",
+        "guid": "2dbab43b-6576-393f-a3eb-5fac744e87ab",
+        "lastName": "Harris",
+        "fullName": "Wayne Harris",
+        "displayName": "Wayne Harris",
+        "shortName": "W. Harris",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5147053/wayne-harris",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5147053.png",
+         "alt": "Wayne Harris"
+        },
+        "jersey": "6",
+        "position": {
+         "name": "Wide Receiver",
+         "displayName": "Wide Receiver",
+         "abbreviation": "WR"
+        },
+        "status": {
+         "id": "1",
+         "name": "Active",
+         "type": "active",
+         "abbreviation": "Active"
+        }
+       },
+       "mainStat": {
+        "value": "125",
+        "label": "YDS"
+       },
+       "summary": "5 REC"
+      }
+     ]
+    },
+    {
+     "name": "sacks",
+     "displayName": "Sacks",
+     "leaders": [
+      {
+       "displayValue": "1",
+       "value": 1.0,
+       "athlete": {
+        "id": "5154316",
+        "uid": "s:20~l:23~a:5154316",
+        "guid": "b0410804-8554-33e7-ba42-9434858c9004",
+        "lastName": "Aden",
+        "fullName": "Thomas Aden",
+        "displayName": "Thomas Aden",
+        "shortName": "T. Aden",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5154316/thomas-aden",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5154316.png",
+         "alt": "Thomas Aden"
+        },
+        "jersey": "5",
+        "position": {
+         "name": "Defensive Lineman",
+         "displayName": "Defensive Lineman",
+         "abbreviation": "DL"
+        },
+        "status": {
+         "id": "1",
+         "name": "Active",
+         "type": "active",
+         "abbreviation": "Active"
+        }
+       },
+       "mainStat": {
+        "value": "1",
+        "label": "SACKS"
+       },
+       "summary": ""
+      }
+     ]
+    },
+    {
+     "name": "totalTackles",
+     "displayName": "Tackles",
+     "leaders": [
+      {
+       "displayValue": "8",
+       "value": 8.0,
+       "athlete": {
+        "id": "5154316",
+        "uid": "s:20~l:23~a:5154316",
+        "guid": "b0410804-8554-33e7-ba42-9434858c9004",
+        "lastName": "Aden",
+        "fullName": "Thomas Aden",
+        "displayName": "Thomas Aden",
+        "shortName": "T. Aden",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5154316/thomas-aden",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5154316.png",
+         "alt": "Thomas Aden"
+        },
+        "jersey": "5",
+        "position": {
+         "name": "Defensive Lineman",
+         "displayName": "Defensive Lineman",
+         "abbreviation": "DL"
+        },
+        "status": {
+         "id": "1",
+         "name": "Active",
+         "type": "active",
+         "abbreviation": "Active"
+        }
+       },
+       "mainStat": {
+        "value": "8",
+        "label": "TOT"
+       },
+       "summary": "3 SOLO"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lastFiveGames": null,
+ "injuries": null,
+ "seasonseries": null,
+ "scoringPlays": [
+  {
+   "id": "40186647018",
+   "type": {
+    "id": "68",
+    "text": "Rushing Touchdown",
+    "abbreviation": "TD"
+   },
+   "text": "Amareon Blue 61 Yd Run (Rudy Kessinger Kick)",
+   "awayScore": 0,
+   "homeScore": 7,
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 854.0,
+    "displayValue": "14:14"
+   },
+   "team": {
+    "id": "2199",
+    "uid": "s:20~l:23~t:2199",
+    "displayName": "Eastern Michigan Eagles",
+    "abbreviation": "EMU",
+    "links": [
+     {
+      "href": "https://www.espn.com/college-football/team/_/id/2199/eastern-michigan-eagles",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/college-football/team/schedule/_/id/2199",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2199.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2199.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2026-07-01T04:35Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2199.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2026-07-01T04:34Z"
+     }
+    ]
+   },
+   "scoringType": {
+    "name": "touchdown",
+    "displayName": "Touchdown",
+    "abbreviation": "TD"
+   }
+  },
+  {
+   "id": "401866470114",
+   "type": {
+    "id": "67",
+    "text": "Passing Touchdown",
+    "abbreviation": "TD"
+   },
+   "text": "Brendyn Smith 17 Yd pass from Ethan Thanthanavong (Two-Point Run Conversion Failed)",
+   "awayScore": 6,
+   "homeScore": 7,
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 258.0,
+    "displayValue": "4:18"
+   },
+   "team": {
+    "id": "2309",
+    "uid": "s:20~l:23~t:2309",
+    "displayName": "Kent State Golden Flashes",
+    "abbreviation": "KENT",
+    "links": [
+     {
+      "href": "https://www.espn.com/college-football/team/_/id/2309/kent-state-golden-flashes",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/college-football/team/schedule/_/id/2309",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2025-12-24T20:19Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2309.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2025-12-24T20:18Z"
+     }
+    ]
+   },
+   "scoringType": {
+    "name": "touchdown",
+    "displayName": "Touchdown",
+    "abbreviation": "TD"
+   }
+  },
+  {
+   "id": "401866470294",
+   "type": {
+    "id": "68",
+    "text": "Rushing Touchdown",
+    "abbreviation": "TD"
+   },
+   "text": "Decorie Johnson 7 Yd Run (Rudy Kessinger Kick)",
+   "awayScore": 6,
+   "homeScore": 14,
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 146.0,
+    "displayValue": "2:26"
+   },
+   "team": {
+    "id": "2199",
+    "uid": "s:20~l:23~t:2199",
+    "displayName": "Eastern Michigan Eagles",
+    "abbreviation": "EMU",
+    "links": [
+     {
+      "href": "https://www.espn.com/college-football/team/_/id/2199/eastern-michigan-eagles",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/college-football/team/schedule/_/id/2199",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2199.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2199.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2026-07-01T04:35Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2199.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2026-07-01T04:34Z"
+     }
+    ]
+   },
+   "scoringType": {
+    "name": "touchdown",
+    "displayName": "Touchdown",
+    "abbreviation": "TD"
+   }
+  },
+  {
+   "id": "401866470301",
+   "type": {
+    "id": "32",
+    "text": "Kickoff Return Touchdown",
+    "abbreviation": "TD"
+   },
+   "text": "Brendyn Smith 100 Yd Kickoff Return (Two-Point Pass Conversion Failed)",
+   "awayScore": 12,
+   "homeScore": 14,
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 132.0,
+    "displayValue": "2:12"
+   },
+   "team": {
+    "id": "2309",
+    "uid": "s:20~l:23~t:2309",
+    "displayName": "Kent State Golden Flashes",
+    "abbreviation": "KENT",
+    "links": [
+     {
+      "href": "https://www.espn.com/college-football/team/_/id/2309/kent-state-golden-flashes",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/college-football/team/schedule/_/id/2309",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2025-12-24T20:19Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2309.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2025-12-24T20:18Z"
+     }
+    ]
+   },
+   "scoringType": {
+    "name": "touchdown",
+    "displayName": "Touchdown",
+    "abbreviation": "TD"
+   }
+  },
+  {
+   "id": "401866470665",
+   "type": {
+    "id": "59",
+    "text": "Field Goal Good",
+    "abbreviation": "FG"
+   },
+   "text": "Rudy Kessinger 28 Yd Field Goal  ",
+   "awayScore": 12,
+   "homeScore": 17,
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "value": 117.0,
+    "displayValue": "1:57"
+   },
+   "team": {
+    "id": "2199",
+    "uid": "s:20~l:23~t:2199",
+    "displayName": "Eastern Michigan Eagles",
+    "abbreviation": "EMU",
+    "links": [
+     {
+      "href": "https://www.espn.com/college-football/team/_/id/2199/eastern-michigan-eagles",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/college-football/team/schedule/_/id/2199",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2199.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2199.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2026-07-01T04:35Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2199.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2026-07-01T04:34Z"
+     }
+    ]
+   },
+   "scoringType": {
+    "name": "field-goal",
+    "displayName": "Field Goal",
+    "abbreviation": "FG"
+   }
+  }
+ ],
+ "winprobability": [
+  {
+   "homeWinPercentage": 0.7555,
+   "tiePercentage": 0.0,
+   "playId": "4018664702"
+  },
+  {
+   "homeWinPercentage": 0.7572,
+   "tiePercentage": 0.0,
+   "playId": "4018664703"
+  },
+  {
+   "homeWinPercentage": 0.7737,
+   "tiePercentage": 0.0,
+   "playId": "40186647013"
+  },
+  "len=172"
+ ],
+ "header": {
+  "id": "401866470",
+  "uid": "s:20~l:23~e:401866470",
+  "season": {
+   "year": 2026,
+   "current": true,
+   "type": 2
+  },
+  "timeValid": true,
+  "competitions": [
+   {
+    "id": "401866470",
+    "uid": "s:20~l:23~e:401866470~c:401866470",
+    "date": "2026-11-25T00:00Z",
+    "dateValid": true,
+    "neutralSite": false,
+    "conferenceCompetition": true,
+    "boxscoreAvailable": true,
+    "commentaryAvailable": false,
+    "liveAvailable": false,
+    "onWatchESPN": true,
+    "recent": false,
+    "wallclockAvailable": true,
+    "boxscoreSource": "full",
+    "playByPlaySource": "full",
+    "competitors": [
+     {
+      "id": "2199",
+      "uid": "s:20~l:23~t:2199",
+      "order": 0,
+      "homeAway": "home",
+      "winner": true,
+      "team": {
+       "id": "2199",
+       "guid": "4fe149bf-abf3-1485-0582-3927ec0a6068",
+       "uid": "s:20~l:23~t:2199",
+       "location": "Eastern Michigan",
+       "name": "Eagles",
+       "nickname": "E Michigan",
+       "abbreviation": "EMU",
+       "displayName": "Eastern Michigan Eagles",
+       "color": "006938",
+       "alternateColor": "ffffff",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2199.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2026-07-01T04:35Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2199.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2026-07-01T04:34Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4fe149bf-abf3-1485-0582-3927ec0a6068/logos/primary_logo_on_white_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_white_color"
+         ],
+         "lastUpdated": "2026-07-23T17:25Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4fe149bf-abf3-1485-0582-3927ec0a6068/logos/primary_logo_on_black_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_black_color"
+         ],
+         "lastUpdated": "2026-07-23T17:25Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4fe149bf-abf3-1485-0582-3927ec0a6068/logos/primary_logo_on_primary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_primary_color"
+         ],
+         "lastUpdated": "2026-07-23T17:25Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4fe149bf-abf3-1485-0582-3927ec0a6068/logos/primary_logo_on_secondary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_secondary_color"
+         ],
+         "lastUpdated": "2026-07-23T17:25Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4fe149bf-abf3-1485-0582-3927ec0a6068/logos/primary_logo_black.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_black"
+         ],
+         "lastUpdated": "2026-07-23T17:25Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4fe149bf-abf3-1485-0582-3927ec0a6068/logos/primary_logo_white.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_white"
+         ],
+         "lastUpdated": "2026-07-23T17:25Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4fe149bf-abf3-1485-0582-3927ec0a6068/logos/secondary_logo_on_white_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_white_color"
+         ],
+         "lastUpdated": "2026-07-23T17:25Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4fe149bf-abf3-1485-0582-3927ec0a6068/logos/secondary_logo_on_black_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_black_color"
+         ],
+         "lastUpdated": "2026-07-23T17:25Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4fe149bf-abf3-1485-0582-3927ec0a6068/logos/secondary_logo_on_primary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_primary_color"
+         ],
+         "lastUpdated": "2026-07-23T17:25Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4fe149bf-abf3-1485-0582-3927ec0a6068/logos/secondary_logo_on_secondary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_secondary_color"
+         ],
+         "lastUpdated": "2026-07-23T17:25Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4fe149bf-abf3-1485-0582-3927ec0a6068/logos/secondary_logo_black.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_black"
+         ],
+         "lastUpdated": "2026-07-23T17:25Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/4fe149bf-abf3-1485-0582-3927ec0a6068/logos/secondary_logo_white.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_white"
+         ],
+         "lastUpdated": "2026-07-23T17:25Z"
+        }
+       ],
+       "groups": {
+        "id": "15"
+       },
+       "links": [
+        {
+         "rel": [
+          "clubhouse",
+          "desktop",
+          "team"
+         ],
+         "href": "https://www.espn.com/college-football/team/_/id/2199/eastern-michigan-eagles",
+         "text": "Clubhouse"
+        }
+       ]
+      },
+      "score": "17",
+      "linescores": [
+       {
+        "displayValue": "7"
+       },
+       {
+        "displayValue": "7"
+       },
+       {
+        "displayValue": "0"
+       },
+       {
+        "displayValue": "3"
+       }
+      ],
+      "record": [
+       {
+        "type": "total",
+        "summary": "5-7",
+        "displayValue": "5-7"
+       },
+       {
+        "type": "home",
+        "summary": "3-2",
+        "displayValue": "3-2"
+       },
+       {
+        "type": "vsconf",
+        "summary": "4-4",
+        "displayValue": "4-4"
+       }
+      ],
+      "possession": false
+     },
+     {
+      "id": "2309",
+      "uid": "s:20~l:23~t:2309",
+      "order": 1,
+      "homeAway": "away",
+      "winner": false,
+      "team": {
+       "id": "2309",
+       "guid": "fc40f1a0-dec2-2c11-7e0a-ad793f6ab9e9",
+       "uid": "s:20~l:23~t:2309",
+       "location": "Kent State",
+       "name": "Golden Flashes",
+       "nickname": "Kent State",
+       "abbreviation": "KENT",
+       "displayName": "Kent State Golden Flashes",
+       "color": "002664",
+       "alternateColor": "eaab00",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2025-12-24T20:19Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2309.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2025-12-24T20:18Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/fc40f1a0-dec2-2c11-7e0a-ad793f6ab9e9/logos/primary_logo_on_white_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_white_color"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/fc40f1a0-dec2-2c11-7e0a-ad793f6ab9e9/logos/primary_logo_on_black_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_black_color"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/fc40f1a0-dec2-2c11-7e0a-ad793f6ab9e9/logos/primary_logo_on_primary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_primary_color"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/fc40f1a0-dec2-2c11-7e0a-ad793f6ab9e9/logos/primary_logo_on_secondary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_on_secondary_color"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/fc40f1a0-dec2-2c11-7e0a-ad793f6ab9e9/logos/primary_logo_black.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_black"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/fc40f1a0-dec2-2c11-7e0a-ad793f6ab9e9/logos/primary_logo_white.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "primary_logo_white"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/fc40f1a0-dec2-2c11-7e0a-ad793f6ab9e9/logos/secondary_logo_on_white_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_white_color"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/fc40f1a0-dec2-2c11-7e0a-ad793f6ab9e9/logos/secondary_logo_on_black_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_black_color"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/fc40f1a0-dec2-2c11-7e0a-ad793f6ab9e9/logos/secondary_logo_on_primary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_primary_color"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/fc40f1a0-dec2-2c11-7e0a-ad793f6ab9e9/logos/secondary_logo_on_secondary_color.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_on_secondary_color"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/fc40f1a0-dec2-2c11-7e0a-ad793f6ab9e9/logos/secondary_logo_black.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_black"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        },
+        {
+         "href": "https://a.espncdn.com/guid/fc40f1a0-dec2-2c11-7e0a-ad793f6ab9e9/logos/secondary_logo_white.png",
+         "width": 4096,
+         "height": 4096,
+         "alt": "",
+         "rel": [
+          "full",
+          "secondary_logo_white"
+         ],
+         "lastUpdated": "2026-07-23T17:30Z"
+        }
+       ],
+       "groups": {
+        "id": "15"
+       },
+       "links": [
+        {
+         "rel": [
+          "clubhouse",
+          "desktop",
+          "team"
+         ],
+         "href": "https://www.espn.com/college-football/team/_/id/2309/kent-state-golden-flashes",
+         "text": "Clubhouse"
+        }
+       ]
+      },
+      "score": "12",
+      "linescores": [
+       {
+        "displayValue": "6"
+       },
+       {
+        "displayValue": "6"
+       },
+       {
+        "displayValue": "0"
+       },
+       {
+        "displayValue": "0"
+       }
+      ],
+      "record": [
+       {
+        "type": "total",
+        "summary": "3-9",
+        "displayValue": "3-9"
+       },
+       {
+        "type": "road",
+        "summary": "0-7",
+        "displayValue": "0-7"
+       },
+       {
+        "type": "vsconf",
+        "summary": "2-6",
+        "displayValue": "2-6"
+       }
+      ],
+      "possession": false
+     }
+    ],
+    "status": {
+     "type": {
+      "id": "3",
+      "name": "STATUS_FINAL",
+      "state": "post",
+      "completed": true,
+      "description": "Final",
+      "detail": "Final",
+      "shortDetail": "Final"
+     }
+    },
+    "broadcasts": [
+     {
+      "type": {
+       "id": "4",
+       "shortName": "Streaming"
+      },
+      "market": {
+       "id": "1",
+       "type": "National"
+      },
+      "media": {
+       "shortName": "ESPN+"
+      },
+      "lang": "en",
+      "region": "us",
+      "isNational": true
+     }
+    ],
+    "groups": {
+     "id": "15",
+     "name": "Mid-American Conference",
+     "abbreviation": "midam",
+     "shortName": "MAC",
+     "midsizeName": "Mid-American"
+    },
+    "boxscoreMinutes": true
+   }
+  ],
+  "links": [
+   {
+    "rel": [
+     "summary",
+     "desktop",
+     "event"
+    ],
+    "href": "https://www.espn.com/college-football/game/_/gameId/401866470/kent-state-e-michigan",
+    "text": "Gamecast",
+    "shortText": "Summary",
+    "isExternal": false,
+    "isPremium": false
+   },
+   {
+    "rel": [
+     "recap",
+     "desktop",
+     "event"
+    ],
+    "href": "https://www.espn.com/college-football/recap?gameId=401866470",
+    "text": "Recap",
+    "shortText": "Recap",
+    "isExternal": false,
+    "isPremium": false
+   },
+   {
+    "rel": [
+     "boxscore",
+     "desktop",
+     "event"
+    ],
+    "href": "https://www.espn.com/college-football/boxscore/_/gameId/401866470",
+    "text": "Box Score",
+    "shortText": "Box Score",
+    "isExternal": false,
+    "isPremium": false
+   },
+   {
+    "rel": [
+     "pbp",
+     "desktop",
+     "event"
+    ],
+    "href": "https://www.espn.com/college-football/playbyplay/_/gameId/401866470",
+    "text": "Play-by-Play",
+    "shortText": "Play-by-Play",
+    "isExternal": false,
+    "isPremium": false
+   },
+   {
+    "rel": [
+     "teamstats",
+     "desktop",
+     "event"
+    ],
+    "href": "https://www.espn.com/college-football/matchup?gameId=401866470",
+    "text": "Team Stats",
+    "shortText": "Team Stats",
+    "isExternal": false,
+    "isPremium": false
+   },
+   {
+    "rel": [
+     "videos",
+     "desktop",
+     "event"
+    ],
+    "href": "https://www.espn.com/college-football/video?gameId=401866470",
+    "text": "Videos",
+    "shortText": "Videos",
+    "isExternal": false,
+    "isPremium": false
+   }
+  ],
+  "week": 13,
+  "league": {
+   "id": "23",
+   "uid": "s:20~l:23",
+   "name": "NCAA - Football",
+   "abbreviation": "NCAAF",
+   "shortName": "NCAA Football",
+   "midsizeName": "NCAA Football",
+   "slug": "college-football",
+   "isTournament": false,
+   "links": [
+    {
+     "rel": [
+      "index",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/college-football/",
+     "text": "Index"
+    },
+    {
+     "rel": [
+      "index",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23",
+     "text": "Index"
+    },
+    {
+     "rel": [
+      "schedule",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/college-football/schedule",
+     "text": "Schedule"
+    },
+    {
+     "rel": [
+      "schedule",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23&section=scores",
+     "text": "Schedule"
+    },
+    {
+     "rel": [
+      "standings",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/college-football/standings",
+     "text": "Standings"
+    },
+    {
+     "rel": [
+      "standings",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23&section=standings",
+     "text": "Standings"
+    },
+    {
+     "rel": [
+      "rankings",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/college-football/rankings",
+     "text": "Rankings"
+    },
+    {
+     "rel": [
+      "rankings",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23&section=rankings",
+     "text": "Rankings"
+    },
+    {
+     "rel": [
+      "scores",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/college-football/scoreboard",
+     "text": "Scores"
+    },
+    {
+     "rel": [
+      "scores",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23&section=scores",
+     "text": "Scores"
+    },
+    {
+     "rel": [
+      "stats",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/college-football/stats",
+     "text": "Stats"
+    },
+    {
+     "rel": [
+      "stats",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23&section=stats",
+     "text": "Stats"
+    },
+    {
+     "rel": [
+      "teams",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/college-football/teams",
+     "text": "Teams"
+    },
+    {
+     "rel": [
+      "odds",
+      "desktop",
+      "league"
+     ],
+     "href": "https://www.espn.com/college-football/odds",
+     "text": "Odds"
+    },
+    {
+     "rel": [
+      "odds",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23&section=odds",
+     "text": "Odds"
+    }
+   ],
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/redesign/assets/img/icons/NCAASports_Football.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    },
+    {
+     "href": "https://a.espncdn.com/redesign/assets/img/icons/NCAASports_Football.png",
+     "rel": [
+      "full",
+      "dark"
+     ]
+    }
+   ]
+  }
+ },
+ "predictor": null,
+ "againstTheSpread": [
+  {
+   "team": {
+    "id": "2309",
+    "uid": "s:20~l:23~t:2309",
+    "displayName": "Kent State Golden Flashes",
+    "abbreviation": "KENT",
+    "links": [
+     {
+      "href": "https://www.espn.com/college-football/team/_/id/2309/kent-state-golden-flashes",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/college-football/team/schedule/_/id/2309",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2025-12-24T20:19Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2309.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2025-12-24T20:18Z"
+     }
+    ]
+   },
+   "records": []
+  },
+  {
+   "team": {
+    "id": "2199",
+    "uid": "s:20~l:23~t:2199",
+    "displayName": "Eastern Michigan Eagles",
+    "abbreviation": "EMU",
+    "links": [
+     {
+      "href": "https://www.espn.com/college-football/team/_/id/2199/eastern-michigan-eagles",
+      "text": "Clubhouse"
+     },
+     {
+      "href": "https://www.espn.com/college-football/team/schedule/_/id/2199",
+      "text": "Schedule"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2199.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2199.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2026-07-01T04:35Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2199.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2026-07-01T04:34Z"
+     }
+    ]
+   },
+   "records": []
+  }
+ ],
+ "standings": {
+  "fullViewLink": {
+   "text": "Full Standings",
+   "href": "https://www.espn.com/college-football/standings"
+  },
+  "header": "2026 Standings",
+  "groups": [
+   {
+    "standings": {
+     "entries": [
+      {
+       "team": "Buffalo",
+       "link": "https://www.espn.com/college-football/team/_/id/2084/buffalo-bulls",
+       "id": "2084",
+       "uid": "s:20~l:23~t:2084",
+       "stats": [
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "overall",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "9-3",
+         "displayValue": "9-3"
+        },
+        {
+         "id": "9",
+         "name": "vs. Conf.",
+         "abbreviation": "CONF",
+         "displayName": "vs. Conference",
+         "shortDisplayName": "CONF",
+         "description": "Conference Record",
+         "type": "vsconf",
+         "summary": "7-1",
+         "displayValue": "7-1"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2084.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2025-12-24T20:19Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2084.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2026-01-07T21:56Z"
+        }
+       ]
+      },
+      {
+       "team": "Toledo",
+       "link": "https://www.espn.com/college-football/team/_/id/2649/toledo-rockets",
+       "id": "2649",
+       "uid": "s:20~l:23~t:2649",
+       "stats": [
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "overall",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "10-2",
+         "displayValue": "10-2"
+        },
+        {
+         "id": "9",
+         "name": "vs. Conf.",
+         "abbreviation": "CONF",
+         "displayName": "vs. Conference",
+         "shortDisplayName": "CONF",
+         "description": "Conference Record",
+         "type": "vsconf",
+         "summary": "7-1",
+         "displayValue": "7-1"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2649.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2025-12-24T20:19Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2649.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2025-12-24T20:18Z"
+        }
+       ]
+      },
+      {
+       "team": "Miami (OH)",
+       "link": "https://www.espn.com/college-football/team/_/id/193/miami-oh-redhawks",
+       "id": "193",
+       "uid": "s:20~l:23~t:193",
+       "stats": [
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "overall",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "8-4",
+         "displayValue": "8-4"
+        },
+        {
+         "id": "9",
+         "name": "vs. Conf.",
+         "abbreviation": "CONF",
+         "displayName": "vs. Conference",
+         "shortDisplayName": "CONF",
+         "description": "Conference Record",
+         "type": "vsconf",
+         "summary": "6-2",
+         "displayValue": "6-2"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/193.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2025-12-24T20:19Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/193.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2025-12-24T20:18Z"
+        }
+       ]
+      },
+      {
+       "team": "Ohio",
+       "link": "https://www.espn.com/college-football/team/_/id/195/ohio-bobcats",
+       "id": "195",
+       "uid": "s:20~l:23~t:195",
+       "stats": [
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "overall",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "8-4",
+         "displayValue": "8-4"
+        },
+        {
+         "id": "9",
+         "name": "vs. Conf.",
+         "abbreviation": "CONF",
+         "displayName": "vs. Conference",
+         "shortDisplayName": "CONF",
+         "description": "Conference Record",
+         "type": "vsconf",
+         "summary": "6-2",
+         "displayValue": "6-2"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/195.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2026-07-01T04:35Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/195.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2026-07-01T04:34Z"
+        }
+       ]
+      },
+      {
+       "team": "Western Michigan",
+       "link": "https://www.espn.com/college-football/team/_/id/2711/western-michigan-broncos",
+       "id": "2711",
+       "uid": "s:20~l:23~t:2711",
+       "stats": [
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "overall",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "8-4",
+         "displayValue": "8-4"
+        },
+        {
+         "id": "9",
+         "name": "vs. Conf.",
+         "abbreviation": "CONF",
+         "displayName": "vs. Conference",
+         "shortDisplayName": "CONF",
+         "description": "Conference Record",
+         "type": "vsconf",
+         "summary": "6-2",
+         "displayValue": "6-2"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2711.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2025-12-24T20:19Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2711.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2025-12-24T20:19Z"
+        }
+       ]
+      },
+      {
+       "team": "Central Michigan",
+       "link": "https://www.espn.com/college-football/team/_/id/2117/central-michigan-chippewas",
+       "id": "2117",
+       "uid": "s:20~l:23~t:2117",
+       "stats": [
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "overall",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "6-6",
+         "displayValue": "6-6"
+        },
+        {
+         "id": "9",
+         "name": "vs. Conf.",
+         "abbreviation": "CONF",
+         "displayName": "vs. Conference",
+         "shortDisplayName": "CONF",
+         "description": "Conference Record",
+         "type": "vsconf",
+         "summary": "4-4",
+         "displayValue": "4-4"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2117.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2025-12-24T20:19Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2117.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2025-12-24T20:18Z"
+        }
+       ]
+      },
+      {
+       "team": "Eastern Michigan",
+       "link": "https://www.espn.com/college-football/team/_/id/2199/eastern-michigan-eagles",
+       "id": "2199",
+       "uid": "s:20~l:23~t:2199",
+       "stats": [
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "overall",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "5-7",
+         "displayValue": "5-7"
+        },
+        {
+         "id": "9",
+         "name": "vs. Conf.",
+         "abbreviation": "CONF",
+         "displayName": "vs. Conference",
+         "shortDisplayName": "CONF",
+         "description": "Conference Record",
+         "type": "vsconf",
+         "summary": "4-4",
+         "displayValue": "4-4"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2199.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2026-07-01T04:35Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2199.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2026-07-01T04:34Z"
+        }
+       ]
+      },
+      {
+       "team": "Massachusetts",
+       "link": "https://www.espn.com/college-football/team/_/id/113/massachusetts-minutemen",
+       "id": "113",
+       "uid": "s:20~l:23~t:113",
+       "stats": [
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "overall",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "6-6",
+         "displayValue": "6-6"
+        },
+        {
+         "id": "9",
+         "name": "vs. Conf.",
+         "abbreviation": "CONF",
+         "displayName": "vs. Conference",
+         "shortDisplayName": "CONF",
+         "description": "Conference Record",
+         "type": "vsconf",
+         "summary": "3-5",
+         "displayValue": "3-5"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/113.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2025-12-24T20:19Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/113.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2025-12-24T20:18Z"
+        }
+       ]
+      },
+      {
+       "team": "Bowling Green",
+       "link": "https://www.espn.com/college-football/team/_/id/189/bowling-green-falcons",
+       "id": "189",
+       "uid": "s:20~l:23~t:189",
+       "stats": [
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "overall",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "3-9",
+         "displayValue": "3-9"
+        },
+        {
+         "id": "9",
+         "name": "vs. Conf.",
+         "abbreviation": "CONF",
+         "displayName": "vs. Conference",
+         "shortDisplayName": "CONF",
+         "description": "Conference Record",
+         "type": "vsconf",
+         "summary": "3-5",
+         "displayValue": "3-5"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/189.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2025-12-24T20:19Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/189.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2025-12-24T20:18Z"
+        }
+       ]
+      },
+      {
+       "team": "Kent State",
+       "link": "https://www.espn.com/college-football/team/_/id/2309/kent-state-golden-flashes",
+       "id": "2309",
+       "uid": "s:20~l:23~t:2309",
+       "stats": [
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "overall",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "3-9",
+         "displayValue": "3-9"
+        },
+        {
+         "id": "9",
+         "name": "vs. Conf.",
+         "abbreviation": "CONF",
+         "displayName": "vs. Conference",
+         "shortDisplayName": "CONF",
+         "description": "Conference Record",
+         "type": "vsconf",
+         "summary": "2-6",
+         "displayValue": "2-6"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2025-12-24T20:19Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2309.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2025-12-24T20:18Z"
+        }
+       ]
+      },
+      {
+       "team": "Ball State",
+       "link": "https://www.espn.com/college-football/team/_/id/2050/ball-state-cardinals",
+       "id": "2050",
+       "uid": "s:20~l:23~t:2050",
+       "stats": [
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "overall",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "3-9",
+         "displayValue": "3-9"
+        },
+        {
+         "id": "9",
+         "name": "vs. Conf.",
+         "abbreviation": "CONF",
+         "displayName": "vs. Conference",
+         "shortDisplayName": "CONF",
+         "description": "Conference Record",
+         "type": "vsconf",
+         "summary": "2-6",
+         "displayValue": "2-6"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2050.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2025-12-24T20:19Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2050.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2025-12-24T20:18Z"
+        }
+       ]
+      },
+      {
+       "team": "Akron",
+       "link": "https://www.espn.com/college-football/team/_/id/2006/akron-zips",
+       "id": "2006",
+       "uid": "s:20~l:23~t:2006",
+       "stats": [
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "overall",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "2-10",
+         "displayValue": "2-10"
+        },
+        {
+         "id": "9",
+         "name": "vs. Conf.",
+         "abbreviation": "CONF",
+         "displayName": "vs. Conference",
+         "shortDisplayName": "CONF",
+         "description": "Conference Record",
+         "type": "vsconf",
+         "summary": "1-7",
+         "displayValue": "1-7"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2006.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2025-12-24T20:19Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2006.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2025-12-24T20:18Z"
+        }
+       ]
+      },
+      {
+       "team": "Sacramento State",
+       "link": "https://www.espn.com/college-football/team/_/id/16/sacramento-state-hornets",
+       "id": "16",
+       "uid": "s:20~l:23~t:16",
+       "stats": [
+        {
+         "id": "0",
+         "name": "overall",
+         "abbreviation": "overall",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "2-10",
+         "displayValue": "2-10"
+        },
+        {
+         "id": "9",
+         "name": "vs. Conf.",
+         "abbreviation": "CONF",
+         "displayName": "vs. Conference",
+         "shortDisplayName": "CONF",
+         "description": "Conference Record",
+         "type": "vsconf",
+         "summary": "1-7",
+         "displayValue": "1-7"
+        }
+       ],
+       "logo": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/16.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2018-06-05T12:08Z"
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/16.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "dark"
+         ],
+         "lastUpdated": "2018-06-05T12:08Z"
+        }
+       ]
+      }
+     ]
+    },
+    "header": "2026 Mid-American Conference Standings",
+    "href": "https://www.espn.com/college-football/standings/_/group/15/view/fbs",
+    "conferenceHeader": "FBS",
+    "divisionHeader": "Mid-American Conference",
+    "shortDivisionHeader": "MAC"
+   }
+  ],
+  "isSameConference": true
+ }
+}
