@@ -1,0 +1,50 @@
+name: probe
+on: { push: { branches: [probe-espn], paths: ['.github/workflows/probe.yml'] } }
+permissions: { contents: write }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out
+          python3 - <<'PY'
+          import json, urllib.request
+          H={'User-Agent': 'FanCaveWire/1.0 (personal ticker)', 'Origin': 'https://justright21-ace.github.io'}
+          A='https://site.api.espn.com/apis/site/v2/sports/'
+          def get(u):
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=30); return json.load(r)
+              except Exception as e: return {'__err': str(e)}
+          def shape(x, d=0, maxd=5):
+              if d>maxd: return '...'
+              if isinstance(x, dict): return {k: shape(v, d+1, maxd) for k, v in list(x.items())[:40]}
+              if isinstance(x, list): return [shape(x[0], d+1, maxd), 'len=%d' % len(x)] if x else []
+              if isinstance(x, str): return x[:80]
+              return x
+          out={}
+          def save(name, obj): json.dump(obj, open('out/'+name+'.json','w'), indent=1)
+          for lg, path in [('nfl','football/nfl'), ('nba','basketball/nba'), ('nhl','hockey/nhl'), ('ncaaf','football/college-football')]:
+              sb=get(A+path+'/scoreboard' + ('?groups=80' if lg=='ncaaf' else ''))
+              evs=sb.get('events',[])
+              pick={}
+              for e in evs:
+                  stt=e['status']['type']['state']
+                  pick.setdefault(stt, e['id'])
+              out[lg]={'states': {k: v for k,v in pick.items()}, 'n': len(evs)}
+              for stt, eid in pick.items():
+                  s=get(A+path+'/summary?event='+eid)
+                  save('%s_summary_%s_shape' % (lg, stt), shape(s, 0, 6))
+                  keep={k: s.get(k) for k in ['boxscore','leaders','lastFiveGames','injuries','seasonseries','scoringPlays','winprobability','header','predictor','againstTheSpread','standings']}
+                  if isinstance(keep.get('winprobability'), list): keep['winprobability']=keep['winprobability'][:3]+['len=%d'%len(s.get('winprobability',[]))]
+                  save('%s_summary_%s_full' % (lg, stt), keep)
+              tid = evs[0]['competitions'][0]['competitors'][0]['team']['id'] if evs else ''
+              ts=get(A+path+'/teams/'+tid+'/statistics')
+              save('%s_teamstats_shape' % lg, shape(ts, 0, 7))
+              save('%s_teamstats_full' % lg, ts)
+              sch=get(A+path+'/teams/'+tid+'/schedule')
+              save('%s_schedule_shape' % lg, shape(sch, 0, 6))
+          save('index', out)
+          PY
+          git config user.name probe; git config user.email probe@users.noreply.github.com
+          git add out; git commit -qm "probe results"; git push -q
