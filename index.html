@@ -2564,6 +2564,7 @@ var CONFIG = {
   primetimeDetail: true, // ESPN's full game feed (team stats, drive). Very large: turn off (?detail=0) if the TV browser struggles
   windowHours: 24,       // screens show live games and games starting within this many hours...
   resultsHours: 12,      // ...plus results of games that ended within this many hours
+  idleHideHours: 72,     // a sport with nothing live, nothing starting within this many hours and no result in the last resultsHours: no tab at all (no standings / rankings screens either) (?idlehide=0 off)
   cardsPerPage: 6,       // 2 rows of 3 (bigger cards, easier to read from across the room)
   lookbackDays: 7,       // if a league has no games today, show its most recent results
   crawlSpeed: 90,        // bottom ticker speed (pixels per second)
@@ -2699,6 +2700,7 @@ function readParams() {
     if (k === 'trophies') CONFIG.trophyCase = v !== '0';
     if (k === 'cfpodds') CONFIG.cfpOdds = v !== '0';
     if (k === 'hs') CONFIG.hs = v !== '0';
+    if (k === 'idlehide') CONFIG.idleHideHours = +v || 0;
     if (k === 'hsfb') CONFIG.hsFootball = v === '1';
     if (k === 'hockeylast') CONFIG.hockeyLast = v !== '0';
     if (k === 'redzone' && v === '0') CONFIG.muRedZone = '';
@@ -4484,6 +4486,21 @@ function inWindow(e, now, today) {
   if (isFinal(e)) return t + 3 * 3600000 >= now - CONFIG.resultsHours * 3600000;
   return t <= now + CONFIG.windowHours * 3600000 && t >= now - 12 * 3600000;
 }
+/* something going on for this sport: a game live, one starting within idleHideHours, or a result from the last resultsHours */
+function sportActive(lg) {
+  if (!CONFIG.idleHideHours) return true;
+  var d = state.data[lg];
+  if (!d || !d.games) return false;
+  var now = new Date().getTime(), all = lg === 'ncaaf' ? d.games.concat(bowlExtra(d.games)) : d.games;
+  for (var i = 0; i < all.length; i++) {
+    var g = all[i], t = parseDate(g.date).getTime();
+    if (g.live) return true;
+    if (/postpon|cancel/i.test((g.status || '') + ' ' + (g.detail || ''))) continue;
+    if (isFinal(g)) { if (t + 3 * 3600000 >= now - CONFIG.resultsHours * 3600000) return true; continue; }
+    if (t <= now + CONFIG.idleHideHours * 3600000 && t >= now - 12 * 3600000) return true;
+  }
+  return false;
+}
 function windowGames(lg) {
   var d = state.data[lg], out = [];
   if (!d) return out;
@@ -4558,6 +4575,7 @@ function buildPages() {
       }
       continue;
     }
+    if (!wg.length && !sportActive(lg)) continue;   // nothing within 72 hours: no tab
     if (!wg.length) {
       if (lg === 'ncaab' && bracketPages().length) pages = pages.concat(bracketPages());
       else if (rankingsFor(lg) && !seasonOver(lg)) { if (lg === 'ncaaf' && cfpField()) pages.push({ lg: lg, cfpb: true, hold: CONFIG.rankHoldSec, num: 'cfpb', of: 1, games: [] });
