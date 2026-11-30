@@ -1,10 +1,12 @@
 name: High school scores
-# Every 10 minutes: read IHSA's playoff pages and save data/hs.json for the ticker.
+# Every 10 minutes during the boys basketball state series (Feb 15 - Mar 31): read IHSA's playoff pages and save
+# data/hs.json for the ticker. (Football's done for 2026; for next fall add back a November line: '*/10 * * 11 *'.)
 # Only commits when a score or game changes. Editing data/hs.json doesn't touch index.html,
 # so it never makes the TV reload.
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/10 * 15-29 2 *'
+    - cron: '*/10 * * 3 *'
   workflow_dispatch:
 permissions:
   contents: write

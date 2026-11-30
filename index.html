@@ -2443,6 +2443,7 @@ var CONFIG = {
   muRedZone: '2027-02-15',  // matchup screen: red zone style whenever football is on (NFL + college), until this day (the day after the Super Bowl); a one-day switch in MU_ONCE still wins (?redzone=0 off)
   hockeyLast: true,      // matchup screen: while football is in season, any other game beats a hockey game (?hockeylast=0)
   hs: true,              // Illinois high school (IHSA) playoff games: a screen and a crawl line (data/hs.json, kept up to date by a GitHub job) (?hs=0)
+  hsFootball: false,     // ...football too (off since Nov 29: the season's over; basketball's state series still shows from late February) (?hsfb=1)
   cr7: true,             // Cristiano Ronaldo's chase to 1,000 career goals: a screen, a crawl line, a jump to it when he scores (?cr7=0)
   messi: true,           // Lionel Messi's chase to 1,000 too, plus a race screen with both of them (?messi=0; ?cr7=0 turns all of it off)
   messiBg: '',           // a Messi celebration photo behind his screen, like cr7Bg (none yet)
@@ -2698,6 +2699,7 @@ function readParams() {
     if (k === 'trophies') CONFIG.trophyCase = v !== '0';
     if (k === 'cfpodds') CONFIG.cfpOdds = v !== '0';
     if (k === 'hs') CONFIG.hs = v !== '0';
+    if (k === 'hsfb') CONFIG.hsFootball = v === '1';
     if (k === 'hockeylast') CONFIG.hockeyLast = v !== '0';
     if (k === 'redzone' && v === '0') CONFIG.muRedZone = '';
     if (k === 'fighterpics') CONFIG.fighterPics = v !== '0';
@@ -10235,6 +10237,7 @@ function hsShown() {
   var now = new Date().getTime(), out = [];
   for (var i = 0; i < hs.games.length; i++) {
     var g0 = hs.games[i], st = hsState(g0, now);
+    if (g0.sport !== 'bkb' && !CONFIG.hsFootball) continue;          // football: off for now
     if (g0.sport === 'bkb' && !/super|state/i.test(g0.round || '') && !hsChi(g0.a.name) && !hsChi(g0.b.name)) continue;   // basketball: Chicago schools every round, everyone from the super-sectionals on
     if (st) out.push({ g: g0, st: st });
   }
