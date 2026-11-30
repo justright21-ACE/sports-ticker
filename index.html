@@ -5328,7 +5328,7 @@ function renderTabs(activeLg) {
   var order = leagueOrder();
   for (var i = 0; i < order.length; i++) {
     var lg = order[i];
-    if (seasonOver(lg) || hiddenLeague(lg) || quietLeague(lg)) continue;
+    if (seasonOver(lg) || hiddenLeague(lg) || quietLeague(lg) || (!windowGames(lg).length && !sportActive(lg))) continue;   // nothing within 72 hours: no tab
     var cls = 'tab' + (lg === activeLg ? ' on' : '') + (!windowGames(lg).length && !rankingsFor(lg) && !standingsPages(lg).length && !(lg === 'ncaab' && bracketPages().length) ? ' empty' : '');
     var tnm = LEAGUE_NAMES[lg] || lg.toUpperCase();
     rot.push({ k: lg, h: '<span class="' + cls + (CONFIG.leagueLogos ? ' lgo' : '') + '" data-k="' + lg + '">' + (CONFIG.leagueLogos ? leagueMarkHTML(lg, tnm, 'tl', true) : tnm) + '</span>' });
@@ -12696,7 +12696,7 @@ function recKind(hd) {
   if (!/\brecords?\b|\ball-time\b|\bcareer leader\b|\b(most|fastest)\b[^.;:]{0,60}\bhistory\b/i.test(hd)) return 'HISTORY MADE';
   return 'RECORD BROKEN';
 }
-function recOf(a, lg) {
+function recArticle(a, lg) {
   var hd = String(a.headline || ''), ty = String(a.type || '');
   if (!hd || /^(Media|Video|Preview)$/i.test(ty) || !REC_RE.test(hd) || REC_NOT.test(hd)) return null;
   var cats = a.categories || [], mine = false, ath = null;
@@ -12724,7 +12724,7 @@ function loadRecords(cb) {
     getJSON(ESPN_API + path + '/news?limit=30', function (err, data) {
       var arts = (!err && data && data.articles) || [];
       if (!err) any = true;
-      for (var j = 0; j < arts.length; j++) { var r = recOf(arts[j], lg); if (r) found.push(r); }
+      for (var j = 0; j < arts.length; j++) { var r = recArticle(arts[j], lg); if (r) found.push(r); }
       step();
     });
   }, function () {
