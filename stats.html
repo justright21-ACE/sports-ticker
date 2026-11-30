@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The FanCave Wire · Matchup Stats</title>
+<script>
+  /* the Matchup Stats screen lives in the ticker itself (index.html?view=stats), so it follows the matchup
+     screen exactly; this link just forwards there, keeping anything else */
+  var q = window.location.search.replace(/^\?/, '');
+  window.location.replace('index.html?view=stats' + (q ? '&' + q : ''));
+</script>
+</head>
+<body style="background:#05070d"></body>
+</html>
