@@ -2406,7 +2406,8 @@
   #statsv .stbar > * { margin-right: 1.4vw; } #statsv .stsegs > * { margin-right: 1.4vw; }
   #statsv .stpill { background: #f5b800; color: #0b1020; padding: .4vh .9vw; border-radius: .4vh; font-weight: 900; letter-spacing: .3vw; }
   #statsv .stsegs b { color: #fff; border-bottom: .4vh solid #f5b800; } #statsv .stfol { margin-left: auto; margin-right: 0; color: #7fdcff; }
-  #statsv .stmain { position: absolute; left: 2vw; right: 2vw; top: 24vh; bottom: 3vh; }
+  #statsv .stmain { position: absolute; left: 2vw; right: 2vw; top: 24vh; bottom: 3vh; overflow: hidden; }
+  #statsv .stfit { position: absolute; left: 0; top: 0; -webkit-transform-origin: 0 0; transform-origin: 0 0; }
   #statsv .stk { font-size: 2.1vh; font-weight: 900; letter-spacing: .35vw; color: #f5b800; margin-bottom: 1.2vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #statsv .stk0 { margin-bottom: .8vh; } #statsv .stk2 { margin-top: 2vh; }
   #statsv .stpanel { background: #121a33; border: .25vh solid #26304f; border-radius: 1.2vh; padding: 1.8vh 1.6vw; overflow: hidden; }
@@ -2439,11 +2440,14 @@
   #statsv .sttrack { display: flex; height: 1.3vh; border-radius: .6vh; overflow: hidden; background: #1d2645; } #statsv .sttrack i { display: block; height: 100%; }
   #statsv .stbox .stt { display: flex; align-items: center; } #statsv .stbox .stt .stlogo { margin-right: .8vw; }
   #statsv .stbox table, #statsv .stls table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  #statsv .stbox td { font-size: 2.3vh; font-weight: 700; padding: .8vh .3vw; border-top: .2vh solid #26304f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #statsv .stbox td.c { color: #9aa6c4; font-size: 1.7vh; font-weight: 900; letter-spacing: .15vw; width: 11%; } #statsv .stbox td.n { width: 38%; } #statsv .stbox td.s { text-align: right; color: #f5b800; font-weight: 800; }
-  #statsv .stsr { display: flex; align-items: center; font-size: 2.2vh; font-weight: 600; padding: .8vh 0; border-top: .2vh solid #26304f; white-space: nowrap; }
+  #statsv .stbox td { font-size: 2.3vh; font-weight: 700; padding: .65vh .3vw; border-top: .2vh solid #26304f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #statsv .stbox td.c { color: #9aa6c4; font-size: 1.7vh; font-weight: 900; letter-spacing: .1vw; width: 6.4vh; vertical-align: top; padding-top: 1vh; }
+  #statsv .stln b { display: block; font-weight: 700; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; } #statsv .stln span { display: block; color: #f5b800; font-weight: 800; font-size: 2.1vh; line-height: 1.15; margin-top: .2vh; overflow: hidden; text-overflow: ellipsis; }
+  #statsv .stfit.one .stln { display: flex; align-items: baseline; } #statsv .stfit.one .stln b { flex: 0 1 auto; min-width: 0; margin-right: 1vw; } #statsv .stfit.one .stln span { flex: none; margin: 0 0 0 auto; font-size: 2.3vh; }
+  #statsv .stfit.one .stbox td.c { vertical-align: middle; padding-top: .8vh; } #statsv .stbox td.s { text-align: right; color: #f5b800; font-weight: 800; }
+  #statsv .stsr { display: flex; align-items: center; font-size: 2.2vh; font-weight: 600; padding: .8vh 0; border-top: .2vh solid #26304f; line-height: 1.25; }
   #statsv .stq { width: 3.4vw; color: #9aa6c4; font-weight: 900; font-size: 1.9vh; flex: none; } #statsv .stab { width: 4.6vw; font-weight: 900; flex: none; }
-  #statsv .sttx { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; } #statsv .sts { margin-left: 1vw; font-weight: 900; flex: none; }
+  #statsv .sttx { flex: 1; min-width: 0; } #statsv .sts { margin-left: 1vw; font-weight: 900; flex: none; }
   #statsv .stls td { font-size: 2.6vh; font-weight: 800; text-align: center; padding: .9vh 0; border-top: .2vh solid #26304f; }
   #statsv .stls td.h { color: #9aa6c4; font-size: 1.9vh; border-top: 0; } #statsv .stls td.n { text-align: left; width: 18%; } #statsv .stls td.t { color: #f5b800; font-weight: 900; }
   #statsv .stkv { margin-top: 1.4vh; font-size: 2.2vh; color: #c9d0e0; font-weight: 600; } #statsv .stkv b { color: #fff; }
@@ -2562,6 +2566,7 @@ var CONFIG = {
   kickoffAlertMin: 5,
   statsView: false,      // ?view=stats: the Matchup Stats screen (the side TVs): the game the matchup screen is on, in detail
   statsPanelSec: 15,     // seconds per Matchup Stats panel (?statsec=)
+  statsMaxGrow: 1.5,     // how much a short Matchup Stats panel may grow to fill the screen (?statsgrow=1 keeps them as drawn)
   statsPanel: '',        // ?statpanel=tape|form|context|team|box|scoring: stay on one panel
   records: true,         // a record broken or tied (league, national, conference, all-time; your teams' own records too), from ESPN's headlines: a RECORD BROKEN flash once, then the bottom bar's RECORD BOOK for the day (?records=0 off, ?rectest=<headline> to preview)
   recordSec: 14,
@@ -2786,6 +2791,7 @@ function readParams() {
     if (k === 'view' && v === 'stats') { CONFIG.view = 'matchup'; CONFIG.statsView = true; CONFIG.highlights = false; CONFIG.sound = false; }   // the Matchup Stats screen: the matchup screen's game, in numbers
     if (k === 'statsec' && +v >= 5) CONFIG.statsPanelSec = +v;
     if (k === 'statpanel') CONFIG.statsPanel = v;
+    if (k === 'statsgrow' && +v >= 1) CONFIG.statsMaxGrow = +v;
     if (k === 'team' && v) CONFIG.muTeam = v.toLowerCase();
     if (k === 'gotd') CONFIG.gotd = v !== '0';
     if (k === 'gotdpin' && v) CONFIG.gotdPin = v.toLowerCase();
@@ -5194,7 +5200,7 @@ function statsParse(d, lg) {
   if (!sp.length && d.plays) for (i = 0; i < d.plays.length; i++) if (d.plays[i].scoringPlay) sp.push(d.plays[i]);
   for (i = 0; i < sp.length; i++) {
     var p = sp[i], tm = p.team ? (s.teams[sideOf(p.team)] || {}).ab || p.team.abbreviation || '' : '';
-    s.scoring.push({ per: (p.period && p.period.number) || 0, clk: (p.clock && p.clock.displayValue) || '', ab: tm, text: String(p.text || '').replace(/\s+/g, ' ').trim(), a: p.awayScore, h: p.homeScore, kind: (p.scoringType && p.scoringType.abbreviation) || (p.type && p.type.abbreviation) || '' });
+    s.scoring.push({ per: (p.period && p.period.number) || 0, clk: (p.clock && p.clock.displayValue) || '', ab: tm, text: String(p.text || '').replace(/\s+/g, ' ').replace(/\s*\([^)]*\)\s*$/, '').replace(/(\d+) Yd Field Goal/i, '$1-yd FG').replace(/(\d+) Yd /g, '$1-yd ').trim(), a: p.awayScore, h: p.homeScore, kind: (p.scoringType && p.scoringType.abbreviation) || (p.type && p.type.abbreviation) || '' });
   }
   var wp = [], step;
   for (i = 0; i < (d.winprobability || []).length; i++) if (d.winprobability[i] && isFinite(+d.winprobability[i].homeWinPercentage)) wp.push(d.winprobability[i]);
@@ -5393,8 +5399,8 @@ function stMeetings(s) {                               // the last few times the
 /* ---- drawing ---- */
 function stTxt(c) {                                   // a team color light enough to read as text on the dark panels
   var m = String(c).replace('#', ''), L = lum(m);
-  if (L < 0 || L >= 0.42) return L < 0 ? '#c9d0e0' : '#' + m;
-  var f = (0.42 - L) / (1 - L), out = '#';
+  if (L < 0 || L >= 0.5) return L < 0 ? '#c9d0e0' : '#' + m;
+  var f = (0.5 - L) / (1 - L), out = '#';
   for (var i = 0; i < 3; i++) { var v = parseInt(m.substr(i * 2, 2), 16); v = Math.round(v + (255 - v) * f); out += (v < 16 ? '0' : '') + v.toString(16); }
   return out;
 }
@@ -5438,7 +5444,7 @@ function statsPanelHTML(kind, pg, s) {
       var t = s.teams[sd], F = stForm(s, sd), w = 0, l = 0, rows = '';
       for (var j = 0; j < F.length; j++) { if (F[j].res === 'W') w++; else if (F[j].res === 'L') l++;
         rows += '<div class="stchip"><span class="stwl ' + String(F[j].res).toLowerCase() + '">' + esc(F[j].res) + '</span>' + (F[j].home ? 'vs ' : 'at ') + esc(F[j].opp) + '<em>' + F[j].us + '–' + F[j].them + (F[j].ot ? ' OT' : '') + '</em></div>'; }
-      return '<div class="stpanel stform"><div class="stt">' + esc(String(wrapCollege(lg) ? (t.loc || t.name) : (t.nick || t.name)).toUpperCase()) + (F.length ? ' · ' + w + '–' + l + ' IN THE LAST ' + F.length : '') + '</div>' + (rows || '<div class="stchip">No games yet</div>') + '</div>';
+      return '<div class="stpanel stform"><div class="stt">' + esc(String(wrapCollege(lg) ? (t.loc || t.name) : (t.nick || t.name)).toUpperCase()) + (F.length ? ' · ' + w + '–' + l + ' LAST ' + F.length : '') + '</div>' + (rows || '<div class="stchip">No games yet</div>') + '</div>';
     };
     var Mt = stMeetings(s), mh = '';
     for (i = 0; i < Mt.length; i++) { var md = new Date(Mt[i].t); mh += '<div class="stchip"><span class="stmd">' + esc(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][md.getMonth()] + ' ' + md.getDate() + ', ' + md.getFullYear()) + '</span>' + esc(Mt[i].win || 'Tie') + ' ' + Mt[i].hi + '–' + Mt[i].lo + (Mt[i].ot ? ' (OT)' : '') + '<em>at ' + esc(Mt[i].at) + '</em></div>'; }
@@ -5469,7 +5475,7 @@ function statsPanelHTML(kind, pg, s) {
   if (kind === 'box') {
     var bx = function (sd) {
       var t = s.teams[sd], B = stBox(s, sd), rows = '';
-      for (var j = 0; j < B.length; j++) rows += '<tr><td class="c">' + esc(B[j][0]) + '</td><td class="n">' + esc(B[j][1]) + '</td><td class="s">' + esc(B[j][2]) + '</td></tr>';
+      for (var j = 0; j < B.length; j++) rows += '<tr><td class="c">' + esc(B[j][0]) + '</td><td class="n"><div class="stln"><b>' + esc(B[j][1]) + '</b><span>' + esc(B[j][2]) + '</span></div></td></tr>';
       return '<div class="stpanel stbox"><div class="stt">' + stLogo(t, 4.4) + ' ' + esc(String(wrapCollege(lg) ? (t.loc || t.name) : (t.nick || t.name)).toUpperCase()) + '</div><table>' + (rows || '<tr><td>Box score after the first stats come in</td></tr>') + '</table></div>';
     };
     return '<div class="stk">BOX SCORE · TOP PERFORMERS</div><div class="sttwo">' + bx('away') + bx('home') + '</div>';
@@ -5535,6 +5541,29 @@ function statsPi(list) {                            // which panel: on the clock
   for (var i = 0; i < list.length; i++) if (CONFIG.statsPanel && list[i][0] === CONFIG.statsPanel) return i;
   return Math.floor(new Date().getTime() / (CONFIG.statsPanelSec * 1000)) % list.length;
 }
+function statsFit() {                                // grow (or shrink) a panel to fill the screen below the header: short ones (a box score, a line score) get bigger type
+  var m = document.querySelector('#statsv .stmain'), f = m && m.firstChild;
+  if (!f || !/^stfit/.test(f.className)) return;
+  var W = m.clientWidth, H = m.clientHeight;
+  if (!W || !H) return;
+  var cut = function () { var n = 0, L = f.querySelectorAll('td, .sttx, .stir, .stkp, .stt, .stchip, .stk, .stln b, .stln span'); for (var j = 0; j < L.length; j++) if (L[j].scrollWidth > L[j].clientWidth) n++; return n; };
+  var tall = function (k) { f.style.width = (W / k) + 'px'; return f.offsetHeight * k <= H; };
+  var best = function (strict) {                        // the biggest size that fits, without cutting off more names than at normal size (strict: none)
+    var lo = 1, hi = CONFIG.statsMaxGrow, fits = tall, c0, i;
+    if (!tall(1)) { if (strict) return 0; lo = 0.55; hi = 1; }
+    else { c0 = strict ? 0 : cut(); if (strict && c0) return 0; fits = function (k) { return tall(k) && cut() <= c0; }; }
+    for (i = 0; i < 8; i++) { var mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+    return lo;
+  };
+  var k = best(false);
+  if (f.querySelector('.stbox')) {                     // a box score: one line a player (name, then the numbers) when that comes out bigger than two
+    f.className = 'stfit one';
+    var k1 = best(true);
+    if (k1 > k * 1.04) k = k1; else f.className = 'stfit';
+  }
+  tall(k);
+  f.style.webkitTransform = f.style.transform = 'scale(' + k.toFixed(3) + ')';
+}
 function statsRender() {
   var el = $('statsv');
   if (!el) { el = document.createElement('div'); el.id = 'statsv'; document.body.appendChild(el); }
@@ -5546,7 +5575,8 @@ function statsRender() {
   var body = '';
   if (!s) body = '<div class="stempty">' + (stv.busy || stv.gid !== g.id ? 'Loading the matchup…' : 'No detailed stats for this game') + '</div>';
   else { try { body = statsPanelHTML(list[pi][0], pg, s); } catch (e) { body = '<div class="stempty">Stats are on their way…</div>'; } }
-  el.innerHTML = statsHead(pg, s, ph) + '<div class="stbar"><span class="stpill">MATCHUP STATS</span><span class="stsegs">' + segs + '</span><span class="stfol">&#9679; FOLLOWING MATCHUP</span></div><div class="stmain">' + body + '</div>';
+  el.innerHTML = statsHead(pg, s, ph) + '<div class="stbar"><span class="stpill">MATCHUP STATS</span><span class="stsegs">' + segs + '</span><span class="stfol">&#9679; FOLLOWING MATCHUP</span></div><div class="stmain">' + (/^<div class="stempty"/.test(body) ? body : '<div class="stfit">' + body + '</div>') + '</div>';
+  statsFit();
 }
 function statsTick() {
   if (!CONFIG.statsView) return;
