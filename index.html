@@ -6615,9 +6615,9 @@ function loadPtDetails(cb) {
         det.recent = recentPlays(data);
         var cd = data.drives && data.drives.current;
         det.driveInfo = cd ? { start: (cd.start && cd.start.text) || '', plays: cd.offensivePlays !== undefined ? cd.offensivePlays : ((cd.plays || []).length || ''),
-                               yards: cd.yards, team: cd.team && (cd.team.abbreviation || cd.team.id) } : null;
+                               yards: cd.yards, team: cd.team && (cd.team.abbreviation || cd.team.id), tid: cd.team && cd.team.id ? String(cd.team.id) : '' } : null;
         var lpp = cd && cd.plays && cd.plays.length ? cd.plays[cd.plays.length - 1] : null;
-        det.lastSpots = lpp && lpp.start && lpp.end ? { id: lpp.id, s: lpp.start.yardsToEndzone, e: lpp.end.yardsToEndzone } : null;
+        det.lastSpots = lpp && lpp.start && lpp.end ? { id: lpp.id, s: lpp.start.yardsToEndzone, e: lpp.end.yardsToEndzone, tid: cd.team && cd.team.id ? String(cd.team.id) : '' } : null;
         var le = lpp && lpp.end;                                         // the down, distance and spot after the latest play: the field's backup
         det.sit = le && (le.downDistanceText || le.shortDownDistanceText) && le.possessionText && cd.team ?
           { downDistanceText: le.downDistanceText || '', shortDownDistanceText: le.shortDownDistanceText || '', possessionText: le.possessionText,
@@ -7423,9 +7423,10 @@ function ptHTML(g, kind, lg) {
       var yls = ''; for (var y = 10; y < 100; y += 10) yls += '<div class="yl" style="left:' + X(y) + '"></div>';
       if (CONFIG.field3d) {
         var ls = det.lastSpots, arc = null, lpS = s.lastPlay || {};
+        if (ls && ls.tid && String(ls.tid) !== String(s.possession)) ls = null;    // ESPN's drive is still the other team's (a missed field goal, a punt, a turnover): no new play to draw yet
         if (ls && ls.s !== undefined && ls.e !== undefined && (!lpS.id || String(ls.id) === String(lpS.id))) {      // the play's start / end spots
           arc = offAway ? [100 - ls.s, 100 - ls.e] : [ls.s, ls.e];
-        } else if (lpS.statYardage && !/punt|kick|penalty|no play|intercept|fumble|touchdown|field goal|extra point/i.test(String(lpS.text || '') + ' ' + ((lpS.type || {}).text || ''))) {
+        } else if (lpS.statYardage && (!lpS.team || !lpS.team.id || String(lpS.team.id) === String(s.possession)) && !/punt|kick|penalty|no play|intercept|fumble|touchdown|field goal|extra point/i.test(String(lpS.text || '') + ' ' + ((lpS.type || {}).text || ''))) {
           arc = [offAway ? fromLeft - +lpS.statYardage : fromLeft + +lpS.statYardage, fromLeft];   // same drive: back up by the gain
         }
         field = '<div class="field3' + (rzOk ? ' rz' : '') + '">' + fieldSVG({ awayC: homeColor(a, lg), homeC: hc, los: fromLeft, fd: toGo && !/goal/i.test(s.downDistanceText || '') ? fdL : null,
@@ -7440,6 +7441,7 @@ function ptHTML(g, kind, lg) {
     var who = abbrById[s.possession] || '';
     if (CONFIG.field3d && field) {
       var di = det.driveInfo || {}, offT = offAway ? a : h, ballOn = String(s.possessionText || '').replace(/^\s+|\s+$/g, '');
+      if (di.tid && String(di.tid) !== String(s.possession)) di = { start: ballOn, plays: 0 };   // the ball just changed hands: their drive starts here, not the other team's
       var dn = String(s.shortDownDistanceText || s.downDistanceText || '').replace(/ at .*$/i, '');
       var cell = function (v, l) { return '<span class="dc"><b>' + esc(v === undefined || v === null || v === '' ? '–' : String(v)) + '</b><i>' + l + '</i></span>'; };
       p2 = '<div class="drv">' + logoHTML(offT, lg) + '<div class="drt"><div class="ph">' + (rzOk ? 'RED ZONE · ' : '') + (offAway ? esc(offT.abbreviation) + ' DRIVE <span class="dir">&#9654;</span>' : '<span class="dir">&#9664;</span> ' + esc(offT.abbreviation) + ' DRIVE') + '</div>' +
@@ -7447,7 +7449,7 @@ function ptHTML(g, kind, lg) {
            (s.lastPlay && s.lastPlay.text ? '<div class="note lp"><b>LAST PLAY</b><span>' + esc(wasReversed(s.lastPlay.text) ? 'After review: ' + finalText(s.lastPlay.text) : s.lastPlay.text) + '</span></div>' : '') + qtable;
     } else
     p2 = '<div class="ph">ON THE FIELD' + (rzOk ? ' · RED ZONE' : '') + '</div><div class="dd">' + esc(s.downDistanceText || s.shortDownDistanceText) +
-         '<small>' + esc((who ? who + ' ball' : '') + (det.drive ? (who ? ' · ' : '') + 'Drive: ' + det.drive : '')) + '</small></div>' + field +
+         '<small>' + esc((who ? who + ' ball' : '') + (det.drive && (!det.driveInfo || !det.driveInfo.tid || det.driveInfo.tid === String(s.possession)) ? (who ? ' · ' : '') + 'Drive: ' + det.drive : '')) + '</small></div>' + field +
          (s.lastPlay && s.lastPlay.text ? '<div class="note lp"><b>LAST PLAY</b><span>' + esc(wasReversed(s.lastPlay.text) ? 'After review: ' + finalText(s.lastPlay.text) : s.lastPlay.text) + '</span></div>' : '') + qtable;
   } else {
     p2 = '<div class="ph">' + (fin ? 'FINAL' : 'GAME') + '</div><div class="dd">' + esc(fin ? (num(scoreOf(g, 'home')) === num(scoreOf(g, 'away')) ? 'Tie game' : (num(scoreOf(g, 'home')) > num(scoreOf(g, 'away')) ? h.abbreviation : a.abbreviation) + ' wins') : clockText(g, lg)) + '</div>' +
