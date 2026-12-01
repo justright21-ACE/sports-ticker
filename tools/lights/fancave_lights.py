@@ -23,7 +23,8 @@ What flashes:
     (NFL and Top 25 college football within 8 in the 4th, national-TV NBA within 5
     in the last 5 minutes, a Top 25 team or an NFL favorite losing in the 2nd half)
   - a record broken or tied (the ticker's record alerts): gold and white
-After a show each bulb goes back to exactly how it was. Updates itself from GitHub every 6 hours.
+After a show each bulb goes back to exactly how it was. Each game show also tells the ticker's screens
+which game it's for (a short note through ntfy.sh), so the TVs jump to that game. Updates itself from GitHub every 6 hours.
 """
 import asyncio
 import colorsys
@@ -57,6 +58,8 @@ DEFAULTS = {
     'quick_flashes': 4, 'td_flashes': 10, 'step_sec': 1.2,
     'brightness': 100,
     'timezone': 'America/Chicago',
+    'screen_follow': True,                # tell the ticker's TVs which game a show is for, so they put it on screen
+    'screen_channel': 'fancave-wire-lights-q7m2x9',   # the ntfy.sh channel the ticker listens on (the same name is in index.html)
 }
 # your teams' colors, already bulb-friendly (a bulb can't show navy or black: those become a bright version or white)
 COLORS = {
@@ -222,6 +225,19 @@ def get_json(url):
         return json.load(r)
 
 
+def tell_screens(cfg, info):
+    """The TVs: this show is for this game (a note on ntfy.sh that the ticker listens for). Never holds up the lights."""
+    if not info or not cfg.get('screen_follow') or not cfg.get('screen_channel'):
+        return
+    try:
+        req = urllib.request.Request('https://ntfy.sh/' + cfg['screen_channel'], data=json.dumps(info).encode(),
+                                     headers={'User-Agent': 'fancave-lights'}, method='POST')
+        urllib.request.urlopen(req, timeout=8).read()
+        log('screens told:', info.get('lg'), info.get('away'), '@', info.get('home'))
+    except Exception as e:
+        log('screens not told:', type(e).__name__, e)
+
+
 def local_time(iso, tzname):
     t = datetime.datetime.fromisoformat(str(iso).replace('Z', '+00:00'))
     try:
@@ -355,6 +371,7 @@ class Watcher:
         self.cfg, self.bulbs = cfg, bulbs
         self.seen, self.last, self.next_at, self.plays = {}, {}, {}, {}
         self.queue, self.seq = asyncio.PriorityQueue(), 0
+        self.games, self.tasks = {}, set()                            # game id: (away, home), for telling the screens
         CFG_TZ[0] = cfg['timezone']
 
     def mine(self, lg, ab):
@@ -404,6 +421,7 @@ class Watcher:
                     self.seen[str(ev.get('id'))] = {'a': sa, 'h': sh, 'fin': fin, 'state': state, 'per': per}
                 continue
             gid = str(ev.get('id'))
+            self.games[gid] = (str(a['team'].get('abbreviation') or ''), str(h['team'].get('abbreviation') or ''))
             if live:
                 live_any = True
             p = self.seen.get(gid)
@@ -479,8 +497,11 @@ class Watcher:
             return
         self.last[key] = now
         label = '%s %s %s' % (lg.upper(), team.get('abbreviation', ''), what)
+        gid = key.split(':')[0]
+        aw, hm = self.games.get(gid, ('', ''))
+        info = {'lg': lg, 'id': gid, 'away': aw, 'home': hm, 'team': team.get('abbreviation', ''), 'what': what, 'kind': kind}
         self.seq += 1
-        self.queue.put_nowait((prio, self.seq, now + float(self.cfg['delay_sec']), now, kind, team_colors(lg, team), cols2, label))
+        self.queue.put_nowait((prio, self.seq, now + float(self.cfg['delay_sec']), now, kind, team_colors(lg, team), cols2, label, info))
         log('score:' if prio == 0 else 'big game:', label)
 
     async def poll(self):
@@ -508,12 +529,15 @@ class Watcher:
 
     async def shows(self):
         while True:
-            prio, _, at, made, kind, cols, cols2, label = await self.queue.get()
+            prio, _, at, made, kind, cols, cols2, label, info = await self.queue.get()
             if prio > 0 and time.time() - made > 90:                  # a big-game show that waited too long behind others: skip it
                 log('skipped (too late):', label)
                 continue
             if at > time.time():
                 await asyncio.sleep(at - time.time())
+            tk = asyncio.create_task(asyncio.to_thread(tell_screens, self.cfg, info))   # the TVs jump to the game as the lights go
+            self.tasks.add(tk)
+            tk.add_done_callback(self.tasks.discard)
             try:
                 await self.bulbs.play(pattern(kind, cols, self.cfg, cols2), label)
             except Exception as e:
@@ -544,7 +568,7 @@ class Watcher:
                         seen[r[0]] = time.time()
                         if primed and time.time() - r[1] < 4 * 3600:
                             self.seq += 1
-                            self.queue.put_nowait((1, self.seq, time.time(), time.time(), 'record', ['ffb400', 'ffffff'], None, 'RECORD: ' + r[2]))
+                            self.queue.put_nowait((1, self.seq, time.time(), time.time(), 'record', ['ffb400', 'ffffff'], None, 'RECORD: ' + r[2], None))
                             log('record:', r[2])
                 cut = time.time() - 5 * 86400
                 seen = {k: v for k, v in seen.items() if v > cut}
