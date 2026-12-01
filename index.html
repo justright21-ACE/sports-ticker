@@ -2654,7 +2654,7 @@ var CONFIG = {
   soundQuiet: [23, 8],   // silent from 11pm to 8am (?quiet=23-8, ?quiet=0 for never quiet)
   injuries: true,        // injury stoppage: while the newest play says a player was hurt, an INJURY tag on the game's card and on its big screen, until the next snap (?injury=0 off)
   reviews: true,         // replay reviews: OVERTURNED (touchdown / turnover / catch / spot) or a failed coach's challenge, CALL STANDS (?reviews=0 off)
-  bigPenalties: true,    // a yellow FLAG banner for big penalties: 15+ yards, pass interference, personal fouls, or one that wipes out a TD / big gain (?flags=0 off)
+  bigPenalties: true,    // a yellow FLAG banner on the matchup screen for every penalty (accepted, declined or offsetting) (?flags=0 off)
   field3d: true,         // the angled field with goalposts, ball pin, last-play arc and a CURRENT DRIVE row (?field3d=0: the flat field)
   spotlight: true,       // the player's photo, name and number with TOUCHDOWN / INTERCEPTION / FUMBLE / BIG PLAY (?spotlight=0 off)
   celebrate: true,       // Bears / USC / Wisconsin win: full-screen celebration on their big screen (?celebrate=0 off)
@@ -9004,17 +9004,18 @@ function reviewHTML(rv, g, lg) {
   else sub += (sub ? ' · ' : '') + 'BOOTH REVIEW';
   return '<div class="rvw' + (rv.rev ? ' rv' : '') + '"><div class="mon">' + MONITOR + '</div><div class="rb"><b>' + big + '</b><i>' + esc(sub) + '</i></div></div>';
 }
-/* ---- big penalties: 15+ yards, pass interference, personal fouls, or one that wipes out a TD / big gain ---- */
+/* ---- penalties: every flag (accepted, declined or offsetting); a big one (15+ yards, pass interference, a personal foul,
+   or one that wipes out a TD / big gain) says so ---- */
 var penShown = {};
 function penaltyFromPlay(lp) {
   var tx = String(lp.text || '');
-  if (!/PENALTY on/i.test(tx) || /declined|offsetting/i.test(tx)) return null;
-  var m = tx.match(/PENALTY on ([A-Z][A-Z&]{1,4})-([^,]+?), ([^,]+?), (\d+) yards?/i);
+  if (!/PENALTY on/i.test(tx)) return null;
+  var m = tx.match(/PENALTY on ([A-Z][A-Z&]{1,4})(?:-([^,]+?))?, ([^,]+?), (?:(\d+) yards?|(declined|offsetting))/i);
   if (!m) return null;
-  var yd = +m[4], foul = m[3].replace(/\s+/g, ' '), wiped = /touchdown nullified|nullified/i.test(tx);
-  var big = yd >= 15 || /pass interference|roughing|unnecessary|face ?mask|unsportsmanlike|targeting|horse ?collar/i.test(foul) || wiped;
-  if (!big) return null;
-  return { id: lp.id || tx, abbr: m[1].toUpperCase(), who: m[2].replace(/^\s+|\s+$/g, ''), foul: foul, yd: yd, wiped: /touchdown nullified/i.test(tx) ? 'TOUCHDOWN WIPED OUT' : (wiped ? 'PLAY WIPED OUT' : '') };
+  var yd = m[4] ? +m[4] : 0, foul = m[3].replace(/\s+/g, ' '), how = m[5] ? m[5].toLowerCase() : (/offsetting/i.test(tx) ? 'offsetting' : ''), wiped = !how && /nullified/i.test(tx);
+  return { id: lp.id || tx, abbr: m[1].toUpperCase(), who: String(m[2] || '').replace(/^\s+|\s+$/g, ''), foul: foul, yd: yd, how: how,
+           big: !how && (yd >= 15 || /pass interference|roughing|unnecessary|face ?mask|unsportsmanlike|targeting|horse ?collar/i.test(foul) || wiped),
+           wiped: !how && /touchdown nullified/i.test(tx) ? 'TOUCHDOWN WIPED OUT' : (wiped ? 'PLAY WIPED OUT' : '') };
 }
 function penaltyOf(g) {
   var c = compOf(g), s = c && c.situation, lp = s && s.lastPlay, pz = lp && lp.text ? penaltyFromPlay(lp) : null;
@@ -9028,7 +9029,7 @@ var FLAG = '<svg viewBox="0 0 60 60"><path d="M30 6 Q44 4 54 10 Q46 26 52 40 Q40
 function penaltyHTML(pz, t, lg) {
   var nick = String((t && (t.short || nickname(t.name))) || pz.abbr).toUpperCase();
   return '<div class="flag"><div class="fl">' + FLAG + '</div><div class="fb2"><b>FLAG · ' + esc(pz.foul.toUpperCase()) + '</b><i>' +
-    esc(nick + ' · ' + String(pz.who).toUpperCase() + ' · ' + pz.yd + ' YARDS' + (pz.wiped ? ' · ' + pz.wiped : '')) + '</i></div></div>';
+    esc([nick, String(pz.who).toUpperCase(), pz.how ? pz.how.toUpperCase() : (pz.yd ? pz.yd + ' YARD' + (pz.yd === 1 ? '' : 'S') : ''), pz.wiped].join(' · ').replace(/( · )+/g, ' · ').replace(/^ · | · $/g, '')) + '</i></div></div>';
 }
 var sackShown = {};
 function sackOf(g) {
@@ -9672,8 +9673,9 @@ function ptAnimate(pg) {
     bp = null;
   }
   var pz = !to && CONFIG.bigPenalties && (pg.lg === 'nfl' || pg.lg === 'ncaaf') ? penaltyOf(g) : null;
+  if (pz && pz.how && (bp || sackOf(g))) pz = null;                     // a declined / offsetting flag doesn't cover up a big play or a sack
   if (pz && !prev) penShown[id] = pz.id;
-  if (prev && pz && penShown[id] !== pz.id) {                           // a big penalty since we last looked: the flag drops
+  if (prev && pz && penShown[id] !== pz.id) {                           // a penalty since we last looked: the flag drops
     penShown[id] = pz.id;
     var pt = g.teams.away.abbreviation === pz.abbr ? g.teams.away : (g.teams.home.abbreviation === pz.abbr ? g.teams.home : null);
     var pzHtml = penaltyHTML(pz, pt, pg.lg), wp = entering ? 1.0 : 0;
