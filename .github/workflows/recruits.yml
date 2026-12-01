@@ -1,0 +1,36 @@
+name: Recruiting tracker
+# Writes data/recruits.json for the ticker's RECRUITING screens (tools/recruits.py): every 30 minutes during the
+# December and February signing periods, every 6 hours otherwise. Needs the free CollegeFootballData.com key in
+# the repo secret CFBD_API_KEY (Settings > Secrets and variables > Actions); without it the job just says so.
+# Only commits when something changed; data files never make the TVs reload.
+on:
+  schedule:
+    - cron: '*/30 * 2-5 12 *'
+    - cron: '*/30 * 3-5 2 *'
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: recruits
+  cancel-in-progress: false
+jobs:
+  recruits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the classes
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+        run: python3 tools/recruits.py
+      - name: Save if changed
+        run: |
+          git add -N data/recruits.json data/recruits-state.json 2>/dev/null || true
+          if git diff --quiet -- data/recruits.json data/recruits-state.json; then echo "no change"; exit 0; fi
+          git config user.name "fancave-scores"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/recruits.json data/recruits-state.json
+          git commit -q -m "Recruiting update"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1
