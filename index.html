@@ -2320,6 +2320,55 @@
   .nomotion #recfx .kflash { display: none; }
   .narrow #recfx .rword { font-size: 9.5vw; } .narrow #recfx .rtx { max-width: 52vw; } .narrow #recfx .rph { width: 16vh; height: 16vh; } .narrow #recfx .rtx b { font-size: 4.6vh; line-height: 5.4vh; } .narrow #recfx .rtx i { font-size: 3vh; line-height: 3.8vh; }
 
+
+  /* =========== RECRUITING =========== */
+  #heading .rqyr { float: right; font-size: 2.2vh; font-weight: 900; letter-spacing: 0.25vw; color: #9aa6c4; } #heading .rqyr em { font-style: normal; color: #ff5a5a; }
+  .rqv { height: 68vh; position: relative; overflow: hidden; display: flex; padding: 0 1.2vw; color: #fff; }
+  .rqlogo { position: relative; display: inline-block; vertical-align: middle; flex: none; border-radius: 50%; background: rgba(255,255,255,0.08); }
+  .rqlogo img { position: absolute; left: 8%; top: 8%; width: 84%; height: 84%; object-fit: contain; } .rqlogo i { display: none; position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); -webkit-transform: translateY(-50%); text-align: center; font-style: normal; font-weight: 900; color: #fff; }
+  .rqlogo.none i { display: block; }
+  .rqcard { width: 27%; flex: none; margin-right: 1.4vw; border-radius: 1.4vh; border: 0.3vh solid #26304f; padding: 2.4vh 1.4vw; text-align: center; overflow: hidden; }
+  .rqk { font-size: 2vh; font-weight: 900; letter-spacing: 0.35vw; color: #f5b800; margin-top: 1.4vh; } .rqk2 { margin: 2.6vh 0 0.6vh; text-align: left; }
+  .rqbig { font-size: 11vh; font-weight: 900; line-height: 1; } .rqbig small { font-size: 5vh; color: #c9d0e0; vertical-align: top; line-height: 1.6; }
+  .rqstats { display: flex; margin-top: 1.6vh; } .rqstats > div { flex: 1; } .rqstats b { display: block; font-size: 3.6vh; font-weight: 900; } .rqstats span { font-size: 1.5vh; font-weight: 800; letter-spacing: 0.15vw; color: #c9d0e0; }
+  .rqsc { margin-top: 1.8vh; font-size: 2.4vh; font-weight: 700; color: #f5b800; } .rqsc span { margin: 0 0.6vw; } .rqsc b { color: #fff; font-size: 3vh; margin-right: 0.3vw; }
+  .rqlist { flex: 1; min-width: 0; display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; }
+  .rqlist.one { flex-wrap: nowrap; }
+  .rqcls .rqlist .rqr { width: 49%; margin-right: 1%; }
+  .rqr { display: flex; align-items: center; height: 5.9vh; border-bottom: 0.15vh solid rgba(255,255,255,0.08); -webkit-animation: rqIn 0.5s ease-out both; animation: rqIn 0.5s ease-out both; }
+  @-webkit-keyframes rqIn { from { opacity: 0; -webkit-transform: translateX(2vw); } to { opacity: 1; -webkit-transform: none; } }
+  @keyframes rqIn { from { opacity: 0; transform: translateX(2vw); } to { opacity: 1; transform: none; } }
+  .rqst { flex: none; font-size: 1.9vh; letter-spacing: -0.15vw; margin-right: 0.6vw; color: #3a4566; } .rqst i { font-style: normal; } .rqst i.on { color: #f5b800; }
+  .rqn { flex: 1; min-width: 0; } .rqn b { display: block; font-size: 2.7vh; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+  .rqn small { display: block; font-size: 1.7vh; color: #9aa6c4; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rqp { flex: none; width: 3.8vw; text-align: center; font-size: 1.8vh; font-weight: 900; letter-spacing: 0.1vw; background: #26304f; border-radius: 0.5vh; padding: 0.4vh 0; margin: 0 0.6vw; }
+  .rqh { flex: none; width: 5.6vw; font-size: 1.8vh; color: #9aa6c4; font-weight: 700; } .rqg { flex: none; width: 4.4vw; text-align: right; font-size: 2.6vh; font-weight: 900; color: #f5b800; } .rqg small { font-size: 1.5vh; color: #9aa6c4; margin-right: 0.2vw; }
+  .rqcls .rqmore { width: 49%; height: 5.9vh; box-sizing: border-box; } .narrow .rqcls .rqmore { width: 100%; }
+  .rqmore, .rqnone { font-size: 2.2vh; color: #9aa6c4; font-weight: 700; padding: 1.4vh 0.4vw; }
+  .rqmv { display: flex; align-items: center; text-align: left; padding: 0.9vh 0; border-top: 0.15vh solid rgba(255,255,255,0.1); }
+  .rqtag { flex: none; width: 6.2vw; text-align: center; font-size: 1.4vh; font-weight: 900; letter-spacing: 0.12vw; padding: 0.4vh 0; border-radius: 0.4vh; background: #3ddc84; color: #0b1020; margin-right: 0.8vw; }
+  .rqtag.flip { background: #ff8a3d; } .rqtag.decommit { background: #ff5a5a; color: #fff; }
+  .rqmn { flex: 1; min-width: 0; } .rqmn b { display: block; font-size: 2.1vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rqmn small { font-size: 1.5vh; color: #c9d0e0; font-weight: 700; }
+  .rqrd { flex: none; display: flex; align-items: center; margin-left: 0.6vw; } .rqar { font-size: 1.8vh; color: #9aa6c4; margin: 0 0.4vw; font-weight: 800; }
+  .rqago { flex: none; width: 4.4vw; text-align: right; font-size: 1.5vh; color: #9aa6c4; font-weight: 700; }
+  .rqcolh { display: flex; align-items: baseline; justify-content: space-between; font-size: 2.2vh; font-weight: 900; letter-spacing: 0.3vw; color: #f5b800; margin-bottom: 0.8vh; width: 100%; }
+  .rqcolh em { font-style: normal; font-size: 1.5vh; color: #5d6888; letter-spacing: 0.15vw; }
+  .rqrank { flex-direction: column; } .rqcols { display: flex; flex: 1; } .rqcols > div { flex: 1; min-width: 0; } .rqcols > div + div { margin-left: 2vw; }
+  .rqrk { display: flex; align-items: center; height: 4.55vh; border-bottom: 0.15vh solid rgba(255,255,255,0.08); padding: 0 0.6vw; -webkit-animation: rqIn 0.5s ease-out both; animation: rqIn 0.5s ease-out both; }
+  .rqrk.me, .rqr.me { background: rgba(245,184,0,0.16); box-shadow: inset 0.5vh 0 0 #f5b800; } .rqr.me { padding-left: 0.8vw; } .rqrk.out { margin-top: 0.6vh; border-top: 0.2vh dashed #5d6888; }
+  .rqnum { flex: none; width: 3.2vw; font-size: 2.8vh; font-weight: 900; color: #c9d0e0; } .rqrk .rqlogo { margin-right: 0.8vw; }
+  .rqtn { flex: 1; min-width: 0; font-size: 2.6vh; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rqcm { flex: none; width: 7.4vw; font-size: 2.3vh; font-weight: 800; text-align: right; } .rqcm small { font-size: 1.5vh; color: #9aa6c4; }
+  .rqsx { flex: none; width: 8vw; text-align: right; font-size: 1.6vh; color: #f5b800; font-weight: 700; } .rqsx b { color: #fff; font-size: 2.1vh; margin: 0 0.15vw 0 0.5vw; }
+  .rqpts { flex: none; width: 6vw; text-align: right; font-size: 2.6vh; font-weight: 900; color: #f5b800; }
+  .rqtopv .rqlist { flex: 1.45; margin-right: 1.6vw; } .rqtop { height: 4.6vh; } .rqtop .rqnum { width: 2.8vw; font-size: 2.4vh; } .rqtop .rqn b { font-size: 2.4vh; display: inline; } .rqtop .rqn small { display: inline; margin-left: 0.6vw; }
+  .rqto { flex: none; width: 13vw; display: flex; align-items: center; justify-content: flex-end; } .rqto em { font-style: normal; font-size: 2.1vh; font-weight: 800; margin-left: 0.5vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 8.5vw; } .rqto em.un { color: #5d6888; letter-spacing: 0.15vw; font-size: 1.7vh; }
+  .rqfeed { flex: 1; min-width: 0; background: #121a33; border: 0.25vh solid #26304f; border-radius: 1.2vh; padding: 1.6vh 1vw; overflow: hidden; }
+  .nomotion .rqr, .nomotion .rqrk { -webkit-animation: none; animation: none; }
+  .narrow .rqcard { width: 31%; } .narrow .rqcls .rqlist .rqr { width: 100%; } .narrow .rqh, .narrow #heading .rqyr { display: none; } .narrow .rqp { width: 6vw; } .narrow .rqg { width: 6vw; }
+  .narrow .rqsx { display: none; } .narrow .rqcm { width: 10vw; } .narrow .rqpts { width: 8vw; } .narrow .rqnum { width: 4.4vw; }
+  .narrow .rqcard .rqk2, .narrow .rqcard .rqmv { display: none; }
+  .narrow .rqtopv .rqfeed { display: none; } .narrow .rqtopv .rqlist { margin-right: 0; } .narrow .rqto { width: 22vw; } .narrow .rqto em { max-width: 15vw; } .narrow .rqtag { width: 9vw; } .narrow .rqago { width: 7vw; }
   /* =========== THE WIRE WRAP =========== */
   #heading .wrpill { display: inline-block; background: #f5b800; color: #0b1020; font-size: 2.4vh; line-height: 3.6vh; font-weight: 900; letter-spacing: 0.3vw; padding: 0 1vw; border-radius: 0.5vh; vertical-align: middle; }
   #heading .wrsegs { display: inline-block; vertical-align: middle; margin-left: 1.6vw; font-size: 1.9vh; line-height: 3.6vh; font-weight: 800; letter-spacing: 0.15vw; color: #5d6888; }
@@ -2605,6 +2654,9 @@ var CONFIG = {
   fighterPics: true,     // COMBAT cards: each fighter's photo and country flag (?fighterpics=0 off)
   muRedZone: '2027-02-15',  // matchup screen: red zone style whenever football is on (NFL + college), until this day (the day after the Super Bowl); a one-day switch in MU_ONCE still wins (?redzone=0 off)
   hockeyLast: true,      // matchup screen: while football is in season, any other game beats a hockey game (?hockeylast=0)
+  recruiting: true,      // RECRUITING tab (data/recruits.json, a GitHub job): signing periods + after the college season through Feb (?recruit=1 always, ?recruit=0 off)
+  recruitHoldSec: 18,    // seconds per recruiting screen
+  recruitRows: 11,       // commits per column on a class screen
   hs: true,              // Illinois high school (IHSA) playoff games: a screen and a crawl line (data/hs.json, kept up to date by a GitHub job) (?hs=0)
   hsFootball: false,     // ...football too (off since Nov 29: the season's over; basketball's state series still shows from late February) (?hsfb=1)
   cr7: true,             // Cristiano Ronaldo's chase to 1,000 career goals: a screen, a crawl line, a jump to it when he scores (?cr7=0)
@@ -2870,6 +2922,7 @@ function readParams() {
     if (k === 'trophies') CONFIG.trophyCase = v !== '0';
     if (k === 'cfpodds') CONFIG.cfpOdds = v !== '0';
     if (k === 'hs') CONFIG.hs = v !== '0';
+    if (k === 'recruit') CONFIG.recruiting = v === '0' ? false : 'force';
     if (k === 'idlehide') CONFIG.idleHideHours = +v || 0;
     if (k === 'wrap') { CONFIG.wrapPreview = v === '0' ? '' : (v || '1'); if (v === '0') CONFIG.wrapLive = false; }
     if (k === 'hsfb') CONFIG.hsFootball = v === '1';
@@ -4820,6 +4873,7 @@ function buildPages() {
   pages = pages.concat(cr7Pages());
   pages = pages.concat(smallPages());
   pages = pages.concat(hsPages());
+  pages = pages.concat(rqPages());
   for (var q = 0; q < pages.length; q++) if (!pages[q].key) pages[q].key = pages[q].lg + ':' + pages[q].num;
   // featured games (NFL primetime, World Series): during the game they come back after every other
   // screen; otherwise once per loop
@@ -6105,6 +6159,7 @@ function renderTabs(activeLg) {
   if (cr7On() || chaseOn(MESSI)) rot.push({ k: 'cr7', h: '<span data-k="cr7" class="tab' + (activeLg === 'cr7' || activeLg === 'messi' || activeLg === 'race' ? ' on' : '') + '">' +
     ((cr7.live && cr7On()) || (messi.live && chaseOn(MESSI)) ? '<i></i>' : '') + esc(GOAT_NAME) + '</span>' });   // Ronaldo, the race and Messi: one tab
   if (smallPages().length) rot.push({ k: 'sm', h: '<span data-k="sm" class="tab' + (activeLg === 'sm' ? ' on' : '') + '">' + (smallLiveNow() ? '<i></i>' : '') + 'FCS \u00b7 D-II</span>' });
+  if (rqOn()) rot.push({ k: 'rq', h: '<span data-k="rq" class="tab' + (activeLg === 'rq' ? ' on' : '') + '">' + (rqSigning() ? '<i></i>' : '') + 'RECRUITING</span>' });
   if (hsShown().length) rot.push({ k: 'hs', h: '<span data-k="hs" class="tab' + (activeLg === 'hs' ? ' on' : '') + '">' + (hsLiveNow() ? '<i></i>' : '') + 'IHSA</span>' });
   var seq = CONFIG.tabQueue ? tabSequence() : [], placed = {}, out = [];
   for (var q = 0; q < seq.length; q++) for (var r = 0; r < rot.length; r++) if (rot[r].k === seq[q] && !placed[r]) { placed[r] = 1; out.push(rot[r]); }
@@ -11719,6 +11774,125 @@ function hsCrawlSeg() {
   }
   return { label: 'IHSA ' + (L[0].g.sport === 'bkb' ? 'BASKETBALL' : 'FOOTBALL'), lg: 'hs', html: h };
 }
+/* =================== RECRUITING TRACKER ===================
+   data/recruits.json is written by a GitHub job (tools/recruits.py, .github/workflows/recruits.yml) from
+   CollegeFootballData.com (the 247Sports Composite): every 30 minutes in the signing periods, every 6 hours otherwise.
+   Its own tab, RECRUITING, with four screens: USC's class, Wisconsin's class (every commit, stars, the class rank),
+   the national class rankings (top 25, your teams in gold), and the top recruits with the latest moves
+   (new commits, flips, decommitments as the job sees them). On during the signing periods (Dec 1-8, Feb 1-8) and
+   once the college football season is over, through February. ?recruit=1 always, ?recruit=0 never. */
+var rq = { at: 0, d: null };
+var RQ_MINE = ['USC', 'Wisconsin'];
+function rqSigning() { var d = new Date(), m = d.getMonth(), day = d.getDate(); return (m === 11 || m === 1) && day <= 8; }
+function rqOn() {
+  if (CONFIG.recruiting === false || !rq.d || !rq.d.mine || CONFIG.view === 'matchup') return false;
+  if (CONFIG.recruiting === 'force') return true;
+  var m = new Date().getMonth();
+  return rqSigning() || ((m === 0 || m === 1) && seasonOver('ncaaf'));
+}
+function loadRecruits(cb) {
+  var now = new Date().getTime();
+  if (DEMO || CONFIG.recruiting === false || now - rq.at < (rqSigning() ? 5 : 30) * 60000) return cb();
+  rq.at = now;
+  try {
+    var x = new XMLHttpRequest();
+    x.open('GET', 'data/recruits.json?t=' + now, true);
+    try { x.timeout = 20000; } catch (t) {}
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4) return;
+      try { if (x.status >= 200 && x.status < 300) { var d = JSON.parse(x.responseText); if (d && d.mine) rq.d = d; } } catch (e) {}
+      cb();
+    };
+    x.send();
+  } catch (e) { cb(); }
+}
+function rqPages() {
+  if (!rqOn()) return [];
+  var P = [], h = CONFIG.recruitHoldSec;
+  for (var i = 0; i < RQ_MINE.length; i++) if (rq.d.mine[RQ_MINE[i]]) P.push({ lg: 'rq', rq: 'class', team: RQ_MINE[i], hold: h, num: 'rq' + i, of: 1, games: [], key: 'rq:class:' + RQ_MINE[i] });
+  if (rq.d.table && rq.d.table.length) P.push({ lg: 'rq', rq: 'rank', hold: h, num: 'rqr', of: 1, games: [], key: 'rq:rank' });
+  if (rq.d.top && rq.d.top.length) P.push({ lg: 'rq', rq: 'top', hold: h + 4, num: 'rqt', of: 1, games: [], key: 'rq:top' });
+  return P;
+}
+function rqLogo(t, sz) {                              // a team's logo (or its letters in a circle)
+  var href = t && (t.logo || (t.tid ? 'https://a.espncdn.com/i/teamlogos/ncaa/500/' + t.tid + '.png' : ''));
+  return '<span class="rqlogo" style="width:' + sz + 'vh;height:' + sz + 'vh">' + (href ? '<img src="' + esc(smallLogo(href)) + '" alt="" onerror="this.style.display=\'none\';this.parentNode.className+=\' none\'">' : '') +
+         '<i style="font-size:' + (sz / 3) + 'vh">' + esc((t && (t.ab || t.team)) || '') + '</i></span>';
+}
+function rqCol(t) { var c = String((t && t.color) || '').replace('#', ''); if (lum(c) < 0.12 && t.alt && lum(t.alt) > lum(c)) c = String(t.alt).replace('#', ''); return lum(c) < 0 ? '#5d6888' : '#' + c; }
+function rqStars(n) { var h = ''; for (var i = 0; i < 5; i++) h += '<i' + (i < n ? ' class="on"' : '') + '>★</i>'; return '<span class="rqst">' + h + '</span>'; }
+function rqHt(p) { if (!p.ht) return ''; var i = Math.round(+p.ht); return Math.floor(i / 12) + '-' + (i % 12) + (p.wt ? ', ' + Math.round(+p.wt) : ''); }
+function rqAgo(t) {
+  var s = (new Date().getTime() - parseDate(t).getTime()) / 1000;
+  if (isNaN(s)) return '';
+  if (s < 3600) return Math.max(1, Math.round(s / 60)) + 'm ago';
+  if (s < 86400) return Math.round(s / 3600) + 'h ago';
+  return Math.round(s / 86400) + 'd ago';
+}
+function rqTeamName(n) { return n === 'USC' ? 'USC' : String(n || ''); }
+function rqHeading(pg) {
+  var y = rq.d.year, segs = '', P = state.pages, L = [];
+  for (var i = 0; i < P.length; i++) if (P[i].rq) L.push(P[i]);
+  for (var j = 0; j < L.length; j++) { var nm = L[j].rq === 'class' ? rqTeamName(L[j].team).toUpperCase() : (L[j].rq === 'rank' ? 'CLASS RANKINGS' : 'TOP RECRUITS'); segs += L[j].key === pg.key ? '<b>' + esc(nm) + '</b>' : '<span>' + esc(nm) + '</span>'; }
+  return '<span class="wrpill rqpill">RECRUITING</span><span class="wrsegs">' + segs + '</span>' +
+         '<span class="rqyr">CLASS OF ' + esc(String(y)) + (rqSigning() ? ' · <em>SIGNING PERIOD</em>' : '') + '</span>';
+}
+function rqMoves(team) {
+  var F = rq.d.feed || [], out = [];
+  for (var i = 0; i < F.length && out.length < (team ? 3 : 8); i++) if (!team || F[i].to === team || F[i].from === team) out.push(F[i]);
+  return out;
+}
+function rqMoveHTML(ev, team) {
+  var tag = ev.kind === 'flip' ? 'FLIP' : (ev.kind === 'decommit' ? 'DECOMMIT' : 'COMMIT'), lg = function (nm, logo, ab) { return nm ? rqLogo({ logo: logo, ab: ab || nm }, 3.6) : ''; };
+  var road = ev.kind === 'flip' ? lg(ev.from, ev.fromLogo, ev.fromAb) + '<span class="rqar">→</span>' + lg(ev.to, ev.toLogo, ev.toAb) : (ev.kind === 'decommit' ? '<span class="rqar">from</span>' + lg(ev.from, ev.fromLogo, ev.fromAb) : '<span class="rqar">→</span>' + lg(ev.to, ev.toLogo, ev.toAb));
+  return '<div class="rqmv"><span class="rqtag ' + ev.kind + '">' + tag + '</span><span class="rqmn"><b>' + esc(ev.name) + '</b><small>' + (ev.stars ? ev.stars + '★ ' : '') + esc(ev.pos || '') + (ev.rank ? ' · No. ' + ev.rank : '') + '</small></span>' +
+         '<span class="rqrd">' + road + '</span><span class="rqago">' + esc(rqAgo(ev.t)) + '</span></div>';
+}
+function rqHTML(pg) {
+  var d = rq.d, h = '', i;
+  if (pg.rq === 'class') {
+    var t = d.mine[pg.team], C = t.commits || [], col = rqCol(t), max = CONFIG.recruitRows * (/\bnarrow\b/.test(document.body.className) ? 1 : 2), rows = '';
+    var shown = C.length > max ? max - 1 : max;           // room for the "+ N more" line in the last spot
+    for (i = 0; i < C.length && i < shown; i++) {
+      var p = C[i];
+      rows += '<div class="rqr" style="animation-delay:' + (0.04 * i).toFixed(2) + 's">' + rqStars(p.stars) + '<span class="rqn"><b>' + esc(p.name) + '</b><small>' + esc([rqHt(p), p.town].filter(function (x) { return x; }).join(' · ')) + '</small></span>' +
+              '<span class="rqp">' + esc(p.pos) + '</span><span class="rqg">' + (p.rank ? '<small>No.</small>' + p.rank : (p.rating ? p.rating.toFixed(4) : '')) + '</span></div>';
+    }
+    if (C.length > max) rows += '<div class="rqmore">+ ' + (C.length - shown) + ' more</div>';
+    var mv = rqMoves(pg.team), mh = '';
+    for (i = 0; i < mv.length; i++) mh += rqMoveHTML(mv[i], pg.team);
+    h = '<div class="rqv rqcls"><div class="rqcard" style="background:linear-gradient(160deg,' + col + ' 0%,' + col + '55 38%,#121a33 75%)">' + rqLogo(t, 15) +
+        '<div class="rqk">NATIONAL RANK</div><div class="rqbig">' + (t.rank ? '<small>#</small>' + t.rank : '–') + '</div>' +
+        '<div class="rqstats"><div><b>' + t.n + '</b><span>COMMITS</span></div><div><b>' + (t.points ? Math.round(t.points * 10) / 10 : '–') + '</b><span>POINTS</span></div><div><b>' + (t.avg ? t.avg.toFixed(4) : '–') + '</b><span>AVG RATING</span></div></div>' +
+        '<div class="rqsc"><span><b>' + t.five + '</b> 5★</span><span><b>' + t.four + '</b> 4★</span><span><b>' + t.three + '</b> 3★</span></div>' +
+        (mh ? '<div class="rqk rqk2">LATEST</div>' + mh : '') + '</div>' +
+        '<div class="rqlist">' + (rows || '<div class="rqnone">No commits yet</div>') + '</div></div>';
+    return h;
+  }
+  if (pg.rq === 'rank') {
+    var T = d.table, half = Math.ceil(Math.min(T.length, 26) / 2), cols = ['', ''], mineRk = {};
+    for (i = 0; i < T.length; i++) {
+      var r = T[i], me = inList(RQ_MINE, r.team), c = i < half ? 0 : 1;
+      if (i >= 25 && !me) continue;
+      cols[c] += '<div class="rqrk' + (me ? ' me' : '') + (i >= 25 ? ' out' : '') + '" style="animation-delay:' + (0.04 * i).toFixed(2) + 's"><span class="rqnum">' + (r.rank || '–') + '</span>' + rqLogo(r, 4.6) +
+                 '<span class="rqtn">' + esc(rqTeamName(r.team)) + '</span><span class="rqcm">' + r.n + '<small> commits</small></span><span class="rqsx">' + (r.five ? '<b>' + r.five + '</b>5★ ' : '') + (r.four ? '<b>' + r.four + '</b>4★' : '') + '</span>' +
+                 '<span class="rqpts">' + (r.points ? (Math.round(r.points * 10) / 10).toFixed(1) : '–') + '</span></div>';
+    }
+    return '<div class="rqv rqrank"><div class="rqcolh"><span>NATIONAL CLASS RANKINGS</span><em>247SPORTS COMPOSITE · POINTS</em></div><div class="rqcols"><div>' + cols[0] + '</div><div>' + cols[1] + '</div></div></div>';
+  }
+  if (pg.rq === 'top') {
+    var R = d.top.slice(0, CONFIG.recruitRows + 3), L = d.logos || {}, rl = '', fm = rqMoves(), fh = '';
+    for (i = 0; i < R.length; i++) {
+      var q = R[i], tm = q.team ? (L[q.team] || {}) : null;
+      rl += '<div class="rqr rqtop' + (inList(RQ_MINE, q.team) ? ' me' : '') + '" style="animation-delay:' + (0.04 * i).toFixed(2) + 's"><span class="rqnum">' + q.rank + '</span>' + rqStars(q.stars) + '<span class="rqn"><b>' + esc(q.name) + '</b><small>' + esc(q.pos + (q.town ? ' · ' + q.town : '')) + '</small></span>' +
+            '<span class="rqto">' + (tm ? rqLogo({ logo: tm.logo, ab: tm.ab || q.team }, 4) + '<em>' + esc(rqTeamName(q.team)) + '</em>' : '<em class="un">UNDECIDED</em>') + '</span></div>';
+    }
+    for (i = 0; i < fm.length; i++) fh += rqMoveHTML(fm[i]);
+    return '<div class="rqv rqtopv"><div class="rqlist one"><div class="rqcolh"><span>TOP RECRUITS</span><em>NATIONAL RANK · COMMITTED TO</em></div>' + rl + '</div>' +
+           '<div class="rqfeed"><div class="rqcolh"><span>LATEST MOVES</span></div>' + (fh || '<div class="rqnone">Commits, flips and decommitments show up here as they happen</div>') + '</div></div>';
+  }
+  return '';
+}
 /* =================== FCS AND DIVISION II PLAYOFFS ===================
    ESPN's FCS (groups=81) and Division II (groups=57) scoreboards, playoff games only (the note says "FCS
    Championship - ..." / "Division II Championship - ..."). Shown only while there are playoff games: the last
@@ -12862,6 +13036,12 @@ function renderPage() {
     $('cards').innerHTML = sh;
     return;
   }
+  if (pg.rq) {                                        // RECRUITING
+    renderTabs('rq');
+    $('heading').innerHTML = rqHeading(pg);
+    try { $('cards').innerHTML = rqHTML(pg); } catch (err) { $('cards').innerHTML = ''; }
+    return;
+  }
   if (pg.hs) {
     renderTabs('hs');
     $('heading').innerHTML = hsHeading();
@@ -13510,7 +13690,7 @@ function refreshAll() {
     // the extras in three waves, everything in a wave at once: the second needs the first (rankings, the season calendar,
     // the close-game lists, the missing odds), injuries need the game details
     runAll([loadTeams, loadNews, loadBreaking, loadNflPower, loadCfpOdds, loadPerf, loadH2h, loadGolf, loadEplTable, loadFighters, loadMajorCfb, loadMajorCbb,
-            loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadSmall, loadWweCards, loadRecords, loadWrap], function () {
+            loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadRecruits, loadSmall, loadWweCards, loadRecords, loadWrap], function () {
     runAll([loadChampBackfill, loadCrawlFull, loadPtDetails, loadStandings, loadCfpConf], function () {
     loadInjuries(function () {
       soundCheck(); panelPhotoCheck();            // upset / close-game score / Bears TD / your team won; new highlight photo
