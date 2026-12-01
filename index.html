@@ -2569,6 +2569,10 @@ var CONFIG = {
   wweCardSec: 25,
   kickoffAlert: true,    // a big-screen game about to start: the ticker goes to it kickoffAlertMin minutes out, the start time turns into a flashing countdown, the last 10 seconds count down big, and KICKOFF / TIP-OFF / PUCK DROP / FIRST PITCH bursts on at the start time (?kickoff=0 off)
   kickoffAlertMin: 5,
+  lightsFollow: true,    // the FanCave lights put on a show for a game: the screens put that game up (?lightsfollow=0 off)
+  lightsChannel: 'fancave-wire-lights-q7m2x9',   // the ntfy.sh channel the lights program posts to (same name in tools/lights)
+  lightsHoldSec: 60,     // the matchup screen stays on that game this long
+  lightsMainSec: 40,     // the main screen stays on it this long
   statsView: false,      // ?view=stats: the Matchup Stats screen (the side TVs): the game the matchup screen is on, in detail
   statsPanelSec: 15,     // seconds per Matchup Stats panel (?statsec=)
   statsMaxGrow: 1.5,     // how much a short Matchup Stats panel may grow to fill the screen (?statsgrow=1 keeps them as drawn)
@@ -2796,6 +2800,7 @@ function readParams() {
     if (k === 'view' && v === 'stats') { CONFIG.view = 'matchup'; CONFIG.statsView = true; CONFIG.highlights = false; CONFIG.sound = false; }   // the Matchup Stats screen: the matchup screen's game, in numbers
     if (k === 'statsec' && +v >= 5) CONFIG.statsPanelSec = +v;
     if (k === 'statpanel') CONFIG.statsPanel = v;
+    if (k === 'lightsfollow') CONFIG.lightsFollow = v !== '0';
     if (k === 'statsgrow' && +v >= 1) CONFIG.statsMaxGrow = +v;
     if (k === 'team' && v) CONFIG.muTeam = v.toLowerCase();
     if (k === 'gotd') CONFIG.gotd = v !== '0';
@@ -5598,6 +5603,66 @@ function statsTick() {
   var key = g ? [g.id, pi, stv.ver, ph, g.detail, g.scores && g.scores.total ? g.scores.total.away + '-' + g.scores.total.home : ''].join('|') : 'none';
   if (key !== stv.key) { stv.key = key; try { statsRender(); } catch (e) {} }
 }
+/* ---- the lights: when the FanCave lights put on a show for a game, the screens put that game up ----
+   The lights program (tools/lights) posts a short note to an ntfy.sh channel as each game show starts:
+   {lg, id (ESPN's game id), away, home, team, what}. Every screen listens. The main screen jumps to the game's big
+   screen (or the page with its card) for CONFIG.lightsMainSec; the matchup screen (and the stats screen that
+   follows it) switches to that game for CONFIG.lightsHoldSec. Only games the ticker has on its own list count,
+   and a game in crunch time keeps the screen. */
+var lights = { pin: null, seen: {}, es: null, last: null, timer: 0 };
+function lightsGame(m) {
+  var L = (state.data[m.lg] && state.data[m.lg].games) || [], i, out = [];
+  for (i = 0; i < L.length; i++) out.push({ g: L[i], lg: m.lg });
+  if (CONFIG.view === 'matchup') { var A = muAll(); for (i = 0; i < A.length; i++) if (A[i].lg === m.lg) out.push(A[i]); }
+  for (i = 0; i < out.length; i++) if (m.id && (String(out[i].g.eid || '') === String(m.id) || String(out[i].g.id) === String(m.id))) return out[i];
+  for (i = 0; i < out.length; i++) if (m.away && m.home && out[i].g.teams.away.abbreviation === m.away && out[i].g.teams.home.abbreviation === m.home) return out[i];
+  return null;
+}
+function lightsPinned() {                         // the matchup screen's game while the lights' pick holds
+  if (!lights.pin || new Date().getTime() > lights.pin.until) { lights.pin = null; return null; }
+  var x = lightsGame(lights.pin.m);
+  return x && !isFinal(x.g) || (x && new Date().getTime() - lights.pin.at < 30000) ? x : null;
+}
+function lightsBusy(g) { return hl.playing || tdr.on || koBusy() || (crunchLock.id && crunchLock.id !== g.id); }
+function lightsMsg(m) {
+  if (!m || !m.lg) return;
+  lights.last = { m: m, at: new Date().getTime() };
+  var x = lightsGame(m);
+  if (!x || lightsBusy(x.g)) return;
+  if (CONFIG.view === 'matchup') {
+    if (CONFIG.muTeam) return;                                         // a screen pinned to one team (?team=) stays on it
+    var cur = state.pages[state.pageIndex], now = new Date().getTime();
+    lights.pin = { m: m, at: now, until: now + CONFIG.lightsHoldSec * 1000 };
+    if (!cur || !cur.game || cur.game.id !== x.g.id) { buildPages(); state.pageIndex = 0; renderPage(); scheduleRotate(); }
+    clearTimeout(lights.timer);
+    lights.timer = setTimeout(function () { lights.pin = null; buildPages(); renderPage(); scheduleRotate(); }, CONFIG.lightsHoldSec * 1000 + 500);
+    return;
+  }
+  var at = -1, i, P = state.pages;
+  for (i = 0; i < P.length && at < 0; i++) if (P[i].pt && P[i].game && P[i].game.id === x.g.id) at = i;           // its big screen
+  for (i = 0; i < P.length && at < 0; i++) if (!P[i].pt && !P[i].lines && P[i].games) for (var j = 0; j < P[i].games.length; j++) if (P[i].games[j] && P[i].games[j].id === x.g.id) { at = i; break; }   // else its card
+  if (at < 0) return;
+  if (at !== state.pageIndex) { ptLastKey = ''; state.pageIndex = at; renderPage(); }
+  state.holdOnce = CONFIG.lightsMainSec; scheduleRotate();
+}
+function lightsListen() {
+  if (!CONFIG.lightsFollow || !CONFIG.lightsChannel || OUTER || DEMO || !window.EventSource) return;
+  try {
+    lights.es = new EventSource('https://ntfy.sh/' + encodeURIComponent(CONFIG.lightsChannel) + '/sse');
+    lights.es.onmessage = function (e) {
+      try {
+        var d = JSON.parse(e.data);
+        if (!d || d.event !== 'message' || lights.seen[d.id]) return;
+        lights.seen[d.id] = 1;
+        if (d.time && Math.abs(new Date().getTime() / 1000 - d.time) > 300) return;   // an old note (a reconnect)
+        lightsMsg(JSON.parse(d.message));
+      } catch (x) {}
+    };
+    lights.es.onerror = function () {                // the browser retries a dropped line by itself; one it gave up on: start over in a minute
+      if (lights.es && lights.es.readyState === 2) { try { lights.es.close(); } catch (x) {} lights.es = null; setTimeout(lightsListen, 60000); }
+    };
+  } catch (e) {}
+}
 function statsStart() { if (CONFIG.statsView) { statsTick(); setInterval(function () { try { statsTick(); } catch (e) {} }, 1000); } }
 
 /* the matchup screen's games switch on the clock (every slot from the top of the hour), so a stats TV across the
@@ -5608,6 +5673,8 @@ function muClockIdx() { return state.pages.length > 1 ? Math.floor(new Date().ge
 function muPages() {
   var now = new Date().getTime(), i;
   if (new Date().getDay() === 6) muFetch();                           // Saturday: the whole college slate, for the ABC night game
+  var lpx = lightsPinned();
+  if (lpx) return [muPage(lpx, 60)];                                   // the lights just went off for this game
   var once = muOnce();
   if (!once && muRzSeason() && muFootballLive()) once = { use: 'redzone', lgs: ['nfl', 'ncaaf'], auto: true };   // the season default (football on)
   if (once && once.use === 'close' && !CONFIG.muTeam) {                // a one-night switch: every close college game, in turn (none close: the best game on)
@@ -14148,6 +14215,7 @@ snapLoad();                                                     // the last scor
 refreshAll();
 scheduleRotate();
 statsStart();
+lightsListen();
 setInterval(antiBurn, 10 * 60000);
 setInterval(staleCheck, 15000);
 if (CONFIG.tdTest) setTimeout(function () {                      // ?tdtest=CHI (or ncaaf:USC): show the touchdown run once
