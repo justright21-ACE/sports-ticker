@@ -223,43 +223,11 @@
   @-webkit-keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.25; } 100% { opacity: 1; } }
   @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.25; } 100% { opacity: 1; } }
 
-  #hl { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 70; display: none; background: #000; }
-  #hl.loading { opacity: 0; }
-  #hl { -webkit-transition: opacity 0.4s; transition: opacity 0.4s; }
-  #hl video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #000; }
-  #hl .hlbar { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.4vh 2vw; background: rgba(8,12,24,0.85);
-               border-top: 0.3vh solid #f5b800; color: #f2f4f8; font-size: 2.6vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #hl .hlbar b { color: #f5b800; letter-spacing: 0.15vw; margin-right: 1vw; }
-  #hl .hlbar span { font-weight: 700; margin-right: 1vw; }
-  #hl .hlbar i { font-style: normal; color: #c9d1e3; }
-  #hlstat { position: fixed; right: 1vw; top: 12vh; z-index: 80; max-width: 46vw; padding: 0.8vh 1vw; border-radius: 0.6vh;
-            background: rgba(10,16,30,0.92); border: 0.15vh solid #f5b800; color: #f2f4f8; font-size: 1.9vh; line-height: 2.6vh; }
-  #hlstat b { color: #f5b800; margin-right: 0.5vw; }
   .ptv .pph { position: relative; margin: 0.6vh 0 1.2vh; border-radius: 0.8vh; overflow: hidden; border: 0.2vh solid rgba(245,184,0,0.7); background: #000; }
   .ptv .pph .ppimg { width: 100%; height: 24vh; background-size: cover; background-position: center; }
   .narrow .ptv .pph .ppimg { height: 20vh; }
   .ptv .pph .pptxt { position: absolute; left: 0; right: 0; bottom: 0; padding: 3vh 1vw 1vh; font-size: 2.3vh; line-height: 2.8vh; font-weight: 700; color: #fff;
              background: -webkit-linear-gradient(top, rgba(0,0,0,0), rgba(0,0,0,0.85) 45%); background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.85) 45%); }
-  #hlcard { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: none; background: #0a1020; overflow: hidden; }
-  #hlcard .hcimg { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; background-position: center; }
-  #hlcard .hcshade { position: absolute; left: 0; right: 0; bottom: 0; height: 60%;
-             background: -webkit-linear-gradient(top, rgba(5,8,16,0), rgba(5,8,16,0.92) 55%); background: linear-gradient(to bottom, rgba(5,8,16,0), rgba(5,8,16,0.92) 55%); }
-  #hlcard .hcbody { position: absolute; left: 4vw; right: 4vw; bottom: 5vh; color: #f2f4f8; }
-  #hlcard .hclbl { display: inline-block; background: #f5b800; color: #0a1020; font-weight: 800; letter-spacing: 0.3vw; font-size: 2.6vh; padding: 0.6vh 1.2vw; border-radius: 0.5vh; }
-  #hlcard .hcttl { font-size: 6vh; line-height: 7vh; font-weight: 800; margin: 1.6vh 0 2.2vh; text-shadow: 0 0.3vh 1vh rgba(0,0,0,0.7); }
-  #hlcard .hcsc { white-space: nowrap; font-size: 4vh; }
-  #hlcard .hct { display: inline-block; vertical-align: middle; }
-  #hlcard .hct img { height: 6vh; width: 6vh; vertical-align: middle; margin-right: 1vw; }
-  #hlcard .hct b { vertical-align: middle; margin-right: 1.2vw; } #hlcard .hct span { vertical-align: middle; font-weight: 800; color: #fff; }
-  #hlcard .hcsc i { display: inline-block; vertical-align: middle; font-style: normal; color: #f5b800; font-size: 2.8vh; letter-spacing: 0.2vw; margin: 0 2.4vw; }
-  #hltap { position: fixed; left: 1vw; bottom: 14vh; z-index: 60; display: none; padding: 0.6vh 1vw; border-radius: 0.6vh;
-           background: rgba(10,16,30,0.88); border: 0.15vh solid rgba(245,184,0,0.6); color: #c9d1e3; font-size: 1.8vh; }
-  #hltap b { color: #f5b800; margin-right: 0.5vw; letter-spacing: 0.1vw; }
-  #hl video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
-  #hl video::-webkit-media-controls { display: none !important; }
-  #sndnote { position: fixed; left: 1vw; bottom: 9vh; z-index: 60; display: none; padding: 0.6vh 1vw; border-radius: 0.6vh;
-             background: rgba(10,16,30,0.85); border: 0.15vh solid rgba(245,184,0,0.6); color: #c9d1e3; font-size: 1.8vh; }
-  #sndnote b { color: #f5b800; margin-right: 0.5vw; letter-spacing: 0.1vw; }
   #msg {
     display: none; position: absolute; top: 34vh; left: 10vw; right: 10vw;
     text-align: center; font-size: 4.4vh; color: #a5aec4; line-height: 6vh;
@@ -2617,7 +2585,7 @@ var CONFIG = {
   wweCard: true,         // WWE premium live events: a MATCH CARD screen (from Wikipedia) on the COMBAT tab, results as they come in (?wwecard=0)
   wweCardSec: 25,
   kickoffAlert: true,    // a big-screen game about to start: the ticker goes to it kickoffAlertMin minutes out, the start time turns into a flashing countdown, the last 10 seconds count down big, and KICKOFF / TIP-OFF / PUCK DROP / FIRST PITCH bursts on at the start time (?kickoff=0 off)
-  kickoffAlertMin: 5,
+  kickoffAlertMin: 5,    // ...minutes before kickoff that the kickoff alert starts (?kickoffmin=)
   lightsFollow: true,    // the FanCave lights put on a show for a game: the screens put that game up (?lightsfollow=0 off)
   lightsChannel: 'fancave-wire-lights-q7m2x9',   // the ntfy.sh channel the lights program posts to (same name in tools/lights)
   lightsHoldSec: 60,     // the matchup screen stays on that game this long
@@ -2648,7 +2616,7 @@ var CONFIG = {
   holidays: true,        // US holidays + Black History Month: colors, drifting snow / leaves / fireworks, a greeting card now and then (?holiday=0 off, ?holiday=juneteenth previews)
   holidayForce: '',
   primeWin: true,        // any NFL primetime / special-day game: the winner's logo pops out with "<TEAM> WIN!" at the final (?primewin=0 off)
-  tdPhotos: true,
+  tdPhotos: true,        // the touchdown run / package use real cut-out animal photos instead of the drawn ones (?tdphotos=0: drawn)
   realHelmets: true,     // real helmet pictures (NFL) / the team logo (college, Washington) in place of the drawn helmets (?helmets=0)        // the touchdown run / package use real cut-out animal photos (img/td/), not the drawings (?tdphotos=0)
   tdRun: true,           // a touchdown in a game with its own big screen, while that screen isn't up: the team's animal (or helmet) runs across and sweeps onto the game (?tdrun=0 off; ?tdtest=CHI to preview one)
   fighterPics: true,     // COMBAT cards: each fighter's photo and country flag (?fighterpics=0 off)
@@ -2698,16 +2666,8 @@ var CONFIG = {
   trophyImages: {},
   rivalrySeries: true,   // ...and the all-time series record, from the rivalry's Wikipedia page (?series=0 off)
   trophyPhotos: true,    // ...otherwise a photo of the trophy from Wikipedia, if it has its own article (?trophyphoto=0: drawn icons only)      // your own trophy photos in img/trophies/, by slug: { 'paul-bunyan-s-axe': 'axe.png' }
-  highlights: false,     // PAUSED until a better TV browser is found; ?highlights=1 turns it on for a screen
   panelPhotos: true,     // a new ESPN highlight's photo + headline replaces the field graphic on a football big screen for a bit (?panelphoto=0 off)
   panelPhotoSec: 15,
-  highlightMaxSec: 90,
-  hlVideo: false,        // false: picture cards (the main screen's BrowseHere pops videos out); ?hlvideo=1 plays the video instead
-  hlCardSec: 10,         // ...how long a picture card stays up   // ...cut off after this long
-  highlightsHD: false,   // ...the 720p file instead of the lighter default (?hd=1)
-  sound: false,          // ?sound=1 on the screen that should make noise (it needs one click / OK press after it loads)
-  soundVolume: 70,       // 0-100 (?volume=)
-  soundQuiet: [23, 8],   // silent from 11pm to 8am (?quiet=23-8, ?quiet=0 for never quiet)
   injuries: true,        // injury stoppage: while the newest play says a player was hurt, an INJURY tag on the game's card and on its big screen, until the next snap (?injury=0 off)
   reviews: true,         // replay reviews: OVERTURNED (touchdown / turnover / catch / spot) or a failed coach's challenge, CALL STANDS (?reviews=0 off)
   bigPenalties: true,    // a yellow FLAG banner on the matchup screen for every penalty (accepted, declined or offsetting) (?flags=0 off)
@@ -2723,15 +2683,15 @@ var CONFIG = {
   mustWatch: { nfl: ['CHI'], ncaaf: ['USC'] },
   alwaysScreen: { nfl: ['PHI'] },   // also keep their big screen on primetime nights (without taking over like the Bears)
   mustWatchHoldSec: 300,
-  fastRefreshSec: 10,
-  fastScreen: true,
-  view: '',
+  fastRefreshSec: 10,    // seconds between score checks while a game you care about is live (?fast=0: the normal pace)
+  fastScreen: true,      // the big screen of a live game you care about refreshes at that pace too (?fastscreen=0 off)
+  view: '',              // '' the main ticker; 'matchup' one game at a time (?view=matchup, or matchup.html); ?view=stats the Matchup Stats screen
   gotd: true,            // matchup view: with no featured football on, the game of the day (?gotd=0: the next football game instead)
   gotdPin: '',           // ?gotdpin=duke: make that team's game today's game of the day
   sportRank: ['nfl', 'ncaaf', 'nba', 'ncaab', 'mlb', 'nhl', 'ucl', 'epl'],   // the game of the day's tie-breaker between sports (?sportrank=nba,mlb,...)              // 'matchup' (matchup.html / ?view=matchup): one game full screen, helmets facing in, score, clock, field, and every animation
   muTeam: '',            // matchup: ?team=CHI / ?team=wisconsin pins a team's game
-  ptBadges: true,
-  pageBar: true,
+  ptBadges: true,        // NFL primetime / special games: the broadcast badge (SNF, MNF, TNF, Thanksgiving...) as the tab (?badges=0: the words)
+  pageBar: true,         // the thin bar that fills up until the next screen (?pbar=0 off)
   weather: true,         // game-time weather (outdoor games, not domes) on the big screens and the matchup view, from Open-Meteo (?weather=0)
   quickStart: true,      // a reload comes up straight away with the last scores while fresh ones load (?quickstart=0)
   bbPanel: true,         // matchup view, basketball: top scorers, the last shot on a court, team stats, quarters, timeouts / fouls (?bbpanel=0)
@@ -2846,10 +2806,11 @@ function readParams() {
   for (var i = 0; i < q.length; i++) {
     var kv = q[i].split('='), k = kv[0], v = decodeURIComponent(kv[1] || '');
     if (!k) continue;
+    if (k === 'help') { window.location.replace('help.html'); return; }   // the settings page: every option, from this file
     if (k === 'leagues' && v) { CONFIG.leagues = v.toLowerCase().split(','); CONFIG.leagueMonths = null; }
     if (k === 'wnba') CONFIG.wnbaCloseOnly = v !== 'all';
     if (k === 'view' && v === 'matchup') CONFIG.view = 'matchup';
-    if (k === 'view' && v === 'stats') { CONFIG.view = 'matchup'; CONFIG.statsView = true; CONFIG.highlights = false; CONFIG.sound = false; }   // the Matchup Stats screen: the matchup screen's game, in numbers
+    if (k === 'view' && v === 'stats') { CONFIG.view = 'matchup'; CONFIG.statsView = true; }   // the Matchup Stats screen: the matchup screen's game, in numbers
     if (k === 'statsec' && +v >= 5) CONFIG.statsPanelSec = +v;
     if (k === 'statpanel') CONFIG.statsPanel = v;
     if (k === 'lightsfollow') CONFIG.lightsFollow = v !== '0';
@@ -2876,7 +2837,7 @@ function readParams() {
     if (k === 'tabq') CONFIG.tabQueue = v !== '0';
     if (k === 'idlehold' && +v > 2) CONFIG.idleBigHoldSec = +v;
     if (k === 'cfb' && v) CONFIG.cfb = v.toLowerCase();
-    if (k === 'gameday') CONFIG.favPrimetime = v !== '0';
+    if (k === 'gameday') CONFIG.favPrimetime = v !== '0';   // your teams' games get the primetime-style big screen (?gameday=0 off)
     if (k === 'closemajor') CONFIG.closeMajorConf = v !== '0';
     if (k === 'cbbclose') CONFIG.cbbClose = v !== '0';
     if (k === 'nbaclose') CONFIG.nbaClose = v !== '0';
@@ -2936,7 +2897,7 @@ function readParams() {
     if (k === 'holiday') { if (v === '0') CONFIG.holidays = false; else CONFIG.holidayForce = String(v).toLowerCase(); }
     if (k === 'tourney') CONFIG.tourney = v !== '0';
     if (k === 'helmets') CONFIG.realHelmets = v !== '0';
-    if (k === 'tdtest') CONFIG.tdTest = v.toUpperCase();
+    if (k === 'tdtest') CONFIG.tdTest = v.toUpperCase();   // test: ?tdtest=CHI (or ncaaf:USC) plays the touchdown run once
     if (k === 'epltable') CONFIG.eplTable = v !== '0';
     if (k === 'scoring') CONFIG.scoringSummary = v !== '0';
     if (k === 'specialdays') CONFIG.specialDays = v !== '0';
@@ -2954,14 +2915,7 @@ function readParams() {
     if (k === 'injury') CONFIG.injuries = v !== '0';
     if (k === 'bigplay') CONFIG.bigPlayYds = Math.max(5, +v || 15);
     if (k === 'crawlall') CONFIG.crawlAllCollege = v !== '0';
-    if (k === 'sound') CONFIG.sound = v !== '0';
-    if (k === 'highlights') CONFIG.highlights = v !== '0';
-    if (k === 'hd') CONFIG.highlightsHD = v !== '0';
     if (k === 'panelphoto') CONFIG.panelPhotos = v !== '0';
-    if (k === 'hlvideo') CONFIG.hlVideo = v !== '0';
-    if (k === 'hltest') { CONFIG.hlTest = v !== '0'; if (CONFIG.hlTest) CONFIG.highlights = true; }
-    if (k === 'volume') CONFIG.soundVolume = Math.max(0, Math.min(100, +v || 0));
-    if (k === 'quiet') CONFIG.soundQuiet = v === '0' ? null : String(v).split('-').map(function (x) { return +x || 0; });
     if (k === 'hawksgate') CONFIG.hawksGate = v !== '0';
     if (k === 'rivalry') CONFIG.rivalries = v !== '0';
     if (k === 'trophyphoto') CONFIG.trophyPhotos = v !== '0';
@@ -2977,7 +2931,7 @@ function readParams() {
     if (k === 'celebrate' || k === 'bearswin') CONFIG.celebrate = v !== '0';
     if (k === 'celebratesec' && +v >= 5) CONFIG.celebrateSec = Math.min(+v, 60);
     if (k === 'standings') CONFIG.standings = v !== '0';               // ?standings=0 off, ?standings=all every day
-    if (k === 'standings' && v === 'all') CONFIG.standingsDaily = true;
+    if (k === 'standings' && v === 'all') CONFIG.standingsDaily = true;   // standings screens every day, not just before / after games
     if (k === 'gamedayafter' && +v >= 0) CONFIG.gamedayAfterMin = +v;  // minutes the game-day screen stays after the final
     if (k === 'theme' && v) CONFIG.theme = v.toLowerCase();
     if (k === 'stats') CONFIG.crawlStats = v !== '0';
@@ -5677,7 +5631,7 @@ function lightsPinned() {                         // the matchup screen's game w
   var x = lightsGame(lights.pin.m);
   return x && !isFinal(x.g) || (x && new Date().getTime() - lights.pin.at < 30000) ? x : null;
 }
-function lightsBusy(g) { return hl.playing || tdr.on || koBusy() || (crunchLock.id && crunchLock.id !== g.id); }
+function lightsBusy(g) { return tdr.on || koBusy() || (crunchLock.id && crunchLock.id !== g.id); }
 function lightsMsg(m) {
   if (!m || !m.lg) return;
   lights.last = { m: m, at: new Date().getTime() };
@@ -7928,258 +7882,19 @@ function bigPlayHTML(bp, t, lg, rtl, box) {          // box: the matchup screen'
    detectJump() runs before the screens are rebuilt (so a just-scored game can stay), jumpTo() after. */
 var evTrack = {}, closeGrace = {};
 var upsetSeen = {}, upsetPrimed = false, upsetShown = {};
-/* =================== SOUND ===================
-   Off unless the address has ?sound=1 (so you can pick which screen makes noise). Browsers only let
-   a page play sound after someone clicks / taps / presses a key on it, once per page load, so until
-   then a small note in the corner asks for that. Sounds are made right here (no files):
-     upset  - a two-tone horn when a game newly goes on UPSET ALERT
-     score  - a quick chime when a close football game (CLOSE / UPSET screen) has a score
-     td     - a short fanfare for a Bears touchdown
-     win    - a longer fanfare when any of your teams wins
-   Quiet hours (CONFIG.soundQuiet) keep it silent overnight. */
-var snd = { ctx: null, on: false, master: null, last: 0, track: {}, primed: false, log: [] };
-function soundAllowedNow() {
-  var q = CONFIG.soundQuiet, h = new Date().getHours();
-  if (!q || q.length !== 2 || q[0] === q[1]) return true;
-  return q[0] > q[1] ? !(h >= q[0] || h < q[1]) : !(h >= q[0] && h < q[1]);
-}
-function soundNote() {
-  var el = $('sndnote');
-  if (!CONFIG.sound) { if (el) el.style.display = 'none'; return; }
-  if (!el) {
-    el = document.createElement('div'); el.id = 'sndnote';
-    el.innerHTML = '<b>SOUND</b> click or press OK to turn on';
-    document.body.appendChild(el);
-  }
-  el.style.display = snd.on ? 'none' : 'block';
-}
-function soundUnlock() {
-  if (!CONFIG.sound || snd.on) return;
-  try {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!snd.ctx) {
-      snd.ctx = new AC();
-      snd.master = snd.ctx.createGain ? snd.ctx.createGain() : snd.ctx.createGainNode();
-      snd.master.gain.value = Math.max(0, Math.min(1, CONFIG.soundVolume / 100));
-      snd.master.connect(snd.ctx.destination);
-    }
-    if (snd.ctx.resume) snd.ctx.resume();
-    snd.on = true;
-    soundNote();
-    playSound('score', true);                                    // a quick chime: sound is on
-  } catch (e) {}
-}
-/* one note: frequency, start (s from now), length (s), wave, loudness 0-1, optional low-pass */
-function tone(f, at, len, type, vol, lp) {
-  var c = snd.ctx, t = c.currentTime + at;
-  var o = c.createOscillator(), g = c.createGain ? c.createGain() : c.createGainNode(), out = g;
-  o.type = type || 'sine'; o.frequency.value = f;
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(vol || 0.5, t + 0.02);
-  g.gain.setValueAtTime(vol || 0.5, t + Math.max(0.03, len - 0.08));
-  g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-  o.connect(g);
-  if (lp && c.createBiquadFilter) { var fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = lp; g.connect(fl); out = fl; }
-  out.connect(snd.master);
-  if (o.start) { o.start(t); o.stop(t + len + 0.05); } else { o.noteOn(t); o.noteOff(t + len + 0.05); }
-}
-/* a struck, ringing note: a few partials that die away (for the announcement chimes) */
-function bell(f, at, len, vol, parts) {
-  var c = snd.ctx, t = c.currentTime + at, P = parts || [[1, 1], [2, 0.35], [3.01, 0.18]];
-  for (var i = 0; i < P.length; i++) {
-    var o = c.createOscillator(), g = c.createGain ? c.createGain() : c.createGainNode();
-    o.type = 'sine'; o.frequency.value = f * P[i][0];
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime((vol || 0.5) * P[i][1], t + 0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + len / (1 + i * 0.6));
-    o.connect(g); g.connect(snd.master);
-    if (o.start) { o.start(t); o.stop(t + len + 0.05); } else { o.noteOn(t); o.noteOff(t + len + 0.05); }
-  }
-}
-/* low "thump" that drops in pitch */
-function thump(at, vol) {
-  var c = snd.ctx, t = c.currentTime + at, o = c.createOscillator(), g = c.createGain ? c.createGain() : c.createGainNode();
-  o.type = 'sine'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.35);
-  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.8, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
-  o.connect(g); g.connect(snd.master);
-  if (o.start) { o.start(t); o.stop(t + 0.6); } else { o.noteOn(t); o.noteOff(t + 0.6); }
-}
-var SOUNDS = {
-  /* three original "announcement" chimes to choose from */
-  chimeA: function () { bell(1319, 0, 1.6, 0.42); bell(880, 0.32, 2.2, 0.45); bell(440, 0.32, 2.2, 0.18); },            // Bulletin: two ringing notes, high then low
-  chimeB: function () {                                                                                                      // Breaking: quick rise into a ringing chord
-    bell(698, 0, 0.35, 0.35, [[1, 1], [4, 0.2]]); bell(880, 0.1, 0.35, 0.35, [[1, 1], [4, 0.2]]); bell(1047, 0.2, 0.35, 0.35, [[1, 1], [4, 0.2]]);
-    bell(698, 0.34, 2.0, 0.28); bell(880, 0.34, 2.0, 0.24); bell(1397, 0.34, 2.0, 0.22);
-  },
-  chimeC: function () { thump(0, 0.9); bell(1047, 0.05, 1.8, 0.3); bell(1568, 0.05, 1.8, 0.26); bell(2093, 0.12, 1.4, 0.14); },  // Spotlight: a thump under a bright chord
-  score: function () { tone(784, 0, 0.18, 'triangle', 0.5); tone(1175, 0.14, 0.4, 'triangle', 0.45); },
-  upset: function () {                                            // two-tone horn, three times
-    for (var i = 0; i < 3; i++) { tone(466, i * 0.42, 0.2, 'sawtooth', 0.35, 1800); tone(587, i * 0.42 + 0.2, 0.2, 'sawtooth', 0.35, 1800); }
-  },
-  td: function () {                                               // rising brass fanfare
-    var N = [392, 523, 659, 784];
-    for (var i = 0; i < N.length; i++) tone(N[i], i * 0.13, i === 3 ? 0.75 : 0.14, 'sawtooth', 0.32, 2400);
-    tone(196, 0.39, 0.75, 'triangle', 0.35);
-  },
-  win: function () {                                              // longer fanfare
-    var N = [[523, 0, 0.16], [659, 0.16, 0.16], [784, 0.32, 0.16], [1047, 0.48, 0.42], [784, 0.92, 0.16], [1047, 1.08, 0.9]];
-    for (var i = 0; i < N.length; i++) { tone(N[i][0], N[i][1], N[i][2], 'sawtooth', 0.3, 2600); tone(N[i][0] / 2, N[i][1], N[i][2], 'triangle', 0.25); }
-  }
-};
-function playSound(name, force) {
-  snd.log.push(name + (snd.on ? '' : ' (muted: not turned on)'));
-  if (!CONFIG.sound || !snd.on || !snd.ctx || !SOUNDS[name]) return;
-  var now = new Date().getTime();
-  if (!force && (now - snd.last < 6000 || !soundAllowedNow())) return;   // never on top of each other; quiet hours
-  snd.last = now;
-  try { if (snd.ctx.resume) snd.ctx.resume(); SOUNDS[name](); } catch (e) {}
-}
-/* what changed since the last refresh: the biggest thing wins (win > touchdown > upset > score) */
-function soundCheck() {
-  if (!CONFIG.sound) return;
-  var ftg = featuredGames(), next = {}, best = '', RANK = { score: 1, upset: 2, td: 3, win: 4 }, i, id;
-  function want(n) { if (!best || RANK[n] > RANK[best]) best = n; }
-  var big = {};
-  for (i = 0; i < ftg.length; i++) big[ftg[i].g.id] = ftg[i];
-  for (var lg in state.data) {
-    var d = state.data[lg];
-    if (!d || !d.games) continue;
-    for (i = 0; i < d.games.length; i++) {
-      var g = d.games[i]; id = g.id;
-      var a = num(scoreOf(g, 'away')), h = num(scoreOf(g, 'home')), w = snd.track[id], f = big[id];
-      var up = !!(f && (f.kind[0] === 'UPSET' || (f.upset && upsetOf(g, lg))));
-      var foot = lg === 'nfl' || lg === 'ncaaf', close = foot && !!(f && (f.kind[0] === 'CLOSE' || f.kind[0] === 'UPSET'));
-      next[id] = { a: a, h: h, fin: isFinal(g), up: up, close: close };
-      if (!snd.primed || !w) continue;                            // nothing on the first look
-      if (up && !w.up) want('upset');
-      if (w.close && (a > w.a || h > w.h)) want('score');
-      if (lg === 'nfl' && (g.teams.away.abbreviation === 'CHI' || g.teams.home.abbreviation === 'CHI')) {
-        var bears = g.teams.away.abbreviation === 'CHI' ? a - w.a : h - w.h;
-        if (bears >= 6) want('td');
-      }
-      if (isFinal(g) && !w.fin && isFav(g, lg) && a !== h) {
-        var winT = a > h ? g.teams.away : g.teams.home;
-        if (inList(favList(lg), winT.abbreviation)) want('win');
-      }
-    }
-  }
-  snd.track = next; snd.primed = true;
-  if (best) playSound(best);
-}
-/* =================== HIGHLIGHTS ===================
-   Off unless the address has ?highlights=1. ESPN's game page lists short highlight clips for many
-   games; for your football teams (Bears, Eagles, USC, Wisconsin) and primetime NFL games, a clip that's new since the screen
-   started plays full screen, muted (with sound if sound is on), then the rotation carries on.
-   Clips already there when the screen first sees a game are skipped, so it doesn't replay the day. */
-var hl = { queue: [], seen: {}, primed: {}, playing: null, timer: 0, diag: { games: 0, pages: 0, clips: 0, noFile: 0, keys: '', last: '' } };
+/* =================== ESPN CLIPS: PHOTOS ===================
+   ESPN's game page lists highlight clips; the big screen borrows a new clip's photo and headline (below).
+   (Playing the clips themselves was retired Dec 1 2026: no TV browser here played them well.) */
 function parseVideos(data) {
   var V = (data && data.videos) || [], out = [];
   for (var i = 0; i < V.length; i++) {
-    var v = V[i] || {}, L = v.links || {}, src = '';
-    var cands = [CONFIG.highlightsHD && L.source && L.source.HD && L.source.HD.href, L.source && L.source.href,
-                 L.mobile && L.mobile.source && L.mobile.source.href, L.mobile && L.mobile.href, L.source && L.source.full && L.source.full.href];
-    for (var j = 0; j < cands.length; j++) if (cands[j] && /\.mp4(\?|$)/i.test(cands[j])) { src = cands[j]; break; }
-    if (!src) {                                                   // no MP4: the HLS stream, if this browser plays it
-      var hls = L.source && L.source.HLS && (L.source.HLS.href || (L.source.HLS.HD && L.source.HLS.HD.href));
-      var tv = document.createElement('video');
-      if (hls && tv.canPlayType && tv.canPlayType('application/vnd.apple.mpegurl')) src = hls;
-    }
-    hl.diag.clips++;
-    if (!src) { hl.diag.noFile++; hl.diag.keys = (L.source ? 'source:' + Object.keys(L.source).join('/') : '') + (L.mobile ? ' mobile:' + Object.keys(L.mobile).join('/') : '') || Object.keys(L).join('/'); }
-    var th = v.thumbnail || (v.posterImages && v.posterImages['default'] && v.posterImages['default'].href) || '';
-    if (!v.id || (!src && !th)) continue;
-    var pub = Date.parse(v.originalPublishDate || v.lastModified || '') || 0;
-    out.push({ id: String(v.id), src: src, title: v.headline || v.description || 'Highlight', dur: +v.duration || 0, at: pub, thumb: th });
+    var v = V[i] || {}, th = v.thumbnail || (v.posterImages && v.posterImages['default'] && v.posterImages['default'].href) || '';
+    if (!v.id || !th) continue;
+    out.push({ id: String(v.id), title: v.headline || v.description || 'Highlight', at: Date.parse(v.originalPublishDate || v.lastModified || '') || 0, thumb: th });
   }
   return out;
 }
-function highlightGames() {
-  var ftg = featuredGames(), out = [], pt = primetimeGames(), ptIds = {}, i;
-  for (i = 0; i < pt.length; i++) ptIds[pt[i].id] = 1;
-  for (i = 0; i < ftg.length; i++) {
-    var g = ftg[i].g, lg = ftg[i].lg;
-    var ab = [g.teams.away.abbreviation, g.teams.home.abbreviation];
-    if ((lg === 'nfl' && (ptIds[g.id] || isFav(g, 'nfl'))) || (lg === 'ncaaf' && isFav(g, 'ncaaf'))) out.push(ftg[i]);   // your football teams + primetime
-  }
-  return out;
-}
-/* A game's clips play from kickoff until 12 hours after it ends (recaps come in after the final,
-   when the game's big screen is gone, so the ticker keeps checking that game's page every 3 min). */
-var HL_WINDOW = 12 * 3600000, HL_PATHS = { nfl: 'football/nfl', ncaaf: 'football/college-football' };
-function hlInWindow(g, now) {
-  if (g.live) return true;
-  if (isFinal(g)) {                                               // when it ended: when this screen saw the final, but never later
-    var end = Math.min(seenFinal(g.id, now), parseDate(g.date).getTime() + 5 * 3600000);   // than about 5 hours after kickoff
-    return now - end <= HL_WINDOW;
-  }
-  return false;
-}
-function highlightCheck() {
-  if (!CONFIG.highlights) return;
-  var now = new Date().getTime(), hg = highlightGames(), i, lg, d;
-  hl.games = hl.games || {};
-  for (i = 0; i < hg.length; i++) hl.games[hg[i].g.id] = { g: hg[i].g, lg: hg[i].lg };
-  for (lg in HL_PATHS) {                                        // your teams' games, live or ended, even without a big screen
-    d = state.data[lg];
-    if (d) for (i = 0; i < d.games.length; i++) {
-      if ((d.games[i].live || isFinal(d.games[i])) && isFav(d.games[i], lg))
-        if (!hl.games[d.games[i].id]) hl.games[d.games[i].id] = { g: d.games[i], lg: lg };
-    }
-  }
-  if (CONFIG.hlTest && !hl.tested && hl.testFrom && now - hl.testFrom > 20000) {   // test: none of your games has a clip, try any NFL / college game today
-    for (lg in HL_PATHS) { d = state.data[lg]; if (d) for (i = 0; i < d.games.length && i < 40; i++) if ((d.games[i].live || isFinal(d.games[i])) && !hl.games[d.games[i].id]) hl.games[d.games[i].id] = { g: d.games[i], lg: lg }; }
-  }
-  if (CONFIG.hlTest && !hl.testFrom) hl.testFrom = now;
-  for (var id in hl.games) {
-    var e = hl.games[id];
-    if (d = state.data[e.lg]) for (i = 0; i < d.games.length; i++) if (d.games[i].id === id) e.g = d.games[i];   // latest score / status
-    if (!hlInWindow(e.g, now)) { if (now - (e.g.live ? now : parseDate(e.g.date).getTime()) > 2 * HL_WINDOW) delete hl.games[id]; continue; }
-    var det = ptDetail[e.g.eid];
-    if (det && det.videos && now - (det.at || 0) < 3 * 60000) hlTake(e, det.videos, now);
-    else if (!e.asking && (!e.at || now - e.at > 3 * 60000) && e.g.eid) hlFetch(e, now);
-  }
-  hlNext(); hlStatus();
-}
-function hlFetch(e, now) {
-  e.asking = true; e.at = now;
-  getJSON(ESPN_API + HL_PATHS[e.lg] + '/summary?event=' + e.g.eid, function (err, data) {
-    e.asking = false; hl.diag.pages++;
-    if (err) hl.diag.last = 'could not load ESPN game page';
-    else if (data && !data.videos) hl.diag.last = 'ESPN game page has no clip list';
-    hlStatus();
-    if (!err && data) { hlTake(e, parseVideos(data), new Date().getTime()); hlNext(); }
-  });
-}
-function hlTake(e, vids, now) {
-  if (CONFIG.hlTest && !hl.tested && vids.length) {             // ?hltest=1: play the newest clip right away, once
-    var nw = vids[0];
-    for (var q = 1; q < vids.length; q++) if ((vids[q].at || 0) > (nw.at || 0)) nw = vids[q];
-    hl.tested = true; hl.queue.push({ v: nw, g: e.g, lg: e.lg });
-  }
-  for (var j = 0; j < vids.length; j++) {
-    var v = vids[j];
-    if (hl.seen[v.id]) continue;
-    hl.seen[v.id] = 1;
-    if (!hl.primed[e.g.id]) continue;                           // already posted when the screen first saw this game
-    if (v.at && now - v.at > HL_WINDOW) continue;              // an old clip
-    if (CONFIG.highlightMaxSec && v.dur && v.dur > CONFIG.highlightMaxSec * 2) continue;
-    if (!v.src && !hlCards()) continue;                          // video mode needs a playable file
-    hl.queue.push({ v: v, g: e.g, lg: e.lg });
-  }
-  hl.primed[e.g.id] = 1;
-}
-/* ?hltest=1: a small box in the corner says what the highlight check is finding */
-function hlStatus(msg) {
-  if (!CONFIG.hlTest) return;
-  var el = $('hlstat');
-  if (!el) { el = document.createElement('div'); el.id = 'hlstat'; document.body.appendChild(el); }
-  var d = hl.diag, n = 0;
-  for (var k in hl.games) n++;
-  if (msg) d.last = msg;
-  el.innerHTML = '<b>HIGHLIGHT TEST</b> games checked: ' + n + ' · ESPN pages read: ' + d.pages + ' · clips listed: ' + d.clips +
-    (d.noFile ? ' · without a playable file: ' + d.noFile + (d.keys ? ' (' + esc(d.keys) + ')' : '') : '') + (d.last ? '<br>' + esc(d.last) : '');
-}
+var HL_WINDOW = 12 * 3600000;                       // a clip's photo counts for 12 hours
 /* Highlight photo in the big screen's middle panel: when ESPN posts a new clip for a football game on
    a big screen, its photo and headline take the place of the field graphic for panelPhotoSec, then the
    field comes back. Just a picture, so it works in any browser. */
@@ -8210,118 +7925,6 @@ function panelPhotoCheck() {
 function panelPhotoOf(g) {
   var sp = pph.show[g.id];
   return sp && new Date().getTime() < sp.until ? sp.v : null;
-}
-function hlNext() {
-  if (hl.queue.length > 3) hl.queue = hl.queue.slice(hl.queue.length - 3);   // only the newest few
-  if (!hl.playing && hl.queue.length) playHighlight(hl.queue.shift());
-}
-/* One video player, made once and reused for every clip: browsers that block video from starting
-   on its own let it play for the rest of the visit after one tap / click / OK press on the page. */
-function hlBox() {
-  var box = $('hl');
-  if (!box) {
-    box = document.createElement('div'); box.id = 'hl';
-    box.innerHTML = '<video muted autoplay playsinline webkit-playsinline preload="auto"></video><div class="hlbar"></div>';
-    document.body.appendChild(box);
-    var v0 = box.getElementsByTagName('video')[0]; v0.muted = true; v0.defaultMuted = true;
-    v0.setAttribute('muted', ''); v0.setAttribute('playsinline', ''); v0.removeAttribute('controls');
-  }
-  return box;
-}
-function hlUnlock() {                                            // any tap / click / key on the page: bless the player
-  if (hl.unlocked || !CONFIG.highlights || hlCards()) return;
-  hl.unlocked = true;
-  var v = hlBox().getElementsByTagName('video')[0];
-  try {
-    if (!hl.playing) { v.load(); var p = v.play(); if (p && p['catch']) p['catch'](function () {}); v.pause(); }
-    else { var p2 = v.play(); if (p2 && p2['catch']) p2['catch'](function () {}); }
-  } catch (e) {}
-  var n = $('hltap'); if (n) n.style.display = 'none';
-  if (hl.blocked) { var it = hl.blocked; hl.blocked = null; playHighlight(it); }   // the clip that was waiting
-}
-function hlTapNote(show) {
-  var n = $('hltap');
-  if (!n && show) { n = document.createElement('div'); n.id = 'hltap'; n.innerHTML = '<b>HIGHLIGHTS</b> tap or click the screen once to let clips play'; document.body.appendChild(n); }
-  if (n) n.style.display = show ? 'block' : 'none';
-}
-/* Card mode: browsers that open every video in their own pop-up player (BrowseHere on Google TV)
-   get a picture card instead: the clip's photo, the teams, the score and the headline, no video. */
-function hlCards() {
-  if (CONFIG.hlVideo === false) return true;
-  if (CONFIG.hlVideo === true) return false;
-  return /BrowseHere|TCL/i.test(navigator.userAgent || '');
-}
-function showHighlightCard(it) {
-  var box = hlBox(), g = it.g;
-  hl.playing = it;
-  if (state.rotTimer) clearTimeout(state.rotTimer);
-  var v = box.getElementsByTagName('video')[0]; if (v) v.style.display = 'none';
-  var card = $('hlcard');
-  if (!card) { card = document.createElement('div'); card.id = 'hlcard'; box.insertBefore(card, box.firstChild); }
-  var side = function (t, sd) { return '<div class="hct">' + (t.logo ? '<img src="' + esc(t.logo) + '" alt="" onerror="this.style.display=\'none\'">' : '') +
-    '<b>' + esc(t.abbreviation) + '</b><span>' + esc(scoreOf(g, sd) === '' ? '' : String(num(scoreOf(g, sd)))) + '</span></div>'; };
-  card.innerHTML = (it.v.thumb ? '<div class="hcimg" style="background-image:url(\'' + esc(it.v.thumb).replace(/'/g, '%27') + '\')"></div>' : '') +
-    '<div class="hcshade"></div><div class="hcbody"><div class="hclbl">HIGHLIGHT</div><div class="hcttl">' + esc(it.v.title) + '</div>' +
-    '<div class="hcsc">' + side(g.teams.away, 'away') + '<i>' + esc(isFinal(g) ? 'FINAL' : (g.detail || '')) + '</i>' + side(g.teams.home, 'home') + '</div></div>';
-  card.style.display = 'block';
-  box.getElementsByTagName('div')[box.getElementsByTagName('div').length - 1].style.display = 'none';
-  box.className = ''; box.style.display = 'block';
-  hlStatus('card: ' + it.v.title);
-  hl.timer = setTimeout(function () { card.style.display = 'none'; if (v) v.style.display = ''; endHighlight(); }, CONFIG.hlCardSec * 1000);
-}
-function playHighlight(it) {
-  if (hlCards()) return showHighlightCard(it);
-  var box = hlBox();
-  var bar = box.getElementsByTagName('div'); bar[bar.length - 1].style.display = '';
-  var cardEl = $('hlcard'); if (cardEl) cardEl.style.display = 'none';
-  box.getElementsByTagName('video')[0].style.display = '';
-  hl.playing = it;
-  if (state.rotTimer) clearTimeout(state.rotTimer);                       // the rotation waits for the clip
-  var g = it.g, who = (g.teams.away.short || g.teams.away.abbreviation) + ' vs ' + (g.teams.home.short || g.teams.home.abbreviation);
-  bar[bar.length - 1].innerHTML = '<b>HIGHLIGHT</b><span>' + esc(who) + '</span><i>' + esc(it.v.title) + '</i>';
-  var vid = box.getElementsByTagName('video')[0];
-  vid.muted = !(CONFIG.sound && snd.on); vid.autoplay = true; vid.controls = false;
-  hlStatus('playing: ' + it.v.title + ' · ' + String(it.v.src).replace(/^https?:\/\/([^\/]+).*$/, '$1'));
-  vid.onended = function () { hlStatus('finished: ' + it.v.title); endHighlight(); };
-  vid.onerror = function () { if (hl.playing !== it) return; var c = vid.error && vid.error.code; hlStatus('video would not play (error ' + (c || '?') + ', ' + (['', 'stopped', 'network', 'decode', 'format / blocked'][c] || 'unknown') + '): ' + it.v.title); endHighlight(); };
-  vid.onplaying = function () { box.className = ''; hlTapNote(false); hlStatus('playing now: ' + it.v.title); };   // show it once it's actually moving
-  function blocked(er) {                                         // this browser won't start video on its own yet
-    if (hl.playing !== it) return;
-    hlStatus('blocked until the screen is tapped once (' + (er && er.name || '?') + '): ' + it.v.title);
-    hl.unlocked = false; hl.blocked = it;
-    clearTimeout(hl.timer); clearInterval(hl.dog); hl.playing = null;
-    box.style.display = 'none'; hlTapNote(true);
-    scheduleRotate();
-  }
-  // watchdog: if the picture stops moving (stuck on a frame, buffering), nudge it; give up after ~10 s
-  var lastT = -1, stuck = 0;
-  clearInterval(hl.dog);
-  hl.dog = setInterval(function () {
-    if (hl.playing !== it) { clearInterval(hl.dog); return; }
-    var t = vid.currentTime || 0, mm = function (x) { x = Math.floor(x); return Math.floor(x / 60) + ':' + (x % 60 < 10 ? '0' : '') + (x % 60); };
-    if (t > lastT + 0.2) { stuck = 0; lastT = t; hlStatus('playing now: ' + it.v.title + ' · ' + mm(t) + (vid.duration ? ' / ' + mm(vid.duration) : '')); return; }
-    stuck++;
-    if (stuck === 3 || stuck === 6) { try { vid.muted = true; var pp = vid.play(); if (pp && pp['catch']) pp['catch'](function () {}); } catch (e) {} }
-    if (stuck >= 10) {
-      if (vid.paused && t < 0.5 && !hl.unlocked) return blocked({ name: 'never started' });
-      hlStatus('the clip froze at ' + mm(t) + ' (ready state ' + vid.readyState + ', network ' + vid.networkState + (vid.paused ? ', paused' : '') + '): ' + it.v.title);
-      clearInterval(hl.dog); endHighlight();
-    }
-  }, 1000);
-  vid.src = it.v.src;
-  try { var pr = vid.play(); if (pr && pr['catch']) pr['catch'](function () { vid.muted = true; var p2 = vid.play(); if (p2 && p2['catch']) p2['catch'](blocked); }); } catch (e) {}
-  box.className = 'loading'; box.style.display = 'block';           // invisible while the video starts up (hides the first-second stutter)
-  var cap = Math.min(it.v.dur || CONFIG.highlightMaxSec, CONFIG.highlightMaxSec) + 8;   // never longer than this, even if it stalls
-  hl.timer = setTimeout(endHighlight, cap * 1000);
-}
-function endHighlight() {
-  if (!hl.playing) return;
-  clearTimeout(hl.timer); clearInterval(hl.dog); hl.playing = null;
-  var box = $('hl'), cd = $('hlcard');
-  if (cd) cd.style.display = 'none';
-  if (box) { var v = box.getElementsByTagName('video')[0]; if (v && v.getAttribute('src')) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} } box.style.display = 'none'; }
-  if (hl.queue.length) return playHighlight(hl.queue.shift());
-  scheduleRotate();
 }
 var winShown = {};                              // celebrations already played this session (by game)
 function winFresh(g, lg) {                      // first look at a game that's already over: only go celebrate if it ended recently
@@ -8618,7 +8221,7 @@ function tdRun(t, lg, swap, done) {
 }
 /* from the jump check: a touchdown somewhere else. True when the run is playing (it does the jump itself). */
 function tdJump(hit) {
-  if (!hit || hit.why !== 'td' || !CONFIG.tdRun || hl.playing || document.body.className.indexOf('nomotion') >= 0) return false;
+  if (!hit || hit.why !== 'td' || !CONFIG.tdRun || document.body.className.indexOf('nomotion') >= 0) return false;
   var cp = state.pages[state.pageIndex];
   if (cp && cp.pt && cp.game && cp.game.id === hit.id) return false;              // already on it: the normal banner does it
   if (cp && cp.pt && cp.game && cp.game.live && !isHalftime(cp.game) && isMustWatch(cp.game, cp.lg)) return true;   // never pulled off a live Bears game: skip it
@@ -8626,7 +8229,7 @@ function tdJump(hit) {
   for (var i = 0; i < state.pages.length && !g; i++) if (state.pages[i].pt && state.pages[i].game && state.pages[i].game.id === hit.id) g = state.pages[i].game;
   if (!g) return false;
   return tdRun(g.teams[hit.side], hit.lg, function () {
-    if (jumpTo(hit)) { refreshRender(true); if (!hl.playing) scheduleRotate(); }
+    if (jumpTo(hit)) { refreshRender(true); scheduleRotate(); }
   }, null);
 }
 /* =================== TOUCHDOWN PACKAGE (big screen) ===================
@@ -9291,12 +8894,11 @@ function fastRefresh() {
   }
   function done() {
     loadPtDetails(function () {
-      soundCheck(); panelPhotoCheck();
+      panelPhotoCheck();
       var hit = detectJump();
       buildPages();
       var jumped = koBusy() ? false : (tdJump(hit) ? false : jumpTo(hit));
-      refreshRender(jumped); if (jumped && !hl.playing) scheduleRotate(); crunchJump();
-      highlightCheck();
+      refreshRender(jumped); if (jumped) scheduleRotate(); crunchJump();
       fastBusy = false;
     });
   }
@@ -10819,7 +10421,7 @@ function koCheck() {
   if (!fr || !fx) return;
   var now = new Date().getTime(), mu = CONFIG.view === 'matchup';
   if (!CONFIG.kickoffAlert || !state.pages.length) { fr.style.display = fx.style.display = 'none'; return; }
-  if (!mu && !hl.playing && !tdr.on && now >= ko.boomUntil) {          // go to the game: once when its window opens, again just before the start
+  if (!mu && !tdr.on && now >= ko.boomUntil) {          // go to the game: once when its window opens, again just before the start
     var T = koTargets(), c0 = koCur(), cid = c0 && c0.game.id;
     var held = c0 && ko.jumped[cid] && koSoon(c0.game) && koMs(c0.game) > -8000 && !ko.boom[cid];   // staying on one until its burst
     for (var k = 0; k < T.length; k++) {
@@ -11691,7 +11293,7 @@ function cr7Jump() {                               // he just scored: go to his 
 var hs = { at: 0, games: [], updated: '' };
 function loadHs(cb) {
   var now = new Date().getTime();
-  if (DEMO || !CONFIG.hs || now - hs.at < (hsLiveNow() ? 3 : 10) * 60000) return cb();
+  if (DEMO || !CONFIG.hs || CONFIG.view === 'matchup' || now - hs.at < (hsLiveNow() ? 3 : 10) * 60000) return cb();   // (the matchup / stats screens never show it)
   hs.at = now;
   try {
     var x = new XMLHttpRequest();
@@ -11792,7 +11394,7 @@ function rqOn() {
 }
 function loadRecruits(cb) {
   var now = new Date().getTime();
-  if (DEMO || CONFIG.recruiting === false || now - rq.at < (rqSigning() ? 5 : 30) * 60000) return cb();
+  if (DEMO || CONFIG.recruiting === false || CONFIG.view === 'matchup' || now - rq.at < (rqSigning() ? 5 : 30) * 60000) return cb();
   rq.at = now;
   try {
     var x = new XMLHttpRequest();
@@ -13693,15 +13295,14 @@ function refreshAll() {
             loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadRecruits, loadSmall, loadWweCards, loadRecords, loadWrap], function () {
     runAll([loadChampBackfill, loadCrawlFull, loadPtDetails, loadStandings, loadCfpConf], function () {
     loadInjuries(function () {
-      soundCheck(); panelPhotoCheck();            // upset / close-game score / Bears TD / your team won; new highlight photo
+      panelPhotoCheck();            // upset / close-game score / Bears TD / your team won; new highlight photo
       for (var swId in spotWait) lateSpot(swId);
       try { bzbWatch(); } catch (e) {}              // basketball: a shot as time ran out?
       var hit = detectJump();                     // a big play, or a score in a CLOSE game: go straight to it
       buildPages(); tdPreload();
       var jumped = koBusy() ? false : (tdJump(hit) ? false : jumpTo(hit));   // a touchdown elsewhere: the team's animal runs across first
       if (!jumped && cr7Jump()) jumped = true;      // Ronaldo or Messi scored: his screen
-      refreshRender(jumped); if (jumped && !hl.playing) scheduleRotate(); crunchJump(); renderCrawl(); renderFoot(errs);
-      highlightCheck();                           // a new clip for the Bears / USC / Wisconsin / primetime: play it
+      refreshRender(jumped); if (jumped) scheduleRotate(); crunchJump(); renderCrawl(); renderFoot(errs);
       state.refreshing = false;
       if (errs < CONFIG.leagues.length) snapSave();
       setTimeout(refreshAll, wait * 1000);
@@ -13727,7 +13328,7 @@ function inCrunch(g, lg) {                      // the last 2:00 of a half / the
   return sec >= 0 && sec <= 120;
 }
 function crunchJump() {                         // the only live big game just hit its last 2:00: go now, don't wait out this screen
-  if (!CONFIG.crunch || hl.playing || tdr.on || koBusy()) return;
+  if (!CONFIG.crunch || tdr.on || koBusy()) return;
   if (CONFIG.view === 'matchup') {
     var cp = state.pages[state.pageIndex];
     if (cp && cp.pt && inCrunch(cp.game, cp.lg)) return;
@@ -13782,7 +13383,6 @@ function crunchCheck() {                        // true: stay where we are (or w
   return false;
 }
 function rotate() {
-  if (hl.playing) return;                                 // a highlight is on: it restarts the rotation when it ends
   if (tdr.on) { state.rotTimer = setTimeout(rotate, 3500); return; }   // a touchdown run is crossing the screen
   if (reloadIfWanted()) return;                           // a new version of the ticker: load it between screens
   if (state.rotTimer) clearTimeout(state.rotTimer);
@@ -14155,8 +13755,18 @@ function staleCheck() {
 /* =================== NEW VERSION: RELOAD ===================
    Every 5 minutes the ticker fetches its own page. Once a changed version has been seen twice in a row
    (so a half-updated web cache can't bounce it), it reloads at the next screen change. It also gives a
-   stuck screen a fresh start: scores stale for 15 minutes while the page itself can be reached. */
-var ver = { base: '', next: '', seen: 0, want: false, at: 0 };
+   stuck screen a fresh start: scores stale for 15 minutes while the page itself can be reached.
+   Safety net: a new version whose script doesn't even parse (a broken edit) is never loaded: the screen keeps
+   running the version it has until a good one comes along. */
+var ver = { base: '', next: '', seen: 0, want: false, at: 0, ok: {} };
+function verParses(html, h) {                       // does the new page's script parse? (checked once per version, never run)
+  if (ver.ok[h] !== undefined) return ver.ok[h];
+  var tag = 'scr' + 'ipt>', a = html.indexOf('<' + tag), b = html.lastIndexOf('</' + tag), good = true;   // (spelled in pieces: the whole tag can't appear in here)
+  if (a < 0 || b < a) good = false;
+  else { try { new Function(html.slice(a + 8, b)); } catch (e) { good = !(e instanceof SyntaxError); } }
+  ver.ok[h] = good;
+  return good;
+}
 function textHash(t) { var h = 5381; for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
 function verCheck() {
   if (!CONFIG.autoReload || DEMO || !/^https?:/.test(window.location.protocol)) return;
@@ -14168,6 +13778,7 @@ function verCheck() {
       if (x.readyState !== 4 || x.status < 200 || x.status >= 300 || !/FanCave/.test(x.responseText || '')) return;
       var h = textHash(x.responseText), now = new Date().getTime();
       if (!ver.base) { ver.base = h; return; }
+      if (h !== ver.base && !verParses(x.responseText, h)) { ver.next = ''; ver.seen = 0; return; }   // a broken version: stay on this one
       if (h !== ver.base) {
         if (h === ver.next) ver.seen++; else { ver.next = h; ver.seen = 1; }
         if (ver.seen >= 2) ver.want = 'new';
@@ -14186,7 +13797,7 @@ function reloadNow() {
   window.location.replace(u + (u.indexOf('?') < 0 ? '?' : '&') + 'v=' + (ver.next || ver.base || new Date().getTime()));
 }
 function reloadIfWanted() {
-  if (!ver.want || hl.playing || bnews.on) return false;
+  if (!ver.want || bnews.on) return false;
   if (state.animUntil && new Date().getTime() < state.animUntil) return false;
   reloadNow();
   return true;
@@ -14251,7 +13862,7 @@ function loadBreaking(cb) {
   })();
 }
 function breakingNext() {
-  if (bnews.on || !bnews.queue.length || hl.playing) return;
+  if (bnews.on || !bnews.queue.length) return;
   var b = bnews.queue.shift(), T = b.team, el = $('breaking');
   if (!el) return;
   el.style.borderColor = T[5] === '#FFFFFF' || T[5] === '#C4CED4' || T[5] === '#A5ACAF' ? T[4] : T[5];
@@ -14348,7 +13959,7 @@ function loadRecords(cb) {
     cb();
   });
 }
-function recBusy() { return recs.on || hl.playing || tdr.on || bnews.on || koBusy() || CONFIG.view === 'matchup'; }
+function recBusy() { return recs.on || tdr.on || bnews.on || koBusy() || CONFIG.view === 'matchup'; }
 function recNext() {
   if (!recs.queue.length || recBusy()) return;
   var r = recs.queue.shift(), el = $('recfx');
@@ -14381,16 +13992,6 @@ if (OUTER) buildFrame(); else {
 readParams();
 renderClock(); setInterval(renderClock, 10000);
 $('msg').style.display = 'block';
-/* sound: any click, tap or key (a TV remote's OK) on the page turns it on */
-if (CONFIG.highlights) {                                         // one tap / click / key lets highlight clips play
-  var hlEv = ['click', 'keydown', 'touchstart', 'mousedown'];
-  for (var hli = 0; hli < hlEv.length; hli++) document.addEventListener(hlEv[hli], hlUnlock, true);
-}
-if (CONFIG.sound) {
-  var sndEv = ['click', 'keydown', 'touchstart', 'mousedown'];
-  for (var sni = 0; sni < sndEv.length; sni++) document.addEventListener(sndEv[sni], soundUnlock, true);
-  soundNote();
-}
 snapLoad();                                                     // the last scores right away, while the fresh ones load
 refreshAll();
 scheduleRotate();
