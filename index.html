@@ -2289,6 +2289,8 @@
   .narrow #recfx .rword { font-size: 9.5vw; } .narrow #recfx .rtx { max-width: 52vw; } .narrow #recfx .rph { width: 16vh; height: 16vh; } .narrow #recfx .rtx b { font-size: 4.6vh; line-height: 5.4vh; } .narrow #recfx .rtx i { font-size: 3vh; line-height: 3.8vh; }
 
 
+  #rmpill { position: fixed; left: 1vw; bottom: 14vh; z-index: 65; display: none; padding: 0.5vh 0.9vw; border-radius: 0.6vh; background: rgba(10,16,30,0.9); border: 0.15vh solid #f5b800; color: #c9d1e3; font-size: 1.7vh; font-weight: 700; }
+  #rmpill b { color: #f5b800; margin-right: 0.6vw; letter-spacing: 0.15vw; }
   /* =========== RECRUITING =========== */
   #heading .rqyr { float: right; font-size: 2.2vh; font-weight: 900; letter-spacing: 0.25vw; color: #9aa6c4; } #heading .rqyr em { font-style: normal; color: #ff5a5a; }
   .rqv { height: 68vh; position: relative; overflow: hidden; display: flex; padding: 0 1.2vw; color: #fff; }
@@ -2588,6 +2590,8 @@ var CONFIG = {
   kickoffAlertMin: 5,    // ...minutes before kickoff that the kickoff alert starts (?kickoffmin=)
   lightsFollow: true,    // the FanCave lights put on a show for a game: the screens put that game up (?lightsfollow=0 off)
   lightsChannel: 'fancave-wire-lights-q7m2x9',   // the ntfy.sh channel the lights program posts to (same name in tools/lights)
+  remoteCode: '',        // ?remote=<code>: listen to your phone remote (remote.html shows the code); remembered on that screen (?remote=off forgets it)
+  screenName: '',        // ?name=left: what the phone remote calls this screen
   lightsHoldSec: 60,     // the matchup screen stays on that game this long
   lightsMainSec: 40,     // the main screen stays on it this long
   statsView: false,      // ?view=stats: the Matchup Stats screen (the side TVs): the game the matchup screen is on, in detail
@@ -2814,6 +2818,8 @@ function readParams() {
     if (k === 'statsec' && +v >= 5) CONFIG.statsPanelSec = +v;
     if (k === 'statpanel') CONFIG.statsPanel = v;
     if (k === 'lightsfollow') CONFIG.lightsFollow = v !== '0';
+    if (k === 'remote') CONFIG.remoteCode = v;
+    if (k === 'name') CONFIG.screenName = v.slice(0, 24);
     if (k === 'statsgrow' && +v >= 1) CONFIG.statsMaxGrow = +v;
     if (k === 'team' && v) CONFIG.muTeam = v.toLowerCase();
     if (k === 'gotd') CONFIG.gotd = v !== '0';
@@ -4953,7 +4959,7 @@ var MU_ONCE = { '2026-11-19': { use: 'gotd', skip: ['SA'] }, '2026-11-20': { use
 function muOnce() { var o = MU_ONCE[gotdDay()]; return !o ? null : (typeof o === 'string' ? { use: o, skip: [] } : o); }
 /* the season default: red zone style while football is on (live NFL / college); nobody inside the 20: the best live football
    game (the Bears / USC first), staying on it till a drive gets close; no football on: the usual picks */
-function muRzSeason() { return !!CONFIG.muRedZone && gotdDay() < CONFIG.muRedZone && !footballOff(new Date()) && !CONFIG.muTeam; }
+function muRzSeason() { if (rm.rz !== null) return rm.rz && !CONFIG.muTeam; return !!CONFIG.muRedZone && gotdDay() < CONFIG.muRedZone && !footballOff(new Date()) && !CONFIG.muTeam; }
 function muFootballLive() { var A = muAll(); for (var i = 0; i < A.length; i++) if ((A[i].lg === 'nfl' || A[i].lg === 'ncaaf') && A[i].g.live) return true; return false; }
 var muRzBest = '';
 function muBestFootball() {
@@ -5617,7 +5623,7 @@ function statsTick() {
    screen (or the page with its card) for CONFIG.lightsMainSec; the matchup screen (and the stats screen that
    follows it) switches to that game for CONFIG.lightsHoldSec. Only games the ticker has on its own list count,
    and a game in crunch time keeps the screen. */
-var lights = { pin: null, seen: {}, es: null, last: null, timer: 0 };
+var lights = { pin: null, seen: {}, es: null, last: null, timer: 0, maxT: 0 };
 function lightsGame(m) {
   var L = (state.data[m.lg] && state.data[m.lg].games) || [], i, out = [];
   for (i = 0; i < L.length; i++) out.push({ g: L[i], lg: m.lg });
@@ -5631,7 +5637,7 @@ function lightsPinned() {                         // the matchup screen's game w
   var x = lightsGame(lights.pin.m);
   return x && !isFinal(x.g) || (x && new Date().getTime() - lights.pin.at < 30000) ? x : null;
 }
-function lightsBusy(g) { return tdr.on || koBusy() || (crunchLock.id && crunchLock.id !== g.id); }
+function lightsBusy(g) { return rmHeld() || tdr.on || koBusy() || (crunchLock.id && crunchLock.id !== g.id); }
 function lightsMsg(m) {
   if (!m || !m.lg) return;
   lights.last = { m: m, at: new Date().getTime() };
@@ -5653,23 +5659,144 @@ function lightsMsg(m) {
   if (at !== state.pageIndex) { ptLastKey = ''; state.pageIndex = at; renderPage(); }
   state.holdOnce = CONFIG.lightsMainSec; scheduleRotate();
 }
-function lightsListen() {
-  if (!CONFIG.lightsFollow || !CONFIG.lightsChannel || OUTER || DEMO || !window.EventSource) return;
+function lightsListen() {                         // one line to ntfy.sh for both the lights' channel and your private remote channel
+  var tops = [];
+  if (CONFIG.lightsFollow && CONFIG.lightsChannel) tops.push(CONFIG.lightsChannel);
+  if (rm.topic) tops.push(rm.topic);
+  if (!tops.length || OUTER || DEMO || !window.EventSource) return;
   try {
-    lights.es = new EventSource('https://ntfy.sh/' + encodeURIComponent(CONFIG.lightsChannel) + '/sse');
+    lights.es = new EventSource('https://ntfy.sh/' + tops.join(',') + '/sse');
     lights.es.onmessage = function (e) {
       try {
         var d = JSON.parse(e.data);
         if (!d || d.event !== 'message' || lights.seen[d.id]) return;
         lights.seen[d.id] = 1;
-        if (d.time && Math.abs(new Date().getTime() / 1000 - d.time) > 300) return;   // an old note (a reconnect)
-        lightsMsg(JSON.parse(d.message));
+        if (d.time && d.time < (lights.maxT || 0) - 300) return;     // an old note replayed after a reconnect (by ntfy's clock, so a TV's own clock doesn't matter)
+        if (d.time && d.time > (lights.maxT || 0)) lights.maxT = d.time;
+        var m = JSON.parse(d.message);
+        if (rm.topic && d.topic === rm.topic) rmMsg(m); else lightsMsg(m);
       } catch (x) {}
     };
+    lights.es.onopen = function () { if (rm.topic && !rm.said) { rm.said = 1; rmSay(); } };   // tell the remote this screen is here
     lights.es.onerror = function () {                // the browser retries a dropped line by itself; one it gave up on: start over in a minute
       if (lights.es && lights.es.readyState === 2) { try { lights.es.close(); } catch (x) {} lights.es = null; setTimeout(lightsListen, 60000); }
     };
   } catch (e) {}
+}
+
+/* =================== THE PHONE REMOTE (remote.html) ===================
+   Your phone sends commands on a private ntfy.sh channel: fancave-remote-<code>. A screen listens to it when its
+   link has &remote=<code> (remembered on that TV after the first time). The code is never in this file.
+   Commands: {cmd:'game', lg, id, away, home, to, hold} put a game up; {cmd:'redzone', on} the matchup screen's red
+   zone on / off; {cmd:'page', page:'wrap'|'rq', hold} the Wire Wrap or RECRUITING on the main screen;
+   {cmd:'normal', to} back to normal; {cmd:'ping'} every screen answers {cmd:'here', screen, name, showing, held}.
+   to: 'all', 'main', 'side' (matchup + stats), 'matchup', 'stats'. hold: seconds (0 = until "back to normal", at
+   most 4 hours). While the remote holds a screen, kickoffs, crunch time, touchdown jumps and the lights wait. */
+var rm = { code: '', topic: '', pin: null, page: null, rz: null, id: 'tv' + Math.floor(Math.random() * 1e9).toString(36), said: 0, saveWrap: null, saveRq: null };
+function rmInit() {
+  var c = CONFIG.remoteCode;
+  try { if (c) window.localStorage.setItem('fcw_remote', c); else c = window.localStorage.getItem('fcw_remote') || ''; } catch (e) {}
+  c = String(c || '').toLowerCase();
+  if (c === 'off') { try { window.localStorage.removeItem('fcw_remote'); } catch (e) {} c = ''; }
+  if (/^[a-z0-9]{6,24}$/.test(c)) { rm.code = c; rm.topic = 'fancave-remote-' + c; }
+  try { var z = window.localStorage.getItem('fcw_rmrz'); if (z === '1' || z === '0') rm.rz = z === '1'; } catch (e) {}
+}
+function rmScreen() { return CONFIG.statsView ? 'stats' : (CONFIG.view === 'matchup' ? 'matchup' : 'main'); }
+function rmFor(to) { var s = rmScreen(); return !to || to === 'all' || to === s || (to === 'side' && s !== 'main'); }
+function rmNow() { return new Date().getTime(); }
+function rmHeld() { return !!((rm.pin && rmNow() < rm.pin.until) || (rm.page && rmNow() < rm.page.until)); }
+function rmPinned() { return rm.pin && rmNow() < rm.pin.until ? lightsGame(rm.pin.m) : null; }
+function rmShowing() {
+  var pg = state.pages[state.pageIndex];
+  if (!pg) return 'starting up';
+  if (pg.game) return pg.game.teams.away.abbreviation + ' @ ' + pg.game.teams.home.abbreviation + (pg.game.live ? ' (live)' : '');
+  if (pg.wrap) return 'The Wire Wrap';
+  if (pg.rq) return 'Recruiting';
+  return (LEAGUE_NAMES[pg.lg] || String(pg.lg || '').toUpperCase()) + ' scores';
+}
+function rmSay() {                                  // this screen, to the remote (a moment later, so screens don't all answer at once)
+  if (!rm.topic) return;
+  setTimeout(function () {
+    try {
+      var held = rm.pin && rmNow() < rm.pin.until ? rm.pin.until : (rm.page && rmNow() < rm.page.until ? rm.page.until : 0);
+      var x = new XMLHttpRequest();
+      x.open('POST', 'https://ntfy.sh/' + rm.topic, true);
+      x.send(JSON.stringify({ cmd: 'here', from: rm.id, screen: rmScreen(), name: CONFIG.screenName || '', showing: rmShowing(), held: held, rz: CONFIG.view === 'matchup' ? (rm.rz === null ? 'auto' : (rm.rz ? 'on' : 'off')) : '' }));
+    } catch (e) {}
+  }, 300 + Math.random() * 2200);
+}
+function rmRedraw() { buildPages(); if (CONFIG.view === 'matchup') state.pageIndex = 0; if (!rmMainHold()) { renderPage(); scheduleRotate(); } }
+function rmMsg(m) {
+  if (!m || !m.cmd || m.cmd === 'here') return;
+  if (m.cmd === 'ping') return rmSay();
+  if (!rmFor(m.to)) return;
+  var hold = Math.min(+m.hold > 0 ? +m.hold : 4 * 3600, 4 * 3600) * 1000;
+  if (m.cmd === 'game' && m.lg) {
+    if (!lightsGame(m)) { rmSay(); return; }                              // not a game this screen has
+    rm.pin = { m: m, until: rmNow() + hold };
+    if (CONFIG.view !== 'matchup') rmEndPage();
+  } else if (m.cmd === 'redzone') {
+    if (CONFIG.view !== 'matchup') return;
+    rm.rz = m.on === 'auto' ? null : !!m.on;
+    try { if (rm.rz === null) window.localStorage.removeItem('fcw_rmrz'); else window.localStorage.setItem('fcw_rmrz', rm.rz ? '1' : '0'); } catch (e) {}
+    if (rm.rz !== null) rm.pin = null;
+  } else if (m.cmd === 'page' && CONFIG.view !== 'matchup') {
+    rmEndPage(); rm.pin = null;
+    if (m.page === 'wrap') { rm.saveWrap = CONFIG.wrapPreview; CONFIG.wrapPreview = new Date().getHours() < 15 ? 'morning' : 'night'; }
+    else if (m.page === 'rq') { if (!rq.d) { rmSay(); return; } rm.saveRq = CONFIG.recruiting; CONFIG.recruiting = 'force'; }
+    else return;
+    rm.page = { kind: m.page, until: rmNow() + hold };
+  } else if (m.cmd === 'normal') {
+    rm.pin = null; rmEndPage();
+    if (CONFIG.view === 'matchup') { rm.rz = null; try { window.localStorage.removeItem('fcw_rmrz'); } catch (e) {} }
+  } else return;
+  if (m.cmd === 'page' && m.page === 'wrap') { rmPill(); try { loadWrap(function () { rmRedraw(); rmSay(); }); } catch (e) {} return; }   // the Wrap reads its games first
+  rmRedraw();
+  rmPill();
+  rmSay();
+}
+function rmEndPage() {                              // put the Wrap / RECRUITING settings back
+  if (!rm.page) return;
+  if (rm.page.kind === 'wrap') CONFIG.wrapPreview = rm.saveWrap || '';
+  if (rm.page.kind === 'rq') CONFIG.recruiting = rm.saveRq === undefined || rm.saveRq === null ? true : rm.saveRq;
+  rm.page = null;
+}
+function rmMainHold() {                             // main screen: the remote's pick stays up (true: handled)
+  if (CONFIG.view === 'matchup' || !rmHeld()) return false;
+  var P = state.pages, at = -1, i;
+  if (rm.page && rm.page.kind === 'rq') {           // RECRUITING: its screens in turn
+    for (i = 1; i <= P.length && at < 0; i++) { var c = P[(state.pageIndex + i) % P.length]; if (c.rq) at = (state.pageIndex + i) % P.length; }
+    if (at < 0) return false;
+    if (at !== state.pageIndex || !P[state.pageIndex].rq) { state.pageIndex = at; renderPage(); }
+    scheduleRotate();
+    return true;
+  }
+  if (rm.page) return false;                        // the Wrap: its own rotation
+  var x = rmPinned();
+  if (!x) return false;
+  for (i = 0; i < P.length && at < 0; i++) if (P[i].pt && P[i].game && P[i].game.id === x.g.id) at = i;
+  for (i = 0; i < P.length && at < 0; i++) if (!P[i].pt && !P[i].lines && P[i].games) for (var j = 0; j < P[i].games.length; j++) if (P[i].games[j] && P[i].games[j].id === x.g.id) { at = i; break; }
+  if (at < 0) return false;
+  if (at !== state.pageIndex) { ptLastKey = ''; state.pageIndex = at; renderPage(); }
+  if (state.rotTimer) clearTimeout(state.rotTimer);
+  state.rotTimer = setTimeout(rotate, 15000);
+  pbarRun(0);
+  return true;
+}
+function rmPill() {                                 // a small tag while the remote holds this screen
+  var el = $('rmpill'), held = rmHeld();
+  if (!held) { if (el) el.style.display = 'none'; return; }
+  if (!el) { el = document.createElement('div'); el.id = 'rmpill'; document.body.appendChild(el); }
+  var until = rm.pin && rmNow() < rm.pin.until ? rm.pin.until : rm.page.until, left = Math.max(0, Math.round((until - rmNow()) / 60000));
+  el.innerHTML = '<b>REMOTE</b>' + (left > 120 ? 'until you say' : (left >= 1 ? left + ' min' : 'under a minute'));
+  el.style.display = 'block';
+}
+function rmTick() {                                 // a hold that ran out: back to the usual
+  var now = rmNow(), changed = false;
+  if (rm.pin && now >= rm.pin.until) { rm.pin = null; changed = true; }
+  if (rm.page && now >= rm.page.until) { rmEndPage(); changed = true; }
+  if (changed) { rmRedraw(); rmSay(); }
+  rmPill();
 }
 function statsStart() { if (CONFIG.statsView) { statsTick(); setInterval(function () { try { statsTick(); } catch (e) {} }, 1000); } }
 
@@ -5681,6 +5808,8 @@ function muClockIdx() { return state.pages.length > 1 ? Math.floor(new Date().ge
 function muPages() {
   var now = new Date().getTime(), i;
   if (new Date().getDay() === 6) muFetch();                           // Saturday: the whole college slate, for the ABC night game
+  var rmx = rmPinned();
+  if (rmx) return [muPage(rmx, 60)];                                   // the phone remote's pick
   var lpx = lightsPinned();
   if (lpx) return [muPage(lpx, 60)];                                   // the lights just went off for this game
   var once = muOnce();
@@ -7999,7 +8128,7 @@ function detectJump() {
   return CONFIG.bigPlayJump ? hit : null;
 }
 function jumpTo(hit) {
-  if (!hit) return false;
+  if (!hit || rmHeld()) return false;
   for (var i = 0; i < state.pages.length; i++) {
     var pg = state.pages[i];
     if (!pg.pt || !pg.game || pg.game.id !== hit.id) continue;
@@ -10376,6 +10505,7 @@ function koTargets() {                          // the big screens whose game is
 }
 function koCur() { var p = state.pages[state.pageIndex]; return p && p.pt && p.game ? p : null; }
 function koGo(t, secs) {
+  if (rmHeld()) return;
   var c = koCur();
   if (!c || c.game.id !== t.g.id) { ptLastKey = ''; state.pageIndex = t.i; renderPage(); }
   state.holdOnce = Math.round(secs); scheduleRotate();
@@ -13328,7 +13458,7 @@ function inCrunch(g, lg) {                      // the last 2:00 of a half / the
   return sec >= 0 && sec <= 120;
 }
 function crunchJump() {                         // the only live big game just hit its last 2:00: go now, don't wait out this screen
-  if (!CONFIG.crunch || tdr.on || koBusy()) return;
+  if (!CONFIG.crunch || tdr.on || koBusy() || rmHeld()) return;
   if (CONFIG.view === 'matchup') {
     var cp = state.pages[state.pageIndex];
     if (cp && cp.pt && inCrunch(cp.game, cp.lg)) return;
@@ -13346,7 +13476,7 @@ function liveBigGames() {                       // the different live games that
   return out;
 }
 function crunchCheck() {                        // true: stay where we are (or we just moved to the crunch-time game)
-  if (!CONFIG.crunch) return false;
+  if (!CONFIG.crunch || rmHeld()) return false;
   if (CONFIG.view === 'matchup') {                                    // matchup view: a game in its last 2:00 holds the screen until halftime / the final
     var cur = state.pages[state.pageIndex], ci = cur && cur.pt && inCrunch(cur.game, cur.lg) ? state.pageIndex : -1;
     for (var q = 0; q < state.pages.length && ci < 0; q++) if (state.pages[q].pt && inCrunch(state.pages[q].game, state.pages[q].lg)) ci = q;
@@ -13386,6 +13516,7 @@ function rotate() {
   if (tdr.on) { state.rotTimer = setTimeout(rotate, 3500); return; }   // a touchdown run is crossing the screen
   if (reloadIfWanted()) return;                           // a new version of the ticker: load it between screens
   if (state.rotTimer) clearTimeout(state.rotTimer);
+  if (rmMainHold()) return;                               // the phone remote is holding this screen
   if (crunchCheck()) return;                              // the last 2:00 of a half: stay on the game
   if (state.pages.length > 1) { var nx = CONFIG.view === 'matchup' ? muClockIdx() : (state.pageIndex + 1) % state.pages.length; if (CONFIG.view !== 'matchup' || nx !== state.pageIndex) { state.pageIndex = nx; renderPage(); } }
   scheduleRotate();
@@ -13996,7 +14127,9 @@ snapLoad();                                                     // the last scor
 refreshAll();
 scheduleRotate();
 statsStart();
+rmInit();
 lightsListen();
+setInterval(function () { try { rmTick(); } catch (e) {} }, 2000);
 setInterval(antiBurn, 10 * 60000);
 setInterval(staleCheck, 15000);
 if (CONFIG.tdTest) setTimeout(function () {                      // ?tdtest=CHI (or ncaaf:USC): show the touchdown run once

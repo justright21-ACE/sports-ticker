@@ -14,6 +14,8 @@ It also has a box that explains any TV's link. **Everything that's been built, i
 | Matchup | [matchup.html](https://justright21-ace.github.io/sports-ticker/matchup.html) | One game at a time: the field, the drive, timeouts and challenges, every flag; red zone mode while football is live |
 | Matchup Stats | [stats.html](https://justright21-ace.github.io/sports-ticker/stats.html) | The matchup screen's game in numbers: tale of the tape, form, injuries, live team stats, box score, scoring, win probability |
 
+**Phone remote:** [remote.html](https://justright21-ace.github.io/sports-ticker/remote.html). Put any of today's games on every screen, the main TV or the side TVs (1, 5, 15 minutes or until you say), Bears / USC game buttons, the Wire Wrap or RECRUITING on the main TV, red zone on / off / auto, back to normal, and which screens are listening and what each shows. Add it to your home screen and it opens like an app. It talks to the TVs on a private ntfy.sh channel; each TV's link needs `&remote=<your code>` once (the gear in the remote shows the code and the full links). A screen the remote is holding shows a small REMOTE tag.
+
 Favorites: Bears, Eagles, USC, Wisconsin, Spurs, Bulls, White Sox, Blackhawks (the `favorites` setting in index.html).
 
 ## Options people actually use
@@ -31,6 +33,8 @@ Add them after a `?`, joined with `&` (for example `matchup.html?team=chi&statse
 | `?flags=0` | No penalty FLAG banners |
 | `?statsec=20` | Seconds per Matchup Stats panel |
 | `?statsgrow=1` | Matchup Stats panels stay at normal size |
+| `?remote=<code>` | Listen to your phone remote (once; the TV remembers it). `?remote=off` forgets it |
+| `?name=left` | What the remote calls this screen |
 
 ## What runs in the background
 
@@ -51,6 +55,7 @@ Add them after a `?`, joined with `&` (for example `matchup.html?team=chi&statse
 
 - `index.html`: the whole ticker (all three screens). `matchup.html` and `stats.html` just forward to it.
 - `help.html`: the options page.
+- `remote.html` (+ `remote.webmanifest`, `img/remote-*.png`): the phone remote.
 - `img/`: helmets, touchdown animals, broadcast badges, playoff art.
 - `data/`: files the GitHub jobs keep up to date.
 - `tools/`: the job scripts (`hs_scores.py`, `recruits.py`), the safety check (`check/`) and the lights program (`lights/`).
