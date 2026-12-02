@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FanCave Remote</title>
+<link rel="manifest" href="remote.webmanifest">
+<meta name="theme-color" content="#0b1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FanCave">
+<link rel="apple-touch-icon" href="img/remote-180.png">
+<link rel="icon" href="img/remote-192.png">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: #0b1020; color: #e8ecf5; font: 16px/1.4 -apple-system, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { padding: env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 90px); }
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; padding: 14px 16px 12px; background: rgba(11,16,32,0.96); border-bottom: 2px solid #f5b800; }
+  header h1 { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: .5px; flex: 1; } header h1 span { color: #f5b800; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #5d6888; display: inline-block; margin-right: 6px; } .dot.on { background: #3ddc84; }
+  #conn { font-size: 13px; color: #9aa6c4; font-weight: 600; } .gear { margin-left: 12px; background: none; border: 0; color: #9aa6c4; font-size: 22px; padding: 2px 4px; }
+  main { padding: 6px 14px; max-width: 640px; margin: 0 auto; }
+  h2 { font-size: 12px; letter-spacing: 2px; color: #f5b800; margin: 18px 2px 8px; text-transform: uppercase; display: flex; align-items: center; }
+  h2 button { margin-left: auto; background: none; border: 0; color: #7fdcff; font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+  .card { background: #121a33; border: 1px solid #26304f; border-radius: 14px; overflow: hidden; }
+  .scr { display: flex; align-items: center; padding: 11px 14px; border-top: 1px solid #1d2645; } .scr:first-child { border-top: 0; }
+  .scr b { font-size: 15px; } .scr span { display: block; font-size: 13px; color: #9aa6c4; } .scr em { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 800; color: #0b1020; background: #f5b800; padding: 3px 7px; border-radius: 6px; }
+  .none { padding: 14px; color: #9aa6c4; font-size: 14px; }
+  .big { display: block; width: 100%; padding: 16px; border-radius: 14px; border: 0; background: #f5b800; color: #0b1020; font-size: 17px; font-weight: 900; letter-spacing: .5px; margin-top: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn { padding: 14px 10px; border-radius: 12px; border: 1px solid #2f3a5e; background: #172042; color: #fff; font-size: 15px; font-weight: 800; text-align: center; }
+  .btn small { display: block; font-size: 12px; color: #9aa6c4; font-weight: 600; margin-top: 2px; } .btn:disabled { opacity: .35; }
+  .btn:active, .big:active, .gm:active { transform: scale(.98); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; } .chip { padding: 8px 13px; border-radius: 20px; border: 1px solid #2f3a5e; background: #121a33; color: #c9d0e0; font-size: 14px; font-weight: 700; }
+  .chip.on { background: #f5b800; border-color: #f5b800; color: #0b1020; }
+  .gm { display: flex; align-items: center; width: 100%; text-align: left; padding: 12px 14px; border: 0; border-top: 1px solid #1d2645; background: none; color: #fff; font: inherit; }
+  .gm:first-child { border-top: 0; } .gm.fav { background: rgba(245,184,0,0.12); box-shadow: inset 4px 0 0 #f5b800; } .gm.fav .tm div span { color: #ffd76a; }
+  .gm .lg { flex: none; width: 50px; font-size: 11px; font-weight: 900; color: #9aa6c4; letter-spacing: 1px; }
+  .gm .tm { flex: 1; min-width: 0; } .gm .tm div { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; } .gm .tm div i { font-style: normal; font-weight: 900; }
+  .gm .tm small { color: #9aa6c4; font-size: 12px; } .gm .st { flex: none; width: 74px; text-align: right; font-size: 12px; font-weight: 800; color: #9aa6c4; } .gm .st.live { color: #ff5a5a; }
+  .gm .rk { color: #9aa6c4; font-size: 11px; margin-right: 4px; font-weight: 700; }
+  #toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 22px); transform: translateX(-50%) translateY(120px); background: #f5b800; color: #0b1020; font-weight: 900; padding: 12px 18px; border-radius: 24px; transition: transform .25s; z-index: 20; max-width: 90vw; text-align: center; }
+  #toast.on { transform: translateX(-50%) translateY(0); }
+  .sheet { position: fixed; inset: 0; background: rgba(5,8,16,0.8); z-index: 30; display: none; } .sheet.on { display: block; }
+  .sheet .in { position: absolute; left: 0; right: 0; bottom: 0; max-height: 92vh; overflow: auto; background: #121a33; border-radius: 18px 18px 0 0; padding: 18px 16px calc(env(safe-area-inset-bottom) + 20px); }
+  .sheet h3 { margin: 0 0 6px; font-size: 18px; } .sheet p { color: #c9d0e0; font-size: 14px; margin: 6px 0 12px; }
+  .code { font: 900 28px ui-monospace, Menlo, monospace; letter-spacing: 3px; color: #f5b800; text-align: center; padding: 10px; background: #0b1020; border-radius: 12px; margin: 8px 0 14px; }
+  .lnk { background: #0b1020; border: 1px solid #26304f; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; } .lnk b { display: block; font-size: 13px; color: #9aa6c4; } .lnk code { display: block; word-break: break-all; font-size: 13px; color: #7fdcff; margin: 4px 0 6px; }
+  .lnk button, .sheet .row button { background: #26304f; color: #fff; border: 0; border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: 13px; }
+  .sheet input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #3a4566; background: #0b1020; color: #fff; font-size: 16px; }
+  .sheet .row { display: flex; gap: 8px; margin-top: 8px; } .sheet .row input { flex: 1; }
+  .close { float: right; background: none; border: 0; color: #9aa6c4; font-size: 26px; line-height: 1; }
+  .note { color: #8a94b0; font-size: 12px; margin: 8px 2px; }
+</style>
+</head>
+<body>
+<header><h1>FANCAVE <span>REMOTE</span></h1><span id="conn"><i class="dot"></i>connecting</span><button class="gear" id="gear" aria-label="Setup">&#9881;</button></header>
+<main>
+  <h2>Screens <button id="refresh">Refresh</button></h2>
+  <div class="card" id="screens"><div class="none">Looking for screens…</div></div>
+
+  <button class="big" id="normal">BACK TO NORMAL</button>
+
+  <h2>Send to</h2>
+  <div class="chips" id="to"><button class="chip on" data-v="all">Every screen</button><button class="chip" data-v="main">Main TV</button><button class="chip" data-v="side">Side TVs</button></div>
+  <h2>For</h2>
+  <div class="chips" id="hold"><button class="chip" data-v="60">1 min</button><button class="chip on" data-v="300">5 min</button><button class="chip" data-v="900">15 min</button><button class="chip" data-v="0">Until I say</button></div>
+
+  <h2>Quick</h2>
+  <div class="grid">
+    <button class="btn" id="bears" disabled>BEARS GAME<small id="bearsSub">not today</small></button>
+    <button class="btn" id="usc" disabled>USC GAME<small id="uscSub">not today</small></button>
+    <button class="btn" id="wrap">WIRE WRAP<small>main TV</small></button>
+    <button class="btn" id="rq">RECRUITING<small>main TV</small></button>
+  </div>
+  <h2>Red zone <small style="margin-left:8px;color:#8a94b0;letter-spacing:0;text-transform:none;font-weight:600">matchup screen</small></h2>
+  <div class="chips" id="rz"><button class="chip" data-v="on">On</button><button class="chip" data-v="off">Off</button><button class="chip on" data-v="auto">Auto</button></div>
+
+  <h2>Today's games <button id="reload">Reload</button></h2>
+  <div class="card" id="games"><div class="none">Loading games…</div></div>
+  <p class="note">Tap a game to put it on the screens you picked above. Your teams are in gold.</p>
+</main>
+<div id="toast"></div>
+
+<div class="sheet" id="setup"><div class="in">
+  <button class="close" id="setupClose">&times;</button>
+  <h3>Set up your screens</h3>
+  <p>This remote talks to the TVs on a private channel. Your code:</p>
+  <div class="code" id="codeShow"></div>
+  <p>Add <b>&amp;remote=<span class="cc"></span></b> to each TV's link once (each TV remembers it after that). These are the links with it added:</p>
+  <div id="links"></div>
+  <p>To tell the side TVs apart here, add a name too, like <b>&amp;name=left</b>.</p>
+  <p>Using a second phone? Type the code from the first one here:</p>
+  <div class="row"><input id="codeIn" placeholder="code" autocapitalize="off" autocomplete="off"><button id="codeUse">Use</button></div>
+  <p class="note">Install it: in Safari, Share &rarr; Add to Home Screen. In Chrome, &#8942; &rarr; Add to Home screen. It opens like an app.</p>
+</div></div>
+
+<script>
+var BASE = location.href.replace(/[^\/]*$/, '');
+var FAV = { nfl: ['CHI', 'PHI'], ncaaf: ['USC', 'WIS'], nba: ['SA', 'CHI'], mlb: ['CHW', 'CWS'], nhl: ['CHI'], ncaab: [] };
+var LGS = [['nfl', 'football/nfl', 'NFL', [9, 10, 11, 12, 1, 2]], ['ncaaf', 'football/college-football', 'CFB', [8, 9, 10, 11, 12, 1]], ['nba', 'basketball/nba', 'NBA', [10, 11, 12, 1, 2, 3, 4, 5, 6]],
+           ['ncaab', 'basketball/mens-college-basketball', 'CBB', [11, 12, 1, 2, 3, 4]], ['nhl', 'hockey/nhl', 'NHL', [10, 11, 12, 1, 2, 3, 4, 5, 6]], ['mlb', 'baseball/mlb', 'MLB', [3, 4, 5, 6, 7, 8, 9, 10, 11]]];
+var code = '', topic = '', es = null, screens = {}, games = [], to = 'all', hold = 300;
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function toast(t) { var el = $('toast'); el.textContent = t; el.className = 'on'; clearTimeout(toast.t); toast.t = setTimeout(function () { el.className = ''; }, 2200); }
+function newCode() { var a = 'abcdefghjkmnpqrstuvwxyz23456789', c = ''; var r = new Uint32Array(8); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(r) : r.forEach(function (x, i) { r[i] = Math.random() * 1e9; }); for (var i = 0; i < 8; i++) c += a[r[i] % a.length]; return c; }
+function setCode(c) {
+  code = c; topic = 'fancave-remote-' + c;
+  try { localStorage.setItem('fcr_code', c); } catch (e) {}
+  $('codeShow').textContent = c; document.querySelectorAll('.cc').forEach(function (x) { x.textContent = c; });
+  var L = [['Main TV', 'index.html'], ['Matchup screen', 'matchup.html'], ['Matchup Stats', 'stats.html']];
+  $('links').innerHTML = L.map(function (l) { var u = BASE + l[1] + '?remote=' + c; return '<div class="lnk"><b>' + l[0] + '</b><code>' + esc(u) + '</code><button data-u="' + esc(u) + '">Copy</button></div>'; }).join('') +
+    '<p class="note">A TV that already has options in its link (like <b>?team=chi</b>): add <b>&amp;remote=' + c + '</b> at the end instead.</p>';
+  $('links').querySelectorAll('button').forEach(function (b) { b.onclick = function () { copy(b.getAttribute('data-u')); }; });
+  listen();
+}
+function copy(t) { try { navigator.clipboard.writeText(t).then(function () { toast('Copied'); }, function () { prompt('Copy this:', t); }); } catch (e) { prompt('Copy this:', t); } }
+function send(msg, label) {
+  if (!topic) return;
+  fetch('https://ntfy.sh/' + topic, { method: 'POST', body: JSON.stringify(msg) }).then(function (r) { toast(r.ok ? label : 'The channel is busy: try again in a few seconds'); }, function () { toast('No connection'); });
+}
+function listen() {
+  if (es) try { es.close(); } catch (e) {}
+  screens = {}; drawScreens();
+  es = new EventSource('https://ntfy.sh/' + topic + '/sse');
+  es.onopen = function () { $('conn').innerHTML = '<i class="dot on"></i>connected'; ping(); };
+  es.onerror = function () { $('conn').innerHTML = '<i class="dot"></i>reconnecting'; };
+  es.onmessage = function (e) {
+    try { var d = JSON.parse(e.data), m = JSON.parse(d.message); if (m.cmd !== 'here') return; m.at = Date.now(); screens[m.from] = m; drawScreens(); } catch (x) {}
+  };
+}
+function ping() { screens = {}; drawScreens('Asking the screens…'); fetch('https://ntfy.sh/' + topic, { method: 'POST', body: JSON.stringify({ cmd: 'ping' }) }).catch(function () {}); setTimeout(function () { if (!Object.keys(screens).length) drawScreens('No screens answered. Check that each TV\'s link has &remote=' + code + ' (tap the gear).'); }, 6000); }
+function drawScreens(msg) {
+  var L = Object.keys(screens).map(function (k) { return screens[k]; }), order = { main: 0, matchup: 1, stats: 2 };
+  L.sort(function (a, b) { return (order[a.screen] - order[b.screen]) || String(a.name).localeCompare(b.name); });
+  var nm = { main: 'Main TV', matchup: 'Matchup screen', stats: 'Matchup Stats' };
+  $('screens').innerHTML = L.length ? L.map(function (s) {
+    var left = s.held ? Math.max(0, Math.round((s.held - Date.now()) / 60000)) : 0;
+    return '<div class="scr"><div><b>' + esc(nm[s.screen] || s.screen) + (s.name ? ' · ' + esc(s.name) : '') + '</b><span>' + esc(s.showing) + (s.rz && s.rz !== 'auto' ? ' · red zone ' + esc(s.rz) : '') + '</span></div>' +
+           (s.held ? '<em>HELD' + (left > 120 ? '' : ' ' + left + 'm') + '</em>' : '') + '</div>';
+  }).join('') : '<div class="none">' + esc(msg || 'Looking for screens…') + '</div>';
+}
+function ymd(d) { return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
+function loadGames() {
+  var mo = new Date().getMonth() + 1, day = ymd(new Date()), jobs = LGS.filter(function (l) { return l[3].indexOf(mo) >= 0; }), out = [];
+  $('games').innerHTML = '<div class="none">Loading games…</div>';
+  Promise.all(jobs.map(function (l) {
+    var q = 'https://site.api.espn.com/apis/site/v2/sports/' + l[1] + '/scoreboard?dates=' + day + (l[0] === 'ncaaf' ? '&groups=80&limit=300' : '&limit=200');
+    return fetch(q).then(function (r) { return r.json(); }).then(function (d) {
+      (d.events || []).forEach(function (ev) {
+        var c = ev.competitions && ev.competitions[0], cs = (c && c.competitors) || [], A = cs.filter(function (x) { return x.homeAway === 'away'; })[0], H = cs.filter(function (x) { return x.homeAway === 'home'; })[0];
+        if (!A || !H) return;
+        var st = (ev.status && ev.status.type) || {}, fav = FAV[l[0]] && (FAV[l[0]].indexOf(A.team.abbreviation) >= 0 || FAV[l[0]].indexOf(H.team.abbreviation) >= 0);
+        var rk = function (x) { var r = x.curatedRank && x.curatedRank.current; return r && r <= 25 ? r : 0; };
+        if (l[0] === 'ncaaf' && !fav && !rk(A) && !rk(H)) return;                       // college football: ranked teams and yours
+        out.push({ lg: l[0], tag: l[2], id: String(ev.id), a: A.team.abbreviation, h: H.team.abbreviation, an: A.team.shortDisplayName || A.team.displayName, hn: H.team.shortDisplayName || H.team.displayName,
+                   as: A.score, hs: H.score, ar: rk(A), hr: rk(H), state: st.state, detail: st.shortDetail || '', t: Date.parse(ev.date), fav: fav });
+      });
+    }).catch(function () {});
+  })).then(function () { games = out; drawGames(); });
+}
+function drawGames() {
+  var rank = { 'in': 0, pre: 1, post: 2 };
+  games.sort(function (x, y) { return (rank[x.state] - rank[y.state]) || (y.fav - x.fav) || (x.state === 'post' ? y.t - x.t : x.t - y.t); });
+  var tm = function (n, ab, r, sc, show) { return '<div><span>' + (r ? '<span class="rk">' + r + '</span>' : '') + esc(n) + '</span>' + (show ? '<i>' + esc(sc) + '</i>' : '') + '</div>'; };
+  $('games').innerHTML = games.length ? games.map(function (g, i) {
+    var live = g.state === 'in', st = g.state === 'pre' ? new Date(g.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : g.detail;
+    return '<button class="gm' + (g.fav ? ' fav' : '') + '" data-i="' + i + '"><span class="lg">' + g.tag + '</span><span class="tm">' + tm(g.an, g.a, g.ar, g.as, g.state !== 'pre') + tm(g.hn, g.h, g.hr, g.hs, g.state !== 'pre') + '</span><span class="st' + (live ? ' live' : '') + '">' + esc(st) + '</span></button>';
+  }).join('') : '<div class="none">No games today</div>';
+  $('games').querySelectorAll('.gm').forEach(function (b) { b.onclick = function () { var g = games[+b.getAttribute('data-i')]; sendGame(g); }; });
+  var find = function (lg, ab) { return games.filter(function (g) { return g.lg === lg && (g.a === ab || g.h === ab) && g.state !== 'post'; })[0] || games.filter(function (g) { return g.lg === lg && (g.a === ab || g.h === ab); })[0]; };
+  [['bears', 'nfl', 'CHI'], ['usc', 'ncaaf', 'USC']].forEach(function (q) {
+    var g = find(q[1], q[2]);
+    $(q[0]).disabled = !g; $(q[0] + 'Sub').textContent = g ? g.a + ' @ ' + g.h + ' · ' + (g.state === 'in' ? 'live' : (g.state === 'pre' ? new Date(g.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'final')) : 'not today';
+    $(q[0]).onclick = function () { if (g) sendGame(g); };
+  });
+}
+function whereLabel(t) { return t === 'main' ? 'the main TV' : (t === 'side' ? 'the side TVs' : 'every screen'); }
+function holdLabel() { return hold ? (hold < 3600 ? ' for ' + Math.round(hold / 60) + ' min' : '') : ' until you say'; }
+function sendGame(g, t) { t = t || to; send({ cmd: 'game', lg: g.lg, id: g.id, away: g.a, home: g.h, to: t, hold: hold }, g.a + ' @ ' + g.h + ' on ' + whereLabel(t) + holdLabel()); }
+function chips(id, cb) { $(id).querySelectorAll('.chip').forEach(function (c) { c.onclick = function () { $(id).querySelectorAll('.chip').forEach(function (x) { x.className = 'chip'; }); c.className = 'chip on'; cb(c.getAttribute('data-v')); }; }); }
+chips('to', function (v) { to = v; });
+chips('hold', function (v) { hold = +v; });
+chips('rz', function (v) { send({ cmd: 'redzone', on: v === 'auto' ? 'auto' : v === 'on', to: 'side' }, 'Red zone ' + (v === 'auto' ? 'back to automatic' : v)); });
+$('normal').onclick = function () { send({ cmd: 'normal', to: 'all' }, 'Every screen back to normal'); };
+$('wrap').onclick = function () { send({ cmd: 'page', page: 'wrap', to: 'main', hold: hold }, 'The Wire Wrap on the main TV' + holdLabel()); };
+$('rq').onclick = function () { send({ cmd: 'page', page: 'rq', to: 'main', hold: hold }, 'Recruiting on the main TV' + holdLabel()); };
+$('refresh').onclick = ping; $('reload').onclick = loadGames;
+$('gear').onclick = function () { $('setup').className = 'sheet on'; };
+$('setupClose').onclick = function () { $('setup').className = 'sheet'; };
+$('codeUse').onclick = function () { var c = $('codeIn').value.trim().toLowerCase(); if (!/^[a-z0-9]{6,24}$/.test(c)) return toast('Codes are 6 to 24 letters and numbers'); setCode(c); toast('Using ' + c); $('setup').className = 'sheet'; };
+document.addEventListener('visibilitychange', function () { if (!document.hidden && topic) { loadGames(); ping(); } });
+var saved = ''; try { saved = localStorage.getItem('fcr_code') || ''; } catch (e) {}
+var fromLink = (location.search.match(/[?&]code=([a-z0-9]{6,24})/i) || [])[1];
+setCode((fromLink || saved || newCode()).toLowerCase());
+if (!saved && !fromLink) $('setup').className = 'sheet on';                        // first time: show the setup
+loadGames();
+setInterval(loadGames, 60000);
+setInterval(drawScreens, 30000);
+</script>
+</body>
+</html>

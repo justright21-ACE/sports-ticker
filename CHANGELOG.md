@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 1 2026: phone remote
+- `remote.html`, a home-screen web app: today's games (NFL, college football with ranked teams and yours, NBA, men's college basketball, NHL, MLB in season; live first, your teams in gold) to put on every screen, the main TV or the side TVs for 1 / 5 / 15 minutes or until you say; Bears and USC game buttons; the Wire Wrap or RECRUITING on the main TV; red zone on / off / auto for the matchup screen; BACK TO NORMAL; and a live list of the screens listening, what each shows and whether it's held.
+- The TVs listen on a private ntfy.sh channel (`fancave-remote-<code>`), turned on by `&remote=<code>` in a TV's link and remembered on that TV; the code is never in the repo. One connection carries both the lights' channel and the remote's. While the remote holds a screen, kickoff jumps, crunch time, touchdown jumps and the lights wait; a small REMOTE tag shows how long is left. Old notes replayed after a reconnect are judged by ntfy's clock, so a TV with a wrong clock still works.
+
 ## Dec 1 2026 cleanup
 - Safety net: the TVs check that a new version's script parses before they reload to it (a broken edit can't black them out; they keep the version they have), and a GitHub check (`.github/workflows/check.yml`, `tools/check/smoke.js`) loads every screen in a real browser after each change and emails the repo owner if one throws an error.
 - Retired: highlight clips (paused since Nov 8: no TV browser here played them well) and sound. The big screen still borrows a new ESPN clip's photo and headline (`?panelphoto=0` off).
