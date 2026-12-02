@@ -133,9 +133,9 @@ function listen() {
 }
 function ping() { screens = {}; drawScreens('Asking the screens…'); fetch('https://ntfy.sh/' + topic, { method: 'POST', body: JSON.stringify({ cmd: 'ping' }) }).catch(function () {}); setTimeout(function () { if (!Object.keys(screens).length) drawScreens('No screens answered. Check that each TV\'s link has &remote=' + code + ' (tap the gear).'); }, 6000); }
 function drawScreens(msg) {
-  var L = Object.keys(screens).map(function (k) { return screens[k]; }), order = { main: 0, matchup: 1, stats: 2 };
+  var L = Object.keys(screens).map(function (k) { return screens[k]; }), order = { main: 0, matchup: 1, stats: 2, lights: 3 };
   L.sort(function (a, b) { return (order[a.screen] - order[b.screen]) || String(a.name).localeCompare(b.name); });
-  var nm = { main: 'Main TV', matchup: 'Matchup screen', stats: 'Matchup Stats' };
+  var nm = { main: 'Main TV', matchup: 'Matchup screen', stats: 'Matchup Stats', lights: 'Lights' };
   $('screens').innerHTML = L.length ? L.map(function (s) {
     var left = s.held ? Math.max(0, Math.round((s.held - Date.now()) / 60000)) : 0;
     return '<div class="scr"><div><b>' + esc(nm[s.screen] || s.screen) + (s.name ? ' · ' + esc(s.name) : '') + '</b><span>' + esc(s.showing) + (s.rz && s.rz !== 'auto' ? ' · red zone ' + esc(s.rz) : '') + '</span></div>' +

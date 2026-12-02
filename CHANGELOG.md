@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 1 2026: remote focus for the lights, and a big screen for your pick
+- A game sent from the remote to the main TV gets a full big screen with its own YOUR PICK tab (plays, stats and leaders loaded like any big screen), even a game that normally only has a card; it goes away when the hold ends or you tap BACK TO NORMAL.
+- The lights follow the remote: with `"remote_code"` in `lights.json`, the lights program listens to the remote's channel too. While a game is held, it flashes only for that game (watched even if it normally isn't: any league, both teams) plus your own teams' games (`"focus_keep_my_teams": false` for only the pick); everything else is skipped until the hold ends or BACK TO NORMAL. The lights answer the remote's Refresh and show up in its Screens list ("Only KC @ DEN + your teams" / "Your teams + big games").
+
 ## Dec 1 2026: phone remote
 - `remote.html`, a home-screen web app: today's games (NFL, college football with ranked teams and yours, NBA, men's college basketball, NHL, MLB in season; live first, your teams in gold) to put on every screen, the main TV or the side TVs for 1 / 5 / 15 minutes or until you say; Bears and USC game buttons; the Wire Wrap or RECRUITING on the main TV; red zone on / off / auto for the matchup screen; BACK TO NORMAL; and a live list of the screens listening, what each shows and whether it's held.
 - The TVs listen on a private ntfy.sh channel (`fancave-remote-<code>`), turned on by `&remote=<code>` in a TV's link and remembered on that TV; the code is never in the repo. One connection carries both the lights' channel and the remote's. While the remote holds a screen, kickoff jumps, crunch time, touchdown jumps and the lights wait; a small REMOTE tag shows how long is left. Old notes replayed after a reconnect are judged by ntfy's clock, so a TV with a wrong clock still works.
