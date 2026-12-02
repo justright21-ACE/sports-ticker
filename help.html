@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The FanCave Wire · Settings</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b1020; color: #e8ecf5; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  header { padding: 22px 24px 14px; border-bottom: 3px solid #f5b800; background: #121a33; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: .5px; } header h1 span { color: #f5b800; } header p { margin: 4px 0 0; color: #9aa6c4; }
+  main { max-width: 1100px; margin: 0 auto; padding: 18px 20px 60px; }
+  h2 { font-size: 13px; letter-spacing: 2.5px; color: #f5b800; margin: 28px 0 10px; text-transform: uppercase; }
+  .screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .screens a { display: block; background: #121a33; border: 1px solid #26304f; border-radius: 10px; padding: 12px 14px; color: #fff; text-decoration: none; }
+  .screens a b { display: block; font-size: 16px; } .screens a span { color: #9aa6c4; font-size: 13px; } .screens a code { color: #7fdcff; }
+  .check { background: #121a33; border: 1px solid #26304f; border-radius: 10px; padding: 14px; }
+  .check input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #3a4566; background: #0b1020; color: #fff; font-size: 15px; }
+  .check .out { margin-top: 10px; } .check .out div { padding: 6px 0; border-top: 1px solid #26304f; } .check .out .unk { color: #ff8a3d; }
+  .find { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #3a4566; background: #121a33; color: #fff; font-size: 15px; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; } th { text-align: left; font-size: 12px; letter-spacing: 1.5px; color: #9aa6c4; padding: 8px 10px; border-bottom: 2px solid #26304f; }
+  td { padding: 9px 10px; border-bottom: 1px solid #1d2645; vertical-align: top; } td.p code { color: #7fdcff; white-space: nowrap; } td.d { color: #dfe4f0; } td.v code { color: #f5b800; word-break: break-word; }
+  td small { display: block; color: #8a94b0; margin-top: 2px; } tr.grp td { padding-top: 22px; color: #f5b800; font-weight: 700; letter-spacing: 1px; border-bottom: 1px solid #26304f; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+  .note { color: #9aa6c4; font-size: 13px; }
+  @media (max-width: 700px) { td.v { display: none; } }
+</style>
+</head>
+<body>
+<header><h1>THE FANCAVE <span>WIRE</span> · Settings</h1><p>Every option the ticker understands, read straight from the live ticker, so it's always current.</p></header>
+<main>
+  <h2>The screens</h2>
+  <div class="screens">
+    <a href="index.html"><b>Main ticker</b><span>The basement TV: every league, big screens, the bottom bar</span><br><code>index.html</code></a>
+    <a href="matchup.html"><b>Matchup screen</b><span>One game at a time (red zone in football season)</span><br><code>matchup.html</code></a>
+    <a href="stats.html"><b>Matchup Stats</b><span>The matchup screen's game, in numbers (side TVs)</span><br><code>stats.html</code></a>
+  </div>
+
+  <h2>Check a TV's link</h2>
+  <div class="check">
+    <input id="link" placeholder="Paste a TV's address, e.g. https://justright21-ace.github.io/sports-ticker/?view=matchup&amp;team=chi" autocomplete="off">
+    <div class="out" id="linkout"><span class="note">Each option in the link and what it does shows up here.</span></div>
+  </div>
+
+  <h2>All options</h2>
+  <input class="find" id="find" placeholder="Search: e.g. lights, red zone, theme, recruit" autocomplete="off">
+  <p class="note">Add an option to a screen's address after a <code>?</code>, more than one joined with <code>&amp;</code> (for example <code>matchup.html?team=chi&amp;statsec=20</code>). Defaults are what a screen does with no option.</p>
+  <table><thead><tr><th>Option</th><th>What it does</th><th>Default</th></tr></thead><tbody id="rows"><tr><td colspan="3" class="note">Reading the ticker…</td></tr></tbody></table>
+</main>
+<script>
+var OPTS = [];                                       // [{params:[...], keys:[...], line, desc, def, group}]
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function parse(src) {
+  var a = src.indexOf('var CONFIG = {'), b = src.indexOf('\n};', a), cfg = {}, order = [], pending = [], last = null, group = '';
+  src.slice(a, b).split('\n').slice(1).forEach(function (ln) {
+    var m = ln.match(/^  ([A-Za-z_]\w*): (.*?)(?:,)?\s*(?:\/\/\s?(.*))?$/), c = ln.match(/^\s*\/\/\s?(.*)$/);
+    if (/^\s*$/.test(ln)) { pending = []; last = null; return; }
+    if (m && !/^\s*\/\//.test(ln)) {
+      var val = m[2].replace(/,\s*$/, ''), com = (m[3] || '').trim();
+      if (/^\/\/\s*\.\.\./.test(com)) com = com.replace(/^\/\/\s*/, '');
+      cfg[m[1]] = { key: m[1], def: val, desc: com, notes: pending.join(' ') };
+      order.push(m[1]); last = cfg[m[1]]; pending = [];
+      return;
+    }
+    if (c) { if (last && /^\s{8,}\/\//.test(ln)) last.desc += ' ' + c[1].trim(); else pending.push(c[1].trim()); }
+  });
+  var r = src.indexOf('function readParams() {'), e = src.indexOf('\n}\n', r), seen = {};
+  src.slice(r, e).split('\n').forEach(function (ln) {
+    var ps = [], re = /k === '([^']+)'/g, x, keys = [], vv = ln.match(/v === '([^']+)'/), com = (ln.match(/\/\/\s*(.*)$/) || [])[1] || '';
+    while ((x = re.exec(ln))) ps.push(x[1]);
+    if (!ps.length) return;
+    var re2 = /CONFIG\.(\w+)\s*=[^=]/g; while ((x = re2.exec(ln))) if (keys.indexOf(x[1]) < 0) keys.push(x[1]);
+    var id = ps.join(',') + (vv ? '=' + vv[1] : '');
+    if (seen[id]) return; seen[id] = 1;
+    var d = keys.map(function (k) { return cfg[k] && (cfg[k].desc || cfg[k].notes); }).filter(function (z) { return z; }).join(' · ') || com || (keys.length ? '' : 'Testing / setup option');
+    var notes = keys.map(function (k) { return cfg[k] && cfg[k].notes; }).filter(function (z) { return z; }).join(' ');
+    var def = keys.map(function (k) { return cfg[k] ? (keys.length > 1 ? k + ': ' : '') + cfg[k].def : ''; }).filter(function (z) { return z; }).join(', ');
+    OPTS.push({ params: ps.map(function (p) { return p + (vv && ps.length === 1 ? '=' + vv[1] : ''); }), keys: keys, desc: d, notes: notes, def: def, code: ln.trim() });
+    keys.forEach(function (k) { if (cfg[k]) cfg[k].used = 1; });
+  });
+  return cfg;
+}
+function rowHTML(o) {
+  return '<tr><td class="p">' + o.params.map(function (p) { return '<code>?' + esc(p) + '</code>'; }).join('<br>') + '</td><td class="d">' + esc(o.desc || '') +
+         (o.notes && o.notes !== o.desc ? '<small>' + esc(o.notes) + '</small>' : '') + (o.keys.length ? '<small>setting: ' + esc(o.keys.join(', ')) + '</small>' : '') + '</td><td class="v"><code>' + esc(o.def || '') + '</code></td></tr>';
+}
+function draw() {
+  var q = document.getElementById('find').value.toLowerCase().trim(), h = '';
+  OPTS.forEach(function (o) { if (!q || (o.params.join(' ') + ' ' + o.desc + ' ' + o.notes + ' ' + o.keys.join(' ')).toLowerCase().indexOf(q) >= 0) h += rowHTML(o); });
+  document.getElementById('rows').innerHTML = h || '<tr><td colspan="3" class="note">Nothing matches.</td></tr>';
+}
+function checkLink() {
+  var v = document.getElementById('link').value.trim(), out = document.getElementById('linkout');
+  if (!v) { out.innerHTML = '<span class="note">Each option in the link and what it does shows up here.</span>'; return; }
+  var page = (v.match(/\/([a-z]+\.html)/i) || [])[1] || 'index.html', qs = (v.split('?')[1] || '').split('#')[0], h = '<div><b>Screen:</b> ' + esc(page === 'index.html' ? 'main ticker' : page.replace('.html', '')) + '</div>';
+  qs.split('&').forEach(function (kv) {
+    if (!kv) return;
+    var k = decodeURIComponent(kv.split('=')[0]), val = decodeURIComponent(kv.split('=').slice(1).join('=') || '');
+    if (k === 'v' || k === 'framed') return;
+    var hit = null;
+    OPTS.forEach(function (o) { o.params.forEach(function (p) { if (p === k || p === k + '=' + val) hit = hit || o; }); });
+    h += hit ? '<div><code>?' + esc(k) + (val ? '=' + esc(val) : '') + '</code> · ' + esc(hit.desc || hit.code) + '</div>' : '<div class="unk"><code>?' + esc(k) + '</code> · not an option the ticker knows (a typo?)</div>';
+  });
+  out.innerHTML = h;
+}
+var x = new XMLHttpRequest();
+x.open('GET', 'index.html?help=' + Date.now(), true);
+x.onload = function () { try { parse(x.responseText); draw(); checkLink(); } catch (e) { document.getElementById('rows').innerHTML = '<tr><td colspan="3">Couldn’t read the ticker: ' + esc(e.message) + '</td></tr>'; } };
+x.send();
+document.getElementById('find').oninput = draw;
+document.getElementById('link').oninput = checkLink;
+</script>
+</body>
+</html>

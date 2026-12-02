@@ -1,0 +1,26 @@
+name: TV safety check
+# Every change to the ticker: is the script plain ES5 the TV browsers understand, and does every screen load and
+# step through its pages without an error? A failure emails the repo owner. (The TVs also refuse to load a version
+# whose script doesn't parse, so a broken edit can't black them out.)
+on:
+  push:
+    paths: ['index.html', 'matchup.html', 'stats.html', 'tools/check/**', '.github/workflows/check.yml']
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: ES5 (what the TVs' browsers read)
+        run: |
+          sed -n '/<script>/,/<\/script>/p' index.html | sed '1d;$d' > /tmp/ticker.js
+          npx --yes acorn@8.11.3 --ecma5 /tmp/ticker.js > /dev/null && echo "ES5 ok"
+      - name: Every screen loads
+        run: |
+          npm i --no-save --silent playwright@1.48.2
+          npx playwright install --with-deps chromium > /dev/null
+          node tools/check/smoke.js
