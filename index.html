@@ -5734,7 +5734,7 @@ function rmMsg(m) {
   if (m.cmd === 'game' && m.lg) {
     if (!lightsGame(m)) { rmSay(); return; }                              // not a game this screen has
     rm.pin = { m: m, until: rmNow() + hold };
-    if (CONFIG.view !== 'matchup') rmEndPage();
+    if (CONFIG.view !== 'matchup') { rmEndPage(); setTimeout(function () { try { loadPtDetails(function () { refreshRender(false); }); } catch (e) {} }, 500); }   // its big screen's details
   } else if (m.cmd === 'redzone') {
     if (CONFIG.view !== 'matchup') return;
     rm.rz = m.on === 'auto' ? null : !!m.on;
@@ -6761,6 +6761,8 @@ function featuredGames() {
   for (i = 0; i < cb2.length; i++) { if (tseen[cb2[i].id]) continue; ck = closeKind(cb2[i], 'ncaab'); out.push({ g: cb2[i], lg: 'ncaab', kind: ck, hold: closeHold(cb2[i], ck, 'ncaab'), upset: true }); }
   for (i = 0; i < nb.length; i++) { var nlg = nb[i].wnba ? 'wnba' : 'nba'; ck = closeKind(nb[i], nlg); out.push({ g: nb[i], lg: nlg, kind: ck, hold: closeHold(nb[i], ck, nlg) }); }
   for (i = 0; i < ws.length; i++) out.push({ g: ws[i].g, lg: ws[i].lg, kind: ws[i].kind });
+  var rpx = CONFIG.view !== 'matchup' ? rmPinned() : null;          // the phone remote's pick gets a big screen of its own
+  if (rpx) { for (i = 0; i < out.length && rpx; i++) if (out[i].g.id === rpx.g.id) rpx = null; if (rpx) out.push({ g: rpx.g, lg: rpx.lg, kind: ['YOUR PICK', 'Your pick'], hold: 60 }); }
   return out;
 }
 function primetimeGames() {
@@ -6787,6 +6789,8 @@ function loadPtDetails(cb) {
     if (mpg.lg === 'nfl') games.push(mpg.game); else if (mpg.lg === 'ncaaf') cfb.push(mpg.game);
     else if (MUPATH[mpg.lg]) { games.push(mpg.game); path[mpg.game.id] = MUPATH[mpg.lg]; }
   }
+  var rpd = CONFIG.view !== 'matchup' ? rmPinned() : null;          // the phone remote's pick: its plays and stats too
+  if (rpd) { if (rpd.lg === 'nfl') games.push(rpd.g); else if (rpd.lg === 'ncaaf') cfb.push(rpd.g); else if (MUPATH[rpd.lg]) { games.push(rpd.g); path[rpd.g.id] = MUPATH[rpd.lg]; } }
   for (var j = 0; j < cfb.length; j++) { games.push(cfb[j]); path[cfb[j].id] = 'football/college-football'; }
   var cbb = closeGames('ncaab').concat(tourGames());
   for (var jb = 0; jb < cbb.length; jb++) { games.push(cbb[jb]); path[cbb[jb].id] = 'basketball/mens-college-basketball'; }

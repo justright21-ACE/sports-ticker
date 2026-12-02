@@ -23,7 +23,9 @@ What flashes:
     (NFL and Top 25 college football within 8 in the 4th, national-TV NBA within 5
     in the last 5 minutes, a Top 25 team or an NFL favorite losing in the 2nd half)
   - a record broken or tied (the ticker's record alerts): gold and white
-After a show each bulb goes back to exactly how it was. Each game show also tells the ticker's screens
+After a show each bulb goes back to exactly how it was. With your phone remote's code in lights.json, holding a
+game with the remote narrows the lights to that game (plus your teams, by default) until the hold ends.
+Each game show also tells the ticker's screens
 which game it's for (a short note through ntfy.sh), so the TVs jump to that game. Updates itself from GitHub every 6 hours.
 """
 import asyncio
@@ -31,9 +33,11 @@ import colorsys
 import datetime
 import getpass
 import ipaddress
+import re
 import json
 import os
 import sys
+import threading
 import time
 import urllib.request
 
@@ -60,6 +64,9 @@ DEFAULTS = {
     'timezone': 'America/Chicago',
     'screen_follow': True,                # tell the ticker's TVs which game a show is for, so they put it on screen
     'screen_channel': 'fancave-wire-lights-q7m2x9',   # the ntfy.sh channel the ticker listens on (the same name is in index.html)
+    'remote_code': '',                    # your phone remote's code (remote.html shows it): while you hold a game with the remote,
+                                          # the lights flash for that game (it's watched even if it normally isn't)
+    'focus_keep_my_teams': True,          # ...and still for your own teams' games (False: only the game you picked)
 }
 # your teams' colors, already bulb-friendly (a bulb can't show navy or black: those become a bright version or white)
 COLORS = {
@@ -372,6 +379,7 @@ class Watcher:
         self.seen, self.last, self.next_at, self.plays = {}, {}, {}, {}
         self.queue, self.seq = asyncio.PriorityQueue(), 0
         self.games, self.tasks = {}, set()                            # game id: (away, home), for telling the screens
+        self.focus, self.max_t = None, 0                              # the phone remote's held game: {lg, id, away, home, until}
         CFG_TZ[0] = cfg['timezone']
 
     def mine(self, lg, ab):
@@ -414,6 +422,8 @@ class Watcher:
                         big = 'late game'                             # no Bears / Eagles today: the 3 PM games and later count
                 except (KeyError, ValueError, TypeError):
                     pass
+            if not ours and not big and self.is_focus(lg, ev.get('id'), a['team'].get('abbreviation'), h['team'].get('abbreviation')):
+                big = 'your pick'                                     # the game you're holding with the remote: watched, both teams
             if not ours and not big:
                 if str(ev.get('id')) in self.seen:                      # keep its score current (it may turn into a close game)
                     self.seen[str(ev.get('id'))].update({'a': sa, 'h': sh, 'fin': fin, 'state': state})
@@ -436,7 +446,7 @@ class Watcher:
             sides = ours if ours and not self.cfg['opponents'] else ['away', 'home']
             tag = (' (' + big + ')') if big and not ours else ''
             # kickoff / tip-off
-            if M.get('kickoff') and p['state'] == 'pre' and live and (ours or big in ('prime time', 'bowl / CFP', 'title series')):
+            if M.get('kickoff') and p['state'] == 'pre' and live and (ours or big in ('prime time', 'bowl / CFP', 'title series', 'your pick')):
                 t1 = side[ours[0]]['team'] if ours else a['team']
                 t2 = (h if (not ours or ours[0] == 'away') else a)['team']
                 self.add(lg, gid + ':kick', t1, 'kickoff' + tag, 'kick', prio, cols2=team_colors(lg, t2))
@@ -499,10 +509,89 @@ class Watcher:
         label = '%s %s %s' % (lg.upper(), team.get('abbreviation', ''), what)
         gid = key.split(':')[0]
         aw, hm = self.games.get(gid, ('', ''))
+        if self.focused() and not self.is_focus(lg, gid, aw, hm) and not (prio == 0 and self.cfg.get('focus_keep_my_teams', True)):
+            log('skipped (remote focus):', label)                    # you're holding another game with the remote
+            return
         info = {'lg': lg, 'id': gid, 'away': aw, 'home': hm, 'team': team.get('abbreviation', ''), 'what': what, 'kind': kind}
         self.seq += 1
         self.queue.put_nowait((prio, self.seq, now + float(self.cfg['delay_sec']), now, kind, team_colors(lg, team), cols2, label, info))
         log('score:' if prio == 0 else 'big game:', label)
+
+    def focused(self):
+        f = self.focus
+        if f and time.time() > f['until']:
+            self.focus = f = None
+            log('remote: hold over, back to everything')
+            self.say()
+        return f
+
+    def is_focus(self, lg, gid, aw='', hm=''):
+        f = self.focused()
+        return bool(f) and f['lg'] == lg and (str(f['id']) == str(gid) or (f['away'] and f['away'] == aw and f['home'] == hm))
+
+    def say(self):
+        """Answer the remote: what the lights are doing."""
+        code = str(self.cfg.get('remote_code') or '').lower()
+        if not code:
+            return
+        f = self.focus if self.focus and time.time() < self.focus['until'] else None
+        msg = {'cmd': 'here', 'from': 'lights', 'screen': 'lights', 'name': '', 'held': int(f['until'] * 1000) if f else 0,
+               'showing': ('Only %s @ %s%s' % (f['away'], f['home'], ' + your teams' if self.cfg.get('focus_keep_my_teams', True) else '')) if f else 'Your teams + big games'}
+        def go():
+            try:
+                urllib.request.urlopen(urllib.request.Request('https://ntfy.sh/fancave-remote-' + code, data=json.dumps(msg).encode(),
+                                                              headers={'User-Agent': 'fancave-lights'}, method='POST'), timeout=8).read()
+            except Exception as e:
+                log('remote: answer failed:', type(e).__name__, e)
+        threading.Thread(target=go, daemon=True).start()
+
+    def remote_msg(self, m):
+        cmd = m.get('cmd')
+        if cmd == 'ping':
+            return self.say()
+        if cmd == 'game' and m.get('lg'):
+            hold = min(float(m.get('hold') or 0) or 4 * 3600, 4 * 3600)
+            self.focus = {'lg': m['lg'], 'id': str(m.get('id') or ''), 'away': m.get('away') or '', 'home': m.get('home') or '', 'until': time.time() + hold}
+            self.next_at[m['lg']] = 0                                 # look at that league right away
+            log('remote: focused on', m['lg'].upper(), m.get('away'), '@', m.get('home'), 'for %d min' % round(hold / 60))
+            self.say()
+        elif cmd == 'normal':
+            if self.focus:
+                log('remote: back to everything')
+            self.focus = None
+            self.say()
+
+    def remote_listen(self):
+        """Runs in a thread: the phone remote's channel on ntfy.sh, a line per message."""
+        code = str(self.cfg.get('remote_code') or '').lower()
+        while True:
+            try:
+                r = urllib.request.urlopen(urllib.request.Request('https://ntfy.sh/fancave-remote-%s/json' % code, headers={'User-Agent': 'fancave-lights'}), timeout=120)
+                log('remote: listening')
+                self.say()
+                for line in r:
+                    try:
+                        d = json.loads(line.decode('utf-8'))
+                    except ValueError:
+                        continue
+                    if d.get('event') != 'message':
+                        continue
+                    t = int(d.get('time') or 0)
+                    if t and t < self.max_t - 300:
+                        continue
+                    self.max_t = max(self.max_t, t)
+                    try:
+                        self.remote_msg(json.loads(d.get('message') or '{}'))
+                    except Exception as e:
+                        log('remote: bad note', type(e).__name__, e)
+            except Exception as e:
+                log('remote: line dropped (%s), again in 15 s' % type(e).__name__)
+            time.sleep(15)
+
+    async def remote(self):
+        if not re.match(r'^[a-z0-9]{6,24}$', str(self.cfg.get('remote_code') or '').lower()):
+            return
+        await asyncio.to_thread(self.remote_listen)
 
     async def poll(self):
         first = {lg: True for lg in LEAGUES}
@@ -510,9 +599,11 @@ class Watcher:
             now = time.time()
             for lg, path in LEAGUES.items():
                 mine = bool(self.cfg['teams'].get(lg))
-                if lg == 'ncaab' and not (self.cfg['big_games'] and datetime.date.today().month in (3, 4)):
+                fx = self.focused()
+                picked = bool(fx) and fx['lg'] == lg                  # the remote's game is in this league: always look
+                if lg == 'ncaab' and not picked and not (self.cfg['big_games'] and datetime.date.today().month in (3, 4)):
                     continue                                          # college basketball: March Madness only
-                if not mine and not self.cfg['big_games'] and not (lg == 'nfl' and self.cfg['primetime_nfl']):
+                if not mine and not picked and not self.cfg['big_games'] and not (lg == 'nfl' and self.cfg['primetime_nfl']):
                     continue
                 if now < self.next_at.get(lg, 0):
                     continue
@@ -741,7 +832,9 @@ async def cmd_run():
         '+ NFL prime time' if cfg['primetime_nfl'] else '', '| bulbs:', ', '.join(cfg['bulbs']))
     log('also:', 'the ticker\'s big games' if cfg['big_games'] else '', '| moments:', ', '.join(k for k, v in cfg['moments'].items() if v))
     w = Watcher(cfg, Bulbs(cfg))
-    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates())
+    if cfg.get('remote_code'):
+        log('remote: on (holding a game narrows the lights to it%s)' % (' + your teams' if cfg.get('focus_keep_my_teams', True) else ''))
+    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote())
 
 
 def main():
