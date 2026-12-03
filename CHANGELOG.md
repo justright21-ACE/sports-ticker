@@ -3,6 +3,13 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 2 2026: hockey on the matchup screen
+- During and after a hockey game the matchup screen shows three panels under the score (and a period-by-period line score under the clock), all from ESPN's play-by-play, which places every play on the rink:
+  - SITUATION: a POWER PLAY box in the team's colors counting down the advantage (from the penalties' times; a power-play goal ends a minor), 5 ON 4 / 5 ON 3, who's in the box and for what; 4 ON 4 or EVEN STRENGTH otherwise; shots on goal; each goalie's saves and save %.
+  - THE RINK: this period's shots on goal (dots), misses and blocked shots (rings) and goals (G), in team colors, the newest one pulsing, each team's attacking end marked (the teams switch ends every period); under it the latest shot, goal or penalty with the time left.
+  - SHOT ATTEMPTS by period (team-color bars) and in the last 5:00, then faceoff %, hits and power plays.
+- `?hockey=0` turns it off. Not shown: a pulled goalie (ESPN's feed doesn't say until an empty-net goal).
+
 ## Dec 1 2026: remote focus for the lights, and a big screen for your pick
 - A game sent from the remote to the main TV gets a full big screen with its own YOUR PICK tab (plays, stats and leaders loaded like any big screen), even a game that normally only has a card; it goes away when the hold ends or you tap BACK TO NORMAL.
 - The lights follow the remote: with `"remote_code"` in `lights.json`, the lights program listens to the remote's channel too. While a game is held, it flashes only for that game (watched even if it normally isn't: any league, both teams) plus your own teams' games (`"focus_keep_my_teams": false` for only the pick); everything else is skipped until the hold ends or BACK TO NORMAL. The lights answer the remote's Refresh and show up in its Screens list ("Only KC @ DEN + your teams" / "Your teams + big games").
