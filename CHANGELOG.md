@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 3 2026: CR7 / Messi tab only around a match
+- The Ronaldo / Messi tab and its screens show only when one of them has a match in the next 24 hours, is playing now, or kicked off in the last 14 hours (the match plus 12); a goal keeps that player up for 72 hours. Each player's own screen follows his own schedule; the race, career replay and trophy case show while either one is up. The bottom bar still carries both counts every day. `?cr7=always` brings back the every-day tab.
+
 ## Dec 2 2026: hockey on the matchup screen
 - During and after a hockey game the matchup screen shows three panels under the score (and a period-by-period line score under the clock), all from ESPN's play-by-play, which places every play on the rink:
   - SITUATION: a POWER PLAY box in the team's colors counting down the advantage (from the penalties' times; a power-play goal ends a minor), 5 ON 4 / 5 ON 3, who's in the box and for what; 4 ON 4 or EVEN STRENGTH otherwise; shots on goal; each goalie's saves and save %.

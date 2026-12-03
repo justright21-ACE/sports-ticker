@@ -2653,6 +2653,7 @@ var CONFIG = {
   hs: true,              // Illinois high school (IHSA) playoff games: a screen and a crawl line (data/hs.json, kept up to date by a GitHub job) (?hs=0)
   hsFootball: false,     // ...football too (off since Nov 29: the season's over; basketball's state series still shows from late February) (?hsfb=1)
   cr7: true,             // Cristiano Ronaldo's chase to 1,000 career goals: a screen, a crawl line, a jump to it when he scores (?cr7=0)
+  cr7Always: false,      // ...the tab only around a match (24 h before, 14 h after) or for 72 h after a goal; true / ?cr7=always: every day
   messi: true,           // Lionel Messi's chase to 1,000 too, plus a race screen with both of them (?messi=0; ?cr7=0 turns all of it off)
   messiBg: '',           // a Messi celebration photo behind his screen, like cr7Bg (none yet)
   careerReplay: true,    // a CAREER GOALS screen after the race: both careers replayed year by year as a bar race, 2002 to today (?replay=0)
@@ -2905,7 +2906,7 @@ function readParams() {
     if (k === 'reviews') CONFIG.reviews = v !== '0';
     if (k === 'power') CONFIG.nflPower = v !== '0';
     if (k === 'golf') CONFIG.golf = v !== '0';
-    if (k === 'cr7') CONFIG.cr7 = v !== '0';
+    if (k === 'cr7') { CONFIG.cr7 = v !== '0'; CONFIG.cr7Always = v === 'always'; }   // ?cr7=always: the tab every day, match or not
     if (k === 'messi') CONFIG.messi = v !== '0';
     if (k === 'replay') CONFIG.careerReplay = v !== '0';
     if (k === 'trophies') CONFIG.trophyCase = v !== '0';
@@ -6268,7 +6269,7 @@ function renderTabs(activeLg) {
     rot.push({ k: lg, h: '<span class="' + cls + (CONFIG.leagueLogos ? ' lgo' : '') + '" data-k="' + lg + '">' + (CONFIG.leagueLogos ? leagueMarkHTML(lg, tnm, 'tl', true) : tnm) + '</span>' });
   }
   if (gtab) rot.push({ k: 'golf', h: gtab.replace('<span class="tab', '<span data-k="golf" class="tab') });
-  if (cr7On() || chaseOn(MESSI)) rot.push({ k: 'cr7', h: '<span data-k="cr7" class="tab' + (activeLg === 'cr7' || activeLg === 'messi' || activeLg === 'race' ? ' on' : '') + '">' +
+  if (chaseShown(CR7) || chaseShown(MESSI)) rot.push({ k: 'cr7', h: '<span data-k="cr7" class="tab' + (activeLg === 'cr7' || activeLg === 'messi' || activeLg === 'race' ? ' on' : '') + '">' +
     ((cr7.live && cr7On()) || (messi.live && chaseOn(MESSI)) ? '<i></i>' : '') + esc(GOAT_NAME) + '</span>' });   // Ronaldo, the race and Messi: one tab
   if (smallPages().length) rot.push({ k: 'sm', h: '<span data-k="sm" class="tab' + (activeLg === 'sm' ? ' on' : '') + '">' + (smallLiveNow() ? '<i></i>' : '') + 'FCS \u00b7 D-II</span>' });
   if (rqOn()) rot.push({ k: 'rq', h: '<span data-k="rq" class="tab' + (activeLg === 'rq' ? ' on' : '') + '">' + (rqSigning() ? '<i></i>' : '') + 'RECRUITING</span>' });
@@ -11514,7 +11515,7 @@ function loadChase(C, cb) {
       done();
     });
   }, function () {
-    var goals = [], live = null, next = null, any = false, k;
+    var goals = [], live = null, next = null, any = false, lastT = 0, k;
     for (k in got) {
       var ev = got[k], c = (ev.competitions || [])[0] || {}, cs = c.competitors || [], me = null, op = null;
       for (var j = 0; j < cs.length; j++) { if (!me && C.team.test((cs[j].team && (cs[j].team.displayName || cs[j].team.name)) || '')) me = cs[j]; else op = cs[j]; }
@@ -11523,6 +11524,7 @@ function loadChase(C, cb) {
       var st8 = (ev.status && ev.status.type && ev.status.type.state) || '', t = parseDate(ev.date).getTime(), opn = (op.team && (op.team.shortDisplayName || op.team.displayName)) || '';
       var usn = (me.team && (me.team.shortDisplayName || me.team.displayName)) || '';
       if (st8 === 'pre') { if (t > now - 3 * 3600000 && (!next || t < next.t)) next = { t: t, opp: opn, us: usn, home: me.homeAway === 'home' }; continue; }
+      if (t > lastT) lastT = t;                                           // his latest match that's started
       var det = c.details || [], mine = 0;
       for (j = 0; j < det.length; j++) {
         var d = det[j], ath = d.athletesInvolved || [], cr = null;
@@ -11539,7 +11541,7 @@ function loadChase(C, cb) {
     if (!any && !st.goals.length) return cb();                          // nothing came back: keep the checked total
     goals.sort(function (a, b) { return a.t - b.t || parseInt(a.min, 10) - parseInt(b.min, 10); });
     var before = chaseTotal(C), prev = null;
-    st.goals = goals; st.live = live; st.next = next;
+    st.goals = goals; st.live = live; st.next = next; st.lastT = lastT;
     try { prev = +window.localStorage.getItem(C.store + 'n') || null; window.localStorage.setItem(C.store + 'n', String(chaseTotal(C))); } catch (e) {}
     if (chaseTotal(C) > (prev || before) && (prev || st.at)) { st.newAt = now; st.jumped = false; }   // he scored since we last looked
     cb();
@@ -11580,13 +11582,24 @@ function chaseOn(C) {                              // up until a week after the 
   return !!g && new Date().getTime() - g.t < 7 * 86400000;
 }
 function cr7On() { return chaseOn(CR7); }
+/* on screen (the tab and its pages) only around a match: one within the next 24 hours, on now, or started in the
+   last 12 (plus 2 for the match itself); a goal keeps him up for 72 hours. The bottom bar keeps his count either way. */
+function chaseShown(C) {
+  if (!chaseOn(C)) return false;
+  if (CONFIG.cr7Always) return true;
+  var st = chaseSt(C), now = new Date().getTime(), H = 3600000, g = st.goals.length ? st.goals[st.goals.length - 1] : null;
+  if (st.live) return true;
+  if (st.next && st.next.t - now <= 24 * H) return true;
+  if (st.lastT && now - st.lastT <= 14 * H) return true;
+  return !!g && now - g.t <= 72 * H;
+}
 function cr7Pages() {
-  var P = [];
-  if (chaseOn(CR7)) P.push({ lg: 'cr7', cr7: true, chase: CR7, hold: 22, num: 'cr7', of: 1, games: [], key: 'cr7:board' });
-  if (chaseOn(CR7) && chaseOn(MESSI)) P.push({ lg: 'race', cr7: true, race: true, hold: 22, num: 'race', of: 1, games: [], key: 'race:board' });
-  if (chaseOn(CR7) && chaseOn(MESSI) && CONFIG.careerReplay) P.push({ lg: 'race', cr7: true, race: true, replay: true, hold: 24, num: 'replay', of: 1, games: [], key: 'race:replay' });
-  if (chaseOn(CR7) && chaseOn(MESSI) && CONFIG.trophyCase) P.push({ lg: 'race', cr7: true, race: true, tcase: true, hold: 24, num: 'case', of: 1, games: [], key: 'race:case' });
-  if (chaseOn(MESSI)) P.push({ lg: 'messi', cr7: true, chase: MESSI, hold: 22, num: 'messi', of: 1, games: [], key: 'messi:board' });
+  var P = [], a = chaseShown(CR7), b = chaseShown(MESSI), both = chaseOn(CR7) && chaseOn(MESSI) && (a || b);
+  if (a) P.push({ lg: 'cr7', cr7: true, chase: CR7, hold: 22, num: 'cr7', of: 1, games: [], key: 'cr7:board' });
+  if (both) P.push({ lg: 'race', cr7: true, race: true, hold: 22, num: 'race', of: 1, games: [], key: 'race:board' });
+  if (both && CONFIG.careerReplay) P.push({ lg: 'race', cr7: true, race: true, replay: true, hold: 24, num: 'replay', of: 1, games: [], key: 'race:replay' });
+  if (both && CONFIG.trophyCase) P.push({ lg: 'race', cr7: true, race: true, tcase: true, hold: 24, num: 'case', of: 1, games: [], key: 'race:case' });
+  if (b) P.push({ lg: 'messi', cr7: true, chase: MESSI, hold: 22, num: 'messi', of: 1, games: [], key: 'messi:board' });
   return P;
 }
 function cr7Jump() {                               // he just scored: go to his screen once
