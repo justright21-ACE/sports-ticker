@@ -1,0 +1,1994 @@
+{
+ "date": "20261202",
+ "events": [
+  [
+   "401892840",
+   "TB @ MTL",
+   "post"
+  ],
+  [
+   "401892841",
+   "PIT @ STL",
+   "post"
+  ],
+  [
+   "401892842",
+   "WPG @ UTA",
+   "in"
+  ]
+ ],
+ "espn_cors": "*",
+ "summary_keys": [
+  "boxscore",
+  "format",
+  "gameInfo",
+  "leaders",
+  "seasonseries",
+  "injuries",
+  "broadcasts",
+  "pickcenter",
+  "odds",
+  "againstTheSpread",
+  "news",
+  "plays",
+  "header",
+  "article",
+  "videos",
+  "wallclockAvailable",
+  "onIce",
+  "meta",
+  "standings"
+ ],
+ "n_plays": 335,
+ "play_keys": [
+  "awayScore",
+  "clock",
+  "coordinate",
+  "homeScore",
+  "id",
+  "modified",
+  "participants",
+  "period",
+  "scoreValue",
+  "scoringPlay",
+  "sequenceNumber",
+  "shootingPlay",
+  "shotInfo",
+  "strength",
+  "team",
+  "text",
+  "type",
+  "wallclock"
+ ],
+ "type_counts": {
+  "Period Start": 3,
+  "Face Off": 62,
+  "Hit": 61,
+  "Blocked": 26,
+  "Shot": 39,
+  "Stoppage": 58,
+  "Hooking": 2,
+  "Missed": 28,
+  "Fighting": 6,
+  "Takeaway": 7,
+  "Giveaway": 31,
+  "Holding the Stick": 1,
+  "Holding": 2,
+  "Period End": 3,
+  "Tripping": 1,
+  "Goal": 3,
+  "Boarding": 1,
+  "End of Game": 1
+ },
+ "with_coord": 321,
+ "samples": [
+  {
+   "id": "401892840000000540",
+   "sequenceNumber": "2",
+   "type": {
+    "id": "518",
+    "text": "Period Start",
+    "abbreviation": "period-start"
+   },
+   "text": "Start of 1st Period",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T00:45Z",
+   "wallclock": "2026-12-03T00:45:06Z",
+   "shootingPlay": true,
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000000530",
+   "sequenceNumber": "3",
+   "type": {
+    "id": "502",
+    "text": "Face Off",
+    "abbreviation": "faceoff"
+   },
+   "text": "Zemgus Girgensons faceoff won against Jake Evans",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T00:45Z",
+   "team": {
+    "id": "20"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "2968829",
+      "displayName": "Zemgus Girgensons",
+      "shortName": "Z. Girgensons",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/2968829.png",
+       "alt": "Zemgus Girgensons"
+      }
+     },
+     "type": "face-off-winner",
+     "ytdGoals": 1
+    },
+    {
+     "athlete": {
+      "id": "4393049",
+      "displayName": "Jake Evans",
+      "shortName": "J. Evans",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4393049.png",
+       "alt": "Jake Evans"
+      }
+     },
+     "ytdAssists": 7
+    }
+   ],
+   "wallclock": "2026-12-03T00:45:06Z",
+   "shootingPlay": true,
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000000580",
+   "sequenceNumber": "4",
+   "type": {
+    "id": "503",
+    "text": "Hit",
+    "abbreviation": "hit"
+   },
+   "text": "Yanni Gourde hit Arber Xhekaj",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "0:06"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T00:46Z",
+   "team": {
+    "id": "20"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3094261",
+      "displayName": "Yanni Gourde",
+      "shortName": "Y. Gourde",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/3094261.png",
+       "alt": "Yanni Gourde"
+      }
+     },
+     "type": "hit-credited",
+     "ytdGoals": 1
+    },
+    {
+     "athlete": {
+      "id": "4893969",
+      "displayName": "Arber Xhekaj",
+      "shortName": "A. Xhekaj",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4893969.png",
+       "alt": "Arber Xhekaj"
+      }
+     },
+     "type": "hitted",
+     "ytdAssists": 4
+    }
+   ],
+   "wallclock": "2026-12-03T00:45:12Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": 75,
+    "y": -40
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000000710",
+   "sequenceNumber": "5",
+   "type": {
+    "id": "503",
+    "text": "Hit",
+    "abbreviation": "hit"
+   },
+   "text": "Ilya Mikheyev hit Jake Evans",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "0:10"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T00:46Z",
+   "team": {
+    "id": "20"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4422415",
+      "displayName": "Ilya Mikheyev",
+      "shortName": "I. Mikheyev",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4422415.png",
+       "alt": "Ilya Mikheyev"
+      }
+     },
+     "type": "hit-credited",
+     "ytdGoals": 5
+    },
+    {
+     "athlete": {
+      "id": "4393049",
+      "displayName": "Jake Evans",
+      "shortName": "J. Evans",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4393049.png",
+       "alt": "Jake Evans"
+      }
+     },
+     "type": "hitted",
+     "ytdAssists": 7
+    }
+   ],
+   "wallclock": "2026-12-03T00:45:16Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": 40,
+    "y": -41
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000000570",
+   "sequenceNumber": "6",
+   "type": {
+    "id": "508",
+    "text": "Blocked",
+    "abbreviation": "shot-blocked"
+   },
+   "text": "Jake Evans shot blocked by J.J. Moser",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "0:27"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T00:46Z",
+   "team": {
+    "id": "20"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4393049",
+      "displayName": "Jake Evans",
+      "shortName": "J. Evans",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4393049.png",
+       "alt": "Jake Evans"
+      }
+     },
+     "type": "shooter",
+     "ytdGoals": 4
+    },
+    {
+     "athlete": {
+      "id": "4874929",
+      "displayName": "JJ Moser",
+      "shortName": "J. Moser",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4874929.png",
+       "alt": "JJ Moser"
+      }
+     },
+     "type": "defender",
+     "ytdAssists": 1
+    }
+   ],
+   "wallclock": "2026-12-03T00:45:33Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": -44,
+    "y": 17
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000000620",
+   "sequenceNumber": "7",
+   "type": {
+    "id": "506",
+    "text": "Shot",
+    "abbreviation": "shot-on-goal"
+   },
+   "text": "Ilya Mikheyev Snap Shot saved by Jacob Fowler",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "0:39"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T00:46Z",
+   "team": {
+    "id": "20"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4422415",
+      "displayName": "Ilya Mikheyev",
+      "shortName": "I. Mikheyev",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4422415.png",
+       "alt": "Ilya Mikheyev"
+      }
+     },
+     "type": "shooter",
+     "ytdGoals": 5
+    },
+    {
+     "athlete": {
+      "id": "5188437",
+      "displayName": "Jacob Fowler",
+      "shortName": "J. Fowler",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/5188437.png",
+       "alt": "Jacob Fowler"
+      }
+     },
+     "type": "saver",
+     "ytdAssists": 0
+    }
+   ],
+   "wallclock": "2026-12-03T00:45:45Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": 26,
+    "y": 0
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000000060",
+   "sequenceNumber": "8",
+   "type": {
+    "id": "516",
+    "text": "Stoppage",
+    "abbreviation": "stoppage"
+   },
+   "text": "Hand Pass",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "0:52"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T00:46Z",
+   "wallclock": "2026-12-03T00:45:58Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": 9,
+    "y": -5
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000000680",
+   "sequenceNumber": "9",
+   "type": {
+    "id": "502",
+    "text": "Face Off",
+    "abbreviation": "faceoff"
+   },
+   "text": "Sam O'Reilly faceoff won against Alex Newhook",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "0:52"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T00:48Z",
+   "team": {
+    "id": "20"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5216901",
+      "displayName": "Sam O'Reilly",
+      "shortName": "S. O'Reilly",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/5216901.png",
+       "alt": "Sam O'Reilly"
+      }
+     },
+     "type": "face-off-winner",
+     "ytdGoals": 2
+    },
+    {
+     "athlete": {
+      "id": "4565237",
+      "displayName": "Alex Newhook",
+      "shortName": "A. Newhook",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4565237.png",
+       "alt": "Alex Newhook"
+      }
+     },
+     "ytdAssists": 6
+    }
+   ],
+   "wallclock": "2026-12-03T00:46:24Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": -20,
+    "y": -22
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000000070",
+   "sequenceNumber": "10",
+   "type": {
+    "id": "516",
+    "text": "Stoppage",
+    "abbreviation": "stoppage"
+   },
+   "text": "Off-side",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "0:59"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T00:47Z",
+   "wallclock": "2026-12-03T00:46:31Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": 30,
+    "y": -10
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000000850",
+   "sequenceNumber": "15",
+   "type": {
+    "id": "506",
+    "text": "Shot",
+    "abbreviation": "shot-on-goal"
+   },
+   "text": "Noah Dobson Slap Shot saved by Andrei Vasilevskiy",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "2:00"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T00:49Z",
+   "team": {
+    "id": "10"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4352732",
+      "displayName": "Noah Dobson",
+      "shortName": "N. Dobson",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4352732.png",
+       "alt": "Noah Dobson"
+      }
+     },
+     "type": "shooter",
+     "ytdGoals": 0
+    },
+    {
+     "athlete": {
+      "id": "2976847",
+      "displayName": "Andrei Vasilevskiy",
+      "shortName": "A. Vasilevskiy",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/2976847.png",
+       "alt": "Andrei Vasilevskiy"
+      }
+     },
+     "type": "saver",
+     "ytdAssists": 0
+    }
+   ],
+   "wallclock": "2026-12-03T00:48:22Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": -42,
+    "y": 23
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000000890",
+   "sequenceNumber": "16",
+   "type": {
+    "id": "33",
+    "text": "Hooking",
+    "abbreviation": "Hooking",
+    "penaltyMinutes": "2",
+    "penaltyType": "Minor"
+   },
+   "text": "Ilya Mikheyev Hooking against Cole Caufield",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "2:06"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T00:49Z",
+   "team": {
+    "id": "20"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4422415",
+      "displayName": "Ilya Mikheyev",
+      "shortName": "I. Mikheyev",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4422415.png",
+       "alt": "Ilya Mikheyev"
+      }
+     },
+     "ytdGoals": 5
+    },
+    {
+     "athlete": {
+      "id": "4565236",
+      "displayName": "Cole Caufield",
+      "shortName": "C. Caufield",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4565236.png",
+       "alt": "Cole Caufield"
+      }
+     },
+     "ytdAssists": 9
+    }
+   ],
+   "wallclock": "2026-12-03T00:48:28Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": -68,
+    "y": 23
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000000990",
+   "sequenceNumber": "21",
+   "type": {
+    "id": "507",
+    "text": "Missed",
+    "abbreviation": "shot-missed"
+   },
+   "text": "Dylan Larkin Tip-In Wide Left",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "2:50"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T00:53Z",
+   "team": {
+    "id": "10"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3114755",
+      "displayName": "Dylan Larkin",
+      "shortName": "D. Larkin",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/3114755.png",
+       "alt": "Dylan Larkin"
+      }
+     },
+     "type": "shooter",
+     "ytdGoals": 2
+    },
+    {
+     "athlete": {
+      "id": "2976847",
+      "displayName": "Andrei Vasilevskiy",
+      "shortName": "A. Vasilevskiy",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/2976847.png",
+       "alt": "Andrei Vasilevskiy"
+      }
+     },
+     "ytdAssists": 0
+    }
+   ],
+   "wallclock": "2026-12-03T00:50:28Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": -84,
+    "y": 11
+   },
+   "strength": {
+    "id": "702",
+    "text": "Power Play",
+    "abbreviation": "power-play"
+   }
+  },
+  {
+   "id": "401892840000001070",
+   "sequenceNumber": "24",
+   "type": {
+    "id": "508",
+    "text": "Blocked",
+    "abbreviation": "shot-blocked"
+   },
+   "text": "Ivan Demidov shot blocked by Emil Lilleberg",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "3:58"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T00:55Z",
+   "team": {
+    "id": "20"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5216860",
+      "displayName": "Ivan Demidov",
+      "shortName": "I. Demidov",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/5216860.png",
+       "alt": "Ivan Demidov"
+      }
+     },
+     "type": "shooter",
+     "ytdGoals": 1
+    },
+    {
+     "athlete": {
+      "id": "5146599",
+      "displayName": "Emil Lilleberg",
+      "shortName": "E. Lilleberg",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/5146599.png",
+       "alt": "Emil Lilleberg"
+      }
+     },
+     "type": "defender",
+     "ytdAssists": 0
+    }
+   ],
+   "wallclock": "2026-12-03T00:51:36Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": -80,
+    "y": 6
+   },
+   "strength": {
+    "id": "703",
+    "text": "Shorthanded",
+    "abbreviation": "short-handed"
+   }
+  },
+  {
+   "id": "401892840000001250",
+   "sequenceNumber": "26",
+   "type": {
+    "id": "80",
+    "text": "Fighting",
+    "abbreviation": "Fighting (maj)",
+    "penaltyMinutes": "5",
+    "penaltyType": "Major"
+   },
+   "text": "Arber Xhekaj Fighting against Scott Sabourin",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "4:31"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T02:02Z",
+   "team": {
+    "id": "10"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4893969",
+      "displayName": "Arber Xhekaj",
+      "shortName": "A. Xhekaj",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4893969.png",
+       "alt": "Arber Xhekaj"
+      }
+     },
+     "ytdGoals": 1
+    },
+    {
+     "athlete": {
+      "id": "3067840",
+      "displayName": "Scott Sabourin",
+      "shortName": "S. Sabourin",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/3067840.png",
+       "alt": "Scott Sabourin"
+      }
+     },
+     "ytdAssists": 1
+    }
+   ],
+   "wallclock": "2026-12-03T00:52:08Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": -46,
+    "y": -33
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000001210",
+   "sequenceNumber": "27",
+   "type": {
+    "id": "80",
+    "text": "Fighting",
+    "abbreviation": "Fighting (maj)",
+    "penaltyMinutes": "5",
+    "penaltyType": "Major"
+   },
+   "text": "Scott Sabourin Fighting against Arber Xhekaj",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "4:31"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T02:02Z",
+   "team": {
+    "id": "20"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3067840",
+      "displayName": "Scott Sabourin",
+      "shortName": "S. Sabourin",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/3067840.png",
+       "alt": "Scott Sabourin"
+      }
+     },
+     "ytdGoals": 1
+    },
+    {
+     "athlete": {
+      "id": "4893969",
+      "displayName": "Arber Xhekaj",
+      "shortName": "A. Xhekaj",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4893969.png",
+       "alt": "Arber Xhekaj"
+      }
+     },
+     "ytdAssists": 4
+    }
+   ],
+   "wallclock": "2026-12-03T00:52:08Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": -46,
+    "y": -35
+   },
+   "strength": {
+    "id": "702",
+    "text": "Power Play",
+    "abbreviation": "power-play"
+   }
+  },
+  {
+   "id": "401892840000001310",
+   "sequenceNumber": "29",
+   "type": {
+    "id": "1401",
+    "text": "Takeaway",
+    "abbreviation": "takeaway"
+   },
+   "text": "Takeaway by Gage Goncalves",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "4:39"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T02:02Z",
+   "team": {
+    "id": "20"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4697470",
+      "displayName": "Gage Goncalves",
+      "shortName": "G. Goncalves",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4697470.png",
+       "alt": "Gage Goncalves"
+      }
+     },
+     "type": "taker",
+     "ytdGoals": 2
+    }
+   ],
+   "wallclock": "2026-12-03T00:54:32Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": 92,
+    "y": -10
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000001280",
+   "sequenceNumber": "30",
+   "type": {
+    "id": "507",
+    "text": "Missed",
+    "abbreviation": "shot-missed"
+   },
+   "text": "Charle-Edouard D'Astous Snap Shot Wide Right",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "4:41"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T02:02Z",
+   "team": {
+    "id": "20"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4588175",
+      "displayName": "Charle-Edouard D'Astous",
+      "shortName": "C. D'Astous",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4588175.png",
+       "alt": "Charle-Edouard D'Astous"
+      }
+     },
+     "type": "shooter",
+     "ytdGoals": 4
+    },
+    {
+     "athlete": {
+      "id": "5188437",
+      "displayName": "Jacob Fowler",
+      "shortName": "J. Fowler",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/5188437.png",
+       "alt": "Jacob Fowler"
+      }
+     },
+     "ytdAssists": 0
+    }
+   ],
+   "wallclock": "2026-12-03T00:54:34Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": 58,
+    "y": 13
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000001600",
+   "sequenceNumber": "42",
+   "type": {
+    "id": "1402",
+    "text": "Giveaway",
+    "abbreviation": "giveaway"
+   },
+   "text": "Giveaway by Jake Guentzel",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "6:11"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T02:02Z",
+   "team": {
+    "id": "20"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3042083",
+      "displayName": "Jake Guentzel",
+      "shortName": "J. Guentzel",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/3042083.png",
+       "alt": "Jake Guentzel"
+      }
+     },
+     "type": "giver",
+     "ytdGoals": 15
+    }
+   ],
+   "wallclock": "2026-12-03T00:56:37Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": 30,
+    "y": 40
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000001670",
+   "sequenceNumber": "49",
+   "type": {
+    "id": "1402",
+    "text": "Giveaway",
+    "abbreviation": "giveaway"
+   },
+   "text": "Giveaway by Gage Goncalves",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "6:40"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T02:02Z",
+   "team": {
+    "id": "20"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4697470",
+      "displayName": "Gage Goncalves",
+      "shortName": "G. Goncalves",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4697470.png",
+       "alt": "Gage Goncalves"
+      }
+     },
+     "type": "giver",
+     "ytdGoals": 2
+    }
+   ],
+   "wallclock": "2026-12-03T00:59:45Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": 96,
+    "y": 6
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000002450",
+   "sequenceNumber": "78",
+   "type": {
+    "id": "32",
+    "text": "Holding the Stick",
+    "abbreviation": "Holding the stick",
+    "penaltyMinutes": "2",
+    "penaltyType": "Minor"
+   },
+   "text": "Alexandre Texier Holding the stick against Jake Guentzel",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "10:59"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T02:02Z",
+   "team": {
+    "id": "10"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4233880",
+      "displayName": "Alexandre Texier",
+      "shortName": "A. Texier",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4233880.png",
+       "alt": "Alexandre Texier"
+      }
+     },
+     "ytdGoals": 2
+    },
+    {
+     "athlete": {
+      "id": "3042083",
+      "displayName": "Jake Guentzel",
+      "shortName": "J. Guentzel",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/3042083.png",
+       "alt": "Jake Guentzel"
+      }
+     },
+     "ytdAssists": 17
+    }
+   ],
+   "wallclock": "2026-12-03T01:12:52Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": 78,
+    "y": -6
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000002720",
+   "sequenceNumber": "81",
+   "type": {
+    "id": "1401",
+    "text": "Takeaway",
+    "abbreviation": "takeaway"
+   },
+   "text": "Takeaway by Alex Newhook",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "12:10"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T02:02Z",
+   "team": {
+    "id": "10"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4565237",
+      "displayName": "Alex Newhook",
+      "shortName": "A. Newhook",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4565237.png",
+       "alt": "Alex Newhook"
+      }
+     },
+     "type": "taker",
+     "ytdGoals": 7
+    }
+   ],
+   "wallclock": "2026-12-03T01:14:44Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": 73,
+    "y": -41
+   },
+   "strength": {
+    "id": "703",
+    "text": "Shorthanded",
+    "abbreviation": "short-handed"
+   }
+  },
+  {
+   "id": "401892840000003860",
+   "sequenceNumber": "105",
+   "type": {
+    "id": "31",
+    "text": "Holding",
+    "abbreviation": "Holding",
+    "penaltyMinutes": "2",
+    "penaltyType": "Minor"
+   },
+   "text": "Jake Guentzel Holding against Arber Xhekaj",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "17:41"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T02:02Z",
+   "team": {
+    "id": "20"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3042083",
+      "displayName": "Jake Guentzel",
+      "shortName": "J. Guentzel",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/3042083.png",
+       "alt": "Jake Guentzel"
+      }
+     },
+     "ytdGoals": 15
+    },
+    {
+     "athlete": {
+      "id": "4893969",
+      "displayName": "Arber Xhekaj",
+      "shortName": "A. Xhekaj",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4893969.png",
+       "alt": "Arber Xhekaj"
+      }
+     },
+     "ytdAssists": 4
+    }
+   ],
+   "wallclock": "2026-12-03T01:24:13Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": 99,
+    "y": -15
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000004530",
+   "sequenceNumber": "109",
+   "type": {
+    "id": "31",
+    "text": "Holding",
+    "abbreviation": "Holding",
+    "penaltyMinutes": "2",
+    "penaltyType": "Minor"
+   },
+   "text": "Juraj Slafkovsk\u00fd Holding against Max Crozier",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "18:51"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T02:02Z",
+   "team": {
+    "id": "10"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4915349",
+      "displayName": "Juraj Slafkovsky",
+      "shortName": "J. Slafkovsky",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4915349.png",
+       "alt": "Juraj Slafkovsky"
+      }
+     },
+     "ytdGoals": 3
+    },
+    {
+     "athlete": {
+      "id": "5104716",
+      "displayName": "Max Crozier",
+      "shortName": "M. Crozier",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/5104716.png",
+       "alt": "Max Crozier"
+      }
+     },
+     "ytdAssists": 4
+    }
+   ],
+   "wallclock": "2026-12-03T01:26:20Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": -63,
+    "y": 21
+   },
+   "strength": {
+    "id": "702",
+    "text": "Power Play",
+    "abbreviation": "power-play"
+   }
+  },
+  {
+   "id": "401892840000000220",
+   "sequenceNumber": "112",
+   "type": {
+    "id": "519",
+    "text": "Period End",
+    "abbreviation": "period-end"
+   },
+   "text": "End of 1st Period",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 1,
+    "displayValue": "1st"
+   },
+   "clock": {
+    "displayValue": "20:00"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T02:02Z",
+   "wallclock": "2026-12-03T01:28:32Z",
+   "shootingPlay": true,
+   "strength": {
+    "id": "703",
+    "text": "Shorthanded",
+    "abbreviation": "short-handed"
+   }
+  },
+  {
+   "id": "401892840000004690",
+   "sequenceNumber": "115",
+   "type": {
+    "id": "518",
+    "text": "Period Start",
+    "abbreviation": "period-start"
+   },
+   "text": "Start of 2nd Period",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 2,
+    "displayValue": "2nd"
+   },
+   "clock": {
+    "displayValue": "0:00"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T02:02Z",
+   "wallclock": "2026-12-03T01:47:26Z",
+   "shootingPlay": true,
+   "strength": {
+    "id": "703",
+    "text": "Shorthanded",
+    "abbreviation": "short-handed"
+   }
+  },
+  {
+   "id": "401892840000006140",
+   "sequenceNumber": "151",
+   "type": {
+    "id": "55",
+    "text": "Tripping",
+    "abbreviation": "Tripping",
+    "penaltyMinutes": "2",
+    "penaltyType": "Minor"
+   },
+   "text": "Scott Sabourin Tripping against Noah Dobson",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 2,
+    "displayValue": "2nd"
+   },
+   "clock": {
+    "displayValue": "7:16"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T02:37Z",
+   "team": {
+    "id": "20"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3067840",
+      "displayName": "Scott Sabourin",
+      "shortName": "S. Sabourin",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/3067840.png",
+       "alt": "Scott Sabourin"
+      }
+     },
+     "ytdGoals": 1
+    },
+    {
+     "athlete": {
+      "id": "4352732",
+      "displayName": "Noah Dobson",
+      "shortName": "N. Dobson",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4352732.png",
+       "alt": "Noah Dobson"
+      }
+     },
+     "ytdAssists": 9
+    }
+   ],
+   "wallclock": "2026-12-03T01:59:40Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": -56,
+    "y": 34
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000006510",
+   "sequenceNumber": "159",
+   "type": {
+    "id": "33",
+    "text": "Hooking",
+    "abbreviation": "Hooking",
+    "penaltyMinutes": "2",
+    "penaltyType": "Minor"
+   },
+   "text": "Noah Dobson Hooking against Ilya Mikheyev",
+   "awayScore": 0,
+   "homeScore": 0,
+   "period": {
+    "number": 2,
+    "displayValue": "2nd"
+   },
+   "clock": {
+    "displayValue": "9:30"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T02:37Z",
+   "team": {
+    "id": "10"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4352732",
+      "displayName": "Noah Dobson",
+      "shortName": "N. Dobson",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4352732.png",
+       "alt": "Noah Dobson"
+      }
+     },
+     "ytdGoals": 0
+    },
+    {
+     "athlete": {
+      "id": "4422415",
+      "displayName": "Ilya Mikheyev",
+      "shortName": "I. Mikheyev",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4422415.png",
+       "alt": "Ilya Mikheyev"
+      }
+     },
+     "ytdAssists": 3
+    }
+   ],
+   "wallclock": "2026-12-03T02:03:20Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": -73,
+    "y": -6
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000007240",
+   "sequenceNumber": "191",
+   "type": {
+    "id": "505",
+    "text": "Goal",
+    "abbreviation": "goal"
+   },
+   "text": "Lucas Mercuri Goal (1) Snap Shot, assists: Scott Sabourin (2), Jake Guentzel (18)",
+   "awayScore": 1,
+   "homeScore": 0,
+   "period": {
+    "number": 2,
+    "displayValue": "2nd"
+   },
+   "clock": {
+    "displayValue": "15:15"
+   },
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "modified": "2026-12-03T02:37Z",
+   "team": {
+    "id": "20"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4997078",
+      "displayName": "Lucas Mercuri",
+      "shortName": "L. Mercuri"
+     },
+     "type": "scorer",
+     "ytdGoals": 1
+    },
+    {
+     "athlete": {
+      "id": "3067840",
+      "displayName": "Scott Sabourin",
+      "shortName": "S. Sabourin",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/3067840.png",
+       "alt": "Scott Sabourin"
+      }
+     },
+     "type": "assister",
+     "ytdAssists": 2
+    },
+    {
+     "athlete": {
+      "id": "3042083",
+      "displayName": "Jake Guentzel",
+      "shortName": "J. Guentzel",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/3042083.png",
+       "alt": "Jake Guentzel"
+      }
+     },
+     "type": "assister",
+     "ytdAssists": 18
+    }
+   ],
+   "wallclock": "2026-12-03T02:16:30Z",
+   "shootingPlay": true,
+   "shotInfo": {
+    "id": "901",
+    "text": "None",
+    "abbreviation": "regular"
+   },
+   "coordinate": {
+    "x": -77,
+    "y": 3
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000008040",
+   "sequenceNumber": "224",
+   "type": {
+    "id": "519",
+    "text": "Period End",
+    "abbreviation": "period-end"
+   },
+   "text": "End of 2nd Period",
+   "awayScore": 1,
+   "homeScore": 0,
+   "period": {
+    "number": 2,
+    "displayValue": "2nd"
+   },
+   "clock": {
+    "displayValue": "20:00"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T02:37Z",
+   "wallclock": "2026-12-03T02:24:28Z",
+   "shootingPlay": true,
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000008630",
+   "sequenceNumber": "241",
+   "type": {
+    "id": "505",
+    "text": "Goal",
+    "abbreviation": "goal"
+   },
+   "text": "Juraj Slafkovsk\u00fd Goal (4) Snap Shot, assists: Lane Hutson (20), David Reinbacher (1)",
+   "awayScore": 1,
+   "homeScore": 1,
+   "period": {
+    "number": 3,
+    "displayValue": "3rd"
+   },
+   "clock": {
+    "displayValue": "1:34"
+   },
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "modified": "2026-12-03T03:33Z",
+   "team": {
+    "id": "10"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4915349",
+      "displayName": "Juraj Slafkovsky",
+      "shortName": "J. Slafkovsky",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4915349.png",
+       "alt": "Juraj Slafkovsky"
+      }
+     },
+     "type": "scorer",
+     "ytdGoals": 4
+    },
+    {
+     "athlete": {
+      "id": "5080230",
+      "displayName": "Lane Hutson",
+      "shortName": "L. Hutson",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/5080230.png",
+       "alt": "Lane Hutson"
+      }
+     },
+     "type": "assister",
+     "ytdAssists": 20
+    },
+    {
+     "athlete": {
+      "id": "5149157",
+      "displayName": "David Reinbacher",
+      "shortName": "D. Reinbacher",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/5149157.png",
+       "alt": "David Reinbacher"
+      }
+     },
+     "type": "assister",
+     "ytdAssists": 1
+    }
+   ],
+   "wallclock": "2026-12-03T02:45:56Z",
+   "shootingPlay": true,
+   "shotInfo": {
+    "id": "901",
+    "text": "None",
+    "abbreviation": "regular"
+   },
+   "coordinate": {
+    "x": -79,
+    "y": 7
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000008200",
+   "sequenceNumber": "290",
+   "type": {
+    "id": "7",
+    "text": "Boarding",
+    "abbreviation": "Boarding",
+    "penaltyMinutes": "2",
+    "penaltyType": "Minor"
+   },
+   "text": "Arber Xhekaj Boarding against Sam O'Reilly",
+   "awayScore": 2,
+   "homeScore": 1,
+   "period": {
+    "number": 3,
+    "displayValue": "3rd"
+   },
+   "clock": {
+    "displayValue": "9:52"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T03:34Z",
+   "team": {
+    "id": "10"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4893969",
+      "displayName": "Arber Xhekaj",
+      "shortName": "A. Xhekaj",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/4893969.png",
+       "alt": "Arber Xhekaj"
+      }
+     },
+     "ytdGoals": 1
+    },
+    {
+     "athlete": {
+      "id": "5216901",
+      "displayName": "Sam O'Reilly",
+      "shortName": "S. O'Reilly",
+      "headshot": {
+       "href": "https://a.espncdn.com/i/headshots/nhl/players/full/5216901.png",
+       "alt": "Sam O'Reilly"
+      }
+     },
+     "ytdAssists": 1
+    }
+   ],
+   "wallclock": "2026-12-03T03:02:58Z",
+   "shootingPlay": true,
+   "coordinate": {
+    "x": 86,
+    "y": 8
+   },
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  },
+  {
+   "id": "401892840000008350",
+   "sequenceNumber": "341",
+   "type": {
+    "id": "522",
+    "text": "End of Game"
+   },
+   "text": "Game End",
+   "awayScore": 2,
+   "homeScore": 1,
+   "period": {
+    "number": 3,
+    "displayValue": "3rd"
+   },
+   "clock": {
+    "displayValue": "20:00"
+   },
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "modified": "2026-12-03T03:46Z",
+   "wallclock": "2026-12-03T03:28:55Z",
+   "shootingPlay": true,
+   "strength": {
+    "id": "701",
+    "text": "Even Strength",
+    "abbreviation": "even-strength"
+   }
+  }
+ ],
+ "situation": null,
+ "comp_keys": [
+  "id",
+  "uid",
+  "date",
+  "neutralSite",
+  "boxscoreAvailable",
+  "commentaryAvailable",
+  "liveAvailable",
+  "shotChartAvailable",
+  "onWatchESPN",
+  "recent",
+  "wallclockAvailable",
+  "boxscoreSource",
+  "playByPlaySource",
+  "competitors",
+  "status",
+  "broadcasts",
+  "series",
+  "boxscoreMinutes"
+ ],
+ "sb_comp_keys": [
+  "id",
+  "uid",
+  "date",
+  "attendance",
+  "type",
+  "timeValid",
+  "neutralSite",
+  "playByPlayAvailable",
+  "recent",
+  "venue",
+  "competitors",
+  "notes",
+  "status",
+  "broadcasts",
+  "format",
+  "startDate",
+  "broadcast",
+  "geoBroadcasts",
+  "highlights",
+  "headlines"
+ ],
+ "sb_situation": null,
+ "nhl_cors": null,
+ "nhl_pbp_cors": null,
+ "nhl_pbp_sample": [
+  {
+   "eventId": 62,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "00:39",
+   "timeRemaining": "19:21",
+   "situationCode": "1551",
+   "homeTeamDefendingSide": "right",
+   "typeCode": 506,
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 17,
+   "details": {
+    "xCoord": 26,
+    "yCoord": 0,
+    "zoneCode": "O",
+    "shotType": "snap",
+    "shootingPlayerId": 8481624,
+    "goalieInNetId": 8484170,
+    "eventOwnerTeamId": 14,
+    "awaySOG": 1,
+    "homeSOG": 0
+   }
+  },
+  {
+   "eventId": 85,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "02:00",
+   "timeRemaining": "18:00",
+   "situationCode": "1551",
+   "homeTeamDefendingSide": "right",
+   "typeCode": 506,
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 41,
+   "details": {
+    "xCoord": -42,
+    "yCoord": 23,
+    "zoneCode": "O",
+    "shotType": "slap",
+    "shootingPlayerId": 8480865,
+    "goalieInNetId": 8476883,
+    "eventOwnerTeamId": 8,
+    "awaySOG": 1,
+    "homeSOG": 1
+   }
+  },
+  {
+   "eventId": 89,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "02:06",
+   "timeRemaining": "17:54",
+   "situationCode": "1551",
+   "homeTeamDefendingSide": "right",
+   "typeCode": 509,
+   "typeDescKey": "penalty",
+   "sortOrder": 44,
+   "details": {
+    "xCoord": -68,
+    "yCoord": 23,
+    "zoneCode": "D",
+    "typeCode": "MIN",
+    "descKey": "hooking",
+    "duration": 2,
+    "committedByPlayerId": 8481624,
+    "drawnByPlayerId": 8481540,
+    "eventOwnerTeamId": 14
+   }
+  }
+ ]
+}
