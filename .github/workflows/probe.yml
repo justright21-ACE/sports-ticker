@@ -37,21 +37,16 @@ jobs:
           for p in pl:
               t=(p.get('type') or {}).get('text','?')
               if seen.get(t,0)<2: res.setdefault('samples',[]).append(p); seen[t]=seen.get(t,0)+1
-          res['situation']=(s.get('header',{}).get('competitions',[{}])[0].get('situation'))
-          res['comp_keys']=list((s.get('header',{}).get('competitions',[{}])[0]).keys())
-          sbc=next((e for e in evs if e['id']==eid), {})
-          res['sb_comp_keys']=list(sbc.get('competitions',[{}])[0].keys()) if sbc else []
-          res['sb_situation']=sbc.get('competitions',[{}])[0].get('situation') if sbc else None
-          # the NHL's own feed
-          nd=(datetime.datetime.utcnow()-datetime.timedelta(hours=10)).strftime('%Y-%m-%d')
-          sc,hh=get('https://api-web.nhle.com/v1/score/'+nd)
-          res['nhl_cors']=hh.get('Access-Control-Allow-Origin') or hh.get('access-control-allow-origin')
-          gid=(sc.get('games') or [{}])[0].get('id')
-          pbp,hh2=get('https://api-web.nhle.com/v1/gamecenter/%s/play-by-play' % gid)
-          res['nhl_pbp_cors']=hh2.get('Access-Control-Allow-Origin') or hh2.get('access-control-allow-origin')
-          res['nhl_pbp_sample']=[p for p in (pbp.get('plays') or []) if p.get('typeDescKey') in ('shot-on-goal','goal','penalty')][:3]
+          res['compact']={}
+          for e in evs:
+              ss,_=get(A+'summary?event=%s' % e['id'])
+              hc=ss.get('header',{}).get('competitions',[{}])[0]
+              res['compact'][e['id']]={'teams':[(c['team']['id'], c['team']['abbreviation'], c['homeAway']) for c in hc.get('competitors',[])], 'status': hc.get('status'),
+                 'onIce': ss.get('onIce'), 'plays':[[ (p.get('type') or {}).get('text'), (p.get('team') or {}).get('id'), (p.get('period') or {}).get('number'), (p.get('clock') or {}).get('displayValue'),
+                   (p.get('coordinate') or {}).get('x'), (p.get('coordinate') or {}).get('y'), (p.get('strength') or {}).get('abbreviation'), (p.get('type') or {}).get('penaltyMinutes'), p.get('text','')[:70], p.get('shotInfo')] for p in (ss.get('plays') or [])],
+                 'team_stats':[[x.get('name') for x in t.get('statistics',[])] for t in ss.get('boxscore',{}).get('teams',[])][:1]}
           json.dump(res, open('out/nhl_probe.json','w'), indent=1)
           PY
       - run: |
           git config user.name probe; git config user.email probe@users.noreply.github.com
-          git add out; git commit -qm "probe nhl" || true; git push -q
+          git add out; git commit -qm "probe nhl 2" || true; git push -q
