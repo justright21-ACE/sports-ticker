@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 4 2026: where to watch fights; SIUUU!
+- Fights show where to watch too: UFC from ESPN's listing (Paramount+), boxing when the event's write-up names the service (DAZN, Prime Video, Netflix, Paramount+, ESPN+…), WWE premium live events on ESPN and Saturday Night's Main Event on Peacock. On the fight cards, the bottom bar and the Star Matchup tale of the tape.
+- Ronaldo's goal celebration says SIUUU! and uses his celebration from your photos (img/cr7/): the jump and landing one visit, the roar the next (`?c7siu=0` for the plain version).
+
 ## Dec 4 2026: a goal celebration on the Chase to 1K board
 - When Ronaldo (or Messi) has scored in the last 24 hours, his board opens with a celebration each time it comes up: GOAL slams in over light rays and confetti in his colors, the count ticks over to the new number, then the goal's details (number, opponent, minute, day) and how many to go, about 7 seconds before the board shows. Through 72 hours the new pip glows gold and a "GOAL! #988 · Dec 4" badge stays up. Based on when he scored, so a TV reload doesn't lose it. `?c7celebrate=0` turns it off.
 

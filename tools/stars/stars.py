@@ -296,7 +296,9 @@ def ufc_events():
             if not all(F): continue
             wc = ((c.get('type') or {}).get('text') or (c.get('type') or {}).get('abbreviation') or F[0].get('wclass') or '')
             rounds = ((c.get('format') or {}).get('regulation') or {}).get('periods') or (5 if i == 0 else 3)
-            out.append(fight_entry('UFC', ev.get('name'), c.get('date') or ev['date'], F[0], F[1], wc, rounds, 'MAIN EVENT' if i == 0 else 'CO-MAIN EVENT', str(ev.get('id'))))
+            fe = fight_entry('UFC', ev.get('name'), c.get('date') or ev['date'], F[0], F[1], wc, rounds, 'MAIN EVENT' if i == 0 else 'CO-MAIN EVENT', str(ev.get('id')))
+            fe['tv'] = ' / '.join(dict.fromkeys(n for b in (c.get('broadcasts') or []) if str((b.get('market') or {}).get('type') if isinstance(b.get('market'), dict) else b.get('market') or 'national').lower() == 'national' for n in (b.get('names') or [])).keys())
+            out.append(fe)
     return out
 
 
@@ -433,8 +435,18 @@ def boxing_events():
             A, B = fighter_from_wiki(m[0].strip(), 'BOX'), fighter_from_wiki(re.sub(r'\(.*?\)', '', m[1]).strip(), 'BOX')
             if not A or not B: continue
             ts = ev.get('strTimestamp') or ((ev.get('dateEvent') or day) + 'T' + (ev.get('strTime') or '20:00:00'))
-            out.append(fight_entry('BOXING', title, ts if re.search(r'Z|[+-]\d\d:?\d\d$', ts) else ts + 'Z', A, B, '', '', 'MAIN EVENT', 'box' + str(ev.get('idEvent'))))
+            fe = fight_entry('BOXING', title, ts if re.search(r'Z|[+-]\d\d:?\d\d$', ts) else ts + 'Z', A, B, '', '', 'MAIN EVENT', 'box' + str(ev.get('idEvent')))
+            fe['tv'] = fight_tv(' '.join(str(ev.get(k) or '') for k in ('strDescriptionEN', 'strEvent', 'strLeague', 'strTVStation')))
+            out.append(fe)
     return out
+
+
+FIGHT_TV = [(r'\bDAZN\b', 'DAZN'), (r'prime video|amazon prime', 'Prime Video'), (r'\bnetflix\b', 'Netflix'), (r'paramount\s*\+|paramount plus', 'Paramount+'),
+            (r'\bESPN\s*\+|espn plus', 'ESPN+'), (r'\bpeacock\b', 'Peacock'), (r'\bHBO\b', 'HBO Max'), (r'\bshowtime\b', 'Showtime'), (r'\bfox (sports|ppv)\b', 'FOX'),
+            (r'\bESPN\b(?!\s*\+)', 'ESPN'), (r'\bTNT\b', 'TNT'), (r'pay.?per.?view|\bPPV\b', 'Pay-per-view')]
+def fight_tv(text):
+    out = [n for rx, n in FIGHT_TV if re.search(rx, text or '', re.I)]
+    return ' / '.join(list(dict.fromkeys(out))[:2])
 
 
 WWE_WEEKLY = re.compile(r'^(monday night raw|raw|friday night smackdown|smackdown|nxt|wwe nxt|main event|speed|level up|nxt level up|evolve)$', re.I)
@@ -478,6 +490,7 @@ def wwe_card(show, ev, day):
         F[0]['title'] = st if re.search(r'championship|title', st, re.I) else ''
         e = fight_entry('WWE', show, ts if re.search(r'Z|[+-]\d\d:?\d\d$', ts) else ts + 'Z', F[0], F[1], st, '', 'MAIN EVENT' if k == n[-1] else 'TITLE MATCH', 'wwe' + str(ev.get('idEvent')) + '-' + str(k))
         e['note'] = st if st else e['note']
+        e['tv'] = 'Peacock' if re.search(r'saturday night', show, re.I) else ('' if re.search(r'\bnxt\b', show, re.I) else 'ESPN')
         out.append(e)
     return out
 
