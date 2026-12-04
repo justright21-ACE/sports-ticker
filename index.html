@@ -477,6 +477,30 @@
   .cr7 .c7to { margin-top: 2.4vh; font-size: 3.4vh; letter-spacing: 0.3vw; color: #9BA3B8; } .cr7 .c7to b { font-size: 7vh; color: #f5c400; margin-right: 0.6vw; vertical-align: -0.6vh; }
   .cr7 .c7goal { font-size: 6vh; font-weight: 900; color: #f5c400; letter-spacing: 0.4vw; -webkit-animation: pulse 1.2s infinite; animation: pulse 1.2s infinite; }
   .cr7 .c7r { position: absolute; left: 35vw; right: 1vw; top: 3vh; }
+  /* the goal celebration on the chase board */
+  .cr7 .c7cel { position: absolute; left: -2vw; right: -2vw; top: -2vh; bottom: -4vh; z-index: 20; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, rgba(200,16,46,0.92), rgba(70,0,12,0.97) 60%, rgba(10,4,8,0.98)); -webkit-animation: c7celOut 7.5s ease forwards; animation: c7celOut 7.5s ease forwards; }
+  .cr7.msi .c7cel { background: radial-gradient(ellipse at 50% 45%, rgba(117,170,219,0.92), rgba(20,50,90,0.97) 60%, rgba(6,10,20,0.98)); }
+  .cr7 .c7rays { position: absolute; left: 50%; top: 45%; width: 220vh; height: 220vh; margin: -110vh 0 0 -110vh; background: repeating-conic-gradient(rgba(245,196,0,0.14) 0deg 8deg, rgba(245,196,0,0) 8deg 20deg); -webkit-animation: c7spin 7.5s linear forwards; animation: c7spin 7.5s linear forwards; }
+  .cr7 .c7conf i { position: absolute; top: -5vh; height: 2.4vh; border-radius: 0.3vh; opacity: 0.95; -webkit-animation-name: c7fall; animation-name: c7fall; -webkit-animation-timing-function: linear; animation-timing-function: linear; -webkit-animation-iteration-count: 2; animation-iteration-count: 2; -webkit-animation-fill-mode: both; animation-fill-mode: both; }
+  .cr7 .c7cw { position: absolute; left: 0; right: 0; top: 50%; -webkit-transform: translateY(-50%); transform: translateY(-50%); text-align: center; }
+  .cr7 .c7cg { font-size: 24vh; font-weight: 900; line-height: 0.9; color: #fff; letter-spacing: 1.2vw; text-shadow: 0 0 4vh rgba(245,196,0,0.8), 0 1vh 3vh rgba(0,0,0,0.6); -webkit-animation: c7slam 7.5s cubic-bezier(.2,1.4,.4,1) both; animation: c7slam 7.5s cubic-bezier(.2,1.4,.4,1) both; }
+  .cr7 .c7cn { position: relative; height: 15vh; margin-top: 1vh; font-size: 15vh; font-weight: 900; line-height: 15vh; color: #f5c400; overflow: hidden; -webkit-animation: c7up 7.5s ease both; animation: c7up 7.5s ease both; }
+  .cr7 .c7cn span { position: absolute; left: 0; right: 0; } .cr7 .c7cn .o { -webkit-animation: c7old 7.5s ease both; animation: c7old 7.5s ease both; } .cr7 .c7cn .nw { -webkit-animation: c7new 7.5s ease both; animation: c7new 7.5s ease both; }
+  .cr7 .c7cs { margin-top: 2vh; font-size: 3vh; font-weight: 800; letter-spacing: 0.3vw; color: #fff; -webkit-animation: c7up 7.5s ease both; animation: c7up 7.5s ease both; }
+  .cr7 .c7ct { margin-top: 1.4vh; font-size: 2.6vh; font-weight: 900; letter-spacing: 0.4vw; color: #f5c400; -webkit-animation: c7up2 7.5s ease both; animation: c7up2 7.5s ease both; }
+  .cr7.celeb .c7bg { opacity: 0.6; }
+  .cr7 .c7goal span { font-size: 2.6vh; letter-spacing: 0.2vw; color: #fff; vertical-align: middle; }
+  .cr7 .c7pips span.new { background: #f5c400; border-color: #fff; box-shadow: 0 0 2vh rgba(245,196,0,0.9); -webkit-animation: pulse 1.2s infinite; animation: pulse 1.2s infinite; }
+  @-webkit-keyframes c7celOut { 0%, 88% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } } @keyframes c7celOut { 0%, 88% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @-webkit-keyframes c7spin { from { -webkit-transform: rotate(0deg); } to { -webkit-transform: rotate(60deg); } } @keyframes c7spin { from { transform: rotate(0deg); } to { transform: rotate(60deg); } }
+  @-webkit-keyframes c7fall { from { top: -5vh; } to { top: 110%; -webkit-transform: rotate(540deg); } } @keyframes c7fall { from { top: -5vh; } to { top: 110%; transform: rotate(540deg); } }
+  @-webkit-keyframes c7slam { 0% { opacity: 0; -webkit-transform: scale(3.2); } 9% { opacity: 1; -webkit-transform: scale(0.92); } 14%, 100% { opacity: 1; -webkit-transform: scale(1); } }
+  @keyframes c7slam { 0% { opacity: 0; transform: scale(3.2); } 9% { opacity: 1; transform: scale(0.92); } 14%, 100% { opacity: 1; transform: scale(1); } }
+  @-webkit-keyframes c7up { 0%, 14% { opacity: 0; -webkit-transform: translateY(3vh); } 22%, 100% { opacity: 1; -webkit-transform: none; } } @keyframes c7up { 0%, 14% { opacity: 0; transform: translateY(3vh); } 22%, 100% { opacity: 1; transform: none; } }
+  @-webkit-keyframes c7up2 { 0%, 40% { opacity: 0; } 48%, 100% { opacity: 1; } } @keyframes c7up2 { 0%, 40% { opacity: 0; } 48%, 100% { opacity: 1; } }
+  @-webkit-keyframes c7old { 0%, 26% { -webkit-transform: none; opacity: 1; } 34%, 100% { -webkit-transform: translateY(-100%); opacity: 0; } } @keyframes c7old { 0%, 26% { transform: none; opacity: 1; } 34%, 100% { transform: translateY(-100%); opacity: 0; } }
+  @-webkit-keyframes c7new { 0%, 26% { -webkit-transform: translateY(100%); opacity: 0; } 34% { -webkit-transform: none; opacity: 1; } 40% { -webkit-transform: scale(1.25); } 46%, 100% { -webkit-transform: none; opacity: 1; } }
+  @keyframes c7new { 0%, 26% { transform: translateY(100%); opacity: 0; } 34% { transform: none; opacity: 1; } 40% { transform: scale(1.25); } 46%, 100% { transform: none; opacity: 1; } }
   .cr7 .c7pips { white-space: nowrap; font-size: 0; }
   .cr7 .c7pips span { display: inline-block; width: 4.6%; margin-right: 0.4%; height: 9vh; border-radius: 0.8vh; background: rgba(255,255,255,0.06); border: 0.25vh solid rgba(255,255,255,0.18); position: relative; -webkit-box-sizing: border-box; box-sizing: border-box; }
   .cr7 .c7pips span.on { background: #c8102e; border-color: #c8102e; }
@@ -2733,6 +2757,8 @@ var CONFIG = {
   scoringSummary: true,  // football big screens: the box under the field takes turns between the quarter scores, the latest scores and (NFL) head to head (?scoring=0 off)
   h2h: true,             // NFL big screens: last meeting between the two teams + this season's series (?h2h=0 off)
   favScoreJump: true,    // one of your teams (football, baseball, hockey) scores: straight to its big screen, if it has one up (?favjump=0 off)
+  c7Celebrate: true,     // Ronaldo / Messi scored: his board opens with a celebration (GOAL, the count ticking over, confetti) each visit for c7CelebHours, then a glowing pip + GOAL badge until 72 h (?c7celebrate=0 off)
+  c7CelebHours: 24,
   cr7Bg: 'img/cr7-celebration.jpg',   // the Ronaldo page: his goal celebration, faded in behind (no file: nothing shows; ?cr7bg=0 off)
   reviewNow: true,       // a play under video review right now: a VIDEO REVIEW tag on the game (score card, big screen, matchup screen) (?review=0 off)
   buzzer: true,          // basketball: a shot made as time runs out in a quarter / half / the game: a BUZZER BEATER animation on its card, big screen and the matchup screen (?buzzer=0 off)
@@ -2945,6 +2971,7 @@ function readParams() {
     if (k === 'remote') CONFIG.remoteCode = v;
     if (k === 'hockey') CONFIG.hockeyPanel = v !== '0';
     if (k === 'stars') CONFIG.starShow = v === '0' ? false : (v === 'test' || v === 'all' ? v : true);
+    if (k === 'c7celebrate') CONFIG.c7Celebrate = v !== '0';
     if (k === 'htshow') CONFIG.halftimeShow = v === '0' ? false : (v === 'test' ? 'test' : true);
     if (k === 'name') CONFIG.screenName = v.slice(0, 24);
     if (k === 'statsgrow' && +v >= 1) CONFIG.statsMaxGrow = +v;
@@ -12087,6 +12114,32 @@ function chaseLast(C) {
   return { when: new Date(g.t), opp: g.opp, min: g.min + (g.pen ? ' (pen)' : ''), n: chaseTotal(C) };
 }
 function cr7Last() { return chaseLast(CR7); }
+/* a goal in the last 72 hours, by when he scored it (not when this screen noticed, so a reload doesn't lose it):
+   the board celebrates it, in full (GOAL slams in, the count ticks over, confetti) for the first CONFIG.c7CelebHours,
+   then just the new pip glowing and a GOAL badge until 72 hours */
+function chaseRecent(C) {
+  var st = chaseSt(C), g = st.goals.length ? st.goals[st.goals.length - 1] : null, now = new Date().getTime();
+  if (!g || !g.t || now - g.t > 72 * 3600000 || now < g.t) return null;
+  return { g: g, ago: now - g.t, big: now - g.t <= CONFIG.c7CelebHours * 3600000 };
+}
+var c7Run = null;                                     // when this visit to the board started (the celebration plays once a visit)
+var C7_CONF = ['#c8102e', '#006600', '#f5c400', '#ffffff', '#c8102e', '#f5c400'], C7_CONF_M = ['#75aadb', '#ffffff', '#f5c400', '#75aadb', '#ffffff', '#f5c400'];
+function c7CelebHTML(C, R, n) {
+  var el = (new Date().getTime() - c7Run.t) / 1000, sec = 7.5;
+  if (el >= sec) return '';
+  var d = '-webkit-animation-delay:-' + el.toFixed(2) + 's;animation-delay:-' + el.toFixed(2) + 's;', h = '', cols = C === MESSI ? C7_CONF_M : C7_CONF, i;
+  for (i = 0; i < 46; i++) {                          // confetti: fixed pseudo-random spots, so a redraw looks the same
+    var x = (i * 37 % 100), dl = (i * 13 % 23) / 10, du = 2.6 + (i * 7 % 15) / 10, w = 0.7 + (i % 3) * 0.35, rot = i * 47 % 360;
+    h += '<i style="left:' + x + '%;width:' + w + 'vw;background:' + cols[i % cols.length] + ';-webkit-transform:rotate(' + rot + 'deg);transform:rotate(' + rot + 'deg);' +
+         '-webkit-animation-duration:' + du + 's;animation-duration:' + du + 's;-webkit-animation-delay:' + (dl - el).toFixed(2) + 's;animation-delay:' + (dl - el).toFixed(2) + 's"></i>';
+  }
+  var g = R.g, w2 = new Date(g.t);
+  return '<div class="c7cel" style="' + d + '"><div class="c7rays" style="' + d + '"></div><div class="c7conf">' + h + '</div>' +
+    '<div class="c7cw"><div class="c7cg" style="' + d + '">GOAL</div>' +
+    '<div class="c7cn" style="' + d + '"><span class="o" style="' + d + '">' + (n - 1) + '</span><span class="nw" style="' + d + '">' + n + '</span></div>' +
+    '<div class="c7cs" style="' + d + '">CAREER GOAL #' + n + ' &middot; ' + esc(String(g.opp || '').toUpperCase() ? 'VS ' + String(g.opp).toUpperCase() : '') + (g.min ? ' &middot; ' + esc(g.min) + (g.pen ? ' (PEN)' : '') : '') + ' &middot; ' + CR7_DAY[w2.getDay()].toUpperCase() + ' ' + CR7_MON[w2.getMonth()].toUpperCase() + ' ' + w2.getDate() + '</div>' +
+    '<div class="c7ct" style="' + d + '">' + (n >= 1000 ? '1,000 REACHED' : (1000 - n) + ' TO GO') + '</div></div></div>';
+}
 var CR7_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], CR7_DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 function chaseOn(C) {                              // up until a week after the 1,000th
   if (!CONFIG.cr7 || (C === MESSI && !CONFIG.messi)) return false;
@@ -12425,13 +12478,15 @@ function chaseNext(C) {
 }
 function cr7HTML(C) {
   C = C || CR7;
-  var st = chaseSt(C), n = chaseTotal(C), togo = Math.max(0, 1000 - n), L = chaseLast(C), fresh = st.newAt && new Date().getTime() - st.newAt < 30 * 60000;
+  var st = chaseSt(C), n = chaseTotal(C), togo = Math.max(0, 1000 - n), L = chaseLast(C), R = chaseRecent(C), fresh = !!R || (st.newAt && new Date().getTime() - st.newAt < 30 * 60000);
+  if (!c7Run || c7Run.key !== C.key) c7Run = { key: C.key, t: new Date().getTime() };
+  var cel = R && R.big && CONFIG.c7Celebrate ? c7CelebHTML(C, R, n) : '';
   var pips = '', lo = Math.min(981, Math.floor((n - 1) / 20) * 20 + 1);
-  for (var k = lo; k < lo + 20; k++) pips += '<span class="' + (k <= n ? 'on' : (k === n + 1 ? 'nx' : '')) + (k === 1000 ? ' k' : '') + '"><i>' + k + '</i></span>';
+  for (var k = lo; k < lo + 20; k++) pips += '<span class="' + (k <= n ? 'on' : (k === n + 1 ? 'nx' : '')) + (k === 1000 ? ' k' : '') + (R && k === n ? ' new' : '') + '"><i>' + k + '</i></span>';
   var nx = chaseNext(C), bgf = C === MESSI ? CONFIG.messiBg : CONFIG.cr7Bg;
   var bg = bgf ? '<div class="c7bg" style="background-image:url(' + bgf + ')"></div>' : '';   // his goal celebration, faded in behind (a photo you add)
-  return '<div class="cr7' + (C === MESSI ? ' msi' : '') + (fresh ? ' fresh' : '') + '">' + bg + chasePhoto(C, 'c7ph') +
-    '<div class="c7l">' + (fresh ? '<div class="c7goal">GOAL!</div>' : '') + '<div class="c7n">' + n + '</div><div class="c7lab">CAREER GOALS</div>' +
+  return '<div class="cr7' + (C === MESSI ? ' msi' : '') + (fresh ? ' fresh' : '') + (cel ? ' celeb' : '') + '">' + bg + chasePhoto(C, 'c7ph') + cel +
+    '<div class="c7l">' + (fresh ? '<div class="c7goal">GOAL!' + (R ? ' <span>#' + n + ' &middot; ' + CR7_MON[new Date(R.g.t).getMonth()] + ' ' + new Date(R.g.t).getDate() + '</span>' : '') + '</div>' : '') + '<div class="c7n">' + n + '</div><div class="c7lab">CAREER GOALS</div>' +
       (togo ? '<div class="c7to"><b>' + togo + '</b> TO GO</div>' : '<div class="c7to"><b>1,000</b> REACHED</div>') +
       '<div class="c7gp"><b>' + fmtThou(chaseGames(C)) + '</b> GAMES <span>&middot;</span> <b>' + chaseRatio(C) + '</b> PER GAME</div></div>' +
     '<div class="c7r"><div class="c7pips">' + pips + '</div>' +
@@ -12450,7 +12505,7 @@ function raceHTML() {
   var C = [CR7, MESSI], lo = 900, rows = '', n0 = chaseTotal(CR7), n1 = chaseTotal(MESSI), lead = n0 === n1 ? null : (n0 > n1 ? CR7 : MESSI);
   for (var i = 0; i < 2; i++) {
     var c = C[i], st = chaseSt(c), n = chaseTotal(c), togo = Math.max(0, 1000 - n), pc = chasePace(c), L = chaseLast(c), nx = chaseNext(c);
-    var x = Math.max(0, Math.min(100, (n - lo) / (1000 - lo) * 100)), fresh = st.newAt && new Date().getTime() - st.newAt < 30 * 60000;
+    var x = Math.max(0, Math.min(100, (n - lo) / (1000 - lo) * 100)), fresh = !!chaseRecent(c) || (st.newAt && new Date().getTime() - st.newAt < 30 * 60000);
     rows += '<div class="rkr ' + c.key + (fresh ? ' fresh' : '') + '"><div class="rkw">' + chasePhoto(c, 'rkp') + '<div class="rkn">' + esc(c.short) + '</div><div class="rkg">' + fmtThou(chaseGames(c)) + ' games &middot; ' + chaseRatio(c) + ' a game</div></div>' +
       '<div class="rkt"><div class="rkl"><span style="width:' + x.toFixed(1) + '%"></span><i style="left:' + x.toFixed(1) + '%">' + n + '</i></div>' +
         '<div class="rks">' + (fresh ? '<em>GOAL! </em>' : '') + (togo ? '<b>' + togo + '</b> to go' : '<b>1,000</b> reached') +
@@ -13441,7 +13496,8 @@ function renderPage() {
     try { $('cards').innerHTML = wrapHTML(pg); } catch (err) { $('cards').innerHTML = ''; }
     return;
   }
-  if (!pg.replay) rrRun = null;                        // the career replay starts over on the next visit         // next big screen gets its entrance (and a celebration plays again)
+  if (!pg.replay) rrRun = null;
+  if (!pg.chase) c7Run = null;                         // the goal celebration plays again on the next visit to the board                        // the career replay starts over on the next visit         // next big screen gets its entrance (and a celebration plays again)
   if (pg.lines) {
     renderTabs(pg.lg);
     $('heading').innerHTML = '<span class="lg">' + (LEAGUE_NAMES[pg.lg] || pg.lg.toUpperCase()) + '</span><span class="sub">Lines · ' + esc(linesDay(pg.games)) + '</span>' +

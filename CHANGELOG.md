@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 4 2026: a goal celebration on the Chase to 1K board
+- When Ronaldo (or Messi) has scored in the last 24 hours, his board opens with a celebration each time it comes up: GOAL slams in over light rays and confetti in his colors, the count ticks over to the new number, then the goal's details (number, opponent, minute, day) and how many to go, about 7 seconds before the board shows. Through 72 hours the new pip glows gold and a "GOAL! #988 · Dec 4" badge stays up. Based on when he scored, so a TV reload doesn't lose it. `?c7celebrate=0` turns it off.
+
 ## Dec 4 2026: ESPN's playoff chances moved
 - ESPN moved its Football Power Index numbers (playoff chances, FPI) to a new spot in its feed, so the CFP Chances screen, the NFL power rankings and the bracket's Group of Six pick had gone empty. All three read the new spot now, so Boise State takes the 12th seed and USC is bumped.
 
