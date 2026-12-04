@@ -1,0 +1,1426 @@
+{
+ "nfl": [
+  {
+   "n": "KC @ LAR",
+   "st": "in",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Prime Video"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "Prime Video"
+    }
+   ],
+   "bc": "Prime Video"
+  },
+  {
+   "n": "DET @ ATL",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "CBS"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "CBS"
+    }
+   ],
+   "bc": "CBS"
+  },
+  {
+   "n": "JAX @ CHI",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Fox"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "Fox"
+    }
+   ],
+   "bc": "Fox"
+  },
+  {
+   "n": "CIN @ CLE",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "CBS"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "CBS"
+    }
+   ],
+   "bc": "CBS"
+  },
+  {
+   "n": "WSH @ TEN",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "CBS"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "CBS"
+    }
+   ],
+   "bc": "CBS"
+  },
+  {
+   "n": "GB @ NO",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Fox"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "Fox"
+    }
+   ],
+   "bc": "Fox"
+  },
+  {
+   "n": "SF @ NYG",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Fox"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "Fox"
+    }
+   ],
+   "bc": "Fox"
+  },
+  {
+   "n": "LAC @ TB",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "CBS"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "CBS"
+    }
+   ],
+   "bc": "CBS"
+  },
+  {
+   "n": "MIA @ DEN",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Fox"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "Fox"
+    }
+   ],
+   "bc": "Fox"
+  },
+  {
+   "n": "PHI @ ARI",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Fox"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "Fox"
+    }
+   ],
+   "bc": "Fox"
+  },
+  {
+   "n": "CAR @ MIN",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "CBS"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "CBS"
+    }
+   ],
+   "bc": "CBS"
+  },
+  {
+   "n": "BUF @ NE",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "CBS"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "CBS"
+    }
+   ],
+   "bc": "CBS"
+  },
+  {
+   "n": "HOU @ PIT",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "NBC"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "NBC"
+    }
+   ],
+   "bc": "NBC"
+  },
+  {
+   "n": "DAL @ SEA",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "ESPN",
+      "ABC"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "ESPN"
+    },
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "ABC"
+    }
+   ],
+   "bc": "ESPN/ABC"
+  }
+ ],
+ "ncaaf": [],
+ "nba": [
+  {
+   "n": "BOS @ DET",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Prime Video"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "Prime Video"
+    }
+   ],
+   "bc": "Prime Video"
+  },
+  {
+   "n": "MEM @ POR",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Prime Video"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "Prime Video"
+    }
+   ],
+   "bc": "Prime Video"
+  }
+ ],
+ "ncaab": [
+  {
+   "n": "ARIZ @ SJU",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Fox"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "Fox"
+    }
+   ],
+   "bc": "Fox"
+  },
+  {
+   "n": "LOU VS MICH",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Peacock"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "Peacock"
+    }
+   ],
+   "bc": "Peacock"
+  },
+  {
+   "n": "NEB @ CREI",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "TNT"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "TNT"
+    }
+   ],
+   "bc": "TNT"
+  },
+  {
+   "n": "HOF @ LSU",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "SECN+"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "SECN+"
+    }
+   ],
+   "bc": "SECN+"
+  },
+  {
+   "n": "DRKE @ MSU",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "FS1"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "FS1"
+    }
+   ],
+   "bc": "FS1"
+  },
+  {
+   "n": "TAR @ PITT",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "ACCNX"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "ACCNX"
+    }
+   ],
+   "bc": "ACCNX"
+  },
+  {
+   "n": "NU VS BYU",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Peacock"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "Peacock"
+    }
+   ],
+   "bc": "Peacock"
+  },
+  {
+   "n": "USC @ ORE",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "BTN"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "BTN"
+    }
+   ],
+   "bc": "BTN"
+  },
+  {
+   "n": "STET @ MIA",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "ACC Network"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "ACC Network"
+    }
+   ],
+   "bc": "ACC Network"
+  },
+  {
+   "n": "TXST @ HOU",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "ESPN2"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "ESPN2"
+    }
+   ],
+   "bc": "ESPN2"
+  },
+  {
+   "n": "GONZ VS UCLA",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Fox"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "Fox"
+    }
+   ],
+   "bc": "Fox"
+  }
+ ],
+ "nhl": [
+  {
+   "n": "DET @ BOS",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "ESPN+"
+     ]
+    },
+    {
+     "market": "away",
+     "names": [
+      "DSN"
+     ]
+    },
+    {
+     "market": "home",
+     "names": [
+      "NESN"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "ESPN+"
+    },
+    {
+     "t": "TV",
+     "m": "Away",
+     "s": "DSN"
+    },
+    {
+     "t": "TV",
+     "m": "Home",
+     "s": "NESN"
+    }
+   ],
+   "bc": "ESPN+"
+  },
+  {
+   "n": "FLA @ MTL",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "ESPN+"
+     ]
+    },
+    {
+     "market": "away",
+     "names": [
+      "Scripps Sports"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "ESPN+"
+    },
+    {
+     "t": "Streaming",
+     "m": "Away",
+     "s": "Scripps Sports"
+    }
+   ],
+   "bc": "ESPN+"
+  },
+  {
+   "n": "CBJ @ NSH",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "ESPN+"
+     ]
+    },
+    {
+     "market": "home",
+     "names": [
+      "Scripps Sports"
+     ]
+    },
+    {
+     "market": "away",
+     "names": [
+      "CBJNHL"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "ESPN+"
+    },
+    {
+     "t": "Streaming",
+     "m": "Home",
+     "s": "Scripps Sports"
+    },
+    {
+     "t": "TV",
+     "m": "Away",
+     "s": "CBJNHL"
+    }
+   ],
+   "bc": "ESPN+"
+  },
+  {
+   "n": "NJ @ PIT",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "ESPN+"
+     ]
+    },
+    {
+     "market": "away",
+     "names": [
+      "MSGSN"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "ESPN+"
+    },
+    {
+     "t": "TV",
+     "m": "Away",
+     "s": "MSGSN"
+    }
+   ],
+   "bc": "ESPN+"
+  },
+  {
+   "n": "WSH @ CGY",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "ESPN+"
+     ]
+    },
+    {
+     "market": "away",
+     "names": [
+      "MNMT"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "ESPN+"
+    },
+    {
+     "t": "TV",
+     "m": "Away",
+     "s": "MNMT"
+    }
+   ],
+   "bc": "ESPN+"
+  },
+  {
+   "n": "TB @ OTT",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "ESPN+"
+     ]
+    },
+    {
+     "market": "away",
+     "names": [
+      "The Spot - MTN"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "ESPN+"
+    },
+    {
+     "t": "TV",
+     "m": "Away",
+     "s": "The Spot - MTN"
+    }
+   ],
+   "bc": "ESPN+"
+  },
+  {
+   "n": "COL @ NYR",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "ESPN+"
+     ]
+    },
+    {
+     "market": "home",
+     "names": [
+      "MSG"
+     ]
+    },
+    {
+     "market": "away",
+     "names": [
+      "Altitude Sports"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "ESPN+"
+    },
+    {
+     "t": "TV",
+     "m": "Home",
+     "s": "MSG"
+    },
+    {
+     "t": "TV",
+     "m": "Away",
+     "s": "Altitude Sports"
+    }
+   ],
+   "bc": "ESPN+"
+  },
+  {
+   "n": "TOR @ CAR",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "ESPN+"
+     ]
+    },
+    {
+     "market": "home",
+     "names": [
+      "CARNHL",
+      "WRAL-TV"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "ESPN+"
+    },
+    {
+     "t": "TV",
+     "m": "Home",
+     "s": "CARNHL"
+    },
+    {
+     "t": "TV",
+     "m": "Home",
+     "s": "WRAL-TV"
+    }
+   ],
+   "bc": "ESPN+"
+  },
+  {
+   "n": "WPG @ VGK",
+   "st": "pre",
+   "b": [
+    {
+     "market": "home",
+     "names": [
+      "Scripps Sports"
+     ]
+    },
+    {
+     "market": "national",
+     "names": [
+      "NHL Net"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "Home",
+     "s": "Scripps Sports"
+    },
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "NHL Net"
+    }
+   ],
+   "bc": "NHL Net"
+  },
+  {
+   "n": "PHI @ MIN",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "ESPN+"
+     ]
+    },
+    {
+     "market": "away",
+     "names": [
+      "NBC Sports Phil"
+     ]
+    },
+    {
+     "market": "home",
+     "names": [
+      "MINNHL"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "ESPN+"
+    },
+    {
+     "t": "TV",
+     "m": "Away",
+     "s": "NBC Sports Phil"
+    },
+    {
+     "t": "TV",
+     "m": "Home",
+     "s": "MINNHL"
+    }
+   ],
+   "bc": "ESPN+"
+  },
+  {
+   "n": "UTA @ LA",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "ESPN+"
+     ]
+    },
+    {
+     "market": "away",
+     "names": [
+      "Utah 16",
+      "Mammoth+"
+     ]
+    },
+    {
+     "market": "home",
+     "names": [
+      "ABTV"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "ESPN+"
+    },
+    {
+     "t": "TV",
+     "m": "Away",
+     "s": "Utah 16"
+    },
+    {
+     "t": "TV",
+     "m": "Home",
+     "s": "ABTV"
+    },
+    {
+     "t": "Streaming",
+     "m": "Away",
+     "s": "Mammoth+"
+    }
+   ],
+   "bc": "ESPN+"
+  },
+  {
+   "n": "DAL @ VAN",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "ESPN+"
+     ]
+    },
+    {
+     "market": "away",
+     "names": [
+      "Prime Video (Local)"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "ESPN+"
+    },
+    {
+     "t": "Streaming",
+     "m": "Away",
+     "s": "Prime Video (Local)"
+    }
+   ],
+   "bc": "ESPN+"
+  }
+ ],
+ "epl": [
+  {
+   "n": "FUL @ TOT",
+   "st": "post",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "USA Net",
+      "Universo"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "USA Net"
+    },
+    {
+     "t": "STREAMING",
+     "m": "National",
+     "s": "Universo"
+    }
+   ],
+   "bc": ""
+  }
+ ],
+ "ucl": [
+  {
+   "n": "FEY @ VFK",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "STREAMING",
+     "m": "National",
+     "s": "Paramount+"
+    }
+   ],
+   "bc": ""
+  },
+  {
+   "n": "SAB @ VIL",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "STREAMING",
+     "m": "National",
+     "s": "Paramount+"
+    }
+   ],
+   "bc": ""
+  },
+  {
+   "n": "GAL @ AEK",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "STREAMING",
+     "m": "National",
+     "s": "Paramount+"
+    }
+   ],
+   "bc": ""
+  },
+  {
+   "n": "SCP @ ROMA",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "STREAMING",
+     "m": "National",
+     "s": "Paramount+"
+    }
+   ],
+   "bc": ""
+  },
+  {
+   "n": "PSG @ AVL",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "STREAMING",
+     "m": "National",
+     "s": "Paramount+"
+    }
+   ],
+   "bc": ""
+  },
+  {
+   "n": "MNC @ BAR",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "STREAMING",
+     "m": "National",
+     "s": "Paramount+"
+    }
+   ],
+   "bc": ""
+  },
+  {
+   "n": "SLP @ MUN",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "STREAMING",
+     "m": "National",
+     "s": "Paramount+"
+    }
+   ],
+   "bc": ""
+  },
+  {
+   "n": "RBL @ MAN",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "STREAMING",
+     "m": "National",
+     "s": "Paramount+"
+    }
+   ],
+   "bc": ""
+  },
+  {
+   "n": "BRU @ NAP",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "STREAMING",
+     "m": "National",
+     "s": "Paramount+"
+    }
+   ],
+   "bc": ""
+  }
+ ],
+ "wnba": [
+  {
+   "n": "ATL @ GS",
+   "st": "post",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "USA Net",
+      "CNBC"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "USA Net"
+    },
+    {
+     "t": "TV",
+     "m": "National",
+     "s": "CNBC"
+    }
+   ],
+   "bc": "USA Net/CNBC"
+  }
+ ],
+ "mma": [
+  {
+   "n": "UFC Fight Night",
+   "st": "pre",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    {
+     "t": "Streaming",
+     "m": "National",
+     "s": "Paramount+"
+    }
+   ],
+   "bc": "Paramount+"
+  }
+ ],
+ "chi_sched": [
+  {
+   "n": "CHI @ CAR",
+   "b": [
+    {
+     "type": {
+      "id": "1",
+      "shortName": "TV"
+     },
+     "market": {
+      "id": "1",
+      "type": "National"
+     },
+     "media": {
+      "shortName": "Fox"
+     },
+     "lang": "en",
+     "region": "us",
+     "partnered": false
+    }
+   ],
+   "g": null
+  },
+  {
+   "n": "JAX @ CHI",
+   "b": [
+    {
+     "type": {
+      "id": "1",
+      "shortName": "TV"
+     },
+     "market": {
+      "id": "1",
+      "type": "National"
+     },
+     "media": {
+      "shortName": "Fox"
+     },
+     "lang": "en",
+     "region": "us",
+     "partnered": false
+    }
+   ],
+   "g": null
+  },
+  {
+   "n": "CHI @ MIA",
+   "b": [
+    {
+     "type": {
+      "id": "1",
+      "shortName": "TV"
+     },
+     "market": {
+      "id": "1",
+      "type": "National"
+     },
+     "media": {
+      "shortName": "CBS"
+     },
+     "lang": "en",
+     "region": "us",
+     "partnered": false
+    }
+   ],
+   "g": null
+  },
+  {
+   "n": "CHI @ BUF",
+   "b": [
+    {
+     "type": {
+      "id": "1",
+      "shortName": "TV"
+     },
+     "market": {
+      "id": "1",
+      "type": "National"
+     },
+     "media": {
+      "shortName": "CBS"
+     },
+     "lang": "en",
+     "region": "us",
+     "partnered": false
+    }
+   ],
+   "g": null
+  }
+ ],
+ "usc_sched": [
+  {
+   "n": "SJSU @ USC",
+   "b": [
+    {
+     "type": {
+      "id": "1",
+      "shortName": "TV"
+     },
+     "market": {
+      "id": "1",
+      "type": "National"
+     },
+     "media": {
+      "shortName": "NBC"
+     },
+     "lang": "en",
+     "region": "us",
+     "partnered": false
+    }
+   ],
+   "g": null
+  }
+ ],
+ "chi_nba_sched": [
+  {
+   "n": "CHI @ TOR",
+   "b": [
+    {
+     "type": {
+      "id": "6",
+      "shortName": "Subscription Package"
+     },
+     "market": {
+      "id": "3",
+      "type": "Away"
+     },
+     "media": {
+      "shortName": "NBA League Pass"
+     },
+     "lang": "en",
+     "region": "us",
+     "partnered": false
+    }
+   ],
+   "g": null
+  },
+  {
+   "n": "BKN @ CHI",
+   "b": [
+    {
+     "type": {
+      "id": "4",
+      "shortName": "Streaming"
+     },
+     "market": {
+      "id": "3",
+      "type": "Away"
+     },
+     "media": {
+      "shortName": "DAZN (YES)"
+     },
+     "lang": "en",
+     "region": "us",
+     "partnered": false
+    }
+   ],
+   "g": null
+  },
+  {
+   "n": "CHI @ ORL",
+   "b": [],
+   "g": null
+  },
+  {
+   "n": "HOU @ CHI",
+   "b": [],
+   "g": null
+  }
+ ]
+}
