@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T04:43:02.283784+00:00",
+ "updated": "2026-12-04T04:50:02.927474+00:00",
  "nfl": {
   "401873098": {
    "date": "2026-12-06T18:00Z",
@@ -48,9 +48,13 @@
       "first": "Amon-Ra",
       "last": "St. Brown",
       "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4374302.png",
-       "kind": "head",
-       "credit": ""
+       "src": "data/stars/amon-ra-st-brown-21616c579e.png",
+       "kind": "stand",
+       "credit": "St. Brown photo: All-Pro Reels from District of Columbia, USA, CC BY-SA 2.0 (Wikimedia Commons)",
+       "page": "https://commons.wikimedia.org/wiki/File:Amon-Ra_St._Brown_vs._Commanders_2022_(cropped).jpg",
+       "file": "File:Amon-Ra St. Brown vs. Commanders 2022 (cropped).jpg",
+       "score": 1.61,
+       "year": 2022
       }
      },
      "b": {
@@ -198,13 +202,13 @@
       "first": "Trevor",
       "last": "Lawrence",
       "photo": {
-       "src": "data/stars/trevor-lawrence-e68966f0ca.png",
-       "kind": "cut",
-       "credit": "Lawrence photo: U.S. Air Force photo by Airman 1st Class Cody Mott, Public domain (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:501st_CSW_Honor_Guard_perform_at_NFL_London_game_(8710703).jpg",
-       "file": "File:501st CSW Honor Guard perform at NFL London game (8710703).jpg",
-       "score": 1.27,
-       "year": 2024
+       "src": "data/stars/trevor-lawrence-d471767608.png",
+       "kind": "stand",
+       "credit": "Lawrence photo: All-Pro Reels from District of Columbia, USA, CC BY-SA 2.0 (Wikimedia Commons)",
+       "page": "https://commons.wikimedia.org/wiki/File:Trevor_Lawrence_vs_Commanders_2022.jpg",
+       "file": "File:Trevor Lawrence vs Commanders 2022.jpg",
+       "score": 1.24,
+       "year": 2022
       }
      },
      "b": {
@@ -402,13 +406,9 @@
       "first": "Denzel",
       "last": "Ward",
       "photo": {
-       "src": "data/stars/denzel-ward-ad4724dc4f.png",
-       "kind": "cut",
-       "credit": "Ward photo: Erik Drost, CC BY 4.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Charity_Softball_Game_2025_-_Denzel_Ward.jpg",
-       "file": "File:Charity Softball Game 2025 - Denzel Ward.jpg",
-       "score": 1.31,
-       "year": 2025
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3915535.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "rows": [
@@ -665,9 +665,13 @@
       "first": "Jordan",
       "last": "Love",
       "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4036378.png",
-       "kind": "head",
-       "credit": ""
+       "src": "data/stars/jordan-love-ecfb39a312.png",
+       "kind": "stand",
+       "credit": "Love photo: SecretName101, CC BY-SA 4.0 (Wikimedia Commons)",
+       "page": "https://commons.wikimedia.org/wiki/File:Jordan_Love_against_Chicago_Bears_Oct_11,_2026.jpg",
+       "file": "File:Jordan Love against Chicago Bears Oct 11, 2026.jpg",
+       "score": 1.45,
+       "year": 2026
       }
      },
      "b": {
@@ -973,9 +977,13 @@
       "first": "Justin",
       "last": "Herbert",
       "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4038941.png",
-       "kind": "head",
-       "credit": ""
+       "src": "data/stars/justin-herbert-8f768b7d31.png",
+       "kind": "cut",
+       "credit": "Herbert photo: All-Pro Reels, CC BY-SA 4.0 (Wikimedia Commons)",
+       "page": "https://commons.wikimedia.org/wiki/File:2025_Commanders_at_Chargers_03_(cropped).jpg",
+       "file": "File:2025 Commanders at Chargers 03 (cropped).jpg",
+       "score": 1.71,
+       "year": 2025
       }
      },
      "b": {
@@ -1171,9 +1179,13 @@
       "first": "Alex",
       "last": "Singleton",
       "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/2612151.png",
-       "kind": "head",
-       "credit": ""
+       "src": "data/stars/alex-singleton-3e450b2d36.png",
+       "kind": "stand",
+       "credit": "Singleton photo: Tennessee Titans, CC BY 4.0 (Wikimedia Commons)",
+       "page": "https://commons.wikimedia.org/wiki/File:Singleton_2025.png",
+       "file": "File:Singleton 2025.png",
+       "score": 1.76,
+       "year": 2025
       }
      },
      "rows": [
@@ -1266,13 +1278,9 @@
       "first": "Saquon",
       "last": "Barkley",
       "photo": {
-       "src": "data/stars/saquon-barkley-aca2c24b1f.png",
-       "kind": "cut",
-       "credit": "Barkley photo: Staff Sgt. Charles Casner, Public domain (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Camouflage_and_Community_Eagles_Host_Tri-State_Troops_for_Military_Appreciation_Day_(7)_(cropped).jpg",
-       "file": "File:Camouflage and Community Eagles Host Tri-State Troops for Military Appreciation Day (7) (cropped).jpg",
-       "score": 1.33,
-       "year": 2025
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3929630.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "b": {
@@ -1315,9 +1323,13 @@
       "first": "Trey",
       "last": "McBride",
       "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4361307.png",
-       "kind": "head",
-       "credit": ""
+       "src": "data/stars/trey-mcbride-8af66e8d87.png",
+       "kind": "cut",
+       "credit": "McBride photo: FanDuel, CC BY 3.0 (Wikimedia Commons)",
+       "page": "https://commons.wikimedia.org/wiki/File:2024_FanDuel_Interview_Trey_McBride.png",
+       "file": "File:2024 FanDuel Interview Trey McBride.png",
+       "score": 1.67,
+       "year": 2024
       }
      },
      "rows": [
@@ -1466,12 +1478,12 @@
       "first": "Kirk",
       "last": "Cousins",
       "photo": {
-       "src": "data/stars/kirk-cousins-4f36088078.png",
+       "src": "data/stars/kirk-cousins-9a4f973a58.png",
        "kind": "cut",
        "credit": "Cousins photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Washington_Commanders_vs._Minnesota_Vikings_(cropped).jpg",
-       "file": "File:Washington Commanders vs. Minnesota Vikings (cropped).jpg",
-       "score": 1.19,
+       "page": "https://commons.wikimedia.org/wiki/File:Cousins_2022.jpg",
+       "file": "File:Cousins 2022.jpg",
+       "score": 1.17,
        "year": 2022
       }
      },
