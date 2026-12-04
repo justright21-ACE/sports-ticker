@@ -7,41 +7,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p out
-          python3 - <<'PY'
-          import json, urllib.request, re
-          H={'User-Agent':'Mozilla/5.0'}
-          def get(u):
-              try: return json.load(urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=40))
-              except Exception as e: return {'err':str(e)}
-          out={}
-          rk=get('https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings')
-          polls=[]
-          for r in rk.get('rankings',[]):
-              polls.append({'name':r.get('name'),'type':r.get('type'),'date':r.get('date'),'n':len(r.get('ranks',[])),
-                            'ranks':[(x.get('current'),(x.get('team') or {}).get('location'),(x.get('team') or {}).get('id'),x.get('recordSummary')) for x in r.get('ranks',[])][:25],
-                            'others':[((x.get('team') or {}).get('location'),x.get('points')) for x in r.get('others',[])][:12]})
-          out['polls']=polls
-          st=get('https://site.api.espn.com/apis/v2/sports/football/college-football/standings?group=80')
-          confs={}
-          def walk(n,up):
-              ch=n.get('children') or []
-              kids=any((c.get('standings') or {}).get('entries') for c in ch)
-              if not kids and (n.get('standings') or {}).get('entries'):
-                  confs[' / '.join(up+[n.get('name','')])]=[(e['team'].get('location'),e['team'].get('id')) for e in n['standings']['entries']]
-              for c in ch: walk(c, up+[n.get('name','')])
-          walk(st,[])
-          out['conf_names']=list(confs.keys())
-          out['boise_conf']=[k for k,v in confs.items() if any(t[0] and 'Boise' in t[0] for t in v)]
-          pi=get('https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/powerindex?limit=300')
-          items=pi.get('items',[]); out['pi_n']=len(items)
-          bo=None
-          for it in items:
-              ref=str((it.get('team') or {}).get('$ref',''))
-              if '/teams/68' in ref: bo=it
-          out['boise_raw']=json.dumps([(x.get('name'),x.get('displayName'),x.get('displayValue')) for x in (bo or {}).get('predictives',[])]); out['keys']=list((bo or {}).keys()); out['item0']=json.dumps(items[0])[:1500] if items else ''
-          json.dump(out,open('out/cfp_debug.json','w'),indent=1)
-          PY
+          mkdir -p out && cd out && npm init -y >/dev/null && npm i -q playwright@1 >/dev/null && npx playwright install --with-deps chromium >/dev/null 2>&1
+          cat > cfp.js <<'JS'
+          const { chromium } = require('playwright');
+          (async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+            const errs = []; p.on('pageerror', e => errs.push(e.message));
+            await p.goto('https://justright21-ace.github.io/sports-ticker/?framed=1&leagues=ncaaf', { waitUntil: 'load' });
+            await p.waitForTimeout(120000);
+            const r = await p.evaluate(() => {
+              const rk = rankingsFor('ncaaf') || {}; const conf = cfpConf.byId || {};
+              const O = (cfpOdds && cfpOdds.all) || [];
+              const boise = O.filter(o => /boise/i.test(o.team.name));
+              const g6 = O.filter(o => G5_CONFS.indexOf(conf[String(o.tid)] || '') >= 0).sort((a, b) => b.po - a.po).slice(0, 5).map(o => o.team.name + ' ' + o.po + ' ' + conf[o.tid]);
+              let f = null; try { f = cfpField(); } catch (e) { f = 'ERR ' + e.message; }
+              return { cfp: rk.cfp, n: (rk.ap || []).length, top: (rk.ap || []).slice(0, 25).map(e => e.rank + ' ' + e.team.name + ' [' + (conf[String(e.team.tid)] || '?') + ']'),
+                confN: Object.keys(conf).length, confAt: cfpConf.at, oddsN: O.length, oddsAt: cfpOdds.at, boise: boise.map(o => ({ tid: o.tid, po: o.po, conf: conf[o.tid] })), g6,
+                field: f && f.seeds ? f.seeds.map(x => x.seed + ' ' + x.e.team.name + (x.e.nr ? ' NR' : '')) : f, bumped: f && f.bumped ? f.bumped.map(x => x.team.name) : null,
+                hasNr: String(cfpField).indexOf('nr: true') >= 0, ver: (document.querySelector('meta[name=ver]') || {}).content || '' };
+            });
+            r.errs = errs.slice(0, 5); console.log(JSON.stringify(r, null, 1)); require('fs').writeFileSync('cfp_debug.json', JSON.stringify(r, null, 1)); await b.close(); })();
+          JS
+          node cfp.js
       - run: |
           git config user.name probe; git config user.email probe@users.noreply.github.com
-          git add out/cfp_debug.json; git commit -qm "probe cfp data" || true; git push -q
+          git add out/cfp_debug.json; git commit -qm "probe cfp" || true; git push -q
