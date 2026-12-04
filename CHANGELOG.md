@@ -5,7 +5,7 @@ The short guide is in [README.md](README.md); every option, always current, is o
 
 ## Dec 3 2026: CFP bracket, the Group of Six bid when none is ranked
 - 2026 rules: the four Power Four champions and the best Group of Six team get automatic bids, seeded straight by ranking. When no Group of Six team is in the Top 25 (Boise State after its second loss), the bracket now still gives that bid to the Group of Six team with the best playoff chance (ESPN FPI), as the last seed, marked NR, bumping the 12th-ranked team (USC this week).
-- Also in, but off until approved: the matchup screen's STAR MATCHUP (`?stars=1` to try it), fed by a daily job (tools/stars/stars.py) that picks each game's stars and finds freely licensed standing photos.
+- Dec 4: STAR MATCHUP turned on (`?stars=0` turns it off on a screen). The matchup screen's STAR MATCHUP is fed by a daily job (tools/stars/stars.py) that picks each game's stars and finds freely licensed standing photos.
 
 ## Dec 3 2026: every college basketball game on the phone remote
 - The remote's game list now has a **More college basketball** section under the Top 25 and your teams: every Division I game today, live ones first (open by itself on a light day, a tap to open otherwise).
