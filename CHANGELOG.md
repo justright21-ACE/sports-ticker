@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 3 2026: every college basketball game on the phone remote
+- The remote's game list now has a **More college basketball** section under the Top 25 and your teams: every Division I game today, live ones first (open by itself on a light day, a tap to open otherwise).
+- A screen can now put up any game you pick, not just the ones it already carries: it finds it in the bottom bar's all-of-college list or fetches it from ESPN, and keeps its score fresh while your pick holds.
+
 ## Dec 3 2026: where to watch, and flags only while you're watching
 - Upcoming games show their channel or streaming service from ESPN: on the game cards ("12:00 PM · FOX"), in the bottom bar, on the big screens and matchup screen (as before), on the stats screen, in the Wire Wrap's next-game lines, in the CR7 / Messi next match, on UFC cards and in the phone remote's game list. Up to two national ones ("ESPN / ABC", "CHSN / ESPN+"); a local channel only for your own team (a Detroit station is no help in Chicago). `?tv=0` turns it off.
 - Penalty flags: a flag drops only when the penalty happens while that game is on screen. Coming back to a game no longer replays the last flag thrown while it was away.
