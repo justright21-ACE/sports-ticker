@@ -11,24 +11,29 @@ jobs:
           python3 - <<'PY'
           import json, urllib.request, datetime
           H={'User-Agent': 'Mozilla/5.0 FanCaveWire'}
-          def get(u): return json.load(urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=30))
-          A='https://site.api.espn.com/apis/site/v2/sports/football/nfl/'
-          sb=get(A+'scoreboard'); evs=sb.get('events',[])
-          info=[(e['id'], e['shortName'], e['status']['type']['state'], e['status']['type'].get('shortDetail')) for e in evs]
-          live=[e for e in evs if e['status']['type']['state']=='in']
-          post=[e for e in evs if e['status']['type']['state']=='post']
-          out={'sb':info}
-          for tag, lst in (('live', live), ('post', post)):
-              if lst:
-                  s=get(A+'summary?event='+lst[0]['id']); json.dump(s, open('out/nfl_ht_%s.json' % tag,'w'))
-                  out[tag]=lst[0]['id']
-          # last week's games if none
-          if not post:
-              d=(datetime.date.today()-datetime.timedelta(days=4)).strftime('%Y%m%d')
-              sb2=get(A+'scoreboard?dates='+d); p2=[e for e in sb2.get('events',[]) if e['status']['type']['state']=='post']
-              if p2: s=get(A+'summary?event='+p2[0]['id']); json.dump(s, open('out/nfl_ht_post.json','w')); out['post']=p2[0]['id']
-          json.dump(out, open('out/nfl_ht_index.json','w'))
+          def get(u):
+              try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=30))
+              except Exception as e: return {'err': str(e)}
+          A='https://site.api.espn.com/apis/site/v2/sports/'
+          out={}
+          d1=(datetime.date.today()+datetime.timedelta(days=1)).strftime('%Y%m%d')
+          d0=datetime.date.today().strftime('%Y%m%d')
+          for k,p in [('nfl','football/nfl/scoreboard'),('ncaaf','football/college-football/scoreboard?groups=80&limit=300&dates='+d0+'-'+(datetime.date.today()+datetime.timedelta(days=3)).strftime('%Y%m%d')),
+                      ('nba','basketball/nba/scoreboard?dates='+d1),('ncaab','basketball/mens-college-basketball/scoreboard?dates='+d1),('nhl','hockey/nhl/scoreboard?dates='+d1),
+                      ('epl','soccer/eng.1/scoreboard'),('ucl','soccer/uefa.champions/scoreboard'),('wnba','basketball/wnba/scoreboard'),('mma','mma/ufc/scoreboard')]:
+              sb=get(A+p); L=[]
+              for e in sb.get('events',[])[:40]:
+                  c=e['competitions'][0]
+                  L.append({'n':e.get('shortName'),'st':e['status']['type']['state'],'b':c.get('broadcasts'),'g':[{'t':(g.get('type') or {}).get('shortName'),'m':(g.get('market') or {}).get('type'),'s':(g.get('media') or {}).get('shortName')} for g in c.get('geoBroadcasts',[])],'bc':c.get('broadcast')})
+              out[k]=L
+          for k,p in [('chi_sched','football/nfl/teams/chi/schedule'),('usc_sched','football/college-football/teams/30/schedule'),('chi_nba_sched','basketball/nba/teams/chi/schedule')]:
+              s=get(A+p); L=[]
+              for e in s.get('events',[]):
+                  c=e['competitions'][0]
+                  if c.get('status',{}).get('type',{}).get('state')=='pre' or len(L)<1: L.append({'n':e.get('shortName'),'b':c.get('broadcasts'),'g':c.get('geoBroadcasts')})
+              out[k]=L[:4]
+          json.dump(out, open('out/tv_probe.json','w'), indent=1)
           PY
       - run: |
           git config user.name probe; git config user.email probe@users.noreply.github.com
-          git add out; git commit -qm "probe nfl halftime" || true; git push -q
+          git add out; git commit -qm "probe tv" || true; git push -q
