@@ -17,7 +17,7 @@ jobs:
             const r = await p.evaluate(() => new Promise(res => {
               const out = { deployedHasFix: String(loadCfpOdds).indexOf('predictives') >= 0 };
               const T0 = Date.now();
-              cfpOdds.at = 0; cfpConf.at = 0;
+              out.demo = DEMO; out.leagues = CONFIG.leagues; DEMO = false; if (CONFIG.leagues.indexOf('ncaaf') < 0) CONFIG.leagues.push('ncaaf'); cfpOdds.at = 0; cfpConf.at = 0; if (window.rankCache) rankCache = {};
               loadRankings(() => { out.rk = !!rankingsFor('ncaaf'); const rk = rankingsFor('ncaaf') || {}; out.cfp = rk.cfp; out.n = (rk.ap || []).length;
                 loadCfpOdds(() => { out.oddsN = (cfpOdds.all || []).length;
                   loadCfpConf(() => { const conf = cfpConf.byId || {}; out.confN = Object.keys(conf).length;
