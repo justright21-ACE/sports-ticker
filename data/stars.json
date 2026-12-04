@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T04:33:53.539233+00:00",
+ "updated": "2026-12-04T04:43:02.283784+00:00",
  "nfl": {
   "401873098": {
    "date": "2026-12-06T18:00Z",
@@ -7,7 +7,7 @@
    "marquee": true,
    "matchups": [
     {
-     "kind": "STAR VS STAR",
+     "kind": "RECEIVER VS RUNNING BACK",
      "a": {
       "id": "4374302",
       "name": "Amon-Ra St. Brown",
@@ -45,16 +45,12 @@
        "fumbles": "2",
        "fumblesLost": "0"
       },
-      "first": "Amon-Ra St.",
-      "last": "Brown",
+      "first": "Amon-Ra",
+      "last": "St. Brown",
       "photo": {
-       "src": "data/stars/amon-ra-st-brown-21616c579e.png",
-       "kind": "stand",
-       "credit": "Brown photo: All-Pro Reels from District of Columbia, USA, CC BY-SA 2.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Amon-Ra_St._Brown_vs._Commanders_2022_(cropped).jpg",
-       "file": "File:Amon-Ra St. Brown vs. Commanders 2022 (cropped).jpg",
-       "score": 1.27,
-       "year": 2022
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4374302.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "b": {
@@ -94,13 +90,9 @@
       "first": "Bijan",
       "last": "Robinson",
       "photo": {
-       "src": "data/stars/bijan-robinson-82fc39bc84.png",
-       "kind": "cut",
-       "credit": "Robinson photo: All-Pro Reels, CC BY-SA 4.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Bijan_Robinson_2025.jpg",
-       "file": "File:Bijan Robinson 2025.jpg",
-       "score": 1.32,
-       "year": 2025
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4430807.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "rows": [
@@ -155,7 +147,7 @@
        "rb": ""
       }
      ],
-     "note": "Brown is 4th in the NFL in catches (77). Robinson is 3rd in the NFL in rushing yards (1,102)."
+     "note": "St. Brown is 4th in the NFL in catches (77). Robinson is 3rd in the NFL in rushing yards (1,102)."
     }
    ]
   },
@@ -165,7 +157,7 @@
    "marquee": true,
    "matchups": [
     {
-     "kind": "STAR VS STAR",
+     "kind": "QB VS PASS RUSHER",
      "a": {
       "id": "4360310",
       "name": "Trevor Lawrence",
@@ -211,7 +203,7 @@
        "credit": "Lawrence photo: U.S. Air Force photo by Airman 1st Class Cody Mott, Public domain (Wikimedia Commons)",
        "page": "https://commons.wikimedia.org/wiki/File:501st_CSW_Honor_Guard_perform_at_NFL_London_game_(8710703).jpg",
        "file": "File:501st CSW Honor Guard perform at NFL London game (8710703).jpg",
-       "score": 1.3,
+       "score": 1.27,
        "year": 2024
       }
      },
@@ -255,13 +247,9 @@
       "first": "Jeffery",
       "last": "Simmons",
       "photo": {
-       "src": "data/stars/jeffery-simmons-51de449c5a.png",
-       "kind": "cut",
-       "credit": "Simmons photo: Tennessee Titans, CC BY 4.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:2026_Tennessee_Titans_New_Jersey_Photo_Shoot_-_Jeffery_Simmons_(cropped).png",
-       "file": "File:2026 Tennessee Titans New Jersey Photo Shoot - Jeffery Simmons (cropped).png",
-       "score": 1.37,
-       "year": 2026
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4035369.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "rows": [
@@ -326,7 +314,7 @@
    "marquee": true,
    "matchups": [
     {
-     "kind": "STAR VS STAR",
+     "kind": "QB VS DEFENSIVE BACK",
      "a": {
       "id": "3915511",
       "name": "Joe Burrow",
@@ -368,13 +356,9 @@
       "first": "Joe",
       "last": "Burrow",
       "photo": {
-       "src": "data/stars/joe-burrow-5235a7f0d2.png",
-       "kind": "cut",
-       "credit": "Burrow photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Joe_Burrow_2021.jpg",
-       "file": "File:Joe Burrow 2021.jpg",
-       "score": 1.17,
-       "year": 2021
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3915511.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "b": {
@@ -423,7 +407,7 @@
        "credit": "Ward photo: Erik Drost, CC BY 4.0 (Wikimedia Commons)",
        "page": "https://commons.wikimedia.org/wiki/File:Charity_Softball_Game_2025_-_Denzel_Ward.jpg",
        "file": "File:Charity Softball Game 2025 - Denzel Ward.jpg",
-       "score": 1.34,
+       "score": 1.31,
        "year": 2025
       }
      },
@@ -489,7 +473,7 @@
    "marquee": true,
    "matchups": [
     {
-     "kind": "STAR VS STAR",
+     "kind": "RECEIVER VS RUNNING BACK",
      "a": {
       "id": "2976212",
       "name": "Stefon Diggs",
@@ -530,13 +514,9 @@
       "first": "Stefon",
       "last": "Diggs",
       "photo": {
-       "src": "data/stars/stefon-diggs-9ff9abc239.png",
-       "kind": "stand",
-       "credit": "Diggs photo: All-Pro Reels from District of Columbia, USA, CC BY-SA 2.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:NFL2021_-_Washington_Football_Team_at._Buffalo_Bills_26_(51529129502).jpg",
-       "file": "File:NFL2021 - Washington Football Team at. Buffalo Bills 26 (51529129502).jpg",
-       "score": 1.25,
-       "year": 2021
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/2976212.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "b": {
@@ -576,13 +556,9 @@
       "first": "Tony",
       "last": "Pollard",
       "photo": {
-       "src": "data/stars/tony-pollard-db9da48736.png",
-       "kind": "cut",
-       "credit": "Pollard photo: Tennessee Titans, CC BY 3.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:2024_Titans_FA_Announcement_-_Tony_Pollard_(cropped).png",
-       "file": "File:2024 Titans FA Announcement - Tony Pollard (cropped).png",
-       "score": 1.25,
-       "year": 2024
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3916148.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "rows": [
@@ -647,7 +623,7 @@
    "marquee": true,
    "matchups": [
     {
-     "kind": "STAR VS STAR",
+     "kind": "QB VS RECEIVER",
      "a": {
       "id": "4036378",
       "name": "Jordan Love",
@@ -689,13 +665,9 @@
       "first": "Jordan",
       "last": "Love",
       "photo": {
-       "src": "data/stars/jordan-love-89d9c1b5d6.png",
-       "kind": "stand",
-       "credit": "Love photo: All-Pro Reels, CC BY-SA 4.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:2025_Commanders_at_Packers_135.jpg",
-       "file": "File:2025 Commanders at Packers 135.jpg",
-       "score": 1.41,
-       "year": 2025
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4036378.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "b": {
@@ -804,7 +776,7 @@
    "marquee": true,
    "matchups": [
     {
-     "kind": "STAR VS STAR",
+     "kind": "RUNNING BACK VS QB",
      "a": {
       "id": "3117251",
       "name": "Christian McCaffrey",
@@ -845,13 +817,9 @@
       "first": "Christian",
       "last": "McCaffrey",
       "photo": {
-       "src": "data/stars/christian-mccaffrey-3e22780847.png",
-       "kind": "stand",
-       "credit": "McCaffrey photo: All-Pro Reels from District of Columbia, USA, CC BY-SA 4.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Commanders_vs._Bears_(54858974585).jpg",
-       "file": "File:Commanders vs. Bears (54858974585).jpg",
-       "score": 1.41,
-       "year": 2025
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3117251.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "b": {
@@ -895,13 +863,9 @@
       "first": "Jameis",
       "last": "Winston",
       "photo": {
-       "src": "data/stars/jameis-winston-5e424dc99d.png",
-       "kind": "stand",
-       "credit": "Winston photo: All-Pro Reels from District of Columbia, USA, CC BY-SA 2.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:NFL_2021_-_Week_5_-_Washington_vs._Saints_28_(51584973481).jpg",
-       "file": "File:NFL 2021 - Week 5 - Washington vs. Saints 28 (51584973481).jpg",
-       "score": 1.25,
-       "year": 2021
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/2969939.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "rows": [
@@ -963,10 +927,10 @@
   "401873101": {
    "date": "2026-12-06T18:00Z",
    "name": "LAC @ TB",
-   "marquee": true,
+   "marquee": false,
    "matchups": [
     {
-     "kind": "STAR VS STAR",
+     "kind": "QB VS LINEBACKER",
      "a": {
       "id": "4038941",
       "name": "Justin Herbert",
@@ -1009,13 +973,9 @@
       "first": "Justin",
       "last": "Herbert",
       "photo": {
-       "src": "data/stars/justin-herbert-0b9e144bb5.png",
-       "kind": "stand",
-       "credit": "Herbert photo: All-Pro Reels, CC BY-SA 4.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:2025_Commanders_at_Chargers_03.jpg",
-       "file": "File:2025 Commanders at Chargers 03.jpg",
-       "score": 1.41,
-       "year": 2025
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4038941.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "b": {
@@ -1058,13 +1018,9 @@
       "first": "Alex",
       "last": "Anzalone",
       "photo": {
-       "src": "data/stars/alex-anzalone-0a7c04afb2.png",
-       "kind": "cut",
-       "credit": "Anzalone photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Alex_Anzalone_(52379074823)_(cropped).jpg",
-       "file": "File:Alex Anzalone (52379074823) (cropped).jpg",
-       "score": 1.23,
-       "year": 2022
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3043107.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "rows": [
@@ -1126,10 +1082,10 @@
   "401873103": {
    "date": "2026-12-06T21:05Z",
    "name": "MIA @ DEN",
-   "marquee": true,
+   "marquee": false,
    "matchups": [
     {
-     "kind": "DEFENSE VS DEFENSE",
+     "kind": "LINEBACKER VS LINEBACKER",
      "a": {
       "id": "4043130",
       "name": "Jordyn Brooks",
@@ -1170,13 +1126,9 @@
       "first": "Jordyn",
       "last": "Brooks",
       "photo": {
-       "src": "data/stars/jordyn-brooks-fc935b4854.png",
-       "kind": "stand",
-       "credit": "Brooks photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:JD_McKissic_TD_WFT-Seahawks_NOV2021.jpg",
-       "file": "File:JD McKissic TD WFT-Seahawks NOV2021.jpg",
-       "score": 0.24,
-       "year": 2021
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4043130.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "b": {
@@ -1219,13 +1171,9 @@
       "first": "Alex",
       "last": "Singleton",
       "photo": {
-       "src": "data/stars/alex-singleton-3e450b2d36.png",
-       "kind": "stand",
-       "credit": "Singleton photo: Tennessee Titans, CC BY 4.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Singleton_2025.png",
-       "file": "File:Singleton 2025.png",
-       "score": 1.39,
-       "year": 2025
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/2612151.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "rows": [
@@ -1277,10 +1225,10 @@
   "401873104": {
    "date": "2026-12-06T21:05Z",
    "name": "PHI @ ARI",
-   "marquee": true,
+   "marquee": false,
    "matchups": [
     {
-     "kind": "STAR VS STAR",
+     "kind": "RUNNING BACK VS RECEIVER",
      "a": {
       "id": "3929630",
       "name": "Saquon Barkley",
@@ -1323,7 +1271,7 @@
        "credit": "Barkley photo: Staff Sgt. Charles Casner, Public domain (Wikimedia Commons)",
        "page": "https://commons.wikimedia.org/wiki/File:Camouflage_and_Community_Eagles_Host_Tri-State_Troops_for_Military_Appreciation_Day_(7)_(cropped).jpg",
        "file": "File:Camouflage and Community Eagles Host Tri-State Troops for Military Appreciation Day (7) (cropped).jpg",
-       "score": 1.36,
+       "score": 1.33,
        "year": 2025
       }
      },
@@ -1367,13 +1315,9 @@
       "first": "Trey",
       "last": "McBride",
       "photo": {
-       "src": "data/stars/trey-mcbride-8af66e8d87.png",
-       "kind": "cut",
-       "credit": "McBride photo: FanDuel, CC BY 3.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:2024_FanDuel_Interview_Trey_McBride.png",
-       "file": "File:2024 FanDuel Interview Trey McBride.png",
-       "score": 1.31,
-       "year": 2024
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4361307.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "rows": [
@@ -1438,7 +1382,7 @@
    "marquee": true,
    "matchups": [
     {
-     "kind": "STAR VS STAR",
+     "kind": "RUNNING BACK VS QB",
      "a": {
       "id": "4241416",
       "name": "Chuba Hubbard",
@@ -1476,13 +1420,9 @@
       "first": "Chuba",
       "last": "Hubbard",
       "photo": {
-       "src": "data/stars/chuba-hubbard-0c8372b87a.png",
-       "kind": "cut",
-       "credit": "Hubbard photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Chuba_Hubbard_(cropped).jpg",
-       "file": "File:Chuba Hubbard (cropped).jpg",
-       "score": 1.19,
-       "year": 2021
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4241416.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "b": {
@@ -1531,7 +1471,7 @@
        "credit": "Cousins photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
        "page": "https://commons.wikimedia.org/wiki/File:Washington_Commanders_vs._Minnesota_Vikings_(cropped).jpg",
        "file": "File:Washington Commanders vs. Minnesota Vikings (cropped).jpg",
-       "score": 1.25,
+       "score": 1.19,
        "year": 2022
       }
      },
@@ -1594,7 +1534,7 @@
   "401873105": {
    "date": "2026-12-06T21:25Z",
    "name": "BUF @ NE",
-   "marquee": true,
+   "marquee": false,
    "matchups": [
     {
      "kind": "QB VS QB",
@@ -1692,7 +1632,7 @@
        "credit": "Maye photo: Tennessee Titans, CC BY 3.0 (Wikimedia Commons)",
        "page": "https://commons.wikimedia.org/wiki/File:Drake_Maye_Patriots_vs_Titans_NOV2024.png_(section)_(cropped).png",
        "file": "File:Drake Maye Patriots vs Titans NOV2024.png (section) (cropped).png",
-       "score": 1.3,
+       "score": 1.27,
        "year": 2024
       }
      },
@@ -1789,13 +1729,9 @@
       "first": "C.J.",
       "last": "Stroud",
       "photo": {
-       "src": "data/stars/c-j-stroud-a8cd437c1c.png",
-       "kind": "stand",
-       "credit": "Stroud photo: Maize & Blue Nation, CC BY 2.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:2022_UM_vs_OSU_0039.jpg",
-       "file": "File:2022 UM vs OSU 0039.jpg",
-       "score": 1.29,
-       "year": 2022
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4432577.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "b": {
@@ -1838,13 +1774,9 @@
       "first": "Aaron",
       "last": "Rodgers",
       "photo": {
-       "src": "data/stars/aaron-rodgers-dc4c8ed59f.png",
-       "kind": "stand",
-       "credit": "Rodgers photo: ANTbook365, CC0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Steelers_vs_Bucs_10.18.2026_1_(cropped).jpg",
-       "file": "File:Steelers vs Bucs 10.18.2026 1 (cropped).jpg",
-       "score": 0.94,
-       "year": 2026
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/8439.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "rows": [
@@ -1899,7 +1831,7 @@
    "marquee": true,
    "matchups": [
     {
-     "kind": "STAR VS STAR",
+     "kind": "QB VS RECEIVER",
      "a": {
       "id": "2577417",
       "name": "Dak Prescott",
@@ -1941,13 +1873,9 @@
       "first": "Dak",
       "last": "Prescott",
       "photo": {
-       "src": "data/stars/dak-prescott-ca2a4f825c.png",
-       "kind": "stand",
-       "credit": "Prescott photo: All-Pro Reels from District of Columbia, USA, CC BY-SA 2.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Dak_Prescott_(51785687882).jpg",
-       "file": "File:Dak Prescott (51785687882).jpg",
-       "score": 1.25,
-       "year": 2021
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/2577417.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "b": {
@@ -1990,13 +1918,9 @@
       "first": "Jaxon",
       "last": "Smith-Njigba",
       "photo": {
-       "src": "data/stars/jaxon-smith-njigba-dd2400fbf1.png",
-       "kind": "cut",
-       "credit": "Smith-Njigba photo: All-Pro Reels, CC BY-SA 4.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:JSN_2026.jpg",
-       "file": "File:JSN 2026.jpg",
-       "score": 1.39,
-       "year": 2026
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4430878.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "rows": [
@@ -2071,6 +1995,11 @@
     "first": "Israel",
     "last": "Adesanya",
     "nick": "The Last Stylebender",
+    "slpm": "4.03",
+    "strdef": "56%",
+    "tdavg": "0.05",
+    "tddef": "76%",
+    "aft": "17:09",
     "country": "Nigeria",
     "height": "6' 4\"",
     "reach": "80\"",
@@ -2085,6 +2014,7 @@
      "kind": "stand",
      "left": "https://a.espncdn.com/i/headshots/mma/players/stance/left/4285679.png",
      "right": "https://a.espncdn.com/i/headshots/mma/players/stance/right/4285679.png",
+     "ufc": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-12/ADESANYA_ISRAEL_L_12-05.png?itok=8dUT83Mz",
      "credit": ""
     }
    },
@@ -2094,6 +2024,11 @@
     "first": "Roman",
     "last": "Kopylov",
     "nick": "",
+    "slpm": "4.57",
+    "strdef": "54%",
+    "tdavg": "1.10",
+    "tddef": "89%",
+    "aft": "11:34",
     "country": "Russia",
     "height": "6' 0\"",
     "reach": "75\"",
@@ -2108,6 +2043,7 @@
      "kind": "stand",
      "left": "https://a.espncdn.com/i/headshots/mma/players/stance/left/4300149.png",
      "right": "https://a.espncdn.com/i/headshots/mma/players/stance/right/4300149.png",
+     "ufc": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-05/KOPYLOV_ROMAN_L_05-09.png?itok=Lc4htX8o",
      "credit": ""
     }
    },
@@ -2129,6 +2065,24 @@
      "a": "0",
      "b": "0",
      "win": ""
+    },
+    {
+     "k": "STRIKES LANDED / MIN",
+     "a": "4.03",
+     "b": "4.57",
+     "win": "b"
+    },
+    {
+     "k": "STRIKING DEFENSE",
+     "a": "56%",
+     "b": "54%",
+     "win": ""
+    },
+    {
+     "k": "TAKEDOWNS / 15 MIN",
+     "a": "0.05",
+     "b": "1.10",
+     "win": "b"
     },
     {
      "k": "HEIGHT",
