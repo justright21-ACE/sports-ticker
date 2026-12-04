@@ -6,81 +6,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q "rembg[cpu]" pillow
       - run: |
-          mkdir -p out sx
-          cat > pub.pem <<'K'
-          -----BEGIN PUBLIC KEY-----
-          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAtY8c9HEuxuBa5KbeS29D
-          SAsA7ltYCaC8Gnhh8TXf2xg/uHAktWqSPHkoCV8+YXAuh6F+RecgDClqUUaV1Gcs
-          pUeXGhqG0XIWjkq+FTS0yuc11GbNbQX/LRksEsqm3gT5JfHiCgWruk6P6L4VKO8X
-          1EbyLc2ITBHrXKQl0TljnQrwgtLoU9xDoapsniCQPayeRXYU3dMrARHbYnewa4S4
-          QV1FXzV/ldv+bkLYOyPtHk2RHE7TBRvuqLsMHeusveYluziUN1b58VUoYlTrharv
-          NMjtEDIveUSUYqwycPSMwLI6RCbr9lPwRE3iNH9UqlT6BkRKezVrGX1QyE9HJ8kP
-          Q71ZYR1U6dtaBeILNySTC/oXXLt5hBpoYwpAbQ9sru5PNhJMJ9P6O7MepZiUGjqo
-          pwWvPinavJfiDgpXcAO27dHjrJ6nHcdqagyjNP/zfM+IZUoqcUPlZkoWUbJICRuK
-          GQ9iPQ7adkY/xdcyqrwEo20CsbFKY4YMyJ6TFsDNUoaVAgMBAAE=
-          -----END PUBLIC KEY-----
-          K
-          sed -i 's/^          //' pub.pem
+          mkdir -p out
           python3 - <<'PY'
-          import json, urllib.request, urllib.parse, io, os
-          from PIL import Image
-          from rembg import remove
-          H={'User-Agent': 'FanCaveWire/1.0 (personal sports ticker; github.com/justright21-ACE)'}
-          def raw(u): return urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=40).read()
-          def get(u):
-              try: return json.loads(raw(u))
-              except Exception as e: return {'err': str(e)}
-          def shrink(b, h=1200):
-              im=Image.open(io.BytesIO(b)); im.load()
-              if im.height>h: im=im.resize((int(im.width*h/im.height),h))
-              return im
-          info={}
-          people=[('nfl','2577417','Dak Prescott'),('nfl','3924327','Drew Lock'),('nfl','3915511','Joe Burrow'),('nfl','3915535','Denzel Ward'),('nfl','4685724','Will Anderson Jr.'),('nfl','4431611','Caleb Williams'),
-                  ('mma','4285679','Israel Adesanya'),('mma','4300149','Roman Kopylov'),('box','','Canelo Álvarez'),('box','','Terence Crawford'),('wwe','','Roman Reigns'),('wwe','','Cody Rhodes')]
-          for lg,i,n in people:
-              k=n.replace(' ','_').replace('.','').replace('Á','A'); d={'name':n,'lg':lg,'id':i}
-              s=get('https://en.wikipedia.org/api/rest_v1/page/summary/'+urllib.parse.quote(n.replace(' ','_')))
-              src=(s.get('originalimage') or {}).get('source'); d['wiki']=src
-              if src:
-                  fn=urllib.parse.unquote(src.split('/')[-1])
-                  m=get('https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata|size&titles=File:'+urllib.parse.quote(fn))
-                  try:
-                      pg=list(m['query']['pages'].values())[0]['imageinfo'][0]; em=pg['extmetadata']
-                      d['credit']={'artist':em.get('Artist',{}).get('value'),'license':em.get('LicenseShortName',{}).get('value'),'size':[pg.get('width'),pg.get('height')],'date':em.get('DateTimeOriginal',{}).get('value')}
-                  except Exception as e: d['credit']=str(e)
-                  try:
-                      im=shrink(raw(src)); im.convert('RGB').save('sx/%s_wiki.jpg'%k, quality=85)
-                      cut=remove(im.convert('RGB')); bb=cut.getbbox(); cut=cut.crop(bb) if bb else cut; cut.save('sx/%s_cut.png'%k); d['cut']=cut.size
-                  except Exception as e: d['wikierr']=str(e)
-              if lg=='nfl':
-                  try: open('sx/%s_head.png'%k,'wb').write(raw('https://a.espncdn.com/i/headshots/nfl/players/full/%s.png'%i))
-                  except Exception as e: d['headerr']=str(e)
-                  ov=get('https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/%s/overview'%i)
-                  d['overview']=ov.get('statistics') if isinstance(ov,dict) else ov
-                  a=get('https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/%s'%i).get('athlete',{})
-                  d['bio']={x:a.get(x) for x in ('displayHeight','displayWeight','age','displayExperience','jersey','position','team','college')}
-                  if isinstance(d['bio'].get('position'),dict): d['bio']['position']=d['bio']['position'].get('abbreviation')
-                  if isinstance(d['bio'].get('team'),dict): d['bio']['team']={y:d['bio']['team'].get(y) for y in ('abbreviation','color','alternateColor','displayName')}
-                  if isinstance(d['bio'].get('college'),dict): d['bio']['college']=d['bio']['college'].get('name')
-              if lg=='mma':
-                  a=get('https://sports.core.api.espn.com/v2/sports/mma/athletes/'+i)
-                  d['core']={x:a.get(x) for x in ('displayHeight','displayWeight','age','reach','displayReach','stance','nickname','weightClass','citizenship','association','flag')}
-                  rec=a.get('records',{}).get('$ref') if isinstance(a.get('records'),dict) else None
-                  if rec: d['records']=get(rec.replace('http:','https:'))
-                  for side in ('left','right'):
-                      try: open('sx/%s_stance_%s.png'%(k,side),'wb').write(raw('https://a.espncdn.com/i/headshots/mma/players/stance/%s/%s.png'%(side,i)))
-                      except Exception as e: d['st_'+side]=str(e)
-              info[k]=d
-          json.dump(info, open('sx/info.json','w'), indent=1)
+          import json, urllib.request, re, html
+          H={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36'}
+          def raw(u):
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=30); return r.status, r.read().decode('utf-8','replace'), dict(r.headers)
+              except Exception as e: return str(e), '', {}
+          out={}
+          for slug in ['israel-adesanya','roman-kopylov']:
+              st,t,hd=raw('https://www.ufc.com/athlete/'+slug)
+              d={'status':st,'len':len(t),'acao':hd.get('Access-Control-Allow-Origin')}
+              d['imgs']=sorted(set(re.findall(r'https://[^"\' ]+athlete_bio_full_body[^"\' ]+', t)))[:4]
+              d['stats']=[(html.unescape(a).strip(), html.unescape(b).strip()) for a,b in re.findall(r'class="c-overlap__stats-value">\s*([^<]*)</[^>]+>\s*<[^>]*class="c-overlap__stats-text"[^>]*>\s*([^<]*)<', t)]
+              d['stats2']=[(html.unescape(a).strip(), html.unescape(b).strip()) for a,b in re.findall(r'class="c-stat-compare__number">\s*([^<]*?)\s*(?:<[^>]*>[^<]*</[^>]*>)?\s*</div>\s*<div class="c-stat-compare__label">\s*([^<]*)<', t)]
+              d['stats3']=[(html.unescape(a).strip(), html.unescape(b).strip()) for a,b in re.findall(r'class="c-stat-3bar__label">\s*([^<]*)</[^>]+>\s*<[^>]*class="c-stat-3bar__value">\s*([^<]*)<', t)]
+              d['bio']=[(html.unescape(a).strip(), html.unescape(b).strip()) for a,b in re.findall(r'class="c-bio__label">\s*([^<]*)</div>\s*<div class="c-bio__text">\s*([^<]*)<', t)]
+              d['record']=re.findall(r'class="hero-profile__division-body">\s*([^<]*)<', t)
+              i=t.find('Sig. Str. Landed'); d['snip']=re.sub(r'\s+',' ',t[max(0,i-1500):i+600]) if i>=0 else ''
+              out[slug]=d
+          st,t,hd=raw('https://api-web.nhle.com/v1/score/now'); out['nhl']={'status':st,'len':len(t),'acao':hd.get('Access-Control-Allow-Origin')}
+          json.dump(out, open('out/ufc_probe.json','w'), indent=1)
           PY
-          ls -la sx
-          tar czf sx.tgz sx
-          openssl rand -hex 32 > k.txt
-          openssl enc -aes-256-cbc -pbkdf2 -salt -in sx.tgz -out out/sx.enc -pass file:k.txt
-          openssl pkeyutl -encrypt -pubin -inkey pub.pem -in k.txt -out out/sx.key.enc
-          rm -f k.txt sx.tgz; rm -rf sx
       - run: |
           git config user.name probe; git config user.email probe@users.noreply.github.com
-          git add out/sx.enc out/sx.key.enc; git commit -qm "probe matchup photos (encrypted)" || true; git push -q
+          git add out; git commit -qm "probe ufc.com" || true; git push -q
