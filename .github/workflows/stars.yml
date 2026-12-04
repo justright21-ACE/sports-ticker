@@ -1,0 +1,43 @@
+name: Star matchups
+# Writes data/stars.json and the player cutouts in data/stars/ for the matchup screen's STAR MATCHUP
+# (tools/stars/stars.py): the NFL games and fights of the next 8 days, each side's star, the numbers, and a
+# freely licensed standing photo from Wikimedia Commons (cut out, credited) or ESPN's own photo.
+# Daily, plus a second run Friday to Sunday for late changes. Data files never make the TVs reload.
+on:
+  schedule:
+    - cron: '47 9 * * *'
+    - cron: '47 16 * * 5,6,0'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stars
+  cancel-in-progress: false
+jobs:
+  stars:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/huggingface
+            ~/.u2net
+          key: stars-models-v1
+      - name: Image tools
+        run: |
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -q open_clip_torch ultralytics "rembg[cpu]" pillow numpy
+      - name: Find the matchups and photos
+        run: python3 tools/stars/stars.py
+      - name: Save if changed
+        run: |
+          git add -A data/stars.json data/stars
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "fancave-scores"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Star matchups update"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1
