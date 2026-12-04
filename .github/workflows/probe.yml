@@ -8,25 +8,13 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p out
-          python3 - <<'PY'
-          import json, urllib.request, datetime, time
-          H={'User-Agent':'Mozilla/5.0'}
-          def get(u):
-              try: return json.load(urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=30))
-              except Exception as e: return {'err':str(e)}
-          out={'box':[],'ufc':[]}
-          for d in range(0,10):
-              day=(datetime.date.today()+datetime.timedelta(days=d)).isoformat()
-              for sp in ('Boxing','Fighting'):
-                  r=get('https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=%s&s=%s'%(day,sp)); time.sleep(2.2)
-                  for ev in (r.get('events') or []):
-                      out['box'].append({k:ev.get(k) for k in ev if k in ('strEvent','strLeague','idLeague','strVenue','strCountry','dateEvent','strTimestamp','strTVStation','strDescriptionEN','strFilename')} )
-          sb=get('https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard')
-          for ev in sb.get('events',[]):
-              for c in ev.get('competitions',[]):
-                  out['ufc'].append({'ev':ev.get('name'),'bout':' vs '.join((cp.get('athlete') or {}).get('displayName','?') for cp in c.get('competitors',[])),'b':c.get('broadcasts'),'g':[((g.get('media') or {}).get('shortName'),(g.get('market') or {}).get('type')) for g in c.get('geoBroadcasts',[])],'card':(c.get('cardSegment') or {}).get('name') if isinstance(c.get('cardSegment'),dict) else c.get('cardSegment')})
-          json.dump(out,open('out/fight_tv.json','w'),indent=1)
-          PY
+          O="Origin: https://justright21-ace.github.io"
+          { for u in "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/powerindex?limit=300&_=1" \
+                     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams?limit=1000&_=1" \
+                     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings" \
+                     "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/powerindex?limit=50"; do
+              echo "== $u"; curl -s -D - -o /dev/null -H "$O" -A "Mozilla/5.0 (SMART-TV; Linux; Tizen 6.0)" "$u" | grep -i -E "^HTTP|access-control|content-type|cache-control|x-cache"; done; } > out/cors.txt 2>&1
+          cat out/cors.txt
       - run: |
           git config user.name probe; git config user.email probe@users.noreply.github.com
-          git add out/fight_tv.json; git commit -qm "probe fight tv" || true; git push -q
+          git add out/cors.txt; git commit -qm "probe cors" || true; git push -q
