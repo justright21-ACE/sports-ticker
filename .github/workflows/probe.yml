@@ -39,7 +39,7 @@ jobs:
           for it in items:
               ref=str((it.get('team') or {}).get('$ref',''))
               if '/teams/68' in ref: bo=it
-          out['boise_pi_stats']=[(s.get('name'),s.get('abbreviation'),s.get('displayName'),s.get('value'),s.get('displayValue')) for s in ((bo or {}).get('stats') or [])][:60] if bo else 'not found'
+          out['boise_raw']=json.dumps(bo)[:3000]; out['item0']=json.dumps(items[0])[:1500] if items else ''
           json.dump(out,open('out/cfp_debug.json','w'),indent=1)
           PY
       - run: |
