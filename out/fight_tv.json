@@ -1,0 +1,382 @@
+{
+ "box": [
+  {
+   "strTimestamp": "2026-12-04T09:30:00",
+   "strEvent": "World Tag League Day 9",
+   "strFilename": "NJPW 2026-12-04 World Tag League Day 9",
+   "idLeague": "4449",
+   "strLeague": "NJPW",
+   "strDescriptionEN": "World Tag League 2026 Block B Match\r\nMost Violent Players (Togi Makabe & Toru Yano) vs. Bishamon (Hirooki Goto & YOSHI-HASHI)\r\n\r\nWorld Tag League 2026 Block B Match\r\nSatoshi Kojima & Shota Umino vs. United Empire (Great-O-Khan & HENARE)\r\n\r\nWorld Tag League 2026 Block B Match\r\nDangerous Tekkers (Taichi & Zack Sabre Jr.) vs. House Of Torture (Ren Narita & Shun Skywalker)\r\n\r\nWorld Tag League 2026 Block B Match\r\nWar Dragons (Drilla Moloney & Shingo Takagi) vs. House Of Torture (Chase Owens & Don Fale)",
+   "dateEvent": "2026-12-04",
+   "strVenue": "Kochi Prefectural Gymnasium",
+   "strCountry": "Japan"
+  },
+  {
+   "strTimestamp": "2026-12-04T13:30:00",
+   "strEvent": "ONE Friday Fights 181 Petsangwan vs Jomhod",
+   "strFilename": "ONE 2026-12-04 ONE Friday Fights 181 Petsangwan vs Jomhod",
+   "idLeague": "4495",
+   "strLeague": "ONE",
+   "strDescriptionEN": "ONE Friday Fights 181 (also known as ONE Lumpinee 181) / The Inner Circle 41 is an upcoming combat sports event produced by ONE Championship that will take place on December 4, 2026, at Lumpinee Boxing Stadium in Bangkok, Thailand.",
+   "dateEvent": "2026-12-04",
+   "strVenue": "Lumpinee Boxing Stadium",
+   "strCountry": "Thailand"
+  },
+  {
+   "strTimestamp": "2026-12-04T11:30:00",
+   "strEvent": "ONE The Inner Circle 41",
+   "strFilename": "ONE 2026-12-04 ONE The Inner Circle 41",
+   "idLeague": "4495",
+   "strLeague": "ONE",
+   "strDescriptionEN": "ONE Friday Fights 181 (also known as ONE Lumpinee 181) / The Inner Circle 41 is an upcoming combat sports event produced by ONE Championship that will take place on December 4, 2026, at Lumpinee Boxing Stadium in Bangkok, Thailand.",
+   "dateEvent": "2026-12-04",
+   "strVenue": "Lumpinee Boxing Stadium",
+   "strCountry": "Thailand"
+  },
+  {
+   "strTimestamp": "2026-12-05T00:00:00",
+   "strEvent": "Contenders",
+   "strFilename": "RevPro 2026-12-05 Contenders",
+   "idLeague": "5290",
+   "strLeague": "RevPro",
+   "strDescriptionEN": "",
+   "dateEvent": "2026-12-05",
+   "strVenue": "Buckland Community Centre",
+   "strCountry": "United Kingdom"
+  },
+  {
+   "strTimestamp": "2026-12-05T17:00:00",
+   "strEvent": "Oktagon 99 Aras vs Flores",
+   "strFilename": "Oktagon MMA 2026-12-05 Oktagon 99 Aras vs Flores",
+   "idLeague": "5702",
+   "strLeague": "Oktagon MMA",
+   "strDescriptionEN": "OKTAGON returns to Dortmund with a heavyweight main event between former title challenger Kasim Aras and American contender Ty Flores, a former PFL tournament semifinalist. The card also features UFC veteran Khalid Taha against Jo\u00e3o Saldanha and middleweight standout Mat\u011bj Pe\u0148\u00e1z against Jonathan Figueroa.",
+   "dateEvent": "2026-12-05",
+   "strVenue": "Westfalenhalle",
+   "strCountry": "Germany"
+  },
+  {
+   "strTimestamp": "2026-12-05T17:00:00",
+   "strEvent": "Conah Walker vs Alexis Rocha",
+   "strFilename": "Boxing 2026-12-05 Conah Walker vs Alexis Rocha",
+   "idLeague": "4445",
+   "strLeague": "Boxing",
+   "strDescriptionEN": "Conah Walker returns to his hometown of Wolverhampton to face American contender Alexis Rocha in a WBA welterweight world title eliminator. Both fighters will be looking to secure a shot at the world championship in a crucial contest for their respective careers.",
+   "dateEvent": "2026-12-05",
+   "strVenue": "",
+   "strCountry": "United Kingdom"
+  },
+  {
+   "strTimestamp": "2026-12-06T00:00:00",
+   "strEvent": "Live In London 114",
+   "strFilename": "RevPro 2026-12-06 Live In London 114",
+   "idLeague": "5290",
+   "strLeague": "RevPro",
+   "strDescriptionEN": "",
+   "dateEvent": "2026-12-06",
+   "strVenue": "Porchester Hall",
+   "strCountry": "United Kingdom"
+  },
+  {
+   "strTimestamp": "2026-12-06T06:00:00",
+   "strEvent": "World Tag League Day 11",
+   "strFilename": "NJPW 2026-12-06 World Tag League Day 11",
+   "idLeague": "4449",
+   "strLeague": "NJPW",
+   "strDescriptionEN": "World Tag League 2026 Block B Match\r\nBishamon (Hirooki Goto & YOSHI-HASHI) vs. United Empire (Great-O-Khan & HENARE)\r\n\r\nWorld Tag League 2026 Block B Match\r\nSatoshi Kojima & Shota Umino vs. House Of Torture (Ren Narita & Shun Skywalker)\r\n\r\nWorld Tag League 2026 Block B Match\r\nDangerous Tekkers (Taichi & Zack Sabre Jr.) vs. House Of Torture (Chase Owens & Don Fale)\r\n\r\nWorld Tag League 2026 Block B Match\r\nMost Violent Players (Togi Makabe & Toru Yano) vs. War Dragons (Drilla Moloney & Shingo Takagi)",
+   "dateEvent": "2026-12-06",
+   "strVenue": "",
+   "strCountry": "Japan"
+  },
+  {
+   "strTimestamp": "2026-12-08T00:00:00",
+   "strEvent": "RAW #1750",
+   "strFilename": "WWE 2026-12-07 RAW #1750",
+   "idLeague": "4444",
+   "strLeague": "WWE",
+   "strDescriptionEN": "",
+   "dateEvent": "2026-12-08",
+   "strVenue": "Huntington Center",
+   "strCountry": "United States"
+  },
+  {
+   "strTimestamp": "2026-12-08T09:30:00",
+   "strEvent": "World Tag League Day 12",
+   "strFilename": "NJPW 2026-12-08 World Tag League Day 12",
+   "idLeague": "4449",
+   "strLeague": "NJPW",
+   "strDescriptionEN": "World Tag League 2026 Block A Match\r\nYuji Nagata & Yuya Uemura vs. Unbound Co. (Jeff Cobb & Yota Tsuji)\r\n\r\nWorld Tag League 2026 Block A Match\r\nAaron Wolf & Oleg Boltin vs. Monster Sauce (Alex Zayne & Lance Archer)\r\n\r\nWorld Tag League 2026 Block A Match\r\nKnockout Brothers (OSKAR & Yuto-Ice) vs. TMDK (Hartley Jackson & Ryohei Oiwa)\r\n\r\nWorld Tag League 2026 Block A Match\r\nUnited Empire (Callum Newman & Jake Lee) vs. House Of Torture (SANADA & Yujiro Takahashi)",
+   "dateEvent": "2026-12-08",
+   "strVenue": "Dejima Messe Nagasaki",
+   "strCountry": "Japan"
+  }
+ ],
+ "ufc": [
+  {
+   "ev": "UFC Fight Night: Adesanya vs Kopylov",
+   "bout": "Robert Bryczek vs Anvarbek Daniyalbekov",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    [
+     "Paramount+",
+     "National"
+    ]
+   ],
+   "card": null
+  },
+  {
+   "ev": "UFC Fight Night: Adesanya vs Kopylov",
+   "bout": "JunYong Park vs Marco Tulio",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    [
+     "Paramount+",
+     "National"
+    ]
+   ],
+   "card": null
+  },
+  {
+   "ev": "UFC Fight Night: Adesanya vs Kopylov",
+   "bout": "Mehemmedeli Osmanli vs Pavel Andrusca",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    [
+     "Paramount+",
+     "National"
+    ]
+   ],
+   "card": null
+  },
+  {
+   "ev": "UFC Fight Night: Adesanya vs Kopylov",
+   "bout": "Bruno Silva vs Jafel Filho",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    [
+     "Paramount+",
+     "National"
+    ]
+   ],
+   "card": null
+  },
+  {
+   "ev": "UFC Fight Night: Adesanya vs Kopylov",
+   "bout": "Matthieu Letho Duclos vs Modestino Rodrigues",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    [
+     "Paramount+",
+     "National"
+    ]
+   ],
+   "card": null
+  },
+  {
+   "ev": "UFC Fight Night: Adesanya vs Kopylov",
+   "bout": "Mateusz R\u0119becki vs Elves Brener",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    [
+     "Paramount+",
+     "National"
+    ]
+   ],
+   "card": null
+  },
+  {
+   "ev": "UFC Fight Night: Adesanya vs Kopylov",
+   "bout": "Abdul Hussein vs Hecher Sosa",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    [
+     "Paramount+",
+     "National"
+    ]
+   ],
+   "card": null
+  },
+  {
+   "ev": "UFC Fight Night: Adesanya vs Kopylov",
+   "bout": "Uran Satybaldiev vs Ivan Gnizditskiy",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    [
+     "Paramount+",
+     "National"
+    ]
+   ],
+   "card": null
+  },
+  {
+   "ev": "UFC Fight Night: Adesanya vs Kopylov",
+   "bout": "Ion Cutelaba vs Magomed Tuchalov",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    [
+     "Paramount+",
+     "National"
+    ]
+   ],
+   "card": null
+  },
+  {
+   "ev": "UFC Fight Night: Adesanya vs Kopylov",
+   "bout": "Mairon Santos vs Akbar Abdullaev",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    [
+     "Paramount+",
+     "National"
+    ]
+   ],
+   "card": null
+  },
+  {
+   "ev": "UFC Fight Night: Adesanya vs Kopylov",
+   "bout": "Levan Chokheli vs Islam Dulatov",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    [
+     "Paramount+",
+     "National"
+    ]
+   ],
+   "card": null
+  },
+  {
+   "ev": "UFC Fight Night: Adesanya vs Kopylov",
+   "bout": "Gabriel Santos vs Luke Riley",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    [
+     "Paramount+",
+     "National"
+    ]
+   ],
+   "card": null
+  },
+  {
+   "ev": "UFC Fight Night: Adesanya vs Kopylov",
+   "bout": "Yaroslav Amosov vs Ian Machado Garry",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    [
+     "Paramount+",
+     "National"
+    ]
+   ],
+   "card": null
+  },
+  {
+   "ev": "UFC Fight Night: Adesanya vs Kopylov",
+   "bout": "Israel Adesanya vs Roman Kopylov",
+   "b": [
+    {
+     "market": "national",
+     "names": [
+      "Paramount+"
+     ]
+    }
+   ],
+   "g": [
+    [
+     "Paramount+",
+     "National"
+    ]
+   ],
+   "card": null
+  }
+ ]
+}
