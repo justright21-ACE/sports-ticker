@@ -11704,12 +11704,13 @@ function loadCfpOdds(cb) {
           var nm = (st[q].name || '') + '|' + (st[q].abbreviation || '') + '|' + (st[q].displayName || '');
           if (/playoff/i.test(nm) && !/bye|first.?round|win|champ|title|nc\b|natl|national|semi|quarter/i.test(nm)) po = st[q];
         }
-        if (!tid || !po || !teams[tid]) continue;
+        var tm = teams[tid] || (cfpConf.info && cfpConf.info[tid]) || (tid ? { abbreviation: '', name: '', tid: tid, logo: '', color: '', alt: '' } : null);
+        if (!tid || !po || !tm) continue;
         var pc = +po.value;
         if (isNaN(pc)) continue;
         if (pc <= 1 && !/%/.test(po.displayValue || '') && pc > 0) pc = pc * 100;   // a fraction, not a percent
         var w = prStat(st, /^(wins|w|numwins)\|/i), l = prStat(st, /^(losses|l|numlosses)\|/i);
-        list.push({ tid: tid, po: pc, fpi: fpi ? +fpi.value : null, team: teams[tid], rec: w && l ? w.value + '-' + l.value : '' });
+        list.push({ tid: tid, po: pc, fpi: fpi ? +fpi.value : null, team: tm, rec: w && l ? w.value + '-' + l.value : '' });
       }
       if (list.length >= 25) {
         list.sort(function (a, b) { return (b.po - a.po) || ((b.fpi || 0) - (a.fpi || 0)); });
@@ -11733,7 +11734,9 @@ function cfpOddsHTML() {
   var head = '<div class="rkrow rkh"><span class="rn">#</span><span class="rt">TEAM</span><span class="rkr"><span class="rr">' + (rk && rk.cfp ? 'CFP' : 'AP') + '</span><span class="rr">REC</span>' +
              '<span class="fp">FPI</span><span class="cp">CFP %</span></span></div>';
   for (var i = 0; i < L.length; i++) {
-    var r = L[i], po = r.po, fav = inList(favs, String(r.team.abbreviation).toUpperCase()), rank = rk && rk.byId ? rk.byId[r.tid] : 0, rec = r.rec;
+    var r = L[i];
+    if (!r.team.name && cfpConf.info && cfpConf.info[r.tid]) r.team = cfpConf.info[r.tid];   // ESPN's team list didn't come through: the standings' names
+    var po = r.po, fav = inList(favs, String(r.team.abbreviation).toUpperCase()), rank = rk && rk.byId ? rk.byId[r.tid] : 0, rec = r.rec;
     if (!rec && rk) for (var j = 0; j < rk.ap.length; j++) if (String(rk.ap[j].team.tid) === r.tid) rec = rk.ap[j].rec;
     var pos = po >= 99.95 ? 'IN' : (po < 1 ? '&lt;1' : po >= 99.5 ? '&gt;99' : Math.round(po)) + (po >= 99.95 ? '' : '<i>%</i>');
     cols[i < half ? 0 : 1] += '<div class="rkrow' + (fav ? ' fav' : '') + '"><span class="rn">' + (i + 1) + '</span>' + logoHTML(r.team, 'ncaaf') +
@@ -12692,19 +12695,25 @@ var cfpConf = { at: 0, byId: {} }, CFP_CONF_KEY = 'fcw_cfpConf';
 try { var cc0 = JSON.parse(window.localStorage.getItem(CFP_CONF_KEY)); if (cc0 && cc0.byId) cfpConf = cc0; } catch (e) {}
 function loadCfpConf(cb) {                             // which conference each FBS team plays in (ESPN's FBS standings)
   var now = new Date().getTime(), rk = rankCache.ncaaf;
-  if (DEMO || !CONFIG.cfpBracket || !rk || !rk.cfp || now - cfpConf.at < 12 * 3600000) return cb();
+  if (DEMO || !CONFIG.cfpBracket || !rk || !rk.cfp || (now - cfpConf.at < 12 * 3600000 && cfpConf.info)) return cb();
   getJSON('https://site.api.espn.com/apis/v2/sports/football/college-football/standings?group=80', function (err, data) {
-    var by = {}, n = 0;
+    var by = {}, n = 0, info = {};
     if (!err && data) {
       var leaves = standLeaves(data, [], []);
       for (var i = 0; i < leaves.length; i++) {
         var names = [leaves[i].name, leaves[i].abbr].concat(leaves[i].up), conf = '';
         for (var c in CONF_RE) for (var k = 0; k < names.length && !conf; k++) if (CONF_RE[c].test(String(names[k] || ''))) conf = c;
         if (!conf) continue;
-        for (var j = 0; j < leaves[i].entries.length; j++) { var t = leaves[i].entries[j].team || {}; if (t.id) { by[String(t.id)] = conf; n++; } }
+        for (var j = 0; j < leaves[i].entries.length; j++) {
+          var t = leaves[i].entries[j].team || {};
+          if (!t.id) continue;
+          by[String(t.id)] = conf; n++;
+          info[String(t.id)] = { abbreviation: t.abbreviation || '', name: t.location || t.shortDisplayName || t.displayName || '', tid: String(t.id),
+                                 logo: (t.logos && t.logos[0] && t.logos[0].href) || '', color: t.color || '', alt: t.alternateColor || '' };
+        }
       }
     }
-    if (n) { cfpConf = { at: now, byId: by }; try { window.localStorage.setItem(CFP_CONF_KEY, JSON.stringify(cfpConf)); } catch (e) {} }
+    if (n) { cfpConf = { at: now, byId: by, info: info }; try { window.localStorage.setItem(CFP_CONF_KEY, JSON.stringify(cfpConf)); } catch (e) {} }
     else cfpConf.at = now - 11 * 3600000;               // try again in an hour
     cb();
   });
@@ -12724,7 +12733,10 @@ function cfpField() {
   }
   if (!g5) {                                            // no Group of Six team in the Top 25: the bid still goes to one of them, the one
     var O = (cfpOdds && cfpOdds.all) || [], bestPo = -1;   // ESPN gives the best playoff chance (Boise after its 2nd loss, say); seeded last
-    for (i = 0; i < O.length; i++) if (inList(G5_CONFS, conf[String(O[i].tid)] || '') && O[i].po > bestPo) { bestPo = O[i].po; g5 = { rank: 99, nr: true, team: O[i].team, rec: O[i].rec }; }
+    for (i = 0; i < O.length; i++) if (inList(G5_CONFS, conf[String(O[i].tid)] || '') && O[i].po > bestPo) {
+      bestPo = O[i].po;
+      g5 = { rank: 99, nr: true, team: O[i].team.name ? O[i].team : ((cfpConf.info && cfpConf.info[String(O[i].tid)]) || O[i].team), rec: O[i].rec };
+    }
     if (g5) { list.push(g5); auto[g5.team.tid] = conf[String(g5.team.tid)]; }
   }
   var field = [], inF = {}, bumped = [];
