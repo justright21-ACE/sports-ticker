@@ -39,7 +39,7 @@ jobs:
           for it in items:
               ref=str((it.get('team') or {}).get('$ref',''))
               if '/teams/68' in ref: bo=it
-          out['boise_raw']=json.dumps(bo)[:3000]; out['item0']=json.dumps(items[0])[:1500] if items else ''
+          out['boise_raw']=json.dumps([(x.get('name'),x.get('displayName'),x.get('displayValue')) for x in (bo or {}).get('predictives',[])]); out['keys']=list((bo or {}).keys()); out['item0']=json.dumps(items[0])[:1500] if items else ''
           json.dump(out,open('out/cfp_debug.json','w'),indent=1)
           PY
       - run: |
