@@ -29,7 +29,7 @@ jobs:
       - name: Image tools
         run: |
           pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
-          pip install -q open_clip_torch ultralytics "rembg[cpu]" pillow numpy
+          pip install -q open_clip_torch ultralytics "rembg[cpu]" rapidocr_onnxruntime pillow numpy
       - name: Find the matchups and photos
         run: python3 tools/stars/stars.py
       - name: Save if changed
