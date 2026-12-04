@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T04:50:02.927474+00:00",
+ "updated": "2026-12-04T04:58:06.869221+00:00",
  "nfl": {
   "401873098": {
    "date": "2026-12-06T18:00Z",
@@ -977,13 +977,9 @@
       "first": "Justin",
       "last": "Herbert",
       "photo": {
-       "src": "data/stars/justin-herbert-8f768b7d31.png",
-       "kind": "cut",
-       "credit": "Herbert photo: All-Pro Reels, CC BY-SA 4.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:2025_Commanders_at_Chargers_03_(cropped).jpg",
-       "file": "File:2025 Commanders at Chargers 03 (cropped).jpg",
-       "score": 1.71,
-       "year": 2025
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4038941.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "b": {
@@ -1323,13 +1319,9 @@
       "first": "Trey",
       "last": "McBride",
       "photo": {
-       "src": "data/stars/trey-mcbride-8af66e8d87.png",
-       "kind": "cut",
-       "credit": "McBride photo: FanDuel, CC BY 3.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:2024_FanDuel_Interview_Trey_McBride.png",
-       "file": "File:2024 FanDuel Interview Trey McBride.png",
-       "score": 1.67,
-       "year": 2024
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4361307.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "rows": [
@@ -2079,24 +2071,6 @@
      "win": ""
     },
     {
-     "k": "STRIKES LANDED / MIN",
-     "a": "4.03",
-     "b": "4.57",
-     "win": "b"
-    },
-    {
-     "k": "STRIKING DEFENSE",
-     "a": "56%",
-     "b": "54%",
-     "win": ""
-    },
-    {
-     "k": "TAKEDOWNS / 15 MIN",
-     "a": "0.05",
-     "b": "1.10",
-     "win": "b"
-    },
-    {
      "k": "HEIGHT",
      "a": "6' 4\"",
      "b": "6' 0\"",
@@ -2106,7 +2080,25 @@
      "k": "REACH",
      "a": "80\"",
      "b": "75\"",
-     "win": ""
+     "win": "a"
+    },
+    {
+     "k": "STRIKES LANDED / MIN",
+     "a": "4.03",
+     "b": "4.57",
+     "win": "b"
+    },
+    {
+     "k": "STRIKING DEFENSE",
+     "a": "56%",
+     "b": "54%",
+     "win": "a"
+    },
+    {
+     "k": "TAKEDOWNS / 15 MIN",
+     "a": "0.05",
+     "b": "1.10",
+     "win": "b"
     },
     {
      "k": "AGE",
@@ -2121,7 +2113,7 @@
      "win": ""
     }
    ],
-   "note": "16 of Adesanya\u2019s 24 wins are knockouts."
+   "note": "Adesanya has 5 inches of reach on Kopylov. 16 of Adesanya\u2019s 24 wins are knockouts."
   }
  ]
 }
