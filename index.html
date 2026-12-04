@@ -155,6 +155,7 @@
   .status .tag { float: right; max-width: 60%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
                  font-size: 2.2vh; letter-spacing: 0.12vw; color: #f5b800; font-weight: 700; }
   .status .tag b { font-weight: 700; } .status .tag .ts { display: none; }
+  .status .tvc { color: #e8ecf5; font-weight: 700; text-transform: none; } .status .tvc:before { content: '\00b7'; margin: 0 0.6vw; color: #6f7a94; }   /* where to watch an upcoming game */
   .live .status .tag { max-width: 40%; } .narrow .live .status .tag { display: none; }   /* squarer screens: no room beside the clock */ .live .status .tag .tl { display: none; } .live .status .tag .ts { display: inline; }   /* live: the clock needs the room */
   .t-bears .status .tag { color: #FF8C3A; } .t-usc .status .tag { color: #FFC72C; }
   .score { position: absolute; right: 1.2vw; top: 0; font-size: 7.6vh; font-weight: 700; }
@@ -2757,6 +2758,7 @@ var CONFIG = {
   panelPhotoSec: 15,
   injuries: true,        // injury stoppage: while the newest play says a player was hurt, an INJURY tag on the game's card and on its big screen, until the next snap (?injury=0 off)
   reviews: true,         // replay reviews: OVERTURNED (touchdown / turnover / catch / spot) or a failed coach's challenge, CALL STANDS (?reviews=0 off)
+  showTv: true,          // upcoming games: the channel or streaming service (from ESPN) on the cards, the bottom bar, the big screens and the next-game lines (?tv=0 off)
   bigPenalties: true,    // a yellow FLAG banner on the matchup screen for every penalty (accepted, declined or offsetting) (?flags=0 off)
   field3d: true,         // the angled field with goalposts, ball pin, last-play arc and a CURRENT DRIVE row (?field3d=0: the flat field)
   spotlight: true,       // the player's photo, name and number with TOUCHDOWN / INTERCEPTION / FUMBLE / BIG PLAY (?spotlight=0 off)
@@ -2964,6 +2966,7 @@ function readParams() {
     if (k === 'upset') CONFIG.upsetAlert = v !== '0';
     if (k === 'spotlight') CONFIG.spotlight = v !== '0';
     if (k === 'field3d') CONFIG.field3d = v !== '0';
+    if (k === 'tv') CONFIG.showTv = v !== '0';
     if (k === 'flags') CONFIG.bigPenalties = v !== '0';
     if (k === 'reviews') CONFIG.reviews = v !== '0';
     if (k === 'power') CONFIG.nflPower = v !== '0';
@@ -3274,6 +3277,39 @@ function nbaNationalTv(c) {
   }
   return '';
 }
+/* Where to watch: the channel / streaming service from ESPN's broadcast list, for upcoming games. The national
+   broadcasts (TV or streaming, up to 2: "ESPN / ABC", "Prime Video", "CHSN / ESPN+"); a local channel only for
+   your own team's side (a Detroit station is no help in Chicago); '' when ESPN doesn't say. */
+var TV_NICE = { FOX: 'FOX', 'USA NET': 'USA', 'NHL NET': 'NHL Network', 'NBA TV': 'NBA TV', 'ESPN UNLMTD': 'ESPN', 'ESPN UNLIMITED': 'ESPN' };
+function tvNice(n) {
+  n = String(n || '').replace(/\s*\((local|national)\)\s*$/i, '').replace(/^\s+|\s+$/g, '');
+  return TV_NICE[n.toUpperCase()] || n;
+}
+function tvPick(c, lg, teams) {
+  var nat = [], loc = { home: [], away: [] }, i, k, out = [], fav = lg ? favList(lg) : [];
+  function add(L, n) { n = tvNice(n); if (n && L.indexOf(n) < 0) L.push(n); }
+  function mkOf(m) { return String((m && (m.type || m)) || '').toLowerCase(); }
+  var B = (c && c.broadcasts) || [], G = (c && c.geoBroadcasts) || [];
+  for (i = 0; i < B.length; i++) {
+    var mk = mkOf(B[i].market), nm = B[i].names || [];
+    for (k = 0; k < nm.length; k++) add(mk === 'home' || mk === 'away' ? loc[mk] : nat, nm[k]);
+  }
+  if (!B.length) for (i = 0; i < G.length; i++) {
+    var mg = mkOf(G[i].market), sn = G[i].media && (G[i].media.shortName || G[i].media.name);
+    if (sn) add(mg === 'home' || mg === 'away' ? loc[mg] : nat, sn);
+  }
+  var sides = ['away', 'home'];
+  for (i = 0; i < 2; i++) { var t = teams && teams[sides[i]]; if (t && inList(fav, t.abbreviation)) for (k = 0; k < loc[sides[i]].length; k++) add(out, loc[sides[i]][k]); }
+  for (i = 0; i < nat.length; i++) add(out, nat[i]);
+  if (!out.length && !B.length && !G.length && c && typeof c.broadcast === 'string') add(out, c.broadcast.replace(/\//g, ' / '));
+  return out.slice(0, 2).join(' / ');
+}
+/* the channel line for a game: the parsed pick, else ESPN's first name */
+function tvSoon(e) { return !!(e && e.tv && !e.live && !isFinal(e) && !/postpon|cancel/i.test(String(e.status || '') + ' ' + String(e.detail || ''))); }
+function tvLine(g, c, lg) {
+  if (g && g.tv) return g.tv;
+  return c ? tvPick(c, lg, g && g.teams) : '';
+}
 var goodCbb = { day: {}, ev: {}, confAt: {} };
 function goodWhy(ev, votes) {
   var c = ev.competitions && ev.competitions[0];
@@ -3475,7 +3511,7 @@ function fromEspn(ev, lg) {
     detail: ty.shortDetail || '', espn: true, eid: ev.id, raw: (lg === 'nfl' || (lg === 'mlb' && /WORLD SERIES/.test(tag)) || (lg === 'ncaaf' && (favEv(ev) || state === 'in' || post)) || (lg === 'ncaab' && state === 'in' && rankedEv(ev)) || ((lg === 'nba' || lg === 'nhl' || lg === 'mlb') && favEv(ev, lg)) || (lg === 'nba' && state === 'in' && nbaNationalTv(c)) || (lg === 'wnba' && state === 'in')) ? ev : null, wnba: lg === 'wnba',
     tag: tag, series: ser ? (ser.summary || '') : '', serDone: !!(ser && ser.completed),
     ntv: lg === 'nba' ? nbaNationalTv(c) : '', post: post,
-    tv: (lg === 'nba' && nbaNationalTv(c)) || (c.broadcasts && c.broadcasts[0] && c.broadcasts[0].names && c.broadcasts[0].names[0]) || '', venue: (c.venue && c.venue.fullName) || '',
+    tv: tvPick(c, lg, teams), venue: (c.venue && c.venue.fullName) || '',
     per: +st.period || 0, clk: st.displayClock || '', wp: winProb(c),
     scores: (live || fin) ? { total: total } : null
   };
@@ -4124,7 +4160,7 @@ function fromFight(c, idx, count) {
                    : (live ? ((rnd + ' ' + clk).replace(/^\s|\s$/g, '') || ty.shortDetail || '') : '');
   var a = cps[0], b = cps[1];
   return {
-    id: 'ufc' + c.id, ufc: true, teams: { away: fighter(a), home: fighter(b) },
+    id: 'ufc' + c.id, ufc: true, teams: { away: fighter(a), home: fighter(b) }, tv: tvPick(c, '', null),
     date: c.date || c.startDate, live: live, status: live ? 'In Progress' : (fin ? 'Final' : (ty.description || 'Scheduled')),
     detail: detail, main: /main/i.test(segText),
     wclass: (c.type && (c.type.text || c.type.abbreviation)) || '',
@@ -4311,7 +4347,7 @@ function linesHTML(pg) {
       else if (ln) { var nn = String(ln).replace(/^-/, ''); hl = side === 'home' ? '-' + nn : '+' + nn; al = side === 'home' ? '+' + nn : '-' + nn; }
     }
     var tot = c.total || o.total || '', when = (ymd(d) === ymd(new Date()) ? '' : DAYS[d.getDay()] + ' ') + timeStr(d);
-    var tv = e.tv || (raw && raw.broadcasts && raw.broadcasts[0] && raw.broadcasts[0].names && raw.broadcasts[0].names[0]) || '';
+    var tv = e.tv || (raw ? tvPick(raw, pg.lg, e.teams) : '');
     var ven = (raw && raw.venue && raw.venue.fullName) || e.venue || '';
     function team(t, side) {
       var line = side === 'home' ? hl : al, lp = side === 'home' ? c.hp : c.ap, ml = side === 'home' ? c.mlH : c.mlA;
@@ -4743,7 +4779,7 @@ function cardHTML(e, lg) {
     '<div class="status">' + (e.tag ? '<span class="tag"><b class="tl">' + esc(e.tag.length <= 20 ? e.tag : shortRound(e.tag)) +
       '</b><b class="ts">' + esc(shortRound(e.tag)) + '</b></span>' : '') +
     (rzc && !inj && !rvn ? '<span class="rzb">' + esc(rzc.team.abbreviation) + ' RED ZONE</span>' : '') +
-    (rvn ? '<span class="rvb">' + REVIEW_TV + 'REVIEW</span>' : inj ? '<span class="injb">' + INJ_X + 'INJURY</span>' : (e.live ? '<span class="lvb">LIVE</span>' : '')) + esc(statusText(e, lg)) + '</div>' + bzbCardHTML(e, lg) + '</div>';
+    (rvn ? '<span class="rvb">' + REVIEW_TV + 'REVIEW</span>' : inj ? '<span class="injb">' + INJ_X + 'INJURY</span>' : (e.live ? '<span class="lvb">LIVE</span>' : '')) + esc(statusText(e, lg)) + (tvSoon(e) && CONFIG.showTv ? '<span class="tvc">' + esc(e.tv) + '</span>' : '') + '</div>' + bzbCardHTML(e, lg) + '</div>';
 }
 
 /* The main screens only show what's happening now or soon: live games, games starting
@@ -7978,7 +8014,7 @@ function ptHTML(g, kind, lg) {
   }
   if (!det.stats) det = { stats: {}, drive: det.drive || '', series: det.series || '', scoring: det.scoring || [] };
   var abbrById = {}; abbrById[(ca.team || {}).id] = a.abbreviation; abbrById[(ch.team || {}).id] = h.abbreviation;
-  var bc = (c.broadcasts && c.broadcasts[0] && c.broadcasts[0].names && c.broadcasts[0].names[0]) || c.broadcast || '';
+  var bc = tvLine(g, c, lg);
   var ven = c.venue ? (c.venue.fullName || '') + (c.venue.address && c.venue.address.city ? ', ' + c.venue.address.city : '') : '';
   var wk = ex.week && ex.week.number ? 'Week ' + ex.week.number : '';
   var wx = ex.weather ? ((ex.weather.temperature != null ? ex.weather.temperature + '° ' : '') + (ex.weather.displayValue || '')) : '';
@@ -10030,7 +10066,7 @@ function ptAnimate(pg) {
   }
   var pz = !to && CONFIG.bigPenalties && (pg.lg === 'nfl' || pg.lg === 'ncaaf') ? penaltyOf(g) : null;
   if (pz && pz.how && (bp || sackOf(g))) pz = null;                     // a declined / offsetting flag doesn't cover up a big play or a sack
-  if (pz && !prev) penShown[id] = pz.id;
+  if (pz && (!prev || entering)) penShown[id] = pz.id;               // only a flag thrown while this game is on screen: coming back to it, an older one is skipped
   if (prev && pz && penShown[id] !== pz.id) {                           // a penalty since we last looked: the flag drops
     penShown[id] = pz.id;
     var pt = g.teams.away.abbreviation === pz.abbr ? g.teams.away : (g.teams.home.abbreviation === pz.abbr ? g.teams.home : null);
@@ -10192,7 +10228,7 @@ function wsHTML(g, kind) {
   var c = compOf(g) || {}, s = c.situation || {}, a = g.teams.away, h = g.teams.home, lg = 'mlb';
   var ca = sideComp(c, 'away') || {}, ch = sideComp(c, 'home') || {}, ex = g.raw || {};
   var fin = isFinal(g), pre = !g.live && !fin, hc = homeColor(h, lg), bt = bet(g, lg);
-  var bc = (c.broadcasts && c.broadcasts[0] && c.broadcasts[0].names && c.broadcasts[0].names[0]) || c.broadcast || '';
+  var bc = tvLine(g, c, lg);
   var ven = c.venue ? (c.venue.fullName || '') : '';
   var wx = ex.weather ? ((ex.weather.temperature != null ? ex.weather.temperature + '° ' : '') + (ex.weather.displayValue || '')) : '';
   if (CONFIG.weather && (wxGet(g, lg) || wxIndoor(g, lg))) wx = '';   // ours is on the header line already (and no weather under a roof)
@@ -10626,7 +10662,7 @@ function wrapNext(lg, ab) {                         // the team's next game, fro
   if (!best) return '';
   var home = best.teams.home.abbreviation === ab, op = home ? best.teams.away : best.teams.home, bd = parseDate(best.date);
   var day = ymd(bd) === ymd(new Date()) ? (bd.getHours() >= 17 ? 'Tonight' : 'Today') : (ymd(bd) === ymd(addDays(new Date(), 1)) ? 'Tomorrow' : DAYS[bd.getDay()].charAt(0) + DAYS[bd.getDay()].substr(1).toLowerCase());
-  return (home ? 'vs ' : 'at ') + esc(wrapCollege(lg) ? (op.short || op.name) : nickname(op.name)) + ' · ' + day + ' ' + timeStr(bd);
+  return (home ? 'vs ' : 'at ') + esc(wrapCollege(lg) ? (op.short || op.name) : nickname(op.name)) + ' · ' + day + ' ' + timeStr(bd) + (best.tv && CONFIG.showTv ? ' · ' + esc(best.tv) : '');
 }
 
 /* ---- around the leagues: the story of each sport's night ---- */
@@ -11039,7 +11075,7 @@ function koBoomHTML(pg) {
   var g = pg.game, lg = pg.lg, a = g.teams.away, h = g.teams.home, c = compOf(g) || {};
   var col = function (t) { var lk = teamLook(t, lg) || {}; return '#' + String(lk.color || homeColor(t, lg) || '1f2a44').replace('#', ''); };
   var ca = col(a), ch = col(h), bg = ca + ' 0%, #0b1020 36%, #0b1020 64%, ' + ch + ' 100%';
-  var bc = (c.broadcasts && c.broadcasts[0] && c.broadcasts[0].names && c.broadcasts[0].names[0]) || c.broadcast || '';
+  var bc = tvLine(g, c, lg);
   var ven = c.venue ? c.venue.fullName || '' : '';
   var foot = lg === 'nfl' || lg === 'ncaaf', ball = foot ? 'foot' : (lg === 'nba' || lg === 'ncaab' || lg === 'wnba' ? 'hoop' : (lg === 'nhl' ? 'puck' : (lg === 'mlb' ? 'base' : '')));
   return '<div class="kbg" style="background:-webkit-linear-gradient(left, ' + bg + ');background:linear-gradient(to right, ' + bg + ')"></div>' + koRays() +
@@ -11842,7 +11878,7 @@ function loadChase(C, cb) {
       any = true;
       var st8 = (ev.status && ev.status.type && ev.status.type.state) || '', t = parseDate(ev.date).getTime(), opn = (op.team && (op.team.shortDisplayName || op.team.displayName)) || '';
       var usn = (me.team && (me.team.shortDisplayName || me.team.displayName)) || '';
-      if (st8 === 'pre') { if (t > now - 3 * 3600000 && (!next || t < next.t)) next = { t: t, opp: opn, us: usn, home: me.homeAway === 'home' }; continue; }
+      if (st8 === 'pre') { if (t > now - 3 * 3600000 && (!next || t < next.t)) next = { t: t, opp: opn, us: usn, home: me.homeAway === 'home', tv: tvPick(c, '', null) }; continue; }
       if (t > lastT) lastT = t;                                           // his latest match that's started
       var det = c.details || [], mine = 0;
       for (j = 0; j < det.length; j++) {
@@ -12226,7 +12262,7 @@ function chasePhoto(C, cls) {
 function chaseNext(C) {
   var st = chaseSt(C);
   if (st.live) return '<b class="lv">LIVE</b>' + esc(st.live.usn) + ' ' + esc(st.live.us) + '&ndash;' + esc(st.live.them) + ' ' + esc(st.live.opp) + ' &middot; ' + esc(st.live.clock) + (st.live.mine ? ' &middot; <em>' + st.live.mine + (st.live.mine > 1 ? ' goals' : ' goal') + ' today</em>' : '');
-  if (st.next) { var d = new Date(st.next.t); return '<b>NEXT</b>' + (C === MESSI && st.next.us ? esc(st.next.us) + ' ' : '') + (st.next.home ? 'vs ' : 'at ') + esc(st.next.opp) + ' &middot; ' + CR7_DAY[d.getDay()] + ' ' + CR7_MON[d.getMonth()] + ' ' + d.getDate() + ', ' + esc(timeStr(d)); }
+  if (st.next) { var d = new Date(st.next.t); return '<b>NEXT</b>' + (C === MESSI && st.next.us ? esc(st.next.us) + ' ' : '') + (st.next.home ? 'vs ' : 'at ') + esc(st.next.opp) + ' &middot; ' + CR7_DAY[d.getDay()] + ' ' + CR7_MON[d.getMonth()] + ' ' + d.getDate() + ', ' + esc(timeStr(d)) + (st.next.tv && CONFIG.showTv ? ' &middot; ' + esc(st.next.tv) : ''); }
   return '';
 }
 function cr7HTML(C) {
@@ -12368,7 +12404,7 @@ function chaseCrawl(C) {
   h += '<span class="g">' + n + ' CAREER GOALS &middot; ' + Math.max(0, 1000 - n) + ' TO GO</span>';
   h += '<span class="g">LAST: ' + CR7_MON[L.when.getMonth()] + ' ' + L.when.getDate() + ' vs ' + esc(L.opp).toUpperCase() + '</span>';
   if (st.live) h += '<span class="g">' + esc(st.live.usn).toUpperCase() + ' ' + esc(st.live.us) + '-' + esc(st.live.them) + ' ' + esc(st.live.opp).toUpperCase() + '<span class="st lv">' + esc(st.live.clock) + '</span></span>';
-  else if (st.next) { var d = new Date(st.next.t); h += '<span class="g">NEXT: ' + (C === MESSI && st.next.us ? esc(st.next.us).toUpperCase() + ' ' : '') + (st.next.home ? 'VS ' : 'AT ') + esc(st.next.opp).toUpperCase() + ' ' + CR7_DAY[d.getDay()].toUpperCase() + ' ' + esc(timeStr(d)) + '</span>'; }
+  else if (st.next) { var d = new Date(st.next.t); h += '<span class="g">NEXT: ' + (C === MESSI && st.next.us ? esc(st.next.us).toUpperCase() + ' ' : '') + (st.next.home ? 'VS ' : 'AT ') + esc(st.next.opp).toUpperCase() + ' ' + CR7_DAY[d.getDay()].toUpperCase() + ' ' + esc(timeStr(d)) + (st.next.tv && CONFIG.showTv ? ' · ' + esc(st.next.tv).toUpperCase() : '') + '</span>'; }
   return { label: (C === MESSI ? 'MESSI' : 'CR7') + ' → 1,000', lg: C.key, html: h };
 }
 function golfCrawlSeg() {
@@ -13433,7 +13469,7 @@ function crawlGameHTML(e, lg, sx) {
   if (e.ufc) {
     var w = e.winner === 'away' ? a : (e.winner === 'home' ? h : null), l = w === a ? h : a;
     var txt = e.wwe ? 'WWE ' + esc(String(e.show).toUpperCase()) : (isFinal(e) && w ? esc(w.abbreviation) + ' def. ' + esc(l.abbreviation) : esc(a.abbreviation) + ' vs ' + esc(h.abbreviation));
-    return '<span class="g">' + txt + '<span class="st' + (e.live ? ' lv' : '') + '">' + esc(statusText(e, lg)) + '</span></span>';
+    return '<span class="g">' + txt + '<span class="st' + (e.live ? ' lv' : '') + '">' + esc(statusText(e, lg)) + (tvSoon(e) && CONFIG.showTv ? ' · ' + esc(e.tv) : '') + '</span></span>';
   }
   var st = statusText(e, lg);
   var ra = apRank(a, lg), rh = apRank(h, lg);
@@ -13445,7 +13481,7 @@ function crawlGameHTML(e, lg, sx) {
     var bb = bet(e, lg);
     ln = bb.sp + (bb.tot ? (bb.sp ? '  ' : '') + 'O/U ' + bb.tot : '');
   }
-  return '<span class="g">' + body + '<span class="st' + (e.live ? ' lv' : '') + '">' + esc(st) + '</span>' +
+  return '<span class="g">' + body + '<span class="st' + (e.live ? ' lv' : '') + '">' + esc(st) + (tvSoon(e) && CONFIG.showTv ? ' · ' + esc(e.tv) : '') + '</span>' +
          (ln ? '<span class="st">  ' + esc(ln) + '</span>' : '') +
          (sx ? '<span class="sx">' + esc(sx) + '</span>' : '') + '</span>';
 }

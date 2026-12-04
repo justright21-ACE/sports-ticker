@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 3 2026: where to watch, and flags only while you're watching
+- Upcoming games show their channel or streaming service from ESPN: on the game cards ("12:00 PM · FOX"), in the bottom bar, on the big screens and matchup screen (as before), on the stats screen, in the Wire Wrap's next-game lines, in the CR7 / Messi next match, on UFC cards and in the phone remote's game list. Up to two national ones ("ESPN / ABC", "CHSN / ESPN+"); a local channel only for your own team (a Detroit station is no help in Chicago). `?tv=0` turns it off.
+- Penalty flags: a flag drops only when the penalty happens while that game is on screen. Coming back to a game no longer replays the last flag thrown while it was away.
+
 ## Dec 3 2026: the halftime show
 - At halftime of an NFL or college football game, the matchup screen turns into a halftime show that loops until the second half: a title card (score, records, a one-line story of the half, a countdown to the 2nd half), SCORING DRIVES (each scoring drive, with a replay of one drive on the field, play by play), TOP PLAY (the play that moved the win probability most, the player's photo or an ESPN clip photo, the half's other big plays), STAR OF THE HALF (best line of the half, with who else stood out) and WHAT TO WATCH (who gets the ball, the half in numbers, on-pace numbers and the key stat).
 - All from ESPN's game summary; the countdown runs from the last first-half play (about 13 minutes in the NFL, 20 in college). `?htshow=0` turns it off; `?htshow=test` shows it for any football game. Basketball and hockey versions are next.
