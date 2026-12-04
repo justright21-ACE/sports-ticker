@@ -7,27 +7,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p out && cd out && npm init -y >/dev/null && npm i -q playwright@1 >/dev/null && npx playwright install --with-deps chromium >/dev/null 2>&1
-          cat > cfp.js <<'JS'
-          const { chromium } = require('playwright');
-          (async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
-            const errs = []; p.on('pageerror', e => errs.push(e.message));
-            await p.goto('https://justright21-ace.github.io/sports-ticker/?framed=1&leagues=ncaaf', { waitUntil: 'load' });
-            await p.waitForTimeout(8000);
-            const r = await p.evaluate(() => new Promise(res => {
-              const out = { deployedHasFix: String(loadCfpOdds).indexOf('predictives') >= 0 };
-              const T0 = Date.now();
-              out.demo = DEMO; out.leagues = CONFIG.leagues; DEMO = false; if (CONFIG.leagues.indexOf('ncaaf') < 0) CONFIG.leagues.push('ncaaf'); cfpOdds.at = 0; cfpConf.at = 0; if (window.rankCache) rankCache = {};
-              loadRankings(() => { out.rk = !!rankingsFor('ncaaf'); const rk = rankingsFor('ncaaf') || {}; out.cfp = rk.cfp; out.n = (rk.ap || []).length;
-                loadCfpOdds(() => { out.oddsN = (cfpOdds.all || []).length;
-                  loadCfpConf(() => { const conf = cfpConf.byId || {}; out.confN = Object.keys(conf).length;
-                    const O = cfpOdds.all || []; out.boise = O.filter(o => /boise/i.test(o.team.name)).map(o => ({ tid: o.tid, po: o.po, conf: conf[o.tid] }));
-                    let f = null; try { f = cfpField(); } catch (e) { f = 'ERR ' + e.message; }
-                    out.field = f && f.seeds ? f.seeds.map(x => x.seed + ' ' + x.e.team.name + (x.e.nr ? ' NR' : '')) : f; out.bumped = f && f.bumped ? f.bumped.map(x => x.team.name) : null;
-                    out.ms = Date.now() - T0; res(out); }); }); }); }));
-            r.errs = errs.slice(0, 5); console.log(JSON.stringify(r, null, 1)); require('fs').writeFileSync('cfp_debug.json', JSON.stringify(r, null, 1)); await b.close(); })();
-          JS
-          node cfp.js
+          mkdir -p out/raw
+          for x in "rankings|https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings" \
+                   "standings|https://site.api.espn.com/apis/v2/sports/football/college-football/standings?group=80" \
+                   "powerindex|https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/powerindex?limit=300" \
+                   "teams|https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams?limit=1000"; do
+            n=${x%%|*}; u=${x#*|}; curl -s -A "Mozilla/5.0" "$u" -o out/raw/$n.json; echo $n $(wc -c < out/raw/$n.json)
+          done
       - run: |
           git config user.name probe; git config user.email probe@users.noreply.github.com
-          git add out/cfp_debug.json; git commit -qm "probe cfp" || true; git push -q
+          git add out/raw; git commit -qm "probe raw cfp" || true; git push -q
