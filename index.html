@@ -2311,6 +2311,66 @@
 
   #rmpill { position: fixed; left: 1vw; bottom: 14vh; z-index: 65; display: none; padding: 0.5vh 0.9vw; border-radius: 0.6vh; background: rgba(10,16,30,0.9); border: 0.15vh solid #f5b800; color: #c9d1e3; font-size: 1.7vh; font-weight: 700; }
   #rmpill b { color: #f5b800; margin-right: 0.6vw; letter-spacing: 0.15vw; }
+
+  /* =========== THE HALFTIME SHOW (matchup screen) =========== */
+  #htv * { -webkit-box-sizing: border-box; box-sizing: border-box; }
+  #htv { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 45; display: none; overflow: hidden; color: #fff; background: radial-gradient(ellipse at 50% 0%, #1a2747 0%, #0b1020 55%, #070b16 100%); }
+  #htv .htop { position: absolute; left: 0; right: 0; top: 0; height: 11vh; display: flex; align-items: center; padding: 0 2.2vw; border-bottom: 0.35vh solid #f5b800; background: rgba(11,22,42,0.9); white-space: nowrap; }
+  #htv .htpill { background: #f5b800; color: #0b1020; font-weight: 900; letter-spacing: 0.4vw; font-size: 2.5vh; padding: 0.6vh 1.2vw; border-radius: 0.6vh; }
+  #htv .htmini { display: flex; align-items: center; margin-left: 2vw; font-size: 4.4vh; font-weight: 900; } #htv .htmini .rqlogo { margin: 0 0.8vw; } #htv .htmini i { font-style: normal; color: #3a4566; margin: 0 0.5vw; }
+  #htv .htsegs { margin-left: auto; display: flex; font-size: 1.9vh; font-weight: 800; letter-spacing: 0.15vw; color: #5d6888; } #htv .htsegs > * { margin-left: 1.6vw; } #htv .htsegs b { color: #fff; border-bottom: 0.35vh solid #f5b800; }
+  #htv .htclk { margin-left: 2.4vw; text-align: right; } #htv .htclk b { display: block; font-size: 4vh; font-weight: 900; color: #f5b800; line-height: 1; } #htv .htclk span { font-size: 1.6vh; color: #9aa6c4; letter-spacing: 0.2vw; font-weight: 800; }
+  #htv .htprog { position: absolute; left: 0; right: 0; top: 11.35vh; height: 0.6vh; background: #1d2645; overflow: hidden; }
+  #htv .htprog i { display: block; height: 100%; background: #f5b800; -webkit-transform-origin: 0 50%; transform-origin: 0 50%; -webkit-animation: stFill linear 1 both; animation: stFill linear 1 both; }
+  #htv .htbody { position: absolute; left: 2.2vw; right: 2.2vw; top: 14.5vh; bottom: 3vh; }
+  #htv .htk { font-size: 2.2vh; font-weight: 900; letter-spacing: 0.4vw; color: #f5b800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 1.2vh; }
+  #htv .htp { background: rgba(18,26,51,0.92); border: 0.25vh solid #26304f; border-radius: 1.4vh; padding: 2vh 1.3vw; overflow: hidden; }
+  #htv .htnone { font-size: 2.6vh; color: #9aa6c4; font-weight: 700; padding: 2vh 0; }
+  #htv .htrays { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: repeating-conic-gradient(from 0deg at 50% 38%, rgba(245,184,0,0.05) 0deg 6deg, transparent 6deg 18deg); -webkit-mask-image: radial-gradient(circle at 50% 38%, #000 0%, transparent 70%); }
+  #htv .httc { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #htv .htbig { font-size: 16vh; font-weight: 900; letter-spacing: 1.4vw; line-height: 1; color: #f5b800; text-shadow: 0 0.6vh 3vh rgba(0,0,0,0.5); -webkit-animation: rqIn 0.8s ease-out both; animation: rqIn 0.8s ease-out both; }
+  #htv .htsub { font-size: 3.4vh; letter-spacing: 1.2vw; color: #9aa6c4; font-weight: 800; margin-top: 1vh; }
+  #htv .htrow { display: flex; align-items: center; margin-top: 4.5vh; } #htv .httm { width: 26vw; text-align: center; } #htv .httm .rqlogo { margin-bottom: 1.6vh; }
+  #htv .htnm { font-size: 4.4vh; font-weight: 900; letter-spacing: 0.3vw; } #htv .htrec { font-size: 2.2vh; color: #9aa6c4; font-weight: 700; }
+  #htv .htsc { font-size: 16vh; font-weight: 900; white-space: nowrap; width: 30vw; text-align: center; } #htv .htsc i { font-style: normal; color: #3a4566; margin: 0 1.4vw; }
+  #htv .htline { margin-top: 4vh; font-size: 3.4vh; font-weight: 600; color: #dfe4f0; max-width: 84vw; text-align: center; } #htv .htline b { color: #f5b800; }
+  #htv .htcd { position: absolute; bottom: 5vh; left: 0; right: 0; text-align: center; font-size: 2.4vh; letter-spacing: 0.4vw; color: #9aa6c4; font-weight: 800; } #htv .htcd b { color: #fff; font-size: 3.4vh; margin-left: 0.6vw; }
+  #htv .htsd { display: flex; height: 100%; } #htv .htlist { width: 32%; margin-right: 1.6vw; }
+  #htv .htdr { display: flex; align-items: center; padding: 1.3vh 0.5vw; border-top: 0.2vh solid #26304f; } #htv .htdr.cur { background: rgba(245,184,0,0.12); box-shadow: inset 0.6vh 0 0 #f5b800; border-radius: 0.6vh; }
+  #htv .htq { width: 3vw; flex: none; font-size: 2vh; font-weight: 900; color: #9aa6c4; }
+  #htv .httg { flex: none; min-width: 3.6vw; text-align: center; font-size: 1.7vh; font-weight: 900; padding: 0.4vh 0.3vw; border-radius: 0.4vh; margin-right: 0.9vw; color: #fff; text-shadow: 0 0 0.4vh rgba(0,0,0,0.6); }
+  #htv .httx { flex: 1; min-width: 0; } #htv .httx b { display: block; font-size: 2.4vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #htv .httx span { font-size: 1.7vh; color: #9aa6c4; font-weight: 700; }
+  #htv .htsc2 { flex: none; margin-left: 0.6vw; font-size: 2.6vh; font-weight: 900; white-space: nowrap; }
+  #htv .htfld { flex: 1; display: flex; flex-direction: column; min-width: 0; } #htv .htfsvg { flex: 1; width: 100%; min-height: 0; }
+  #htv .htpl { opacity: 0; -webkit-animation: htIn 0.5s ease-out both; animation: htIn 0.5s ease-out both; }
+  @-webkit-keyframes htIn { from { opacity: 0; } to { opacity: 1; } } @keyframes htIn { from { opacity: 0; } to { opacity: 1; } }
+  #htv .htcall { display: flex; align-items: center; margin-top: 1.2vh; } #htv .htcall b { font-size: 2.6vh; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #htv .htn { flex: none; width: 4.6vh; height: 4.6vh; border-radius: 50%; background: #f5b800; color: #0b1020; font-weight: 900; font-size: 2.4vh; display: flex; align-items: center; justify-content: center; margin-right: 1vw; }
+  #htv .hthp { display: flex; height: 100%; } #htv .htph { position: relative; width: 63%; margin-right: 1.6vw; border-radius: 1.4vh; overflow: hidden; border: 0.25vh solid #26304f; background: #0b162a; }
+  #htv .htimg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  #htv .hths { position: absolute; left: 0; top: 0; right: 0; bottom: 0; } #htv .hths img { position: absolute; right: 6%; bottom: 0; height: 88%; }
+  #htv .htcap { position: absolute; left: 0; right: 0; bottom: 0; padding: 4vh 1.6vw 2.2vh; background: linear-gradient(transparent, rgba(5,8,16,0.94) 35%); }
+  #htv .httag { display: inline-block; background: #c8102e; font-size: 1.8vh; font-weight: 900; letter-spacing: 0.3vw; padding: 0.4vh 0.8vw; border-radius: 0.4vh; margin-bottom: 1vh; }
+  #htv .htcap b { display: block; font-size: 3.8vh; line-height: 1.15; } #htv .htcap span { font-size: 2.1vh; color: #c9d0e0; font-weight: 700; }
+  #htv .htside { flex: 1; display: flex; flex-direction: column; min-width: 0; } #htv .htwp { width: 100%; height: 18vh; display: block; }
+  #htv .htswing { display: flex; align-items: center; margin-top: 1vh; } #htv .htswing b { font-size: 7vh; font-weight: 900; color: #3ddc84; } #htv .htswing span { margin-left: 1vw; font-size: 2.1vh; color: #c9d0e0; font-weight: 700; }
+  #htv .htmore { margin-top: 1.6vh; flex: 1; } #htv .htth { display: flex; align-items: center; padding: 1vh 0; border-top: 0.2vh solid #26304f; }
+  #htv .htth img { width: 9vw; height: 6.4vh; object-fit: cover; border-radius: 0.6vh; margin-right: 1vw; flex: none; } #htv .htth b { font-size: 2.1vh; line-height: 1.25; }
+  #htv .htst { display: flex; height: 100%; } #htv .htmain { width: 62%; margin-right: 1.6vw; position: relative; padding: 3vh 2vw; }
+  #htv .htsn { font-size: 7.4vh; font-weight: 900; line-height: 1; margin-top: 1vh; position: relative; z-index: 1; } #htv .htpos { font-size: 2.5vh; color: #c9d0e0; font-weight: 700; letter-spacing: 0.2vw; position: relative; z-index: 1; }
+  #htv .htln { display: flex; margin-top: 4vh; position: relative; z-index: 1; } #htv .htln div { margin-right: 3vw; } #htv .htln b { display: block; font-size: 8.4vh; font-weight: 900; line-height: 1; color: #f5b800; } #htv .htln span { font-size: 1.9vh; color: #c9d0e0; font-weight: 800; letter-spacing: 0.25vw; }
+  #htv .htnote { margin-top: 4vh; font-size: 2.8vh; color: #dfe4f0; width: 55%; line-height: 1.35; position: relative; z-index: 1; } #htv .htnote b { color: #fff; }
+  #htv .htshot { position: absolute; right: 0; bottom: 0; height: 74%; }
+  #htv .htoth { flex: 1; } #htv .htop2 { display: flex; align-items: center; padding: 1.4vh 0; border-top: 0.2vh solid #26304f; }
+  #htv .htav { position: relative; width: 8vh; height: 8vh; border-radius: 50%; flex: none; margin-right: 1vw; overflow: hidden; background: #1d2645; border: 0.3vh solid #3a4566; } #htv .htav img { position: absolute; left: -15%; top: 4%; width: 130%; }
+  #htv .htop2 div { min-width: 0; } #htv .htop2 b { display: block; font-size: 2.7vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #htv .htop2 span { font-size: 2vh; color: #f5b800; font-weight: 800; } #htv .htop2 small { display: block; font-size: 1.6vh; color: #9aa6c4; font-weight: 700; letter-spacing: 0.15vw; }
+  #htv .htww { display: flex; flex-wrap: wrap; height: 100%; align-content: flex-start; }
+  #htv .htwc { width: 49%; height: 48.5%; margin: 0 2% 2% 0; } #htv .htwc:nth-child(2n) { margin-right: 0; }
+  #htv .htbig2 { font-size: 6.4vh; font-weight: 900; line-height: 1.05; margin-top: 1.4vh; } #htv .htbig2.sm { font-size: 4.8vh; } #htv .htsub2 { font-size: 2.3vh; color: #c9d0e0; font-weight: 600; margin-top: 1.2vh; line-height: 1.35; }
+  #htv .htnum { display: flex; margin-top: 1.6vh; } #htv .htnum div { flex: 1; min-width: 0; } #htv .htnum b { font-size: 5.4vh; font-weight: 900; display: block; line-height: 1; white-space: nowrap; } #htv .htnum b small { font-size: 3vh; color: #5d6888; }
+  #htv .htnum span { font-size: 1.8vh; color: #9aa6c4; font-weight: 800; letter-spacing: 0.15vw; }
+  .narrow #htv .htsegs { display: none; } .narrow #htv .htlist { width: 38%; } .narrow #htv .htbig { font-size: 12vh; } .narrow #htv .htsc { font-size: 12vh; } .narrow #htv .htsn { font-size: 5.6vh; } .narrow #htv .htln b { font-size: 6vh; }
+  .narrow #htv .htnum b { font-size: 4.2vh; } .narrow #htv .htbig2 { font-size: 4.6vh; } .narrow #htv .htbig2.sm { font-size: 3.6vh; } .narrow #htv .htcap b { font-size: 3vh; } .narrow #htv .htth img { display: none; }
   /* =========== RECRUITING =========== */
   #heading .rqyr { float: right; font-size: 2.2vh; font-weight: 900; letter-spacing: 0.25vw; color: #9aa6c4; } #heading .rqyr em { font-style: normal; color: #ff5a5a; }
   .rqv { height: 68vh; position: relative; overflow: hidden; display: flex; padding: 0 1.2vw; color: #fff; }
@@ -2610,6 +2670,7 @@ var CONFIG = {
   kickoffAlertMin: 5,    // ...minutes before kickoff that the kickoff alert starts (?kickoffmin=)
   lightsFollow: true,    // the FanCave lights put on a show for a game: the screens put that game up (?lightsfollow=0 off)
   lightsChannel: 'fancave-wire-lights-q7m2x9',   // the ntfy.sh channel the lights program posts to (same name in tools/lights)
+  halftimeShow: true,    // matchup screen, football: a HALFTIME SHOW at halftime (scoring drives, top play, star of the half, what to watch) (?halftime=0 off)
   hockeyPanel: true,     // matchup screen, hockey: power play countdown, shots, goalies | the rink with this period's shots | momentum (?hockey=0 off)
   remoteCode: '',        // ?remote=<code>: listen to your phone remote (remote.html shows the code); remembered on that screen (?remote=off forgets it)
   screenName: '',        // ?name=left: what the phone remote calls this screen
@@ -2842,6 +2903,7 @@ function readParams() {
     if (k === 'lightsfollow') CONFIG.lightsFollow = v !== '0';
     if (k === 'remote') CONFIG.remoteCode = v;
     if (k === 'hockey') CONFIG.hockeyPanel = v !== '0';
+    if (k === 'halftime') CONFIG.halftimeShow = v === '0' ? false : (v === 'test' ? 'test' : true);
     if (k === 'name') CONFIG.screenName = v.slice(0, 24);
     if (k === 'statsgrow' && +v >= 1) CONFIG.statsMaxGrow = +v;
     if (k === 'team' && v) CONFIG.muTeam = v.toLowerCase();
@@ -6867,6 +6929,8 @@ function loadPtDetails(cb) {
         det.videos = parseVideos(data);
         det.box = perfRows(data);                                        // every player's line: the leaders panels pick the best games
         if (/^hockey\//.test(path[g.id] || '')) { try { det.hk = hkParse(data, g); } catch (hkErr) { det.hk = null; } }
+        var hts = data.header && data.header.competitions && data.header.competitions[0] && data.header.competitions[0].status;   // the halftime show's material
+        if (/^football\//.test(path[g.id] || 'football/nfl') && CONFIG.view === 'matchup' && ((hts && hts.type && hts.type.name === 'STATUS_HALFTIME') || CONFIG.halftimeShow === 'test')) { try { det.ht = htParse(data, g, mwl); } catch (htErr) { det.ht = null; } }
         if (/^basketball\//.test(path[g.id] || '')) det.bb = bbParse(data, g, /college/.test(path[g.id]) ? 'ncaab' : (/wnba/.test(path[g.id]) ? 'wnba' : 'nba'));
         det.leaders = {};
         var tl = data.leaders || [];
@@ -7087,6 +7151,261 @@ function bbPanelHTML(g, lg, bb) {
       '<div class="bbbar"><span style="width:' + wa + '%;background:' + cA + '"></span><span style="width:' + (100 - wa) + '%;background:' + cH + '"></span></div></div>';
   }
   return '<div class="bbp"><div class="bbl">' + left + '</div><div class="bbc"><div class="bbh">LAST SHOT</div>' + mid + cap + '</div><div class="bbr">' + right + '</div></div>';
+}
+/* =================== THE HALFTIME SHOW (matchup screen, football) ===================
+   At halftime the matchup screen becomes a show until the 2nd half starts: a title card, then SCORING DRIVES
+   (each scoring drive replayed on the field, a different one each time around), TOP PLAY (the biggest win-
+   probability swing, with ESPN's highlight photo when there is one, else the player's headshot), STAR OF THE HALF
+   and WHAT TO WATCH (who gets the ball, the half in numbers, the pace, the key stat). A countdown runs to the
+   2nd half. All from ESPN's game summary. The stats screen beside it keeps its numbers. ?halftime=0 turns it off. */
+var HT_SEGS = [['title', 12, ''], ['drives', 28, 'SCORING DRIVES'], ['top', 24, 'TOP PLAY'], ['star', 20, 'STAR OF THE HALF'], ['watch', 24, 'WHAT TO WATCH']];
+var ht = { key: '', on: false, seen: {} };
+function htParse(data, g, lg) {
+  var hc = (data.header && data.header.competitions && data.header.competitions[0]) || {}, T = { away: null, home: null }, side = {}, i, j;
+  for (i = 0; i < (hc.competitors || []).length; i++) {
+    var cp = hc.competitors[i], t = cp.team || {}, sd = cp.homeAway === 'home' ? 'home' : 'away', rec = '';
+    for (j = 0; j < (cp.record || []).length; j++) if (cp.record[j].type === 'total') rec = cp.record[j].summary || '';
+    T[sd] = { id: String(t.id || ''), ab: t.abbreviation || '', nick: t.name || t.nickname || '', loc: t.location || '', color: t.color || '', alt: t.alternateColor || '',
+              logo: (t.logos && t.logos[0] && t.logos[0].href) || '', score: num(cp.score), rec: rec };
+    side[String(t.id)] = sd;
+  }
+  if (!T.away || !T.home) return null;
+  var out = { lg: lg, T: T, drives: [], scoring: [], top: null, box: [], st: { away: {}, home: {} }, videos: parseVideos(data), endWall: 0, firstRecv: '' };
+  // drives of the first half, each play's start and end on the field (yards to the end zone)
+  var D = ((data.drives && data.drives.previous) || []).slice(0), byId = {}, seq = [];
+  if (data.drives && data.drives.current && D.indexOf(data.drives.current) < 0) D.push(data.drives.current);
+  for (i = 0; i < D.length; i++) {
+    var d = D[i], sdD = side[String((d.team && d.team.id) || '')] || '', per = (d.start && d.start.period && d.start.period.number) || 1;
+    if (per > 2 || !sdD) continue;
+    var plays = [];
+    for (j = 0; j < (d.plays || []).length; j++) {
+      var p = d.plays[j], ty = String((p.type && p.type.text) || ''), ps = p.start || {}, pe = p.end || {};
+      var w = Date.parse(p.wallclock || ''); if (w && (p.period && p.period.number) <= 2 && w > out.endWall) out.endWall = w;
+      var rec2 = { id: String(p.id || ''), ty: ty, text: String(p.text || ''), per: (p.period && p.period.number) || per, clk: (p.clock && p.clock.displayValue) || '', yd: num(p.statYardage),
+                   a: ps.yardsToEndzone, b: pe.yardsToEndzone, score: !!p.scoringPlay, side: sdD, as: num(p.awayScore), hs: num(p.homeScore), turn: !!p.isTurnover };
+      byId[rec2.id] = rec2; seq.push(rec2);
+      if (!out.firstRecv && /kickoff/i.test(ty) && per === 1) out.firstRecv = sdD;
+      if (/kickoff|timeout|end (of )?(period|quarter|half)|two-minute|penalty/i.test(ty) && !p.scoringPlay) continue;
+      if (rec2.a === undefined || rec2.b === undefined || rec2.a === 0 && !/touchdown|field goal/i.test(ty)) continue;
+      plays.push(rec2);
+    }
+    var dv = { side: sdD, result: String(d.shortDisplayResult || d.result || ''), score: !!d.isScore, desc: String(d.description || ''), start: (d.start && d.start.text) || '', per: per,
+               n: d.offensivePlays || plays.length, yds: num(d.yards), plays: plays, last: plays.length ? plays[plays.length - 1] : null };
+    out.drives.push(dv);
+    if (dv.score) out.scoring.push(dv);
+  }
+  if (!out.firstRecv && out.drives.length) out.firstRecv = out.drives[0].side;
+  // the top play: the biggest swing in win probability
+  var W = data.winprobability || [], prev = null, best = 0;
+  for (i = 0; i < W.length; i++) {
+    var pl = byId[String(W[i].playId || '')], hw = +W[i].homeWinPercentage;
+    if (!pl || isNaN(hw)) continue;
+    if (prev !== null && pl.per <= 2 && !/kickoff|timeout/i.test(pl.ty) && Math.abs(hw - prev) > best) { best = Math.abs(hw - prev); out.top = { play: pl, from: prev, to: hw }; }
+    prev = hw;
+  }
+  if (out.top) { out.top.for = out.top.to > out.top.from ? 'home' : 'away'; out.top.pct = Math.round(best * 100); }
+  // the box score, best first
+  var R = perfRows(data);
+  for (i = 0; i < R.length; i++) {
+    var r = R[i]; r.side = side[r.team.tid] || '';
+    r.val = r.passYds / 22 + r.passTd * 4 - r.pInt * 2 + r.rushYds / 9 + r.rushTd * 6 + r.rec * 0.6 + r.recYds / 9 + r.recTd * 6 + r.sacks * 3.5 + r.int * 4 + r.tkl * 0.4 + r.dTd * 6 + r.retTd * 6;
+  }
+  R.sort(function (a, b) { return b.val - a.val; });
+  out.box = R;
+  var bt = (data.boxscore && data.boxscore.teams) || [];
+  for (i = 0; i < bt.length; i++) { var sd3 = side[String((bt[i].team && bt[i].team.id) || '')]; if (!sd3) continue; for (j = 0; j < (bt[i].statistics || []).length; j++) out.st[sd3][bt[i].statistics[j].name] = bt[i].statistics[j].displayValue; }
+  return out;
+}
+function htLine(r) {                                // a player's line, the way the box score would say it
+  if (r.passYds && (r.pos === 'QB' || r.passYds > Math.max(r.rushYds, r.recYds))) return [[r.cmp || '', 'COMP / ATT'], [r.passYds, 'PASS YARDS'], [r.passTd + r.rushTd, 'TOUCHDOWN' + (r.passTd + r.rushTd === 1 ? '' : 'S')]];
+  if (r.rushYds >= r.recYds && r.car) return [[r.car, 'CARRIES'], [r.rushYds, 'RUSH YARDS'], [r.td, 'TOUCHDOWN' + (r.td === 1 ? '' : 'S')]];
+  if (r.rec) return [[r.rec, 'CATCHES'], [r.recYds, 'YARDS'], [r.td, 'TOUCHDOWN' + (r.td === 1 ? '' : 'S')]];
+  return [[r.tkl, 'TACKLES'], [r.sacks, 'SACKS'], [r.int, 'INTERCEPTION' + (r.int === 1 ? '' : 'S')]];
+}
+function htShort(r) {
+  if (r.passYds && r.pos === 'QB') return r.cmp + ' · ' + r.passYds + ' yds' + (r.passTd ? ' · ' + r.passTd + ' TD' : '') + (r.pInt ? ' · ' + r.pInt + ' INT' : '');
+  if (r.car && r.rushYds >= r.recYds) return r.car + ' car · ' + r.rushYds + ' yds' + (r.rushTd ? ' · ' + r.rushTd + ' TD' : '');
+  if (r.rec) return r.rec + ' rec · ' + r.recYds + ' yds' + (r.recTd ? ' · ' + r.recTd + ' TD' : '');
+  var p = []; if (r.sacks) p.push(r.sacks + ' sack' + (r.sacks === 1 ? '' : 's')); if (r.int) p.push(r.int + ' INT'); if (r.tkl) p.push(r.tkl + ' tackles');
+  return p.join(' · ');
+}
+function htCol(t) { var c = String(t.color || '').replace('#', ''); if (lum(c) < 0.12 && t.alt && lum(t.alt) > lum(c)) c = String(t.alt).replace('#', ''); return lum(c) < 0 ? '#5d6888' : '#' + c; }
+function htName(t, lg) { return String(wrapCollege(lg) ? (t.loc || t.nick) : (t.nick || t.loc)); }
+function htStory(h) {                               // one line for the title card
+  var A = h.T.away, H = h.T.home, lead = A.score > H.score ? A : (H.score > A.score ? H : null), ls = lead === A ? 'away' : 'home', s = '';
+  if (!lead) return '<b>All square at ' + A.score + '</b> going into the locker room';
+  var fg = 0, td = 0, i;
+  for (i = 0; i < h.scoring.length; i++) if (h.scoring[i].side === ls) { if (/FG/i.test(h.scoring[i].result)) fg++; else td++; }
+  var star = null;
+  for (i = 0; i < h.box.length && !star; i++) if (h.box[i].side === ls) star = h.box[i];
+  if (!td && fg >= 2) s = ' on ' + ['', 'one', 'two', 'three', 'four', 'five'][Math.min(fg, 5)] + ' field goals';
+  else if (star && star.passYds >= 120) s = ' behind ' + star.name + '’s ' + star.passYds + ' passing yards' + (star.passTd ? ' and ' + star.passTd + ' TD' + (star.passTd > 1 ? 's' : '') : '');
+  else if (star && star.td) s = ' behind ' + star.name + '’s ' + star.td + ' touchdown' + (star.td > 1 ? 's' : '');
+  else if (star) s = ' behind ' + star.name + ' (' + htShort(star) + ')';
+  return '<b>' + esc(htName(lead, h.lg)) + ' lead ' + Math.max(A.score, H.score) + '–' + Math.min(A.score, H.score) + ' at the half</b>' + esc(s);
+}
+function htKeys(h) {                                // the key stat: the most telling gap between the teams
+  var c = [], sd = ['away', 'home'], i;
+  for (i = 0; i < 2; i++) {
+    var me = sd[i], op = sd[1 - i], S = h.st[me], O = h.st[op], nm = htName(h.T[me], h.lg), on = htName(h.T[op], h.lg);
+    var td = String(S.thirdDownEff || '').split('-'), tm = num(td[0]), ta = num(td[1]);
+    if (ta >= 4 && tm / ta <= 0.25) c.push([3 + (ta - tm) * 0.2, nm + ' are ' + tm + ' for ' + ta + ' on 3rd down', 'and ' + on + ' are ' + (O.thirdDownEff ? O.thirdDownEff.replace('-', ' for ') : '–')]);
+    var tv = num(S.turnovers), ov = num(O.turnovers);
+    if (tv >= 1 && tv > ov) c.push([3.5 + tv - ov, nm + ' have turned it over ' + (tv === 1 ? 'once' : tv + ' times'), on + (ov ? ' have ' + ov : ' haven’t turned it over at all')]);
+    var ry = num(S.rushingYards), oy = num(O.rushingYards);
+    if (ry - oy >= 60) c.push([2.5 + (ry - oy) / 60, nm + ' are out-rushing ' + on + ' ' + ry + '–' + oy, 'on ' + (S.rushingAttempts || '?') + ' carries to ' + (O.rushingAttempts || '?')]);
+    var sk = num(String(O.sacksYardsLost || '').split('-')[0]);
+    if (sk >= 3) c.push([3 + sk * 0.3, nm + ' have sacked ' + on + ' ' + sk + ' times', 'for ' + (String(O.sacksYardsLost).split('-')[1] || '?') + ' yards lost']);
+    var rz = String(S.redZoneAttempts || '').split('-'), rm = num(rz[0]), ra = num(rz[1]);
+    if (ra >= 2 && rm === 0) c.push([3.4, nm + ' are 0 for ' + ra + ' in the red zone', 'settling for field goals']);
+    var pn = String(S.totalPenaltiesYards || '').split('-');
+    if (num(pn[0]) >= 6) c.push([2 + num(pn[0]) * 0.1, nm + ' have ' + pn[0] + ' penalties for ' + (pn[1] || '?') + ' yards', on + ' have ' + String(O.totalPenaltiesYards || '0-0').split('-')[0]]);
+  }
+  c.sort(function (a, b) { return b[0] - a[0]; });
+  return c;
+}
+function htLeft(h) {                                 // seconds to the 2nd half (an estimate)
+  var len = (h.lg === 'ncaaf' ? 20 : 13) * 60000, start = h.endWall || ht.seen[h.T.away.id + h.T.home.id] || new Date().getTime();
+  return Math.round((start + len - new Date().getTime()) / 1000);
+}
+function htBar(h, seg) {
+  var A = h.T.away, H = h.T.home, segs = '', left = htLeft(h);
+  for (var i = 1; i < HT_SEGS.length; i++) segs += i === seg ? '<b>' + HT_SEGS[i][2] + '</b>' : '<span>' + HT_SEGS[i][2] + '</span>';
+  return '<div class="htop"><span class="htpill">HALFTIME SHOW</span><div class="htmini">' + rqLogo({ logo: A.logo, ab: A.ab }, 5.4) + '<b>' + A.score + '</b><i>–</i><b>' + H.score + '</b>' + rqLogo({ logo: H.logo, ab: H.ab }, 5.4) + '</div>' +
+         '<div class="htsegs">' + segs + '</div><div class="htclk"><b>' + (left > 0 ? hkSecs(left) : 'SOON') + '</b><span>2ND HALF' + (left > 0 ? ' IN' : '') + '</span></div></div>';
+}
+function htField(h, d) {                           // a drive, play by play, the offense going left to right
+  var T = h.T, off = T[d.side], def = T[d.side === 'away' ? 'home' : 'away'], co = htCol(off), cd = htCol(def), P = d.plays.slice(-9), n = P.length, rowH = Math.min(46, 300 / Math.max(n, 1)), i;
+  var X = function (y) { return 100 + (100 - Math.max(0, Math.min(100, +y))) * 10; };
+  var o = '<svg class="htfsvg" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="1200" height="480" rx="14" fill="#1f5a2c"/>' +
+          '<rect x="0" y="0" width="100" height="480" fill="' + co + '" opacity="0.9"/><rect x="1100" y="0" width="100" height="480" fill="' + cd + '" opacity="0.9"/>' +
+          '<text x="50" y="240" fill="#fff" font-size="34" font-weight="900" text-anchor="middle" transform="rotate(-90 50 240)" dy="12">' + esc(String(htName(off, h.lg)).toUpperCase()) + '</text>' +
+          '<text x="1150" y="240" fill="#fff" font-size="34" font-weight="900" text-anchor="middle" transform="rotate(90 1150 240)" dy="12">' + esc(String(htName(def, h.lg)).toUpperCase()) + '</text><g stroke="rgba(255,255,255,0.32)" stroke-width="2">';
+  for (i = 1; i < 10; i++) o += '<line x1="' + (100 + i * 100) + '" y1="0" x2="' + (100 + i * 100) + '" y2="480"' + (i === 5 ? ' stroke-width="4"' : '') + '/>';
+  o += '</g><g fill="rgba(255,255,255,0.5)" font-size="28" font-weight="800" text-anchor="middle">';
+  for (i = 1; i < 10; i++) o += '<text x="' + (100 + i * 100) + '" y="466">' + (i <= 5 ? i * 10 : (10 - i) * 10) + '</text>';
+  o += '</g>';
+  for (i = 0; i < n; i++) {
+    var p = P[i], y = 34 + i * rowH, x1 = X(p.a), x2 = /touchdown/i.test(p.ty) ? 1100 : X(p.b), last = i === n - 1, dl = (0.9 * i + 0.4).toFixed(1);
+    o += '<g class="htpl" style="-webkit-animation-delay:' + dl + 's;animation-delay:' + dl + 's">' +
+         '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="' + (last ? '#ffffff' : '#f5b800') + '" stroke-width="' + (last ? 9 : 7) + '" stroke-linecap="round"' + (last ? ' stroke-dasharray="2 20"' : '') + '/>' +
+         '<circle cx="' + x1 + '" cy="' + y + '" r="11" fill="#0b162a" stroke="#f5b800" stroke-width="4"/></g>';
+  }
+  if (d.last) { var ex = /touchdown/i.test(d.last.ty) ? 1100 : X(d.last.b), dl2 = (0.9 * n + 0.4).toFixed(1);
+    o += '<g class="htpl" style="-webkit-animation-delay:' + dl2 + 's;animation-delay:' + dl2 + 's"><ellipse cx="' + ex + '" cy="' + (34 + (n - 1) * rowH) + '" rx="24" ry="15" fill="#8a4b20" stroke="#fff" stroke-width="3"/>' +
+         '<text x="600" y="418" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" opacity="0.92">' + (/FG|field goal/i.test(d.result + d.last.ty) ? 'FIELD GOAL' : (/TD|touchdown/i.test(d.result + d.last.ty) ? 'TOUCHDOWN' : esc(d.result))) + '</text></g>'; }
+  return o + '</svg>';
+}
+function htQ(per) { return per + 'Q'; }
+function htClean(t) {                               // ESPN's play text, trimmed for a headline (no formation, snap/hold credits or the extra point)
+  return String(t || '').replace(/^(\([^)]*\)\s*)+/, '').replace(/,?\s*Center-.*$/i, '').replace(/[.,]?\s*[A-Z]\.\s?[A-Za-z'\-]+ extra point.*$/i, '').replace(/\s*\([^)]*\)\.?$/, '').replace(/\.$/, '');
+}
+function htHTML(h, seg, loop) {
+  var A = h.T.away, H = h.T.home, ca = htCol(A), ch = htCol(H), lg = h.lg, i;
+  if (HT_SEGS[seg][0] === 'title') {
+    var left = htLeft(h);
+    return '<div class="htrays"></div><div class="httc"><div class="htbig">HALFTIME</div><div class="htsub">THE FANCAVE WIRE HALFTIME SHOW</div><div class="htrow">' +
+           '<div class="httm">' + rqLogo({ logo: A.logo, ab: A.ab }, 20) + '<div class="htnm">' + esc(htName(A, lg).toUpperCase()) + '</div><div class="htrec">' + esc(A.rec) + '</div></div>' +
+           '<div class="htsc">' + A.score + '<i>–</i>' + H.score + '</div>' +
+           '<div class="httm">' + rqLogo({ logo: H.logo, ab: H.ab }, 20) + '<div class="htnm">' + esc(htName(H, lg).toUpperCase()) + '</div><div class="htrec">' + esc(H.rec) + '</div></div></div>' +
+           '<div class="htline">' + htStory(h) + '</div><div class="htcd">' + (left > 0 ? 'SECOND HALF IN <b>' + hkSecs(left) + '</b>' : 'SECOND HALF <b>COMING UP</b>') + '</div></div>';
+  }
+  var body = '';
+  if (HT_SEGS[seg][0] === 'drives') {
+    var S = h.scoring, cur = S.length ? S[loop % S.length] : null, list = '';
+    for (i = 0; i < S.length && i < 7; i++) {
+      var d = S[i], t = h.T[d.side], lp = d.last;
+      var what = lp ? htClean(lp.text).replace(/\s*\(.*$/, '').replace(/,?\s*TOUCHDOWN$/i, '').replace(/\s*Field Goal is GOOD$/i, ' field goal') : d.result;
+      list += '<div class="htdr' + (d === cur ? ' cur' : '') + '"><span class="htq">' + htQ(d.per) + '</span><span class="httg" style="background:' + htCol(t) + '">' + esc(t.ab) + '</span><span class="httx"><b>' + esc(d.result) + ' · ' + esc(what) + '</b><span>' + esc(d.desc) + '</span></span>' +
+              '<span class="htsc2">' + (lp ? lp.as + '–' + lp.hs : '') + '</span></div>';
+    }
+    body = '<div class="htsd"><div class="htlist htp"><div class="htk">SCORING DRIVES</div>' + (list || '<div class="htnone">No points yet</div>') + '</div>' +
+           (cur ? '<div class="htfld htp"><div class="htk">REPLAY · ' + esc(htName(h.T[cur.side], lg).toUpperCase()) + ' ' + esc(cur.result) + ' DRIVE · ' + esc(cur.desc.toUpperCase()) + '</div>' + htField(h, cur) +
+                  '<div class="htcall"><span class="htn">' + cur.plays.length + '</span><b>' + esc(cur.last ? htClean(cur.last.text) : '') + '</b></div></div>' : '<div class="htfld htp"><div class="htnone">A scoreless half</div></div>') + '</div>';
+  } else if (HT_SEGS[seg][0] === 'top') {
+    var tp = h.top, V = h.videos || [], ph = null, rest = [], who = null;
+    if (tp) {
+      var words = (tp.play.text.match(/\b[A-Z]\.\s?[A-Z][A-Za-z'\-]+/g) || []);
+      for (i = 0; i < V.length && !ph; i++) for (var w = 0; w < words.length; w++) if (V[i].title.toLowerCase().indexOf(words[w].replace(/^[A-Z]\.\s?/, '').toLowerCase()) >= 0) { ph = V[i]; break; }
+      for (i = 0; i < h.box.length && !who; i++) for (var w2 = 0; w2 < words.length; w2++) if (h.box[i].short && h.box[i].short.replace(/\s/g, '') === words[w2].replace(/\s/g, '') && h.box[i].photo) who = h.box[i];
+    }
+    if (!ph && V.length) ph = V[0];
+    for (i = 0; i < V.length && rest.length < 3; i++) if (V[i] !== ph) rest.push(V[i]);
+    var tt = tp ? h.T[tp.play.side] : null, gain = tp ? Math.round((tp.for === 'home' ? tp.to : 1 - tp.to) * 100) : 0, was = tp ? Math.round((tp.for === 'home' ? tp.from : 1 - tp.from) * 100) : 0;
+    var headline = tp ? htClean(tp.play.text) : 'The half’s top play';
+    var photo = ph ? '<img class="htimg" src="' + esc(ph.thumb) + '" alt="">' : (who ? '<div class="hths" style="background:linear-gradient(135deg,#0b162a 20%,' + htCol(who.team) + ' 140%)"><img src="' + esc(who.photo) + '" alt=""></div>' : '<div class="hths" style="background:linear-gradient(135deg,#0b162a 20%,' + (tt ? htCol(tt) : '#26304f') + ' 140%)"></div>');
+    var wpSvg = '';
+    if (tp) {
+      wpSvg = '<svg viewBox="0 0 100 40" preserveAspectRatio="none" class="htwp"><rect x="0" y="0" width="100" height="20" fill="' + ch + '" fill-opacity="0.12"/><rect x="0" y="20" width="100" height="20" fill="' + ca + '" fill-opacity="0.12"/>' +
+              '<line x1="0" y1="20" x2="100" y2="20" stroke="#5d6888" stroke-width="0.4" stroke-dasharray="1.5 1.5"/>' +
+              '<line x1="20" y1="' + (40 - (tp.for === 'home' ? tp.from : 1 - tp.from) * 40) + '" x2="80" y2="' + (40 - (tp.for === 'home' ? tp.to : 1 - tp.to) * 40) + '" stroke="#3ddc84" stroke-width="1.6"/>' +
+              '<circle cx="20" cy="' + (40 - was * 0.4) + '" r="1.8" fill="#9aa6c4"/><circle cx="80" cy="' + (40 - gain * 0.4) + '" r="2.4" fill="#3ddc84"/></svg>';
+    }
+    var more = '';
+    for (i = 0; i < rest.length; i++) more += '<div class="htth"><img src="' + esc(rest[i].thumb) + '" alt=""><b>' + esc(rest[i].title) + '</b></div>';
+    if (!more) {                                    // no clips: the other big plays of the half instead
+      var big = [];
+      for (i = 0; i < h.drives.length; i++) for (var q = 0; q < h.drives[i].plays.length; q++) { var bp = h.drives[i].plays[q]; if (bp !== (tp && tp.play) && (bp.yd >= 25 || bp.score || bp.turn)) big.push(bp); }
+      big.sort(function (a, b) { return (b.score * 30 + b.turn * 25 + b.yd) - (a.score * 30 + a.turn * 25 + a.yd); });
+      for (i = 0; i < big.length && i < 3; i++) more += '<div class="htth"><span class="httg" style="background:' + htCol(h.T[big[i].side]) + '">' + esc(h.T[big[i].side].ab) + '</span><b>' + esc(htClean(big[i].text)) + '</b></div>';
+    }
+    body = '<div class="hthp"><div class="htph">' + photo + '<div class="htcap"><span class="httag">TOP PLAY OF THE HALF</span><b>' + esc(ph && !tp ? ph.title : headline) + '</b><span>' +
+           (tp ? htQ(tp.play.per) + ' · ' + esc(tp.play.clk) + (tt ? ' · ' + esc(htName(tt, lg)) : '') : '') + '</span></div></div>' +
+           '<div class="htside"><div class="htp htwpb"><div class="htk">WIN PROBABILITY SWING</div>' + wpSvg + (tp ? '<div class="htswing"><b>+' + tp.pct + '%</b><span>' + esc(htName(h.T[tp.for], lg)) + '’ chances on one play<br>(' + was + '% → ' + gain + '%)</span></div>' : '<div class="htnone">No win probability for this game</div>') + '</div>' +
+           '<div class="htp htmore"><div class="htk">MORE FROM THE HALF</div>' + (more || '<div class="htnone">That was the big one</div>') + '</div></div></div>';
+  } else if (HT_SEGS[seg][0] === 'star') {
+    var st = h.box[0], others = '';
+    if (!st) return htBar(h, seg) + '<div class="htbody"><div class="htnone">Box score after the first plays</div></div>';
+    var L = htLine(st), sc = htCol(st.team), lead2 = '';
+    for (i = 0; i < L.length; i++) lead2 += '<div><b>' + esc(String(L[i][0])) + '</b><span>' + L[i][1] + '</span></div>';
+    var ot = h.box.slice(1, 9), picked = [], hasOther = false;
+    for (i = 0; i < ot.length && picked.length < 4; i++) { if (picked.length === 3 && !hasOther && ot[i].side === st.side) continue; picked.push(ot[i]); if (ot[i].side !== st.side) hasOther = true; }
+    for (i = 0; i < picked.length; i++) { var r = picked[i]; others += '<div class="htop2"><span class="htav">' + (r.photo ? '<img src="' + esc(r.photo) + '" alt="">' : '') + '</span><div><b>' + esc(r.name) + '</b><span>' + esc(htShort(r)) + '</span><small>' + esc(htName(h.T[r.side] || r.team, lg).toUpperCase() + (r.pos ? ' · ' + r.pos : '')) + '</small></div></div>'; }
+    var share = '', tyds = num(h.st[st.side].totalYards);
+    if (st.passYds && tyds) share = 'That’s <b>' + Math.round(Math.min(st.passYds, tyds) / tyds * 100) + '%</b> of the ' + esc(htName(h.T[st.side], lg)) + '’ ' + tyds + ' yards.';
+    else if (st.scrim && tyds) share = '<b>' + st.scrim + ' of ' + tyds + '</b> ' + esc(htName(h.T[st.side], lg)) + ' yards came through him.';
+    else if (st.sacks || st.int) share = 'The ' + esc(htName(h.T[st.side], lg)) + ' defense’s best player in the half.';
+    body = '<div class="htst"><div class="htp htmain" style="background:linear-gradient(135deg,#0b162a 0%,#0b162a 45%,' + sc + ' 170%)"><div class="htk">STAR OF THE HALF</div><div class="htsn">' + esc(String(st.name).toUpperCase()) + '</div>' +
+           '<div class="htpos">' + esc(htName(h.T[st.side] || st.team, lg).toUpperCase() + (st.pos ? ' · ' + st.pos : '')) + '</div><div class="htln">' + lead2 + '</div><div class="htnote">' + share + '</div>' +
+           (st.photo ? '<img class="htshot" src="' + esc(st.photo) + '" alt="">' : '') + '</div><div class="htp htoth"><div class="htk">ALSO STANDING OUT</div>' + others + '</div></div>';
+  } else {
+    var recv = h.firstRecv ? h.T[h.firstRecv === 'away' ? 'home' : 'away'] : null, K = htKeys(h), SA = h.st.away, SH = h.st.home;
+    var nb = function (lab, a, b) { return '<div><b>' + esc(a === undefined ? '–' : a) + '<small> / </small>' + esc(b === undefined ? '–' : b) + '</b><span>' + lab + '</span></div>'; };
+    var pace = function (v, lab) { return '<div><b>' + v + '</b><span>' + esc(lab) + '</span></div>'; };
+    var star2 = h.box[0], py = star2 && star2.passYds ? [star2.passYds * 2, String(star2.short || star2.name).toUpperCase() + ' PASS YDS'] : (star2 && star2.scrim ? [star2.scrim * 2, String(star2.short || star2.name).toUpperCase() + ' YARDS'] : null);
+    body = '<div class="htww"><div class="htp htwc"><div class="htk">TO START THE 2ND HALF</div><div class="htbig2">' + (recv ? esc(htName(recv, lg).toUpperCase()) + ' GET THE BALL' : 'THE 2ND HALF KICKOFF') + '</div>' +
+           '<div class="htsub2">' + (recv ? esc(htName(h.T[h.firstRecv], lg)) + ' got the opening kickoff, so the ' + esc(htName(recv, lg)) + ' receive to start the 3rd quarter' : '') + '</div></div>' +
+           '<div class="htp htwc"><div class="htk">THE HALF IN NUMBERS · ' + esc(A.ab) + ' / ' + esc(H.ab) + '</div><div class="htnum">' + nb('TOTAL YARDS', SA.totalYards, SH.totalYards) + nb('3RD DOWNS', SA.thirdDownEff, SH.thirdDownEff) + '</div>' +
+           '<div class="htnum">' + nb('TURNOVERS', SA.turnovers, SH.turnovers) + nb('POSSESSION', SA.possessionTime, SH.possessionTime) + '</div></div>' +
+           '<div class="htp htwc"><div class="htk">ON PACE FOR</div><div class="htnum">' + pace(A.score * 2, A.ab + ' POINTS') + pace(H.score * 2, H.ab + ' POINTS') + (py ? pace(py[0], py[1]) : '') + '</div></div>' +
+           '<div class="htp htwc"><div class="htk">THE KEY</div>' + (K.length ? '<div class="htbig2 sm">' + esc(K[0][1]) + '</div><div class="htsub2">' + esc(K[0][2]) + (K[1] ? '. Also: ' + esc(K[1][1]) : '') + '</div>' : '<div class="htbig2 sm">An even half</div><div class="htsub2">No big gap between them in yards, 3rd downs or turnovers</div>') + '</div></div>';
+  }
+  return htBar(h, seg) + '<div class="htprog"><i style="-webkit-animation-duration:' + HT_SEGS[seg][1] + 's;animation-duration:' + HT_SEGS[seg][1] + 's"></i></div><div class="htbody">' + body + '</div>';
+}
+function htCur() {                                 // the matchup screen's game, if it's at halftime with a show ready
+  if (CONFIG.view !== 'matchup' || CONFIG.statsView || !CONFIG.halftimeShow) return null;
+  var pg = state.pages[state.pageIndex], g = pg && pg.game;
+  if (!g || (pg.lg !== 'nfl' && pg.lg !== 'ncaaf')) return null;
+  var d = ptDetail[g.eid];
+  if (!d || !d.ht || !(isHalftime(g) || CONFIG.halftimeShow === 'test')) return null;
+  return { pg: pg, g: g, h: d.ht };
+}
+function htTick() {
+  var c = htCur(), el = $('htv');
+  if (!c) { if (el && el.style.display !== 'none') { el.style.display = 'none'; el.innerHTML = ''; ht.key = ''; } return; }
+  var k = c.h.T.away.id + c.h.T.home.id;
+  if (!ht.seen[k]) ht.seen[k] = new Date().getTime();
+  var total = 0, i, t0 = c.h.endWall || ht.seen[k], el2 = Math.max(0, (new Date().getTime() - t0) / 1000);
+  for (i = 0; i < HT_SEGS.length; i++) total += HT_SEGS[i][1];
+  var loop = Math.floor(el2 / total), r = el2 % total, seg = 0;
+  for (i = 0; i < HT_SEGS.length; i++) { if (r < HT_SEGS[i][1]) { seg = i; break; } r -= HT_SEGS[i][1]; }
+  if (!el) { el = document.createElement('div'); el.id = 'htv'; document.body.appendChild(el); }
+  var key = k + '|' + seg + '|' + loop + '|' + c.h.drives.length + '|' + c.h.videos.length + '|' + c.h.T.away.score + '-' + c.h.T.home.score;
+  el.style.display = 'block';
+  if (key !== ht.key) { ht.key = key; try { el.innerHTML = htHTML(c.h, seg, loop); } catch (e) { el.style.display = 'none'; } }
+  var lf = htLeft(c.h), cb = el.querySelector('.htclk b'), cd = el.querySelector('.htcd');     // the countdown, every second
+  if (cb) cb.innerHTML = lf > 0 ? hkSecs(lf) : 'SOON';
+  if (cd) cd.innerHTML = lf > 0 ? 'SECOND HALF IN <b>' + hkSecs(lf) + '</b>' : 'SECOND HALF <b>COMING UP</b>';
 }
 /* =================== HOCKEY ON THE MATCHUP SCREEN ===================
    From ESPN's play-by-play (each play has where it happened on the rink, the strength, penalty minutes):
@@ -14326,6 +14645,7 @@ statsStart();
 rmInit();
 lightsListen();
 setInterval(function () { try { rmTick(); } catch (e) {} }, 2000);
+if (CONFIG.view === 'matchup' && !CONFIG.statsView) setInterval(function () { try { htTick(); } catch (e) {} }, 1000);
 setInterval(antiBurn, 10 * 60000);
 setInterval(staleCheck, 15000);
 if (CONFIG.tdTest) setTimeout(function () {                      // ?tdtest=CHI (or ncaaf:USC): show the touchdown run once
