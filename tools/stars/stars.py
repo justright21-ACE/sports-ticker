@@ -36,6 +36,8 @@ WIKIDATA = 'https://www.wikidata.org/w/api.php?format=json&'
 TSDB = 'https://www.thesportsdb.com/api/v1/json/123/'
 NOW = datetime.datetime.now(datetime.timezone.utc)
 PHOTO_DAYS = 60
+MARQUEE = 1.5                                            # both stars at least this: a marquee matchup
+PHOTO_RULES = 2                                          # bump to look for every photo again
 OK_LICENSE = re.compile(r'^(CC[ -]?BY([ -]SA)?[ -]?\d|CC0|Public domain|PD|CC BY|CC BY-SA)', re.I)
 log = lambda *a: print(*a, flush=True)
 
@@ -74,6 +76,9 @@ def clean_html(s):
 
 def split_name(n):
     w = n.split()
+    for i in range(1, len(w) - 1):                       # St. Brown, Van Ginkel, De Vito...
+        if w[i].rstrip('.').lower() in ('st', 'van', 'von', 'de', 'da', 'del', 'della', 'la', 'le', 'di', 'mac', 'ter'):
+            return ' '.join(w[:i]), ' '.join(w[i:])
     if len(w) > 2 and w[-1].rstrip('.') in ('Jr', 'Sr', 'II', 'III', 'IV', 'V'): return ' '.join(w[:-2]), ' '.join(w[-2:])
     return (' '.join(w[:-1]), w[-1]) if len(w) > 1 else ('', n)
 
@@ -244,8 +249,13 @@ def stat_rows(a, b):
 def kind_of(a, b):
     ga, gb = group_of(a['pos']), group_of(b['pos'])
     nm = {'QB': 'QB', 'RB': 'RUNNING BACK', 'REC': 'RECEIVER', 'DEF': 'DEFENSE'}
-    if ga == gb: return {'QB': 'QB VS QB', 'RB': 'RUNNING BACK VS RUNNING BACK', 'REC': 'RECEIVER VS RECEIVER', 'DEF': 'DEFENSE VS DEFENSE'}[ga]
-    return 'STAR VS STAR'
+    def lab(p, g):
+        if g == 'DEF':
+            if 'sacks' in p['ranks'] or p['pos'] in ('DE', 'DT', 'EDGE', 'OLB'): return 'PASS RUSHER'
+            if p['pos'] in ('CB', 'S', 'FS', 'SS', 'DB'): return 'DEFENSIVE BACK'
+            return 'LINEBACKER' if 'LB' in p['pos'] else 'DEFENDER'
+        return nm[g]
+    return lab(a, ga) + ' VS ' + lab(b, gb)
 
 
 def note_for(a, b):
@@ -300,12 +310,32 @@ def ufc_fighter(aid):
             rec = {'summary': items[0].get('summary') or ''}
             for s in items[0].get('stats') or []: rec[s.get('name')] = s.get('displayValue')
     first, last = a.get('firstName') or split_name(a.get('displayName', ''))[0], a.get('lastName') or split_name(a.get('displayName', ''))[1]
+    u = ufc_com(a.get('displayName') or '')
+    if u.get('byKO') and not rec.get('tkos'): rec['tkos'] = u['byKO']
+    if u.get('bySUB') and not rec.get('submissions'): rec['submissions'] = u['bySUB']
     return {'id': str(aid), 'name': a.get('displayName'), 'first': first, 'last': last, 'nick': a.get('nickname') or '',
+            'slpm': u.get('slpm', ''), 'strdef': u.get('strdef', ''), 'tdavg': u.get('tdavg', ''), 'tddef': u.get('tddef', ''), 'aft': u.get('aft', ''),
             'country': a.get('citizenship') or '', 'height': a.get('displayHeight') or '', 'reach': a.get('displayReach') or '',
             'age': a.get('age'), 'stance': ((a.get('stance') or {}).get('text') or ''), 'wclass': ((a.get('weightClass') or {}).get('text') or ''),
             'record': rec.get('summary', ''), 'ko': rec.get('tkos', ''), 'sub': rec.get('submissions', ''), 'titleWins': rec.get('titleWins', ''),
             'photo': {'kind': 'stand', 'left': 'https://a.espncdn.com/i/headshots/mma/players/stance/left/%s.png' % aid,
-                      'right': 'https://a.espncdn.com/i/headshots/mma/players/stance/right/%s.png' % aid, 'credit': ''}}
+                      'right': 'https://a.espncdn.com/i/headshots/mma/players/stance/right/%s.png' % aid, 'ufc': u.get('img', ''), 'credit': ''}}
+
+
+def ufc_com(name):
+    """UFC.com's fighter page: striking / grappling numbers, wins by method, the fight-week full-body photo"""
+    slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+    try:
+        t = urllib.request.urlopen(urllib.request.Request('https://www.ufc.com/athlete/' + slug, headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36'}), timeout=30).read().decode('utf-8', 'replace')
+    except Exception:
+        return {}
+    st = {html.unescape(b).strip(): a.strip() for a, b in re.findall(r'class="c-stat-compare__number">\s*([^<]*?)\s*(?:<[^>]*>[^<]*</[^>]*>)?\s*</div>\s*<div class="c-stat-compare__label">\s*([^<]*)<', t)}
+    by = {html.unescape(a).strip(): b.strip() for a, b in re.findall(r'class="c-stat-3bar__label">\s*([^<]*)</[^>]+>\s*<[^>]*class="c-stat-3bar__value">\s*([^<]*)<', t)}
+    img = (re.findall(r'https://[^"\' ]+athlete_bio_full_body[^"\' ]+', t) or [''])[0]
+    return {'slpm': st.get('Sig. Str. Landed', ''), 'sapm': st.get('Sig. Str. Absorbed', ''), 'tdavg': st.get('Takedown avg', ''),
+            'strdef': (st.get('Sig. Str. Defense') + '%') if st.get('Sig. Str. Defense') else '', 'tddef': (st.get('Takedown Defense') + '%') if st.get('Takedown Defense') else '',
+            'kdavg': st.get('Knockdown Avg', ''), 'aft': st.get('Average fight time', ''),
+            'byKO': by.get('KO/TKO', '').split(' ')[0], 'bySUB': by.get('SUB', '').split(' ')[0], 'byDEC': by.get('DEC', '').split(' ')[0], 'img': img.replace('&amp;', '&')}
 
 
 def fight_entry(promo, event, date, A, B, wclass, rounds, billing, eid):
@@ -321,7 +351,11 @@ def fight_entry(promo, event, date, A, B, wclass, rounds, billing, eid):
     add('RECORD', A.get('record'), B.get('record'))
     if promo != 'WWE':
         add('KO / TKO WINS', A.get('ko'), B.get('ko'), 'high')
-        if promo == 'UFC': add('SUBMISSION WINS', A.get('sub'), B.get('sub'), 'high')
+        if promo == 'UFC':
+            add('SUBMISSION WINS', A.get('sub'), B.get('sub'), 'high')
+            add('STRIKES LANDED / MIN', A.get('slpm'), B.get('slpm'), 'high')
+            add('STRIKING DEFENSE', A.get('strdef'), B.get('strdef'), 'high')
+            add('TAKEDOWNS / 15 MIN', A.get('tdavg'), B.get('tdavg'), 'high')
     add('HEIGHT', A.get('height'), B.get('height'))
     if h(A.get('height')) and h(B.get('height')) and h(A.get('height')) != h(B.get('height')): rows[-1]['win'] = 'a' if h(A['height']) > h(B['height']) else 'b'
     add('WEIGHT' if promo == 'WWE' else 'REACH', A.get('weight' if promo == 'WWE' else 'reach'), B.get('weight' if promo == 'WWE' else 'reach'), 'high')
@@ -466,6 +500,8 @@ def models():
         _models.update(torch=torch, clip=m.eval(), pre=pre, tok=open_clip.get_tokenizer('ViT-B-32'), yolo=YOLO('yolo11n-seg.pt'))
         from rembg import new_session
         _models['rembg'] = new_session('u2net_human_seg')
+        from rapidocr_onnxruntime import RapidOCR
+        _models['ocr'] = RapidOCR()
     return _models
 
 
@@ -521,27 +557,39 @@ def commons_files(name, hint):
             dt = (em.get('DateTimeOriginal') or {}).get('value') or ii.get('timestamp') or ''
             yr = int((re.findall(r'(19\d\d|20\d\d)', dt) or ['0'])[0])
             info.append({'file': p.get('title'), 'thumb': ii.get('thumburl') or ii.get('url'), 'w': ii.get('width'), 'h': ii.get('height'), 'year': yr,
-                         'license': lic, 'artist': clean_html((em.get('Artist') or {}).get('value'))[:80], 'page': ii.get('descriptionurl')})
+                         'license': lic, 'artist': clean_html((em.get('Artist') or {}).get('value'))[:80], 'page': ii.get('descriptionurl'),
+                         'text': (p.get('title') or '') + ' ' + clean_html((em.get('ImageDescription') or {}).get('value'))[:600] + ' ' + clean_html((em.get('ObjectName') or {}).get('value')) + ' ' + ((em.get('Categories') or {}).get('value') or '')})
     return info
 
 
-def best_photo(name, kind, team=''):
+def best_photo(name, kind, team='', nick='', jersey=''):
+    """The best freely licensed photo of this person standing, in uniform / ring gear. Rules:
+       - it must be him: his last name in the file's name, description or categories, and (football) no other
+         jersey number readable on the main person; his own number earns a bonus
+       - football: his current team named on the file, unless it's from this season or last and shows his number
+       - standing: the main person at least 1.5x as tall as wide, filling most of the frame's height, nobody else
+         about as big (interviews, group shots and close-ups fail)
+       - the image model must call it a uniform / ring-gear photo, not an interview, a suit or street clothes"""
     import numpy as np
     from PIL import Image
     M = models()
     hint = {'NFL': 'American football', 'BOX': 'boxer', 'WWE': 'professional wrestler'}[kind]
     files = commons_files(name, hint)
+    last = split_name(name)[1].lower().rstrip('.')
+    last_key = re.sub(r'\s+(jr|sr|ii|iii|iv)\.?$', '', last)
+    files = [f for f in files if last_key in f['text'].lower()]
     files.sort(key=lambda f: (-f['year'], -(f['h'] / float(f['w'] or 1))))
-    files = [f for f in files if f['year'] >= NOW.year - (5 if kind == 'NFL' else 8)][:28]
+    files = [f for f in files if f['year'] >= NOW.year - (4 if kind == 'NFL' else 8)][:30]
     log('     %s: %d candidate photos' % (name, len(files)))
     if not files: return None
     pos, neg = PROMPTS[kind]
-    if team and kind == 'NFL': pos = pos + ['an American football player in a %s uniform' % team]
     torch = M['torch']
     with torch.no_grad():
         tf = M['clip'].encode_text(M['tok'](pos + neg)); tf /= tf.norm(dim=-1, keepdim=True)
     best = None
     for f in files:
+        team_ok = kind != 'NFL' or (nick and nick.lower() in f['text'].lower()) or (team and team.lower() in f['text'].lower())
+        if kind == 'NFL' and not team_ok and f['year'] < NOW.year - 1: continue
         b = fetch(f['thumb'], raw=True, timeout=60)
         if not b: continue
         try: im = Image.open(io.BytesIO(b)).convert('RGB')
@@ -550,8 +598,7 @@ def best_photo(name, kind, team=''):
             imf = M['clip'].encode_image(M['pre'](im).unsqueeze(0)); imf /= imf.norm(dim=-1, keepdim=True)
             pr = (100 * imf @ tf.T).softmax(dim=-1)[0].tolist()
         clip = sum(pr[:len(pos)])
-        if clip < 0.45: continue
-        # the main person: the biggest, most central person the segmenter finds
+        if clip < 0.6: continue
         r = M['yolo'](np.array(im), classes=[0], verbose=False)[0]
         if r.masks is None or not len(r.boxes): continue
         W, H = im.size
@@ -563,17 +610,26 @@ def best_photo(name, kind, team=''):
             cand.append((area * (1 - cx), i, bx))
         cand.sort(reverse=True)
         sc, idx, (x0, y0, x1, y1) = cand[0]
-        if (y1 - y0) / H < 0.45: continue                   # a small figure in a crowd
         tall = (y1 - y0) / max(1.0, (x1 - x0))
-        others = sum(1 for c in cand[1:] if c[0] > 0.25 * sc)   # other people about as big: a group / interview
-        s = clip + 0.25 * min(1.0, tall / 2.2) + 0.04 * (f['year'] - NOW.year + 5) - 0.25 * others
+        if (y1 - y0) / H < 0.6 or tall < 1.5: continue            # not standing / not the main subject
+        if any(c[0] > 0.3 * sc for c in cand[1:]): continue           # someone else about as big
+        num_bonus = 0
+        if kind == 'NFL' and jersey:
+            try:
+                ocr, _ = M['ocr'](np.array(im.crop((int(x0), int(y0), int(x1), int(y1)))))
+            except Exception:
+                ocr = None
+            nums = {re.sub(r'\D', '', t[1]) for t in (ocr or []) if re.fullmatch(r'\s*\d{1,2}\s*', t[1] or '') and (t[2] or 0) > 0.6}
+            if nums and str(int(jersey)) not in nums: continue        # another player's number
+            if str(int(jersey)) in nums: num_bonus = 0.4
+            if not team_ok and not num_bonus: continue               # not his team on file, and his number not seen
+        s = clip + 0.25 * min(1.0, tall / 2.4) + 0.05 * (f['year'] - NOW.year + 4) + num_bonus
         if not best or s > best[0]: best = (s, f, im, r.masks.xy[idx], (x0, y0, x1, y1), tall, clip)
     if not best: return None
     s, f, im, mask, box, tall, clip = best
     from rembg import remove
-    from PIL import ImageFilter
+    from PIL import ImageFilter, ImageDraw
     W, H = im.size
-    from PIL import ImageDraw
     m = Image.new('L', (W, H), 0)
     if len(mask) > 2: ImageDraw.Draw(m).polygon([tuple(map(float, pt)) for pt in mask], fill=255)
     m = m.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(4))
@@ -592,16 +648,17 @@ def best_photo(name, kind, team=''):
             'page': f['page'], 'file': f['file'], 'score': round(s, 2), 'year': f['year']}
 
 
-def photo_for(key, name, kind, cache, team='', fallback=None):
+def photo_for(key, name, kind, cache, team='', fallback=None, nick='', jersey=''):
     c = cache.get(key)
+    if c and c.get('v') != PHOTO_RULES: c = None                 # the photo rules changed: look again
     if c and (NOW - datetime.datetime.fromisoformat(c['at'])).days < PHOTO_DAYS and (not c.get('photo') or os.path.exists(os.path.join(ROOT, c['photo']['src']))):
         return c.get('photo') or fallback
     p = None
     if not os.environ.get('STARS_NO_PHOTOS'):
-        try: p = best_photo(name, kind, team)
+        try: p = best_photo(name, kind, team, nick, jersey)
         except Exception: traceback.print_exc()
-    if c and c.get('photo') and not p: p = c['photo']            # keep the old one when nothing better turns up
-    cache[key] = {'at': NOW.isoformat(), 'name': name, 'photo': p}
+    if c and c.get('photo') and not p: p = c['photo']            # keep the old one when nothing better turns up (same rules)
+    cache[key] = {'at': NOW.isoformat(), 'name': name, 'photo': p, 'v': PHOTO_RULES}
     return p or fallback
 
 
@@ -624,9 +681,9 @@ def main():
             if not A or not B: continue
             for p in (A, B):
                 p['first'], p['last'] = split_name(p['name'])
-                p['photo'] = photo_for('nfl:' + p['id'], p['name'], 'NFL', cache, p['teamName'], {'src': p['head'], 'kind': 'head', 'credit': ''})
+                p['photo'] = photo_for('nfl:' + p['id'], p['name'], 'NFL', cache, p['teamName'], {'src': p['head'], 'kind': 'head', 'credit': ''}, p['teamNick'], p['jersey'])
                 for k in ('career', 'last5'): p.pop(k, None)
-            marquee = min(A['score'], B['score']) >= 1.05
+            marquee = min(A['score'], B['score']) >= MARQUEE
             out['nfl'][g['id']] = {'date': g['date'], 'name': g['name'], 'marquee': marquee,
                                    'matchups': [{'kind': kind_of(A, B), 'a': A, 'b': B, 'rows': stat_rows(A, B), 'note': note_for(A, B)}]}
             log('   => %s (%.2f) vs %s (%.2f)%s' % (A['name'], A['score'], B['name'], B['score'], '  MARQUEE' if marquee else ''))
