@@ -1,0 +1,21 @@
+== https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/powerindex?limit=300&_=1
+HTTP/2 200 
+content-type: application/json;charset=utf-8
+access-control-allow-origin: *
+cache-control: max-age=900, stale-while-revalidate=7200
+== https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams?limit=1000&_=1
+HTTP/2 200 
+content-type: application/json
+cache-control: max-age=7
+== https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings
+HTTP/2 200 
+content-type: application/json;charset=UTF-8
+access-control-allow-origin: *
+access-control-allow-methods: GET,PUT,POST,DELETE,OPTIONS,HEAD
+access-control-expose-headers: content-length,location
+cache-control: max-age=1
+== https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/powerindex?limit=50
+HTTP/2 200 
+content-type: application/json;charset=utf-8
+access-control-allow-origin: *
+cache-control: max-age=791, stale-while-revalidate=7200
