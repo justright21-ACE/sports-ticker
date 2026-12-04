@@ -1,0 +1,233 @@
+{
+ "israel-adesanya": {
+  "status": 200,
+  "len": 142634,
+  "acao": null,
+  "imgs": [
+   "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-12/ADESANYA_ISRAEL_L_12-05.png?itok=8dUT83Mz"
+  ],
+  "stats": [],
+  "stats2": [
+   [
+    "4.03",
+    "Sig. Str. Landed"
+   ],
+   [
+    "3.22",
+    "Sig. Str. Absorbed"
+   ],
+   [
+    "0.05",
+    "Takedown avg"
+   ],
+   [
+    "0.14",
+    "Submission avg"
+   ],
+   [
+    "56",
+    "Sig. Str. Defense"
+   ],
+   [
+    "76",
+    "Takedown Defense"
+   ],
+   [
+    "0.60",
+    "Knockdown Avg"
+   ],
+   [
+    "17:09",
+    "Average fight time"
+   ]
+  ],
+  "stats3": [
+   [
+    "Standing",
+    "1212 (92%)"
+   ],
+   [
+    "Clinch",
+    "64 (5%)"
+   ],
+   [
+    "Ground",
+    "37 (3%)"
+   ],
+   [
+    "KO/TKO",
+    "16 (67%)"
+   ],
+   [
+    "DEC",
+    "8 (33%)"
+   ],
+   [
+    "SUB",
+    "0 (0%)"
+   ]
+  ],
+  "bio": [
+   [
+    "Status",
+    "Active"
+   ],
+   [
+    "Place of Birth",
+    "Lagos, Lagos, Nigeria"
+   ],
+   [
+    "Trains at",
+    "Unity MMA"
+   ],
+   [
+    "Fighting style",
+    "Freestyle"
+   ],
+   [
+    "Age",
+    ""
+   ],
+   [
+    "Height",
+    "76.00"
+   ],
+   [
+    "Weight",
+    "185 lbs"
+   ],
+   [
+    "Octagon Debut",
+    "Feb. 11, 2018"
+   ],
+   [
+    "Reach",
+    "80.00"
+   ],
+   [
+    "Leg reach",
+    "44.50"
+   ]
+  ],
+  "record": [
+   "24-6-0 (W-L-D)"
+  ],
+  "snip": "\"26\" fill=\"none\" cx=\"50\" cy=\"50\" r=\"50\" /> <circle class=\"e-chart-circle__circle\" stroke=\"#d20a0a\" stroke-width=\"26\" fill=\"none\" cx=\"50\" cy=\"50\" r=\"50\" stroke-dasharray=\"314.2, 314.2\" stroke-dashoffset=\"314.2\" transform='rotate(-90 50 50)'/> <text class=\"e-chart-circle__percent\" x=\"50\" y=\"60\" text-anchor=\"middle\" font-size=\"30\">0%</text> </svg> </div> </div> <div class=\"c-overlap__inner\"> <div class=\"c-overlap--stats__title\"> <h2 class=\"e-t3\">Takedown Accuracy</h2> </div> <div class=\"c-overlap__stats-wrap\"> <dl class=\"c-overlap__stats\"> <dt class=\"c-overlap__stats-text\">Takedowns Landed</dt> <dd class=\"c-overlap__stats-value\"></dd> </dl> <dl class=\"c-overlap__stats\"> <dt class=\"c-overlap__stats-text\">Takedowns Attempted</dt> <dd class=\"c-overlap__stats-value\">11</dd> </dl> </div> </div> </div> </div> </div> <div class=\"stats-records stats-records--two-column\"> <div class=\"stats-records--compare stats-records-inner\"> <div class=\"c-stat-compare c-stat-compare--no-bar\"> <div class=\"c-stat-compare__group c-stat-compare__group-1 \"> <div class=\"c-stat-compare__number\">4.03 </div> <div class=\"c-stat-compare__label\">Sig. Str. Landed</div> <div class=\"c-stat-compare__label-suffix\">Per Min</div> </div> <div class=\"c-stat-compare__group c-stat-compare__group-2 \"> <div class=\"c-stat-compare__number\">3.22 </div> <div class=\"c-stat-compare__label\">Sig. Str. Absorbed</div> <div class=\"c-stat-compare__label-suffix\">Per Min</div> </div> </div> <div class=\"c-stat-compare c-stat-compare--no-bar\"> <div class=\"c-stat-compare__group c-stat-compare__group-1 \"> <div class=\"c-stat-compare__number\">0.05 "
+ },
+ "roman-kopylov": {
+  "status": 200,
+  "len": 141628,
+  "acao": null,
+  "imgs": [
+   "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-05/KOPYLOV_ROMAN_L_05-09.png?itok=Lc4htX8o"
+  ],
+  "stats": [],
+  "stats2": [
+   [
+    "4.57",
+    "Sig. Str. Landed"
+   ],
+   [
+    "5.02",
+    "Sig. Str. Absorbed"
+   ],
+   [
+    "1.10",
+    "Takedown avg"
+   ],
+   [
+    "0.00",
+    "Submission avg"
+   ],
+   [
+    "54",
+    "Sig. Str. Defense"
+   ],
+   [
+    "89",
+    "Takedown Defense"
+   ],
+   [
+    "1.00",
+    "Knockdown Avg"
+   ],
+   [
+    "11:34",
+    "Average fight time"
+   ]
+  ],
+  "stats3": [
+   [
+    "Standing",
+    "626 (91%)"
+   ],
+   [
+    "Clinch",
+    "26 (4%)"
+   ],
+   [
+    "Ground",
+    "35 (5%)"
+   ],
+   [
+    "KO/TKO",
+    "13 (81%)"
+   ],
+   [
+    "DEC",
+    "3 (19%)"
+   ],
+   [
+    "SUB",
+    "0 (0%)"
+   ]
+  ],
+  "bio": [
+   [
+    "Status",
+    "Active"
+   ],
+   [
+    "Place of Birth",
+    "Shchebzavod, Kemerovo, Russia"
+   ],
+   [
+    "Trains at",
+    "Raty Team"
+   ],
+   [
+    "Age",
+    ""
+   ],
+   [
+    "Height",
+    "72.00"
+   ],
+   [
+    "Weight",
+    "185 lbs"
+   ],
+   [
+    "Octagon Debut",
+    "Nov. 9, 2019"
+   ],
+   [
+    "Reach",
+    "75.00"
+   ],
+   [
+    "Leg reach",
+    "41.00"
+   ]
+  ],
+  "record": [
+   "16-5-0 (W-L-D)"
+  ],
+  "snip": "\"26\" fill=\"none\" cx=\"50\" cy=\"50\" r=\"50\" /> <circle class=\"e-chart-circle__circle\" stroke=\"#d20a0a\" stroke-width=\"26\" fill=\"none\" cx=\"50\" cy=\"50\" r=\"50\" stroke-dasharray=\"314.2, 314.2\" stroke-dashoffset=\"314.2\" transform='rotate(-90 50 50)'/> <text class=\"e-chart-circle__percent\" x=\"50\" y=\"60\" text-anchor=\"middle\" font-size=\"30\">0%</text> </svg> </div> </div> <div class=\"c-overlap__inner\"> <div class=\"c-overlap--stats__title\"> <h2 class=\"e-t3\">Takedown Accuracy</h2> </div> <div class=\"c-overlap__stats-wrap\"> <dl class=\"c-overlap__stats\"> <dt class=\"c-overlap__stats-text\">Takedowns Landed</dt> <dd class=\"c-overlap__stats-value\"></dd> </dl> <dl class=\"c-overlap__stats\"> <dt class=\"c-overlap__stats-text\">Takedowns Attempted</dt> <dd class=\"c-overlap__stats-value\">22</dd> </dl> </div> </div> </div> </div> </div> <div class=\"stats-records stats-records--two-column\"> <div class=\"stats-records--compare stats-records-inner\"> <div class=\"c-stat-compare c-stat-compare--no-bar\"> <div class=\"c-stat-compare__group c-stat-compare__group-1 \"> <div class=\"c-stat-compare__number\">4.57 </div> <div class=\"c-stat-compare__label\">Sig. Str. Landed</div> <div class=\"c-stat-compare__label-suffix\">Per Min</div> </div> <div class=\"c-stat-compare__group c-stat-compare__group-2 \"> <div class=\"c-stat-compare__number\">5.02 </div> <div class=\"c-stat-compare__label\">Sig. Str. Absorbed</div> <div class=\"c-stat-compare__label-suffix\">Per Min</div> </div> </div> <div class=\"c-stat-compare c-stat-compare--no-bar\"> <div class=\"c-stat-compare__group c-stat-compare__group-1 \"> <div class=\"c-stat-compare__number\">1.10 "
+ },
+ "nhl": {
+  "status": 200,
+  "len": 76587,
+  "acao": null
+ }
+}
