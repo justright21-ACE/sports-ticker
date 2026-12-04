@@ -4101,6 +4101,17 @@ function loadBoxing(cb) {
   }
   step();
 }
+/* where to watch a fight TheSportsDB lists: boxing names its service in the event's write-up ("live on DAZN"), if at all;
+   WWE in the US: premium live events on ESPN (the ESPN app), Saturday Night's Main Event on Peacock */
+var FIGHT_TV = [[/\bDAZN\b/i, 'DAZN'], [/prime video|amazon prime/i, 'Prime Video'], [/\bnetflix\b/i, 'Netflix'], [/paramount\s*\+|paramount plus/i, 'Paramount+'],
+                [/\bESPN\s*\+|espn plus/i, 'ESPN+'], [/\bpeacock\b/i, 'Peacock'], [/\bHBO\b/i, 'HBO Max'], [/\bshowtime\b/i, 'Showtime'],
+                [/\bfox (sports|ppv)\b|\bpbc on fox\b/i, 'FOX'], [/\bESPN\b(?!\s*\+)/i, 'ESPN'], [/\bTNT\b/i, 'TNT'], [/\bpay.?per.?view\b|\bPPV\b/i, 'Pay-per-view']];
+function fightTv(ev) {
+  var t = [ev.strDescriptionEN, ev.strEvent, ev.strLeague, ev.strTVStation].join(' '), out = [];
+  for (var i = 0; i < FIGHT_TV.length && out.length < 2; i++) if (FIGHT_TV[i][0].test(t) && out.indexOf(FIGHT_TV[i][1]) < 0) out.push(FIGHT_TV[i][1]);
+  return out.join(' / ');
+}
+function wweTv(show) { return /saturday night/i.test(show) ? 'Peacock' : (/\bnxt\b/i.test(show) ? '' : 'ESPN'); }
 function fromBoxing(ev, idx) {
   var title = String(ev.strEvent || '').replace(/^\s*boxing\s*[:\-]\s*/i, '');
   var m = title.split(/\s+vs\.?\s+/i);
@@ -4117,7 +4128,7 @@ function fromBoxing(ev, idx) {
   var fin = !!res || /finish|final|^ft$|ended|complete/i.test(ev.strStatus || '');
   var day = ymd(d) === ymd(new Date()) ? 'Tonight' : DAYS[d.getDay()].charAt(0) + DAYS[d.getDay()].substr(1).toLowerCase();
   return {
-    id: 'box' + ev.idEvent, ufc: true, box: true, promo: 'BOXING', teams: { away: fighter(m[0]), home: fighter(m[1]) },
+    id: 'box' + ev.idEvent, ufc: true, box: true, promo: 'BOXING', teams: { away: fighter(m[0]), home: fighter(m[1]) }, tv: fightTv(ev),
     date: d.toISOString(), live: false, status: fin ? 'Final' : 'Scheduled',
     detail: fin ? (res ? (res.length > 30 ? res.substr(0, 29) + '…' : res) : 'FINAL') : '',
     wclass: ev.strVenue || '', order: idx + 1, mainEvent: true, winner: '', scores: null,
@@ -4146,7 +4157,7 @@ function fromWrestling(ev, idx) {
   var day = ymd(d) === ymd(new Date()) ? 'Tonight' : DAYS[d.getDay()].charAt(0) + DAYS[d.getDay()].substr(1).toLowerCase();
   var place = ev.strVenue || ev.strCity || '';
   return {
-    id: 'wwe' + ev.idEvent, ufc: true, box: true, wwe: true, promo: 'WWE', show: show,
+    id: 'wwe' + ev.idEvent, ufc: true, box: true, wwe: true, promo: 'WWE', show: show, tv: wweTv(show),
     teams: { away: { abbreviation: 'WWE', name: show, short: show, rank: 0 }, home: { abbreviation: '', name: place, short: place, rank: 0 } },
     date: d.toISOString(), live: false, status: fin ? 'Final' : 'Scheduled', detail: fin ? 'ENDED' : '',
     wclass: 'PREMIUM LIVE EVENT', order: idx + 1, mainEvent: true, winner: '', scores: null,
@@ -7604,7 +7615,7 @@ function smHTML(c) {
   if (!fight && ca === cb) cb = smCol(B.alt, '#26304f');
   var ev, sub;
   if (fight) {
-    ev = '<b>' + esc(String(m.event || m.promo).toUpperCase()) + '</b> · ' + esc(m.billing || 'MAIN EVENT') + (m.wclass ? ' · ' + esc(String(m.wclass).toUpperCase()) : '') + (m.rounds ? ' · ' + esc(m.rounds) + ' ROUNDS' : '');
+    ev = '<b>' + esc(String(m.event || m.promo).toUpperCase()) + '</b> · ' + esc(m.billing || 'MAIN EVENT') + (m.wclass ? ' · ' + esc(String(m.wclass).toUpperCase()) : '') + (m.rounds ? ' · ' + esc(m.rounds) + ' ROUNDS' : '') + (m.tv ? ' · <i>' + esc(m.tv) + '</i>' : '');
     sub = 'TALE OF THE TAPE';
   } else {
     var gg = c.g, tv = gg && gg.tv ? ' · <i>' + esc(gg.tv) + '</i>' : '', d = new Date(c.t);
