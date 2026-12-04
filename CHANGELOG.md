@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 4 2026: ESPN's playoff chances moved
+- ESPN moved its Football Power Index numbers (playoff chances, FPI) to a new spot in its feed, so the CFP Chances screen, the NFL power rankings and the bracket's Group of Six pick had gone empty. All three read the new spot now, so Boise State takes the 12th seed and USC is bumped.
+
 ## Dec 3 2026: CFP bracket, the Group of Six bid when none is ranked
 - 2026 rules: the four Power Four champions and the best Group of Six team get automatic bids, seeded straight by ranking. When no Group of Six team is in the Top 25 (Boise State after its second loss), the bracket now still gives that bid to the Group of Six team with the best playoff chance (ESPN FPI), as the last seed, marked NR, bumping the 12th-ranked team (USC this week).
 - Dec 4: STAR MATCHUP turned on (`?stars=0` turns it off on a screen). The matchup screen's STAR MATCHUP is fed by a daily job (tools/stars/stars.py) that picks each game's stars and finds freely licensed standing photos.
