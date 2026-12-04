@@ -36,8 +36,9 @@ WIKIDATA = 'https://www.wikidata.org/w/api.php?format=json&'
 TSDB = 'https://www.thesportsdb.com/api/v1/json/123/'
 NOW = datetime.datetime.now(datetime.timezone.utc)
 PHOTO_DAYS = 60
+NOT_GAME = re.compile(r'interview|press conference|presser|podium|media day|red carpet|award|gala|charity|softball|golf|celebrity|ceremony|signing|speaks|speaking|visit|meets|tour\b|parade|announcement', re.I)
 MARQUEE = 1.5                                            # both stars at least this: a marquee matchup
-PHOTO_RULES = 3                                          # bump to look for every photo again
+PHOTO_RULES = 4                                          # bump to look for every photo again
 OK_LICENSE = re.compile(r'^(CC[ -]?BY([ -]SA)?[ -]?\d|CC0|Public domain|PD|CC BY|CC BY-SA)', re.I)
 log = lambda *a: print(*a, flush=True)
 
@@ -165,8 +166,8 @@ def athlete(aid):
 
 
 def num(v):
-    try: return float(str(v).replace(',', ''))
-    except Exception: return 0.0
+    m = re.search(r'-?\d+(?:\.\d+)?', str(v or '').replace(',', ''))
+    return float(m.group(0)) if m else 0.0
 
 
 def known_score(p, career):
@@ -351,14 +352,14 @@ def fight_entry(promo, event, date, A, B, wclass, rounds, billing, eid):
     add('RECORD', A.get('record'), B.get('record'))
     if promo != 'WWE':
         add('KO / TKO WINS', A.get('ko'), B.get('ko'), 'high')
-        if promo == 'UFC':
-            add('SUBMISSION WINS', A.get('sub'), B.get('sub'), 'high')
-            add('STRIKES LANDED / MIN', A.get('slpm'), B.get('slpm'), 'high')
-            add('STRIKING DEFENSE', A.get('strdef'), B.get('strdef'), 'high')
-            add('TAKEDOWNS / 15 MIN', A.get('tdavg'), B.get('tdavg'), 'high')
+        if promo == 'UFC': add('SUBMISSION WINS', A.get('sub'), B.get('sub'), 'high')
     add('HEIGHT', A.get('height'), B.get('height'))
     if h(A.get('height')) and h(B.get('height')) and h(A.get('height')) != h(B.get('height')): rows[-1]['win'] = 'a' if h(A['height']) > h(B['height']) else 'b'
     add('WEIGHT' if promo == 'WWE' else 'REACH', A.get('weight' if promo == 'WWE' else 'reach'), B.get('weight' if promo == 'WWE' else 'reach'), 'high')
+    if promo == 'UFC':
+        add('STRIKES LANDED / MIN', A.get('slpm'), B.get('slpm'), 'high')
+        add('STRIKING DEFENSE', A.get('strdef'), B.get('strdef'), 'high')
+        add('TAKEDOWNS / 15 MIN', A.get('tdavg'), B.get('tdavg'), 'high')
     add('AGE', str(A.get('age') or ''), str(B.get('age') or ''))
     add('STANCE' if promo != 'WWE' else 'FROM', A.get('stance' if promo != 'WWE' else 'from'), B.get('stance' if promo != 'WWE' else 'from'))
     if promo == 'WWE': add('IN WWE SINCE', A.get('debut'), B.get('debut'))
@@ -578,7 +579,7 @@ def best_photo(name, kind, team='', nick='', jersey=''):
     files = commons_files(name, hint)
     last = split_name(name)[1].lower().rstrip('.')
     last_key = re.sub(r'\s+(jr|sr|ii|iii|iv)\.?$', '', last)
-    files = [f for f in files if last_key in f['text'].lower()]
+    files = [f for f in files if last_key in f['text'].lower() and not NOT_GAME.search(f['text'])]
     files.sort(key=lambda f: (-f['year'], -(f['h'] / float(f['w'] or 1))))
     files = [f for f in files if f['year'] >= NOW.year - (4 if kind == 'NFL' else 8)][:30]
     log('     %s: %d candidate photos' % (name, len(files)))
@@ -621,7 +622,9 @@ def best_photo(name, kind, team='', nick='', jersey=''):
                 ocr, _ = M['ocr'](np.array(im.crop((int(x0), int(y0), int(x1), int(y1)))))
             except Exception:
                 ocr = None
-            nums = {re.sub(r'\D', '', t[1]) for t in (ocr or []) if re.fullmatch(r'\s*\d{1,2}\s*', t[1] or '') and float(t[2] or 0) > 0.6}
+            ch = max(1.0, y1 - y0)                                    # jersey-sized digits only (not a sleeve, a sign or a scoreboard)
+            nums = {re.sub(r'\D', '', t[1]) for t in (ocr or []) if re.fullmatch(r'\s*\d{1,2}\s*', t[1] or '') and float(t[2] or 0) > 0.6
+                    and (max(q[1] for q in t[0]) - min(q[1] for q in t[0])) > 0.07 * ch}
             if nums and str(int(jersey)) not in nums: continue        # another player's number
             if str(int(jersey)) in nums: num_bonus = 0.4
             if not team_ok and not num_bonus: continue               # not his team on file, and his number not seen
