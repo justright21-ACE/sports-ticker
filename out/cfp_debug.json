@@ -1,15 +1,594 @@
 {
- "n": 0,
- "top": [],
- "confN": 0,
- "confAt": 0,
- "oddsN": 0,
- "oddsAt": 1796422635334,
- "boise": [],
- "g6": [],
- "field": null,
- "bumped": null,
- "hasNr": true,
- "ver": "",
- "errs": []
+ "polls": [
+  {
+   "name": "Playoff Committee Rankings",
+   "type": "cfp",
+   "date": "2026-12-01T08:00Z",
+   "n": 25,
+   "ranks": [
+    [
+     1,
+     "Georgia",
+     "61",
+     "11-1"
+    ],
+    [
+     2,
+     "Utah",
+     "254",
+     "12-0"
+    ],
+    [
+     3,
+     "Texas",
+     "251",
+     "10-2"
+    ],
+    [
+     4,
+     "Notre Dame",
+     "87",
+     "11-1"
+    ],
+    [
+     5,
+     "Tennessee",
+     "2633",
+     "10-2"
+    ],
+    [
+     6,
+     "Miami",
+     "2390",
+     "11-1"
+    ],
+    [
+     7,
+     "Wake Forest",
+     "154",
+     "11-1"
+    ],
+    [
+     8,
+     "BYU",
+     "252",
+     "10-2"
+    ],
+    [
+     9,
+     "Texas Tech",
+     "2641",
+     "11-1"
+    ],
+    [
+     10,
+     "Iowa",
+     "2294",
+     "10-2"
+    ],
+    [
+     11,
+     "Indiana",
+     "84",
+     "10-2"
+    ],
+    [
+     12,
+     "USC",
+     "30",
+     "9-3"
+    ],
+    [
+     13,
+     "Alabama",
+     "333",
+     "9-3"
+    ],
+    [
+     14,
+     "UCLA",
+     "26",
+     "10-2"
+    ],
+    [
+     15,
+     "Oklahoma",
+     "201",
+     "8-4"
+    ],
+    [
+     16,
+     "Arizona",
+     "12",
+     "9-3"
+    ],
+    [
+     17,
+     "Oregon",
+     "2483",
+     "8-4"
+    ],
+    [
+     18,
+     "Houston",
+     "248",
+     "9-3"
+    ],
+    [
+     19,
+     "Florida",
+     "57",
+     "8-4"
+    ],
+    [
+     20,
+     "Ohio State",
+     "194",
+     "8-4"
+    ],
+    [
+     21,
+     "Ole Miss",
+     "145",
+     "8-4"
+    ],
+    [
+     22,
+     "Washington",
+     "264",
+     "8-4"
+    ],
+    [
+     23,
+     "Auburn",
+     "2",
+     "8-4"
+    ],
+    [
+     24,
+     "Kentucky",
+     "96",
+     "8-4"
+    ],
+    [
+     25,
+     "Wisconsin",
+     "275",
+     "8-4"
+    ]
+   ],
+   "others": []
+  },
+  {
+   "name": "AP Top 25",
+   "type": "ap",
+   "date": "2026-11-29T08:00Z",
+   "n": 25,
+   "ranks": [
+    [
+     1,
+     "Georgia",
+     "61",
+     "11-1"
+    ],
+    [
+     2,
+     "Utah",
+     "254",
+     "12-0"
+    ],
+    [
+     3,
+     "Notre Dame",
+     "87",
+     "11-1"
+    ],
+    [
+     4,
+     "Miami",
+     "2390",
+     "11-1"
+    ],
+    [
+     5,
+     "Texas",
+     "251",
+     "10-2"
+    ],
+    [
+     6,
+     "Tennessee",
+     "2633",
+     "10-2"
+    ],
+    [
+     7,
+     "Wake Forest",
+     "154",
+     "11-1"
+    ],
+    [
+     8,
+     "Texas Tech",
+     "2641",
+     "11-1"
+    ],
+    [
+     9,
+     "BYU",
+     "252",
+     "10-2"
+    ],
+    [
+     10,
+     "Indiana",
+     "84",
+     "10-2"
+    ],
+    [
+     11,
+     "Iowa",
+     "2294",
+     "10-2"
+    ],
+    [
+     12,
+     "USC",
+     "30",
+     "9-3"
+    ],
+    [
+     13,
+     "Alabama",
+     "333",
+     "9-3"
+    ],
+    [
+     14,
+     "Arizona",
+     "12",
+     "9-3"
+    ],
+    [
+     15,
+     "UCLA",
+     "26",
+     "10-2"
+    ],
+    [
+     16,
+     "Houston",
+     "248",
+     "9-3"
+    ],
+    [
+     17,
+     "Oklahoma",
+     "201",
+     "8-4"
+    ],
+    [
+     18,
+     "Florida",
+     "57",
+     "8-4"
+    ],
+    [
+     19,
+     "Washington",
+     "264",
+     "8-4"
+    ],
+    [
+     20,
+     "Ohio State",
+     "194",
+     "8-4"
+    ],
+    [
+     21,
+     "Oregon",
+     "2483",
+     "8-4"
+    ],
+    [
+     22,
+     "Liberty",
+     "2335",
+     "11-1"
+    ],
+    [
+     23,
+     "Boise State",
+     "68",
+     "10-2"
+    ],
+    [
+     24,
+     "Ole Miss",
+     "145",
+     "8-4"
+    ],
+    [
+     25,
+     "Auburn",
+     "2",
+     "8-4"
+    ]
+   ],
+   "others": [
+    [
+     "Kentucky",
+     118.0
+    ],
+    [
+     "New Mexico",
+     107.0
+    ],
+    [
+     "UTSA",
+     48.0
+    ],
+    [
+     "Toledo",
+     27.0
+    ],
+    [
+     "North Dakota State",
+     14.0
+    ],
+    [
+     "Oklahoma State",
+     9.0
+    ],
+    [
+     "Louisville",
+     8.0
+    ],
+    [
+     "Wisconsin",
+     5.0
+    ],
+    [
+     "Jacksonville State",
+     3.0
+    ],
+    [
+     "Buffalo",
+     2.0
+    ],
+    [
+     "Missouri",
+     2.0
+    ]
+   ]
+  },
+  {
+   "name": "AFCA Coaches Poll",
+   "type": "usa",
+   "date": "2026-11-29T08:00Z",
+   "n": 25,
+   "ranks": [
+    [
+     1,
+     "Georgia",
+     "61",
+     "11-1"
+    ],
+    [
+     2,
+     "Utah",
+     "254",
+     "12-0"
+    ],
+    [
+     3,
+     "Notre Dame",
+     "87",
+     "11-1"
+    ],
+    [
+     4,
+     "Miami",
+     "2390",
+     "11-1"
+    ],
+    [
+     5,
+     "Texas",
+     "251",
+     "10-2"
+    ],
+    [
+     6,
+     "Tennessee",
+     "2633",
+     "10-2"
+    ],
+    [
+     7,
+     "Wake Forest",
+     "154",
+     "11-1"
+    ],
+    [
+     8,
+     "Texas Tech",
+     "2641",
+     "11-1"
+    ],
+    [
+     9,
+     "Indiana",
+     "84",
+     "10-2"
+    ],
+    [
+     10,
+     "BYU",
+     "252",
+     "10-2"
+    ],
+    [
+     11,
+     "Iowa",
+     "2294",
+     "10-2"
+    ],
+    [
+     12,
+     "USC",
+     "30",
+     "9-3"
+    ],
+    [
+     13,
+     "Alabama",
+     "333",
+     "9-3"
+    ],
+    [
+     14,
+     "UCLA",
+     "26",
+     "10-2"
+    ],
+    [
+     15,
+     "Arizona",
+     "12",
+     "9-3"
+    ],
+    [
+     16,
+     "Houston",
+     "248",
+     "9-3"
+    ],
+    [
+     17,
+     "Ole Miss",
+     "145",
+     "8-4"
+    ],
+    [
+     18,
+     "Oklahoma",
+     "201",
+     "8-4"
+    ],
+    [
+     19,
+     "Florida",
+     "57",
+     "8-4"
+    ],
+    [
+     20,
+     "Ohio State",
+     "194",
+     "8-4"
+    ],
+    [
+     21,
+     "Oregon",
+     "2483",
+     "8-4"
+    ],
+    [
+     22,
+     "Washington",
+     "264",
+     "8-4"
+    ],
+    [
+     23,
+     "Boise State",
+     "68",
+     "10-2"
+    ],
+    [
+     24,
+     "Kentucky",
+     "96",
+     "8-4"
+    ],
+    [
+     25,
+     "Auburn",
+     "2",
+     "8-4"
+    ]
+   ],
+   "others": [
+    [
+     "Liberty",
+     169.0
+    ],
+    [
+     "UTSA",
+     106.0
+    ],
+    [
+     "New Mexico",
+     83.0
+    ],
+    [
+     "Oklahoma State",
+     42.0
+    ],
+    [
+     "Louisville",
+     42.0
+    ],
+    [
+     "Clemson",
+     19.0
+    ],
+    [
+     "Toledo",
+     15.0
+    ],
+    [
+     "LSU",
+     15.0
+    ],
+    [
+     "Missouri",
+     14.0
+    ],
+    [
+     "Wisconsin",
+     11.0
+    ],
+    [
+     "North Dakota State",
+     10.0
+    ],
+    [
+     "Air Force",
+     8.0
+    ]
+   ]
+  }
+ ],
+ "conf_names": [
+  "FBS / American Conference",
+  "FBS / Atlantic Coast Conference",
+  "FBS / Big 12 Conference",
+  "FBS / Big Ten Conference",
+  "FBS / Conference USA",
+  "FBS / FBS Independents",
+  "FBS / Mid-American Conference",
+  "FBS / Mountain West Conference",
+  "FBS / Pac-12 Conference",
+  "FBS / Southeastern Conference",
+  "FBS / Sun Belt Conference / Sun Belt - East",
+  "FBS / Sun Belt Conference / Sun Belt - West"
+ ],
+ "boise_conf": [
+  "FBS / Pac-12 Conference"
+ ],
+ "pi_n": 138,
+ "boise_pi_stats": []
 }
