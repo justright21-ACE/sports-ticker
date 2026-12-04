@@ -2315,6 +2315,41 @@
 
   /* =========== THE HALFTIME SHOW (matchup screen) =========== */
   #htv * { -webkit-box-sizing: border-box; box-sizing: border-box; }
+  /* ---- STAR MATCHUP ---- */
+  #smv { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 44; display: none; overflow: hidden; background: #070b16; color: #fff; }
+  #smv * { box-sizing: border-box; }
+  #smv .smbgl, #smv .smbgr { position: absolute; top: 0; bottom: 0; width: 58%; }
+  #smv .smbgl { left: 0; -webkit-clip-path: polygon(0 0, 100% 0, 72% 100%, 0 100%); clip-path: polygon(0 0, 100% 0, 72% 100%, 0 100%); }
+  #smv .smbgr { right: 0; -webkit-clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%); clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%); }
+  #smv .smglow { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 50% 55%, rgba(7,11,22,0.96) 0%, rgba(7,11,22,0.9) 24%, rgba(7,11,22,0.15) 60%, rgba(7,11,22,0) 100%); }
+  #smv .smvs { position: absolute; left: 50%; top: 52%; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); font-size: 46vh; font-weight: 900; color: rgba(255,255,255,0.035); font-style: italic; }
+  #smv .smtop { position: absolute; left: 0; right: 0; top: 0; height: 9vh; display: flex; align-items: center; padding: 0 2.2vw; z-index: 5; background: linear-gradient(#070b16, rgba(7,11,22,0)); }
+  #smv .smpill { flex: none; white-space: nowrap; background: #f5b800; color: #0b1020; font-weight: 900; font-size: 2.4vh; letter-spacing: 0.3vw; padding: 0.8vh 1.1vw; border-radius: 0.5vh; margin-right: 1.4vw; }
+  #smv .smev { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 2.3vh; font-weight: 800; letter-spacing: 0.18vw; color: #d6dcec; }
+  #smv .smev b { color: #fff; } #smv .smev i { font-style: normal; color: #ffd76a; }
+  #smv .smclk { flex: none; margin-left: 1.4vw; text-align: right; white-space: nowrap; } #smv .smclk b { display: block; font-size: 4.2vh; font-weight: 900; line-height: 1; } #smv .smclk span { font-size: 1.5vh; letter-spacing: 0.25vw; color: #9aa6c4; font-weight: 800; }
+  #smv .smside { position: absolute; bottom: 0; width: 36vw; height: 100%; z-index: 2; } #smv .smside.l { left: 0; } #smv .smside.r { right: 0; }
+  #smv .smph { position: absolute; left: 50%; -webkit-transform: translateX(-50%); transform: translateX(-50%); display: block; max-width: 35vw; -webkit-filter: drop-shadow(0 1.5vh 3vh rgba(0,0,0,0.6)); filter: drop-shadow(0 1.5vh 3vh rgba(0,0,0,0.6)); }
+  #smv .smph.stand { height: 84vh; bottom: 0; }
+  #smv .smph.cut { height: 70vh; bottom: 15vh; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+  #smv .smph.head { width: 34vw; bottom: 15vh; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  #smv .smnm { position: absolute; bottom: 0; left: 0; right: 0; padding: 6vh 2.4vw 3vh; z-index: 3; background: linear-gradient(rgba(7,11,22,0), rgba(7,11,22,0.78) 45%); text-shadow: 0 0.3vh 1vh rgba(0,0,0,0.8); } #smv .r .smnm { text-align: right; }
+  #smv .smnm small { display: block; font-size: 2.6vh; font-weight: 700; color: #e8ecf5; }
+  #smv .smnm b { display: block; font-size: 8vh; line-height: 0.95; font-weight: 900; text-transform: uppercase; text-shadow: 0 0.5vh 2vh rgba(0,0,0,0.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #smv .smnm b.l { font-size: 6.4vh; } #smv .smnm b.xl { font-size: 5vh; }
+  #smv.sq .smnm b { font-size: 4.6vw; } #smv.sq .smnm b.l { font-size: 3.8vw; } #smv.sq .smnm b.xl { font-size: 3vw; } #smv.sq .smnm i { font-size: 1.25vw; } #smv.sq .smnm small { font-size: 1.7vw; } #smv.sq .smph { max-width: 33vw; }   /* squarer screens (5:4) */
+  #smv .smnm i { display: block; font-style: normal; font-size: 2vh; font-weight: 800; letter-spacing: 0.22vw; color: #ffd76a; margin-top: 0.6vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #smv .smmid { position: absolute; left: 50%; top: 12vh; -webkit-transform: translateX(-50%); transform: translateX(-50%); width: 33vw; z-index: 4; }
+  #smv .smh { text-align: center; font-size: 1.9vh; letter-spacing: 0.4vw; color: #9aa6c4; font-weight: 800; margin-bottom: 1.4vh; white-space: nowrap; }
+  #smv .smrow { display: flex; align-items: center; height: 8vh; border-top: 0.15vh solid rgba(255,255,255,0.08); opacity: 0; -webkit-animation: smIn 0.5s ease forwards; animation: smIn 0.5s ease forwards; }
+  #smv .smrow.sm2 { height: 6.4vh; } #smv .smrow.sm2 .smv { font-size: 3.6vh; }
+  #smv .smv { flex: 1; min-width: 0; font-size: 4.2vh; font-weight: 900; color: #c9d0e0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #smv .smv.b { text-align: right; } #smv .smv.win { color: #ffd76a; }
+  #smv .smv em { display: block; font-style: normal; font-size: 1.5vh; font-weight: 800; letter-spacing: 0.15vw; color: #8792b0; margin-top: -0.2vh; } #smv .smv.win em { color: #f5b800; }
+  #smv .smrow.mx .smv em { color: #9aa6c4; } #smv .smk { width: 11vw; text-align: center; font-size: 1.8vh; font-weight: 800; letter-spacing: 0.2vw; color: #9aa6c4; } #smv .smrow.mx .smk { width: 2vw; }
+  #smv .smnote { margin-top: 2vh; text-align: center; font-size: 2.3vh; font-weight: 700; color: #e8ecf5; line-height: 1.35; padding: 1.4vh 1.2vw; background: rgba(255,255,255,0.05); border-radius: 1vh; }
+  #smv .smcred { position: absolute; right: 1vw; bottom: 0.5vh; font-size: 1.1vh; color: rgba(255,255,255,0.4); z-index: 6; white-space: nowrap; overflow: hidden; max-width: 60vw; text-overflow: ellipsis; }
+  @-webkit-keyframes smIn { from { opacity: 0; -webkit-transform: translateY(1.5vh); } to { opacity: 1; -webkit-transform: none; } }
+  @keyframes smIn { from { opacity: 0; transform: translateY(1.5vh); } to { opacity: 1; transform: none; } }
   #htv { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 45; display: none; overflow: hidden; color: #fff; background: radial-gradient(ellipse at 50% 0%, #1a2747 0%, #0b1020 55%, #070b16 100%); }
   #htv .htop { position: absolute; left: 0; right: 0; top: 0; height: 11vh; display: flex; align-items: center; padding: 0 2.2vw; border-bottom: 0.35vh solid #f5b800; background: rgba(11,22,42,0.9); white-space: nowrap; }
   #htv .htpill { background: #f5b800; color: #0b1020; font-weight: 900; letter-spacing: 0.4vw; font-size: 2.5vh; padding: 0.6vh 1.2vw; border-radius: 0.6vh; }
@@ -2671,6 +2706,10 @@ var CONFIG = {
   kickoffAlertMin: 5,    // ...minutes before kickoff that the kickoff alert starts (?kickoffmin=)
   lightsFollow: true,    // the FanCave lights put on a show for a game: the screens put that game up (?lightsfollow=0 off)
   lightsChannel: 'fancave-wire-lights-q7m2x9',   // the ntfy.sh channel the lights program posts to (same name in tools/lights)
+  starShow: false,       // matchup screen, before a marquee NFL game or a fight's main event: STAR MATCHUP, the two stars head to head (waiting for the OK: ?stars=1 on, ?stars=all every NFL game, ?stars=test now)
+  starHours: 3,          // ...in the hours before kickoff / the main event
+  starSec: 30,           // ...for this many seconds
+  starEvery: 90,         // ...out of every this many (every screen in step)
   halftimeShow: true,    // matchup screen, football: a HALFTIME SHOW at halftime (scoring drives, top play, star of the half, what to watch) (?htshow=0 off, ?htshow=test shows it for any football game)
   hockeyPanel: true,     // matchup screen, hockey: power play countdown, shots, goalies | the rink with this period's shots | momentum (?hockey=0 off)
   remoteCode: '',        // ?remote=<code>: listen to your phone remote (remote.html shows the code); remembered on that screen (?remote=off forgets it)
@@ -2905,6 +2944,7 @@ function readParams() {
     if (k === 'lightsfollow') CONFIG.lightsFollow = v !== '0';
     if (k === 'remote') CONFIG.remoteCode = v;
     if (k === 'hockey') CONFIG.hockeyPanel = v !== '0';
+    if (k === 'stars') CONFIG.starShow = v === '0' ? false : (v === 'test' || v === 'all' ? v : true);
     if (k === 'htshow') CONFIG.halftimeShow = v === '0' ? false : (v === 'test' ? 'test' : true);
     if (k === 'name') CONFIG.screenName = v.slice(0, 24);
     if (k === 'statsgrow' && +v >= 1) CONFIG.statsMaxGrow = +v;
@@ -7469,6 +7509,98 @@ function htTick() {
   if (cb) cb.innerHTML = lf > 0 ? hkSecs(lf) : 'SOON';
   if (cd) cd.innerHTML = lf > 0 ? 'SECOND HALF IN <b>' + hkSecs(lf) + '</b>' : 'SECOND HALF <b>COMING UP</b>';
 }
+/* =================== STAR MATCHUP (matchup screen, before the game) ===================
+   data/stars.json (tools/stars/stars.py, a daily GitHub job): each NFL game's two biggest stars (league rank in
+   counting stats + how established they are), head to head, with standing photos (freely licensed, cut out,
+   credited) or ESPN's headshot; the main event of a UFC card (ESPN's standing photos, UFC.com's numbers), a
+   boxing card or a WWE premium live event (Wikipedia). In the starHours before a marquee game (both stars big
+   names) it takes the screen for starSec out of every starEvery seconds, every screen in step. Fights: before
+   the main event, while no live game is on the matchup screen. ?stars=0 off, ?stars=all every game, ?stars=test now. */
+var sm = { d: null, at: 0, key: '' };
+function loadStars(cb) {
+  if (CONFIG.view !== 'matchup' || CONFIG.statsView || !CONFIG.starShow) return cb && cb();
+  var now = new Date().getTime();
+  if (sm.d && now - sm.at < 20 * 60000) return cb && cb();
+  getJSON('data/stars.json?t=' + Math.floor(now / 600000), function (err, data) {
+    if (!err && data && (data.nfl || data.fights)) { sm.d = data; sm.at = now; }
+    if (cb) cb();
+  });
+}
+function smCur() {
+  if (CONFIG.view !== 'matchup' || CONFIG.statsView || !CONFIG.starShow || !sm.d) return null;
+  var now = new Date().getTime(), test = CONFIG.starShow === 'test', pg = state.pages[state.pageIndex], g = pg && pg.game, i;
+  if (g && pg.lg === 'nfl' && g.eid && sm.d.nfl && sm.d.nfl[g.eid]) {
+    var e = sm.d.nfl[g.eid], t = parseDate(g.date).getTime();
+    if (test || (!g.live && !isFinal(g) && t > now && t - now < CONFIG.starHours * 3600000 && (e.marquee || CONFIG.starShow === 'all'))) return { kind: 'nfl', g: g, e: e, m: e.matchups[0], t: t };
+  }
+  if (g && g.live) return null;                      // never over a live game
+  var F = sm.d.fights || [];
+  for (i = 0; i < F.length; i++) {
+    var ft = parseDate(F[i].date).getTime();
+    if (test || (ft - now < CONFIG.starHours * 3600000 && ft - now > -2 * 3600000)) return { kind: 'fight', f: F[i], t: ft };
+  }
+  if (test) for (var k in (sm.d.nfl || {})) return { kind: 'nfl', g: null, e: sm.d.nfl[k], m: sm.d.nfl[k].matchups[0], t: parseDate(sm.d.nfl[k].date).getTime() };
+  return null;
+}
+function smCol(c, dflt) { c = String(c || '').replace('#', ''); return /^[0-9a-f]{6}$/i.test(c) && c !== '000000' && c !== 'ffffff' ? '#' + c : dflt; }
+function smImg(p, side, fight) {
+  var ph = p.photo || {}, src = '', cls = 'cut';
+  if (fight && ph.left) { src = side === 'l' ? ph.right : ph.left; cls = 'stand'; }
+  else if (ph.src) { src = ph.src; cls = ph.kind || 'cut'; }
+  if (!src) return '';
+  var alt = fight && ph.ufc ? ' data-alt="' + esc(ph.ufc) + '"' : '';
+  return '<img class="smph ' + cls + '" src="' + esc(src) + '"' + alt + ' alt="" onerror="if(this.getAttribute(\'data-alt\')){this.src=this.getAttribute(\'data-alt\');this.removeAttribute(\'data-alt\');}else{this.style.display=\'none\';}">';
+}
+function smHTML(c) {
+  var fight = c.kind === 'fight', m = fight ? c.f : c.m, A = m.a, B = m.b, i, h = '', credits = [];
+  var ca = fight ? '#b8131b' : smCol(A.color, '#26304f'), cb = fight ? '#1d3f8a' : smCol(B.color, '#26304f');
+  if (!fight && ca === cb) cb = smCol(B.alt, '#26304f');
+  var ev, sub;
+  if (fight) {
+    ev = '<b>' + esc(String(m.event || m.promo).toUpperCase()) + '</b> · ' + esc(m.billing || 'MAIN EVENT') + (m.wclass ? ' · ' + esc(String(m.wclass).toUpperCase()) : '') + (m.rounds ? ' · ' + esc(m.rounds) + ' ROUNDS' : '');
+    sub = 'TALE OF THE TAPE';
+  } else {
+    var gg = c.g, tv = gg && gg.tv ? ' · <i>' + esc(gg.tv) + '</i>' : '', d = new Date(c.t);
+    ev = '<b>' + esc(c.e.name || '') + '</b>' + ' · ' + esc(timeStr(d)) + tv;
+    sub = esc(m.kind || 'STAR VS STAR') + ' · ' + esc(String(nflSeasonYear ? nflSeasonYear() : '')) + ' SEASON';
+  }
+  function side(p, cls, col) {
+    var line = fight ? [p.nick ? '“' + p.nick + '”' : '', p.country || p.from || ''].join(' · ').replace(/^ · | · $/g, '')
+                     : ['#' + (p.jersey || ''), p.pos || '', p.teamName || ''].join(' · ').replace(/^#? · /, '');
+    if (p.photo && p.photo.credit) credits.push(p.photo.credit);
+    return '<div class="smside ' + cls + '">' + smImg(p, cls, fight) + '<div class="smnm"><small>' + esc(p.first || '') + '</small><b' + (String(p.last || p.name || '').length > 13 ? ' class="xl"' : (String(p.last || p.name || '').length > 9 ? ' class="l"' : '')) + '>' + esc(p.last || p.name || '') + '</b><i>' + esc(String(line).toUpperCase()) + '</i></div></div>';
+  }
+  h += '<div class="smbgl" style="background:linear-gradient(160deg,' + ca + ',#070b16 95%)"></div><div class="smbgr" style="background:linear-gradient(200deg,' + cb + ',#070b16 95%)"></div><div class="smglow"></div><div class="smvs">VS</div>';
+  h += '<div class="smtop"><span class="smpill">' + (fight ? esc(m.promo === 'WWE' ? 'WWE' : m.promo) + ' · TALE OF THE TAPE' : 'STAR MATCHUP') + '</span><span class="smev">' + ev + '</span><div class="smclk"><b></b><span>' + (fight ? 'MAIN EVENT' : 'KICKOFF IN') + '</span></div></div>';
+  h += side(A, 'l', ca) + side(B, 'r', cb) + '<div class="smmid"><div class="smh">' + sub + '</div>';
+  var R = m.rows || [];
+  var many = R.length > 7;
+  for (i = 0; i < R.length && i < 9; i++) {
+    var r = R[i], dl = (0.3 + i * 0.15).toFixed(2), mixed = !r.k && (r.ka || r.kb);
+    h += '<div class="smrow' + (mixed ? ' mx' : '') + (many ? ' sm2' : '') + '" style="-webkit-animation-delay:' + dl + 's;animation-delay:' + dl + 's">' +
+         '<div class="smv a' + (r.win === 'a' ? ' win' : '') + '">' + esc(r.a == null ? '' : r.a) + (mixed && r.ka ? '<em>' + esc(r.ka) + (r.ra ? ' · ' + esc(String(r.ra).replace(' IN NFL', '')) : '') + '</em>' : (r.ra ? '<em>' + esc(r.ra) + '</em>' : '')) + '</div>' +
+         '<div class="smk">' + esc(r.k || '') + '</div>' +
+         '<div class="smv b' + (r.win === 'b' ? ' win' : '') + '">' + esc(r.b == null ? '' : r.b) + (mixed && r.kb ? '<em>' + esc(r.kb) + (r.rb ? ' · ' + esc(String(r.rb).replace(' IN NFL', '')) : '') + '</em>' : (r.rb ? '<em>' + esc(r.rb) + '</em>' : '')) + '</div></div>';
+  }
+  h += (m.note ? '<div class="smnote">' + esc(m.note) + '</div>' : '') + '</div>';
+  if (credits.length) h += '<div class="smcred">' + esc(credits.join(' · ')) + '</div>';
+  return h;
+}
+function smTick() {
+  var el = $('smv'), c = null;
+  try { if (!htCur()) c = smCur(); } catch (e) { c = null; }
+  var on = !!c && (CONFIG.starShow === 'test' || Math.floor(new Date().getTime() / 1000) % CONFIG.starEvery < CONFIG.starSec);
+  if (!on) { if (el && el.style.display !== 'none') { el.style.display = 'none'; el.innerHTML = ''; sm.key = ''; } return; }
+  if (!el) { el = document.createElement('div'); el.id = 'smv'; document.body.appendChild(el); }
+  var sq = window.innerWidth / Math.max(1, window.innerHeight) < 1.45 ? 'sq' : '';
+  if (el.className !== sq) el.className = sq;
+  var key = c.kind + (c.kind === 'fight' ? c.f.eid : c.e.name) + '|' + Math.floor(new Date().getTime() / 1000 / CONFIG.starEvery);
+  el.style.display = 'block';
+  if (key !== sm.key) { sm.key = key; try { el.innerHTML = smHTML(c); } catch (e) { el.style.display = 'none'; return; } }
+  var cb = el.querySelector('.smclk b'), left = (c.t - new Date().getTime()) / 1000;
+  if (cb) cb.innerHTML = left > 0 ? (left >= 3600 ? Math.floor(left / 3600) + ':' + pad(Math.floor(left % 3600 / 60)) + ':' + pad(Math.floor(left % 60)) : hkSecs(left)) : (c.kind === 'fight' ? 'TONIGHT' : 'SOON');
+}
+function nflSeasonYear() { var d = new Date(); return d.getMonth() >= 7 ? d.getFullYear() : d.getFullYear() - 1; }
 /* =================== HOCKEY ON THE MATCHUP SCREEN ===================
    From ESPN's play-by-play (each play has where it happened on the rink, the strength, penalty minutes):
      left:   the SITUATION: a power play counting down (who's in the box, 5 on 4 / 5 on 3 / 4 on 4), shots on goal,
@@ -12499,6 +12631,11 @@ function cfpField() {
     if (inList(G5_CONFS, cf) && !g5) { g5 = e; auto[e.team.tid] = cf; }
     if (String(e.team.tid) === NOTRE_DAME && e.rank <= 12) auto[e.team.tid] = 'ND';
   }
+  if (!g5) {                                            // no Group of Six team in the Top 25: the bid still goes to one of them, the one
+    var O = (cfpOdds && cfpOdds.all) || [], bestPo = -1;   // ESPN gives the best playoff chance (Boise after its 2nd loss, say); seeded last
+    for (i = 0; i < O.length; i++) if (inList(G5_CONFS, conf[String(O[i].tid)] || '') && O[i].po > bestPo) { bestPo = O[i].po; g5 = { rank: 99, nr: true, team: O[i].team, rec: O[i].rec }; }
+    if (g5) { list.push(g5); auto[g5.team.tid] = conf[String(g5.team.tid)]; }
+  }
   var field = [], inF = {}, bumped = [];
   for (i = 0; i < list.length; i++) if (auto[list[i].team.tid]) { field.push(list[i]); inF[list[i].team.tid] = 1; }
   for (i = 0; i < list.length && field.length < 12; i++) if (!inF[list[i].team.tid]) { field.push(list[i]); inF[list[i].team.tid] = 1; }
@@ -12523,7 +12660,7 @@ function cfpBracketHTML() {
     if (!x) return '<div class="br2 tbd"><span class="sd"></span><span class="tn">' + esc(dim || 'TBD') + '</span></div>';
     var e = x.e, star = x.auto && x.auto !== 'ND' ? '<b class="st">★</b>' : '';
     return '<div class="br2' + (isFav({ teams: { away: e.team, home: e.team } }, 'ncaaf') ? ' fav' : '') + '" style="background-color:#' + cfpColor(e.team) + '"><span class="sd">' + x.seed + '</span>' + logoHTML(e.team, 'ncaaf') +
-      '<span class="tn">' + star + esc(e.team.name || e.team.abbreviation) + (e.rank !== x.seed ? ' <i>#' + e.rank + '</i>' : '') + '</span><span class="rc">' + esc(e.rec || '') + '</span></div>';
+      '<span class="tn">' + star + esc(e.team.name || e.team.abbreviation) + (e.nr ? ' <i>NR</i>' : (e.rank !== x.seed ? ' <i>#' + e.rank + '</i>' : '')) + '</span><span class="rc">' + esc(e.rec || '') + '</span></div>';
   }
   function box(cls, x, y, top, bottom) { return '<div class="bx ' + cls + '" style="top:' + y.toFixed(2) + 'vh">' + top + bottom + '</div>'; }
   function line(cls, st) { return '<div class="ln ' + cls + '" style="' + st + '"></div>'; }
@@ -12550,7 +12687,7 @@ function cfpBracketHTML() {
   html += box('fn', 0, fm - BH / 2, row(null, 'W SEMI 1'), row(null, 'W SEMI 2'));
   var out = [];
   for (var b = 0; b < f.bumped.length; b++) out.push('#' + f.bumped[b].rank + ' ' + (f.bumped[b].team.name || f.bumped[b].team.abbreviation));
-  html += '<div class="bnote" style="top:' + (fm + BH / 2 + 2).toFixed(2) + 'vh"><b>★</b> projected conference champion (automatic bid)' +
+  html += '<div class="bnote" style="top:' + (fm + BH / 2 + 2).toFixed(2) + 'vh"><b>★</b> projected conference champion (automatic bid)' + (f.g5 && f.g5.nr ? '<br><span>' + esc(f.g5.team.name || f.g5.team.abbreviation) + ': no Group of Six team is ranked, so the bid goes to the one with the best playoff chance (ESPN FPI)</span>' : '') +
           (out.length ? '<br><span>Bumped by automatic bids: ' + esc(out.join(', ')) + '</span>' : '') + '<br><span>Top 4 seeds get a bye</span></div>';
   return html + '</div>';
 }
@@ -14708,7 +14845,8 @@ statsStart();
 rmInit();
 lightsListen();
 setInterval(function () { try { rmTick(); } catch (e) {} }, 2000);
-if (CONFIG.view === 'matchup' && !CONFIG.statsView) setInterval(function () { try { htTick(); } catch (e) {} }, 1000);
+if (CONFIG.view === 'matchup' && !CONFIG.statsView) setInterval(function () { try { htTick(); } catch (e) {} try { smTick(); } catch (e2) {} }, 1000);
+if (CONFIG.view === 'matchup' && !CONFIG.statsView) { loadStars(); setInterval(function () { loadStars(); }, 10 * 60000); }
 setInterval(antiBurn, 10 * 60000);
 setInterval(staleCheck, 15000);
 if (CONFIG.tdTest) setTimeout(function () {                      // ?tdtest=CHI (or ncaaf:USC): show the touchdown run once
