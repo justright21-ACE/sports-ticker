@@ -13,18 +13,18 @@ jobs:
           (async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
             const errs = []; p.on('pageerror', e => errs.push(e.message));
             await p.goto('https://justright21-ace.github.io/sports-ticker/?framed=1&leagues=ncaaf', { waitUntil: 'load' });
-            await p.waitForTimeout(120000);
-            const r = await p.evaluate(() => {
-              const rk = rankingsFor('ncaaf') || {}; const conf = cfpConf.byId || {};
-              const O = (cfpOdds && cfpOdds.all) || [];
-              const boise = O.filter(o => /boise/i.test(o.team.name));
-              const g6 = O.filter(o => G5_CONFS.indexOf(conf[String(o.tid)] || '') >= 0).sort((a, b) => b.po - a.po).slice(0, 5).map(o => o.team.name + ' ' + o.po + ' ' + conf[o.tid]);
-              let f = null; try { f = cfpField(); } catch (e) { f = 'ERR ' + e.message; }
-              return { cfp: rk.cfp, n: (rk.ap || []).length, top: (rk.ap || []).slice(0, 25).map(e => e.rank + ' ' + e.team.name + ' [' + (conf[String(e.team.tid)] || '?') + ']'),
-                confN: Object.keys(conf).length, confAt: cfpConf.at, oddsN: O.length, oddsAt: cfpOdds.at, boise: boise.map(o => ({ tid: o.tid, po: o.po, conf: conf[o.tid] })), g6,
-                field: f && f.seeds ? f.seeds.map(x => x.seed + ' ' + x.e.team.name + (x.e.nr ? ' NR' : '')) : f, bumped: f && f.bumped ? f.bumped.map(x => x.team.name) : null,
-                hasNr: String(cfpField).indexOf('nr: true') >= 0, ver: (document.querySelector('meta[name=ver]') || {}).content || '' };
-            });
+            await p.waitForTimeout(8000);
+            const r = await p.evaluate(() => new Promise(res => {
+              const out = { deployedHasFix: String(loadCfpOdds).indexOf('predictives') >= 0 };
+              const T0 = Date.now();
+              cfpOdds.at = 0; cfpConf.at = 0;
+              loadRankings(() => { out.rk = !!rankingsFor('ncaaf'); const rk = rankingsFor('ncaaf') || {}; out.cfp = rk.cfp; out.n = (rk.ap || []).length;
+                loadCfpOdds(() => { out.oddsN = (cfpOdds.all || []).length;
+                  loadCfpConf(() => { const conf = cfpConf.byId || {}; out.confN = Object.keys(conf).length;
+                    const O = cfpOdds.all || []; out.boise = O.filter(o => /boise/i.test(o.team.name)).map(o => ({ tid: o.tid, po: o.po, conf: conf[o.tid] }));
+                    let f = null; try { f = cfpField(); } catch (e) { f = 'ERR ' + e.message; }
+                    out.field = f && f.seeds ? f.seeds.map(x => x.seed + ' ' + x.e.team.name + (x.e.nr ? ' NR' : '')) : f; out.bumped = f && f.bumped ? f.bumped.map(x => x.team.name) : null;
+                    out.ms = Date.now() - T0; res(out); }); }); }); }));
             r.errs = errs.slice(0, 5); console.log(JSON.stringify(r, null, 1)); require('fs').writeFileSync('cfp_debug.json', JSON.stringify(r, null, 1)); await b.close(); })();
           JS
           node cfp.js
