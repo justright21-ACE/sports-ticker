@@ -7,33 +7,65 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p out
+          mkdir -p out imgs
           python3 - <<'PY'
-          import json, urllib.request, datetime
+          import json, urllib.request, urllib.parse, datetime, os
           H={'User-Agent': 'Mozilla/5.0 FanCaveWire'}
+          def raw(u):
+              return urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=30).read()
           def get(u):
-              try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=30))
+              try: return json.loads(raw(u))
               except Exception as e: return {'err': str(e)}
-          A='https://site.api.espn.com/apis/site/v2/sports/'
+          def save(u, name):
+              try:
+                  b=raw(u); open('imgs/'+name,'wb').write(b); return len(b)
+              except Exception as e: return str(e)
           out={}
-          d1=(datetime.date.today()+datetime.timedelta(days=1)).strftime('%Y%m%d')
-          d0=datetime.date.today().strftime('%Y%m%d')
-          for k,p in [('nfl','football/nfl/scoreboard'),('ncaaf','football/college-football/scoreboard?groups=80&limit=300&dates='+d0+'-'+(datetime.date.today()+datetime.timedelta(days=3)).strftime('%Y%m%d')),
-                      ('nba','basketball/nba/scoreboard?dates='+d1),('ncaab','basketball/mens-college-basketball/scoreboard?dates='+d1),('nhl','hockey/nhl/scoreboard?dates='+d1),
-                      ('epl','soccer/eng.1/scoreboard'),('ucl','soccer/uefa.champions/scoreboard'),('wnba','basketball/wnba/scoreboard'),('mma','mma/ufc/scoreboard')]:
-              sb=get(A+p); L=[]
-              for e in sb.get('events',[])[:40]:
-                  c=e['competitions'][0]
-                  L.append({'n':e.get('shortName'),'st':e['status']['type']['state'],'b':c.get('broadcasts'),'g':[{'t':(g.get('type') or {}).get('shortName'),'m':(g.get('market') or {}).get('type'),'s':(g.get('media') or {}).get('shortName')} for g in c.get('geoBroadcasts',[])],'bc':c.get('broadcast')})
-              out[k]=L
-          for k,p in [('chi_sched','football/nfl/teams/chi/schedule'),('usc_sched','football/college-football/teams/30/schedule'),('chi_nba_sched','basketball/nba/teams/chi/schedule')]:
-              s=get(A+p); L=[]
-              for e in s.get('events',[]):
-                  c=e['competitions'][0]
-                  if c.get('status',{}).get('type',{}).get('state')=='pre' or len(L)<1: L.append({'n':e.get('shortName'),'b':c.get('broadcasts'),'g':c.get('geoBroadcasts')})
-              out[k]=L[:4]
-          json.dump(out, open('out/tv_probe.json','w'), indent=1)
+          # 1. NFL leaders (who's a star)
+          L=get('https://site.web.api.espn.com/apis/site/v3/sports/football/nfl/leaders?season=2026&seasontype=2')
+          cats={}
+          for c in (L.get('leaders',{}) or {}).get('categories',[]) if isinstance(L.get('leaders'),dict) else L.get('categories',[]):
+              cats[c.get('name')]=[(x.get('athlete',{}).get('displayName'), x.get('athlete',{}).get('id'), (x.get('team') or {}).get('abbreviation') or (x.get('athlete',{}).get('team') or {}).get('abbreviation'), x.get('displayValue')) for x in c.get('leaders',[])[:10]]
+          out['leaders_keys']=list(L.keys())[:10]; out['leaders']=cats
+          # 2. ESPN core athlete images: NFL stars + one defender
+          ids={'Mahomes':'3139477','Stafford':'12483','Caleb Williams':'4431611','Myles Garrett':'3122132','TJ Watt':'3045282'}
+          out['espn_nfl']={}
+          for n,i in ids.items():
+              a=get('https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/athletes/'+i)
+              out['espn_nfl'][n]={'keys':[k for k in a.keys()][:60],'headshot':a.get('headshot'),'images':a.get('images'),'links':[l.get('href') for l in a.get('links',[])][:3]}
+              s=get('https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/'+i)
+              at=s.get('athlete',{}) if isinstance(s,dict) else {}
+              out['espn_nfl'][n]['web_keys']=list(at.keys())[:60]; out['espn_nfl'][n]['web_imgs']={k:v for k,v in at.items() if 'shot' in k.lower() or 'image' in k.lower() or 'action' in k.lower()}
+          # 3. UFC: next event fighters, ESPN images
+          sb=get('https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard')
+          ev=(sb.get('events') or [{}])[0]; comps=ev.get('competitions',[])
+          out['ufc_event']=ev.get('name'); out['ufc']=[]
+          for c in comps[-2:]+comps[:1]:
+              for cp in c.get('competitors',[]):
+                  aid=cp.get('id') or (cp.get('athlete') or {}).get('id')
+                  a=get('https://sports.core.api.espn.com/v2/sports/mma/athletes/'+str(aid))
+                  out['ufc'].append({'name':a.get('displayName'),'id':aid,'headshot':a.get('headshot'),'images':a.get('images'),'keys':list(a.keys())[:50]})
+          # 4. TheSportsDB renders
+          out['tsdb']={}
+          for n in ['Patrick Mahomes','Matthew Stafford','Caleb Williams','Myles Garrett','Josh Allen','Lamar Jackson','Micah Parsons','Joe Burrow','Islam Makhachev','Alex Pereira','Jon Jones','Canelo Alvarez']+[u['name'] for u in out['ufc'] if u.get('name')]:
+              r=get('https://www.thesportsdb.com/api/v1/json/123/searchplayers.php?p='+urllib.parse.quote(n))
+              P=(r.get('player') or [None])[0] if isinstance(r,dict) else None
+              out['tsdb'][n]= {k:P.get(k) for k in ('strPlayer','strTeam','strSport','strCutout','strRender','strThumb','strFanart1','strPosition')} if P else r
+          # download candidates for the mockup
+          for n,v in out['tsdb'].items():
+              if isinstance(v,dict) and v.get('strRender'): print(n,'render',save(v['strRender'],'tsdb_render_'+n.replace(' ','_')+'.png'))
+              if isinstance(v,dict) and v.get('strCutout'): print(n,'cutout',save(v['strCutout'],'tsdb_cutout_'+n.replace(' ','_')+'.png'))
+          for u in out['ufc']:
+              for im in (u.get('images') or []):
+                  h=im.get('href',''); print(u['name'], im.get('rel'), save(h, 'espn_ufc_'+str(u['id'])+'_'+'-'.join(im.get('rel',[]))+'.png'))
+          for n,v in out['espn_nfl'].items():
+              h=(v.get('headshot') or {}).get('href')
+              if h: print(n,'espn head',save(h,'espn_nfl_'+n.replace(' ','_')+'.png'))
+          json.dump(out, open('out/standing_probe.json','w'), indent=1)
           PY
+          ls -la imgs | head -60
+      - uses: actions/upload-artifact@v4
+        with: { name: imgs, path: imgs, retention-days: 1 }
       - run: |
           git config user.name probe; git config user.email probe@users.noreply.github.com
-          git add out; git commit -qm "probe tv" || true; git push -q
+          git add out; git commit -qm "probe standing photos" || true; git push -q
