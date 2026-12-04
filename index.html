@@ -5748,6 +5748,9 @@ var lights = { pin: null, seen: {}, es: null, last: null, timer: 0, maxT: 0 };
 function lightsGame(m) {
   var L = (state.data[m.lg] && state.data[m.lg].games) || [], i, out = [];
   for (i = 0; i < L.length; i++) out.push({ g: L[i], lg: m.lg });
+  var cf = crawlFull[m.lg] && crawlFull[m.lg].games;                     // the bottom bar's every-game list (all of college)
+  for (i = 0; i < (cf || []).length; i++) out.push({ g: cf[i], lg: m.lg });
+  if (rm.extra && rm.extra.lg === m.lg) out.push({ g: rm.extra.g, lg: m.lg });   // a remote pick fetched on its own
   if (CONFIG.view === 'matchup') { var A = muAll(); for (i = 0; i < A.length; i++) if (A[i].lg === m.lg) out.push(A[i]); }
   for (i = 0; i < out.length; i++) if (m.id && (String(out[i].g.eid || '') === String(m.id) || String(out[i].g.id) === String(m.id))) return out[i];
   for (i = 0; i < out.length; i++) if (m.away && m.home && out[i].g.teams.away.abbreviation === m.away && out[i].g.teams.home.abbreviation === m.home) return out[i];
@@ -5853,7 +5856,10 @@ function rmMsg(m) {
   if (!rmFor(m.to)) return;
   var hold = Math.min(+m.hold > 0 ? +m.hold : 4 * 3600, 4 * 3600) * 1000;
   if (m.cmd === 'game' && m.lg) {
-    if (!lightsGame(m)) { rmSay(); return; }                              // not a game this screen has
+    if (!lightsGame(m)) {                                                // not a game this screen has: fetch it on its own (a lower-ranked college game, say)
+      if (!m.fetched && m.id) { m.fetched = 1; rmExtraLoad(m.lg, m.id, function () { rmMsg(m); }); return; }
+      rmSay(); return;
+    }
     rm.pin = { m: m, until: rmNow() + hold };
     if (CONFIG.view !== 'matchup') { rmEndPage(); setTimeout(function () { try { loadPtDetails(function () { refreshRender(false); }); } catch (e) {} }, 500); }   // its big screen's details
   } else if (m.cmd === 'redzone') {
@@ -5875,6 +5881,26 @@ function rmMsg(m) {
   rmRedraw();
   rmPill();
   rmSay();
+}
+/* a remote pick the screen doesn't carry (outside the Top 25, say): its league's full scoreboard, kept fresh while it's held */
+var RM_GROUPS = { ncaab: '&groups=50&limit=400', ncaaf: '&groups=80&limit=300', ncaaw: '&groups=50&limit=400' };
+function rmExtraLoad(lg, id, cb) {
+  if (!ESPN_PATHS[lg]) return cb && cb();
+  var day = ymd(new Date(new Date().getTime() - 4 * 3600000)).replace(/-/g, '');
+  getJSON(ESPN_API + ESPN_PATHS[lg] + '/scoreboard?dates=' + day + (RM_GROUPS[lg] || '&limit=300'), function (err, data) {
+    var evs = (!err && data && data.events) || [];
+    for (var i = 0; i < evs.length; i++) if (String(evs[i].id) === String(id)) {
+      var g = fromEspn(evs[i], lg);
+      if (g) { g.raw = evs[i]; rm.extra = { g: g, lg: lg, id: String(id) }; }
+      break;
+    }
+    if (cb) cb();
+  });
+}
+function rmExtraFresh(cb) {                         // each refresh while the pick holds
+  if (!rm.extra) return cb();
+  if (!rm.pin || rmNow() > rm.pin.until || String(rm.pin.m.id) !== rm.extra.id) { rm.extra = null; return cb(); }
+  rmExtraLoad(rm.extra.lg, rm.extra.id, cb);
 }
 function rmEndPage() {                              // put the Wrap / RECRUITING settings back
   if (!rm.page) return;
@@ -13965,6 +13991,7 @@ function refreshAll() {
       m.innerHTML = 'Can&rsquo;t reach SportsBlaze<small>Check that this screen is connected to the internet. ' +
         'Retrying automatically&hellip;</small>';
     }
+    if (rm.extra && rm.extra.g.live) anyLive = true;                  // a remote pick that's on: live refresh
     var wait = state.failures ? 30 : (anyLive ? CONFIG.refreshLiveSec : CONFIG.refreshIdleSec);
     if (state.fromSnap || !state.pages.length) {                      // first load: the scores are in, show them now (the extras follow)
       if (state.fromSnap) { ptSeen = {}; rzSeen = {}; state.fromSnap = false; }   // the saved screen was only a placeholder: this is the real first look
@@ -13974,7 +14001,7 @@ function refreshAll() {
     // the close-game lists, the missing odds), injuries need the game details
     runAll([loadTeams, loadNews, loadBreaking, loadNflPower, loadCfpOdds, loadPerf, loadH2h, loadGolf, loadEplTable, loadFighters, loadMajorCfb, loadMajorCbb,
             loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadRecruits, loadSmall, loadWweCards, loadRecords, loadWrap], function () {
-    runAll([loadChampBackfill, loadCrawlFull, loadPtDetails, loadStandings, loadCfpConf], function () {
+    runAll([loadChampBackfill, loadCrawlFull, rmExtraFresh, loadPtDetails, loadStandings, loadCfpConf], function () {
     loadInjuries(function () {
       panelPhotoCheck();            // upset / close-game score / Bears TD / your team won; new highlight photo
       for (var swId in spotWait) lateSpot(swId);
