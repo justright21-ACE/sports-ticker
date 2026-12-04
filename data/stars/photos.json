@@ -1,6 +1,6 @@
 {
  "nfl:14880": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Kirk Cousins",
   "photo": {
    "credit": "Cousins photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
@@ -11,16 +11,16 @@
    "src": "data/stars/kirk-cousins-9a4f973a58.png",
    "year": 2022
   },
-  "v": 3
+  "v": 4
  },
  "nfl:2577417": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Dak Prescott",
   "photo": null,
-  "v": 3
+  "v": 4
  },
  "nfl:2612151": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Alex Singleton",
   "photo": {
    "credit": "Singleton photo: Tennessee Titans, CC BY 4.0 (Wikimedia Commons)",
@@ -31,70 +31,70 @@
    "src": "data/stars/alex-singleton-3e450b2d36.png",
    "year": 2025
   },
-  "v": 3
+  "v": 4
  },
  "nfl:2969939": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Jameis Winston",
   "photo": null,
-  "v": 3
+  "v": 4
  },
  "nfl:2976212": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Stefon Diggs",
   "photo": null,
-  "v": 3
+  "v": 4
  },
  "nfl:3043107": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Alex Anzalone",
   "photo": null,
-  "v": 3
+  "v": 4
  },
  "nfl:3117251": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Christian McCaffrey",
   "photo": null,
-  "v": 3
+  "v": 4
  },
  "nfl:3915511": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Joe Burrow",
   "photo": null,
-  "v": 3
+  "v": 4
  },
  "nfl:3915535": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Denzel Ward",
   "photo": null,
-  "v": 3
+  "v": 4
  },
  "nfl:3916148": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Tony Pollard",
   "photo": null,
-  "v": 3
+  "v": 4
  },
  "nfl:3918298": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Josh Allen",
   "photo": null,
-  "v": 3
+  "v": 4
  },
  "nfl:3929630": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Saquon Barkley",
   "photo": null,
-  "v": 3
+  "v": 4
  },
  "nfl:4035369": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Jeffery Simmons",
   "photo": null,
-  "v": 3
+  "v": 4
  },
  "nfl:4036378": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Jordan Love",
   "photo": {
    "credit": "Love photo: SecretName101, CC BY-SA 4.0 (Wikimedia Commons)",
@@ -105,36 +105,28 @@
    "src": "data/stars/jordan-love-ecfb39a312.png",
    "year": 2026
   },
-  "v": 3
+  "v": 4
  },
  "nfl:4038941": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Justin Herbert",
-  "photo": {
-   "credit": "Herbert photo: All-Pro Reels, CC BY-SA 4.0 (Wikimedia Commons)",
-   "file": "File:2025 Commanders at Chargers 03 (cropped).jpg",
-   "kind": "cut",
-   "page": "https://commons.wikimedia.org/wiki/File:2025_Commanders_at_Chargers_03_(cropped).jpg",
-   "score": 1.71,
-   "src": "data/stars/justin-herbert-8f768b7d31.png",
-   "year": 2025
-  },
-  "v": 3
+  "photo": null,
+  "v": 4
  },
  "nfl:4043130": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Jordyn Brooks",
   "photo": null,
-  "v": 3
+  "v": 4
  },
  "nfl:4241416": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Chuba Hubbard",
   "photo": null,
-  "v": 3
+  "v": 4
  },
  "nfl:4360310": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Trevor Lawrence",
   "photo": {
    "credit": "Lawrence photo: All-Pro Reels from District of Columbia, USA, CC BY-SA 2.0 (Wikimedia Commons)",
@@ -145,30 +137,22 @@
    "src": "data/stars/trevor-lawrence-d471767608.png",
    "year": 2022
   },
-  "v": 3
+  "v": 4
  },
  "nfl:4361307": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Trey McBride",
-  "photo": {
-   "credit": "McBride photo: FanDuel, CC BY 3.0 (Wikimedia Commons)",
-   "file": "File:2024 FanDuel Interview Trey McBride.png",
-   "kind": "cut",
-   "page": "https://commons.wikimedia.org/wiki/File:2024_FanDuel_Interview_Trey_McBride.png",
-   "score": 1.67,
-   "src": "data/stars/trey-mcbride-8af66e8d87.png",
-   "year": 2024
-  },
-  "v": 3
+  "photo": null,
+  "v": 4
  },
  "nfl:4361370": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Chris Olave",
   "photo": null,
-  "v": 3
+  "v": 4
  },
  "nfl:4374302": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Amon-Ra St. Brown",
   "photo": {
    "credit": "St. Brown photo: All-Pro Reels from District of Columbia, USA, CC BY-SA 2.0 (Wikimedia Commons)",
@@ -179,22 +163,22 @@
    "src": "data/stars/amon-ra-st-brown-21616c579e.png",
    "year": 2022
   },
-  "v": 3
+  "v": 4
  },
  "nfl:4430807": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Bijan Robinson",
   "photo": null,
-  "v": 3
+  "v": 4
  },
  "nfl:4430878": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Jaxon Smith-Njigba",
   "photo": null,
-  "v": 3
+  "v": 4
  },
  "nfl:4431452": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Drake Maye",
   "photo": {
    "credit": "Maye photo: Tennessee Titans, CC BY 3.0 (Wikimedia Commons)",
@@ -205,18 +189,18 @@
    "src": "data/stars/drake-maye-a9737c0c01.png",
    "year": 2024
   },
-  "v": 3
+  "v": 4
  },
  "nfl:4432577": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "C.J. Stroud",
   "photo": null,
-  "v": 3
+  "v": 4
  },
  "nfl:8439": {
-  "at": "2026-12-04T04:50:02.927474+00:00",
+  "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Aaron Rodgers",
   "photo": null,
-  "v": 3
+  "v": 4
  }
 }
