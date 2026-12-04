@@ -1,5 +1,9 @@
 {
  "deployedHasFix": true,
+ "demo": false,
+ "leagues": [
+  "ncaaf"
+ ],
  "rk": false,
  "n": 0,
  "oddsN": 0,
@@ -7,6 +11,6 @@
  "boise": [],
  "field": null,
  "bumped": null,
- "ms": 88,
+ "ms": 92,
  "errs": []
 }
