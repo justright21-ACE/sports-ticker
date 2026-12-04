@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 3 2026: the halftime show
+- At halftime of an NFL or college football game, the matchup screen turns into a halftime show that loops until the second half: a title card (score, records, a one-line story of the half, a countdown to the 2nd half), SCORING DRIVES (each scoring drive, with a replay of one drive on the field, play by play), TOP PLAY (the play that moved the win probability most, the player's photo or an ESPN clip photo, the half's other big plays), STAR OF THE HALF (best line of the half, with who else stood out) and WHAT TO WATCH (who gets the ball, the half in numbers, on-pace numbers and the key stat).
+- All from ESPN's game summary; the countdown runs from the last first-half play (about 13 minutes in the NFL, 20 in college). `?halftime=0` turns it off; `?halftime=test` shows it for any football game. Basketball and hockey versions are next.
+
 ## Dec 3 2026: CR7 / Messi tab only around a match
 - The Ronaldo / Messi tab and its screens show only when one of them has a match in the next 24 hours, is playing now, or kicked off in the last 14 hours (the match plus 12); a goal keeps that player up for 72 hours. Each player's own screen follows his own schedule; the race, career replay and trophy case show while either one is up. The bottom bar still carries both counts every day. `?cr7=always` brings back the every-day tab.
 
