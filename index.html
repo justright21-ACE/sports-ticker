@@ -2670,7 +2670,7 @@ var CONFIG = {
   kickoffAlertMin: 5,    // ...minutes before kickoff that the kickoff alert starts (?kickoffmin=)
   lightsFollow: true,    // the FanCave lights put on a show for a game: the screens put that game up (?lightsfollow=0 off)
   lightsChannel: 'fancave-wire-lights-q7m2x9',   // the ntfy.sh channel the lights program posts to (same name in tools/lights)
-  halftimeShow: true,    // matchup screen, football: a HALFTIME SHOW at halftime (scoring drives, top play, star of the half, what to watch) (?halftime=0 off)
+  halftimeShow: true,    // matchup screen, football: a HALFTIME SHOW at halftime (scoring drives, top play, star of the half, what to watch) (?htshow=0 off, ?htshow=test shows it for any football game)
   hockeyPanel: true,     // matchup screen, hockey: power play countdown, shots, goalies | the rink with this period's shots | momentum (?hockey=0 off)
   remoteCode: '',        // ?remote=<code>: listen to your phone remote (remote.html shows the code); remembered on that screen (?remote=off forgets it)
   screenName: '',        // ?name=left: what the phone remote calls this screen
@@ -2903,7 +2903,7 @@ function readParams() {
     if (k === 'lightsfollow') CONFIG.lightsFollow = v !== '0';
     if (k === 'remote') CONFIG.remoteCode = v;
     if (k === 'hockey') CONFIG.hockeyPanel = v !== '0';
-    if (k === 'halftime') CONFIG.halftimeShow = v === '0' ? false : (v === 'test' ? 'test' : true);
+    if (k === 'htshow') CONFIG.halftimeShow = v === '0' ? false : (v === 'test' ? 'test' : true);
     if (k === 'name') CONFIG.screenName = v.slice(0, 24);
     if (k === 'statsgrow' && +v >= 1) CONFIG.statsMaxGrow = +v;
     if (k === 'team' && v) CONFIG.muTeam = v.toLowerCase();
@@ -7157,7 +7157,7 @@ function bbPanelHTML(g, lg, bb) {
    (each scoring drive replayed on the field, a different one each time around), TOP PLAY (the biggest win-
    probability swing, with ESPN's highlight photo when there is one, else the player's headshot), STAR OF THE HALF
    and WHAT TO WATCH (who gets the ball, the half in numbers, the pace, the key stat). A countdown runs to the
-   2nd half. All from ESPN's game summary. The stats screen beside it keeps its numbers. ?halftime=0 turns it off. */
+   2nd half. All from ESPN's game summary. The stats screen beside it keeps its numbers. ?htshow=0 turns it off. */
 var HT_SEGS = [['title', 12, ''], ['drives', 28, 'SCORING DRIVES'], ['top', 24, 'TOP PLAY'], ['star', 20, 'STAR OF THE HALF'], ['watch', 24, 'WHAT TO WATCH']];
 var ht = { key: '', on: false, seen: {} };
 function htParse(data, g, lg) {
