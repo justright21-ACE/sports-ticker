@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T04:58:06.869221+00:00",
+ "updated": "2026-12-04T14:18:53.340775+00:00",
  "nfl": {
   "401873098": {
    "date": "2026-12-06T18:00Z",
@@ -48,12 +48,12 @@
       "first": "Amon-Ra",
       "last": "St. Brown",
       "photo": {
-       "src": "data/stars/amon-ra-st-brown-21616c579e.png",
-       "kind": "stand",
        "credit": "St. Brown photo: All-Pro Reels from District of Columbia, USA, CC BY-SA 2.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Amon-Ra_St._Brown_vs._Commanders_2022_(cropped).jpg",
        "file": "File:Amon-Ra St. Brown vs. Commanders 2022 (cropped).jpg",
+       "kind": "stand",
+       "page": "https://commons.wikimedia.org/wiki/File:Amon-Ra_St._Brown_vs._Commanders_2022_(cropped).jpg",
        "score": 1.61,
+       "src": "data/stars/amon-ra-st-brown-21616c579e.png",
        "year": 2022
       }
      },
@@ -75,7 +75,7 @@
       "known": 0.45,
       "ranks": {
        "rushingYards": 3,
-       "rushingTouchdowns": 13
+       "rushingTouchdowns": 14
       },
       "season": {
        "rushingAttempts": "212",
@@ -175,11 +175,11 @@
       "years": 5,
       "age": 27,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4360310.png",
-      "score": 1.64,
+      "score": 1.63,
       "star": 1.16,
       "known": 0.48,
       "ranks": {
-       "passingYards": 9,
+       "passingYards": 10,
        "passingTouchdowns": 7
       },
       "season": {
@@ -202,12 +202,12 @@
       "first": "Trevor",
       "last": "Lawrence",
       "photo": {
-       "src": "data/stars/trevor-lawrence-d471767608.png",
-       "kind": "stand",
        "credit": "Lawrence photo: All-Pro Reels from District of Columbia, USA, CC BY-SA 2.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Trevor_Lawrence_vs_Commanders_2022.jpg",
        "file": "File:Trevor Lawrence vs Commanders 2022.jpg",
+       "kind": "stand",
+       "page": "https://commons.wikimedia.org/wiki/File:Trevor_Lawrence_vs_Commanders_2022.jpg",
        "score": 1.24,
+       "src": "data/stars/trevor-lawrence-d471767608.png",
        "year": 2022
       }
      },
@@ -262,7 +262,7 @@
        "win": "",
        "ka": "PASS YARDS",
        "a": "2,843",
-       "ra": "9TH IN NFL",
+       "ra": "10TH IN NFL",
        "kb": "TACKLES",
        "b": "55",
        "rb": ""
@@ -318,7 +318,7 @@
    "marquee": true,
    "matchups": [
     {
-     "kind": "QB VS DEFENSIVE BACK",
+     "kind": "QB VS QB",
      "a": {
       "id": "3915511",
       "name": "Joe Burrow",
@@ -366,104 +366,95 @@
       }
      },
      "b": {
-      "id": "3915535",
-      "name": "Denzel Ward",
-      "pos": "CB",
-      "jersey": "21",
+      "id": "3122840",
+      "name": "Deshaun Watson",
+      "pos": "QB",
+      "jersey": "4",
       "team": "CLE",
       "teamName": "Cleveland Browns",
       "teamNick": "Browns",
       "color": "472a08",
       "alt": "ff3c00",
-      "years": 8,
-      "age": 29,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3915535.png",
+      "years": 9,
+      "age": 31,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3122840.png",
       "score": 1.56,
-      "star": 0.87,
-      "known": 0.69,
+      "star": 1.01,
+      "known": 0.55,
       "ranks": {
-       "interceptions": 10,
-       "passesDefended": 6
+       "passingYards": 16,
+       "rushingYards": 45,
+       "passingTouchdowns": 25,
+       "rushingTouchdowns": 43
       },
       "season": {
-       "totalTackles": "39",
-       "soloTackles": "22",
-       "assistTackles": "17",
-       "sacks": "0",
-       "fumblesForced": "2",
-       "fumblesRecovered": "0",
-       "fumblesRecoveredYards": "0",
-       "interceptions": "3",
-       "interceptionYards": "0",
-       "avgInterceptionYards": "0.0",
-       "interceptionTouchdowns": "0",
-       "longInterception": "0",
-       "passesDefended": "13",
-       "stuffs": "0.5",
-       "stuffYards": "0",
-       "kicksBlocked": "0"
+       "completions": "212",
+       "passingAttempts": "326",
+       "completionPct": "65.0",
+       "passingYards": "2,388",
+       "yardsPerPassAttempt": "7.3",
+       "passingTouchdowns": "8",
+       "interceptions": "4",
+       "longPassing": "65",
+       "sacks": "40",
+       "QBRating": "89.9",
+       "rushingAttempts": "63",
+       "rushingYards": "292",
+       "yardsPerRushAttempt": "4.6",
+       "rushingTouchdowns": "2",
+       "longRushing": "21"
       },
-      "first": "Denzel",
-      "last": "Ward",
+      "first": "Deshaun",
+      "last": "Watson",
       "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3915535.png",
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3122840.png",
        "kind": "head",
        "credit": ""
       }
      },
      "rows": [
       {
-       "k": "",
-       "win": "",
-       "ka": "PASS YARDS",
+       "k": "PASS YARDS",
        "a": "3,236",
+       "b": "2,388",
        "ra": "2ND IN NFL",
-       "kb": "TACKLES",
-       "b": "39",
-       "rb": ""
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "TOUCHDOWNS",
+       "k": "TOUCHDOWNS",
        "a": "30",
+       "b": "8",
        "ra": "1ST IN NFL",
-       "kb": "SACKS",
-       "b": "0",
-       "rb": ""
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "INTERCEPTIONS",
+       "k": "INTERCEPTIONS",
        "a": "6",
+       "b": "4",
        "ra": "",
-       "kb": "INTERCEPTIONS",
-       "b": "3",
-       "rb": "10TH IN NFL"
+       "rb": "",
+       "win": "b"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "COMPLETION %",
+       "k": "COMPLETION %",
        "a": "73.4",
+       "b": "65.0",
        "ra": "",
-       "kb": "FORCED FUMBLES",
-       "b": "2",
-       "rb": ""
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "PASSER RATING",
+       "k": "PASSER RATING",
        "a": "115.9",
+       "b": "89.9",
        "ra": "",
-       "kb": "PASSES DEFENDED",
-       "b": "13",
-       "rb": "6TH IN NFL"
+       "rb": "",
+       "win": "a"
       }
      ],
-     "note": "Burrow leads the NFL in passing touchdowns (30). Ward is 6th in the NFL in passes defended (13)."
+     "note": "Burrow leads the NFL in passing touchdowns (30)."
     }
    ]
   },
@@ -487,12 +478,12 @@
       "years": 11,
       "age": 33,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/2976212.png",
-      "score": 1.66,
-      "star": 0.91,
+      "score": 1.64,
+      "star": 0.89,
       "known": 0.75,
       "ranks": {
-       "receivingYards": 42,
-       "receptions": 28,
+       "receivingYards": 44,
+       "receptions": 30,
        "receivingTouchdowns": 9
       },
       "season": {
@@ -532,11 +523,11 @@
       "years": 7,
       "age": 29,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3916148.png",
-      "score": 1.65,
-      "star": 0.99,
+      "score": 1.63,
+      "star": 0.98,
       "known": 0.66,
       "ranks": {
-       "rushingYards": 10,
+       "rushingYards": 11,
        "rushingTouchdowns": 15
       },
       "season": {
@@ -570,7 +561,7 @@
        "ra": "",
        "kb": "RUSH YARDS",
        "b": "813",
-       "rb": "10TH IN NFL"
+       "rb": ""
       },
       {
        "k": "",
@@ -613,7 +604,7 @@
        "rb": ""
       }
      ],
-     "note": "Diggs is 9th in the NFL in receiving touchdowns (6). Pollard is 10th in the NFL in rushing yards (813)."
+     "note": "Diggs is 9th in the NFL in receiving touchdowns (6)."
     }
    ]
   },
@@ -637,11 +628,11 @@
       "years": 6,
       "age": 28,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4036378.png",
-      "score": 1.67,
-      "star": 1.29,
+      "score": 1.66,
+      "star": 1.27,
       "known": 0.39,
       "ranks": {
-       "passingYards": 3,
+       "passingYards": 4,
        "passingTouchdowns": 9,
        "rushingTouchdowns": 46
       },
@@ -665,12 +656,12 @@
       "first": "Jordan",
       "last": "Love",
       "photo": {
-       "src": "data/stars/jordan-love-ecfb39a312.png",
-       "kind": "stand",
        "credit": "Love photo: SecretName101, CC BY-SA 4.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Jordan_Love_against_Chicago_Bears_Oct_11,_2026.jpg",
        "file": "File:Jordan Love against Chicago Bears Oct 11, 2026.jpg",
+       "kind": "stand",
+       "page": "https://commons.wikimedia.org/wiki/File:Jordan_Love_against_Chicago_Bears_Oct_11,_2026.jpg",
        "score": 1.45,
+       "src": "data/stars/jordan-love-ecfb39a312.png",
        "year": 2026
       }
      },
@@ -724,7 +715,7 @@
        "win": "",
        "ka": "PASS YARDS",
        "a": "3,036",
-       "ra": "3RD IN NFL",
+       "ra": "4TH IN NFL",
        "kb": "CATCHES",
        "b": "75",
        "rb": "5TH IN NFL"
@@ -770,7 +761,7 @@
        "rb": ""
       }
      ],
-     "note": "Love is 3rd in the NFL in passing yards (3,036). Olave is 3rd in the NFL in receiving yards (995)."
+     "note": "Love is 4th in the NFL in passing yards (3,036). Olave is 3rd in the NFL in receiving yards (995)."
     }
    ]
   },
@@ -799,9 +790,9 @@
       "known": 0.73,
       "ranks": {
        "rushingYards": 19,
-       "receivingYards": 50,
+       "receivingYards": 51,
        "rushingTouchdowns": 5,
-       "receptions": 29,
+       "receptions": 31,
        "receivingTouchdowns": 24
       },
       "season": {
@@ -1103,11 +1094,11 @@
       "years": 6,
       "age": 29,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4043130.png",
-      "score": 1.15,
-      "star": 0.48,
+      "score": 1.14,
+      "star": 0.47,
       "known": 0.67,
       "ranks": {
-       "totalTackles": 13
+       "totalTackles": 14
       },
       "season": {
        "totalTackles": "98",
@@ -1175,12 +1166,12 @@
       "first": "Alex",
       "last": "Singleton",
       "photo": {
-       "src": "data/stars/alex-singleton-3e450b2d36.png",
-       "kind": "stand",
        "credit": "Singleton photo: Tennessee Titans, CC BY 4.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Singleton_2025.png",
        "file": "File:Singleton 2025.png",
+       "kind": "stand",
+       "page": "https://commons.wikimedia.org/wiki/File:Singleton_2025.png",
        "score": 1.76,
+       "src": "data/stars/alex-singleton-3e450b2d36.png",
        "year": 2025
       }
      },
@@ -1446,7 +1437,7 @@
       "star": 1.3,
       "known": 0.75,
       "ranks": {
-       "passingYards": 6,
+       "passingYards": 7,
        "passingTouchdowns": 4,
        "rushingTouchdowns": 41
       },
@@ -1470,12 +1461,12 @@
       "first": "Kirk",
       "last": "Cousins",
       "photo": {
-       "src": "data/stars/kirk-cousins-9a4f973a58.png",
-       "kind": "cut",
        "credit": "Cousins photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Cousins_2022.jpg",
        "file": "File:Cousins 2022.jpg",
+       "kind": "cut",
+       "page": "https://commons.wikimedia.org/wiki/File:Cousins_2022.jpg",
        "score": 1.17,
+       "src": "data/stars/kirk-cousins-9a4f973a58.png",
        "year": 2022
       }
      },
@@ -1488,7 +1479,7 @@
        "ra": "5TH IN NFL",
        "kb": "PASS YARDS",
        "b": "2,968",
-       "rb": "6TH IN NFL"
+       "rb": "7TH IN NFL"
       },
       {
        "k": "",
@@ -1631,12 +1622,12 @@
       "first": "Drake",
       "last": "Maye",
       "photo": {
-       "src": "data/stars/drake-maye-a9737c0c01.png",
-       "kind": "cut",
        "credit": "Maye photo: Tennessee Titans, CC BY 3.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Drake_Maye_Patriots_vs_Titans_NOV2024.png_(section)_(cropped).png",
        "file": "File:Drake Maye Patriots vs Titans NOV2024.png (section) (cropped).png",
+       "kind": "cut",
+       "page": "https://commons.wikimedia.org/wiki/File:Drake_Maye_Patriots_vs_Titans_NOV2024.png_(section)_(cropped).png",
        "score": 1.27,
+       "src": "data/stars/drake-maye-a9737c0c01.png",
        "year": 2024
       }
      },
@@ -1707,10 +1698,10 @@
       "age": 25,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4432577.png",
       "score": 1.56,
-      "star": 1.25,
+      "star": 1.24,
       "known": 0.31,
       "ranks": {
-       "passingYards": 5,
+       "passingYards": 6,
        "passingTouchdowns": 3
       },
       "season": {
@@ -1788,7 +1779,7 @@
        "k": "PASS YARDS",
        "a": "3,002",
        "b": "2,241",
-       "ra": "5TH IN NFL",
+       "ra": "6TH IN NFL",
        "rb": "",
        "win": "a"
       },
