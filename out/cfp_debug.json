@@ -1,15 +1,12 @@
 {
+ "deployedHasFix": true,
+ "rk": false,
  "n": 0,
- "top": [],
- "confN": 0,
- "confAt": 0,
  "oddsN": 0,
- "oddsAt": 1796423133737,
+ "confN": 0,
  "boise": [],
- "g6": [],
  "field": null,
  "bumped": null,
- "hasNr": true,
- "ver": "",
+ "ms": 88,
  "errs": []
 }
