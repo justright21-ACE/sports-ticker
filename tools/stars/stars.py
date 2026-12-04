@@ -37,7 +37,7 @@ TSDB = 'https://www.thesportsdb.com/api/v1/json/123/'
 NOW = datetime.datetime.now(datetime.timezone.utc)
 PHOTO_DAYS = 60
 MARQUEE = 1.5                                            # both stars at least this: a marquee matchup
-PHOTO_RULES = 2                                          # bump to look for every photo again
+PHOTO_RULES = 3                                          # bump to look for every photo again
 OK_LICENSE = re.compile(r'^(CC[ -]?BY([ -]SA)?[ -]?\d|CC0|Public domain|PD|CC BY|CC BY-SA)', re.I)
 log = lambda *a: print(*a, flush=True)
 
@@ -509,7 +509,8 @@ PROMPTS = {
     'NFL': (['a full-body photo of an American football player in uniform standing on the field',
              'an American football player in uniform during a game', 'a football player in uniform and helmet on the sideline'],
             ['a person speaking into a microphone in an interview', 'a man wearing a suit and tie', 'a press conference at a podium',
-             'a close-up portrait of a face', 'a person in casual clothes', 'a group of several people posing together', 'fans in the stands', 'a person holding a trophy at a ceremony']),
+             'a close-up portrait of a face', 'a person in casual clothes', 'a group of several people posing together', 'fans in the stands', 'a person holding a trophy at a ceremony',
+             'a baseball or softball player in a baseball jersey', 'a soldier or honor guard in military uniform', 'a cheerleader or band member']),
     'BOX': (['a boxer in boxing trunks and gloves in the ring', 'a shirtless boxer with gloves posing', 'a boxer fighting in a boxing match'],
             ['a person speaking into a microphone in an interview', 'a man wearing a suit and tie', 'a press conference at a podium',
              'a close-up portrait of a face', 'a person in casual clothes', 'a group of several people posing together']),
@@ -590,6 +591,7 @@ def best_photo(name, kind, team='', nick='', jersey=''):
     for f in files:
         team_ok = kind != 'NFL' or (nick and nick.lower() in f['text'].lower()) or (team and team.lower() in f['text'].lower())
         if kind == 'NFL' and not team_ok and f['year'] < NOW.year - 1: continue
+        in_name = last_key in re.sub(r'^File:', '', f['file']).lower()
         b = fetch(f['thumb'], raw=True, timeout=60)
         if not b: continue
         try: im = Image.open(io.BytesIO(b)).convert('RGB')
@@ -619,10 +621,11 @@ def best_photo(name, kind, team='', nick='', jersey=''):
                 ocr, _ = M['ocr'](np.array(im.crop((int(x0), int(y0), int(x1), int(y1)))))
             except Exception:
                 ocr = None
-            nums = {re.sub(r'\D', '', t[1]) for t in (ocr or []) if re.fullmatch(r'\s*\d{1,2}\s*', t[1] or '') and (t[2] or 0) > 0.6}
+            nums = {re.sub(r'\D', '', t[1]) for t in (ocr or []) if re.fullmatch(r'\s*\d{1,2}\s*', t[1] or '') and float(t[2] or 0) > 0.6}
             if nums and str(int(jersey)) not in nums: continue        # another player's number
             if str(int(jersey)) in nums: num_bonus = 0.4
             if not team_ok and not num_bonus: continue               # not his team on file, and his number not seen
+            if not in_name and not num_bonus: continue               # only mentioned in the description: his number must show
         s = clip + 0.25 * min(1.0, tall / 2.4) + 0.05 * (f['year'] - NOW.year + 4) + num_bonus
         if not best or s > best[0]: best = (s, f, im, r.masks.xy[idx], (x0, y0, x1, y1), tall, clip)
     if not best: return None
