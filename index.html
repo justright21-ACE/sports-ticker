@@ -7769,7 +7769,17 @@ function htTick() {
    finalists (from ESPN's headlines); after it, the winner for a day. */
 var BOWL_IDS = { USC: '30', WIS: '275' };                   // ESPN team ids (other favorites: found in today's games)
 var bowls = { at: 0, list: [] }, heis = { at: 0, fin: [], win: '', winAt: 0 };
-var HEISMAN = { day: '2026-12-12', time: '18:00', tv: 'ABC', where: 'New York City', note: 'start time to be confirmed' };   // CT; 7 ET on ABC last year
+var HEISMAN = { day: '2026-12-12', time: '18:00', tv: 'ABC', where: 'New York City', note: '' };   // CT: 7 p.m. ET on ABC (ESPN, announced Dec 5)
+/* the start time and channel, once ESPN announces them ("...Heisman Trophy Ceremony Saturday at 7 p.m. ET on ABC"): read from its
+   college football headlines during Heisman week and kept on this screen */
+(function () { try { var sv = JSON.parse(window.localStorage.getItem('fcw_heis_' + HEISMAN.day) || 'null'); if (sv && sv.time) { HEISMAN.time = sv.time; if (sv.tv) HEISMAN.tv = sv.tv; HEISMAN.note = ''; } } catch (e) {} })();
+function heisTimeFrom(txt) {
+  var m = String(txt || '').match(/heisman[\s\S]{0,160}?\b(\d{1,2})(?::(\d{2}))?\s*(?:p\.\s?m\.?|pm)\s*(ET|EST|Eastern|CT|CST|Central)\b(?:[\s\S]{0,40}?\bon\s+(ABC|ESPN2?|ESPNU)\b)?/i);
+  if (!m) return null;
+  var h = (+m[1] % 12) + 12, mi = +(m[2] || 0), off = /^(ET|EST|Eastern)$/i.test(m[3]) ? 5 : 6, p = HEISMAN.day.split('-');
+  var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], h + off, mi));       // standard time in December
+  return { time: pad(d.getHours()) + ':' + pad(d.getMinutes()), tv: m[4] ? m[4].toUpperCase() : '' };
+}
 function favCfbId(ab) {
   if (BOWL_IDS[ab]) return BOWL_IDS[ab];
   var g = (state.data.ncaaf && state.data.ncaaf.games) || [];
@@ -8010,6 +8020,9 @@ function loadHeisman(cb) {
     var A = (!err && data && data.articles) || [];
     for (var i = 0; i < A.length; i++) {
       var hl = String(A[i].headline || ''), m;
+      if (true) { var ht = heisTimeFrom(hl + ' ' + (A[i].description || '')); if (ht) {
+        HEISMAN.time = ht.time; if (ht.tv) HEISMAN.tv = ht.tv; HEISMAN.note = '';
+        try { window.localStorage.setItem('fcw_heis_' + HEISMAN.day, JSON.stringify(ht)); } catch (e) {} } }
       if (!heis.win && now > hd - 3600000 && (m = hl.match(/^(.+?) wins (?:the )?(?:\d{4} )?Heisman/i))) { heis.win = m[1].replace(/^[^:]*:\s*/, ''); heis.winAt = now; }
       if (!heis.fin.length && /finalists?/i.test(hl) && /heisman/i.test(hl)) {
         var part = hl.indexOf(':') > 0 ? hl.split(':').slice(1).join(':') : hl.replace(/\s+(?:are|named|announced as|among).*$/i, '');
