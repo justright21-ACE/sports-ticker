@@ -8,11 +8,14 @@ GitHub secret CFBD_API_KEY (never in the code), plus ESPN's team list for logos 
   - your teams' classes (USC, Wisconsin): each commit, the star counts, the average rating
   - a feed of moves: compares every recruit's school with last time (data/recruits-state.json) and notes new
     commits, flips and decommitments by 4- and 5-stars and anyone tied to your teams
+  - the transfer portal for your teams: who's coming in (and from where), who's left (and where he landed),
+    with the portal moves in the same feed
 No key yet: prints a note and changes nothing.
 """
 import json, os, sys, time, urllib.request, urllib.parse, datetime
 
 MINE = ['USC', 'Wisconsin']
+PORTAL_OPENS = '2027-01-04'          # the January window (the ticker counts down to it); update each season
 OUT, STATE = 'data/recruits.json', 'data/recruits-state.json'
 API = 'https://api.collegefootballdata.com'
 ESPN_TEAMS = 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams?limit=1000'
@@ -142,7 +145,50 @@ def main():
                 tm = look(teams, ev[side]) if ev[side] else {}
                 ev[side + 'Logo'], ev[side + 'Ab'] = tm.get('logo', ''), tm.get('ab', '')
             feed.insert(0, ev)
+    # the transfer portal (CollegeFootballData's season = the season the players transfer for)
+    try:
+        portal = get(API + '/player/portal?year=%d' % year, key) or []
+    except Exception as e:
+        print('portal unavailable:', e)
+        portal = None
+    pmine, pseen = {}, {}
+    prev_p = st.get('portal') if st.get('year') == year else None
+    for x in portal or []:
+        o, d = x.get('origin') or '', x.get('destination') or ''
+        if o not in MINE and d not in MINE:
+            continue
+        name = ' '.join([v for v in (x.get('firstName'), x.get('lastName')) if v]).strip()
+        if not name:
+            continue
+        pid = (name + '|' + o).lower()
+        try:
+            rt = round(float(x.get('rating') or 0), 4)
+        except (TypeError, ValueError):
+            rt = 0
+        e = {'name': name, 'pos': x.get('position') or '', 'stars': int(x.get('stars') or 0), 'rating': rt,
+             'from': o, 'to': d, 'date': (x.get('transferDate') or '')[:10], 'elig': x.get('eligibility') or ''}
+        for side in ('from', 'to'):
+            tm = look(teams, e[side]) if e[side] else {}
+            e[side + 'Logo'], e[side + 'Ab'] = tm.get('logo', ''), tm.get('ab', '')
+        for m in MINE:
+            box = pmine.setdefault(m, {'in': [], 'out': []})
+            if d == m:
+                box['in'].append(e)
+            if o == m:
+                box['out'].append(e)
+        pseen[pid] = d
+        if prev_p is not None and prev_p.get(pid, None) != d:          # new in the portal, or just picked a school
+            kind = 'pin' if d in MINE else 'pout'
+            if pid in prev_p and o in MINE and d and d not in MINE:
+                kind = 'pland'                                         # one of yours found his new school
+            ev = {'t': stamp, 'kind': kind, 'name': name, 'pos': e['pos'], 'stars': e['stars'], 'rank': None, 'to': d, 'from': o,
+                  'toLogo': e['toLogo'], 'toAb': e['toAb'], 'fromLogo': e['fromLogo'], 'fromAb': e['fromAb']}
+            feed.insert(0, ev)
+    for m in pmine:
+        for k in ('in', 'out'):
+            pmine[m][k].sort(key=lambda e: (-e['stars'], -e['rating'], e['name']))
     st = {'year': year, 'teams': {p['id']: p['team'] for p in P}}   # every recruit's school, for next time
+    st['portal'] = pseen if portal is not None else (prev_p or {})
     feed = feed[:40]
 
     logos = {}
@@ -150,7 +196,14 @@ def main():
         if p['team'] and p['team'] not in logos:
             t = look(teams, p['team'])
             logos[p['team']] = {'logo': t.get('logo', ''), 'ab': t.get('ab', ''), 'color': t.get('color', '')}
-    out = {'year': year, 'source': '247Sports Composite via CollegeFootballData.com', 'mine': mine, 'table': table, 'top': top, 'logos': logos, 'feed': feed}
+    out = {'year': year, 'source': '247Sports Composite via CollegeFootballData.com', 'mine': mine, 'table': table, 'top': top, 'logos': logos, 'feed': feed,
+           'portal': {'opens': PORTAL_OPENS, 'teams': pmine}}
+    if portal is None:                                                  # the portal list didn't load: keep the last one
+        try:
+            with open(OUT) as f:
+                out['portal'] = json.load(f).get('portal') or out['portal']
+        except Exception:
+            pass
     old = None
     try:
         with open(OUT) as f:
