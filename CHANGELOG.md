@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: lights fix
+- The game-glow change broke every light show (a missing line: "name 'Module' is not defined"), from when the tablet picked it up this morning until this fix. Fixed and tested with a stand-in for the bulbs.
+- A Kasa device that isn't a light (a plug, a switch) is now left alone quietly instead of filling the log with errors; a test flash closes its connections when it's done.
+
 ## Dec 5 2026: the tablet is the hub
 - The remote, the TVs and the lights stopped working through ntfy.sh this morning: the free service limits each internet address, and it kept refusing the house. Now the lights tablet carries the messages itself, on the home Wi-Fi: nothing outside can limit it.
 - The tablet also serves the ticker to the TVs: http://<tablet's address>:8080/index.html (matchup.html, stats.html, remote.html the same way). It keeps a copy of every page and picture from the GitHub site (pages re-checked every minute, data every 20 seconds, pictures weekly), so a TV keeps working through an internet blip. Scores still come straight from ESPN.
