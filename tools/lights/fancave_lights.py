@@ -90,6 +90,10 @@ DEFAULTS = {
     'game_glow': True,                    # while your team plays: a low glow in its colors (brighter ahead, dim behind), a slow pulse in the
                                           # red zone, amber when the other team is in yours, a tense pulse in a close finish (the remote turns it on / off)
     'glow_brightness': 60,
+    'pregame': True,                      # your team's game: the bulbs fade into its colors 30 minutes before the start
+    'postgame': True,                     # after a win the bulbs ease back over a minute; after a loss, one slow fade
+    'quiet_hours': True,                  # 11 PM to 7 AM: everything plays softer (quiet_start / quiet_end / quiet_brightness %)
+    'quiet_start': 23, 'quiet_end': 7, 'quiet_brightness': 35,
     'dance': True,                        # touchdowns (your teams, big games, the game you hold with the remote) and Ronaldo's goals: the bulbs dance (False: flash together)
     'hub': True,                          # the tablet is the room's hub: serves the ticker to the TVs and carries the remote's messages
     'hub_port': 8080,                     # (TVs: http://<this tablet's address>:8080/index.html)                # the brightest the glow gets (the shows still use 'brightness')
@@ -124,6 +128,19 @@ def load_cfg():
     except FileNotFoundError:
         pass
     return cfg
+
+
+def quiet_now(cfg):
+    """Quiet hours (11 PM to 7 AM by default): everything plays softer."""
+    if not cfg.get('quiet_hours', True):
+        return False
+    h = datetime.datetime.now().hour
+    a, b = int(cfg.get('quiet_start', 23)), int(cfg.get('quiet_end', 7))
+    return (h >= a or h < b) if a > b else (a <= h < b)
+
+
+def soft(cfg):
+    return float(cfg.get('quiet_brightness', 35)) / 100 if quiet_now(cfg) else 1.0
 
 
 def save_key(k, v):
@@ -251,8 +268,8 @@ class Bulbs:
         await self._each(keep)
         return saved
 
-    async def restore_all(self, saved):
-        await self._each(lambda d: self._restore(d, (saved or {}).get(d.host)))
+    async def restore_all(self, saved, ms=0):
+        await self._each(lambda d: self._restore(d, (saved or {}).get(d.host), ms))
 
     async def glow(self, c, bri, ms=1500):
         """Every bulb to one color at a brightness, fading over ms milliseconds."""
@@ -264,7 +281,7 @@ class Bulbs:
                 return
             if not d.is_on:
                 await d.turn_on()
-            await d.modules[Module.Light].set_hsv(hh, s, max(1, min(100, int(bri))), transition=int(ms))
+            await d.modules[Module.Light].set_hsv(hh, s, max(1, min(100, int(bri * soft(self.cfg)))), transition=int(ms))
 
         await self._each(paint)
 
@@ -280,7 +297,7 @@ class Bulbs:
         saved = await self.snapshot()
         log('show', label, '(%d changes)' % len(steps))
         order = list(self.cfg['bulbs'])
-        top = int(self.cfg['brightness'])
+        top = int(self.cfg['brightness']) * soft(self.cfg)
         for st in steps:
             # a step: (color, seconds) for every bulb alike, or a dance step: ([a color per bulb...], seconds, brightness %, fade ms)
             c, step = st[0], st[1]
@@ -308,19 +325,25 @@ class Bulbs:
             await asyncio.sleep(max(0.1, step - (time.time() - t0)))
         await self._each(lambda d: self._restore(d, saved.get(d.host)))
 
-    async def _restore(self, d, s):
+    async def _restore(self, d, s, ms=0):
         from kasa import Module
         if not s or Module.Light not in d.modules:
             return
         on, hsv, ct, br = s
         L = d.modules[Module.Light]
         if not on:
+            if ms:                                                  # fade down, then off
+                try:
+                    await L.set_brightness(1, transition=int(ms))
+                    await asyncio.sleep(ms / 1000.0)
+                except Exception:
+                    pass
             await d.turn_off()
             return
         if ct:
-            await L.set_color_temp(ct, brightness=br, transition=0)
+            await L.set_color_temp(ct, brightness=br, transition=int(ms))
         elif hsv:
-            await L.set_hsv(hsv[0], hsv[1], hsv[2], transition=0)
+            await L.set_hsv(hsv[0], hsv[1], hsv[2], transition=int(ms))
 
 
 # ---------------------------------------------------------------- the hub
@@ -728,6 +751,8 @@ class Watcher:
         self.focus, self.max_t = None, 0                              # the phone remote's held game: {lg, id, away, home, until}
         self.il = {}                                                  # Illinois schools ranked right now: {lg: {abbreviations}}
         self.amb, self.amb_on = {}, bool(cfg.get('game_glow', True))  # game glow: your live games' situations
+        self.post = []                                                # postgame: your team's final, for the glow loop (win: ease back; loss: a slow fade)
+        self.movie = 0                                                # movie night: no shows or glow until this time (0: off)
         CFG_TZ[0] = cfg['timezone']
         CFG_TOP10[0] = bool(cfg.get('top10_matchups', True))
 
@@ -809,6 +834,16 @@ class Watcher:
                 self.focus['until'] = min(self.focus['until'], time.time() + 900)   # held until the final: done 15 minutes after it
             if ours and live:
                 self.glow_note(lg, gid, comp, side, ours, sa, sh, per)
+            elif ours and state == 'pre' and self.cfg.get('pregame', True):
+                try:
+                    t0 = datetime.datetime.fromisoformat(str(ev.get('date')).replace('Z', '+00:00')).timestamp()
+                except (ValueError, TypeError):
+                    t0 = 0
+                if 0 < t0 - time.time() <= 30 * 60:                   # pregame: the bulbs fade into your team's colors
+                    self.glow_note(lg, gid, comp, side, ours, 0, 0, 0)
+                    self.amb[gid]['pre'] = True
+                else:
+                    self.amb.pop(gid, None)
             else:
                 self.amb.pop(gid, None)
             if live:
@@ -895,13 +930,15 @@ class Watcher:
         secs = clock_secs(comp)
         tense = abs(my - th) <= close and (per > reg or (per == reg and (lg == 'mlb' or 0 <= secs <= 120)))
         self.amb[gid] = {'lg': lg, 'ab': ab(me), 'cols': team_colors(lg, side[me]['team']), 'lead': (my > th) - (my < th),
-                         'rz': rz, 'opp': opp, 'tense': tense, 'at': time.time(), 'focus': self.is_focus(lg, gid, ab('away'), ab('home'))}
+                         'rz': rz, 'opp': opp, 'tense': tense, 'at': time.time(), 'focus': self.is_focus(lg, gid, ab('away'), ab('home')), 'pre': False}
 
     def glow_frame(self, v, tick):
         """(color, brightness, fade ms), and whether it pulses."""
         c1 = v['cols'][0] or 'ffffff'
         c2 = v['cols'][1] or c1
         top = max(5, min(100, int(self.cfg.get('glow_brightness', 60))))
+        if v.get('pre'):                                              # pregame: a slow fade in (20 seconds) to a soft glow
+            return (c1, max(3, int(top * 0.45)), 20000), False
         if v['rz']:                                                   # your team in the red zone: its colors, back and forth
             return (c1 if tick % 2 else c2, top, 1500), True
         if v['opp']:                                                  # the other team in your red zone: amber, breathing
@@ -918,16 +955,41 @@ class Watcher:
             await asyncio.sleep(2)
             tick += 1
             now = time.time()
-            for k in [k for k, v in self.amb.items() if now - v['at'] > 60]:
+            for k in [k for k, v in self.amb.items() if now - v['at'] > 150]:
                 self.amb.pop(k, None)                                 # not seen for a minute: over, or no longer watched
             pick = None
-            if self.amb_on and self.amb:
+            if self.movie and now > self.movie:
+                self.movie = 0
+                log('movie night: over, the lights are back on')
+                self.say()
+            if self.post and not self.bulbs.busy and self.queue.empty() and now >= self.post[0]['at']:
+                fx = self.post.pop(0)                                 # postgame, after the win show (if any) has played
+                if self.movie:
+                    continue
+                try:
+                    base = saved if active else await self.bulbs.snapshot()
+                    c1 = fx['cols'][0] or 'ffffff'
+                    if fx['res'] == 'w':                              # a win: the team color, full, then ease back over a minute
+                        log('postgame: win, easing back over a minute')
+                        await self.bulbs.glow(c1, 100, 1000)
+                        await asyncio.sleep(4)
+                        await self.bulbs.restore_all(base, 60000)
+                    else:                                             # a loss: one slow fade
+                        log('postgame: loss, one slow fade')
+                        await self.bulbs.glow(c1, 25, 3000)
+                        await asyncio.sleep(4)
+                        await self.bulbs.restore_all(base, 20000)
+                    active, last = False, None
+                except Exception as e:
+                    log('postgame failed:', type(e).__name__, e)
+                continue
+            if self.amb_on and self.amb and not self.movie:
                 pick = sorted(self.amb.values(), key=lambda v: (not v['focus'], order.index(v['lg']) if v['lg'] in order else 99))[0]
             if self.bulbs.busy:
                 continue
             try:
                 if not pick:
-                    if active:
+                    if active and not self.post:                      # (a postgame coming: it does the easing back)
                         await self.bulbs.restore_all(saved)
                         active, last = False, None
                         log('game glow: off, the bulbs are back to how they were')
@@ -947,6 +1009,10 @@ class Watcher:
         if not fin or p['fin'] or sa == sh:
             return
         w = 'away' if sa > sh else 'home'
+        if ours and self.cfg.get('postgame', True):
+            me = ours[0]
+            self.post.append({'res': 'w' if w in ours else 'l', 'cols': team_colors(lg, side[w if w in ours else me]['team']),
+                              'at': time.time() + float(self.cfg['delay_sec']) + 3})
         if ours and w in ours and self.cfg['moments'].get('wins'):
             self.add(lg, gid + ':win', side[w]['team'], 'WIN', 'win', 0)
         elif basket and w in sides:
@@ -960,6 +1026,9 @@ class Watcher:
         if kind == 'td' and self.cfg.get('dance', True):
             kind = 'dance'                                            # every touchdown the lights show (your teams, big games, the game you're holding): a dance
         label = '%s %s %s' % (lg.upper(), team.get('abbreviation', ''), what)
+        if self.movie and now < self.movie:
+            log('skipped (movie night):', label)
+            return
         gid = key.split(':')[0]
         aw, hm = self.games.get(gid, ('', ''))
         if self.focused() and not self.is_focus(lg, gid, aw, hm) and not (prio == 0 and self.cfg.get('focus_keep_my_teams', True)):
@@ -988,8 +1057,10 @@ class Watcher:
         if not code:
             return
         f = self.focus if self.focus and time.time() < self.focus['until'] else None
+        mv = self.movie if self.movie and time.time() < self.movie else 0
         msg = {'cmd': 'here', 'from': 'lights', 'screen': 'lights', 'name': '', 'held': int(f['until'] * 1000) if f else 0, 'glow': self.amb_on,
-               'showing': ('Only %s @ %s%s' % (f['away'], f['home'], ' + your teams' if self.cfg.get('focus_keep_my_teams', True) else '')) if f else 'Your teams + big games'}
+               'movie': int(mv * 1000), 'quiet': bool(self.cfg.get('quiet_hours', True)), 'quietNow': quiet_now(self.cfg),
+               'showing': 'Movie night: lights off' if mv else (('Only %s @ %s%s' % (f['away'], f['home'], ' + your teams' if self.cfg.get('focus_keep_my_teams', True) else '')) if f else 'Your teams + big games')}
         def go():
             try:
                 urllib.request.urlopen(urllib.request.Request(NTFY[0] + 'fancave-remote-' + code, data=json.dumps(msg).encode(),
@@ -1021,6 +1092,25 @@ class Watcher:
             except Exception as e:
                 log('glow: could not save the setting:', type(e).__name__, e)
             log('game glow:', 'on' if self.amb_on else 'off', '(remote)')
+            self.say()
+        elif cmd == 'lights':                                        # the remote's light controls
+            act = m.get('act')
+            if act == 'test':
+                self.seq += 1
+                cols = COLORS.get('nfl:CHI')
+                self.queue.put_nowait((0, self.seq, time.time(), time.time(), 'dance', cols, None, 'TEST (remote)', None))
+                log('remote: test flash')
+            elif act == 'movie':
+                hrs = min(float(m.get('hours') or 4), 12)
+                self.movie = time.time() + hrs * 3600 if m.get('on') else 0
+                log('movie night:', ('on for %g hours' % hrs) if self.movie else 'off', '(remote)')
+            elif act == 'quiet':
+                self.cfg['quiet_hours'] = bool(m.get('on'))
+                try:
+                    save_key('quiet_hours', self.cfg['quiet_hours'])
+                except Exception:
+                    pass
+                log('quiet hours:', 'on' if self.cfg['quiet_hours'] else 'off', '(remote)')
             self.say()
         elif cmd == 'normal':
             if self.focus:

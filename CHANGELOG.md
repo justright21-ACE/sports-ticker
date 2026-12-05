@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: pregame, postgame, and light controls on the remote
+- Pregame: 30 minutes before your team's game the bulbs fade (over 20 seconds) into a soft glow in its colors, then the kickoff show and the game glow take over. Off with "pregame": false.
+- Postgame: after a win (once the win show has played) the bulbs go full team color, then ease back to normal over a minute; after a loss, one slow fade back. Off with "postgame": false.
+- The remote's Lights row has Movie night (no shows or glow for 4 hours, or until you turn it off), Quiet 11PM-7AM (everything plays at 35% brightness overnight; on by default), and Test flash (the touchdown dance in Bears colors), next to Game glow.
+
 ## Dec 5 2026: the Heisman time, by itself
 - The Heisman card now has the time: Saturday, Dec 12, 7 p.m. ET (6 p.m. on the TVs' clock) on ABC.
 - From now on the ticker reads the start time and channel from ESPN's college football headlines during Heisman week ("...Saturday at 7 p.m. ET on ABC"), so it updates itself if it's announced or changes, without anyone typing it in.
