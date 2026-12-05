@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: Illinois schools
+- Any Division I school in Illinois in the college football or basketball Top 25 (Illinois, Northwestern, Northern Illinois, Illinois State, Loyola Chicago, DePaul, Bradley…) counts as one of your teams while it's ranked, on the screens (`?illinois=0` off) and the lights.
+- Lights: Illinois and Northwestern in any bowl or Playoff game get the your-team show (their scores and the win), ranked or not.
+
 ## Dec 5 2026: championship weekend, Selection Day, bowls, the Heisman; more for the lights
 - CFP bracket: once a conference title game is played, its winner gets the automatic bid (an unranked champion too, seeded last, NR), not just the league's highest-ranked team. After the committee's final ranking it says "The field · Selection Day".
 - Selection Day: when one of your college teams is in the field, the main TV gives it a 15-second full-screen moment (IN THE PLAYOFF, the seed, the first game) once, and tells the lights (through the phone remote's channel) to play a show in its colors.
