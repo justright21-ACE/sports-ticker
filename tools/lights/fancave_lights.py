@@ -23,6 +23,9 @@ What flashes:
     (NFL and Top 25 college football within 8 in the 4th, national-TV NBA within 5
     in the last 5 minutes, a Top 25 team or an NFL favorite losing in the 2nd half)
   - a record broken or tied (the ticker's record alerts): gold and white
+Game glow (on by default; the remote's Lights row turns it on / off): while your team plays, the bulbs glow low in its
+colors, brighter when it's ahead, dim when it's behind; its colors trade back and forth in the red zone, amber breathes
+when the other team is in yours, and a close finish pulses. When the game ends they go back to how they were.
 After a show each bulb goes back to exactly how it was. With your phone remote's code in lights.json, holding a
 game with the remote narrows the lights to that game (plus your teams, by default) until the hold ends.
 Each game show also tells the ticker's screens
@@ -74,8 +77,11 @@ DEFAULTS = {
     'focus_keep_my_teams': True,          # ...and still for your own teams' games (False: only the game you picked)
     'cr7_goals': True,                    # Cristiano Ronaldo scores (Al Nassr): a goal show in yellow and blue
     'fights': True,                       # UFC main events (and title fights) and boxing main events: the result, a knockout bigger
-    'top10_matchups': True,
-    'illinois_ranked': True,              # an Illinois school in the college football / basketball Top 25 counts as one of your teams while ranked               # college football: two Top 10 teams playing each other is a big game (kickoff and scores)
+    'top10_matchups': True,               # college football: two Top 10 teams playing each other is a big game (kickoff and scores)
+    'illinois_ranked': True,              # an Illinois school in the college football / basketball Top 25 counts as one of your teams while ranked
+    'game_glow': True,                    # while your team plays: a low glow in its colors (brighter ahead, dim behind), a slow pulse in the
+                                          # red zone, amber when the other team is in yours, a tense pulse in a close finish (the remote turns it on / off)
+    'glow_brightness': 60,                # the brightest the glow gets (the shows still use 'brightness')
 }
 # your teams' colors, already bulb-friendly (a bulb can't show navy or black: those become a bright version or white)
 COLORS = {
@@ -107,6 +113,17 @@ def load_cfg():
     except FileNotFoundError:
         pass
     return cfg
+
+
+def save_key(k, v):
+    """One setting into lights.json, leaving the rest of the file as it is."""
+    try:
+        with open(CFG) as f:
+            mine = json.load(f)
+    except (FileNotFoundError, ValueError):
+        mine = {}
+    mine[k] = v
+    save_cfg(mine)
 
 
 def save_cfg(cfg):
@@ -161,7 +178,7 @@ def hsv_of(h):
 # ---------------------------------------------------------------- bulbs
 class Bulbs:
     def __init__(self, cfg):
-        self.cfg, self.devs = cfg, {}
+        self.cfg, self.devs, self.busy = cfg, {}, False
 
     def _creds(self):
         from kasa import Credentials
@@ -191,7 +208,8 @@ class Bulbs:
         step = float(self.cfg['step_sec'])
         await self.play([((cols[i % 2] or ''), step) for i in range(max(1, n))], label)
 
-    async def play(self, steps, label=''):
+    async def snapshot(self):
+        """Each bulb's light right now (on/off, color or white, brightness), to put back later."""
         from kasa import Module
         saved = {}
 
@@ -205,6 +223,32 @@ class Bulbs:
             saved[d.host] = (d.is_on, tuple(L.hsv) if not ct else None, ct, L.brightness)
 
         await self._each(keep)
+        return saved
+
+    async def restore_all(self, saved):
+        await self._each(lambda d: self._restore(d, (saved or {}).get(d.host)))
+
+    async def glow(self, c, bri, ms=1500):
+        """Every bulb to one color at a brightness, fading over ms milliseconds."""
+        from kasa import Module
+        hh, s = hsv_of(c)
+
+        async def paint(d):
+            if not d.is_on:
+                await d.turn_on()
+            await d.modules[Module.Light].set_hsv(hh, s, max(1, min(100, int(bri))), transition=int(ms))
+
+        await self._each(paint)
+
+    async def play(self, steps, label=''):
+        self.busy = True
+        try:
+            await self._play(steps, label)
+        finally:
+            self.busy = False
+
+    async def _play(self, steps, label=''):
+        saved = await self.snapshot()
         log('show', label, '(%d changes)' % len(steps))
         for c, step in steps:
             t0 = time.time()
@@ -401,6 +445,7 @@ class Watcher:
         self.games, self.tasks = {}, set()                            # game id: (away, home), for telling the screens
         self.focus, self.max_t = None, 0                              # the phone remote's held game: {lg, id, away, home, until}
         self.il = {}                                                  # Illinois schools ranked right now: {lg: {abbreviations}}
+        self.amb, self.amb_on = {}, bool(cfg.get('game_glow', True))  # game glow: your live games' situations
         CFG_TZ[0] = cfg['timezone']
         CFG_TOP10[0] = bool(cfg.get('top10_matchups', True))
 
@@ -478,6 +523,10 @@ class Watcher:
                 continue
             gid = str(ev.get('id'))
             self.games[gid] = (str(a['team'].get('abbreviation') or ''), str(h['team'].get('abbreviation') or ''))
+            if ours and live:
+                self.glow_note(lg, gid, comp, side, ours, sa, sh, per)
+            else:
+                self.amb.pop(gid, None)
             if live:
                 live_any = True
             p = self.seen.get(gid)
@@ -537,6 +586,78 @@ class Watcher:
             self.final(lg, gid, side, sa, sh, fin, p, ours, sides, basket, tag, prio)   # (after the winning score's own show)
         return live_any
 
+    def glow_note(self, lg, gid, comp, side, ours, sa, sh, per):
+        """Game glow: where your team's live game stands (ahead / behind, red zones, a close finish)."""
+        ab = lambda x: str(side[x]['team'].get('abbreviation') or '').upper()
+        me = ours[0]
+        if len(ours) > 1:                                             # both teams yours: the one listed first in your teams
+            order = [t.upper() for t in self.cfg['teams'].get(lg, [])]
+            me = min(ours, key=lambda x: order.index(ab(x)) if ab(x) in order else 99)
+        op = 'home' if me == 'away' else 'away'
+        my, th = (sa, sh) if me == 'away' else (sh, sa)
+        sit = comp.get('situation') or {}
+        rz = opp = False
+        if lg in ('nfl', 'ncaaf'):
+            pos = str(sit.get('possession') or '')
+            try:
+                yds = int(sit.get('yardsToEndzone') or 99)
+            except (TypeError, ValueError):
+                yds = 99
+            if pos and (sit.get('isRedZone') or 0 < yds <= 20):
+                rz = pos == str(side[me]['team'].get('id'))
+                opp = pos == str(side[op]['team'].get('id'))
+        reg = {'nfl': 4, 'ncaaf': 4, 'nba': 4, 'wnba': 4, 'ncaab': 2, 'nhl': 3, 'mlb': 9}.get(lg, 2)
+        close = {'nfl': 8, 'ncaaf': 8, 'nba': 6, 'wnba': 6, 'ncaab': 6, 'nhl': 1, 'mlb': 2}.get(lg, 1)
+        secs = clock_secs(comp)
+        tense = abs(my - th) <= close and (per > reg or (per == reg and (lg == 'mlb' or 0 <= secs <= 120)))
+        self.amb[gid] = {'lg': lg, 'ab': ab(me), 'cols': team_colors(lg, side[me]['team']), 'lead': (my > th) - (my < th),
+                         'rz': rz, 'opp': opp, 'tense': tense, 'at': time.time(), 'focus': self.is_focus(lg, gid, ab('away'), ab('home'))}
+
+    def glow_frame(self, v, tick):
+        """(color, brightness, fade ms), and whether it pulses."""
+        c1 = v['cols'][0] or 'ffffff'
+        c2 = v['cols'][1] or c1
+        top = max(5, min(100, int(self.cfg.get('glow_brightness', 60))))
+        if v['rz']:                                                   # your team in the red zone: its colors, back and forth
+            return (c1 if tick % 2 else c2, top, 1500), True
+        if v['opp']:                                                  # the other team in your red zone: amber, breathing
+            return ('ffb400', top if tick % 2 else max(3, top // 4), 1500), True
+        if v['tense']:                                                # a close finish: your color, pulsing faster
+            return (c1, top if tick % 2 else max(3, top // 5), 900), True
+        return (c1, max(3, int(top * {1: 0.7, 0: 0.4, -1: 0.15}[v['lead']])), 3000), False
+
+    async def glow_loop(self):
+        """Game glow: every 2 seconds, the bulbs follow your live game (a show plays over it, then the glow comes back).
+        When the game ends, or you turn it off, the bulbs go back to how they were."""
+        saved, active, last, tick, order = None, False, None, 0, list(LEAGUES)
+        while True:
+            await asyncio.sleep(2)
+            tick += 1
+            now = time.time()
+            for k in [k for k, v in self.amb.items() if now - v['at'] > 60]:
+                self.amb.pop(k, None)                                 # not seen for a minute: over, or no longer watched
+            pick = None
+            if self.amb_on and self.amb:
+                pick = sorted(self.amb.values(), key=lambda v: (not v['focus'], order.index(v['lg']) if v['lg'] in order else 99))[0]
+            if self.bulbs.busy:
+                continue
+            try:
+                if not pick:
+                    if active:
+                        await self.bulbs.restore_all(saved)
+                        active, last = False, None
+                        log('game glow: off, the bulbs are back to how they were')
+                    continue
+                if not active:
+                    saved, active = await self.bulbs.snapshot(), True
+                    log('game glow: on for', pick['lg'].upper(), pick['ab'])
+                frame, pulse = self.glow_frame(pick, tick)
+                if pulse or frame != last:
+                    await self.bulbs.glow(*frame)
+                    last = frame
+            except Exception as e:
+                log('game glow failed:', type(e).__name__, e)
+
     def final(self, lg, gid, side, sa, sh, fin, p, ours, sides, basket, tag, prio):
         """The final: your team won (every sport): the victory show; big basketball games: the winner."""
         if not fin or p['fin'] or sa == sh:
@@ -581,7 +702,7 @@ class Watcher:
         if not code:
             return
         f = self.focus if self.focus and time.time() < self.focus['until'] else None
-        msg = {'cmd': 'here', 'from': 'lights', 'screen': 'lights', 'name': '', 'held': int(f['until'] * 1000) if f else 0,
+        msg = {'cmd': 'here', 'from': 'lights', 'screen': 'lights', 'name': '', 'held': int(f['until'] * 1000) if f else 0, 'glow': self.amb_on,
                'showing': ('Only %s @ %s%s' % (f['away'], f['home'], ' + your teams' if self.cfg.get('focus_keep_my_teams', True) else '')) if f else 'Your teams + big games'}
         def go():
             try:
@@ -605,6 +726,15 @@ class Watcher:
             lg, ab = str(m.get('lg') or ''), str(m.get('team')).upper()
             if self.mine(lg, ab) or lg + ':' + ab in COLORS:
                 self.add(lg, 'cele:%s:%s' % (ab, m.get('what', '')), {'abbreviation': ab}, str(m.get('what') or 'big moment').upper(), 'win', 0)
+        elif cmd == 'glow':                                          # game glow on / off from the remote (kept in lights.json)
+            self.amb_on = bool(m.get('on'))
+            self.cfg['game_glow'] = self.amb_on
+            try:
+                save_key('game_glow', self.amb_on)
+            except Exception as e:
+                log('glow: could not save the setting:', type(e).__name__, e)
+            log('game glow:', 'on' if self.amb_on else 'off', '(remote)')
+            self.say()
         elif cmd == 'normal':
             if self.focus:
                 log('remote: back to everything')
@@ -975,7 +1105,7 @@ async def cmd_run():
     w = Watcher(cfg, Bulbs(cfg))
     if cfg.get('remote_code'):
         log('remote: on (holding a game narrows the lights to it%s)' % (' + your teams' if cfg.get('focus_keep_my_teams', True) else ''))
-    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote(), w.cr7(), w.fights(), w.illinois())
+    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote(), w.cr7(), w.fights(), w.illinois(), w.glow_loop())
 
 
 def main():

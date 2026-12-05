@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: game glow (lights)
+- While one of your teams plays, the bulbs glow low in its colors: brighter ahead, softer tied, dim behind. Football: its two colors trade back and forth in the red zone; amber breathes when the other team is in your red zone. A close finish (last 2 minutes, or overtime / extra innings) pulses. Shows still play on top, and the glow comes back after.
+- When the game ends, the bulbs go back to exactly how they were. Two of your teams at once: the one you're holding with the remote, else the NFL first.
+- The phone remote's Lights row has a Game glow ON/OFF button (saved on the tablet). `glow_brightness` in lights.json sets how bright it gets (60 by default).
+
 ## Dec 5 2026: live playoff picture and clinching lines
 - Playoff Picture (NFL, NBA, WNBA, MLB): while games are on, it re-seeds as if the current scores were final ("LIVE if current scores hold"). Teams that are playing show their score (green ahead, red behind); arrows show who moved up or down, and IN / OUT who moved into or out of the playoff spots. A tie on record keeps ESPN's order (its tiebreakers).
 - NFL: a CLINCHING section for your teams (Bears, Eagles): the division magic number (your wins + the rival's losses) and how many more wins lock up a playoff spot with no help. Worst case, with no tiebreakers counted, so the real number can be smaller; ESPN's clinch marks win when it has them.
