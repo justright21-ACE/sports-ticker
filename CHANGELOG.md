@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: the touchdown dance (lights)
+- Your teams' touchdowns (and Ronaldo's goals) now make the bulbs dance instead of flashing together, each bulb its own part, about 15 seconds: a white pop, your team's color chasing from bulb to bulb, neighbors trading colors, big slow fades, a faster bounce, and a white-and-color finish. Big games and other teams keep the flash. Try it: `python ~/fancave-lights/fancave_lights.py test bears dance`. Off with "dance": false in lights.json.
+
 ## Dec 5 2026: lights fix
 - The game-glow change broke every light show (a missing line: "name 'Module' is not defined"), from when the tablet picked it up this morning until this fix. Fixed and tested with a stand-in for the bulbs.
 - A Kasa device that isn't a light (a plug, a switch) is now left alone quietly instead of filling the log with errors; a test flash closes its connections when it's done.
