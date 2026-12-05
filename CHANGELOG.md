@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: the Heisman time, by itself
+- The Heisman card now has the time: Saturday, Dec 12, 7 p.m. ET (6 p.m. on the TVs' clock) on ABC.
+- From now on the ticker reads the start time and channel from ESPN's college football headlines during Heisman week ("...Saturday at 7 p.m. ET on ABC"), so it updates itself if it's announced or changes, without anyone typing it in.
+
 ## Dec 5 2026: the touchdown dance (lights)
 - Every touchdown the lights show (your teams, the big games, and the game you're holding with the remote) and Ronaldo's goals now make the bulbs dance instead of flashing together, each bulb its own part, about 15 seconds: a white pop, your team's color chasing from bulb to bulb, neighbors trading colors, big slow fades, a faster bounce, and a white-and-color finish. Field goals, home runs and other quick scores keep the quick flash. Try it: `python ~/fancave-lights/fancave_lights.py test bears dance`. Off with "dance": false in lights.json.
 
