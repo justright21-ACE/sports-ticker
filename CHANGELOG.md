@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: remote scenes
+- BEARS GAME, USC GAME and the new BADGERS GAME now set up the whole room in one tap: every screen on that game until the final (each screen goes back to normal by itself 15 minutes after it ends; the lights' hold ends then too). The Send to / For choices are for picking other games.
+- COLLEGE SATURDAY: the main TV back on its usual rotation, the side TVs on USC or Wisconsin while one is playing (until the final), or on the red zone when neither is.
+- BACK TO NORMAL is unchanged: every screen and the lights back to everything.
+
 ## Dec 5 2026: game glow (lights)
 - While one of your teams plays, the bulbs glow low in its colors: brighter ahead, softer tied, dim behind. Football: its two colors trade back and forth in the red zone; amber breathes when the other team is in your red zone. A close finish (last 2 minutes, or overtime / extra innings) pulses. Shows still play on top, and the glow comes back after.
 - When the game ends, the bulbs go back to exactly how they were. Two of your teams at once: the one you're holding with the remote, else the NFL first.
