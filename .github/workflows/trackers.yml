@@ -1,0 +1,30 @@
+name: Star trackers
+# Writes data/trackers.json (tools/trackers.py): Wembanyama, Bedard, the Bears record watch and Ronaldo's goal count,
+# for the ticker's WEMBY WATCH screen and the lights' milestone shows. Every 2 hours; only commits when something changed.
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: trackers
+  cancel-in-progress: false
+jobs:
+  trackers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the stars
+        run: python3 tools/trackers.py
+      - name: Save if changed
+        run: |
+          git add -N data/trackers.json 2>/dev/null || true
+          if git diff --quiet -- data/trackers.json; then echo "no change"; exit 0; fi
+          git config user.name "fancave-scores"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/trackers.json
+          git commit -q -m "Star trackers update"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1
