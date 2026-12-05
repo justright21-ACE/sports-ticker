@@ -40,6 +40,8 @@
   .gm .tm { flex: 1; min-width: 0; } .gm .tm div { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; } .gm .tm div i { font-style: normal; font-weight: 900; }
   .gm .tm small { color: #9aa6c4; font-size: 12px; } .gm .st { flex: none; width: 92px; text-align: right; font-size: 12px; font-weight: 800; color: #9aa6c4; } .gm .st.live { color: #ff5a5a; }
   .gm .st .tv { display: block; color: #ffd76a; font-size: 11px; font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .scr button.glow { margin-left: 10px; background: #26304f; color: #c9d3ee; border: 0; border-radius: 8px; padding: 7px 10px; font-weight: 800; font-size: 12px; white-space: nowrap; }
+  .scr button.glow.on { background: #f5b800; color: #0b1020; }
   .scr.off b { color: #ff8a8a; } .scr.off span { white-space: normal; }
   .morebtn { display: flex; justify-content: space-between; width: 100%; padding: 12px 14px; border: 0; border-top: 1px solid #1d2645; background: #121a33; color: #ffd76a; font: inherit; font-size: 14px; font-weight: 800; text-align: left; }
   .morebtn span { color: #9aa6c4; font-weight: 700; font-size: 12px; }
@@ -144,11 +146,14 @@ function drawScreens(msg) {
   $('screens').innerHTML = L.length ? L.map(function (s) {
     var left = s.held ? Math.max(0, Math.round((s.held - Date.now()) / 60000)) : 0;
     return '<div class="scr"><div><b>' + esc(nm[s.screen] || s.screen) + (s.name ? ' · ' + esc(s.name) : '') + '</b><span>' + esc(s.showing) + (s.rz && s.rz !== 'auto' ? ' · red zone ' + esc(s.rz) : '') + '</span></div>' +
-           (s.held ? '<em>HELD' + (left > 120 ? '' : ' ' + left + 'm') + '</em>' : '') + '</div>';
+           (s.held ? '<em>HELD' + (left > 120 ? '' : ' ' + left + 'm') + '</em>' : '') +
+           (s.screen === 'lights' && s.glow !== undefined ? '<button class="glow' + (s.glow ? ' on' : '') + '" onclick="glowSet(' + (s.glow ? 'false' : 'true') + ')">Game glow ' + (s.glow ? 'ON' : 'OFF') + '</button>' : '') + '</div>';
   }).join('') : '<div class="none">' + esc(msg || 'Looking for screens…') + '</div>';
   if (L.length && !screens.lights && pinged && Date.now() - pinged > 5500)          // the lights didn't answer: they can't follow your pick
     $('screens').innerHTML += '<div class="scr off"><div><b>Lights</b><span>Not connected to the remote: your pick won\u2019t flash. On the tablet, add your code to lights.json (remote_code) and restart the lights.</span></div></div>';
 }
+/* game glow: the lights glow in your team's colors while it plays (brighter ahead, red zone pulse, amber when the other team is close) */
+function glowSet(on) { send({ cmd: 'glow', on: on }, on ? 'Game glow on' : 'Game glow off'); setTimeout(ping, 1500); }
 function ymd(d) { return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
 function loadGames() {
   var mo = new Date().getMonth() + 1, day = ymd(new Date()), jobs = LGS.filter(function (l) { return l[3].indexOf(mo) >= 0; }), out = [];
