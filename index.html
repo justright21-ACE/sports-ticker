@@ -2357,6 +2357,20 @@
 
   /* =========== THE HALFTIME SHOW (matchup screen) =========== */
   #htv * { -webkit-box-sizing: border-box; box-sizing: border-box; }
+  /* ---- your bowl / Playoff game, the Heisman ---- */
+  .bowl, .heis { text-align: center; padding-top: 3vh; }
+  .bowl .bwn { font-size: 5vh; font-weight: 900; letter-spacing: 0.4vw; color: #f5c400; }
+  .bowl .bwm { display: flex; align-items: center; justify-content: center; margin-top: 3vh; }
+  .bowl .bwt { width: 34vw; } .bowl .bwt b { display: block; font-size: 6vh; font-weight: 900; text-transform: uppercase; margin-top: 1vh; } .bowl .bwt span { font-size: 2.8vh; color: #9aa6c4; font-weight: 700; }
+  .bowl .bwi img { height: 22vh; max-width: 30vw; } .bowl .bwvs { font-size: 6vh; font-weight: 900; color: #5d6888; font-style: italic; }
+  .bowl .bwd { font-size: 4vh; font-weight: 800; margin-top: 3vh; } .bowl .bwd i { font-style: normal; color: #ffd76a; }
+  .bowl .bwv { font-size: 2.8vh; color: #9aa6c4; font-weight: 700; margin-top: 1vh; }
+  .bowl .bwc { display: inline-block; margin-top: 3vh; font-size: 4.4vh; font-weight: 900; letter-spacing: 0.5vw; background: #f5c400; color: #0b1020; padding: 0.8vh 2vw; border-radius: 0.8vh; }
+  .heis .hsk { font-size: 6vh; font-weight: 900; letter-spacing: 0.6vw; color: #f5c400; margin-top: 4vh; }
+  .heis .hsw { font-size: 13vh; font-weight: 900; margin-top: 3vh; line-height: 1; } .heis .hsd { font-size: 4vh; font-weight: 800; margin-top: 2.4vh; }
+  .heis .hsn { font-size: 2.6vh; color: #9aa6c4; font-weight: 700; margin-top: 1.4vh; }
+  .heis .hsf { margin-top: 5vh; } .heis .hsf span { display: block; font-size: 2.4vh; letter-spacing: 0.5vw; color: #9aa6c4; font-weight: 800; margin-bottom: 1.4vh; }
+  .heis .hsf b { display: inline-block; font-size: 4.6vh; font-weight: 900; margin: 0 1.6vw; }
   /* ---- Selection Day: your team is in ---- */
   #selv { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 60; overflow: hidden; background: #070b16; color: #fff; text-align: center; -webkit-animation: selIn 15s ease forwards; animation: selIn 15s ease forwards; }
   #selv .selbg { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
@@ -2732,6 +2746,7 @@ var CONFIG = {
   favorites: {
     nfl:   ['CHI', 'PHI'],   // Bears, Eagles
     ncaaf: ['USC', 'WIS'],   // USC Trojans, Wisconsin Badgers
+    ncaab: ['USC', 'WIS'],   // ...and their basketball teams
     nba:   ['SA', 'CHI'],    // Spurs, Bulls
     mlb:   ['CHW', 'CWS'],   // White Sox (both common abbreviations)
     nhl:   ['CHI']           // Blackhawks
@@ -2759,6 +2774,8 @@ var CONFIG = {
   kickoffAlertMin: 5,    // ...minutes before kickoff that the kickoff alert starts (?kickoffmin=)
   lightsFollow: true,    // the FanCave lights put on a show for a game: the screens put that game up (?lightsfollow=0 off)
   lightsChannel: 'fancave-wire-lights-q7m2x9',   // the ntfy.sh channel the lights program posts to (same name in tools/lights)
+  bowlCard: true,        // December / January: your college teams' bowl or Playoff game, a card from when it's set to kickoff (?bowl=0 off)
+  heisman: true,         // Heisman week: the ceremony and the finalists; then the winner for a day (?heisman=0 off)
   starShow: true,        // matchup screen, before a marquee NFL game or a fight's main event: STAR MATCHUP, the two stars head to head (?stars=0 off, ?stars=all every NFL game, ?stars=test now)
   starHours: 3,          // ...in the hours before kickoff / the main event
   starSec: 30,           // ...for this many seconds
@@ -3001,6 +3018,8 @@ function readParams() {
     if (k === 'remote') CONFIG.remoteCode = v;
     if (k === 'hockey') CONFIG.hockeyPanel = v !== '0';
     if (k === 'stars') CONFIG.starShow = v === '0' ? false : (v === 'test' || v === 'all' ? v : true);
+    if (k === 'bowl') CONFIG.bowlCard = v !== '0';
+    if (k === 'heisman') CONFIG.heisman = v !== '0';
     if (k === 'c7celebrate') CONFIG.c7Celebrate = v !== '0';
     if (k === 'c7siu') CONFIG.c7Siu = v !== '0';
     if (k === 'htshow') CONFIG.halftimeShow = v === '0' ? false : (v === 'test' ? 'test' : true);
@@ -3389,7 +3408,7 @@ function tvPick(c, lg, teams) {
   function mkOf(m) { return String((m && (m.type || m)) || '').toLowerCase(); }
   var B = (c && c.broadcasts) || [], G = (c && c.geoBroadcasts) || [];
   for (i = 0; i < B.length; i++) {
-    var mk = mkOf(B[i].market), nm = B[i].names || [];
+    var mk = mkOf(B[i].market), nm = B[i].names || (B[i].media && (B[i].media.shortName || B[i].media.name) ? [B[i].media.shortName || B[i].media.name] : []);
     for (k = 0; k < nm.length; k++) add(mk === 'home' || mk === 'away' ? loc[mk] : nat, nm[k]);
   }
   if (!B.length) for (i = 0; i < G.length; i++) {
@@ -3422,6 +3441,7 @@ function goodWhy(ev, votes) {
     rec.push(m ? { w: +m[1], l: +m[2] } : null);
   }
   if (rankedHere) return '';                                        // the Top 25 feed has it already
+  for (i = 0; i < c.competitors.length; i++) if (inList(favList('ncaab'), String((c.competitors[i].team || {}).abbreviation || '').toUpperCase())) return 'Your team';
   for (i = 0; i < c.competitors.length; i++) if (votes[String((c.competitors[i].team || {}).id)]) return 'AP VOTES';
   var tv = '', B = c.broadcasts || [];
   for (i = 0; i < B.length && !tv; i++) {
@@ -5064,6 +5084,7 @@ function buildPages() {
   pages = pages.concat(smallPages());
   pages = pages.concat(hsPages());
   pages = pages.concat(rqPages());
+  pages = pages.concat(bowlPages());
   for (var q = 0; q < pages.length; q++) if (!pages[q].key) pages[q].key = pages[q].lg + ':' + pages[q].num;
   // featured games (NFL primetime, World Series): during the game they come back after every other
   // screen; otherwise once per loop
@@ -7586,6 +7607,101 @@ function htTick() {
   var lf = htLeft(c.h), cb = el.querySelector('.htclk b'), cd = el.querySelector('.htcd');     // the countdown, every second
   if (cb) cb.innerHTML = lf > 0 ? hkSecs(lf) : 'SOON';
   if (cd) cd.innerHTML = lf > 0 ? 'SECOND HALF IN <b>' + hkSecs(lf) + '</b>' : 'SECOND HALF <b>COMING UP</b>';
+}
+/* =================== YOUR BOWL / PLAYOFF GAME, THE HEISMAN ===================
+   December and January: each of your college teams' postseason game (ESPN's team schedule, season type 3) gets a
+   card in the rotation from when it's set until kickoff: the bowl or Playoff round, the opponent, when, where, the
+   channel, a countdown. Heisman week (the Monday after the title games to the ceremony): the ceremony card with the
+   finalists (from ESPN's headlines); after it, the winner for a day. */
+var BOWL_IDS = { USC: '30', WIS: '275' };                   // ESPN team ids (other favorites: found in today's games)
+var bowls = { at: 0, list: [] }, heis = { at: 0, fin: [], win: '', winAt: 0 };
+var HEISMAN = { day: '2026-12-12', time: '18:00', tv: 'ABC', where: 'New York City', note: 'start time to be confirmed' };   // CT; 7 ET on ABC last year
+function favCfbId(ab) {
+  if (BOWL_IDS[ab]) return BOWL_IDS[ab];
+  var g = (state.data.ncaaf && state.data.ncaaf.games) || [];
+  for (var i = 0; i < g.length; i++) { var t = g[i].teams; if (t.away.abbreviation === ab) return t.away.tid; if (t.home.abbreviation === ab) return t.home.tid; }
+  return '';
+}
+function loadBowls(cb) {
+  var now = new Date(), m = now.getMonth();
+  if (DEMO || !CONFIG.bowlCard || !(m === 11 || m === 0) || now.getTime() - bowls.at < 60 * 60000) return cb();
+  bowls.at = now.getTime();
+  var favs = favList('ncaaf'), out = [];
+  runEach(favs.length, function (ix, done) {
+    var ab = favs[ix], id = favCfbId(ab);
+    if (!id) return done();
+    getJSON(ESPN_API + 'football/college-football/teams/' + id + '/schedule?seasontype=3', function (err, data) {
+      var evs = (!err && data && data.events) || [], best = null;
+      for (var i = 0; i < evs.length; i++) {
+        var c = (evs[i].competitions || [])[0] || {}, st8 = ((c.status || evs[i].status || {}).type || {}).state || 'pre', t = parseDate(evs[i].date).getTime();
+        if (st8 === 'post' || t < now.getTime() - 5 * 3600000) continue;
+        if (!best || t < best.t) best = { ab: ab, ev: evs[i], c: c, t: t, live: st8 === 'in' };
+      }
+      if (best) out.push(best);
+      done();
+    });
+  }, function () { bowls.list = out; cb(); });
+}
+function bowlPages() {
+  var P = [], now = new Date().getTime();
+  if (!CONFIG.bowlCard) return P;
+  for (var i = 0; i < bowls.list.length; i++) {
+    var b = bowls.list[i];
+    if (b.live || b.t - now > 40 * 86400000 || b.t < now) continue;     // on the day it's a game like any other
+    P.push({ lg: 'ncaaf', bowl: b, hold: 14, num: 'bowl' + i, of: 1, games: [], key: 'bowl:' + b.ab });
+  }
+  var hd = parseDate(HEISMAN.day + 'T' + HEISMAN.time + ':00').getTime(), hwk = hd - 6 * 86400000;
+  if (CONFIG.heisman && ((now > hwk && now < hd + 3 * 3600000) || (heis.win && now - heis.winAt < 30 * 3600000)))
+    P.push({ lg: 'ncaaf', heis: true, hold: 14, num: 'heis', of: 1, games: [], key: 'heisman' });
+  return P;
+}
+function bowlName(b) {
+  var nt = '', c = b.c;
+  for (var k = 0; k < (c.notes || []).length; k++) nt = nt || c.notes[k].headline || '';
+  return nt || b.ev.name || 'Bowl game';
+}
+function bowlHTML(b) {
+  var c = b.c, cs = c.competitors || [], me = null, op = null, i;
+  for (i = 0; i < cs.length; i++) { var t = cs[i].team || {}; if (String(t.abbreviation || '').toUpperCase() === b.ab && !me) me = cs[i]; else op = cs[i]; }
+  if (!me || !op) return '';
+  function side(x) {
+    var t = x.team || {}, lg = (t.logos && t.logos[0] && t.logos[0].href) || t.logo || '', hl = tdHelmetURL ? tdHelmetURL({ name: t.displayName || t.location || '' }, 'ncaaf') : '';
+    var rk2 = x.curatedRank && x.curatedRank.current && x.curatedRank.current <= 25 ? '#' + x.curatedRank.current + ' ' : '';
+    return '<div class="bwt"><div class="bwi">' + (hl ? '<img src="' + esc(hl) + '" alt="">' : (lg ? '<img src="' + esc(smallLogo(lg)) + '" alt="">' : '')) + '</div><b>' + esc(rk2 + (t.location || t.displayName || t.abbreviation || '')) + '</b>' +
+           '<span>' + esc(((x.record || x.records || [])[0] || {}).displayValue || ((x.record || x.records || [])[0] || {}).summary || '') + '</span></div>';
+  }
+  var d = new Date(b.t), days = Math.ceil((b.t - new Date().getTime()) / 86400000), v = c.venue || {}, ad = v.address || {};
+  var tv = tvPick(c, 'ncaaf', null), when = DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate() + ' · ' + timeStr(d);
+  return '<div class="bowl"><div class="bwn">' + esc(bowlName(b).toUpperCase()) + '</div><div class="bwm">' + side(me) + '<div class="bwvs">VS</div>' + side(op) + '</div>' +
+         '<div class="bwd">' + esc(when) + (tv ? ' · <i>' + esc(tv) + '</i>' : '') + '</div><div class="bwv">' + esc([v.fullName, [ad.city, ad.state].filter(Boolean).join(', ')].filter(Boolean).join(' · ')) + '</div>' +
+         '<div class="bwc">' + (days <= 1 ? 'TOMORROW' : days + ' DAYS') + '</div></div>';
+}
+function loadHeisman(cb) {
+  var now = new Date().getTime(), hd = parseDate(HEISMAN.day + 'T' + HEISMAN.time + ':00').getTime();
+  if (DEMO || !CONFIG.heisman || now < hd - 7 * 86400000 || now > hd + 36 * 3600000 || now - heis.at < (now > hd - 3600000 ? 3 : 30) * 60000) return cb();
+  heis.at = now;
+  getJSON(ESPN_API + 'football/college-football/news?limit=50', function (err, data) {
+    var A = (!err && data && data.articles) || [];
+    for (var i = 0; i < A.length; i++) {
+      var hl = String(A[i].headline || ''), m;
+      if (!heis.win && now > hd - 3600000 && (m = hl.match(/^(.+?) wins (?:the )?(?:\d{4} )?Heisman/i))) { heis.win = m[1].replace(/^[^:]*:\s*/, ''); heis.winAt = now; }
+      if (!heis.fin.length && /finalists?/i.test(hl) && /heisman/i.test(hl)) {
+        var part = hl.indexOf(':') > 0 ? hl.split(':').slice(1).join(':') : hl.replace(/\s+(?:are|named|announced as|among).*$/i, '');
+        var names = part.split(/,\s*|\s+and\s+|\s*&\s*/), ok = [];
+        for (var k = 0; k < names.length; k++) { var n = names[k].replace(/^\s+|\s+$/g, '').replace(/\.$/, ''); if (/^[A-Z][\w.'\-]+(?: [A-Z][\w.'\-]+){1,2}$/.test(n)) ok.push(n); }
+        if (ok.length >= 3 && ok.length <= 6) heis.fin = ok;
+      }
+    }
+    cb();
+  });
+}
+function heisHTML() {
+  var d = parseDate(HEISMAN.day + 'T' + HEISMAN.time + ':00'), h = '<div class="heis">';
+  if (heis.win) return h + '<div class="hsk">THE ' + (function (n) { return n + (n % 100 > 10 && n % 100 < 14 ? 'TH' : ({ 1: 'ST', 2: 'ND', 3: 'RD' })[n % 10] || 'TH'); })(d.getFullYear() - 1934) + ' HEISMAN TROPHY</div><div class="hsw">' + esc(heis.win.toUpperCase()) + '</div><div class="hsd">wins college football’s top individual award</div></div>';
+  h += '<div class="hsk">THE HEISMAN TROPHY</div><div class="hsd">' + esc(DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate() + ' · ' + timeStr(d) + ' · ' + HEISMAN.tv + ' · ' + HEISMAN.where) + '</div>' +
+       (HEISMAN.note ? '<div class="hsn">' + esc(HEISMAN.note) + '</div>' : '');
+  h += heis.fin.length ? '<div class="hsf"><span>FINALISTS</span>' + heis.fin.map(function (n) { return '<b>' + esc(n) + '</b>'; }).join('') + '</div>' : '<div class="hsn">Finalists announced the Monday after the conference title games</div>';
+  return h + '</div>';
 }
 /* =================== SELECTION DAY: one of your teams is in the Playoff ===================
    Once the committee's final ranking is out (cfpField().official), each of your college teams in the field gets its
@@ -13682,6 +13798,13 @@ function renderPage() {
     $('cards').innerHTML = sh;
     return;
   }
+  if (pg.bowl || pg.heis) {                           // YOUR BOWL / PLAYOFF GAME, THE HEISMAN
+    renderTabs('ncaaf');
+    $('heading').innerHTML = pg.bowl ? '<span class="lg">' + esc(pg.bowl.ab) + '</span><span class="sub">' + esc(/playoff|cfp/i.test(bowlName(pg.bowl)) ? 'College Football Playoff' : 'Bowl game') + '</span>'
+                                     : '<span class="lg">HEISMAN</span><span class="sub">' + (heis.win ? 'The winner' : 'Heisman week') + '</span>';
+    try { $('cards').innerHTML = pg.bowl ? bowlHTML(pg.bowl) : heisHTML(); } catch (err) { $('cards').innerHTML = ''; }
+    return;
+  }
   if (pg.rq) {                                        // RECRUITING
     renderTabs('rq');
     $('heading').innerHTML = rqHeading(pg);
@@ -14338,7 +14461,7 @@ function refreshAll() {
     // the close-game lists, the missing odds), injuries need the game details
     runAll([loadTeams, loadNews, loadBreaking, loadNflPower, loadCfpOdds, loadPerf, loadH2h, loadGolf, loadEplTable, loadFighters, loadMajorCfb, loadMajorCbb,
             loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadRecruits, loadSmall, loadWweCards, loadRecords, loadWrap], function () {
-    runAll([loadChampBackfill, loadCrawlFull, rmExtraFresh, loadPtDetails, loadStandings, loadCfpConf, loadConfChamps], function () {
+    runAll([loadChampBackfill, loadCrawlFull, rmExtraFresh, loadPtDetails, loadStandings, loadCfpConf, loadConfChamps, loadBowls, loadHeisman], function () {
     loadInjuries(function () {
       panelPhotoCheck();            // upset / close-game score / Bears TD / your team won; new highlight photo
       for (var swId in spotWait) lateSpot(swId);

@@ -3,6 +3,14 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: championship weekend, Selection Day, bowls, the Heisman; more for the lights
+- CFP bracket: once a conference title game is played, its winner gets the automatic bid (an unranked champion too, seeded last, NR), not just the league's highest-ranked team. After the committee's final ranking it says "The field · Selection Day".
+- Selection Day: when one of your college teams is in the field, the main TV gives it a 15-second full-screen moment (IN THE PLAYOFF, the seed, the first game) once, and tells the lights (through the phone remote's channel) to play a show in its colors.
+- Your bowl / Playoff game: a card in the rotation (December and January) from when it's set to kickoff: the bowl or round, the opponent, when, where, the channel, a countdown. `?bowl=0` off.
+- The Heisman: Heisman week, the ceremony (Sat Dec 12, ABC; start time to be confirmed) and the finalists from ESPN's headlines; then the winner for a day. `?heisman=0` off.
+- USC and Wisconsin basketball are favorites now: their games are always in the college basketball feed (ranked or not) and get the gold treatment.
+- Lights: Ronaldo's goals for Al Nassr (yellow and blue); UFC main events and a title co-main (the winner, a knockout or submission bigger) and boxing main events when the result is posted; a game you hold with the remote in the WNBA, Premier League or Champions League; Top 10 vs Top 10 college football games; USC and Wisconsin basketball (a win); the Selection Day show. WWE has no live results feed, so it stays off the lights.
+
 ## Dec 4 2026: the lights and conference title games; is the remote connected to the lights?
 - Lights: every college football conference championship game now counts as a big game (kickoff and scores flash, either team), like bowls.
 - The phone remote's Screens list says when the lights aren't connected to it (no `remote_code` in the tablet's lights.json), since then a game you hold won't flash; the lights program also says so in its log at start.
