@@ -42,7 +42,7 @@ Add them after a `?`, joined with `&` (for example `matchup.html?team=chi&statse
 - **Safety net.** A TV only reloads to a new version whose script parses, so a broken edit can't black out the screens. The *TV safety check* on GitHub (`.github/workflows/check.yml`) also loads every screen after each change and emails the repo owner if one breaks.
 - **Illinois high school scores** (`.github/workflows/hs-scores.yml` → `data/hs.json`): during the IHSA playoffs.
 - **Recruiting** (`.github/workflows/recruits.yml` → `data/recruits.json`): USC and Wisconsin classes, the class rankings and the latest moves from CollegeFootballData.com. Needs the free key saved as the repo secret `CFBD_API_KEY`.
-- **Kasa lights** (`tools/lights/`, on the Samsung tablet in Termux): flashes the bulbs in team colors for scores, wins, kickoffs, takeaways and records, glows in your team's colors while it plays (game glow, on/off from the remote), and tells the screens which game it's flashing for (through ntfy.sh). It updates itself from here every 6 hours. Its login stays on the tablet only.
+- **Kasa lights** (`tools/lights/`, on the Samsung tablet in Termux): flashes the bulbs in team colors for scores, wins, kickoffs, takeaways and records, glows in your team's colors while it plays (game glow, on/off from the remote), serves the ticker to the TVs and carries the remote's messages on the home Wi-Fi (the hub: http://<tablet>:8080/), and tells the screens which game it's flashing for (through ntfy.sh). It updates itself from here every 6 hours. Its login stays on the tablet only.
 
 ## Rules for changes
 

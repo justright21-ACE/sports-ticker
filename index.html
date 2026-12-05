@@ -6001,6 +6001,11 @@ function lightsMsg(m) {
   if (at !== state.pageIndex) { ptLastKey = ''; state.pageIndex = at; renderPage(); }
   state.holdOnce = CONFIG.lightsMainSec; scheduleRotate();
 }
+/* messages: through the lights tablet's hub when this page comes from it (a home-Wi-Fi address), else ntfy.sh */
+var NTFY = (function () {
+  var h = String(window.location.hostname || '');
+  return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
+})();
 function lightsListen() {                         // one line to ntfy.sh for both the lights' channel and your private remote channel
   var tops = [];
   if (CONFIG.lightsFollow) {                         // with a remote code: the lights' private channel (its name is never in the repo); without one, the old public one
@@ -6010,7 +6015,7 @@ function lightsListen() {                         // one line to ntfy.sh for bot
   if (rm.topic) tops.push(rm.topic);
   if (!tops.length || OUTER || DEMO || !window.EventSource) return;
   try {
-    lights.es = new EventSource('https://ntfy.sh/' + tops.join(',') + '/sse');
+    lights.es = new EventSource(NTFY + tops.join(',') + '/sse');
     lights.es.onmessage = function (e) {
       try {
         var d = JSON.parse(e.data);
@@ -6070,7 +6075,7 @@ function rmSay() {                                  // this screen, to the remot
     try {
       var held = rm.pin && rmNow() < rm.pin.until ? rm.pin.until : (rm.page && rmNow() < rm.page.until ? rm.page.until : 0);
       var x = new XMLHttpRequest();
-      x.open('POST', 'https://ntfy.sh/' + rm.topic, true);
+      x.open('POST', NTFY + rm.topic, true);
       x.send(JSON.stringify({ cmd: 'here', from: rm.id, screen: rmScreen(), name: CONFIG.screenName || '', showing: rmShowing(), held: held, rz: CONFIG.view === 'matchup' ? (rm.rz === null ? 'auto' : (rm.rz ? 'on' : 'off')) : '' }));
     } catch (e) {}
   }, 300 + Math.random() * 2200);
@@ -8041,7 +8046,7 @@ function cfpSelCheck() {
     var opp = x.seed <= 4 ? 'First-round bye · plays the ' + CFP_QF[x.seed] + ' winner in the quarterfinals' : '', o = null, k;
     if (x.seed > 4) { for (k = 0; k < f.seeds.length; k++) if (f.seeds[k].seed === 17 - x.seed) o = f.seeds[k]; if (o) opp = 'First round: ' + (x.seed <= 8 ? 'hosts ' : 'at ') + '#' + o.seed + ' ' + (o.e.team.name || o.e.team.abbreviation); }
     selShow(x, opp);
-    if (rm.topic) try { var q = new XMLHttpRequest(); q.open('POST', 'https://ntfy.sh/' + rm.topic, true); q.send(JSON.stringify({ cmd: 'celebrate', lg: 'ncaaf', team: ab, what: 'in the Playoff', from: rm.id })); } catch (e2) {}
+    if (rm.topic) try { var q = new XMLHttpRequest(); q.open('POST', NTFY + rm.topic, true); q.send(JSON.stringify({ cmd: 'celebrate', lg: 'ncaaf', team: ab, what: 'in the Playoff', from: rm.id })); } catch (e2) {}
     return;                                            // one at a time (the next one a minute later)
   }
 }
