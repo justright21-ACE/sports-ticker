@@ -157,9 +157,8 @@ function loadGames() {
         if (!A || !H) return;
         var st = (ev.status && ev.status.type) || {}, fav = FAV[l[0]] && (FAV[l[0]].indexOf(A.team.abbreviation) >= 0 || FAV[l[0]].indexOf(H.team.abbreviation) >= 0);
         var rk = function (x) { var r = x.curatedRank && x.curatedRank.current; return r && r <= 25 ? r : 0; };
-        if (l[0] === 'ncaaf' && !fav && !rk(A) && !rk(H)) return;                       // college football: ranked teams and yours
         out.push({ lg: l[0], tag: l[2], id: String(ev.id), a: A.team.abbreviation, h: H.team.abbreviation, an: A.team.shortDisplayName || A.team.displayName, hn: H.team.shortDisplayName || H.team.displayName,
-                   as: A.score, hs: H.score, ar: rk(A), hr: rk(H), state: st.state, detail: st.shortDetail || '', t: Date.parse(ev.date), fav: fav, tv: tvOf(c, l[0], A, H), more: l[0] === 'ncaab' && !fav && !rk(A) && !rk(H) });   // every other D-I game: under More college basketball
+                   as: A.score, hs: H.score, ar: rk(A), hr: rk(H), state: st.state, detail: st.shortDetail || '', t: Date.parse(ev.date), fav: fav, tv: tvOf(c, l[0], A, H), more: (l[0] === 'ncaab' || l[0] === 'ncaaf') && !fav && !rk(A) && !rk(H) ? l[0] : '' });   // every other D-I game: under More college basketball
       });
     }).catch(function () {});
   })).then(function () { games = out; drawGames(); });
@@ -173,24 +172,29 @@ function tvOf(c, lg, A, H) {
   B.forEach(function (b) { var m = String((b.market && (b.market.type || b.market)) || '').toLowerCase(); if (m !== 'home' && m !== 'away') (b.names || []).forEach(add); });
   return out.slice(0, 2).join(' / ');
 }
-var showMore = null;                                                              // null: decide by how busy the day is
+var showMore = { ncaaf: null, ncaab: null };                                     // null: decide by how busy the day is
 function drawGames() {
   var rank = { 'in': 0, pre: 1, post: 2 };
   games.sort(function (x, y) { return (rank[x.state] - rank[y.state]) || (y.fav - x.fav) || (x.state === 'post' ? y.t - x.t : x.t - y.t); });
   var tm = function (n, ab, r, sc, show) { return '<div><span>' + (r ? '<span class="rk">' + r + '</span>' : '') + esc(n) + '</span>' + (show ? '<i>' + esc(sc) + '</i>' : '') + '</div>'; };
-  games.sort(function (x, y) { return x.more - y.more; });                          // the Top 25 and yours first, the rest after
-  var main = games.filter(function (g) { return !g.more; }), more = games.filter(function (g) { return g.more && g.state !== 'post'; });
-  if (showMore === null) showMore = main.filter(function (g) { return g.state !== 'post'; }).length < 4;   // a light day: open it
-  var moreLive = more.filter(function (g) { return g.state === 'in'; }).length;
+  games.sort(function (x, y) { return (x.more ? 1 : 0) - (y.more ? 1 : 0); });       // the Top 25 and yours first, the rest after
+  var main = games.filter(function (g) { return !g.more; });
+  var light = main.filter(function (g) { return g.state !== 'post'; }).length < 4;  // a light day: open them
   var row = function (g, i) {
     var live = g.state === 'in', st = g.state === 'pre' ? new Date(g.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : g.detail;
     return '<button class="gm' + (g.fav ? ' fav' : '') + '" data-i="' + i + '"><span class="lg">' + g.tag + '</span><span class="tm">' + tm(g.an, g.a, g.ar, g.as, g.state !== 'pre') + tm(g.hn, g.h, g.hr, g.hs, g.state !== 'pre') + '</span><span class="st' + (live ? ' live' : '') + '">' + esc(st) + (g.state === 'pre' && g.tv ? '<small class="tv">' + esc(g.tv) + '</small>' : '') + '</span></button>';
   };
   var html = main.map(function (g) { return row(g, games.indexOf(g)); }).join('');
-  if (more.length) html += '<button class="morebtn" id="moreBtn">' + (showMore ? '▾' : '▸') + ' More college basketball <span>' + (moreLive ? moreLive + ' live · ' : '') + more.length + ' game' + (more.length === 1 ? '' : 's') + '</span></button>' +
-                           (showMore ? more.map(function (g) { return row(g, games.indexOf(g)); }).join('') : '');
+  [['ncaaf', 'football'], ['ncaab', 'basketball']].forEach(function (L) {           // every other D-I / FBS game, a section per sport
+    var more = games.filter(function (g) { return g.more === L[0] && g.state !== 'post'; });
+    if (!more.length) return;
+    if (showMore[L[0]] === null) showMore[L[0]] = light;
+    var live = more.filter(function (g) { return g.state === 'in'; }).length, open = showMore[L[0]];
+    html += '<button class="morebtn" data-more="' + L[0] + '">' + (open ? '▾' : '▸') + ' More college ' + L[1] + ' <span>' + (live ? live + ' live · ' : '') + more.length + ' game' + (more.length === 1 ? '' : 's') + '</span></button>' +
+            (open ? more.map(function (g) { return row(g, games.indexOf(g)); }).join('') : '');
+  });
   $('games').innerHTML = html || '<div class="none">No games today</div>';
-  if ($('moreBtn')) $('moreBtn').onclick = function () { showMore = !showMore; drawGames(); };
+  $('games').querySelectorAll('.morebtn').forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-more'); showMore[k] = !showMore[k]; drawGames(); }; });
   $('games').querySelectorAll('.gm').forEach(function (b) { b.onclick = function () { var g = games[+b.getAttribute('data-i')]; sendGame(g); }; });
   var find = function (lg, ab) { return games.filter(function (g) { return g.lg === lg && (g.a === ab || g.h === ab) && g.state !== 'post'; })[0] || games.filter(function (g) { return g.lg === lg && (g.a === ab || g.h === ab); })[0]; };
   [['bears', 'nfl', 'CHI'], ['usc', 'ncaaf', 'USC']].forEach(function (q) {

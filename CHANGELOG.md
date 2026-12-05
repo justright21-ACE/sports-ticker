@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 4 2026: every college football game on the phone remote
+- The remote listed only Top 25 college football games and yours. Every other FBS game is now under **More college football** (live first; open by itself on a light day), like college basketball. The screens fetch any of them when picked.
+
 ## Dec 4 2026: where to watch fights; SIUUU!
 - Fights show where to watch too: UFC from ESPN's listing (Paramount+), boxing when the event's write-up names the service (DAZN, Prime Video, Netflix, Paramount+, ESPN+…), WWE premium live events on ESPN and Saturday Night's Main Event on Peacock. On the fight cards, the bottom bar and the Star Matchup tale of the tape.
 - Ronaldo's goal celebration says SIUUU! and uses his celebration from your photos (img/cr7/): the jump and landing one visit, the roar the next (`?c7siu=0` for the plain version).
