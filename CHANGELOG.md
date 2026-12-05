@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: live playoff picture and clinching lines
+- Playoff Picture (NFL, NBA, WNBA, MLB): while games are on, it re-seeds as if the current scores were final ("LIVE if current scores hold"). Teams that are playing show their score (green ahead, red behind); arrows show who moved up or down, and IN / OUT who moved into or out of the playoff spots. A tie on record keeps ESPN's order (its tiebreakers).
+- NFL: a CLINCHING section for your teams (Bears, Eagles): the division magic number (your wins + the rival's losses) and how many more wins lock up a playoff spot with no help. Worst case, with no tiebreakers counted, so the real number can be smaller; ESPN's clinch marks win when it has them.
+
 ## Dec 5 2026: Illinois schools
 - Any Division I school in Illinois in the college football or basketball Top 25 (Illinois, Northwestern, Northern Illinois, Illinois State, Loyola Chicago, DePaul, Bradley…) counts as one of your teams while it's ranked, on the screens (`?illinois=0` off) and the lights.
 - Lights: Illinois and Northwestern in any bowl or Playoff game get the your-team show (their scores and the win), ranked or not.
