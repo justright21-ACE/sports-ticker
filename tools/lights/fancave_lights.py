@@ -313,6 +313,8 @@ def big_game(lg, ev, comp, side, per, live, fin):
         return 'prime time'
     if lg == 'ncaaf' and (season == 3 or re_search(r'\bBowl\b|CFP|College Football Playoff|National Championship', nt)):
         return 'bowl / CFP'
+    if lg == 'ncaaf' and re_search(r'Championship', nt):
+        return 'conference title'                                   # championship weekend: every conference title game
     if re_search(r'World Series|NBA Finals|Stanley Cup Final', nt):
         return 'title series'
     if lg == 'ncaab' and re_search(r"Men's Basketball Championship|NCAA Tournament|First Four", nt):
@@ -446,7 +448,7 @@ class Watcher:
             sides = ours if ours and not self.cfg['opponents'] else ['away', 'home']
             tag = (' (' + big + ')') if big and not ours else ''
             # kickoff / tip-off
-            if M.get('kickoff') and p['state'] == 'pre' and live and (ours or big in ('prime time', 'bowl / CFP', 'title series', 'your pick')):
+            if M.get('kickoff') and p['state'] == 'pre' and live and (ours or big in ('prime time', 'bowl / CFP', 'conference title', 'title series', 'your pick')):
                 t1 = side[ours[0]]['team'] if ours else a['team']
                 t2 = (h if (not ours or ours[0] == 'away') else a)['team']
                 self.add(lg, gid + ':kick', t1, 'kickoff' + tag, 'kick', prio, cols2=team_colors(lg, t2))
@@ -590,6 +592,7 @@ class Watcher:
 
     async def remote(self):
         if not re.match(r'^[a-z0-9]{6,24}$', str(self.cfg.get('remote_code') or '').lower()):
+            log('remote: no remote_code in lights.json, so a game you hold with the phone remote won\'t flash (the remote shows the code)')
             return
         await asyncio.to_thread(self.remote_listen)
 
