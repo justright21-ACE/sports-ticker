@@ -5846,9 +5846,9 @@ var lights = { pin: null, seen: {}, es: null, last: null, timer: 0, maxT: 0 };
 function lightsGame(m) {
   var L = (state.data[m.lg] && state.data[m.lg].games) || [], i, out = [];
   for (i = 0; i < L.length; i++) out.push({ g: L[i], lg: m.lg });
-  var cf = crawlFull[m.lg] && crawlFull[m.lg].games;                     // the bottom bar's every-game list (all of college)
+  if (rm.extra && rm.extra.lg === m.lg) out.push({ g: rm.extra.g, lg: m.lg });   // a remote pick fetched on its own (kept fresh every refresh)
+  var cf = crawlFull[m.lg] && crawlFull[m.lg].games;                     // the bottom bar's every-game list (all of college; only every 2 minutes)
   for (i = 0; i < (cf || []).length; i++) out.push({ g: cf[i], lg: m.lg });
-  if (rm.extra && rm.extra.lg === m.lg) out.push({ g: rm.extra.g, lg: m.lg });   // a remote pick fetched on its own
   if (CONFIG.view === 'matchup') { var A = muAll(); for (i = 0; i < A.length; i++) if (A[i].lg === m.lg) out.push(A[i]); }
   for (i = 0; i < out.length; i++) if (m.id && (String(out[i].g.eid || '') === String(m.id) || String(out[i].g.id) === String(m.id))) return out[i];
   for (i = 0; i < out.length; i++) if (m.away && m.home && out[i].g.teams.away.abbreviation === m.away && out[i].g.teams.home.abbreviation === m.home) return out[i];
@@ -5959,6 +5959,10 @@ function rmMsg(m) {
       rmSay(); return;
     }
     rm.pin = { m: m, until: rmNow() + hold };
+    if (m.id && !m.fetched && !rmInFeed(m)) {                           // not in this screen's own feed (the bottom bar's list, say): follow it on its own,
+      m.fetched = 1;                                                    // refreshed with the scores (every 30 s while it's on), on every screen it was sent to
+      rmExtraLoad(m.lg, m.id, function () { rmRedraw(); });
+    }
     if (CONFIG.view !== 'matchup') { rmEndPage(); setTimeout(function () { try { loadPtDetails(function () { refreshRender(false); }); } catch (e) {} }, 500); }   // its big screen's details
   } else if (m.cmd === 'redzone') {
     if (CONFIG.view !== 'matchup') return;
@@ -5982,6 +5986,11 @@ function rmMsg(m) {
 }
 /* a remote pick the screen doesn't carry (outside the Top 25, say): its league's full scoreboard, kept fresh while it's held */
 var RM_GROUPS = { ncaab: '&groups=50&limit=400', ncaaf: '&groups=80&limit=300', ncaaw: '&groups=50&limit=400' };
+function rmInFeed(m) {
+  var L = (state.data[m.lg] && state.data[m.lg].games) || [];
+  for (var i = 0; i < L.length; i++) if (String(L[i].eid || '') === String(m.id) || String(L[i].id) === String(m.id)) return true;
+  return false;
+}
 function rmExtraLoad(lg, id, cb) {
   if (!ESPN_PATHS[lg]) return cb && cb();
   var day = ymd(new Date(new Date().getTime() - 4 * 3600000)).replace(/-/g, '');
