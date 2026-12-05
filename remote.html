@@ -106,6 +106,13 @@
 
 <script>
 var BASE = location.href.replace(/[^\/]*$/, '');
+var BUILD = '2026-12-05b';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+function selfUpdate() {
+  fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+    var m = t.match(/var BUILD = '([^']+)'/);
+    if (m && m[1] !== BUILD) location.replace(BASE + 'remote.html?v=' + m[1] + (code ? '&code=' + code : ''));
+  }).catch(function () {});
+}
 var FAV = { nfl: ['CHI', 'PHI'], ncaaf: ['USC', 'WIS'], nba: ['SA', 'CHI'], mlb: ['CHW', 'CWS'], nhl: ['CHI'], ncaab: [] };
 var LGS = [['nfl', 'football/nfl', 'NFL', [9, 10, 11, 12, 1, 2]], ['ncaaf', 'football/college-football', 'CFB', [8, 9, 10, 11, 12, 1]], ['nba', 'basketball/nba', 'NBA', [10, 11, 12, 1, 2, 3, 4, 5, 6]],
            ['ncaab', 'basketball/mens-college-basketball', 'CBB', [11, 12, 1, 2, 3, 4]], ['nhl', 'hockey/nhl', 'NHL', [10, 11, 12, 1, 2, 3, 4, 5, 6]], ['mlb', 'baseball/mlb', 'MLB', [3, 4, 5, 6, 7, 8, 9, 10, 11]]];
@@ -249,7 +256,8 @@ $('refresh').onclick = ping; $('reload').onclick = loadGames;
 $('gear').onclick = function () { $('setup').className = 'sheet on'; };
 $('setupClose').onclick = function () { $('setup').className = 'sheet'; };
 $('codeUse').onclick = function () { var c = $('codeIn').value.trim().toLowerCase(); if (!/^[a-z0-9]{6,24}$/.test(c)) return toast('Codes are 6 to 24 letters and numbers'); setCode(c); toast('Using ' + c); $('setup').className = 'sheet'; };
-document.addEventListener('visibilitychange', function () { if (!document.hidden && topic) { loadGames(); ping(); } });
+document.addEventListener('visibilitychange', function () { if (!document.hidden) selfUpdate(); if (!document.hidden && topic) { loadGames(); ping(); } });
+setInterval(selfUpdate, 10 * 60000); setTimeout(selfUpdate, 3000);
 var saved = ''; try { saved = localStorage.getItem('fcr_code') || ''; } catch (e) {}
 var fromLink = (location.search.match(/[?&]code=([a-z0-9]{6,24})/i) || [])[1];
 setCode((fromLink || saved || newCode()).toLowerCase());
