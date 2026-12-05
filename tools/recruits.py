@@ -98,9 +98,10 @@ def main():
                 'ab': t.get('ab', ''), 'nick': t.get('nick', ''), 'color': t.get('color', ''), 'alt': t.get('alt', ''), 'logo': t.get('logo', ''), 'tid': t.get('id', '')}
 
     ranks = sorted([r for r in ranks if r.get('rank')], key=lambda r: r['rank'])
+    print('class rankings from CFBD: %d teams; recruits: %d' % (len(ranks), len(players)))
     rank_of = {r['team']: r for r in ranks}
     table = [summary(r['team'], r['rank'], round(float(r.get('points') or 0), 2)) for r in ranks[:25]]
-    for m in MINE:
+    for m in (MINE if table else []):                                  # no national rankings yet: no rankings screen
         if m not in [t['team'] for t in table]:
             r = rank_of.get(m, {})
             table.append(summary(m, r.get('rank'), round(float(r.get('points') or 0), 2) if r else None))
