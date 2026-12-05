@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: On the Calendar
+- A new screen once a loop: the next six big dates within 75 days, each with a countdown (days, then hours on the day), the date and time on your TV's clock, and the channel. Your teams' dates are gold (Texans at Eagles on Christmas Eve, Packers at Bears and Spurs at Knicks on Christmas Day), and the Playoff rounds too once USC or Wisconsin is in the field.
+- This season: the CFP first round (Dec 18-19), quarterfinals (Dec 30 and Jan 1), semifinals (Jan 14-15) and the title game (Jan 25, Las Vegas); NFL and NBA Christmas; the Winter Classic (Dec 31, Avalanche at Mammoth, Salt Lake City); February signing day (Feb 3); Super Bowl LXI (Feb 14, SoFi Stadium). Times as announced; the Winter Classic and the Super Bowl show the date only until a time is set. `?calendar=0` turns it off.
+
 ## Dec 5 2026: remote scenes
 - BEARS GAME, USC GAME and the new BADGERS GAME now set up the whole room in one tap: every screen on that game until the final (each screen goes back to normal by itself 15 minutes after it ends; the lights' hold ends then too). The Send to / For choices are for picking other games.
 - COLLEGE SATURDAY: the main TV back on its usual rotation, the side TVs on USC or Wisconsin while one is playing (until the final), or on the red zone when neither is.
