@@ -219,6 +219,14 @@ class Bulbs:
                 log('bulb', ip, 'skipped:', type(e).__name__, e)
         await asyncio.gather(*(one(ip) for ip in self.cfg['bulbs']))
 
+    async def close(self):
+        for ip, d in list(self.devs.items()):
+            try:
+                await d.disconnect()
+            except Exception:
+                pass
+        self.devs = {}
+
     async def show(self, cols, n, label=''):
         step = float(self.cfg['step_sec'])
         await self.play([((cols[i % 2] or ''), step) for i in range(max(1, n))], label)
@@ -229,6 +237,8 @@ class Bulbs:
         saved = {}
 
         async def keep(d):
+            if Module.Light not in d.modules:
+                return                                              # not a light (a plug, a switch): leave it alone
             L = d.modules[Module.Light]
             ct = 0
             try:
@@ -249,6 +259,8 @@ class Bulbs:
         hh, s = hsv_of(c)
 
         async def paint(d):
+            if Module.Light not in d.modules:
+                return
             if not d.is_on:
                 await d.turn_on()
             await d.modules[Module.Light].set_hsv(hh, s, max(1, min(100, int(bri))), transition=int(ms))
@@ -263,12 +275,15 @@ class Bulbs:
             self.busy = False
 
     async def _play(self, steps, label=''):
+        from kasa import Module
         saved = await self.snapshot()
         log('show', label, '(%d changes)' % len(steps))
         for c, step in steps:
             t0 = time.time()
 
             async def paint(d, c=c):
+                if Module.Light not in d.modules:
+                    return
                 L = d.modules[Module.Light]
                 if c:
                     hh, s = hsv_of(c)
@@ -284,7 +299,7 @@ class Bulbs:
 
     async def _restore(self, d, s):
         from kasa import Module
-        if not s:
+        if not s or Module.Light not in d.modules:
             return
         on, hsv, ct, br = s
         L = d.modules[Module.Light]
@@ -1333,7 +1348,9 @@ async def cmd_test(args):
     key = next((NICK[w] for w in words if w in NICK), 'nfl:CHI')
     kind = next((w for w in words if w in SHOWS), 'quick')
     other = COLORS['nfl:CHI'] if key != 'nfl:CHI' else COLORS['nfl:PHI']
-    await Bulbs(cfg).play(pattern(kind, COLORS[key], cfg, other), 'TEST %s %s' % (key, kind))
+    b = Bulbs(cfg)
+    await b.play(pattern(kind, COLORS[key], cfg, other), 'TEST %s %s' % (key, kind))
+    await b.close()
 
 
 async def cmd_run():
