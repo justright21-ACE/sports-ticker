@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: the SWAC title game and the Celebration Bowl
+- The FCS · D-II tab gets an HBCU FOOTBALL section: the SWAC Championship and the Celebration Bowl (the SWAC champion vs. the MEAC champion), with score pages and a crawl stretch, the same as the FCS playoffs. Any other FCS game in December that isn't a playoff game counts too (those are the only two), so it works even if ESPN's game note is worded differently. The MEAC has no title game; its champion plays in the Celebration Bowl.
+- The tab names the divisions that have games up (today: FCS · HBCU).
+- The remote's Today's games lists FCS playoff games and these HBCU games (tagged FCS / HBCU), and tapping one puts it on the TVs (the TVs look in ESPN's FCS scoreboard for a pick they can't find in the FBS one).
+
 ## Dec 5 2026: your teams at the top of the remote
 - A YOUR TEAMS card opens the remote: your teams' games today, live first, then upcoming, then finals (green for a win, red for a loss). Each shows the score, the clock and the channel; in football, who has the ball, down and distance, and a RED ZONE tag; Wembanyama's line in Spurs games and Bedard's in Blackhawks games (every minute while live); Ronaldo's goals in Al Nassr games.
 - The game on the TVs (held by the remote) shows ON SCREENS. Tap a game to put it on the screens picked below; tap the one that's on to put every screen back to normal. Al Nassr games are listed but can't be sent to the TVs.

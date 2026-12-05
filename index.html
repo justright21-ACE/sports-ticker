@@ -6141,16 +6141,17 @@ function rmInFeed(m) {
   for (var i = 0; i < L.length; i++) if (String(L[i].eid || '') === String(m.id) || String(L[i].id) === String(m.id)) return true;
   return false;
 }
-function rmExtraLoad(lg, id, cb) {
+function rmExtraLoad(lg, id, cb, grp) {
   if (!ESPN_PATHS[lg]) return cb && cb();
   var day = ymd(new Date(new Date().getTime() - 4 * 3600000)).replace(/-/g, '');
-  getJSON(ESPN_API + ESPN_PATHS[lg] + '/scoreboard?dates=' + day + (RM_GROUPS[lg] || '&limit=300'), function (err, data) {
-    var evs = (!err && data && data.events) || [];
+  getJSON(ESPN_API + ESPN_PATHS[lg] + '/scoreboard?dates=' + day + (grp || RM_GROUPS[lg] || '&limit=300'), function (err, data) {
+    var evs = (!err && data && data.events) || [], hit = false;
     for (var i = 0; i < evs.length; i++) if (String(evs[i].id) === String(id)) {
       var g = fromEspn(evs[i], lg);
       if (g) { g.raw = evs[i]; rm.extra = { g: g, lg: lg, id: String(id) }; }
-      break;
+      hit = true; break;
     }
+    if (!hit && !err && lg === 'ncaaf' && !grp) return rmExtraLoad(lg, id, cb, '&groups=81&limit=200');   // an FCS game (the SWAC title game, the Celebration Bowl, the FCS playoffs)
     if (cb) cb();
   });
 }
@@ -6705,7 +6706,7 @@ function renderTabs(activeLg) {
   if (gtab) rot.push({ k: 'golf', h: gtab.replace('<span class="tab', '<span data-k="golf" class="tab') });
   if (chaseShown(CR7) || chaseShown(MESSI)) rot.push({ k: 'cr7', h: '<span data-k="cr7" class="tab' + (activeLg === 'cr7' || activeLg === 'messi' || activeLg === 'race' ? ' on' : '') + '">' +
     ((cr7.live && cr7On()) || (messi.live && chaseOn(MESSI)) ? '<i></i>' : '') + esc(GOAT_NAME) + '</span>' });   // Ronaldo, the race and Messi: one tab
-  if (smallPages().length) rot.push({ k: 'sm', h: '<span data-k="sm" class="tab' + (activeLg === 'sm' ? ' on' : '') + '">' + (smallLiveNow() ? '<i></i>' : '') + 'FCS \u00b7 D-II</span>' });
+  if (smallPages().length) rot.push({ k: 'sm', h: '<span data-k="sm" class="tab' + (activeLg === 'sm' ? ' on' : '') + '">' + (smallLiveNow() ? '<i></i>' : '') + smallTabName() + '</span>' });
   if (rqOn()) rot.push({ k: 'rq', h: '<span data-k="rq" class="tab' + (activeLg === 'rq' ? ' on' : '') + '">' + (rqSigning() ? '<i></i>' : '') + 'RECRUITING</span>' });
   if (hsShown().length) rot.push({ k: 'hs', h: '<span data-k="hs" class="tab' + (activeLg === 'hs' ? ' on' : '') + '">' + (hsLiveNow() ? '<i></i>' : '') + 'IHSA</span>' });
   var seq = CONFIG.tabQueue ? tabSequence() : [], placed = {}, out = [];
@@ -13082,9 +13083,21 @@ function rqHTML(pg) {
    Championship - ..." / "Division II Championship - ..."). Shown only while there are playoff games: the last
    3 days' finals, today, and the next round within a week. Its own tab, score pages per division, a crawl stretch.
    The whole window every 30 min; today's games every minute. ?smallpo=0 off. */
-var SMALL_DIVS = [['81', 'FCS', /FCS Championship/i, 'FCS PLAYOFFS'], ['57', 'D-II', /Division II Championship/i, 'D-II PLAYOFFS']];
+var SMALL_DIVS = [['81', 'FCS', /FCS Championship/i, 'FCS PLAYOFFS'], ['57', 'D-II', /Division II Championship/i, 'D-II PLAYOFFS'],
+                  ['81', 'HBCU', /SWAC Championship|MEAC Championship|Celebration Bowl/i, 'HBCU FOOTBALL']];   // the SWAC title game, the Celebration Bowl (SWAC vs. MEAC champions)
+function smallMatch(dv, note, ev) {                // this division's game? (HBCU: also any other FCS game in December: the only ones are these two)
+  if (SMALL_DIVS[dv][2].test(note)) return true;
+  if (SMALL_DIVS[dv][1] !== 'HBCU' || /FCS Championship/i.test(note)) return false;
+  var d = parseDate(ev.date);
+  return !!d && d.getMonth() === 11;
+}
 var smallPo = { at: 0, todayAt: 0, byId: {} };
-function smallRound(g) { var m = String(g.note || '').match(/-\s*(.+)$/); return m ? m[1].replace(/National Championship/i, 'Championship') : 'Playoffs'; }
+function smallRound(g) {
+  var m = String(g.note || '').match(/-\s*(.+)$/);
+  if (m) return m[1].replace(/National Championship/i, 'Championship');
+  if (SMALL_DIVS[g.div] && SMALL_DIVS[g.div][1] === 'HBCU') return String(g.note || '').replace(/^(Pepsi|Cricket)\s+/i, '') || 'Championship';
+  return 'Playoffs';
+}
 function loadSmall(cb) {
   if (DEMO || !CONFIG.smallPo) return cb();
   var now = new Date().getTime(), full = now - smallPo.at > 30 * 60000, any = false, k;
@@ -13092,19 +13105,21 @@ function loadSmall(cb) {
   if (!full && (!any || now - smallPo.todayAt < 60000)) return cb();
   var days = [], i, Q = [];
   for (i = full ? -3 : 0; i <= (full ? 7 : 0); i++) days.push(ymd(addDays(new Date(now - 4 * 3600000), i)).replace(/-/g, ''));
-  for (i = 0; i < days.length; i++) for (var j = 0; j < SMALL_DIVS.length; j++) Q.push([days[i], j]);
+  var grps = []; for (var j = 0; j < SMALL_DIVS.length; j++) if (grps.indexOf(SMALL_DIVS[j][0]) < 0) grps.push(SMALL_DIVS[j][0]);   // FCS once (the playoffs and the HBCU games)
+  for (i = 0; i < days.length; i++) for (j = 0; j < grps.length; j++) Q.push([days[i], grps[j]]);
   if (full) smallPo.at = now; smallPo.todayAt = now;
   var got = {};
   runEach(Q.length, function (ix, done) {
-    getJSON(ESPN_API + 'football/college-football/scoreboard?groups=' + SMALL_DIVS[Q[ix][1]][0] + '&dates=' + Q[ix][0] + '&limit=200', function (err, data) {
+    getJSON(ESPN_API + 'football/college-football/scoreboard?groups=' + Q[ix][1] + '&dates=' + Q[ix][0] + '&limit=200', function (err, data) {
       var evs = (!err && data && data.events) || [];
       for (var e = 0; e < evs.length; e++) {
-        var c = (evs[e].competitions || [])[0] || {}, note = ((c.notes || [])[0] || {}).headline || '';
-        if (!SMALL_DIVS[Q[ix][1]][2].test(note)) continue;
+        var c = (evs[e].competitions || [])[0] || {}, note = ((c.notes || [])[0] || {}).headline || '', dv = -1;
+        for (var q = 0; q < SMALL_DIVS.length && dv < 0; q++) if (SMALL_DIVS[q][0] === Q[ix][1] && smallMatch(q, note, evs[e])) dv = q;
+        if (dv < 0) continue;
         var g = fromEspn(evs[e], 'ncaaf');
         if (!g || !g.teams || !g.teams.away || !g.teams.home) continue;
         g.teams.away.rank = 0; g.teams.home.rank = 0;          // ESPN's number here is the regional seed, not a national ranking
-        g.div = Q[ix][1]; g.note = note; g.tag = '';            // the page heading names the round
+        g.div = dv; g.note = note; g.tag = '';            // the page heading names the round
         got[g.id] = g;
       }
       done();
@@ -13134,6 +13149,11 @@ function smallPages() {
     for (var p = 0; p < np; p++) P.push({ lg: 'ncaaf', sm: true, big: SMALL_DIVS[dv][3], label: smallRound(L[p * per]), games: L.slice(p * per, (p + 1) * per), num: p + 1, of: np, key: 'sm:' + dv + ':' + p });
   }
   return P;
+}
+function smallTabName() {                         // the tab: the divisions with games up (FCS · D-II · HBCU)
+  var L = [];
+  for (var dv = 0; dv < SMALL_DIVS.length; dv++) if (smallShown(dv).length) L.push(SMALL_DIVS[dv][1]);
+  return L.join(' \u00b7 ') || 'FCS \u00b7 D-II';
 }
 function smallLiveNow() { for (var id in smallPo.byId) if (smallPo.byId[id].live) return true; return false; }
 function smallCrawlSegs() {
