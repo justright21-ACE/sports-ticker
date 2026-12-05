@@ -368,10 +368,21 @@ class Line:
         self.cond = threading.Condition()
         self.msgs = []                      # (seq, dict)
         self.seq = 0
+        self.status = {}                    # channel: {screen|name: its last "here" note, with the time} (the remote's check-in list)
 
     def post(self, topic, text):
         m = {'id': ''.join(random.choice(string.ascii_letters + string.digits) for _ in range(12)), 'time': int(time.time()),
              'event': 'message', 'topic': topic, 'message': text}
+        try:
+            j = json.loads(text)
+            if isinstance(j, dict) and j.get('cmd') == 'here':
+                j['at'] = int(time.time() * 1000)
+                st = self.status.setdefault(topic, {})
+                st['%s|%s' % (j.get('screen', ''), j.get('name', ''))] = j
+                for k in [k for k, v in st.items() if time.time() * 1000 - v['at'] > 7 * 86400000]:
+                    st.pop(k, None)
+        except (ValueError, TypeError):
+            pass
         with self.cond:
             self.seq += 1
             self.msgs.append((self.seq, m))
@@ -511,6 +522,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._stream(parts[0].split(','), parts[1])
             if parts == ['health']:
                 return self._send(200, b'ok', 'text/plain')
+            if len(parts) == 2 and parts[0] == 'status':                # every screen's last check-in on a channel
+                return self._send(200, json.dumps(list(LINE.status.get(parts[1], {}).values())).encode(), 'application/json')
             return self._send(404, b'not found', 'text/plain')
         rel = path.lstrip('/')
         if rel == '' or rel.endswith('/'):
@@ -1136,6 +1149,8 @@ class Watcher:
             await asyncio.sleep(2)
             tick += 1
             now = time.time()
+            if tick % 150 == 0:
+                self.say()                                            # check in with the remote's list every 5 minutes
             for k in [k for k, v in self.amb.items() if now - v['at'] > 150]:
                 self.amb.pop(k, None)                                 # not seen for a minute: over, or no longer watched
             pick = None

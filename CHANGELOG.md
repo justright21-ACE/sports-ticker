@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: screens check-in on the remote
+- Through the tablet, every TV and the lights check in every 5 minutes, and the tablet keeps each one's last check-in (GET /hub/status/<channel>).
+- The remote lists every screen as soon as it opens, even one that's off, one entry per screen (a reloaded TV no longer shows twice). A screen it hasn't heard from in 12 minutes turns red: "Last heard from 2 hr ago. Check that it's on and showing the ticker." For the lights it adds the start.sh tip.
+
 ## Dec 5 2026: milestone light shows
 - Wembanyama: 10 blocks, a triple-double, or a round-number career mark (every 100 blocks, 1,000 points, 500 rebounds) in a game: about 10 seconds of white "swats", ten strikes and a silver chase. Two at once play as one show.
 - A Bears franchise single-season record broken during a game (passing, rushing, receiving yards, sacks): about 13 seconds of gold and Bears colors.
