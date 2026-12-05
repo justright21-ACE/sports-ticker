@@ -73,10 +73,12 @@
   <h2>For</h2>
   <div class="chips" id="hold"><button class="chip" data-v="60">1 min</button><button class="chip on" data-v="300">5 min</button><button class="chip" data-v="900">15 min</button><button class="chip" data-v="0">Until I say</button></div>
 
-  <h2>Quick</h2>
+  <h2>Quick <small style="margin-left:8px;color:#8a94b0;letter-spacing:0;text-transform:none;font-weight:600">a team's game: every screen until the final</small></h2>
   <div class="grid">
     <button class="btn" id="bears" disabled>BEARS GAME<small id="bearsSub">not today</small></button>
     <button class="btn" id="usc" disabled>USC GAME<small id="uscSub">not today</small></button>
+    <button class="btn" id="wis" disabled>BADGERS GAME<small id="wisSub">not today</small></button>
+    <button class="btn" id="csat">COLLEGE SATURDAY<small id="csatSub">main TV: everything</small></button>
     <button class="btn" id="wrap">WIRE WRAP<small>main TV</small></button>
     <button class="btn" id="rq">RECRUITING<small>main TV</small></button>
   </div>
@@ -206,11 +208,32 @@ function drawGames() {
   $('games').querySelectorAll('.morebtn').forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-more'); showMore[k] = !showMore[k]; drawGames(); }; });
   $('games').querySelectorAll('.gm').forEach(function (b) { b.onclick = function () { var g = games[+b.getAttribute('data-i')]; sendGame(g); }; });
   var find = function (lg, ab) { return games.filter(function (g) { return g.lg === lg && (g.a === ab || g.h === ab) && g.state !== 'post'; })[0] || games.filter(function (g) { return g.lg === lg && (g.a === ab || g.h === ab); })[0]; };
-  [['bears', 'nfl', 'CHI'], ['usc', 'ncaaf', 'USC']].forEach(function (q) {
+  [['bears', 'nfl', 'CHI'], ['usc', 'ncaaf', 'USC'], ['wis', 'ncaaf', 'WIS']].forEach(function (q) {
     var g = find(q[1], q[2]);
     $(q[0]).disabled = !g; $(q[0] + 'Sub').textContent = g ? g.a + ' @ ' + g.h + ' · ' + (g.state === 'in' ? 'live' : (g.state === 'pre' ? new Date(g.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + (g.tv ? ' · ' + g.tv : '') : 'final')) : 'not today';
-    $(q[0]).onclick = function () { if (g) sendGame(g); };
+    $(q[0]).onclick = function () { if (g) sceneTeam(g); };
   });
+  // College Saturday: the main TV on its usual rotation; the side TVs on USC / Wisconsin while one plays, else the red zone
+  var cg = find('ncaaf', 'USC'), wg = find('ncaaf', 'WIS'), mine = [cg, wg].filter(function (g) { return g && g.state === 'in'; })[0];
+  $('csatSub').textContent = 'main TV: everything · side TVs: ' + (mine ? mine.a + ' @ ' + mine.h : 'red zone');
+  $('csat').onclick = function () {
+    var L = [{ cmd: 'normal', to: 'main' }];
+    if (mine) L.push({ cmd: 'game', lg: mine.lg, id: mine.id, away: mine.a, home: mine.h, to: 'side', hold: 4 * 3600, end: 'final' });
+    else L.push({ cmd: 'redzone', on: true, to: 'side' });
+    sendAll(L, 'College Saturday: main TV on everything, side TVs on ' + (mine ? mine.a + ' @ ' + mine.h : 'the red zone'));
+  };
+}
+/* a scene: several notes in a row, one message at the end */
+function sendAll(L, label) {
+  if (!topic || !L.length) return;
+  var ok = true, i = 0;
+  (function next() {
+    if (i >= L.length) { toast(ok ? label : 'The channel is busy: try again in a few seconds'); return; }
+    fetch('https://ntfy.sh/' + topic, { method: 'POST', body: JSON.stringify(L[i++]) }).then(function (r) { if (!r.ok) ok = false; setTimeout(next, 250); }, function () { toast('No connection'); });
+  })();
+}
+function sceneTeam(g) {                              // your team's game: every screen, held until the final (then back to normal by itself)
+  sendAll([{ cmd: 'game', lg: g.lg, id: g.id, away: g.a, home: g.h, to: 'all', hold: 4 * 3600, end: 'final' }], g.a + ' @ ' + g.h + ' on every screen until the final');
 }
 function whereLabel(t) { return t === 'main' ? 'the main TV' : (t === 'side' ? 'the side TVs' : 'every screen'); }
 function holdLabel() { return hold ? (hold < 3600 ? ' for ' + Math.round(hold / 60) + ' min' : '') : ' until you say'; }

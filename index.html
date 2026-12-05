@@ -6111,11 +6111,15 @@ function rmPill() {                                 // a small tag while the rem
   if (!held) { if (el) el.style.display = 'none'; return; }
   if (!el) { el = document.createElement('div'); el.id = 'rmpill'; document.body.appendChild(el); }
   var until = rm.pin && rmNow() < rm.pin.until ? rm.pin.until : rm.page.until, left = Math.max(0, Math.round((until - rmNow()) / 60000));
-  el.innerHTML = '<b>REMOTE</b>' + (left > 120 ? 'until you say' : (left >= 1 ? left + ' min' : 'under a minute'));
+  el.innerHTML = '<b>REMOTE</b>' + (rm.pin && rm.pin.m.end === 'final' && rmNow() < rm.pin.until && !rm.pin.finAt ? 'until the final' : (left > 120 ? 'until you say' : (left >= 1 ? left + ' min' : 'under a minute')));
   el.style.display = 'block';
 }
 function rmTick() {                                 // a hold that ran out: back to the usual
   var now = rmNow(), changed = false;
+  if (rm.pin && rm.pin.m.end === 'final' && now < rm.pin.until) {   // held until the final: 15 minutes after it ends, back to normal
+    var fx = lightsGame(rm.pin.m);
+    if (fx && isFinal(fx.g)) { if (!rm.pin.finAt) rm.pin.finAt = now; if (now - rm.pin.finAt > 15 * 60000) rm.pin.until = now; }
+  }
   if (rm.pin && now >= rm.pin.until) { rm.pin = null; changed = true; }
   if (rm.page && now >= rm.page.until) { rmEndPage(); changed = true; }
   if (changed) { rmRedraw(); rmSay(); }

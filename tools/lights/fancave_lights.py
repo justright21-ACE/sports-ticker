@@ -523,6 +523,8 @@ class Watcher:
                 continue
             gid = str(ev.get('id'))
             self.games[gid] = (str(a['team'].get('abbreviation') or ''), str(h['team'].get('abbreviation') or ''))
+            if fin and self.focus and self.focus.get('end') == 'final' and self.is_focus(lg, gid, *self.games[gid]):
+                self.focus['until'] = min(self.focus['until'], time.time() + 900)   # held until the final: done 15 minutes after it
             if ours and live:
                 self.glow_note(lg, gid, comp, side, ours, sa, sh, per)
             else:
@@ -718,7 +720,8 @@ class Watcher:
             return self.say()
         if cmd == 'game' and m.get('lg'):
             hold = min(float(m.get('hold') or 0) or 4 * 3600, 4 * 3600)
-            self.focus = {'lg': m['lg'], 'id': str(m.get('id') or ''), 'away': m.get('away') or '', 'home': m.get('home') or '', 'until': time.time() + hold}
+            self.focus = {'lg': m['lg'], 'id': str(m.get('id') or ''), 'away': m.get('away') or '', 'home': m.get('home') or '', 'until': time.time() + hold,
+                          'end': m.get('end') or ''}
             self.next_at[m['lg']] = 0                                 # look at that league right away
             log('remote: focused on', m['lg'].upper(), m.get('away'), '@', m.get('home'), 'for %d min' % round(hold / 60))
             self.say()
