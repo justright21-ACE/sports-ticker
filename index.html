@@ -2774,6 +2774,7 @@ var CONFIG = {
   kickoffAlertMin: 5,    // ...minutes before kickoff that the kickoff alert starts (?kickoffmin=)
   lightsFollow: true,    // the FanCave lights put on a show for a game: the screens put that game up (?lightsfollow=0 off)
   lightsChannel: 'fancave-wire-lights-q7m2x9',   // the ntfy.sh channel the lights program posts to (same name in tools/lights)
+  illinoisRanked: true,  // an Illinois school in the college football / basketball Top 25 counts as one of your teams while it's ranked (?illinois=0 off)
   bowlCard: true,        // December / January: your college teams' bowl or Playoff game, a card from when it's set to kickoff (?bowl=0 off)
   heisman: true,         // Heisman week: the ceremony and the finalists; then the winner for a day (?heisman=0 off)
   starShow: true,        // matchup screen, before a marquee NFL game or a fight's main event: STAR MATCHUP, the two stars head to head (?stars=0 off, ?stars=all every NFL game, ?stars=test now)
@@ -3019,6 +3020,7 @@ function readParams() {
     if (k === 'hockey') CONFIG.hockeyPanel = v !== '0';
     if (k === 'stars') CONFIG.starShow = v === '0' ? false : (v === 'test' || v === 'all' ? v : true);
     if (k === 'bowl') CONFIG.bowlCard = v !== '0';
+    if (k === 'illinois') CONFIG.illinoisRanked = v !== '0';
     if (k === 'heisman') CONFIG.heisman = v !== '0';
     if (k === 'c7celebrate') CONFIG.c7Celebrate = v !== '0';
     if (k === 'c7siu') CONFIG.c7Siu = v !== '0';
@@ -4444,7 +4446,27 @@ function scoreOf(e, side) {
 function favList(lg) {
   var f = CONFIG.favorites;
   if (f && f.length !== undefined) return f;      // ?fav=... in the address applies to every league
-  return (f && f[lg]) || [];
+  var base = (f && f[lg]) || [];
+  if (CONFIG.illinoisRanked && (lg === 'ncaaf' || lg === 'ncaab')) { var il = illinoisRanked(lg); if (il.length) return base.concat(il); }
+  return base;
+}
+/* Illinois schools in the Top 25 (college football and basketball) count as your teams while they're ranked:
+   the gold, the spotlights, the alerts (the lights do the same on their own). Division I schools, by ESPN id;
+   the basketball-only ones by name too. */
+var IL_IDS = { '356': 1, '77': 1, '2459': 1, '79': 1, '2287': 1, '2197': 1, '2710': 1, '2130': 1, '71': 1, '2350': 1, '305': 1, '82': 1, '2565': 1 };
+var IL_NAMES = /^(Illinois|Northwestern|Northern Illinois|Southern Illinois|Illinois State|Eastern Illinois|Western Illinois|Chicago State|Bradley|Loyola Chicago|Loyola \(IL\)|DePaul|UIC|Illinois Chicago|SIU Edwardsville|SIUE)$/i;
+var ilCache = {};
+function illinoisRanked(lg) {
+  var rk = rankCache[lg];
+  if (!rk || !rk.ap) return [];
+  if (ilCache[lg] && ilCache[lg].at === rk.at) return ilCache[lg].list;
+  var out = [];
+  for (var i = 0; i < rk.ap.length; i++) {
+    var t = rk.ap[i].team || {};
+    if ((IL_IDS[String(t.tid)] || IL_NAMES.test(t.name || '')) && t.abbreviation && rk.ap[i].rank <= 25) out.push(String(t.abbreviation).toUpperCase());
+  }
+  ilCache[lg] = { at: rk.at, list: out };
+  return out;
 }
 /* raw ESPN event involves a favorite college team (keeps its full data for the game-day screen) */
 function favEv(ev, lg) {

@@ -48,6 +48,9 @@ RAW = 'https://raw.githubusercontent.com/justright21-ACE/sports-ticker/main/tool
 LEAGUES = {'nfl': 'football/nfl', 'ncaaf': 'football/college-football', 'nba': 'basketball/nba',
            'mlb': 'baseball/mlb', 'nhl': 'hockey/nhl', 'ncaab': 'basketball/mens-college-basketball',
            'wnba': 'basketball/wnba', 'epl': 'soccer/eng.1', 'ucl': 'soccer/uefa.champions'}
+IL_IDS = {'356', '77', '2459', '79', '2287', '2197', '2710', '2130', '71', '2350', '305', '82', '2565'}   # Division I schools in Illinois (ESPN ids)
+IL_NAMES = re.compile(r'^(Illinois|Northwestern|Northern Illinois|Southern Illinois|Illinois State|Eastern Illinois|Western Illinois|Chicago State|Bradley|Loyola Chicago|Loyola \(IL\)|DePaul|UIC|Illinois Chicago|SIU Edwardsville|SIUE)$', re.I)
+BOWL_TEAMS = {'356', '77'}                          # Illinois, Northwestern: your teams in any bowl / Playoff game (ESPN ids)
 PICK_ONLY = ('wnba', 'epl', 'ucl')                # looked at only while you hold one of their games with the remote (or follow a team there)
 DEFAULTS = {
     'email': '', 'password': '',          # your Kasa (TP-Link) login: newer bulbs need it, kept on this computer only
@@ -71,7 +74,8 @@ DEFAULTS = {
     'focus_keep_my_teams': True,          # ...and still for your own teams' games (False: only the game you picked)
     'cr7_goals': True,                    # Cristiano Ronaldo scores (Al Nassr): a goal show in yellow and blue
     'fights': True,                       # UFC main events (and title fights) and boxing main events: the result, a knockout bigger
-    'top10_matchups': True,               # college football: two Top 10 teams playing each other is a big game (kickoff and scores)
+    'top10_matchups': True,
+    'illinois_ranked': True,              # an Illinois school in the college football / basketball Top 25 counts as one of your teams while ranked               # college football: two Top 10 teams playing each other is a big game (kickoff and scores)
 }
 # your teams' colors, already bulb-friendly (a bulb can't show navy or black: those become a bright version or white)
 COLORS = {
@@ -394,11 +398,34 @@ class Watcher:
         self.queue, self.seq = asyncio.PriorityQueue(), 0
         self.games, self.tasks = {}, set()                            # game id: (away, home), for telling the screens
         self.focus, self.max_t = None, 0                              # the phone remote's held game: {lg, id, away, home, until}
+        self.il = {}                                                  # Illinois schools ranked right now: {lg: {abbreviations}}
         CFG_TZ[0] = cfg['timezone']
         CFG_TOP10[0] = bool(cfg.get('top10_matchups', True))
 
     def mine(self, lg, ab):
-        return str(ab).upper() in [x.upper() for x in self.cfg['teams'].get(lg, [])]
+        return str(ab).upper() in [x.upper() for x in self.cfg['teams'].get(lg, [])] or str(ab).upper() in self.il.get(lg, ())
+
+    async def illinois(self):
+        """Illinois schools in the college football / basketball Top 25 (any poll) count as your teams while ranked."""
+        if not self.cfg.get('illinois_ranked', True):
+            return
+        while True:
+            for lg, pth in (('ncaaf', 'football/college-football'), ('ncaab', 'basketball/mens-college-basketball')):
+                try:
+                    data = await asyncio.to_thread(get_json, ESPN + pth + '/rankings')
+                except Exception:
+                    continue
+                got = set()
+                for r in data.get('rankings', []):
+                    for x in r.get('ranks', [])[:25]:
+                        t = x.get('team') or {}
+                        if str(t.get('id')) in IL_IDS or IL_NAMES.match(t.get('location') or ''):
+                            got.add(str(t.get('abbreviation') or '').upper())
+                got.discard('')
+                if got != self.il.get(lg, set()):
+                    log('Illinois in the Top 25 (%s): %s' % (lg.upper(), ', '.join(sorted(got)) or 'none'))
+                self.il[lg] = got
+            await asyncio.sleep(3 * 3600)
 
     def check(self, lg, data, first=False):
         """One scoreboard: what happened since the last look. Returns True if a game it watches is live."""
@@ -427,6 +454,8 @@ class Watcher:
                 continue
             live, fin = state == 'in', state == 'post'
             ours = [x for x in ('away', 'home') if self.mine(lg, side[x]['team'].get('abbreviation'))]
+            if lg == 'ncaaf' and ((ev.get('season') or {}).get('type') == 3 or re_search(r'\bBowl\b|CFP|College Football Playoff', notes(ev, comp))):
+                ours += [x for x in ('away', 'home') if x not in ours and str(side[x]['team'].get('id')) in BOWL_TEAMS]   # Illinois / Northwestern in a bowl: yours
             big = big_game(lg, ev, comp, side, per, live, fin) if self.cfg['big_games'] else ''
             if lg == 'nfl' and not self.cfg['primetime_nfl'] and big == 'prime time':
                 big = ''
@@ -944,7 +973,7 @@ async def cmd_run():
     w = Watcher(cfg, Bulbs(cfg))
     if cfg.get('remote_code'):
         log('remote: on (holding a game narrows the lights to it%s)' % (' + your teams' if cfg.get('focus_keep_my_teams', True) else ''))
-    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote(), w.cr7(), w.fights())
+    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote(), w.cr7(), w.fights(), w.illinois())
 
 
 def main():
