@@ -127,7 +127,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-05h';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-05i';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -354,7 +354,7 @@ function drawGames() {
   var light = main.filter(function (g) { return g.state !== 'post'; }).length < 4;  // a light day: open them
   var row = function (g, i) {
     var live = g.state === 'in', st = g.state === 'pre' ? new Date(g.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : g.detail;
-    return '<button class="gm' + (g.fav ? ' fav' : '') + '" data-i="' + i + '"><span class="lg">' + g.tag + '</span><span class="tm">' + tm(g.an, g.a, g.ar, g.as, g.state !== 'pre') + tm(g.hn, g.h, g.hr, g.hs, g.state !== 'pre') + '</span><span class="st' + (live ? ' live' : '') + '">' + esc(st) + (g.state === 'pre' && g.tv ? '<small class="tv">' + esc(g.tv) + '</small>' : '') + '</span></button>';
+    return '<button class="gm' + (g.fav ? ' fav' : '') + '" data-i="' + i + '"><span class="lg">' + g.tag + '</span><span class="tm">' + tm(g.an, g.a, g.ar, g.as, g.state !== 'pre') + tm(g.hn, g.h, g.hr, g.hs, g.state !== 'pre') + '</span><span class="st' + (live ? ' live' : '') + '">' + esc(st) + (g.state !== 'post' && g.tv ? '<small class="tv">' + esc(g.tv) + '</small>' : '') + '</span></button>';
   };
   var html = main.map(function (g) { return row(g, games.indexOf(g)); }).join('');
   [['ncaaf', 'football'], ['ncaab', 'basketball']].forEach(function (L) {           // every other D-I / FBS game, a section per sport
@@ -371,7 +371,7 @@ function drawGames() {
   var find = function (lg, ab) { return games.filter(function (g) { return g.lg === lg && (g.a === ab || g.h === ab) && g.state !== 'post'; })[0] || games.filter(function (g) { return g.lg === lg && (g.a === ab || g.h === ab); })[0]; };
   [['bears', 'nfl', 'CHI'], ['usc', 'ncaaf', 'USC'], ['wis', 'ncaaf', 'WIS']].forEach(function (q) {
     var g = find(q[1], q[2]);
-    $(q[0]).disabled = !g; $(q[0] + 'Sub').textContent = g ? g.a + ' @ ' + g.h + ' · ' + (g.state === 'in' ? 'live' : (g.state === 'pre' ? new Date(g.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + (g.tv ? ' · ' + g.tv : '') : 'final')) : 'not today';
+    $(q[0]).disabled = !g; $(q[0] + 'Sub').textContent = g ? g.a + ' @ ' + g.h + ' · ' + (g.state === 'in' ? 'live' + (g.tv ? ' · ' + g.tv : '') : (g.state === 'pre' ? new Date(g.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + (g.tv ? ' · ' + g.tv : '') : 'final')) : 'not today';
     $(q[0]).onclick = function () { if (g) sceneTeam(g); };
   });
   // College Saturday: the main TV on its usual rotation; the side TVs on USC / Wisconsin while one plays, else the red zone

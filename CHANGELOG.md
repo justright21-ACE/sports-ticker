@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: the channel stays up during live games
+- The remote's Today's games shows the channel under the clock while a game is live, not only before it starts. The Bears / USC / Badgers buttons show it too ("live · FOX").
+
 ## Dec 5 2026: the SWAC title game and the Celebration Bowl
 - The FCS · D-II tab gets an HBCU FOOTBALL section: the SWAC Championship and the Celebration Bowl (the SWAC champion vs. the MEAC champion), with score pages and a crawl stretch, the same as the FCS playoffs. Any other FCS game in December that isn't a playoff game counts too (those are the only two), so it works even if ESPN's game note is worded differently. The MEAC has no title game; its champion plays in the Celebration Bowl.
 - The tab names the divisions that have games up (today: FCS · HBCU).
