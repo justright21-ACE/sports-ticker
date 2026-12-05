@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: the remote updates itself
+- The phone remote kept showing its old page when saved to the home screen. It now checks for a newer version when it opens, when you come back to it, and every 10 minutes, and reloads itself into the new one (your code is kept).
+
 ## Dec 5 2026: the year in review
 - New Year's Day (and the morning of Jan 2), two screens lead the loop: 2026 IN REVIEW · THE YEAR'S CHAMPIONS (Indiana, the Seahawks, Michigan, the Knicks over your Spurs, the Hurricanes, Spain, the Brewers, the Valkyries; your team's final in gold), and YOUR TEAMS' YEAR: each favorite's record in every game it played in 2026 (both seasons for the leagues that cross New Year's), its postseason, and its biggest win.
 - Your teams' year comes from ESPN's team schedules, read once that morning and kept for the day. The champions list is written in each year. `?review=0` turns it off; `?review=1` shows it any day.
