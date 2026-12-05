@@ -90,7 +90,7 @@ DEFAULTS = {
     'game_glow': True,                    # while your team plays: a low glow in its colors (brighter ahead, dim behind), a slow pulse in the
                                           # red zone, amber when the other team is in yours, a tense pulse in a close finish (the remote turns it on / off)
     'glow_brightness': 60,
-    'dance': True,                        # your teams' touchdowns (and Ronaldo's goals): the bulbs dance, each its own part (False: flash together)
+    'dance': True,                        # touchdowns (your teams, big games, the game you hold with the remote) and Ronaldo's goals: the bulbs dance (False: flash together)
     'hub': True,                          # the tablet is the room's hub: serves the ticker to the TVs and carries the remote's messages
     'hub_port': 8080,                     # (TVs: http://<this tablet's address>:8080/index.html)                # the brightest the glow gets (the shows still use 'brightness')
 }
@@ -671,7 +671,7 @@ SHOWS = {                             # name: what it looks like
     'turnover': 'interception / fumble recovery / pick-six: 6 fast changes',
     'kick': 'kickoff / tip-off / first pitch: a slow pulse, one team then the other',
     'record': 'a record broken: gold and white, 8 changes',
-    'dance': "your team's touchdown: the bulbs dance (a white pop, a chase, colors trading, big fades, a bounce), about 14 seconds",
+    'dance': "a touchdown: the bulbs dance (a white pop, a chase, colors trading, big fades, a bounce), about 14 seconds",
 }
 
 
@@ -957,8 +957,8 @@ class Watcher:
         if gap and now - self.last.get(key, 0) < gap and kind not in ('gw', 'win'):   # the same team again within a minute: one show
             return
         self.last[key] = now
-        if kind == 'td' and prio == 0 and self.cfg.get('dance', True):
-            kind = 'dance'                                            # your team's touchdown (or Ronaldo's goal): the bulbs dance
+        if kind == 'td' and self.cfg.get('dance', True):
+            kind = 'dance'                                            # every touchdown the lights show (your teams, big games, the game you're holding): a dance
         label = '%s %s %s' % (lg.upper(), team.get('abbreviation', ''), what)
         gid = key.split(':')[0]
         aw, hm = self.games.get(gid, ('', ''))
