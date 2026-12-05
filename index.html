@@ -695,6 +695,13 @@
   .pic .sc.pr { width: 7.5em; text-align: right; font-size: 0.8em; color: #9FA9BD; font-weight: 700; letter-spacing: 0.05vw; }
   .pic .strow .sn { width: 2.6em; }
   .pic .clx { font-size: 0.7em; color: #4fd47f; margin-left: 0.4vw; vertical-align: 0.3em; }
+  .pic .plv { font-size: 0.62em; margin-left: 0.6vw; padding: 0 0.4em; border-radius: 0.3em; vertical-align: 0.25em; background: #3a4254; color: #fff; }
+  .pic .plv.w { background: #1f7a43; } .pic .plv.l { background: #8a2430; }
+  .pic .pmv { font-size: 0.62em; margin-left: 0.5vw; vertical-align: 0.25em; } .pic .pmv.up { color: #4fd47f; } .pic .pmv.dn { color: #ff6b6b; }
+  #heading .sub .lv { color: #ff5a5a; font-weight: 800; }
+  .pic .picnotes { clear: both; padding-top: 0.6em; width: 100%; }
+  .pic .picnote { font-size: 0.82em; color: #ffd36b; font-weight: 700; border-bottom: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pic .picnote img { height: 1.1em; vertical-align: -0.2em; margin-right: 0.6vw; }
   .strow { position: relative; padding: 0 0.6vw; border-bottom: 0.2vh solid #1b2338; white-space: nowrap; overflow: hidden; }
   .strow.sth { color: #f5b800; font-weight: 700; letter-spacing: 0.12vw; border-bottom-width: 0.3vh; }
   .strow.sth .sc { color: #9FA9BD; font-weight: 600; letter-spacing: 0.05vw; }
@@ -13426,17 +13433,59 @@ function playoffPictureOpen(lg) {
   if (lg === 'nba' || lg === 'nhl') { var endM = 5; if (now.getMonth() > endM) return false; }   // Feb-June only (season spans the new year)
   return now.getTime() >= start.getTime() && now.getMonth() <= (lg === 'mlb' || lg === 'wnba' ? 9 : 5);
 }
-function playoffPicture(lg) {
+/* Live: games in progress counted as if the current score were final (a tied NFL game as a tie).
+   Only the conferences with a team playing are re-seeded; the others keep ESPN's seeds. */
+var PIC_LIVE = { nfl: 1, nba: 1, wnba: 1, mlb: 1 };
+function picLiveGames(lg) {
+  var d = state.data[lg], out = {}, any = false;
+  if (!PIC_LIVE[lg] || !d || !d.games || seasonPhase[lg] === 3) return null;
+  for (var i = 0; i < d.games.length; i++) {
+    var g = d.games[i], t = g.scores && g.scores.total;
+    if (!g.live || g.post || !t || !g.teams || !g.teams.away || !g.teams.home) continue;
+    var a = String(g.teams.away.abbreviation).toUpperCase(), h = String(g.teams.home.abbreviation).toUpperCase(), as = num(t.away), hs = num(t.home);
+    if (!a || !h || isNaN(as) || isNaN(hs)) continue;
+    out[a] = { r: as > hs ? 'w' : (as < hs ? 'l' : 't'), me: as, op: hs, vs: h };
+    out[h] = { r: hs > as ? 'w' : (hs < as ? 'l' : 't'), me: hs, op: as, vs: a };
+    any = true;
+  }
+  return any ? out : null;
+}
+function picLiveRow(lg, r, lv) {
+  var x = {}, k;
+  for (k in r) if (r.hasOwnProperty(k)) x[k] = r[k];
+  var res = lv[String(r.team.abbreviation).toUpperCase()];
+  x.seed = 0;
+  x.key = [-pctOf(r), -r.w, r.seed || 99, r.idx];                  // a record tie keeps ESPN's order (its tiebreakers)
+  if (!res) return x;
+  x.live = res;
+  if (res.r === 't' && lg !== 'nfl') return x;                      // a tie in basketball/baseball isn't a result
+  x.w = r.w + (res.r === 'w' ? 1 : 0); x.l = r.l + (res.r === 'l' ? 1 : 0); x.t = r.t + (res.r === 't' ? 1 : 0);
+  x.cols = r.cols.slice(0); x.cols[0] = x.w + '-' + x.l + (x.t ? '-' + x.t : '');
+  x.key = [-pctOf(x), -x.w, r.seed || 99, r.idx];
+  return x;
+}
+function playoffPicture(lg, lv) {
   var c = standCache[lg];
   if (!c || !c.screens) return [];
   var groups = [], i, j;
   for (i = 0; i < c.screens.length; i++) {
-    var rows = [];
-    for (j = 0; j < c.screens[i].boxes.length; j++) {
-      var bx = c.screens[i].boxes[j];
+    var rows = [], boxes = c.screens[i].boxes, touched = false;
+    if (lv) for (j = 0; j < boxes.length; j++) for (var q = 0; q < boxes[j].rows.length; q++) if (lv[String(boxes[j].rows[q].team.abbreviation).toUpperCase()]) touched = true;
+    if (touched) {
+      var nb = [];
+      for (j = 0; j < boxes.length; j++) {
+        var br = [];
+        for (var q2 = 0; q2 < boxes[j].rows.length; q2++) br.push(picLiveRow(lg, boxes[j].rows[q2], lv));
+        br.sort(keyCmp);
+        nb.push({ title: boxes[j].title, rows: br });
+      }
+      boxes = nb;
+    }
+    for (j = 0; j < boxes.length; j++) {
+      var bx = boxes[j];
       for (var r = 0; r < bx.rows.length; r++) { var rw = bx.rows[r]; rw.div = bx.title; rw.divRank = r + 1; rows.push(rw); }
     }
-    groups.push({ title: c.screens[i].title, rows: rows, boxes: c.screens[i].boxes });
+    groups.push({ title: c.screens[i].title, rows: rows, boxes: boxes });
   }
   if (lg === 'wnba' && groups.length > 1) {                          // WNBA: one league-wide race
     var all = []; for (i = 0; i < groups.length; i++) all = all.concat(groups[i].rows);
@@ -13494,12 +13543,17 @@ var PIC_SECTIONS = { nfl: { div: 'DIVISION LEADERS', wc: 'WILD CARD', hunt: 'IN 
                      nhl: { div: 'DIVISION TOP 3', wc: 'WILD CARD', hunt: 'IN THE HUNT' }, nba: { 'in': 'PLAYOFFS', playin: 'PLAY-IN', hunt: 'IN THE HUNT' },
                      wnba: { 'in': 'PLAYOFFS', hunt: 'IN THE HUNT' } };
 function picHTML(lg) {
-  var pics = playoffPicture(lg), favs = favList(lg), cols = [], i, k, n = 0;
+  var lv = picLiveGames(lg), pics = playoffPicture(lg, lv), favs = favList(lg), cols = [], i, k, n = 0, was = {};
+  if (lv) {                                                            // where each team was before today's live games
+    var base = playoffPicture(lg);
+    for (i = 0; i < base.length; i++) for (k = 0; k < base[i].list.length; k++) was[String(base[i].list[k].r.team.abbreviation).toUpperCase()] = { k: k, kind: base[i].list[k].kind };
+  }
+  var notes = lg === 'nfl' ? nflClinchLines() : [];
   if (pics.length === 1 && pics[0].list.length > 8) {                // one league-wide race: split it in two columns
     var L = pics[0].list, h = 8;
     pics = [{ title: pics[0].title, list: L.slice(0, h) }, { title: pics[0].title + ' (cont.)', list: L.slice(h) }];
   }
-  for (i = 0; i < pics.length; i++) n = Math.max(n, pics[i].list.length + 4);
+  for (i = 0; i < pics.length; i++) n = Math.max(n, pics[i].list.length + 4 + notes.length);
   var lh = Math.min(6.2, 66 / Math.max(n, 1)), fs = Math.min(3.3, lh * 0.56), em = (lh / fs).toFixed(3) + 'em';
   var html = '<div class="stand pic" style="font-size:' + fs.toFixed(2) + 'vh">';
   for (i = 0; i < pics.length; i++) {
@@ -13510,13 +13564,65 @@ function picHTML(lg) {
       if (it.kind !== last) { html += '<div class="strow psec ' + it.kind + '" style="height:' + em + ';line-height:' + em + '">' + esc((PIC_SECTIONS[lg] || {})[it.kind] || '') + '</div>'; last = it.kind; }
       var right = lg === 'nhl' && it.kind !== 'hunt' ? r.pts + ' PTS' : it.kind === 'div' ? shortGroup(r.div).replace(/^(AFC|NFC|AL|NL|AMERICAN|NATIONAL)\s+/, '') : (it.gb ? (it.gb === '–' ? 'TIED' : it.gb + (/BACK/.test(it.gb) ? '' : ' GB')) : '');
       var cl = /^[xyz*]$/i.test(r.clinch) ? '<b class="clx">' + esc(r.clinch.toLowerCase()) + '</b>' : '';
+      if (r.live) cl += '<b class="plv ' + r.live.r + '">' + r.live.me + '-' + r.live.op + '</b>';
+      var w0 = was[String(t.abbreviation).toUpperCase()];
+      if (lv && pics.length && w0) {
+        var mv = w0.kind === 'hunt' && it.kind !== 'hunt' ? 'IN' : (w0.kind !== 'hunt' && it.kind === 'hunt' ? 'OUT' : '');
+        if (!mv && w0.k !== k && it.kind !== 'hunt') mv = w0.k > k ? '\u25B2' : '\u25BC';
+        if (mv) cl += '<b class="pmv ' + (mv === 'IN' || mv === '\u25B2' ? 'up' : 'dn') + '">' + mv + '</b>';
+      }
       html += '<div class="strow' + (fav ? ' fav' : '') + (it.kind === 'hunt' ? ' out' : '') + '" style="height:' + em + ';line-height:' + em + '">' +
         '<span class="sn">' + esc(it.lab) + '</span>' + logoHTML(t, lg) + '<span class="stt">' + esc(t.name || t.abbreviation) + cl + '</span>' +
         '<span class="scs"><span class="sc w">' + esc(r.cols[0]) + '</span><span class="sc pr">' + esc(right) + '</span></span></div>';
     }
     html += '</div></div>';
   }
+  if (notes.length) {
+    html += '<div class="picnotes"><div class="strow psec" style="height:' + em + ';line-height:' + em + '">' + (lv ? 'CLINCHING · GOING INTO TODAY' : 'CLINCHING') + '</div>';
+    for (i = 0; i < notes.length; i++) html += '<div class="strow picnote" style="height:' + em + ';line-height:' + em + '">' + logoHTML({ abbreviation: notes[i].ab }, lg) + '<span>' + esc(notes[i].text) + '</span></div>';
+    html += '</div>';
+  }
   return html + '</div>';
+}
+/* "Bears clinch with..." lines for your NFL teams, from the standings (before today's live games).
+   Worst case, no tiebreakers counted: other teams are assumed to win every game they have left. */
+function nflClinchLines() {
+  var c = standCache.nfl, favs = favList('nfl'), out = [], G = 17, i, j, q;
+  if (!c || !c.screens || seasonPhase.nfl === 3) return out;
+  function maxP(x) { return 2 * (G - x.l - x.t) + x.t; }
+  for (i = 0; i < c.screens.length; i++) {
+    var bxs = c.screens[i].boxes;
+    for (j = 0; j < bxs.length; j++) for (q = 0; q < bxs[j].rows.length; q++) {
+      var r = bxs[j].rows[q], ab = String(r.team.abbreviation).toUpperCase();
+      if (!inList(favs, ab)) continue;
+      var nm = r.team.name || ab, left = G - r.w - r.l - r.t, cl = String(r.clinch || '').toLowerCase(), dv = String(bxs[j].title || 'division');
+      if (left <= 0) continue;
+      if (/^[yz*]$/.test(cl)) { out.push({ ab: ab, text: nm + ' · clinched the ' + dv + (cl === 'z' ? ' and a first-round bye' : cl === '*' ? ' and home field' : '') }); continue; }
+      // division: magic number against each rival (our wins + their losses), the biggest one counts
+      var M = -99, who = null, rv, k;
+      for (k = 0; k < bxs[j].rows.length; k++) {
+        rv = bxs[j].rows[k]; if (rv === r) continue;
+        var m = G + 1 - r.w - rv.l - Math.ceil((r.t + rv.t) / 2);
+        if (m > M) { M = m; who = rv; }
+      }
+      var put = function (tx) { out.push({ ab: ab, text: nm + ' · ' + tx }); };
+      if (who && M <= 0) put('clinched the ' + dv);
+      else if (who && M <= left + (G - who.w - who.l - who.t) && M <= 6) put(dv + ' magic number: ' + M + ' (' + nm + ' wins + ' + (who.team.name || who.team.abbreviation) + ' losses)');
+      // playoff spot: fewest wins that guarantee one of the 3 wild cards or the division
+      if (cl === 'x') { put('clinched a playoff spot'); continue; }
+      for (var w = 0; w <= left && w <= 4; w++) {
+        var mine = 2 * (r.w + w) + r.t, over = 0;
+        for (var d = 0; d < bxs.length; d++) {
+          var cnt = 0;
+          for (k = 0; k < bxs[d].rows.length; k++) if (bxs[d].rows[k] !== r && maxP(bxs[d].rows[k]) >= mine) cnt++;
+          if (cnt) over += cnt - 1;                                    // one of them could be that division's winner
+        }
+        if (over <= 2 && who && M > 0 && M <= w) break;               // the division magic number gets there first: that line says it
+        if (over <= 2) { put(w === 0 ? 'clinched a playoff spot' : (w === left ? 'winning all ' + w + ' left clinches a playoff spot' : w + ' more win' + (w > 1 ? 's' : '') + ' clinch' + (w > 1 ? '' : 'es') + ' a playoff spot, no help needed')); break; }
+      }
+    }
+  }
+  return out;
 }
 function standHTML(lg, scr) {
   var boxes = scr.boxes, cols = [], i, favs = favList(lg), head = STAND_HEAD[lg] || STAND_HEAD.nba;
@@ -13983,7 +14089,7 @@ function renderPage() {
   }
   if (pg.pic) {
     renderTabs(pg.lg);
-    $('heading').innerHTML = '<span class="lg">' + (LEAGUE_NAMES[pg.lg] || pg.lg.toUpperCase()) + '</span><span class="sub">Playoff Picture · if the season ended today</span>';
+    $('heading').innerHTML = '<span class="lg">' + (LEAGUE_NAMES[pg.lg] || pg.lg.toUpperCase()) + '</span><span class="sub">Playoff Picture · ' + (picLiveGames(pg.lg) ? '<span class="lv">LIVE</span> if current scores hold' : 'if the season ended today') + '</span>';
     try { $('cards').innerHTML = picHTML(pg.lg); fitStand(); } catch (err) { $('cards').innerHTML = ''; }
     return;
   }
