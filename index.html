@@ -5937,7 +5937,10 @@ function lightsMsg(m) {
 }
 function lightsListen() {                         // one line to ntfy.sh for both the lights' channel and your private remote channel
   var tops = [];
-  if (CONFIG.lightsFollow && CONFIG.lightsChannel) tops.push(CONFIG.lightsChannel);
+  if (CONFIG.lightsFollow) {                         // with a remote code: the lights' private channel (its name is never in the repo); without one, the old public one
+    var lc = rm.topic ? rm.topic.replace(/^fancave-remote-/, 'fancave-lights-') : CONFIG.lightsChannel;
+    if (lc) tops.push(lc);
+  }
   if (rm.topic) tops.push(rm.topic);
   if (!tops.length || OUTER || DEMO || !window.EventSource) return;
   try {
