@@ -46,12 +46,14 @@ CFG = os.path.join(HOME, 'lights.json')
 ESPN = 'https://site.api.espn.com/apis/site/v2/sports/'
 RAW = 'https://raw.githubusercontent.com/justright21-ACE/sports-ticker/main/tools/lights'
 LEAGUES = {'nfl': 'football/nfl', 'ncaaf': 'football/college-football', 'nba': 'basketball/nba',
-           'mlb': 'baseball/mlb', 'nhl': 'hockey/nhl', 'ncaab': 'basketball/mens-college-basketball'}
+           'mlb': 'baseball/mlb', 'nhl': 'hockey/nhl', 'ncaab': 'basketball/mens-college-basketball',
+           'wnba': 'basketball/wnba', 'epl': 'soccer/eng.1', 'ucl': 'soccer/uefa.champions'}
+PICK_ONLY = ('wnba', 'epl', 'ucl')                # looked at only while you hold one of their games with the remote (or follow a team there)
 DEFAULTS = {
     'email': '', 'password': '',          # your Kasa (TP-Link) login: newer bulbs need it, kept on this computer only
     'bulbs': [],                          # the bulbs' IP addresses
     'teams': {'nfl': ['CHI', 'PHI'], 'ncaaf': ['USC', 'WIS'], 'nba': ['SA', 'CHI'],
-              'mlb': ['CHW', 'CWS'], 'nhl': ['CHI']},
+              'mlb': ['CHW', 'CWS'], 'nhl': ['CHI'], 'ncaab': ['USC', 'WIS']},
     'primetime_nfl': True,                # NFL night games and every non-Sunday game too
     'nfl_late_window': True,              # a day the Bears / Eagles don't play: every NFL game kicking off at 3 PM or later, either team
     'big_games': True,                    # the ticker's big games (bowls / CFP, title series, March Madness, close and upset finishes), either team
@@ -67,13 +69,17 @@ DEFAULTS = {
     'remote_code': '',                    # your phone remote's code (remote.html shows it): while you hold a game with the remote,
                                           # the lights flash for that game (it's watched even if it normally isn't)
     'focus_keep_my_teams': True,          # ...and still for your own teams' games (False: only the game you picked)
+    'cr7_goals': True,                    # Cristiano Ronaldo scores (Al Nassr): a goal show in yellow and blue
+    'fights': True,                       # UFC main events (and title fights) and boxing main events: the result, a knockout bigger
+    'top10_matchups': True,               # college football: two Top 10 teams playing each other is a big game (kickoff and scores)
 }
 # your teams' colors, already bulb-friendly (a bulb can't show navy or black: those become a bright version or white)
 COLORS = {
     'nfl:CHI': ['ff4a00', '1a3cff'], 'nfl:PHI': ['00c060', 'ffffff'], 'ncaaf:USC': ['ff0018', 'ffb400'],
     'ncaaf:WIS': ['ff0000', 'ffffff'], 'nba:CHI': ['ff0030', 'ffffff'], 'nba:SA': ['ffffff', 'b0c4d0'],
     'nba:SAS': ['ffffff', 'b0c4d0'], 'mlb:CHW': ['ffffff', 'b0c4d0'], 'mlb:CWS': ['ffffff', 'b0c4d0'],
-    'nhl:CHI': ['ff0020', 'ffc000'],
+    'nhl:CHI': ['ff0020', 'ffc000'], 'ncaab:USC': ['ff0018', 'ffb400'], 'ncaab:WIS': ['ff0000', 'ffffff'],
+    'cr7:NASSR': ['ffd400', '1a4dff'], 'fight:UFC': ['ff0000', 'ffb400'], 'fight:BOX': ['ffb400', 'ffffff'],
 }
 NICK = {'bears': 'nfl:CHI', 'eagles': 'nfl:PHI', 'usc': 'ncaaf:USC', 'wisconsin': 'ncaaf:WIS', 'bulls': 'nba:CHI',
         'spurs': 'nba:SA', 'whitesox': 'mlb:CHW', 'blackhawks': 'nhl:CHI'}
@@ -89,8 +95,11 @@ def load_cfg():
         with open(CFG) as f:
             mine = json.load(f)
         mom = mine.pop('moments', {})
+        tm = mine.pop('teams', None)
         cfg.update(mine)
         cfg['moments'].update(mom if isinstance(mom, dict) else {})
+        if isinstance(tm, dict):
+            cfg['teams'].update(tm)                                   # yours win; a league you never set keeps the default
     except FileNotFoundError:
         pass
     return cfg
@@ -315,6 +324,8 @@ def big_game(lg, ev, comp, side, per, live, fin):
         return 'bowl / CFP'
     if lg == 'ncaaf' and re_search(r'Championship', nt):
         return 'conference title'                                   # championship weekend: every conference title game
+    if lg == 'ncaaf' and CFG_TOP10[0] and rank(a) and rank(h) and rank(a) <= 10 and rank(h) <= 10:
+        return 'top-10 matchup'
     if re_search(r'World Series|NBA Finals|Stanley Cup Final', nt):
         return 'title series'
     if lg == 'ncaab' and re_search(r"Men's Basketball Championship|NCAA Tournament|First Four", nt):
@@ -342,6 +353,7 @@ def re_search(pat, txt):
     return re.search(pat, txt or '', re.I) is not None
 
 
+CFG_TOP10 = [True]
 CFG_TZ = ['America/Chicago']
 SHOWS = {                             # name: what it looks like
     'td': 'touchdown: the team colors back and forth, 10 changes',
@@ -383,6 +395,7 @@ class Watcher:
         self.games, self.tasks = {}, set()                            # game id: (away, home), for telling the screens
         self.focus, self.max_t = None, 0                              # the phone remote's held game: {lg, id, away, home, until}
         CFG_TZ[0] = cfg['timezone']
+        CFG_TOP10[0] = bool(cfg.get('top10_matchups', True))
 
     def mine(self, lg, ab):
         return str(ab).upper() in [x.upper() for x in self.cfg['teams'].get(lg, [])]
@@ -448,7 +461,7 @@ class Watcher:
             sides = ours if ours and not self.cfg['opponents'] else ['away', 'home']
             tag = (' (' + big + ')') if big and not ours else ''
             # kickoff / tip-off
-            if M.get('kickoff') and p['state'] == 'pre' and live and (ours or big in ('prime time', 'bowl / CFP', 'conference title', 'title series', 'your pick')):
+            if M.get('kickoff') and p['state'] == 'pre' and live and (ours or big in ('prime time', 'bowl / CFP', 'conference title', 'top-10 matchup', 'title series', 'your pick')):
                 t1 = side[ours[0]]['team'] if ours else a['team']
                 t2 = (h if (not ours or ours[0] == 'away') else a)['team']
                 self.add(lg, gid + ':kick', t1, 'kickoff' + tag, 'kick', prio, cols2=team_colors(lg, t2))
@@ -468,7 +481,7 @@ class Watcher:
             for x, d in (('away', sa - p['a']), ('home', sh - p['h'])):
                 if d <= 0 or x not in sides:
                     continue
-                kind, what = 'quick', 'goal'
+                kind, what = ('td' if lg in ('epl', 'ucl') else 'quick'), 'goal'
                 if lg in ('nfl', 'ncaaf'):
                     if d < 2:
                         continue                                      # the extra point: part of the touchdown
@@ -557,6 +570,10 @@ class Watcher:
             self.next_at[m['lg']] = 0                                 # look at that league right away
             log('remote: focused on', m['lg'].upper(), m.get('away'), '@', m.get('home'), 'for %d min' % round(hold / 60))
             self.say()
+        elif cmd == 'celebrate' and m.get('team'):                   # a screen's big moment for your team (Selection Day: in the Playoff)
+            lg, ab = str(m.get('lg') or ''), str(m.get('team')).upper()
+            if self.mine(lg, ab) or lg + ':' + ab in COLORS:
+                self.add(lg, 'cele:%s:%s' % (ab, m.get('what', '')), {'abbreviation': ab}, str(m.get('what') or 'big moment').upper(), 'win', 0)
         elif cmd == 'normal':
             if self.focus:
                 log('remote: back to everything')
@@ -604,13 +621,15 @@ class Watcher:
                 mine = bool(self.cfg['teams'].get(lg))
                 fx = self.focused()
                 picked = bool(fx) and fx['lg'] == lg                  # the remote's game is in this league: always look
-                if lg == 'ncaab' and not picked and not (self.cfg['big_games'] and datetime.date.today().month in (3, 4)):
-                    continue                                          # college basketball: March Madness only
+                if lg == 'ncaab' and not picked and not mine and not (self.cfg['big_games'] and datetime.date.today().month in (3, 4)):
+                    continue                                          # college basketball: your teams, March Madness, a pick
+                if lg in PICK_ONLY and not picked and not mine:
+                    continue
                 if not mine and not picked and not self.cfg['big_games'] and not (lg == 'nfl' and self.cfg['primetime_nfl']):
                     continue
                 if now < self.next_at.get(lg, 0):
                     continue
-                q = {'ncaaf': '?groups=80&limit=300', 'ncaab': '?groups=100&limit=300'}.get(lg, '?limit=200')
+                q = {'ncaaf': '?groups=80&limit=300', 'ncaab': '?groups=50&limit=400'}.get(lg, '?limit=200')
                 try:
                     data = await asyncio.to_thread(get_json, ESPN + path + '/scoreboard' + q)
                     live = self.check(lg, data, first[lg])
@@ -673,6 +692,94 @@ class Watcher:
                 except Exception:
                     pass
             await asyncio.sleep(600)
+
+    async def cr7(self):
+        """Cristiano Ronaldo's goals for Al Nassr (Saudi league, King's Cup, the Asian cups), like the ticker's Chase to 1K:
+        today's and yesterday's matches, every 30 seconds while one is on, else every 10 minutes."""
+        if not self.cfg.get('cr7_goals', True):
+            return
+        known = None
+        while True:
+            live, keys = False, set()
+            days = [datetime.date.today() - datetime.timedelta(days=1), datetime.date.today()]
+            for lg in ('ksa.1', 'ksa.kings.cup', 'afc.champions', 'afc.cup'):
+                for d in days:
+                    try:
+                        data = await asyncio.to_thread(get_json, ESPN + 'soccer/%s/scoreboard?dates=%s' % (lg, d.strftime('%Y%m%d')))
+                    except Exception:
+                        continue
+                    for ev in data.get('events', []):
+                        comp = (ev.get('competitions') or [{}])[0]
+                        me = [c for c in comp.get('competitors', []) if re_search(r'nassr', (c.get('team') or {}).get('displayName', ''))]
+                        if not me:
+                            continue
+                        if ((comp.get('status') or ev.get('status') or {}).get('type') or {}).get('state') == 'in':
+                            live = True
+                        for i, g in enumerate(comp.get('details') or []):
+                            if not g.get('scoringPlay') or g.get('ownGoal') or g.get('shootout'):
+                                continue
+                            if str((g.get('team') or {}).get('id', '')) != str(me[0].get('team', {}).get('id', '')):
+                                continue
+                            if not any(re_search(r'cristiano ronaldo', a.get('displayName', '') or a.get('fullName', '')) for a in g.get('athletesInvolved') or []):
+                                continue
+                            keys.add('%s:%s:%s' % (ev.get('id'), (g.get('clock') or {}).get('displayValue', ''), i))
+            if known is not None:
+                for k in sorted(keys - known):
+                    self.add('cr7', 'cr7:' + k, {'abbreviation': 'NASSR'}, 'RONALDO GOAL', 'td', 0, gap=0)
+            known = keys if known is None else (known | keys)
+            await asyncio.sleep(30 if live else 600)
+
+    async def fights(self):
+        """UFC (ESPN): the main event, a title fight just before it, and a bout you hold with the remote: the winner when it
+        ends, a knockout or submission bigger. Boxing (TheSportsDB): the main event's result when it's posted."""
+        if not self.cfg.get('fights', True):
+            return
+        seen, box, first = {}, {}, True
+        while True:
+            on = False
+            try:
+                sb = await asyncio.to_thread(get_json, ESPN + 'mma/ufc/scoreboard')
+            except Exception:
+                sb = {}
+            for ev in sb.get('events', []):
+                comps = ev.get('competitions') or []
+                if not comps:
+                    continue
+                order = sorted(comps, key=lambda c: c.get('matchNumber') or 99) if any(c.get('matchNumber') for c in comps) else list(reversed(comps))
+                big = {str(order[0].get('id')): 'main event'}
+                if len(order) > 1 and re_search(r'\btitle (fight|bout)\b|championship', json.dumps(order[1])):
+                    big[str(order[1].get('id'))] = 'title fight'
+                for c in comps:
+                    cid, st = str(c.get('id')), ((c.get('status') or {}).get('type') or {}).get('state', '')
+                    if st == 'in':
+                        on = True
+                    prev, seen[cid] = seen.get(cid), st
+                    picked = self.is_focus('ufc', 'ufc' + cid)
+                    if first or prev in (None, 'post') or st != 'post' or not (cid in big or picked):
+                        continue
+                    win = [x for x in c.get('competitors', []) if x.get('winner')]
+                    who = ((win[0].get('athlete') or {}).get('displayName') or '').split(' ')[-1] if win else ''
+                    txt = json.dumps(c.get('status') or {})
+                    how = 'KO' if re_search(r'\bKO\b|\bTKO\b|knockout', txt) else ('submission' if re_search(r'submission', txt) else ('decision' if re_search(r'decision', txt) else ''))
+                    self.add('fight', 'ufc:' + cid, {'abbreviation': 'UFC'}, '%s wins%s (%s)' % (who.upper() or 'FIGHT ENDS', ' by ' + how if how else '', big.get(cid, 'your pick')),
+                             'td' if how in ('KO', 'submission') else 'quick', 0 if picked else 1, gap=0)
+            # boxing: today's main events from TheSportsDB (a result shows up after the fight)
+            try:
+                for d in (datetime.date.today() - datetime.timedelta(days=1), datetime.date.today()):
+                    r = await asyncio.to_thread(get_json, 'https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=%s&s=Boxing' % d.isoformat())
+                    for ev in (r or {}).get('events') or []:
+                        eid, done = str(ev.get('idEvent')), bool(re_search(r'finish|^FT$|final', ev.get('strStatus') or '') or (ev.get('strResult') or '').strip())
+                        prev, box[eid] = box.get(eid), done
+                        if first or prev is None or prev or not done:
+                            continue
+                        res = (ev.get('strResult') or '').strip()
+                        self.add('fight', 'box:' + eid, {'abbreviation': 'BOX'}, (ev.get('strEvent') or 'boxing') + ': ' + (res[:60] or 'result'),
+                                 'td' if re_search(r'\bK\.?O\b|\bTKO\b|knockout|stoppage', res) else 'quick', 1, gap=0)
+                    await asyncio.sleep(3)
+            except Exception:
+                pass
+            first = False
+            await asyncio.sleep(30 if on else 300)
 
     async def updates(self):
         """Every 6 hours: a newer version of this program on GitHub? Save it and restart into it (the starter brings it back)."""
@@ -837,7 +944,7 @@ async def cmd_run():
     w = Watcher(cfg, Bulbs(cfg))
     if cfg.get('remote_code'):
         log('remote: on (holding a game narrows the lights to it%s)' % (' + your teams' if cfg.get('focus_keep_my_teams', True) else ''))
-    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote())
+    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote(), w.cr7(), w.fights())
 
 
 def main():
