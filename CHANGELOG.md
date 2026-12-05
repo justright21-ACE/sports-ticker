@@ -4,6 +4,7 @@ Everything that's been built, in the order it was added, in full detail (this wa
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
 ## Dec 4 2026: every college football game on the phone remote
+- A remote pick outside the Top 25 now keeps its score live on every screen it's sent to (main, matchup, stats): each screen follows the game on its own, refreshed with the scores (every 30 seconds while it's on). Before, the screens used the bottom bar's all-college list, which only refreshes every 2 minutes, so the side TVs looked stuck.
 - The remote listed only Top 25 college football games and yours. Every other FBS game is now under **More college football** (live first; open by itself on a light day), like college basketball. The screens fetch any of them when picked.
 
 ## Dec 4 2026: where to watch fights; SIUUU!
