@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 4 2026: the lights and conference title games; is the remote connected to the lights?
+- Lights: every college football conference championship game now counts as a big game (kickoff and scores flash, either team), like bowls.
+- The phone remote's Screens list says when the lights aren't connected to it (no `remote_code` in the tablet's lights.json), since then a game you hold won't flash; the lights program also says so in its log at start.
+
 ## Dec 4 2026: every college football game on the phone remote
 - A remote pick outside the Top 25 now keeps its score live on every screen it's sent to (main, matchup, stats): each screen follows the game on its own, refreshed with the scores (every 30 seconds while it's on). Before, the screens used the bottom bar's all-college list, which only refreshes every 2 minutes, so the side TVs looked stuck.
 - The remote listed only Top 25 college football games and yours. Every other FBS game is now under **More college football** (live first; open by itself on a light day), like college basketball. The screens fetch any of them when picked.

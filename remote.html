@@ -40,6 +40,7 @@
   .gm .tm { flex: 1; min-width: 0; } .gm .tm div { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; } .gm .tm div i { font-style: normal; font-weight: 900; }
   .gm .tm small { color: #9aa6c4; font-size: 12px; } .gm .st { flex: none; width: 92px; text-align: right; font-size: 12px; font-weight: 800; color: #9aa6c4; } .gm .st.live { color: #ff5a5a; }
   .gm .st .tv { display: block; color: #ffd76a; font-size: 11px; font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .scr.off b { color: #ff8a8a; } .scr.off span { white-space: normal; }
   .morebtn { display: flex; justify-content: space-between; width: 100%; padding: 12px 14px; border: 0; border-top: 1px solid #1d2645; background: #121a33; color: #ffd76a; font: inherit; font-size: 14px; font-weight: 800; text-align: left; }
   .morebtn span { color: #9aa6c4; font-weight: 700; font-size: 12px; }
   .gm .rk { color: #9aa6c4; font-size: 11px; margin-right: 4px; font-weight: 700; }
@@ -134,7 +135,8 @@ function listen() {
     try { var d = JSON.parse(e.data), m = JSON.parse(d.message); if (m.cmd !== 'here') return; m.at = Date.now(); screens[m.from] = m; drawScreens(); } catch (x) {}
   };
 }
-function ping() { screens = {}; drawScreens('Asking the screens…'); fetch('https://ntfy.sh/' + topic, { method: 'POST', body: JSON.stringify({ cmd: 'ping' }) }).catch(function () {}); setTimeout(function () { if (!Object.keys(screens).length) drawScreens('No screens answered. Check that each TV\'s link has &remote=' + code + ' (tap the gear).'); }, 6000); }
+var pinged = 0;
+function ping() { screens = {}; pinged = Date.now(); drawScreens('Asking the screens…'); fetch('https://ntfy.sh/' + topic, { method: 'POST', body: JSON.stringify({ cmd: 'ping' }) }).catch(function () {}); setTimeout(function () { drawScreens(); if (!Object.keys(screens).length) drawScreens('No screens answered. Check that each TV\'s link has &remote=' + code + ' (tap the gear).'); }, 6000); }
 function drawScreens(msg) {
   var L = Object.keys(screens).map(function (k) { return screens[k]; }), order = { main: 0, matchup: 1, stats: 2, lights: 3 };
   L.sort(function (a, b) { return (order[a.screen] - order[b.screen]) || String(a.name).localeCompare(b.name); });
@@ -144,6 +146,8 @@ function drawScreens(msg) {
     return '<div class="scr"><div><b>' + esc(nm[s.screen] || s.screen) + (s.name ? ' · ' + esc(s.name) : '') + '</b><span>' + esc(s.showing) + (s.rz && s.rz !== 'auto' ? ' · red zone ' + esc(s.rz) : '') + '</span></div>' +
            (s.held ? '<em>HELD' + (left > 120 ? '' : ' ' + left + 'm') + '</em>' : '') + '</div>';
   }).join('') : '<div class="none">' + esc(msg || 'Looking for screens…') + '</div>';
+  if (L.length && !screens.lights && pinged && Date.now() - pinged > 5500)          // the lights didn't answer: they can't follow your pick
+    $('screens').innerHTML += '<div class="scr off"><div><b>Lights</b><span>Not connected to the remote: your pick won\u2019t flash. On the tablet, add your code to lights.json (remote_code) and restart the lights.</span></div></div>';
 }
 function ymd(d) { return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
 function loadGames() {
