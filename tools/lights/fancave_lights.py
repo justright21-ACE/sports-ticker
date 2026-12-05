@@ -94,6 +94,7 @@ DEFAULTS = {
     'postgame': True,                     # after a win the bulbs ease back over a minute; after a loss, one slow fade
     'quiet_hours': True,                  # 11 PM to 7 AM: everything plays softer (quiet_start / quiet_end / quiet_brightness %)
     'quiet_start': 23, 'quiet_end': 7, 'quiet_brightness': 35,
+    'milestones': True,                   # Wembanyama milestones, a Bears franchise record, Ronaldo's 1,000th goal: their own light shows
     'dance': True,                        # touchdowns (your teams, big games, the game you hold with the remote) and Ronaldo's goals: the bulbs dance (False: flash together)
     'hub': True,                          # the tablet is the room's hub: serves the ticker to the TVs and carries the remote's messages
     'hub_port': 8080,                     # (TVs: http://<this tablet's address>:8080/index.html)                # the brightest the glow gets (the shows still use 'brightness')
@@ -313,7 +314,9 @@ class Bulbs:
                 if isinstance(c, (list, tuple)):                    # each bulb its own color, by its place in the list
                     i = order.index(d.host) if d.host in order else 0
                     cc = c[i % len(c)]
-                if cc:
+                if cc == '000000':                                  # dark for a moment (as dark as a bulb that's on goes)
+                    await L.set_hsv(0, 0, 1, transition=int(ms))
+                elif cc:
                     hh, s = hsv_of(cc)
                     if not d.is_on:
                         await d.turn_on()
@@ -694,6 +697,9 @@ SHOWS = {                             # name: what it looks like
     'turnover': 'interception / fumble recovery / pick-six: 6 fast changes',
     'kick': 'kickoff / tip-off / first pitch: a slow pulse, one team then the other',
     'record': 'a record broken: gold and white, 8 changes',
+    'wemby': "a Wembanyama milestone (10 blocks, a triple-double, a round-number career mark): white swats, ten strikes, a silver chase",
+    'bearsrec': 'a Bears franchise single-season record: gold, the colors trading, an orange sweep, gold and white',
+    'cr7k': "Ronaldo's 1,000th goal: the once-ever 60-second show",
     'dance': "a touchdown: the bulbs dance (a white pop, a chase, colors trading, big fades, a bounce), about 14 seconds",
 }
 
@@ -719,6 +725,48 @@ def dance(c1, c2):
     return d
 
 
+def milestone_show(kind):
+    """The milestone shows (see the storyboard): Wembanyama, a Bears franchise record, Ronaldo's 1,000th goal."""
+    W, K, G = 'ffffff', '000000', 'ffb400'
+    d = []
+    if kind == 'wemby':                                               # Spurs silver and white, about 12 seconds
+        S = 'b0c4d0'
+        d += [([W, K, K], 0.3, 100, 0), ([K, W, K], 0.3, 100, 0), ([K, K, W], 0.3, 100, 0)]           # the swat
+        for i in range(10):                                           # ten strikes, one per block
+            d += [([W], 0.15, 100, 0), ([S], 0.15, 100, 0)]
+        for r in range(2):                                            # the silver chase
+            for k in range(3):
+                d.append(([W if j == k else S for j in range(3)], 0.35, 100, 120))
+        d += [([W], 1.2, 100, 800), ([W], 1.2, 20, 800), ([W], 1.2, 100, 600)]                         # the big fade
+    elif kind == 'bearsrec':                                          # Bears orange and blue with gold, about 15 seconds
+        O, B = 'ff4a00', '1a3cff'
+        d += [([G], 1.0, 100, 0)]
+        for r in range(2):
+            d += [([O, B, O], 1.0, 100, 200), ([B, O, B], 1.0, 100, 200)]
+        for r in range(2):                                            # the sweep: orange runs across the blue
+            for k in range(3):
+                d.append(([O if j == k else B for j in range(3)], 0.4, 100, 150))
+        for r in range(2):
+            d += [([G, W, G], 0.6, 100, 0), ([W, G, W], 0.6, 100, 0)]
+        d += [([O, B], 1.5, 100, 600), ([O], 1.5, 100, 600)]
+    elif kind == 'cr7k':                                              # Ronaldo's 1,000th goal: the once-ever show, about 60 seconds
+        Y, BL, R, GR = 'ffd400', '1a4dff', 'ff0018', '00a050'
+        for i in range(10):                                           # the build: ten gold pulses
+            d += [([G], 0.5, 100, 250), ([G], 0.5, 15, 250)]
+        for i in range(13):                                           # SIUUU: a white strobe
+            d += [([W], 0.15, 100, 0), ([K], 0.15, 100, 0)]
+        for r in range(4):                                            # Al Nassr yellow and blue
+            for k in range(3):
+                d.append(([Y if j == k else BL for j in range(3)], 0.4, 100, 120))
+            d += [([Y, BL], 0.5, 100, 0), ([BL, Y], 0.5, 100, 0)]
+        for r in range(6):                                            # the Portugal wave
+            d += [([R, GR, R], 0.5, 100, 300), ([GR, R, GR], 0.5, 100, 300)]
+        for r in range(6):                                            # gold rain
+            d += [([G, W, G], 0.3, 100, 0), ([W, G, W], 0.3, 100, 0)]
+        d += [([G], 27.0, 100, 1500)]                                 # 1,000: a long gold glow
+    return d
+
+
 def pattern(kind, cols, cfg, cols2=None):
     """The show as (color, seconds) steps; '' = the bulb's normal light."""
     c1, c2, st = cols[0], cols[1], float(cfg['step_sec'])
@@ -739,6 +787,8 @@ def pattern(kind, cols, cfg, cols2=None):
         return [(('ffb400', 'ffffff')[i % 2], 0.8) for i in range(8)]
     if kind == 'dance':
         return dance(c1 or 'ffffff', c2 or 'ffffff')
+    if kind in ('wemby', 'bearsrec', 'cr7k'):
+        return milestone_show(kind)
     return alt(int(cfg['quick_flashes']), st)
 
 
@@ -751,6 +801,8 @@ class Watcher:
         self.focus, self.max_t = None, 0                              # the phone remote's held game: {lg, id, away, home, until}
         self.il = {}                                                  # Illinois schools ranked right now: {lg: {abbreviations}}
         self.amb, self.amb_on = {}, bool(cfg.get('game_glow', True))  # game glow: your live games' situations
+        self.trk, self.livegames, self.mbase = {}, {}, {}             # star trackers (data/trackers.json), your live games, numbers as of each game's start
+        self.done = self._load_done()                                 # milestones already celebrated (kept in milestones-done.json)
         self.post = []                                                # postgame: your team's final, for the glow loop (win: ease back; loss: a slow fade)
         self.movie = 0                                                # movie night: no shows or glow until this time (0: off)
         CFG_TZ[0] = cfg['timezone']
@@ -848,6 +900,10 @@ class Watcher:
                 self.amb.pop(gid, None)
             if live:
                 live_any = True
+                if ours:
+                    self.livegames[gid] = (lg, self.games[gid][0], self.games[gid][1], time.time())
+            else:
+                self.livegames.pop(gid, None)
             p = self.seen.get(gid)
             self.seen[gid] = {'a': sa, 'h': sh, 'fin': fin, 'state': state, 'per': per}
             sit = comp.get('situation') or {}
@@ -904,6 +960,131 @@ class Watcher:
                 self.add(lg, gid + ':' + x, side[x]['team'], what + tag, kind, prio)
             self.final(lg, gid, side, sa, sh, fin, p, ours, sides, basket, tag, prio)   # (after the winning score's own show)
         return live_any
+
+    # ---------------- milestones (Wembanyama, Bears records, Ronaldo's 1,000th)
+    def _load_done(self):
+        try:
+            with open(os.path.join(HOME, 'milestones-done.json')) as f:
+                return set(json.load(f))
+        except Exception:
+            return set()
+
+    def mark(self, key):
+        self.done.add(key)
+        try:
+            with open(os.path.join(HOME, 'milestones-done.json'), 'w') as f:
+                json.dump(sorted(self.done), f)
+        except Exception:
+            pass
+
+    def cr7_total(self, keys):
+        """Ronaldo's career total: the trackers job's count, plus goals it hasn't counted yet (by match)."""
+        c = self.trk.get('cr7') or {}
+        if not c.get('total'):
+            return 0
+        per = {}
+        for k in keys:
+            e = k.split(':')[0]
+            per[e] = per.get(e, 0) + 1
+        ev = c.get('events') or {}
+        return int(c['total']) + sum(max(0, n - int(ev.get(e, 0))) for e, n in per.items())
+
+    async def trackers(self):
+        """data/trackers.json, from the hub's copy of the site (or GitHub): every 20 minutes."""
+        while True:
+            for url in ((NTFY[0].replace('/hub/', '/') + 'data/trackers.json') if NTFY[0].startswith('http://127.') else '', RAW.replace('/tools/lights', '') + '/data/trackers.json'):
+                if not url:
+                    continue
+                try:
+                    self.trk = await asyncio.to_thread(get_json, url)
+                    break
+                except Exception:
+                    continue
+            await asyncio.sleep(1200)
+
+    async def milestones(self):
+        """Every 30 seconds while the Spurs or the Bears are on: the box score, for Wembanyama's line and a Bears record."""
+        if not self.cfg.get('milestones', True):
+            return
+        while True:
+            await asyncio.sleep(30)
+            for gid, (lg, aw, hm, t0) in list(self.livegames.items()):
+                if time.time() - t0 > 600:
+                    continue                                          # not seen for 10 minutes: over
+                try:
+                    if lg == 'nba' and 'SA' in (aw, hm):
+                        await self.wemby_check(gid)
+                    elif lg == 'nfl' and 'CHI' in (aw, hm):
+                        await self.bears_check(gid)
+                except Exception as e:
+                    log('milestones:', type(e).__name__, e)
+
+    def _box(self, data, team_ab):
+        out = {}
+        for tp in (data.get('boxscore') or {}).get('players', []):
+            if str((tp.get('team') or {}).get('abbreviation', '')).upper() != team_ab:
+                continue
+            for c in tp.get('statistics', []):
+                lab = c.get('labels') or []
+                for a in c.get('athletes', []):
+                    nm = (a.get('athlete') or {}).get('displayName', '')
+                    out.setdefault(nm, {})[c.get('name', '')] = dict(zip(lab, a.get('stats') or []))
+        return out
+
+    async def wemby_check(self, gid):
+        w = self.trk.get('wemby') or {}
+        data = await asyncio.to_thread(get_json, ESPN + 'basketball/nba/summary?event=' + gid)
+        box = self._box(data, 'SA')
+        me = next((v for k, v in box.items() if 'Wembanyama' in k), None)
+        if not me:
+            return
+        st = next(iter(me.values()))
+        def n(k):
+            try:
+                return float(str(st.get(k, '0')).replace(',', ''))
+            except ValueError:
+                return 0.0
+        line = {k: n(k) for k in ('PTS', 'REB', 'AST', 'BLK', 'STL')}
+        base = self.mbase.setdefault('wem:' + gid, {x['stat']: x['now'] for x in (w.get('next') or [])})   # career numbers as of tip-off
+        hits = []
+        if line['BLK'] >= 10:
+            hits.append(('wem:%s:blk10' % gid, '10 BLOCKS'))
+        if sum(1 for k in line if line[k] >= 10) >= 3:
+            hits.append(('wem:%s:td' % gid, 'TRIPLE-DOUBLE'))
+        for x in (w.get('next') or []):
+            if base.get(x['stat'], 0) + line.get(x['stat'], 0) >= x['at']:
+                hits.append(('wem:%s:%s' % (x['stat'], x['at']), '%d %s' % (x['at'], x['label'].upper())))
+        new = [(k, w2) for k, w2 in hits if k not in self.done]
+        for k, w2 in new:
+            self.mark(k)
+        if new:                                                       # two at once (10 blocks and a triple-double): one show
+            self.add('nba', 'mile:' + new[0][0], {'abbreviation': 'SA'}, 'WEMBANYAMA ' + ' + '.join(w2 for k, w2 in new), 'wemby', 0, gap=0)
+
+    async def bears_check(self, gid):
+        rows = (self.trk.get('bears') or {}).get('records') or []
+        if not rows:
+            return
+        data = await asyncio.to_thread(get_json, ESPN + 'football/nfl/summary?event=' + gid)
+        box = self._box(data, 'CHI')
+        cat = {'passingYards': ('passing', 'YDS'), 'rushingYards': ('rushing', 'YDS'), 'receivingYards': ('receiving', 'YDS'), 'sacks': ('defensive', 'SACKS')}
+        season = datetime.date.today().year if datetime.date.today().month >= 6 else datetime.date.today().year - 1
+        for r in rows:
+            key = 'bears:%d:%s' % (season, r['cat'])
+            if key in self.done or r['cat'] not in cat or not r.get('player'):
+                continue
+            base = self.mbase.setdefault('%s:%s' % (gid, r['cat']), float(r.get('now') or 0))   # his season total as of kickoff
+            if base > r['record']:
+                self.mark(key)                                        # already past it before this game: no show
+                continue
+            group, col = cat[r['cat']]
+            st = (box.get(r['player']) or {}).get(group) or {}
+            try:
+                tonight = float(str(st.get(col, '0')).replace(',', '') or 0)
+            except ValueError:
+                tonight = 0
+            if base + tonight > r['record']:
+                self.mark(key)
+                self.add('nfl', 'mile:' + key, {'abbreviation': 'CHI'}, 'BEARS RECORD: %s, %s' % (r['player'], r['label']), 'bearsrec', 0, gap=0)
 
     def glow_note(self, lg, gid, comp, side, ours, sa, sh, per):
         """Game glow: where your team's live game stands (ahead / behind, red zones, a close finish)."""
@@ -1268,8 +1449,14 @@ class Watcher:
                                 continue
                             keys.add('%s:%s:%s' % (ev.get('id'), (g.get('clock') or {}).get('displayValue', ''), i))
             if known is not None:
-                for k in sorted(keys - known):
-                    self.add('cr7', 'cr7:' + k, {'abbreviation': 'NASSR'}, 'RONALDO GOAL', 'td', 0, gap=0)
+                new = sorted(keys - known)
+                for i, k in enumerate(new):
+                    tot = self.cr7_total(keys) - (len(new) - 1 - i)       # this goal's number in his career
+                    if tot == 1000 and 'cr7:1000' not in self.done:
+                        self.mark('cr7:1000')
+                        self.add('cr7', 'cr7:' + k, {'abbreviation': 'NASSR'}, 'RONALDO GOAL No. 1,000', 'cr7k', 0, gap=0)
+                    else:
+                        self.add('cr7', 'cr7:' + k, {'abbreviation': 'NASSR'}, 'RONALDO GOAL' + (' No. %d' % tot if tot else ''), 'td', 0, gap=0)
             known = keys if known is None else (known | keys)
             await asyncio.sleep(30 if live else 600)
 
@@ -1504,7 +1691,7 @@ async def cmd_run():
     w = Watcher(cfg, Bulbs(cfg))
     if cfg.get('remote_code'):
         log('remote: on (holding a game narrows the lights to it%s)' % (' + your teams' if cfg.get('focus_keep_my_teams', True) else ''))
-    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote(), w.cr7(), w.fights(), w.illinois(), w.glow_loop())
+    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote(), w.cr7(), w.fights(), w.illinois(), w.glow_loop(), w.trackers(), w.milestones())
 
 
 def main():
