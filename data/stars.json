@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T23:35:06.654922+00:00",
+ "updated": "2026-12-05T18:28:37.801615+00:00",
  "nfl": {
   "401873098": {
    "date": "2026-12-06T18:00Z",
@@ -2106,6 +2106,252 @@
    ],
    "note": "Adesanya has 5 inches of reach on Kopylov. 16 of Adesanya\u2019s 24 wins are knockouts.",
    "tv": "Paramount+"
+  },
+  {
+   "promo": "WWE",
+   "event": "Wrestlepalooza",
+   "eid": "wwe2599797-4",
+   "date": "2026-12-12T00:00:00Z",
+   "billing": "MAIN EVENT",
+   "wclass": "Singles match",
+   "rounds": "",
+   "a": {
+    "id": "wiki:Finn B\u00e1lor",
+    "name": "\"The Demon\" Finn B\u00e1lor",
+    "first": "\"The Demon\" Finn",
+    "last": "B\u00e1lor",
+    "wiki": "Finn B\u00e1lor",
+    "age": "",
+    "nick": "",
+    "height": "5'11\"",
+    "weight": "190 lb",
+    "from": "",
+    "debut": "2001",
+    "title": "",
+    "photo": {
+     "src": "data/stars/the-demon-finn-b-lor-5c39d5e5ba.png",
+     "kind": "cut",
+     "credit": "B\u00e1lor photo: Diego Serrano, CC BY 2.0 (Wikimedia Commons)",
+     "page": "https://commons.wikimedia.org/wiki/File:Finn_B%C3%A1lor_RR25.jpg",
+     "file": "File:Finn B\u00e1lor RR25.jpg",
+     "score": 1.31,
+     "year": 2025
+    }
+   },
+   "b": {
+    "id": "wiki:Gunther (wrestler)",
+    "name": "Gunther",
+    "first": "",
+    "last": "Gunther",
+    "wiki": "Gunther (wrestler)",
+    "age": 39,
+    "nick": "",
+    "height": "6'4\"",
+    "weight": "250 lb",
+    "from": "",
+    "debut": "2005",
+    "photo": {
+     "src": "data/stars/gunther-f4dd3e504b.png",
+     "kind": "stand",
+     "credit": "Gunther photo: Diego Serrano, CC BY 4.0 (Wikimedia Commons)",
+     "page": "https://commons.wikimedia.org/wiki/File:Gunther,_WrestleMania_XL.jpg",
+     "file": "File:Gunther, WrestleMania XL.jpg",
+     "score": 1.31,
+     "year": 2024
+    }
+   },
+   "rows": [
+    {
+     "k": "HEIGHT",
+     "a": "5'11\"",
+     "b": "6'4\"",
+     "win": "b"
+    },
+    {
+     "k": "WEIGHT",
+     "a": "190 lb",
+     "b": "250 lb",
+     "win": "b"
+    },
+    {
+     "k": "AGE",
+     "a": "\u2013",
+     "b": "39",
+     "win": ""
+    },
+    {
+     "k": "IN WWE SINCE",
+     "a": "2001",
+     "b": "2005",
+     "win": ""
+    }
+   ],
+   "note": "Singles match",
+   "tv": "ESPN"
+  },
+  {
+   "promo": "WWE",
+   "event": "Wrestlepalooza",
+   "eid": "wwe2599797-3",
+   "date": "2026-12-12T00:00:00Z",
+   "billing": "TITLE MATCH",
+   "wclass": "Singles match for the Undisputed WWE Championship",
+   "rounds": "",
+   "a": {
+    "id": "wiki:Sami Zayn",
+    "name": "Sami Zayn",
+    "first": "Sami",
+    "last": "Zayn",
+    "wiki": "Sami Zayn",
+    "age": "",
+    "nick": "",
+    "height": "6'1\"",
+    "weight": "212 lb",
+    "from": "",
+    "debut": "2002",
+    "title": "Singles match for the Undisputed WWE Championship",
+    "photo": {
+     "src": "data/stars/sami-zayn-27acbb96b9.png",
+     "kind": "stand",
+     "credit": "Zayn photo: Diego Serrano, CC BY 4.0 (Wikimedia Commons)",
+     "page": "https://commons.wikimedia.org/wiki/File:Sami_Zayn,_WrestleMania_XL.jpg",
+     "file": "File:Sami Zayn, WrestleMania XL.jpg",
+     "score": 1.35,
+     "year": 2024
+    }
+   },
+   "b": {
+    "id": "wiki:Kevin Owens",
+    "name": "Kevin Owens",
+    "first": "Kevin",
+    "last": "Owens",
+    "wiki": "Kevin Owens",
+    "age": 42,
+    "nick": "",
+    "height": "6'0\"",
+    "weight": "242 lb",
+    "from": "",
+    "debut": "2000",
+    "photo": {
+     "src": "data/stars/kevin-owens-d9882291c1.png",
+     "kind": "stand",
+     "credit": "Owens photo: Diego Serrano, CC BY 2.0 (Wikimedia Commons)",
+     "page": "https://commons.wikimedia.org/wiki/File:Kevin_Owens_RR25.jpg",
+     "file": "File:Kevin Owens RR25.jpg",
+     "score": 1.37,
+     "year": 2025
+    }
+   },
+   "rows": [
+    {
+     "k": "HEIGHT",
+     "a": "6'1\"",
+     "b": "6'0\"",
+     "win": "a"
+    },
+    {
+     "k": "WEIGHT",
+     "a": "212 lb",
+     "b": "242 lb",
+     "win": "b"
+    },
+    {
+     "k": "AGE",
+     "a": "\u2013",
+     "b": "42",
+     "win": ""
+    },
+    {
+     "k": "IN WWE SINCE",
+     "a": "2002",
+     "b": "2000",
+     "win": ""
+    }
+   ],
+   "note": "Singles match for the Undisputed WWE Championship",
+   "tv": "ESPN"
+  },
+  {
+   "promo": "WWE",
+   "event": "Wrestlepalooza",
+   "eid": "wwe2599797-2",
+   "date": "2026-12-12T00:00:00Z",
+   "billing": "TITLE MATCH",
+   "wclass": "Singles match for the WWE Women's Championship",
+   "rounds": "",
+   "a": {
+    "id": "wiki:Tiffany Stratton",
+    "name": "Tiffany Stratton",
+    "first": "Tiffany",
+    "last": "Stratton",
+    "wiki": "Tiffany Stratton",
+    "age": 27,
+    "nick": "",
+    "height": "",
+    "weight": "143 lb",
+    "from": "",
+    "debut": "2021",
+    "title": "Singles match for the WWE Women's Championship",
+    "photo": {
+     "src": "data/stars/tiffany-stratton-84ff963033.png",
+     "kind": "stand",
+     "credit": "Stratton photo: Pfc. Jaquari Lindsey, Public domain (Wikimedia Commons)",
+     "page": "https://commons.wikimedia.org/wiki/File:Tiffany_Stratton_Fort_Bragg%E2%80%99s_Army%E2%80%99s_250th_Birthday_Celebration_(3).jpg",
+     "file": "File:Tiffany Stratton Fort Bragg\u2019s Army\u2019s 250th Birthday Celebration (3).jpg",
+     "score": 1.4,
+     "year": 2025
+    }
+   },
+   "b": {
+    "id": "wiki:Chelsea Green",
+    "name": "Chelsea Green",
+    "first": "Chelsea",
+    "last": "Green",
+    "wiki": "Chelsea Green",
+    "age": 35,
+    "nick": "",
+    "height": "5'7\"",
+    "weight": "125 lb",
+    "from": "",
+    "debut": "2014",
+    "photo": {
+     "src": "data/stars/chelsea-green-6b9f0995af.png",
+     "kind": "stand",
+     "credit": "Green photo: Diego Serrano, CC BY 2.0 (Wikimedia Commons)",
+     "page": "https://commons.wikimedia.org/wiki/File:Chelsea_Green_RR25_(1).jpg",
+     "file": "File:Chelsea Green RR25 (1).jpg",
+     "score": 1.4,
+     "year": 2025
+    }
+   },
+   "rows": [
+    {
+     "k": "HEIGHT",
+     "a": "\u2013",
+     "b": "5'7\"",
+     "win": ""
+    },
+    {
+     "k": "WEIGHT",
+     "a": "143 lb",
+     "b": "125 lb",
+     "win": "a"
+    },
+    {
+     "k": "AGE",
+     "a": "27",
+     "b": "35",
+     "win": ""
+    },
+    {
+     "k": "IN WWE SINCE",
+     "a": "2021",
+     "b": "2014",
+     "win": ""
+    }
+   ],
+   "note": "Singles match for the WWE Women's Championship",
+   "tv": "ESPN"
   }
  ]
 }
