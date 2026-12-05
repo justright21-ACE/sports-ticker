@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: transfer portal tracker
+- Recruiting gets a portal screen for USC and Wisconsin: who's coming in (stars, position, eligibility, the school he's leaving), who's leaving (and the school he lands at, once he picks one), the counts, and the latest portal moves. It runs from mid-December through February whenever anyone's moving, even when the other recruiting screens are off; the remote's RECRUITING button shows it too.
+- The recruiting feed (and each class screen's LATEST) now includes PORTAL IN, PORTAL OUT and LANDS moves for your teams.
+- From CollegeFootballData.com's portal list, in the same job as the recruiting data (every 30 minutes during the Jan 4 window, every 6 hours otherwise; it needs the CFBD_API_KEY secret). The window's opening is also on the calendar screen.
+
 ## Dec 5 2026: On the Calendar
 - A new screen once a loop: the next six big dates within 75 days, each with a countdown (days, then hours on the day), the date and time on your TV's clock, and the channel. Your teams' dates are gold (Texans at Eagles on Christmas Eve, Packers at Bears and Spurs at Knicks on Christmas Day), and the Playoff rounds too once USC or Wisconsin is in the field.
 - This season: the CFP first round (Dec 18-19), quarterfinals (Dec 30 and Jan 1), semifinals (Jan 14-15) and the title game (Jan 25, Las Vegas); NFL and NBA Christmas; the Winter Classic (Dec 31, Avalanche at Mammoth, Salt Lake City); February signing day (Feb 3); Super Bowl LXI (Feb 14, SoFi Stadium). Times as announced; the Winter Classic and the Super Bowl show the date only until a time is set. `?calendar=0` turns it off.

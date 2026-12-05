@@ -2528,6 +2528,10 @@
   .rqmv { display: flex; align-items: center; text-align: left; padding: 0.9vh 0; border-top: 0.15vh solid rgba(255,255,255,0.1); }
   .rqtag { flex: none; width: 6.2vw; text-align: center; font-size: 1.4vh; font-weight: 900; letter-spacing: 0.12vw; padding: 0.4vh 0; border-radius: 0.4vh; background: #3ddc84; color: #0b1020; margin-right: 0.8vw; }
   .rqtag.flip { background: #ff8a3d; } .rqtag.decommit { background: #ff5a5a; color: #fff; }
+  .rqtag.pin { background: #7fdcff; } .rqtag.pout { background: #c084fc; color: #0b1020; } .rqtag.pland { background: #9aa6c4; }
+  .rqpcols { flex: 1; min-width: 0; display: flex; } .rqpcols > div { flex: 1; min-width: 0; } .rqpcols > div + div { margin-left: 1.6vw; }
+  .rqport .rqto { width: auto; max-width: 15vw; } .rqport .rqto em { max-width: 9vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rqport .rqto .rqar { font-size: 1.5vh; }
+  .rqpst { margin-top: 2.4vh; } .narrow .rqport .rqto { max-width: 34vw; } .narrow .rqport .rqto em { max-width: 24vw; } .narrow .rqpcols { flex-direction: column; } .narrow .rqpcols > div + div { margin: 1.4vh 0 0; }
   .rqmn { flex: 1; min-width: 0; } .rqmn b { display: block; font-size: 2.1vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rqmn small { font-size: 1.5vh; color: #c9d0e0; font-weight: 700; }
   .rqrd { flex: none; display: flex; align-items: center; margin-left: 0.6vw; } .rqar { font-size: 1.8vh; color: #9aa6c4; margin: 0 0.4vw; font-weight: 800; }
   .rqago { flex: none; width: 4.4vw; text-align: right; font-size: 1.5vh; color: #9aa6c4; font-weight: 700; }
@@ -7725,6 +7729,7 @@ var CAL = [
   { t: calET(2026, 12, 25, 12), lg: 'nba', name: 'NBA ON CHRISTMAS', sub: 'Spurs at Knicks to open 5 games (the Finals rematch)', tv: 'ABC · ESPN', fav: ['nba:SA'] },
   { t: calET(2026, 12, 30, 19, 30), end: calET(2027, 1, 2, 2), lg: 'ncaaf', name: 'CFP QUARTERFINALS', sub: 'Fiesta Bowl Dec 30 · Peach, Rose, Cotton on New Year\u2019s Day', tv: 'TNT · ABC · ESPN' },
   { t: calET(2026, 12, 31, 12), day: true, lg: 'nhl', name: 'WINTER CLASSIC', sub: 'Avalanche at Mammoth · Rice-Eccles Stadium, Salt Lake City', tv: '' },
+  { t: calET(2027, 1, 4, 12), day: true, lg: 'ncaaf', name: 'TRANSFER PORTAL OPENS', sub: 'College football\u2019s January transfer window', tv: '' },
   { t: calET(2027, 1, 14, 19, 30), end: calET(2027, 1, 16, 2), lg: 'ncaaf', name: 'CFP SEMIFINALS', sub: 'Orange Bowl Jan 14 · Sugar Bowl Jan 15', tv: 'TNT · ABC · ESPN' },
   { t: calET(2027, 1, 25, 19, 30), lg: 'ncaaf', name: 'NATIONAL CHAMPIONSHIP', sub: 'Allegiant Stadium, Las Vegas', tv: 'ABC · ESPN' },
   { t: calET(2027, 2, 3, 12), day: true, lg: 'ncaaf', name: 'SIGNING DAY', sub: 'College football\u2019s February signing day', tv: '' },
@@ -12624,10 +12629,25 @@ function loadRecruits(cb) {
     x.send();
   } catch (e) { cb(); }
 }
+/* the transfer portal (your teams): its own screens from mid-December through February while anyone's moving,
+   with or without the rest of the recruiting screens */
+function rqPortal(team) { var p = rq.d && rq.d.portal && rq.d.portal.teams && rq.d.portal.teams[team]; return p && ((p['in'] || []).length || (p.out || []).length) ? p : null; }
+function rqPortalOn() {
+  if (CONFIG.recruiting === false || !rq.d || CONFIG.view === 'matchup') return false;
+  var d = new Date(), m = d.getMonth();
+  return CONFIG.recruiting === 'force' || (m === 11 && d.getDate() >= 15) || m === 0 || m === 1;
+}
+function rqPortalPages() {
+  var P = [];
+  if (!rqPortalOn()) return P;
+  for (var i = 0; i < RQ_MINE.length; i++) if (rqPortal(RQ_MINE[i])) P.push({ lg: 'rq', rq: 'portal', team: RQ_MINE[i], hold: CONFIG.recruitHoldSec, num: 'rqp' + i, of: 1, games: [], key: 'rq:portal:' + RQ_MINE[i] });
+  return P;
+}
 function rqPages() {
-  if (!rqOn()) return [];
+  if (!rqOn()) return rqPortalPages();
   var P = [], h = CONFIG.recruitHoldSec;
   for (var i = 0; i < RQ_MINE.length; i++) if (rq.d.mine[RQ_MINE[i]]) P.push({ lg: 'rq', rq: 'class', team: RQ_MINE[i], hold: h, num: 'rq' + i, of: 1, games: [], key: 'rq:class:' + RQ_MINE[i] });
+  P = P.concat(rqPortalPages());
   if (rq.d.table && rq.d.table.length) P.push({ lg: 'rq', rq: 'rank', hold: h, num: 'rqr', of: 1, games: [], key: 'rq:rank' });
   if (rq.d.top && rq.d.top.length) P.push({ lg: 'rq', rq: 'top', hold: h + 4, num: 'rqt', of: 1, games: [], key: 'rq:top' });
   return P;
@@ -12651,7 +12671,7 @@ function rqTeamName(n) { return n === 'USC' ? 'USC' : String(n || ''); }
 function rqHeading(pg) {
   var y = rq.d.year, segs = '', P = state.pages, L = [];
   for (var i = 0; i < P.length; i++) if (P[i].rq) L.push(P[i]);
-  for (var j = 0; j < L.length; j++) { var nm = L[j].rq === 'class' ? rqTeamName(L[j].team).toUpperCase() : (L[j].rq === 'rank' ? 'CLASS RANKINGS' : 'TOP RECRUITS'); segs += L[j].key === pg.key ? '<b>' + esc(nm) + '</b>' : '<span>' + esc(nm) + '</span>'; }
+  for (var j = 0; j < L.length; j++) { var nm = L[j].rq === 'class' ? rqTeamName(L[j].team).toUpperCase() : (L[j].rq === 'portal' ? rqTeamName(L[j].team).toUpperCase() + ' PORTAL' : (L[j].rq === 'rank' ? 'CLASS RANKINGS' : 'TOP RECRUITS')); segs += L[j].key === pg.key ? '<b>' + esc(nm) + '</b>' : '<span>' + esc(nm) + '</span>'; }
   return '<span class="wrpill rqpill">RECRUITING</span><span class="wrsegs">' + segs + '</span>' +
          '<span class="rqyr">CLASS OF ' + esc(String(y)) + (rqSigning() ? ' · <em>SIGNING PERIOD</em>' : '') + '</span>';
 }
@@ -12661,13 +12681,38 @@ function rqMoves(team) {
   return out;
 }
 function rqMoveHTML(ev, team) {
-  var tag = ev.kind === 'flip' ? 'FLIP' : (ev.kind === 'decommit' ? 'DECOMMIT' : 'COMMIT'), lg = function (nm, logo, ab) { return nm ? rqLogo({ logo: logo, ab: ab || nm }, 3.6) : ''; };
-  var road = ev.kind === 'flip' ? lg(ev.from, ev.fromLogo, ev.fromAb) + '<span class="rqar">→</span>' + lg(ev.to, ev.toLogo, ev.toAb) : (ev.kind === 'decommit' ? '<span class="rqar">from</span>' + lg(ev.from, ev.fromLogo, ev.fromAb) : '<span class="rqar">→</span>' + lg(ev.to, ev.toLogo, ev.toAb));
+  var tag = ev.kind === 'flip' ? 'FLIP' : (ev.kind === 'decommit' ? 'DECOMMIT' : (ev.kind === 'pin' ? 'PORTAL IN' : (ev.kind === 'pout' ? 'PORTAL OUT' : (ev.kind === 'pland' ? 'LANDS' : 'COMMIT')))), lg = function (nm, logo, ab) { return nm ? rqLogo({ logo: logo, ab: ab || nm }, 3.6) : ''; };
+  var road = ev.kind === 'pin' ? '<span class="rqar">from</span>' + lg(ev.from, ev.fromLogo, ev.fromAb) : ((ev.kind === 'pout' || ev.kind === 'pland') && !ev.to ? '<span class="rqar">entered</span>' : null);
+  if (road === null) road = ev.kind === 'flip' ? lg(ev.from, ev.fromLogo, ev.fromAb) + '<span class="rqar">→</span>' + lg(ev.to, ev.toLogo, ev.toAb) : (ev.kind === 'decommit' ? '<span class="rqar">from</span>' + lg(ev.from, ev.fromLogo, ev.fromAb) : '<span class="rqar">→</span>' + lg(ev.to, ev.toLogo, ev.toAb));
   return '<div class="rqmv"><span class="rqtag ' + ev.kind + '">' + tag + '</span><span class="rqmn"><b>' + esc(ev.name) + '</b><small>' + (ev.stars ? ev.stars + '★ ' : '') + esc(ev.pos || '') + (ev.rank ? ' · No. ' + ev.rank : '') + '</small></span>' +
          '<span class="rqrd">' + road + '</span><span class="rqago">' + esc(rqAgo(ev.t)) + '</span></div>';
 }
+function rqPortalRow(e, dir, i) {
+  var o = dir === 'in' ? { nm: e.from, logo: e.fromLogo, ab: e.fromAb } : { nm: e.to, logo: e.toLogo, ab: e.toAb };
+  return '<div class="rqr" style="animation-delay:' + (0.04 * i).toFixed(2) + 's">' + rqStars(e.stars) + '<span class="rqn"><b>' + esc(e.name) + '</b><small>' + esc([e.pos, e.elig].filter(function (x) { return x; }).join(' · ')) + '</small></span>' +
+         '<span class="rqto">' + (o.nm ? '<span class="rqar">' + (dir === 'in' ? 'from' : 'to') + '</span>' + rqLogo({ logo: o.logo, ab: o.ab || o.nm }, 3.6) + '<em>' + esc(rqTeamName(o.nm)) + '</em>' : '<em class="un">NO SCHOOL YET</em>') + '</span></div>';
+}
 function rqHTML(pg) {
   var d = rq.d, h = '', i;
+  if (pg.rq === 'portal') {
+    var pt = rqPortal(pg.team) || { 'in': [], out: [] }, tm = d.mine[pg.team] || { team: pg.team }, pcol = rqCol(tm), n = /\bnarrow\b/.test(document.body.className) ? 4 : CONFIG.recruitRows + 1, cols = ['', ''], k, mvs = [], ph = '';
+    var IN = pt['in'] || [], OUT = pt.out || [], landed = 0;
+    for (k = 0; k < OUT.length; k++) if (OUT[k].to) landed++;
+    for (k = 0; k < IN.length && k < n; k++) cols[0] += rqPortalRow(IN[k], 'in', k);
+    if (IN.length > n) cols[0] += '<div class="rqmore">+ ' + (IN.length - n) + ' more</div>';
+    for (k = 0; k < OUT.length && k < n; k++) cols[1] += rqPortalRow(OUT[k], 'out', k);
+    if (OUT.length > n) cols[1] += '<div class="rqmore">+ ' + (OUT.length - n) + ' more</div>';
+    var F = d.feed || [];
+    for (k = 0; k < F.length && mvs.length < 3; k++) if (/^p/.test(F[k].kind) && (F[k].to === pg.team || F[k].from === pg.team)) mvs.push(F[k]);
+    for (k = 0; k < mvs.length; k++) ph += rqMoveHTML(mvs[k], pg.team);
+    var op = d.portal && d.portal.opens ? parseDate(d.portal.opens + 'T00:00:00') : null, dl = op ? Math.ceil((op.getTime() - new Date().getTime()) / 86400000) : 0;
+    return '<div class="rqv rqport"><div class="rqcard" style="background:linear-gradient(160deg,' + pcol + ' 0%,' + pcol + '55 38%,#121a33 75%)">' + rqLogo(tm, 13) +
+      '<div class="rqk">TRANSFER PORTAL</div><div class="rqstats rqpst"><div><b>' + IN.length + '</b><span>COMING IN</span></div><div><b>' + OUT.length + '</b><span>LEAVING</span></div><div><b>' + landed + '</b><span>LANDED</span></div></div>' +
+      (dl > 0 ? '<div class="rqsc">The window opens in <b>' + dl + '</b> day' + (dl === 1 ? '' : 's') + '</div>' : '') +
+      (ph ? '<div class="rqk rqk2">LATEST</div>' + ph : '') + '</div>' +
+      '<div class="rqpcols"><div><div class="rqcolh"><span>COMING IN</span><em>FROM</em></div>' + (cols[0] || '<div class="rqnone">No one yet</div>') + '</div>' +
+      '<div><div class="rqcolh"><span>LEAVING</span><em>NEW SCHOOL</em></div>' + (cols[1] || '<div class="rqnone">No one yet</div>') + '</div></div></div>';
+  }
   if (pg.rq === 'class') {
     var t = d.mine[pg.team], C = t.commits || [], col = rqCol(t), max = CONFIG.recruitRows * (/\bnarrow\b/.test(document.body.className) ? 1 : 2), rows = '';
     var shown = C.length > max ? max - 1 : max;           // room for the "+ N more" line in the last spot
