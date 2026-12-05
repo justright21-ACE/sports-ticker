@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: Wemby Watch
+- On Spurs game days (6 hours before to 3 hours after), a WEMBY WATCH screen joins the main ticker's loop: his live line tonight (points, rebounds, blocks, assists, from the box score every minute), what he's close to (a double-double, a triple-double, 10 blocks, the next career milestone), his career milestones with tonight added, and his season averages. Along the bottom: Bedard (this season, the next career goal milestone), and a Bears record watch only when a Bear is on pace for a franchise single-season record (passing, rushing and receiving yards, sacks).
+- From a new job, tools/trackers.py (every 2 hours, data/trackers.json): ESPN for Wembanyama and the Bears, the NHL's own stats for Bedard, and Ronaldo's goal count for the lights. `?wemby=0` turns the screen off; `?wemby=1` shows it any day.
+
 ## Dec 5 2026: pregame, postgame, and light controls on the remote
 - Pregame: 30 minutes before your team's game the bulbs fade (over 20 seconds) into a soft glow in its colors, then the kickoff show and the game glow take over. Off with "pregame": false.
 - Postgame: after a win (once the win show has played) the bulbs go full team color, then ease back to normal over a minute; after a loss, one slow fade back. Off with "postgame": false.

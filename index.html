@@ -2410,6 +2410,19 @@
   .yrbw { font-size: 2vh; font-weight: 700; color: #c9d0e0; margin-top: 0.7vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .yrbw i { font-style: normal; font-size: 1.5vh; font-weight: 900; color: #9aa6c4; letter-spacing: 0.12vw; }
   .yrg.sq .yrw { font-size: 3.4vw; } .yrg.sq .yrh { font-size: 1.5vw; } .yrg.sq .yrd { font-size: 1.25vw; } .yrg.sq .yre { font-size: 1.15vw; }
   .yrg.sq .yrnm { font-size: 2vw; } .yrg.sq .yrrec { font-size: 4.4vw; } .yrg.sq .yrps, .yrg.sq .yrbw { font-size: 1.3vw; }
+  /* ---- WEMBY WATCH ---- */
+  .wmv { display: flex; padding-top: 1vh; } .wml { width: 57%; height: 52vh; border-radius: 1.6vh; background: linear-gradient(160deg, #3a3f47 0%, #121a30 55%); border: 0.3vh solid #c4ced4; padding: 2.4vh 1.8vw; margin-right: 1.5vw; box-sizing: border-box; }
+  .wmk { font-size: 2.6vh; font-weight: 900; letter-spacing: 0.3vw; color: #f5c400; } .wmg { font-size: 2.8vh; color: #dfe5f5; font-weight: 700; margin-top: 0.6vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wmr { display: flex; align-items: center; margin-top: 2.2vh; } .wmn { width: 7vw; font-size: 3vh; font-weight: 900; color: #c9d0e0; letter-spacing: 0.1vw; }
+  .wmb { flex: 1; height: 3.8vh; border-radius: 1.9vh; background: #26304f; position: relative; overflow: hidden; } .wmb i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 1.9vh; background: linear-gradient(90deg, #8a9ba8, #ffffff); }
+  .wmv2 { width: 6vw; text-align: right; font-size: 5vh; font-weight: 900; }
+  .wma { margin-top: 2.4vh; background: #f5c400; color: #0b1020; font-size: 3vh; font-weight: 900; padding: 1vh 1vw; border-radius: 0.9vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wmn2 { margin-top: 2.4vh; font-size: 2.4vh; color: #9aa6c4; font-weight: 700; }
+  .wms { flex: 1; } .wmc { border-radius: 1.6vh; background: #121a30; border: 0.3vh solid #232d4b; padding: 1.8vh 1.4vw; margin-bottom: 2vh; }
+  .wmx { display: flex; align-items: baseline; margin-top: 1.2vh; font-size: 2.6vh; font-weight: 700; color: #dfe5f5; } .wmx span { flex: 1; } .wmx b { font-size: 3.8vh; font-weight: 900; color: #fff; margin-left: 0.8vw; } .wmx small { font-size: 2vh; color: #9aa6c4; margin-left: 0.6vw; width: 9vw; text-align: right; }
+  .wmst { margin-top: 1.6vh; border-radius: 1.3vh; background: #121a30; border: 0.3vh solid #232d4b; padding: 1.3vh 1.4vw; display: flex; justify-content: space-between; font-size: 2.5vh; font-weight: 800; white-space: nowrap; overflow: hidden; }
+  .wmst i { font-style: normal; color: #f5c400; letter-spacing: 0.15vw; font-size: 2vh; margin-right: 0.8vw; } .wmst span + span { margin-left: 2vw; }
+  .narrow .wmx small { display: none; } .narrow .wmst span + span { display: none; }
   /* ---- ON THE CALENDAR ---- */
   .calg { display: flex; flex-wrap: wrap; justify-content: space-between; align-content: flex-start; padding-top: 1vh; }
   .calc { position: relative; width: 31.6%; height: 29vh; margin-bottom: 2.4vh; background: #121a30; border: 0.3vh solid #232d4b; border-radius: 1.2vh; padding: 2vh 1.4vw; overflow: hidden; -webkit-box-sizing: border-box; box-sizing: border-box; }
@@ -2836,6 +2849,7 @@ var CONFIG = {
   bowlCard: true,        // December / January: your college teams' bowl or Playoff game, a card from when it's set to kickoff (?bowl=0 off)
   stakes: true,          // matchup screen, your team's game: WHAT'S AT STAKE (the seed as it stands, with a win, with a loss; ESPN's playoff chances) (?stakes=0 off)
   yearReview: true,      // New Year's Day (and the morning after): THE YEAR IN REVIEW, the year's champions and your teams' year (?review=0 off, ?review=1 always)
+  wemby: true,           // WEMBY WATCH: on Spurs game days, Wembanyama's live line, what he's close to, his milestones; Bedard and a Bears record watch along the bottom (?wemby=0 off)
   calendar: true,        // ON THE CALENDAR: the season's big dates coming up (the Playoff, Christmas games, the Winter Classic, the Super Bowl...) with a countdown, once a loop (?calendar=0 off)
   heisman: true,         // Heisman week: the ceremony and the finalists; then the winner for a day (?heisman=0 off)
   starShow: true,        // matchup screen, before a marquee NFL game or a fight's main event: STAR MATCHUP, the two stars head to head (?stars=0 off, ?stars=all every NFL game, ?stars=test now)
@@ -3084,6 +3098,7 @@ function readParams() {
     if (k === 'illinois') CONFIG.illinoisRanked = v !== '0';
     if (k === 'heisman') CONFIG.heisman = v !== '0';
     if (k === 'calendar') CONFIG.calendar = v !== '0';
+    if (k === 'wemby') CONFIG.wemby = v === '1' ? 'force' : v !== '0';
     if (k === 'review') CONFIG.yearReview = v === '1' ? 'force' : v !== '0';
     if (k === 'stakes') CONFIG.stakes = v !== '0';
     if (k === 'c7celebrate') CONFIG.c7Celebrate = v !== '0';
@@ -5172,6 +5187,7 @@ function buildPages() {
   pages = pages.concat(rqPages());
   pages = pages.concat(bowlPages());
   pages = pages.concat(calPages());
+  pages = pages.concat(wemPages());
   pages = yrPages().concat(pages);                               // New Year's Day: the year in review leads the loop
   for (var q = 0; q < pages.length; q++) if (!pages[q].key) pages[q].key = pages[q].lg + ':' + pages[q].num;
   // featured games (NFL primetime, World Series): during the game they come back after every other
@@ -12829,6 +12845,94 @@ function rqOn() {
   var m = new Date().getMonth();
   return rqSigning() || ((m === 0 || m === 1) && seasonOver('ncaaf'));
 }
+/* =================== WEMBY WATCH (star trackers) ===================
+   data/trackers.json (tools/trackers.py, every 2 hours): Wembanyama's career and season numbers, Bedard's, the Bears'
+   leaders against the franchise single-season records. On a Spurs game day (from 6 hours before to 3 hours after) a
+   WEMBY WATCH screen joins the loop: his live line from the game's box score (every minute while it's on), what he's
+   close to tonight (a double-double, a triple-double, 10 blocks, the next career milestone), his milestones and season;
+   along the bottom Bedard, and a Bears record only when someone's on pace for one. ?wemby=0 off, ?wemby=1 any day. */
+var trk = { at: 0, d: null }, wem = { at: 0, eid: '', line: null };
+function loadTrackers(cb) {
+  var now = new Date().getTime();
+  if (DEMO || !CONFIG.wemby || CONFIG.view === 'matchup' || now - trk.at < 30 * 60000) return wemLoad(cb);
+  trk.at = now;
+  getJSON('data/trackers.json?t=' + now, function (err, d) { if (!err && d && d.wemby) trk.d = d; wemLoad(cb); });
+}
+function wemGame() {
+  var L = (state.data.nba && state.data.nba.games) || [], now = new Date().getTime();
+  for (var i = 0; i < L.length; i++) {
+    var g = L[i], t = parseDate(g.date).getTime();
+    if (g.teams.away.abbreviation !== 'SA' && g.teams.home.abbreviation !== 'SA') continue;
+    if (g.live || (isFinal(g) && now - t < 6 * 3600000) || (!isFinal(g) && t - now < 6 * 3600000 && t - now > -4 * 3600000)) return g;
+  }
+  return null;
+}
+function wemLoad(cb) {
+  var g = wemGame(), now = new Date().getTime();
+  if (!g || !g.eid || (!g.live && !isFinal(g)) || (wem.eid === g.eid && now - wem.at < (g.live ? 60000 : 30 * 60000))) return cb();
+  wem.at = now; wem.eid = g.eid;
+  getJSON(ESPN_API + 'basketball/nba/summary?event=' + g.eid, function (err, d) {
+    var P = (!err && d && d.boxscore && d.boxscore.players) || [], i, k, a;
+    for (i = 0; i < P.length; i++) for (k = 0; k < (P[i].statistics || []).length; k++) {
+      var c = P[i].statistics[k], lab = c.labels || [];
+      for (a = 0; a < (c.athletes || []).length; a++) {
+        var x = c.athletes[a];
+        if (!x.athlete || !/wembanyama/i.test(x.athlete.displayName || '')) continue;
+        var line = {};
+        for (var q = 0; q < lab.length; q++) line[lab[q]] = x.stats ? x.stats[q] : '';
+        wem.line = { PTS: num(line.PTS), REB: num(line.REB), AST: num(line.AST), BLK: num(line.BLK), STL: num(line.STL), MIN: line.MIN || '', dnp: !!x.didNotPlay };
+      }
+    }
+    cb();
+  });
+}
+function wemPages() {
+  if (!CONFIG.wemby || !trk.d || !trk.d.wemby || !trk.d.wemby.career || CONFIG.view === 'matchup') return [];
+  if (CONFIG.wemby !== 'force' && !wemGame()) return [];
+  return [{ lg: 'nba', wem: true, hold: 20, num: 'wem', of: 1, games: [], key: 'wemby' }];
+}
+function wemWatch(line, w) {                         // what he's close to tonight
+  var out = [], tens = 0, k, ST = ['PTS', 'REB', 'AST', 'BLK', 'STL'];
+  for (k = 0; k < ST.length; k++) if (line[ST[k]] >= 10) tens++;
+  if (line.BLK >= 10) out.push('10 BLOCKS!'); else if (line.BLK >= 6) out.push((10 - line.BLK) + ' BLOCK' + (10 - line.BLK > 1 ? 'S' : '') + ' FROM 10');
+  if (tens >= 3) out.push('TRIPLE-DOUBLE!');
+  else if (tens === 2) { var best = null; for (k = 0; k < ST.length; k++) if (line[ST[k]] < 10 && (!best || line[ST[k]] > line[best])) best = ST[k];
+    if (best && line[best] >= 6) out.push((10 - line[best]) + ' ' + best + ' FROM A TRIPLE-DOUBLE'); else out.push('DOUBLE-DOUBLE'); }
+  else if (tens === 1) { var b2 = null; for (k = 0; k < 4; k++) if (line[ST[k]] < 10 && (!b2 || line[ST[k]] > line[b2])) b2 = ST[k];
+    if (b2 && line[b2] >= 7) out.push((10 - line[b2]) + ' ' + b2 + ' FROM A DOUBLE-DOUBLE'); }
+  for (k = 0; k < (w.next || []).length; k++) { var n = w.next[k], left = n.at - (n.now + (line[n.stat] || 0));
+    if (left <= 0) out.push(String(n.at).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' ' + n.label.toUpperCase() + '!');
+    else if (left <= Math.max(3, (w.season && w.season[n.stat]) || 0)) out.push(left + ' FROM ' + String(n.at).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' ' + n.label.toUpperCase()); }
+  return out.slice(0, 2);
+}
+function wemFmt(n) { n = Math.round(+n || 0); return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function wemHTML() {
+  var w = trk.d.wemby, g = wemGame(), line = wem.line && g && wem.eid === g.eid ? wem.line : null, h = '', i;
+  var sa = g ? (g.teams.away.abbreviation === 'SA' ? 'away' : 'home') : '', op = sa === 'away' ? 'home' : 'away';
+  var gl = !g ? 'No Spurs game today' : (g.live || isFinal(g) ? 'SPURS ' + ((g.scores && g.scores.total[sa]) || 0) + ' · ' + esc(g.teams[op].short || g.teams[op].abbreviation) + ' ' + ((g.scores && g.scores.total[op]) || 0) + ' · ' + esc(isFinal(g) ? 'Final' : g.detail)
+            : (sa === 'away' ? 'at ' : 'vs ') + esc(g.teams[op].short || g.teams[op].abbreviation) + ' · ' + esc(timeStr(parseDate(g.date)))) + (g && g.tv ? ' · ' + esc(g.tv) : '');
+  h += '<div class="wmv"><div class="wml"><div class="wmk">' + (g && g.live ? 'TONIGHT · LIVE' : (g && isFinal(g) ? 'TONIGHT · FINAL' : 'TONIGHT')) + '</div><div class="wmg">' + gl + '</div>';
+  var bars = [['PTS', 30], ['REB', 10], ['BLK', 10], ['AST', 10]];
+  for (i = 0; i < bars.length; i++) {
+    var v = line ? line[bars[i][0]] : 0, tgt = bars[i][0] === 'PTS' ? Math.max(30, Math.ceil((v + 1) / 10) * 10) : Math.max(10, v), pct = Math.min(100, Math.round(v / tgt * 100));
+    h += '<div class="wmr"><span class="wmn">' + bars[i][0] + '</span><span class="wmb"><i style="width:' + pct + '%"></i></span><span class="wmv2">' + (line ? v : '–') + '</span></div>';
+  }
+  var watch = line ? wemWatch(line, w) : [];
+  h += line ? (watch.length ? '<div class="wma">' + esc(watch.join(' · ')) + '</div>' : '') : '<div class="wmn2">' + (g ? 'His line shows up here once the game starts' : '') + '</div>';
+  h += '</div><div class="wms"><div class="wmc"><div class="wmk">MILESTONES</div>';
+  for (i = 0; i < (w.next || []).length; i++) { var n = w.next[i], now = n.now + (line ? line[n.stat] || 0 : 0);
+    h += '<div class="wmx"><span>' + esc(n.label.charAt(0).toUpperCase() + n.label.slice(1)) + '</span><b>' + wemFmt(now) + '</b><small>' + wemFmt(Math.max(0, n.at - now)) + ' to ' + wemFmt(n.at) + '</small></div>'; }
+  var se = w.season || {};
+  h += '</div><div class="wmc"><div class="wmk">THIS SEASON</div><div class="wmx"><span>Points per game</span><b>' + (se.PTS || 0) + '</b></div><div class="wmx"><span>Rebounds per game</span><b>' + (se.REB || 0) + '</b></div>' +
+       '<div class="wmx"><span>Blocks per game</span><b>' + (se.BLK || 0) + '</b></div></div></div></div>';
+  var strip = [], bd = trk.d.bedard, br = (trk.d.bears && trk.d.bears.records) || [];
+  if (bd && bd.career) { var bn = (bd.next || [])[0]; strip.push('<span><i>BEDARD</i>' + bd.season.G + ' G, ' + bd.season.A + ' A this season' + (bn ? ' · ' + (bn.at - bn.now) + ' from ' + bn.at + ' ' + esc(bn.label) : '') + '</span>'); }
+  for (i = 0; i < br.length; i++) { var r = br[i];
+    if (r.now > r.record) strip.push('<span><i>BEARS RECORD</i>' + esc(r.player) + ' · ' + wemFmt(r.now) + ' ' + esc(r.label) + ', a new team record</span>');
+    else if (r.pace && r.pace >= r.record * 0.97) strip.push('<span><i>BEARS RECORD WATCH</i>' + esc(r.player) + ' · ' + wemFmt(r.record - r.now) + ' ' + esc(r.label) + ' from the team record</span>'); }
+  if (strip.length) h += '<div class="wmst">' + strip.slice(0, 2).join('') + '</div>';
+  return h;
+}
 function loadRecruits(cb) {
   var now = new Date().getTime();
   if (DEMO || CONFIG.recruiting === false || CONFIG.view === 'matchup' || now - rq.at < (rqSigning() ? 5 : 30) * 60000) return cb();
@@ -14333,6 +14437,12 @@ function renderPage() {
     try { $('cards').innerHTML = yrHTML(pg); } catch (err) { $('cards').innerHTML = ''; }
     return;
   }
+  if (pg.wem) {                                       // WEMBY WATCH
+    renderTabs('nba');
+    $('heading').innerHTML = '<span class="lg">WEMBY WATCH</span><span class="sub">Victor Wembanyama · Spurs</span>';
+    try { $('cards').innerHTML = wemHTML(); } catch (err) { $('cards').innerHTML = ''; }
+    return;
+  }
   if (pg.cal) {                                       // ON THE CALENDAR
     renderTabs('cal');
     $('heading').innerHTML = '<span class="lg">ON THE CALENDAR</span><span class="sub">The big dates coming up</span>';
@@ -15001,7 +15111,7 @@ function refreshAll() {
     // the extras in three waves, everything in a wave at once: the second needs the first (rankings, the season calendar,
     // the close-game lists, the missing odds), injuries need the game details
     runAll([loadTeams, loadNews, loadBreaking, loadNflPower, loadCfpOdds, loadPerf, loadH2h, loadGolf, loadEplTable, loadFighters, loadMajorCfb, loadMajorCbb,
-            loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadYear, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadRecruits, loadSmall, loadWweCards, loadRecords, loadWrap], function () {
+            loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadYear, loadTrackers, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadRecruits, loadSmall, loadWweCards, loadRecords, loadWrap], function () {
     runAll([loadChampBackfill, loadCrawlFull, rmExtraFresh, loadPtDetails, loadStandings, loadCfpConf, loadConfChamps, loadBowls, loadHeisman, loadCfpGames], function () {
     loadInjuries(function () {
       panelPhotoCheck();            // upset / close-game score / Bears TD / your team won; new highlight photo
