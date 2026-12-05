@@ -200,7 +200,12 @@ class Bulbs:
             try:
                 await fn(await self._dev(ip))
             except Exception as e:                                  # a bulb that's unplugged / off the Wi-Fi: skip it, reconnect next time
-                self.devs.pop(ip, None)
+                d = self.devs.pop(ip, None)
+                if d is not None:
+                    try:
+                        await d.disconnect()                        # close its connection (no "Unclosed client session" notes)
+                    except Exception:
+                        pass
                 log('bulb', ip, 'skipped:', type(e).__name__, e)
         await asyncio.gather(*(one(ip) for ip in self.cfg['bulbs']))
 
@@ -1105,6 +1110,12 @@ async def cmd_run():
     log('watching:', ', '.join('%s %s' % (k.upper(), '/'.join(v)) for k, v in cfg['teams'].items() if v),
         '+ NFL prime time' if cfg['primetime_nfl'] else '', '| bulbs:', ', '.join(cfg['bulbs']))
     log('also:', 'the ticker\'s big games' if cfg['big_games'] else '', '| moments:', ', '.join(k for k, v in cfg['moments'].items() if v))
+    loop = asyncio.get_running_loop()
+    def quiet(lp, ctx):                                            # the bulb library's "Unclosed client session" notes: harmless, keep them out of the log
+        if 'Unclosed' in str(ctx.get('message', '')):
+            return
+        lp.default_exception_handler(ctx)
+    loop.set_exception_handler(quiet)
     w = Watcher(cfg, Bulbs(cfg))
     if cfg.get('remote_code'):
         log('remote: on (holding a game narrows the lights to it%s)' % (' + your teams' if cfg.get('focus_keep_my_teams', True) else ''))
