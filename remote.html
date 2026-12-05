@@ -112,7 +112,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-05e';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-05f';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -149,17 +149,29 @@ function listen() {
   es.onopen = function () { $('conn').innerHTML = '<i class="dot on"></i>connected'; ping(); };
   es.onerror = function () { $('conn').innerHTML = '<i class="dot"></i>reconnecting'; };
   es.onmessage = function (e) {
-    try { var d = JSON.parse(e.data), m = JSON.parse(d.message); if (m.cmd !== 'here') return; m.at = Date.now(); screens[m.from] = m; drawScreens(); } catch (x) {}
+    try { var d = JSON.parse(e.data), m = JSON.parse(d.message); if (m.cmd !== 'here') return; m.at = Date.now(); screens[skey(m)] = m; drawScreens(); } catch (x) {}
   };
 }
 var pinged = 0, pingErr = 0;
-function ping() { screens = {}; pinged = Date.now(); drawScreens('Asking the screens…'); fetch(NTFY + topic, { method: 'POST', body: JSON.stringify({ cmd: 'ping' }) }).then(function (r) { if (!r.ok) { pingErr = r.status; drawScreens(r.status === 429 ? 'The message service is limiting this Wi-Fi right now. Use the remote from the lights tablet\u2019s address instead (the gear shows it).' : 'The ask didn\u2019t go through (' + r.status + '). Tap Refresh.'); } else pingErr = 0; }, function () { pingErr = -1; drawScreens('Couldn\u2019t reach the message service. Check the phone\u2019s internet, then tap Refresh.'); }); setTimeout(function () { drawScreens(); if (!Object.keys(screens).length && !pingErr) drawScreens('No screens answered. Check that each TV\'s link has &remote=' + code + ' (tap the gear).'); }, 6000); }
+function skey(m) { return (m.screen || '') + '|' + (m.name || ''); }
+/* through the tablet: every screen's last check-in (each checks in every 5 minutes), so one that's gone quiet shows up in red */
+function loadStatus() {
+  if (NTFY.indexOf('/hub/') < 0 || !topic) return;
+  fetch(NTFY + 'status/' + topic).then(function (r) { return r.json(); }).then(function (L) {
+    (L || []).forEach(function (m) { var k = skey(m); if (!screens[k] || (screens[k].at || 0) < m.at) screens[k] = m; });
+    drawScreens();
+  }).catch(function () {});
+}
+function ago(t) { var m = Math.round((Date.now() - t) / 60000); return m < 60 ? m + ' min ago' : (m < 1440 ? Math.round(m / 60) + ' hr ago' : Math.round(m / 1440) + ' days ago'); }
+function ping() { if (NTFY.indexOf('/hub/') < 0) screens = {}; pinged = Date.now(); loadStatus(); drawScreens('Asking the screens…'); fetch(NTFY + topic, { method: 'POST', body: JSON.stringify({ cmd: 'ping' }) }).then(function (r) { if (!r.ok) { pingErr = r.status; drawScreens(r.status === 429 ? 'The message service is limiting this Wi-Fi right now. Use the remote from the lights tablet\u2019s address instead (the gear shows it).' : 'The ask didn\u2019t go through (' + r.status + '). Tap Refresh.'); } else pingErr = 0; }, function () { pingErr = -1; drawScreens('Couldn\u2019t reach the message service. Check the phone\u2019s internet, then tap Refresh.'); }); setTimeout(function () { drawScreens(); if (!Object.keys(screens).length && !pingErr) drawScreens('No screens answered. Check that each TV\'s link has &remote=' + code + ' (tap the gear).'); }, 6000); }
 function drawScreens(msg) {
   var L = Object.keys(screens).map(function (k) { return screens[k]; }), order = { main: 0, matchup: 1, stats: 2, lights: 3 };
   L.sort(function (a, b) { return (order[a.screen] - order[b.screen]) || String(a.name).localeCompare(b.name); });
   var nm = { main: 'Main TV', matchup: 'Matchup screen', stats: 'Matchup Stats', lights: 'Lights' };
   $('screens').innerHTML = L.length ? L.map(function (s) {
     var left = s.held ? Math.max(0, Math.round((s.held - Date.now()) / 60000)) : 0;
+    var quiet = s.at && Date.now() - s.at > 12 * 60000;
+    if (quiet) return '<div class="scr off"><div><b>' + esc(nm[s.screen] || s.screen) + (s.name ? ' · ' + esc(s.name) : '') + '</b><span>Last heard from ' + esc(ago(s.at)) + '. Check that it\u2019s on and showing the ticker' + (s.screen === 'lights' ? ' (the lights: run ~/fancave-lights/start.sh on the tablet)' : '') + '.</span></div></div>';
     return '<div class="scr"><div><b>' + esc(nm[s.screen] || s.screen) + (s.name ? ' · ' + esc(s.name) : '') + '</b><span>' + esc(s.showing) + (s.rz && s.rz !== 'auto' ? ' · red zone ' + esc(s.rz) : '') + '</span></div>' +
            (s.held ? '<em>HELD' + (left > 120 ? '' : ' ' + left + 'm') + '</em>' : '') +
            (s.screen === 'lights' && s.glow !== undefined ? '<div class="lbtns">' +
@@ -168,7 +180,7 @@ function drawScreens(msg) {
                '<button class="glow' + (s.quiet ? ' on' : '') + '" onclick="lightsAct(\'quiet\',' + (s.quiet ? 'false' : 'true') + ')">Quiet 11PM\u20137AM ' + (s.quiet ? 'ON' : 'OFF') + '</button>' +
                '<button class="glow" onclick="lightsAct(\'test\')">Test flash</button>' : '') + '</div>' : '') + '</div>';
   }).join('') : '<div class="none">' + esc(msg || 'Looking for screens…') + '</div>';
-  if (L.length && !screens.lights && pinged && Date.now() - pinged > 5500)          // the lights didn't answer: they can't follow your pick
+  if (L.length && !L.some(function (x) { return x.screen === 'lights'; }) && pinged && Date.now() - pinged > 5500)          // the lights didn't answer: they can't follow your pick
     $('screens').innerHTML += '<div class="scr off"><div><b>Lights</b><span>Not connected: your pick won\u2019t flash. Open this remote from the lights tablet\u2019s address (http://&lt;tablet&gt;:8080/remote.html) with the same code.</span></div></div>';
 }
 /* game glow: the lights glow in your team's colors while it plays (brighter ahead, red zone pulse, amber when the other team is close) */
@@ -280,6 +292,7 @@ if (!saved && !fromLink) $('setup').className = 'sheet on';                     
 loadGames();
 setInterval(loadGames, 60000);
 setInterval(drawScreens, 30000);
+setInterval(loadStatus, 60000);
 </script>
 </body>
 </html>

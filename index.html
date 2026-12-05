@@ -6085,6 +6085,7 @@ function rmShowing() {
   if (pg.rq) return 'Recruiting';
   return (LEAGUE_NAMES[pg.lg] || String(pg.lg || '').toUpperCase()) + ' scores';
 }
+setInterval(function () { if (rm.topic && NTFY.indexOf('/hub/') > 0) rmSay(); }, 5 * 60000);   // through the tablet: check in every 5 minutes (the remote shows who's gone quiet)
 function rmSay() {                                  // this screen, to the remote (a moment later, so screens don't all answer at once)
   if (!rm.topic) return;
   setTimeout(function () {
