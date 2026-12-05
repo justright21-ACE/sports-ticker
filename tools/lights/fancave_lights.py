@@ -247,10 +247,12 @@ def get_json(url):
 
 def tell_screens(cfg, info):
     """The TVs: this show is for this game (a note on ntfy.sh that the ticker listens for). Never holds up the lights."""
-    if not info or not cfg.get('screen_follow') or not cfg.get('screen_channel'):
+    code = str(cfg.get('remote_code') or '').lower()
+    ch = ('fancave-lights-' + code) if re.match(r'^[a-z0-9]{6,24}$', code) else cfg.get('screen_channel')   # private when there's a remote code
+    if not info or not cfg.get('screen_follow') or not ch:
         return
     try:
-        req = urllib.request.Request('https://ntfy.sh/' + cfg['screen_channel'], data=json.dumps(info).encode(),
+        req = urllib.request.Request('https://ntfy.sh/' + ch, data=json.dumps(info).encode(),
                                      headers={'User-Agent': 'fancave-lights'}, method='POST')
         urllib.request.urlopen(req, timeout=8).read()
         log('screens told:', info.get('lg'), info.get('away'), '@', info.get('home'))
