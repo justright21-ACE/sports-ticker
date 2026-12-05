@@ -53,7 +53,7 @@ DEFAULTS = {
     'email': '', 'password': '',          # your Kasa (TP-Link) login: newer bulbs need it, kept on this computer only
     'bulbs': [],                          # the bulbs' IP addresses
     'teams': {'nfl': ['CHI', 'PHI'], 'ncaaf': ['USC', 'WIS'], 'nba': ['SA', 'CHI'],
-              'mlb': ['CHW', 'CWS'], 'nhl': ['CHI'], 'ncaab': ['USC', 'WIS']},
+              'mlb': ['CHW', 'CWS'], 'nhl': ['CHI'], 'ncaab': ['WIS']},
     'primetime_nfl': True,                # NFL night games and every non-Sunday game too
     'nfl_late_window': True,              # a day the Bears / Eagles don't play: every NFL game kicking off at 3 PM or later, either team
     'big_games': True,                    # the ticker's big games (bowls / CFP, title series, March Madness, close and upset finishes), either team
