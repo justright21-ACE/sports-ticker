@@ -6022,9 +6022,14 @@ function lightsListen() {                         // one line to ntfy.sh for bot
         if (rm.topic && d.topic === rm.topic) rmMsg(m); else lightsMsg(m);
       } catch (x) {}
     };
-    lights.es.onopen = function () { if (rm.topic && !rm.said) { rm.said = 1; rmSay(); } };   // tell the remote this screen is here
-    lights.es.onerror = function () {                // the browser retries a dropped line by itself; one it gave up on: start over in a minute
-      if (lights.es && lights.es.readyState === 2) { try { lights.es.close(); } catch (x) {} lights.es = null; setTimeout(lightsListen, 60000); }
+    lights.es.onopen = function () { lights.retry = 0; if (rm.topic && !rm.said) { rm.said = 1; rmSay(); } };   // tell the remote this screen is here
+    lights.es.onerror = function () {                // the browser retries a dropped line by itself; one it gave up on (refused, or the service is busy):
+      if (lights.es && lights.es.readyState === 2) { // start over later, waiting longer each time (1, 2, 4... up to 15 minutes) so the house's screens
+        try { lights.es.close(); } catch (x) {}      // never keep ntfy.sh's limit for this Wi-Fi used up
+        lights.es = null;
+        lights.retry = Math.min((lights.retry || 30) * 2, 900);
+        setTimeout(lightsListen, lights.retry * 1000 * (0.75 + Math.random() * 0.5));
+      }
     };
   } catch (e) {}
 }

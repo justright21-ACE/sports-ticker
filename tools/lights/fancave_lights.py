@@ -752,7 +752,9 @@ class Watcher:
     def remote_listen(self):
         """Runs in a thread: the phone remote's channel on ntfy.sh, a line per message."""
         code = str(self.cfg.get('remote_code') or '').lower()
+        wait = 15
         while True:
+            t0 = time.time()
             try:
                 r = urllib.request.urlopen(urllib.request.Request('https://ntfy.sh/fancave-remote-%s/json' % code, headers={'User-Agent': 'fancave-lights'}), timeout=120)
                 log('remote: listening')
@@ -773,7 +775,11 @@ class Watcher:
                     except Exception as e:
                         log('remote: bad note', type(e).__name__, e)
             except Exception as e:
-                log('remote: line dropped (%s), again in 15 s' % type(e).__name__)
+                busy = '429' in str(e)
+                wait = 15 if time.time() - t0 > 120 else min(wait * 2, 900)   # a line that keeps failing: wait longer each time (up to 15 min),
+                log('remote: %s, again in %d s' % ('ntfy.sh is limiting this Wi-Fi (too many requests)' if busy else 'line dropped (%s)' % type(e).__name__, wait))
+                time.sleep(wait)                                  # so the house never keeps ntfy.sh's limit used up
+                continue
             time.sleep(15)
 
     async def remote(self):
