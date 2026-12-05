@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: milestone light shows
+- Wembanyama: 10 blocks, a triple-double, or a round-number career mark (every 100 blocks, 1,000 points, 500 rebounds) in a game: about 10 seconds of white "swats", ten strikes and a silver chase. Two at once play as one show.
+- A Bears franchise single-season record broken during a game (passing, rushing, receiving yards, sacks): about 13 seconds of gold and Bears colors.
+- Ronaldo's 1,000th career goal: the once-ever show, about 75 seconds (gold pulses, a white SIUUU strobe, Al Nassr yellow and blue, a Portugal wave, gold rain, a long gold glow). Every other Ronaldo goal still gets the touchdown dance.
+- The lights read the career and season numbers from data/trackers.json (through the hub) and the live box score every 30 seconds while the Spurs or the Bears play. Each milestone plays once (kept in milestones-done.json); movie night and quiet hours apply. Try them: `python ~/fancave-lights/fancave_lights.py test wemby` (or `bearsrec`, `cr7k`). Off with "milestones": false.
+
 ## Dec 5 2026: Wemby Watch
 - On Spurs game days (6 hours before to 3 hours after), a WEMBY WATCH screen joins the main ticker's loop: his live line tonight (points, rebounds, blocks, assists, from the box score every minute), what he's close to (a double-double, a triple-double, 10 blocks, the next career milestone), his career milestones with tonight added, and his season averages. Along the bottom: Bedard (this season, the next career goal milestone), and a Bears record watch only when a Bear is on pace for a franchise single-season record (passing, rushing and receiving yards, sacks).
 - From a new job, tools/trackers.py (every 2 hours, data/trackers.json): ESPN for Wembanyama and the Bears, the NHL's own stats for Bedard, and Ronaldo's goal count for the lights. `?wemby=0` turns the screen off; `?wemby=1` shows it any day.
