@@ -2357,6 +2357,17 @@
 
   /* =========== THE HALFTIME SHOW (matchup screen) =========== */
   #htv * { -webkit-box-sizing: border-box; box-sizing: border-box; }
+  /* ---- Selection Day: your team is in ---- */
+  #selv { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 60; overflow: hidden; background: #070b16; color: #fff; text-align: center; -webkit-animation: selIn 15s ease forwards; animation: selIn 15s ease forwards; }
+  #selv .selbg { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+  #selv .selconf i { position: absolute; top: -5vh; width: 1vw; height: 2.6vh; border-radius: 0.3vh; -webkit-animation: c7fall 3.4s linear infinite; animation: c7fall 3.4s linear infinite; }
+  #selv .selin { position: absolute; left: 0; right: 0; top: 50%; -webkit-transform: translateY(-50%); transform: translateY(-50%); }
+  #selv .sell img { height: 24vh; -webkit-filter: drop-shadow(0 1vh 3vh rgba(0,0,0,0.6)); filter: drop-shadow(0 1vh 3vh rgba(0,0,0,0.6)); -webkit-animation: c7slam 2s cubic-bezier(.2,1.4,.4,1) both; animation: c7slam 2s cubic-bezier(.2,1.4,.4,1) both; }
+  #selv .selt { font-size: 15vh; font-weight: 900; line-height: 1; letter-spacing: 0.5vw; text-shadow: 0 1vh 3vh rgba(0,0,0,0.6); }
+  #selv .selw { font-size: 7vh; font-weight: 900; color: #f5c400; letter-spacing: 0.6vw; margin-top: 1vh; }
+  #selv .sels { font-size: 4vh; font-weight: 800; margin-top: 3vh; letter-spacing: 0.3vw; }
+  #selv .selo { font-size: 3vh; font-weight: 700; margin-top: 1.4vh; color: #e8ecf5; }
+  @-webkit-keyframes selIn { 0% { opacity: 0; } 4%, 94% { opacity: 1; } 100% { opacity: 0; } } @keyframes selIn { 0% { opacity: 0; } 4%, 94% { opacity: 1; } 100% { opacity: 0; } }
   /* ---- STAR MATCHUP ---- */
   #smv { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 44; display: none; overflow: hidden; background: #070b16; color: #fff; }
   #smv * { box-sizing: border-box; }
@@ -7576,6 +7587,37 @@ function htTick() {
   if (cb) cb.innerHTML = lf > 0 ? hkSecs(lf) : 'SOON';
   if (cd) cd.innerHTML = lf > 0 ? 'SECOND HALF IN <b>' + hkSecs(lf) + '</b>' : 'SECOND HALF <b>COMING UP</b>';
 }
+/* =================== SELECTION DAY: one of your teams is in the Playoff ===================
+   Once the committee's final ranking is out (cfpField().official), each of your college teams in the field gets its
+   moment on the main TV, once: 15 seconds full screen (IN THE PLAYOFF, the seed, the first game), and the lights
+   (through the phone remote's channel, if the lights are connected to it) play a show in the team's colors. */
+var CFP_QF = { 1: '8/9', 2: '7/10', 3: '6/11', 4: '5/12' };
+function cfpSelCheck() {
+  if (CONFIG.view === 'matchup' || !CONFIG.cfpBracket || $('selv')) return;
+  var f = cfpField();
+  if (!f || !f.official) return;
+  var favs = CONFIG.favorites.ncaaf || [], y = nflSeasonYear(), i;
+  for (i = 0; i < f.seeds.length; i++) {
+    var x = f.seeds[i], ab = String(x.e.team.abbreviation || '').toUpperCase(), key = 'fcw_cfpin_' + y + '_' + ab;
+    if (!inList(favs, ab)) continue;
+    try { if (window.localStorage.getItem(key)) continue; window.localStorage.setItem(key, '1'); } catch (e) { continue; }
+    var opp = x.seed <= 4 ? 'First-round bye · plays the ' + CFP_QF[x.seed] + ' winner in the quarterfinals' : '', o = null, k;
+    if (x.seed > 4) { for (k = 0; k < f.seeds.length; k++) if (f.seeds[k].seed === 17 - x.seed) o = f.seeds[k]; if (o) opp = 'First round: ' + (x.seed <= 8 ? 'hosts ' : 'at ') + '#' + o.seed + ' ' + (o.e.team.name || o.e.team.abbreviation); }
+    selShow(x, opp);
+    if (rm.topic) try { var q = new XMLHttpRequest(); q.open('POST', 'https://ntfy.sh/' + rm.topic, true); q.send(JSON.stringify({ cmd: 'celebrate', lg: 'ncaaf', team: ab, what: 'in the Playoff', from: rm.id })); } catch (e2) {}
+    return;                                            // one at a time (the next one a minute later)
+  }
+}
+function selShow(x, opp) {
+  var t = x.e.team, c1 = '#' + String(cfpColor(t) || 'c8102e').replace('#', ''), el = document.createElement('div'), h = '', i;
+  for (i = 0; i < 40; i++) h += '<i style="left:' + (i * 37 % 100) + '%;background:' + (i % 3 ? '#f5c400' : '#ffffff') + ';-webkit-animation-delay:' + ((i * 13 % 23) / 10) + 's;animation-delay:' + ((i * 13 % 23) / 10) + 's"></i>';
+  el.id = 'selv';
+  el.innerHTML = '<div class="selbg" style="background:radial-gradient(ellipse at 50% 40%,' + c1 + ',#070b16 80%)"></div><div class="selconf">' + h + '</div>' +
+    '<div class="selin"><div class="sell">' + (t.logo ? '<img src="' + esc(t.logo) + '" alt="">' : '') + '</div><div class="selt">' + esc(String(t.name || t.abbreviation).toUpperCase()) + '</div>' +
+    '<div class="selw">IS IN THE PLAYOFF</div><div class="sels">#' + x.seed + ' SEED · ' + esc(x.e.rec || '') + '</div><div class="selo">' + esc(opp) + '</div></div>';
+  document.body.appendChild(el);
+  setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 15000);
+}
 /* =================== STAR MATCHUP (matchup screen, before the game) ===================
    data/stars.json (tools/stars/stars.py, a daily GitHub job): each NFL game's two biggest stars (league rank in
    counting stats + how established they are), head to head, with standing photos (freely licensed, cut out,
@@ -11593,7 +11635,7 @@ function loadRankings(cb) {
         for (var b2 = 0; b2 < list.length; b2++) if (list[b2].team.tid) byId[list[b2].team.tid] = list[b2].rank;
         for (var v2 = 0; v2 < oth.length; v2++) if (oth[v2].team && oth[v2].team.id) votesById[String(oth[v2].team.id)] = +oth[v2].points || 1;
         rankCache[lg] = { at: now, ap: list, byId: byId, hasCoaches: !!cr.length, votes: votes, votesById: votesById,
-                          cfp: !!cfp, mainLabel: cfp ? 'CFP' : 'AP', secLabel: secLabel, firstWeek: !anyPrev,
+                          cfp: !!cfp, cfpFinal: !!cfp && cfpIsFinal(main), mainLabel: cfp ? 'CFP' : 'AP', secLabel: secLabel, firstWeek: !anyPrev,
                           votesLabel: cfp ? 'ALSO RECEIVING AP VOTES' : 'ALSO RECEIVING VOTES',
                           title: cfp ? 'College Football Playoff Rankings' :
                                  (main.shortName || main.name || 'AP Top 25').replace(/^AP Poll$/i, 'AP Top 25'),
@@ -12727,6 +12769,42 @@ function loadCfpConf(cb) {                             // which conference each 
     cb();
   });
 }
+/* the committee's last ranking (Selection Day): ESPN marks it the last one / "Final", or it's out after the title games */
+function cfpIsFinal(r) {
+  var oc = r.occurrence || {}, txt = [oc.displayValue, r.headline, r.shortHeadline, r.name].join(' ');
+  if (oc.last === true || /\bfinal\b/i.test(txt)) return true;
+  var d = parseDate(r.date || r.lastUpdated || '');
+  return !isNaN(d.getTime()) && d.getMonth() === 11 && d.getDate() >= 6 && +oc.number >= 15;
+}
+/* the conference title games' winners (championship weekend), so the automatic bids go to the real champions,
+   not just the highest-ranked team in each league. ESPN's FBS scoreboard for Dec 1-8, each day until it's all final. */
+var confChamps = { at: 0, by: {}, days: {} };
+function loadConfChamps(cb) {
+  var rk = rankingsFor('ncaaf'), now = new Date(), y = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear(), todo = [], i;
+  if (DEMO || !CONFIG.cfpBracket || !rk || !rk.cfp || !cfpConf.byId || now.getTime() - confChamps.at < 5 * 60000) return cb();
+  confChamps.at = now.getTime();
+  for (i = 1; i <= 8; i++) { var d = new Date(y, 11, i); if (d.getTime() <= now.getTime() + 86400000 && !confChamps.days[i]) todo.push(i); }
+  if (!todo.length) return cb();
+  runEach(todo.length, function (ix, done) {
+    var day = todo[ix];
+    getJSON(ESPN_API + 'football/college-football/scoreboard?groups=80&limit=300&dates=' + y + '12' + pad(day), function (err, data) {
+      var evs = (!err && data && data.events) || [], open = 0;
+      for (var j = 0; j < evs.length; j++) {
+        var c = (evs[j].competitions || [])[0] || {}, nt = '', k;
+        for (k = 0; k < (c.notes || []).length; k++) nt += ' ' + (c.notes[k].headline || '');
+        if (!/championship/i.test(nt) || /playoff|\bcfp\b|national/i.test(nt)) continue;
+        var cs = c.competitors || [], cf = '';
+        for (k = 0; k < cs.length; k++) if (cs[k].team && cfpConf.byId[String(cs[k].team.id)]) cf = cfpConf.byId[String(cs[k].team.id)];
+        if (!cf) continue;
+        var st8 = (c.status && c.status.type && c.status.type.state) || (evs[j].status && evs[j].status.type && evs[j].status.type.state) || '';
+        if (st8 !== 'post') { open++; continue; }
+        for (k = 0; k < cs.length; k++) if (cs[k].winner && cs[k].team) confChamps.by[cf] = { tid: String(cs[k].team.id), rec: '' };
+      }
+      if (!err && !open) confChamps.days[day] = 1;          // that day's done: don't ask again
+      done();
+    });
+  }, cb);
+}
 function cfpField() {
   var rk = rankingsFor('ncaaf');
   if (!CONFIG.cfpBracket || !rk || !rk.cfp || rk.ap.length < 12 || seasonOver('ncaaf')) return null;
@@ -12734,6 +12812,13 @@ function cfpField() {
   var known = 0;
   for (i = 0; i < list.length; i++) if (conf[String(list[i].team.tid)]) known++;
   if (known < 8) return null;                           // no conference list yet: can't tell who the champions are
+  for (var cfk in confChamps.by) {                       // the title games already played: their winners are the champions
+    if (!inList(P4_CONFS, cfk)) continue;
+    var ct = confChamps.by[cfk].tid, ce = null;
+    for (i = 0; i < list.length; i++) if (String(list[i].team.tid) === ct) ce = list[i];
+    if (!ce) { ce = { rank: 99, nr: true, team: (cfpConf.info && cfpConf.info[ct]) || { tid: ct, name: '', abbreviation: '' }, rec: '' }; list.push(ce); }   // an unranked champion: in, seeded last
+    champ[cfk] = ce; ce.real = 1; auto[ct] = cfk;
+  }
   for (i = 0; i < list.length; i++) {
     var e = list[i], cf = conf[String(e.team.tid)] || '';
     if (inList(P4_CONFS, cf) && !champ[cf]) { champ[cf] = e; auto[e.team.tid] = cf; }
@@ -12755,7 +12840,9 @@ function cfpField() {
   field.sort(function (a, b) { return a.rank - b.rank; });   // straight seeding by ranking
   var seeds = [];
   for (i = 0; i < field.length && i < 12; i++) seeds.push({ seed: i + 1, e: field[i], auto: auto[field[i].team.tid] || '' });
-  return seeds.length === 12 ? { seeds: seeds, bumped: bumped, g5: g5 } : null;
+  var decided = 0;
+  for (var c4 = 0; c4 < P4_CONFS.length; c4++) if (champ[P4_CONFS[c4]] && champ[P4_CONFS[c4]].real) decided++;
+  return seeds.length === 12 ? { seeds: seeds, bumped: bumped, g5: g5, champsDone: decided === P4_CONFS.length, official: !!rk.cfpFinal } : null;
 }
 function cfpColor(t) {                                    // the team's color, from the rankings feed or today's games; light ones darkened
   if (!t.color) {
@@ -12799,7 +12886,7 @@ function cfpBracketHTML() {
   html += box('fn', 0, fm - BH / 2, row(null, 'W SEMI 1'), row(null, 'W SEMI 2'));
   var out = [];
   for (var b = 0; b < f.bumped.length; b++) out.push('#' + f.bumped[b].rank + ' ' + (f.bumped[b].team.name || f.bumped[b].team.abbreviation));
-  html += '<div class="bnote" style="top:' + (fm + BH / 2 + 2).toFixed(2) + 'vh"><b>★</b> projected conference champion (automatic bid)' + (f.g5 && f.g5.nr ? '<br><span>' + esc(f.g5.team.name || f.g5.team.abbreviation) + ': no Group of Six team is ranked, so the bid goes to the one with the best playoff chance (ESPN FPI)</span>' : '') +
+  html += '<div class="bnote" style="top:' + (fm + BH / 2 + 2).toFixed(2) + 'vh"><b>★</b> ' + (f.champsDone ? 'conference champion' : 'conference champion (projected until its title game is played)') + ' (automatic bid)' + (f.g5 && f.g5.nr ? '<br><span>' + esc(f.g5.team.name || f.g5.team.abbreviation) + ': no Group of Six team is ranked, so the bid goes to the one with the best playoff chance (ESPN FPI)</span>' : '') +
           (out.length ? '<br><span>Bumped by automatic bids: ' + esc(out.join(', ')) + '</span>' : '') + '<br><span>Top 4 seeds get a bye</span></div>';
   return html + '</div>';
 }
@@ -13565,7 +13652,7 @@ function renderPage() {
   if (pg.cfpb) {
     var rkb = rankingsFor('ncaaf');
     renderTabs(pg.lg);
-    $('heading').innerHTML = '<img class="cfplogo" src="img/cfp-logo.png" onerror="this.style.display=\'none\'" alt=""><span class="lg">CFP BRACKET</span><span class="sub">If the season ended today' + (rkb && rkb.week ? ' · ' + esc(rkb.week) + ' rankings' : '') + '</span>';
+    $('heading').innerHTML = '<img class="cfplogo" src="img/cfp-logo.png" onerror="this.style.display=\'none\'" alt=""><span class="lg">CFP BRACKET</span><span class="sub">' + (cfpField() && cfpField().official ? 'The field · Selection Day' : 'If the season ended today' + (rkb && rkb.week ? ' · ' + esc(rkb.week) + ' rankings' : '')) + '</span>';
     try { $('cards').innerHTML = cfpBracketHTML(); } catch (err) { $('cards').innerHTML = ''; }
     return;
   }
@@ -14251,7 +14338,7 @@ function refreshAll() {
     // the close-game lists, the missing odds), injuries need the game details
     runAll([loadTeams, loadNews, loadBreaking, loadNflPower, loadCfpOdds, loadPerf, loadH2h, loadGolf, loadEplTable, loadFighters, loadMajorCfb, loadMajorCbb,
             loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadRecruits, loadSmall, loadWweCards, loadRecords, loadWrap], function () {
-    runAll([loadChampBackfill, loadCrawlFull, rmExtraFresh, loadPtDetails, loadStandings, loadCfpConf], function () {
+    runAll([loadChampBackfill, loadCrawlFull, rmExtraFresh, loadPtDetails, loadStandings, loadCfpConf, loadConfChamps], function () {
     loadInjuries(function () {
       panelPhotoCheck();            // upset / close-game score / Bears TD / your team won; new highlight photo
       for (var swId in spotWait) lateSpot(swId);
@@ -14960,6 +15047,7 @@ lightsListen();
 setInterval(function () { try { rmTick(); } catch (e) {} }, 2000);
 if (CONFIG.view === 'matchup' && !CONFIG.statsView) setInterval(function () { try { htTick(); } catch (e) {} try { smTick(); } catch (e2) {} }, 1000);
 if (CONFIG.view === 'matchup' && !CONFIG.statsView) { loadStars(); setInterval(function () { loadStars(); }, 10 * 60000); }
+if (CONFIG.view !== 'matchup') setInterval(function () { try { cfpSelCheck(); } catch (e) {} }, 60000);
 setInterval(antiBurn, 10 * 60000);
 setInterval(staleCheck, 15000);
 if (CONFIG.tdTest) setTimeout(function () {                      // ?tdtest=CHI (or ncaaf:USC): show the touchdown run once
