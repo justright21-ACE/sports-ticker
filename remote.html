@@ -106,7 +106,7 @@
 
 <script>
 var BASE = location.href.replace(/[^\/]*$/, '');
-var BUILD = '2026-12-05b';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-05c';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -146,8 +146,8 @@ function listen() {
     try { var d = JSON.parse(e.data), m = JSON.parse(d.message); if (m.cmd !== 'here') return; m.at = Date.now(); screens[m.from] = m; drawScreens(); } catch (x) {}
   };
 }
-var pinged = 0;
-function ping() { screens = {}; pinged = Date.now(); drawScreens('Asking the screens…'); fetch('https://ntfy.sh/' + topic, { method: 'POST', body: JSON.stringify({ cmd: 'ping' }) }).catch(function () {}); setTimeout(function () { drawScreens(); if (!Object.keys(screens).length) drawScreens('No screens answered. Check that each TV\'s link has &remote=' + code + ' (tap the gear).'); }, 6000); }
+var pinged = 0, pingErr = 0;
+function ping() { screens = {}; pinged = Date.now(); drawScreens('Asking the screens…'); fetch('https://ntfy.sh/' + topic, { method: 'POST', body: JSON.stringify({ cmd: 'ping' }) }).then(function (r) { if (!r.ok) { pingErr = r.status; drawScreens(r.status === 429 ? 'The message service is limiting this Wi-Fi right now (too many messages). Tap Refresh in a minute.' : 'The ask didn\u2019t go through (' + r.status + '). Tap Refresh.'); } else pingErr = 0; }, function () { pingErr = -1; drawScreens('Couldn\u2019t reach the message service. Check the phone\u2019s internet, then tap Refresh.'); }); setTimeout(function () { drawScreens(); if (!Object.keys(screens).length && !pingErr) drawScreens('No screens answered. Check that each TV\'s link has &remote=' + code + ' (tap the gear).'); }, 6000); }
 function drawScreens(msg) {
   var L = Object.keys(screens).map(function (k) { return screens[k]; }), order = { main: 0, matchup: 1, stats: 2, lights: 3 };
   L.sort(function (a, b) { return (order[a.screen] - order[b.screen]) || String(a.name).localeCompare(b.name); });
