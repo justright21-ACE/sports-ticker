@@ -289,6 +289,11 @@
     background-image: -webkit-linear-gradient(left, rgba(255,255,255,0.10), rgba(0,0,0,0.30)); background-image: linear-gradient(to right, rgba(255,255,255,0.10), rgba(0,0,0,0.30)); }
   .cfpb .br2 + .br2 { margin-top: 0.5vh; }
   .cfpb .br2.fav { box-shadow: inset 0 0 0 0.35vh #f5b800; }
+  .cfpb .br2.lost { opacity: 0.42; } .cfpb .br2.won .tn { color: #fff; } .cfpb .br2 .rc.scr { font-size: 3vh; font-weight: 900; color: #fff; }
+  .cfpb .bxi { position: absolute; right: 0; bottom: -2.6vh; font-size: 1.6vh; font-weight: 800; letter-spacing: 0.08vw; color: #9aa6c4; white-space: nowrap; }
+  .cfpb .bxi.on { color: #fff; } .cfpb .bxi .lv { background: #e0241b; color: #fff; padding: 0 0.4vw; border-radius: 0.3vh; }
+  .cfpb .cfpch { position: absolute; left: 84%; width: 16%; text-align: center; font-size: 1.8vh; font-weight: 800; letter-spacing: 0.3vw; color: #f5b800; }
+  .cfpb .cfpch b { display: block; font-size: 3.6vh; color: #fff; letter-spacing: 0.1vw; }
   .cfpb .tbd { background: #141c30; background-image: none; border: 0.2vh dashed #2f3b58; -webkit-box-sizing: border-box; box-sizing: border-box; }
   .cfpb .bx.fn .tbd { border-color: #f5b800; }
   .cfpb .sd { display: inline-block; width: 3.6vh; text-align: center; font-size: 2.4vh; font-weight: 800; color: #0b1220; background: #ffffff; margin-right: 0.6vw; height: 100%; vertical-align: top; }
@@ -12992,42 +12997,93 @@ function cfpColor(t) {                                    // the team's color, f
   }
   return t.color ? panelColor(t, 'ncaaf') : '33405c';
 }
+/* the Playoff's games once the field is set: ESPN's postseason scoreboard (the games marked CFP / College Football
+   Playoff), so the bracket shows each game's day, time and channel, the score while it's on, and the winners moving on */
+var cfpGames = { at: 0, list: [] };
+function loadCfpGames(cb) {
+  var rk = rankingsFor('ncaaf'), now = new Date().getTime(), m = new Date().getMonth(), live = false, i;
+  for (i = 0; i < cfpGames.list.length; i++) if (cfpGames.list[i].state === 'in' || (cfpGames.list[i].state === 'pre' && cfpGames.list[i].t - now < 20 * 60000)) live = true;
+  if (DEMO || !CONFIG.cfpBracket || !rk || !rk.cfpFinal || !(m === 11 || m === 0) || now - cfpGames.at < (live ? 45000 : 20 * 60000)) return cb();
+  cfpGames.at = now;
+  getJSON(ESPN_API + 'football/college-football/scoreboard?seasontype=3&week=1&groups=80&limit=300', function (err, data) {
+    var evs = (!err && data && data.events) || [], out = [];
+    for (var j = 0; j < evs.length; j++) {
+      var c = (evs[j].competitions || [])[0] || {}, nt = '', k;
+      for (k = 0; k < (c.notes || []).length; k++) nt += ' ' + (c.notes[k].headline || '');
+      if (!/college football playoff|\bcfp\b|national championship/i.test(nt + ' ' + (evs[j].name || ''))) continue;
+      var st = (c.status || evs[j].status || {}), cs = c.competitors || [], g = { tids: [], sc: {}, win: '', t: parseDate(evs[j].date).getTime(), state: (st.type && st.type.state) || 'pre',
+                detail: (st.type && st.type.shortDetail) || '', tv: tvPick(c, 'ncaaf', null), note: nt.replace(/^\s+/, ''), city: ((c.venue || {}).address || {}).city || '' };
+      for (k = 0; k < cs.length; k++) {
+        var tid = String((cs[k].team || {}).id || '');
+        g.tids.push(tid); g.sc[tid] = cs[k].score;
+        if (cs[k].winner) g.win = tid;
+      }
+      out.push(g);
+    }
+    if (!err) cfpGames.list = out;
+    cb();
+  });
+}
+function cfpGameOf(a, b) {                              // the game between these two seeds' teams (b may be unknown yet)
+  if (!a) return null;
+  for (var i = 0; i < cfpGames.list.length; i++) {
+    var g = cfpGames.list[i], ta = String(a.e.team.tid);
+    if (g.tids.indexOf(ta) >= 0 && (!b || g.tids.indexOf(String(b.e.team.tid)) >= 0)) return g;
+  }
+  return null;
+}
 function cfpBracketHTML() {
   var f = cfpField();
   if (!f) return '';
   var S = f.seeds, TOP = 3.8, GAP = 15.6, BH = 10.8, RH = 5.4;
-  function row(x, dim) {
+  function row(x, dim, g) {
     if (!x) return '<div class="br2 tbd"><span class="sd"></span><span class="tn">' + esc(dim || 'TBD') + '</span></div>';
-    var e = x.e, star = x.auto && x.auto !== 'ND' ? '<b class="st">★</b>' : '';
-    return '<div class="br2' + (isFav({ teams: { away: e.team, home: e.team } }, 'ncaaf') ? ' fav' : '') + '" style="background-color:#' + cfpColor(e.team) + '"><span class="sd">' + x.seed + '</span>' + logoHTML(e.team, 'ncaaf') +
-      '<span class="tn">' + star + esc(e.team.name || e.team.abbreviation) + (e.nr ? ' <i>NR</i>' : (e.rank !== x.seed ? ' <i>#' + e.rank + '</i>' : '')) + '</span><span class="rc">' + esc(e.rec || '') + '</span></div>';
+    var e = x.e, star = x.auto && x.auto !== 'ND' ? '<b class="st">★</b>' : '', tid = String(e.team.tid), on = g && g.state !== 'pre';
+    var cl = (isFav({ teams: { away: e.team, home: e.team } }, 'ncaaf') ? ' fav' : '') + (g && g.win ? (g.win === tid ? ' won' : ' lost') : '');
+    return '<div class="br2' + cl + '" style="background-color:#' + cfpColor(e.team) + '"><span class="sd">' + x.seed + '</span>' + logoHTML(e.team, 'ncaaf') +
+      '<span class="tn">' + star + esc(e.team.name || e.team.abbreviation) + (e.nr ? ' <i>NR</i>' : (e.rank !== x.seed ? ' <i>#' + e.rank + '</i>' : '')) + '</span><span class="rc' + (on ? ' scr' : '') + '">' + esc(on ? (g.sc[tid] || '0') : (e.rec || '')) + '</span></div>';
   }
-  function box(cls, x, y, top, bottom) { return '<div class="bx ' + cls + '" style="top:' + y.toFixed(2) + 'vh">' + top + bottom + '</div>'; }
+  function box(cls, x, y, top, bottom, g) {
+    var info = '';
+    if (g) {
+      var d = new Date(g.t);
+      info = g.state === 'in' ? '<span class="lv">LIVE</span> ' + esc(g.detail) : (g.state === 'post' ? 'FINAL' : DAYS[d.getDay()] + ' ' + MONTHS[d.getMonth()] + ' ' + d.getDate() + ' · ' + timeStr(d) + (g.tv ? ' · ' + g.tv : ''));
+      info = '<div class="bxi' + (g.state === 'in' ? ' on' : '') + '">' + info + '</div>';
+    }
+    return '<div class="bx ' + cls + '" style="top:' + y.toFixed(2) + 'vh">' + info + top + bottom + '</div>';
+  }
+  function won(a, b) { var g = cfpGameOf(a, b); if (!g || !g.win) return null; return String(a.e.team.tid) === g.win ? a : (b && String(b.e.team.tid) === g.win ? b : null); }
   function line(cls, st) { return '<div class="ln ' + cls + '" style="' + st + '"></div>'; }
   // quarterfinal pods top to bottom so the lines meet: 1 v 8/9, 4 v 5/12, 2 v 7/10, 3 v 6/11
   var pods = [[1, 8, 9], [4, 5, 12], [2, 7, 10], [3, 6, 11]], html = '<div class="cfpb"><div class="cfptro"><img src="img/cfp-trophy.png" onerror="this.style.display=\'none\'" alt=""></div><div class="cl"><span style="left:0">FIRST ROUND</span><span style="left:30%">QUARTERFINALS</span>' +
     '<span style="left:60.5%">SEMIFINALS</span><span style="left:84%">TITLE GAME</span></div>';
+  var qfw = [];
   for (var k = 0; k < 4; k++) {
     var c = TOP + 6 + k * GAP, top = S[pods[k][0] - 1], hi = S[pods[k][1] - 1], lo = S[pods[k][2] - 1];
-    var frC = c + RH / 2;                               // the first-round game lines up with the quarterfinal's open slot
-    html += box('fr', 0, frC - BH / 2, row(hi), row(lo));
+    var frC = c + RH / 2, gfr = cfpGameOf(hi, lo), w1 = won(hi, lo), gqf = cfpGameOf(top, w1);   // the first-round game lines up with the quarterfinal's open slot
+    html += box('fr', 0, frC - BH / 2, row(hi, '', gfr), row(lo, '', gfr), gfr);
     html += line('h', 'left:26%;width:4%;top:' + frC.toFixed(2) + 'vh');
-    html += box('qf', 0, c - BH / 2, row(top), row(null, 'W ' + pods[k][1] + '/' + pods[k][2]));
+    html += box('qf', 0, c - BH / 2, row(top, '', gqf), row(w1, 'W ' + pods[k][1] + '/' + pods[k][2], gqf), gqf);
+    qfw.push(w1 ? won(top, w1) : null);
   }
+  var sfw = [];
   for (var sf = 0; sf < 2; sf++) {
     var c1 = TOP + 6 + (sf * 2) * GAP, c2 = c1 + GAP, cm = (c1 + c2) / 2;
     html += line('h', 'left:56%;width:2.2%;top:' + c1.toFixed(2) + 'vh') + line('h', 'left:56%;width:2.2%;top:' + c2.toFixed(2) + 'vh') +
             line('v', 'left:58.2%;top:' + c1.toFixed(2) + 'vh;height:' + GAP.toFixed(2) + 'vh') + line('h', 'left:58.2%;width:2.3%;top:' + cm.toFixed(2) + 'vh');
-    var lab = sf ? ['2/7/10', '3/6/11'] : ['1/8/9', '4/5/12'];
-    html += box('sf', 0, cm - BH / 2, row(null, 'W ' + lab[0]), row(null, 'W ' + lab[1]));
+    var lab = sf ? ['2/7/10', '3/6/11'] : ['1/8/9', '4/5/12'], qa = qfw[sf * 2], qb = qfw[sf * 2 + 1], gsf = qa ? cfpGameOf(qa, qb) : (qb ? cfpGameOf(qb, null) : null);
+    html += box('sf', 0, cm - BH / 2, row(qa, 'W ' + lab[0], gsf), row(qb, 'W ' + lab[1], gsf), gsf);
+    sfw.push(qa && qb ? won(qa, qb) : null);
   }
   var s1 = TOP + 6 + GAP / 2, s2 = s1 + 2 * GAP, fm = (s1 + s2) / 2;
   html += line('h', 'left:80.5%;width:1.6%;top:' + s1.toFixed(2) + 'vh') + line('h', 'left:80.5%;width:1.6%;top:' + s2.toFixed(2) + 'vh') +
           line('v', 'left:82.1%;top:' + s1.toFixed(2) + 'vh;height:' + (s2 - s1).toFixed(2) + 'vh') + line('h', 'left:82.1%;width:1.9%;top:' + fm.toFixed(2) + 'vh');
-  html += box('fn', 0, fm - BH / 2, row(null, 'W SEMI 1'), row(null, 'W SEMI 2'));
+  var gfn = sfw[0] ? cfpGameOf(sfw[0], sfw[1]) : (sfw[1] ? cfpGameOf(sfw[1], null) : null), champ = sfw[0] && sfw[1] ? won(sfw[0], sfw[1]) : null;
+  html += box('fn', 0, fm - BH / 2, row(sfw[0], 'W SEMI 1', gfn), row(sfw[1], 'W SEMI 2', gfn), gfn);
+  if (champ) html += '<div class="cfpch" style="top:' + (fm - BH / 2 - 9).toFixed(2) + 'vh">NATIONAL CHAMPION<b>' + esc(String(champ.e.team.name || champ.e.team.abbreviation).toUpperCase()) + '</b></div>';
   var out = [];
   for (var b = 0; b < f.bumped.length; b++) out.push('#' + f.bumped[b].rank + ' ' + (f.bumped[b].team.name || f.bumped[b].team.abbreviation));
-  html += '<div class="bnote" style="top:' + (fm + BH / 2 + 2).toFixed(2) + 'vh"><b>★</b> ' + (f.champsDone ? 'conference champion' : 'conference champion (projected until its title game is played)') + ' (automatic bid)' + (f.g5 && f.g5.nr ? '<br><span>' + esc(f.g5.team.name || f.g5.team.abbreviation) + ': no Group of Six team is ranked, so the bid goes to the one with the best playoff chance (ESPN FPI)</span>' : '') +
+  html += '<div class="bnote" style="top:' + (fm + BH / 2 + 2).toFixed(2) + 'vh"><b>★</b> ' + 'automatic bid: ' + (f.champsDone ? 'conference champion' : 'conference champion (projected until its title game is played)') + (f.g5 && f.g5.nr ? '<br><span>' + esc(f.g5.team.name || f.g5.team.abbreviation) + ': no Group of Six team is ranked, so the bid goes to the one with the best playoff chance (ESPN FPI)</span>' : '') +
           (out.length ? '<br><span>Bumped by automatic bids: ' + esc(out.join(', ')) + '</span>' : '') + '<br><span>Top 4 seeds get a bye</span></div>';
   return html + '</div>';
 }
@@ -14486,7 +14542,7 @@ function refreshAll() {
     // the close-game lists, the missing odds), injuries need the game details
     runAll([loadTeams, loadNews, loadBreaking, loadNflPower, loadCfpOdds, loadPerf, loadH2h, loadGolf, loadEplTable, loadFighters, loadMajorCfb, loadMajorCbb,
             loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadRecruits, loadSmall, loadWweCards, loadRecords, loadWrap], function () {
-    runAll([loadChampBackfill, loadCrawlFull, rmExtraFresh, loadPtDetails, loadStandings, loadCfpConf, loadConfChamps, loadBowls, loadHeisman], function () {
+    runAll([loadChampBackfill, loadCrawlFull, rmExtraFresh, loadPtDetails, loadStandings, loadCfpConf, loadConfChamps, loadBowls, loadHeisman, loadCfpGames], function () {
     loadInjuries(function () {
       panelPhotoCheck();            // upset / close-game score / Bears TD / your team won; new highlight photo
       for (var swId in spotWait) lateSpot(swId);
