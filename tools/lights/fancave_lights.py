@@ -9,7 +9,7 @@ so a score shows up in a few seconds. Your Kasa login stays in
   python3 fancave_lights.py setup          ask for the Kasa login, find the bulbs, save
   python3 fancave_lights.py test [what]    one show. what: a team (bears, usc, wisconsin, eagles, bulls,
                                            spurs, whitesox, blackhawks) or a show (td, win, gw, turnover,
-                                           kick, record), or both: test usc win
+                                           kick, record, dance), or both: test bears dance
   python3 fancave_lights.py find <ip>      list the Kasa devices on that network
   python3 fancave_lights.py run            watch the games (what the background service runs)
 
@@ -90,6 +90,7 @@ DEFAULTS = {
     'game_glow': True,                    # while your team plays: a low glow in its colors (brighter ahead, dim behind), a slow pulse in the
                                           # red zone, amber when the other team is in yours, a tense pulse in a close finish (the remote turns it on / off)
     'glow_brightness': 60,
+    'dance': True,                        # your teams' touchdowns (and Ronaldo's goals): the bulbs dance, each its own part (False: flash together)
     'hub': True,                          # the tablet is the room's hub: serves the ticker to the TVs and carries the remote's messages
     'hub_port': 8080,                     # (TVs: http://<this tablet's address>:8080/index.html)                # the brightest the glow gets (the shows still use 'brightness')
 }
@@ -278,18 +279,28 @@ class Bulbs:
         from kasa import Module
         saved = await self.snapshot()
         log('show', label, '(%d changes)' % len(steps))
-        for c, step in steps:
+        order = list(self.cfg['bulbs'])
+        top = int(self.cfg['brightness'])
+        for st in steps:
+            # a step: (color, seconds) for every bulb alike, or a dance step: ([a color per bulb...], seconds, brightness %, fade ms)
+            c, step = st[0], st[1]
+            bri = st[2] if len(st) > 2 and st[2] else 100
+            ms = st[3] if len(st) > 3 else 0
             t0 = time.time()
 
-            async def paint(d, c=c):
+            async def paint(d, c=c, bri=bri, ms=ms):
                 if Module.Light not in d.modules:
                     return
                 L = d.modules[Module.Light]
-                if c:
-                    hh, s = hsv_of(c)
+                cc = c
+                if isinstance(c, (list, tuple)):                    # each bulb its own color, by its place in the list
+                    i = order.index(d.host) if d.host in order else 0
+                    cc = c[i % len(c)]
+                if cc:
+                    hh, s = hsv_of(cc)
                     if not d.is_on:
                         await d.turn_on()
-                    await L.set_hsv(hh, s, int(self.cfg['brightness']), transition=0)
+                    await L.set_hsv(hh, s, max(1, int(top * bri / 100)), transition=int(ms))
                 else:
                     await self._restore(d, saved.get(d.host))
 
@@ -660,7 +671,29 @@ SHOWS = {                             # name: what it looks like
     'turnover': 'interception / fumble recovery / pick-six: 6 fast changes',
     'kick': 'kickoff / tip-off / first pitch: a slow pulse, one team then the other',
     'record': 'a record broken: gold and white, 8 changes',
+    'dance': "your team's touchdown: the bulbs dance (a white pop, a chase, colors trading, big fades, a bounce), about 14 seconds",
 }
+
+
+def dance(c1, c2):
+    """Your team's touchdown: the bulbs dance instead of flashing together, each its own part (about 14 seconds).
+    Steps: ([a color per bulb], seconds, brightness %, fade ms); the list repeats across however many bulbs there are."""
+    W = 'ffffff'
+    d = []
+    d += [([W], 0.3, 100, 0), ([c1], 0.3, 100, 0), ([W], 0.3, 100, 0), ([c1], 0.5, 100, 0)]               # the hit: a white pop
+    for r in range(2):                                                                                  # the chase: one color runs bulb to bulb
+        for k in range(3):
+            d.append(([c1 if j == k else c2 for j in range(3)], 0.35, 100, 150))
+    for r in range(3):                                                                                  # the swap: neighbors trade colors
+        d.append(([c1, c2], 0.45, 100, 0))
+        d.append(([c2, c1], 0.45, 100, 0))
+    d += [([c1], 0.8, 100, 600), ([c1], 0.8, 15, 600), ([c2], 0.8, 100, 600), ([c2], 0.8, 15, 600)]     # the breath: big fades
+    for r in range(2):                                                                                  # the bounce: back and forth, faster
+        for k in (0, 1, 2, 1):
+            d.append(([c1 if j == k else c2 for j in range(3)], 0.3, 100, 100))
+    d += [([W], 0.25, 100, 0), ([c1], 0.25, 100, 0), ([W], 0.25, 100, 0), ([c2], 0.25, 100, 0)]        # the finish
+    d += [([c1, c2], 1.0, 100, 300), ([c1], 1.2, 100, 500)]
+    return d
 
 
 def pattern(kind, cols, cfg, cols2=None):
@@ -681,6 +714,8 @@ def pattern(kind, cols, cfg, cols2=None):
         return [(c1, 2.0), ('', 1.0), (o[0], 2.0), ('', 1.0), (c1, 2.0), (o[0], 2.0)]
     if kind == 'record':
         return [(('ffb400', 'ffffff')[i % 2], 0.8) for i in range(8)]
+    if kind == 'dance':
+        return dance(c1 or 'ffffff', c2 or 'ffffff')
     return alt(int(cfg['quick_flashes']), st)
 
 
@@ -922,6 +957,8 @@ class Watcher:
         if gap and now - self.last.get(key, 0) < gap and kind not in ('gw', 'win'):   # the same team again within a minute: one show
             return
         self.last[key] = now
+        if kind == 'td' and prio == 0 and self.cfg.get('dance', True):
+            kind = 'dance'                                            # your team's touchdown (or Ronaldo's goal): the bulbs dance
         label = '%s %s %s' % (lg.upper(), team.get('abbreviation', ''), what)
         gid = key.split(':')[0]
         aw, hm = self.games.get(gid, ('', ''))
