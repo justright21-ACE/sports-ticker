@@ -2383,6 +2383,14 @@
   .heis .hsn { font-size: 2.6vh; color: #9aa6c4; font-weight: 700; margin-top: 1.4vh; }
   .heis .hsf { margin-top: 5vh; } .heis .hsf span { display: block; font-size: 2.4vh; letter-spacing: 0.5vw; color: #9aa6c4; font-weight: 800; margin-bottom: 1.4vh; }
   .heis .hsf b { display: inline-block; font-size: 4.6vh; font-weight: 900; margin: 0 1.6vw; }
+  /* ---- matchup screen: what's at stake ---- */
+  .mustk { position: absolute; top: 1vh; left: 50%; -webkit-transform: translateX(-50%); transform: translateX(-50%); z-index: 5; white-space: nowrap; display: -webkit-box; display: -webkit-flex; display: flex; align-items: center;
+           background: rgba(11,16,32,0.86); border: 0.25vh solid #2b3555; border-radius: 3vh; padding: 0.5vh 1.4vw; font-size: 2vh; }
+  .mustk .msk { font-weight: 900; letter-spacing: 0.25vw; color: #f5c400; margin-right: 0.6vw; font-size: 1.7vh; }
+  .mustk .msp { margin-left: 1.2vw; } .mustk .msp i { font-style: normal; font-size: 1.5vh; font-weight: 800; color: #9aa6c4; letter-spacing: 0.12vw; margin-right: 0.5vw; }
+  .mustk .msp b { font-weight: 900; } .mustk .msp.in b { color: #4fd47f; } .mustk .msp.out b { color: #ff6b6b; } .mustk .msp.pi b { color: #6fb6ff; } .mustk .msp.po b { color: #fff; }
+  .mustk .msp small { font-size: 1.2vh; color: #6f7a94; margin-left: 0.4vw; font-weight: 700; }
+  .mustk.sq { font-size: 1.45vw; padding: 0.5vh 1vw; } .mustk.sq .msk { font-size: 1.25vw; } .mustk.sq .msp i { font-size: 1.1vw; } .mustk.sq .msp small { display: none; } .mustk.sq .msp { margin-left: 1vw; }
   /* ---- ON THE CALENDAR ---- */
   .calg { display: flex; flex-wrap: wrap; justify-content: space-between; align-content: flex-start; padding-top: 1vh; }
   .calc { position: relative; width: 31.6%; height: 29vh; margin-bottom: 2.4vh; background: #121a30; border: 0.3vh solid #232d4b; border-radius: 1.2vh; padding: 2vh 1.4vw; overflow: hidden; -webkit-box-sizing: border-box; box-sizing: border-box; }
@@ -2807,6 +2815,7 @@ var CONFIG = {
   lightsChannel: 'fancave-wire-lights-q7m2x9',   // the ntfy.sh channel the lights program posts to (same name in tools/lights)
   illinoisRanked: true,  // an Illinois school in the college football / basketball Top 25 counts as one of your teams while it's ranked (?illinois=0 off)
   bowlCard: true,        // December / January: your college teams' bowl or Playoff game, a card from when it's set to kickoff (?bowl=0 off)
+  stakes: true,          // matchup screen, your team's game: WHAT'S AT STAKE (the seed as it stands, with a win, with a loss; ESPN's playoff chances) (?stakes=0 off)
   calendar: true,        // ON THE CALENDAR: the season's big dates coming up (the Playoff, Christmas games, the Winter Classic, the Super Bowl...) with a countdown, once a loop (?calendar=0 off)
   heisman: true,         // Heisman week: the ceremony and the finalists; then the winner for a day (?heisman=0 off)
   starShow: true,        // matchup screen, before a marquee NFL game or a fight's main event: STAR MATCHUP, the two stars head to head (?stars=0 off, ?stars=all every NFL game, ?stars=test now)
@@ -3055,6 +3064,7 @@ function readParams() {
     if (k === 'illinois') CONFIG.illinoisRanked = v !== '0';
     if (k === 'heisman') CONFIG.heisman = v !== '0';
     if (k === 'calendar') CONFIG.calendar = v !== '0';
+    if (k === 'stakes') CONFIG.stakes = v !== '0';
     if (k === 'c7celebrate') CONFIG.c7Celebrate = v !== '0';
     if (k === 'c7siu') CONFIG.c7Siu = v !== '0';
     if (k === 'htshow') CONFIG.halftimeShow = v === '0' ? false : (v === 'test' ? 'test' : true);
@@ -6485,10 +6495,59 @@ function bbMainDecorate(pg) {
   for (var bs = 0; bs < 2; bs++) { var btx = pv.querySelector('.band .side.' + sides[bs] + ' .txt'); if (btx) btx.insertAdjacentHTML('beforeend', bbTeamLine(bbd, sides[bs], bper, pg.game.live)); }
   pv.insertAdjacentHTML('beforeend', bbPanelHTML(pg.game, pg.lg, bbd));
 }
+/* =================== WHAT'S AT STAKE (matchup screen) ===================
+   Your team's game, before and during it: where it would be seeded as things stand (the live playoff picture), with a
+   win and with a loss (every other game as it stands), and ESPN's playoff chances. NFL from week 9; NBA, MLB, WNBA
+   once their playoff picture is up (after the All-Star break); college football: ESPN's Playoff chances in the
+   regular season. ?stakes=0 off. */
+function stakesSeed(lg, ab, lv) {
+  var P = playoffPicture(lg, lv), i, k;
+  for (i = 0; i < P.length; i++) for (k = 0; k < P[i].list.length; k++) {
+    var it = P[i].list[k];
+    if (String(it.r.team.abbreviation).toUpperCase() !== ab) continue;
+    if (it.kind === 'hunt') return { t: 'OUT', cls: 'out' };
+    if (it.kind === 'playin') return { t: 'PLAY-IN (' + it.lab + ')', cls: 'pi' };
+    return { t: (lg === 'nhl' ? it.lab : it.lab + ' SEED'), cls: 'in' };
+  }
+  return { t: 'OUT', cls: 'out' };
+}
+function stakesFor(g, lg) {
+  if (!CONFIG.stakes || !g || isFinal(g) || !g.teams) return null;
+  var favs = favList(lg), A = String(g.teams.away.abbreviation).toUpperCase(), H = String(g.teams.home.abbreviation).toUpperCase(), me = inList(favs, A) ? A : (inList(favs, H) ? H : '');
+  if (!me) return null;
+  var op = me === A ? H : A, out = { me: me, name: (me === A ? g.teams.away : g.teams.home).short || me, parts: [] }, i;
+  if (PIC_LIVE[lg] && playoffPictureOpen(lg) && standCache[lg]) {
+    var lv = picLiveGames(lg) || {}, base = {}, k;
+    for (k in lv) if (lv.hasOwnProperty(k)) base[k] = lv[k];
+    var now = stakesSeed(lg, me, g.live ? lv : null);
+    var win = {}, loss = {};
+    for (k in base) if (base.hasOwnProperty(k)) { win[k] = base[k]; loss[k] = base[k]; }
+    win[me] = { r: 'w', me: 1, op: 0, vs: op }; win[op] = { r: 'l', me: 0, op: 1, vs: me };
+    loss[me] = { r: 'l', me: 0, op: 1, vs: op }; loss[op] = { r: 'w', me: 1, op: 0, vs: me };
+    var w = stakesSeed(lg, me, win), l = stakesSeed(lg, me, loss);
+    out.parts.push({ k: g.live ? 'AS IT STANDS' : 'NOW', v: now.t, cls: now.cls });
+    if (w.t === l.t) out.parts.push({ k: 'WIN OR LOSE', v: w.t, cls: w.cls });
+    else { out.parts.push({ k: 'WITH A WIN', v: w.t, cls: w.cls }); out.parts.push({ k: 'WITH A LOSS', v: l.t, cls: l.cls }); }
+  }
+  var po = null;
+  if (lg === 'nfl') for (i = 0; i < nflPower.list.length; i++) if (String(nflPower.list[i].team.abbreviation).toUpperCase() === me && nflPower.list[i].po !== null) po = nflPower.list[i].po;
+  if (lg === 'ncaaf' && seasonPhase.ncaaf !== 3 && cfpOdds.all) for (i = 0; i < cfpOdds.all.length; i++) if (String(cfpOdds.all[i].team.abbreviation).toUpperCase() === me) po = cfpOdds.all[i].po;
+  if (po !== null && po > 0.5 && po < 99.5) out.parts.push({ k: lg === 'ncaaf' ? 'CFP CHANCES' : 'PLAYOFF CHANCES', v: Math.round(po) + '%', cls: 'po', src: 'ESPN FPI' });
+  return out.parts.length ? out : null;
+}
+function stakesHTML(g, lg) {
+  var x = stakesFor(g, lg);
+  if (!x) return '';
+  var W = window.innerWidth || 1920, H = window.innerHeight || 1080;
+  var h = '<div class="mustk' + (W / H < 1.5 ? ' sq' : '') + '"><span class="msk">WHAT\u2019S AT STAKE \u00b7 ' + esc(String(x.name).toUpperCase()) + '</span>';
+  for (var i = 0; i < x.parts.length; i++) h += '<span class="msp ' + x.parts[i].cls + '"><i>' + esc(x.parts[i].k) + '</i><b>' + esc(x.parts[i].v) + '</b>' + (x.parts[i].src ? '<small>' + esc(x.parts[i].src) + '</small>' : '') + '</span>';
+  return h + '</div>';
+}
 function muDecorate(pg) {                       // the real helmets on the big screen's two sides, facing each other
   var pv = $('cards').querySelector('.ptv');
   if (!pv) return;
   pv.className += ' mu mu-' + pg.lg;
+  try { var stk = stakesHTML(pg.game, pg.lg); if (stk) pv.insertAdjacentHTML('beforeend', stk); } catch (e) {}
   var sides = ['away', 'home'];
   if (pg.game.live || isFinal(pg.game)) {                               // during and after the game: the line under the clock (as of kickoff), where it opened, who's covering
     var bm = bet(pg.game, pg.lg), mdd = pv.querySelector('.p2 > .dd');
