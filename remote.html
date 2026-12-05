@@ -59,11 +59,26 @@
   .sheet .row { display: flex; gap: 8px; margin-top: 8px; } .sheet .row input { flex: 1; }
   .close { float: right; background: none; border: 0; color: #9aa6c4; font-size: 26px; line-height: 1; }
   .note { color: #8a94b0; font-size: 12px; margin: 8px 2px; }
+  /* your teams, at the top */
+  .yt .yr { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px; border: 0; border-top: 1px solid #1d2645; background: none; color: #fff; font: inherit; text-align: left; }
+  .yt .yr:first-child { border-top: 0; } .yt .yr:active { transform: scale(.98); } .yt .yr.held { background: #1a2550; } .yt .yr.later { opacity: .8; }
+  .yt .bar { flex: none; width: 5px; align-self: stretch; border-radius: 3px; background: #8a94b0; }
+  .yt .ytm { flex: 1; min-width: 0; } .yt .ytm b { display: block; font-size: 15px; } .yt .ytm span { display: block; font-size: 12.5px; color: #9aa6c4; }
+  .yt .ytm em { display: inline-block; font: normal 800 10px system-ui, sans-serif; padding: 2px 6px; border-radius: 5px; margin-left: 6px; vertical-align: 2px; }
+  .yt .ytm em.pl { background: #e74c3c; color: #fff; } .yt .ytm em.rz { background: #f5b800; color: #0b1020; } .yt .ytm em.on { background: #2ecc71; color: #0b1020; }
+  .yt .ysc { flex: none; text-align: right; font-weight: 800; font-size: 19px; font-variant-numeric: tabular-nums; } .yt .ysc small { display: block; font-size: 11px; font-weight: 700; color: #9aa6c4; white-space: nowrap; }
+  .yt .yr.win .ysc { color: #3ddc84; } .yt .yr.loss .ysc { color: #ff8a8a; }
+  .yt .off { padding: 9px 14px; font-size: 12.5px; color: #9aa6c4; border-top: 1px solid #1d2645; background: #0f1630; }
 </style>
 </head>
 <body>
 <header><h1>FANCAVE <span>REMOTE</span></h1><span id="conn"><i class="dot"></i>connecting</span><button class="gear" id="gear" aria-label="Setup">&#9881;</button></header>
 <main>
+  <div id="ytBox" hidden>
+    <h2>Your teams <small style="margin-left:8px;color:#8a94b0;letter-spacing:0;text-transform:none;font-weight:600">today · live first</small></h2>
+    <div class="card yt" id="yt"></div>
+    <p class="note" id="ytNote">Tap a game to put it on the screens you picked below. Tap the one that’s on to let go.</p>
+  </div>
   <h2>Screens <button id="refresh">Refresh</button></h2>
   <div class="card" id="screens"><div class="none">Looking for screens…</div></div>
 
@@ -112,14 +127,14 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-05f';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-05g';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
     if (m && m[1] !== BUILD) location.replace(BASE + 'remote.html?v=' + m[1] + (code ? '&code=' + code : ''));
   }).catch(function () {});
 }
-var FAV = { nfl: ['CHI', 'PHI'], ncaaf: ['USC', 'WIS'], nba: ['SA', 'CHI'], mlb: ['CHW', 'CWS'], nhl: ['CHI'], ncaab: [] };
+var FAV = { nfl: ['CHI', 'PHI'], ncaaf: ['USC', 'WIS'], nba: ['SA', 'CHI'], mlb: ['CHW', 'CWS'], nhl: ['CHI'], ncaab: ['WIS'] };
 var LGS = [['nfl', 'football/nfl', 'NFL', [9, 10, 11, 12, 1, 2]], ['ncaaf', 'football/college-football', 'CFB', [8, 9, 10, 11, 12, 1]], ['nba', 'basketball/nba', 'NBA', [10, 11, 12, 1, 2, 3, 4, 5, 6]],
            ['ncaab', 'basketball/mens-college-basketball', 'CBB', [11, 12, 1, 2, 3, 4]], ['nhl', 'hockey/nhl', 'NHL', [10, 11, 12, 1, 2, 3, 4, 5, 6]], ['mlb', 'baseball/mlb', 'MLB', [3, 4, 5, 6, 7, 8, 9, 10, 11]]];
 var code = '', topic = '', es = null, screens = {}, games = [], to = 'all', hold = 300;
@@ -180,6 +195,7 @@ function drawScreens(msg) {
                '<button class="glow' + (s.quiet ? ' on' : '') + '" onclick="lightsAct(\'quiet\',' + (s.quiet ? 'false' : 'true') + ')">Quiet 11PM\u20137AM ' + (s.quiet ? 'ON' : 'OFF') + '</button>' +
                '<button class="glow" onclick="lightsAct(\'test\')">Test flash</button>' : '') + '</div>' : '') + '</div>';
   }).join('') : '<div class="none">' + esc(msg || 'Looking for screens…') + '</div>';
+  if (typeof drawMine === 'function' && $('yt')) try { drawMine(); } catch (e) {}
   if (L.length && !L.some(function (x) { return x.screen === 'lights'; }) && pinged && Date.now() - pinged > 5500)          // the lights didn't answer: they can't follow your pick
     $('screens').innerHTML += '<div class="scr off"><div><b>Lights</b><span>Not connected: your pick won\u2019t flash. Open this remote from the lights tablet\u2019s address (http://&lt;tablet&gt;:8080/remote.html) with the same code.</span></div></div>';
 }
@@ -202,11 +218,112 @@ function loadGames() {
         if (!A || !H) return;
         var st = (ev.status && ev.status.type) || {}, fav = FAV[l[0]] && (FAV[l[0]].indexOf(A.team.abbreviation) >= 0 || FAV[l[0]].indexOf(H.team.abbreviation) >= 0);
         var rk = function (x) { var r = x.curatedRank && x.curatedRank.current; return r && r <= 25 ? r : 0; };
-        out.push({ lg: l[0], tag: l[2], id: String(ev.id), a: A.team.abbreviation, h: H.team.abbreviation, an: A.team.shortDisplayName || A.team.displayName, hn: H.team.shortDisplayName || H.team.displayName,
+        var me = fav ? (FAV[l[0]].indexOf(A.team.abbreviation) >= 0 ? A : H) : null, sit = c.situation, pos = sit && (String(sit.possession) === String(A.team.id) ? A : (String(sit.possession) === String(H.team.id) ? H : null));
+        out.push({ me: me ? me.team.abbreviation : '', col: me ? teamCol(me.team) : '', path: l[1],
+                   sit: st.state === 'in' && sit && sit.downDistanceText ? { txt: (pos ? (pos.team.shortDisplayName || pos.team.abbreviation) + ' ball · ' : '') + sit.downDistanceText, rz: !!sit.isRedZone } : null, lg: l[0], tag: l[2], id: String(ev.id), a: A.team.abbreviation, h: H.team.abbreviation, an: A.team.shortDisplayName || A.team.displayName, hn: H.team.shortDisplayName || H.team.displayName,
                    as: A.score, hs: H.score, ar: rk(A), hr: rk(H), state: st.state, detail: st.shortDetail || '', t: Date.parse(ev.date), fav: fav, tv: tvOf(c, l[0], A, H), more: (l[0] === 'ncaab' || l[0] === 'ncaaf') && !fav && !rk(A) && !rk(H) ? l[0] : '' });   // every other D-I game: under More college basketball
       });
     }).catch(function () {});
-  })).then(function () { games = out; drawGames(); });
+  })).then(function () { games = out; drawGames(); loadStars(); drawMine(); });
+  loadNassr(day, day, function (L) { nassrToday = L; drawMine(); });
+  if (Date.now() - nextAt > 15 * 60000) loadNext();
+}
+/* ---- your teams, at the top: today's games (live first), the next game for the rest, Ronaldo's Al Nassr ---- */
+var TEAMNAME = { 'nfl:CHI': 'Bears', 'nfl:PHI': 'Eagles', 'ncaaf:USC': 'USC', 'ncaaf:WIS': 'Badgers', 'nba:SA': 'Spurs', 'nba:CHI': 'Bulls', 'nhl:CHI': 'Blackhawks', 'mlb:CHW': 'White Sox' };
+var STAR = { 'nba:SA': /wembanyama/i, 'nhl:CHI': /bedard/i }, star = {}, nextUp = [], nextAt = 0, nassrToday = [], nassrNext = null;
+var SOC = ['ksa.1', 'ksa.kings.cup', 'afc.champions'], ESPN = 'https://site.api.espn.com/apis/site/v2/sports/';
+function teamCol(t) {                               // the team's color, or its other one when that's too dark to see here
+  var lum = function (h) { h = String(h || ''); if (!/^[0-9a-f]{6}$/i.test(h)) return -1; var v = parseInt(h, 16); return 0.299 * (v >> 16) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255); };
+  return lum(t.color) > 40 ? '#' + t.color : (lum(t.alternateColor) > 40 ? '#' + t.alternateColor : '#8a94b0');
+}
+function plusDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return ymd(d); }
+function loadNext() {                                 // the next week: each of your teams' next game (one fetch per league, every 15 minutes)
+  nextAt = Date.now();
+  var mo = new Date().getMonth() + 1, from = plusDays(1), to = plusDays(7), out = [];
+  Promise.all(LGS.filter(function (l) { return l[0] !== 'ncaab' && l[3].indexOf(mo) >= 0; }).map(function (l) {
+    return fetch(ESPN + l[1] + '/scoreboard?dates=' + from + '-' + to + (l[0] === 'ncaaf' ? '&groups=80&limit=400' : '&limit=500')).then(function (r) { return r.json(); }).then(function (d) {
+      (d.events || []).forEach(function (ev) {
+        var c = ev.competitions && ev.competitions[0], cs = (c && c.competitors) || [], A = cs.filter(function (x) { return x.homeAway === 'away'; })[0], H = cs.filter(function (x) { return x.homeAway === 'home'; })[0];
+        if (!A || !H) return;
+        [A, H].forEach(function (me) {
+          if ((FAV[l[0]] || []).indexOf(me.team.abbreviation) < 0) return;
+          var k = l[0] + ':' + me.team.abbreviation, t = Date.parse(ev.date), old = out.filter(function (x) { return x.key === k; })[0];
+          if (old && old.t <= t) return;
+          if (old) out.splice(out.indexOf(old), 1);
+          out.push({ key: k, lg: l[0], t: t, an: A.team.shortDisplayName || A.team.displayName, hn: H.team.shortDisplayName || H.team.displayName, tv: tvOf(c, l[0], A, H), col: teamCol(me.team), id: String(ev.id) });
+        });
+      });
+    }).catch(function () {});
+  })).then(function () { nextUp = out; drawMine(); });
+  loadNassr(from, to, function (L) { nassrNext = L.filter(function (g) { return g.state === 'pre'; }).sort(function (a, b) { return a.t - b.t; })[0] || null; drawMine(); });
+}
+function loadNassr(from, to, cb) {                    // Ronaldo's club: the Saudi league, the King's Cup, the AFC Champions League
+  var out = [];
+  Promise.all(SOC.map(function (lg) {
+    return fetch(ESPN + 'soccer/' + lg + '/scoreboard?dates=' + from + (to !== from ? '-' + to : '')).then(function (r) { return r.json(); }).then(function (d) {
+      (d.events || []).forEach(function (ev) {
+        var c = ev.competitions && ev.competitions[0], cs = (c && c.competitors) || [], A = cs.filter(function (x) { return x.homeAway === 'away'; })[0], H = cs.filter(function (x) { return x.homeAway === 'home'; })[0];
+        if (!A || !H || ![A, H].some(function (x) { return /nassr/i.test(x.team.displayName || ''); })) return;
+        var me = /nassr/i.test(H.team.displayName) ? H : A, st = (ev.status && ev.status.type) || {};
+        var goals = ((c.details || []).filter(function (x) { return x.scoringPlay && (x.athletesInvolved || []).some(function (p) { return /ronaldo/i.test(p.displayName || ''); }); })).map(function (x) { return (x.clock && x.clock.displayValue) || ''; });
+        out.push({ soc: 1, id: String(ev.id), an: A.team.shortDisplayName || A.team.displayName, hn: H.team.shortDisplayName || H.team.displayName, as: A.score, hs: H.score, myHome: me === H,
+                   state: st.state, detail: st.shortDetail || '', t: Date.parse(ev.date), tv: tvOf(c, 'soc', A, H), col: '#fcd116', goals: goals });
+      });
+    }).catch(function () {});
+  })).then(function () { cb(out); });
+}
+function loadStars() {                                // Wemby's and Bedard's lines in their games (every minute while live, once after)
+  games.forEach(function (g) {
+    var re = STAR[g.lg + ':' + g.me]; if (!re || g.state === 'pre') return;
+    var s = star[g.id]; if (s && (s.fin || Date.now() - s.at < 55000)) return;
+    star[g.id] = { at: Date.now(), txt: s ? s.txt : '', fin: g.state === 'post' };
+    fetch(ESPN + g.path + '/summary?event=' + g.id).then(function (r) { return r.json(); }).then(function (d) {
+      ((d.boxscore && d.boxscore.players) || []).forEach(function (P) { (P.statistics || []).forEach(function (c) {
+        (c.athletes || []).forEach(function (x) {
+          if (!x.athlete || !re.test(x.athlete.displayName || '')) return;
+          var v = {}; (c.labels || []).forEach(function (lab, i) { v[lab] = x.stats ? x.stats[i] : ''; });
+          var last = String(x.athlete.displayName).split(' ').slice(-1)[0];
+          star[g.id].txt = x.didNotPlay ? last + ' not playing' : (g.lg === 'nba' ? last + ' ' + (v.PTS || 0) + ' pts · ' + (v.REB || 0) + ' reb · ' + (+v.AST >= 5 ? v.AST + ' ast · ' : '') + (v.BLK || 0) + ' blk'
+                                                                    : last + ' ' + (v.G || 0) + ' G, ' + (v.A || 0) + ' A' + (v.S ? ' · ' + v.S + ' shots' : ''));
+        });
+      }); });
+      drawMine();
+    }).catch(function () {});
+  });
+}
+function onScreens(a, h) { return Object.keys(screens).some(function (k) { var s = screens[k]; return s.held && String(s.showing || '').indexOf(a + ' @ ' + h) === 0; }); }
+function dayName(t) { var d = new Date(t), tm = new Date(); tm.setDate(tm.getDate() + 1); return ymd(d) === ymd(tm) ? 'Tomorrow' : d.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' }); }
+function clock(t) { return new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+function drawMine() {
+  var rank = { 'in': 0, pre: 1, post: 2 }, today = games.filter(function (g) { return g.me; }).concat(nassrToday);
+  today.sort(function (x, y) { return (rank[x.state] - rank[y.state]) || (x.state === 'post' ? y.t - x.t : x.t - y.t); });
+  var playing = {}; today.forEach(function (g) { if (!g.soc) playing[g.lg + ':' + g.me] = 1; });
+  var later = nextUp.filter(function (n) { return !playing[n.key]; });
+  if (nassrNext && !nassrToday.length) later.push(nassrNext);
+  later.sort(function (a, b) { return a.t - b.t; });
+  var seen = {}; later = later.filter(function (n) { var k = n.soc ? 'soc' + n.id : n.lg + n.id; if (seen[k]) return false; seen[k] = 1; return true; });   // Bears vs. Eagles: once
+  var mo = new Date().getMonth() + 1, inSeason = {}; LGS.forEach(function (l) { if (l[3].indexOf(mo) >= 0) inSeason[l[0]] = 1; });
+  var off = Object.keys(TEAMNAME).filter(function (k) { var lg = k.split(':')[0]; return inSeason[lg] && !playing[k] && !nextUp.some(function (n) { return n.key === k; }); }).map(function (k) { return TEAMNAME[k]; });
+  if (!today.length && !later.length) { $('ytBox').hidden = true; return; }
+  var row = function (g, i, cls, pills, sub, big, small) {
+    return '<button class="yr ' + cls + '"' + (i >= 0 ? ' data-y="' + i + '"' : ' disabled') + '><i class="bar" style="background:' + esc(g.col) + '"></i><div class="ytm"><b>' + esc(g.an + ' at ' + g.hn) + pills + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</div><div class="ysc">' + esc(big) + '<small>' + esc(small) + '</small></div></button>';
+  };
+  var html = today.map(function (g, i) {
+    var on = !g.soc && onScreens(g.a, g.h), live = g.state === 'in', sc = g.as + '\u2013' + g.hs, mine = g.soc ? (g.myHome ? g.hs : g.as) : (g.me === g.h ? g.hs : g.as), them = g.soc ? (g.myHome ? g.as : g.hs) : (g.me === g.h ? g.as : g.hs);
+    var sub = g.soc ? (g.goals.length ? 'Ronaldo goal' + (g.goals.length > 1 ? 's ' : ' ') + g.goals.join(', ') : (g.state === 'pre' ? 'Ronaldo\u2019s Al Nassr' : '')) : ((star[g.id] && star[g.id].txt) || (g.sit ? g.sit.txt : ''));
+    var pills = (live ? '<em class="pl">LIVE</em>' : '') + (g.sit && g.sit.rz ? '<em class="rz">RED ZONE</em>' : '') + (on ? '<em class="on">ON SCREENS</em>' : '');
+    if (g.state === 'pre') return row(g, g.soc ? -1 : i, on ? 'held' : '', pills, sub || 'Today', clock(g.t), g.tv || '');
+    return row(g, g.soc ? -1 : i, (on ? 'held ' : '') + (g.state === 'post' && +mine !== +them ? (+mine > +them ? 'win' : 'loss') : ''), pills, sub, sc, (live ? g.detail : 'Final') + (live && g.tv ? ' \u00b7 ' + g.tv : ''));
+  }).join('') + later.map(function (n) {
+    return row(n, -1, 'later', '', dayName(n.t), clock(n.t), new Date(n.t).toLocaleDateString([], { weekday: 'short' }) + (n.tv ? ' \u00b7 ' + n.tv : ''));
+  }).join('') + (off.length ? '<div class="off">No game this week: ' + esc(off.join(', ')) + '</div>' : '');
+  $('yt').innerHTML = html; $('ytBox').hidden = false;
+  $('ytNote').hidden = !today.some(function (g) { return !g.soc; });
+  $('yt').querySelectorAll('.yr[data-y]').forEach(function (b) { b.onclick = function () {
+    var g = today[+b.getAttribute('data-y')];
+    if (onScreens(g.a, g.h)) { send({ cmd: 'normal', to: 'all' }, 'Every screen back to normal'); setTimeout(ping, 1500); }
+    else { sendGame(g); setTimeout(ping, 1500); }
+  }; });
 }
 /* where to watch: the national channels / streaming (up to 2), your team's local channel first */
 function tvOf(c, lg, A, H) {

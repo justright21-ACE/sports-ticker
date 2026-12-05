@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: your teams at the top of the remote
+- A YOUR TEAMS card opens the remote: your teams' games today, live first, then upcoming, then finals (green for a win, red for a loss). Each shows the score, the clock and the channel; in football, who has the ball, down and distance, and a RED ZONE tag; Wembanyama's line in Spurs games and Bedard's in Blackhawks games (every minute while live); Ronaldo's goals in Al Nassr games.
+- The game on the TVs (held by the remote) shows ON SCREENS. Tap a game to put it on the screens picked below; tap the one that's on to put every screen back to normal. Al Nassr games are listed but can't be sent to the TVs.
+- Teams without a game today show their next game this week (one scoreboard fetch per league every 15 minutes), and in-season teams with no game in the next 7 days are listed in one line. The card hides itself when none of your teams plays this week.
+- Wisconsin basketball is gold on the remote now too, the same as on the TVs.
+
 ## Dec 5 2026: screens check-in on the remote
 - Through the tablet, every TV and the lights check in every 5 minutes, and the tablet keeps each one's last check-in (GET /hub/status/<channel>).
 - The remote lists every screen as soon as it opens, even one that's off, one entry per screen (a reloaded TV no longer shows twice). A screen it hasn't heard from in 12 minutes turns red: "Last heard from 2 hr ago. Check that it's on and showing the ticker." For the lights it adds the start.sh tip.
