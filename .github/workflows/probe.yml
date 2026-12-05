@@ -9,13 +9,12 @@ jobs:
       - run: |
           mkdir -p out
           O="Origin: https://justright21-ace.github.io"
-          { for u in "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams?limit=1000&_=1" \
-                     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams?limit=1000&_=2" \
-                     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams?groups=80&limit=500" \
-                     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams" \
-                     "https://site.api.espn.com/apis/v2/sports/football/college-football/standings?group=80" \
-                     "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams?limit=1000&_=1"; do
-              echo "== $u"; for t in 1 2; do curl -s -D - -o /dev/null -H "$O" -A "Mozilla/5.0" "$u" | grep -i -E "^HTTP|access-control-allow-origin|x-cache|age:"; done; done; } > out/cors.txt 2>&1
+          { D=$(TZ=America/Chicago date +%Y%m%d); for u in "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=$D&groups=50&limit=400" \
+                     "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=$D&groups=50&limit=400&_=7" \
+                     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=$D&groups=80&limit=300" \
+                     "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard" \
+                     "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401827000"; do
+              echo "== $u"; for t in 1 2 3; do curl -s -D - -o /dev/null -H "$O" -A "Mozilla/5.0" "$u" | grep -i -E "^HTTP|access-control-allow-origin|^age:|x-cache"; echo --; done; done; } > out/cors.txt 2>&1
           cat out/cors.txt
       - run: |
           git config user.name probe; git config user.email probe@users.noreply.github.com
