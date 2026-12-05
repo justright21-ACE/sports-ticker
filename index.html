@@ -12851,7 +12851,7 @@ function rqPages() {
   var P = [], h = CONFIG.recruitHoldSec;
   for (var i = 0; i < RQ_MINE.length; i++) if (rq.d.mine[RQ_MINE[i]]) P.push({ lg: 'rq', rq: 'class', team: RQ_MINE[i], hold: h, num: 'rq' + i, of: 1, games: [], key: 'rq:class:' + RQ_MINE[i] });
   P = P.concat(rqPortalPages());
-  if (rq.d.table && rq.d.table.length) P.push({ lg: 'rq', rq: 'rank', hold: h, num: 'rqr', of: 1, games: [], key: 'rq:rank' });
+  if (rq.d.table && rq.d.table.length >= 10) P.push({ lg: 'rq', rq: 'rank', hold: h, num: 'rqr', of: 1, games: [], key: 'rq:rank' });
   if (rq.d.top && rq.d.top.length) P.push({ lg: 'rq', rq: 'top', hold: h + 4, num: 'rqt', of: 1, games: [], key: 'rq:top' });
   return P;
 }
