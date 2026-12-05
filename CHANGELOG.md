@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: the year in review
+- New Year's Day (and the morning of Jan 2), two screens lead the loop: 2026 IN REVIEW · THE YEAR'S CHAMPIONS (Indiana, the Seahawks, Michigan, the Knicks over your Spurs, the Hurricanes, Spain, the Brewers, the Valkyries; your team's final in gold), and YOUR TEAMS' YEAR: each favorite's record in every game it played in 2026 (both seasons for the leagues that cross New Year's), its postseason, and its biggest win.
+- Your teams' year comes from ESPN's team schedules, read once that morning and kept for the day. The champions list is written in each year. `?review=0` turns it off; `?review=1` shows it any day.
+
 ## Dec 5 2026: what's at stake (matchup screen)
 - Your team's game on the matchup screen gets a strip across the top, before and during the game: the seed as it stands right now (every game on today counted as if it ended now), the seed with a win and with a loss, and ESPN's playoff chances (FPI). For example: AS IT STANDS 6 SEED · WITH A WIN 2 SEED · WITH A LOSS 6 SEED · PLAYOFF CHANCES 81%.
 - The NFL from week 9; the NBA, MLB and WNBA once their playoff picture is up; college football shows ESPN's Playoff chances in the regular season. Seeds by record, with ESPN's order breaking ties. `?stakes=0` turns it off.

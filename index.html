@@ -2391,6 +2391,25 @@
   .mustk .msp b { font-weight: 900; } .mustk .msp.in b { color: #4fd47f; } .mustk .msp.out b { color: #ff6b6b; } .mustk .msp.pi b { color: #6fb6ff; } .mustk .msp.po b { color: #fff; }
   .mustk .msp small { font-size: 1.2vh; color: #6f7a94; margin-left: 0.4vw; font-weight: 700; }
   .mustk.sq { font-size: 1.45vw; padding: 0.5vh 1vw; } .mustk.sq .msk { font-size: 1.25vw; } .mustk.sq .msp i { font-size: 1.1vw; } .mustk.sq .msp small { display: none; } .mustk.sq .msp { margin-left: 1vw; }
+  /* ---- THE YEAR IN REVIEW ---- */
+  .yrg { display: flex; flex-wrap: wrap; justify-content: space-between; align-content: flex-start; padding-top: 1vh; }
+  .yrg .yrc { width: 23.8%; height: 31vh; margin-bottom: 2.2vh; background: #121a30; border: 0.3vh solid #232d4b; border-radius: 1.2vh; padding: 2.2vh 1.2vw; overflow: hidden; -webkit-box-sizing: border-box; box-sizing: border-box;
+              -webkit-animation: rqIn 0.5s ease-out both; animation: rqIn 0.5s ease-out both; }
+  .yrg .yrc.fav { border-color: #f5c400; }
+  .yre { font-size: 1.9vh; font-weight: 900; letter-spacing: 0.25vw; color: #f5c400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .yrw { font-size: 6vh; font-weight: 900; margin-top: 1.6vh; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .yrh { font-size: 2.5vh; font-weight: 800; margin-top: 1.4vh; color: #dfe5f5; }
+  .yrd { font-size: 2vh; font-weight: 700; margin-top: 1vh; color: #9aa6c4; }
+  .yrc.fav .yrd { color: #f5c400; }
+  .yrt .yrc { width: 31.6%; height: 30vh; } .yrt.nine .yrc { width: 31.6%; height: 21vh; padding: 1.4vh 1.2vw; margin-bottom: 1.6vh; }
+  .yrtop { display: flex; align-items: center; white-space: nowrap; } .yrtop img { height: 4.6vh; margin-right: 0.8vw; }
+  .yrnm { font-size: 3.2vh; font-weight: 900; overflow: hidden; text-overflow: ellipsis; } .yrlg { margin-left: auto; font-size: 1.7vh; font-weight: 800; color: #9aa6c4; letter-spacing: 0.15vw; padding-left: 0.6vw; }
+  .yrrec { font-size: 7vh; font-weight: 900; margin-top: 1vh; line-height: 1; } .yrrec small { font-size: 1.8vh; color: #9aa6c4; font-weight: 800; letter-spacing: 0.2vw; margin-left: 0.8vw; }
+  .yrt.nine .yrrec { font-size: 5vh; margin-top: 0.6vh; }
+  .yrps { font-size: 2.1vh; font-weight: 800; color: #f5c400; margin-top: 1vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .yrbw { font-size: 2vh; font-weight: 700; color: #c9d0e0; margin-top: 0.7vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .yrbw i { font-style: normal; font-size: 1.5vh; font-weight: 900; color: #9aa6c4; letter-spacing: 0.12vw; }
+  .yrg.sq .yrw { font-size: 3.4vw; } .yrg.sq .yrh { font-size: 1.5vw; } .yrg.sq .yrd { font-size: 1.25vw; } .yrg.sq .yre { font-size: 1.15vw; }
+  .yrg.sq .yrnm { font-size: 2vw; } .yrg.sq .yrrec { font-size: 4.4vw; } .yrg.sq .yrps, .yrg.sq .yrbw { font-size: 1.3vw; }
   /* ---- ON THE CALENDAR ---- */
   .calg { display: flex; flex-wrap: wrap; justify-content: space-between; align-content: flex-start; padding-top: 1vh; }
   .calc { position: relative; width: 31.6%; height: 29vh; margin-bottom: 2.4vh; background: #121a30; border: 0.3vh solid #232d4b; border-radius: 1.2vh; padding: 2vh 1.4vw; overflow: hidden; -webkit-box-sizing: border-box; box-sizing: border-box; }
@@ -2816,6 +2835,7 @@ var CONFIG = {
   illinoisRanked: true,  // an Illinois school in the college football / basketball Top 25 counts as one of your teams while it's ranked (?illinois=0 off)
   bowlCard: true,        // December / January: your college teams' bowl or Playoff game, a card from when it's set to kickoff (?bowl=0 off)
   stakes: true,          // matchup screen, your team's game: WHAT'S AT STAKE (the seed as it stands, with a win, with a loss; ESPN's playoff chances) (?stakes=0 off)
+  yearReview: true,      // New Year's Day (and the morning after): THE YEAR IN REVIEW, the year's champions and your teams' year (?review=0 off, ?review=1 always)
   calendar: true,        // ON THE CALENDAR: the season's big dates coming up (the Playoff, Christmas games, the Winter Classic, the Super Bowl...) with a countdown, once a loop (?calendar=0 off)
   heisman: true,         // Heisman week: the ceremony and the finalists; then the winner for a day (?heisman=0 off)
   starShow: true,        // matchup screen, before a marquee NFL game or a fight's main event: STAR MATCHUP, the two stars head to head (?stars=0 off, ?stars=all every NFL game, ?stars=test now)
@@ -3064,6 +3084,7 @@ function readParams() {
     if (k === 'illinois') CONFIG.illinoisRanked = v !== '0';
     if (k === 'heisman') CONFIG.heisman = v !== '0';
     if (k === 'calendar') CONFIG.calendar = v !== '0';
+    if (k === 'review') CONFIG.yearReview = v === '1' ? 'force' : v !== '0';
     if (k === 'stakes') CONFIG.stakes = v !== '0';
     if (k === 'c7celebrate') CONFIG.c7Celebrate = v !== '0';
     if (k === 'c7siu') CONFIG.c7Siu = v !== '0';
@@ -5151,6 +5172,7 @@ function buildPages() {
   pages = pages.concat(rqPages());
   pages = pages.concat(bowlPages());
   pages = pages.concat(calPages());
+  pages = yrPages().concat(pages);                               // New Year's Day: the year in review leads the loop
   for (var q = 0; q < pages.length; q++) if (!pages[q].key) pages[q].key = pages[q].lg + ':' + pages[q].num;
   // featured games (NFL primetime, World Series): during the game they come back after every other
   // screen; otherwise once per loop
@@ -7776,6 +7798,118 @@ function bowlPages() {
   if (CONFIG.heisman && ((now > hwk && now < hd + 3 * 3600000) || (heis.win && now - heis.winAt < 30 * 3600000)))
     P.push({ lg: 'ncaaf', heis: true, hold: 14, num: 'heis', of: 1, games: [], key: 'heisman' });
   return P;
+}
+/* =================== THE YEAR IN REVIEW ===================
+   New Year's Day and the morning after: two screens at the front of the loop. The year's champions (YR_CHAMPS, written
+   in each year from the results) and your teams' year: every game they played in that calendar year (two seasons for
+   the leagues that cross New Year's), the record, the postseason, the biggest win. From ESPN's team schedules, read once
+   and kept for the day. */
+var YR_CHAMPS = { 2026: [
+  { lg: 'ncaaf', ev: 'CFP TITLE GAME', who: 'Indiana', how: '27-21 over Miami', d: 'Jan 19', note: 'Unbeaten, 16-0' },
+  { lg: 'nfl', ev: 'SUPER BOWL LX', who: 'Seahawks', how: '29-13 over the Patriots', d: 'Feb 8', note: 'MVP Kenneth Walker III' },
+  { lg: 'ncaab', ev: 'MARCH MADNESS', who: 'Michigan', how: '69-63 over UConn', d: 'Apr 6', note: 'First title since 1989' },
+  { lg: 'nba', ev: 'NBA FINALS', who: 'Knicks', how: '4-1 over the Spurs', d: 'Jun 13', note: 'First title since 1973', fav: 'nba:SA', favNote: 'Spurs: runners-up' },
+  { lg: 'nhl', ev: 'STANLEY CUP', who: 'Hurricanes', how: '4-2 over the Golden Knights', d: 'Jun 14', note: 'Conn Smythe: Jordan Staal' },
+  { lg: 'soccer', ev: 'WORLD CUP', who: 'Spain', how: '1-0 over Argentina (extra time)', d: 'Jul 19', note: 'MetLife Stadium' },
+  { lg: 'mlb', ev: 'WORLD SERIES', who: 'Brewers', how: '4-1 over the Rays', d: 'Oct 28', note: 'First title in franchise history' },
+  { lg: 'wnba', ev: 'WNBA FINALS', who: 'Valkyries', how: '4-3 over the Dream', d: 'Oct 31', note: 'In their second season' }
+] };
+var YR_IDS = { 'nfl:CHI': '3', 'nfl:PHI': '21', 'ncaaf:USC': '30', 'ncaaf:WIS': '275', 'nba:SA': '24', 'nba:CHI': '4', 'mlb:CHW': '4', 'nhl:CHI': '4', 'ncaab:WIS': '275' };
+var YR_PATH = { nfl: 'football/nfl', ncaaf: 'football/college-football', nba: 'basketball/nba', mlb: 'baseball/mlb', nhl: 'hockey/nhl', ncaab: 'basketball/mens-college-basketball' };
+var yr = { at: 0, year: 0, teams: [] };
+function yrYear() { var d = new Date(); return d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear(); }
+function yrOn() {
+  if (!CONFIG.yearReview || CONFIG.view === 'matchup' || DEMO) return false;
+  if (CONFIG.yearReview === 'force') return true;
+  var d = new Date();
+  return d.getMonth() === 0 && (d.getDate() === 1 || (d.getDate() === 2 && d.getHours() < 12));
+}
+function yrSeasons(lg, Y) { return lg === 'mlb' ? [Y] : (lg === 'nfl' || lg === 'ncaaf' ? [Y - 1, Y] : [Y, Y + 1]); }
+function yrScore(c) { var v = c && c.score; if (v && typeof v === 'object') v = v.value !== undefined ? v.value : v.displayValue; v = parseFloat(v); return isNaN(v) ? null : v; }
+function loadYear(cb) {
+  var now = new Date().getTime(), Y = yrYear();
+  if (!yrOn() || (yr.year === Y && yr.teams.length && now - yr.at < 6 * 3600000) || now - yr.at < 10 * 60000) return cb();
+  yr.at = now;
+  try { var sv = JSON.parse(window.localStorage.getItem('fcw_yr_' + Y) || 'null'); if (sv && sv.teams && sv.teams.length && now - sv.at < 12 * 3600000) { yr = { at: now, year: Y, teams: sv.teams }; return cb(); } } catch (e) {}
+  var jobs = [], keys = [], k, lo = new Date(Y, 0, 1).getTime(), hi = new Date(Y + 1, 0, 1).getTime();
+  for (k in YR_IDS) if (YR_IDS.hasOwnProperty(k)) {
+    var p = k.split(':');
+    if (!inList(favList(p[0]), p[1])) continue;
+    keys.push(k);
+    var ss = yrSeasons(p[0], Y);
+    for (var i = 0; i < ss.length; i++) { jobs.push({ k: k, u: ESPN_API + YR_PATH[p[0]] + '/teams/' + YR_IDS[k] + '/schedule?season=' + ss[i] }); jobs.push({ k: k, u: ESPN_API + YR_PATH[p[0]] + '/teams/' + YR_IDS[k] + '/schedule?season=' + ss[i] + '&seasontype=3', post: true }); }
+  }
+  var acc = {};
+  runEach(jobs.length, function (ix, done) {
+    var J = jobs[ix];
+    getJSON(J.u, function (err, data) {
+      var a = acc[J.k] || (acc[J.k] = { seen: {}, team: null, w: 0, l: 0, t: 0, pw: 0, pl: 0, best: null, last: null });
+      if (!err && data) {
+        if (data.team && !a.team) a.team = { abbreviation: data.team.abbreviation || '', name: data.team.shortDisplayName || data.team.nickname || data.team.displayName || '', logo: (data.team.logo || (data.team.logos && data.team.logos[0] && data.team.logos[0].href) || ''), color: data.team.color || '' };
+        var E = data.events || [];
+        for (var i = 0; i < E.length; i++) {
+          var ev = E[i], c = (ev.competitions || [])[0] || {}, t = parseDate(ev.date || c.date).getTime(), st = ((c.status || ev.status || {}).type) || {};
+          if (!(t >= lo && t < hi) || !st.completed || a.seen[ev.id]) continue;
+          var cs = c.competitors || [], me = null, op = null;
+          for (var j = 0; j < cs.length; j++) { if (String(cs[j].id || (cs[j].team && cs[j].team.id)) === YR_IDS[J.k]) me = cs[j]; else op = cs[j]; }
+          var ms = yrScore(me), os = yrScore(op);
+          if (!me || !op || ms === null || os === null) continue;
+          a.seen[ev.id] = 1;
+          var post = J.post || (ev.seasonType && +ev.seasonType.type === 3) || (ev.season && +ev.season.type === 3);
+          var res = me.winner === true || ms > os ? 'w' : (op.winner === true || os > ms ? 'l' : 't');
+          if (post) { if (res === 'w') a.pw++; else if (res === 'l') a.pl++; }
+          if (res === 'w') a.w++; else if (res === 'l') a.l++; else a.t++;
+          var oab = (op.team && (op.team.abbreviation || op.team.shortDisplayName)) || '', nt = (c.notes && c.notes[0] && c.notes[0].headline) || '';
+          var g = { t: t, ms: ms, os: os, opp: oab, home: me.homeAway === 'home', post: !!post, note: nt, res: res };
+          if (res === 'w' && (!a.best || (g.post && !a.best.post) || (g.post === a.best.post && ms - os > a.best.ms - a.best.os))) a.best = g;
+          if (post && (!a.last || t > a.last.t)) a.last = g;
+        }
+      }
+      done();
+    });
+  }, function () {
+    var out = [];
+    for (var i = 0; i < keys.length; i++) {
+      var a = acc[keys[i]], p = keys[i].split(':');
+      if (!a || a.w + a.l + a.t === 0) continue;
+      out.push({ lg: p[0], ab: p[1], team: a.team || { abbreviation: p[1] }, w: a.w, l: a.l, t: a.t, pw: a.pw, pl: a.pl, best: a.best, last: a.last });
+    }
+    yr = { at: now, year: Y, teams: out };
+    try { window.localStorage.setItem('fcw_yr_' + Y, JSON.stringify({ at: now, teams: out })); } catch (e) {}
+    cb();
+  });
+}
+function yrPages() {
+  if (!yrOn()) return [];
+  var P = [], Y = yrYear();
+  if (YR_CHAMPS[Y]) P.push({ lg: 'yr', yr: 'champs', hold: 22, num: 'yrc', of: 1, games: [], key: 'yr:champs' });
+  if (yr.year === Y && yr.teams.length) P.push({ lg: 'yr', yr: 'teams', hold: 22, num: 'yrt', of: 1, games: [], key: 'yr:teams' });
+  return P;
+}
+function yrDate(t) { var d = new Date(t); return MONTHS[d.getMonth()].charAt(0) + MONTHS[d.getMonth()].slice(1).toLowerCase() + ' ' + d.getDate(); }
+function yrHTML(pg) {
+  var Y = yrYear(), h = '', i, sq = (window.innerWidth || 1920) / (window.innerHeight || 1080) < 1.5 ? ' sq' : '';
+  if (pg.yr === 'champs') {
+    var C = YR_CHAMPS[Y] || [];
+    h = '<div class="yrg' + sq + '">';
+    for (i = 0; i < C.length; i++) {
+      var c = C[i], f = c.fav && inList(favList(c.fav.split(':')[0]), c.fav.split(':')[1]);
+      h += '<div class="yrc' + (f ? ' fav' : '') + '" style="animation-delay:' + (0.08 * i).toFixed(2) + 's"><div class="yre">' + esc(c.ev) + '</div><div class="yrw">' + esc(c.who) + '</div>' +
+           '<div class="yrh">' + esc(c.how) + '</div><div class="yrd">' + esc(c.d) + ' · ' + esc(f ? c.favNote : c.note) + '</div></div>';
+    }
+    return h + '</div>';
+  }
+  var T = yr.teams;
+  h = '<div class="yrg yrt' + sq + (T.length > 6 ? ' nine' : '') + '">';
+  for (i = 0; i < T.length; i++) {
+    var x = T[i], b = x.best, ls = x.last, nm = x.team.name || x.ab;
+    var postTxt = x.pw + x.pl ? 'Postseason ' + x.pw + '-' + x.pl + (ls && ls.note ? ' · ' + (ls.res === 'w' ? 'won the ' : 'out in the ') + ls.note.split(' - ')[0] : '') : '';
+    h += '<div class="yrc" style="animation-delay:' + (0.08 * i).toFixed(2) + 's"><div class="yrtop">' + logoHTML({ abbreviation: x.ab, logo: x.team.logo }, x.lg) + '<span class="yrnm">' + esc(nm) + '</span><span class="yrlg">' + esc(LEAGUE_NAMES[x.lg] || x.lg.toUpperCase()) + '</span></div>' +
+         '<div class="yrrec">' + x.w + '-' + x.l + (x.t ? '-' + x.t : '') + '<small>IN ' + Y + '</small></div>' +
+         (postTxt ? '<div class="yrps">' + esc(postTxt) + '</div>' : '') +
+         (b ? '<div class="yrbw"><i>BEST WIN</i> ' + b.ms + '-' + b.os + (b.home ? ' vs ' : ' at ') + esc(b.opp) + ' · ' + esc(yrDate(b.t)) + (b.post ? ' (playoffs)' : '') + '</div>' : '') + '</div>';
+  }
+  return h + '</div>';
 }
 /* =================== ON THE CALENDAR ===================
    The season's big dates, a countdown to each (the next 6 within 75 days). Dates, times and channels as announced
@@ -14170,6 +14304,12 @@ function renderPage() {
     $('cards').innerHTML = sh;
     return;
   }
+  if (pg.yr) {                                        // THE YEAR IN REVIEW
+    renderTabs('yr');
+    $('heading').innerHTML = '<span class="lg">' + yrYear() + ' IN REVIEW</span><span class="sub">' + (pg.yr === 'champs' ? 'The year\u2019s champions' : 'Your teams\u2019 year · every game played in ' + yrYear()) + '</span>';
+    try { $('cards').innerHTML = yrHTML(pg); } catch (err) { $('cards').innerHTML = ''; }
+    return;
+  }
   if (pg.cal) {                                       // ON THE CALENDAR
     renderTabs('cal');
     $('heading').innerHTML = '<span class="lg">ON THE CALENDAR</span><span class="sub">The big dates coming up</span>';
@@ -14838,7 +14978,7 @@ function refreshAll() {
     // the extras in three waves, everything in a wave at once: the second needs the first (rankings, the season calendar,
     // the close-game lists, the missing odds), injuries need the game details
     runAll([loadTeams, loadNews, loadBreaking, loadNflPower, loadCfpOdds, loadPerf, loadH2h, loadGolf, loadEplTable, loadFighters, loadMajorCfb, loadMajorCbb,
-            loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadRecruits, loadSmall, loadWweCards, loadRecords, loadWrap], function () {
+            loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadYear, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadRecruits, loadSmall, loadWweCards, loadRecords, loadWrap], function () {
     runAll([loadChampBackfill, loadCrawlFull, rmExtraFresh, loadPtDetails, loadStandings, loadCfpConf, loadConfChamps, loadBowls, loadHeisman, loadCfpGames], function () {
     loadInjuries(function () {
       panelPhotoCheck();            // upset / close-game score / Bears TD / your team won; new highlight photo
