@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: what's at stake (matchup screen)
+- Your team's game on the matchup screen gets a strip across the top, before and during the game: the seed as it stands right now (every game on today counted as if it ended now), the seed with a win and with a loss, and ESPN's playoff chances (FPI). For example: AS IT STANDS 6 SEED · WITH A WIN 2 SEED · WITH A LOSS 6 SEED · PLAYOFF CHANCES 81%.
+- The NFL from week 9; the NBA, MLB and WNBA once their playoff picture is up; college football shows ESPN's Playoff chances in the regular season. Seeds by record, with ESPN's order breaking ties. `?stakes=0` turns it off.
+
 ## Dec 5 2026: transfer portal tracker
 - Recruiting gets a portal screen for USC and Wisconsin: who's coming in (stars, position, eligibility, the school he's leaving), who's leaving (and the school he lands at, once he picks one), the counts, and the latest portal moves. It runs from mid-December through February whenever anyone's moving, even when the other recruiting screens are off; the remote's RECRUITING button shows it too.
 - The recruiting feed (and each class screen's LATEST) now includes PORTAL IN, PORTAL OUT and LANDS moves for your teams.
