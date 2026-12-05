@@ -28,10 +28,18 @@ colors, brighter when it's ahead, dim when it's behind; its colors trade back an
 when the other team is in yours, and a close finish pulses. When the game ends they go back to how they were.
 After a show each bulb goes back to exactly how it was. With your phone remote's code in lights.json, holding a
 game with the remote narrows the lights to that game (plus your teams, by default) until the hold ends.
+The hub (on by default): this tablet also serves the ticker to the TVs (http://<tablet>:8080/index.html, a copy of the
+GitHub site) and carries the phone remote's messages, all on your home Wi-Fi, so no outside service can limit them.
 Each game show also tells the ticker's screens
 which game it's for (a short note through ntfy.sh), so the TVs jump to that game. Updates itself from GitHub every 6 hours.
 """
 import asyncio
+import hashlib
+import mimetypes
+import random
+import string
+import urllib.error
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import colorsys
 import datetime
 import getpass
@@ -81,7 +89,9 @@ DEFAULTS = {
     'illinois_ranked': True,              # an Illinois school in the college football / basketball Top 25 counts as one of your teams while ranked
     'game_glow': True,                    # while your team plays: a low glow in its colors (brighter ahead, dim behind), a slow pulse in the
                                           # red zone, amber when the other team is in yours, a tense pulse in a close finish (the remote turns it on / off)
-    'glow_brightness': 60,                # the brightest the glow gets (the shows still use 'brightness')
+    'glow_brightness': 60,
+    'hub': True,                          # the tablet is the room's hub: serves the ticker to the TVs and carries the remote's messages
+    'hub_port': 8080,                     # (TVs: http://<this tablet's address>:8080/index.html)                # the brightest the glow gets (the shows still use 'brightness')
 }
 # your teams' colors, already bulb-friendly (a bulb can't show navy or black: those become a bright version or white)
 COLORS = {
@@ -287,6 +297,223 @@ class Bulbs:
             await L.set_hsv(hsv[0], hsv[1], hsv[2], transition=0)
 
 
+# ---------------------------------------------------------------- the hub
+# The lights tablet as the room's own message line and web server, on your home Wi-Fi only:
+#  - the ticker's pages: every page and picture is fetched from the GitHub site and kept on the tablet, so the TVs
+#    load http://<tablet>:8080/index.html (and keep working from the copy if the internet blips; pages are
+#    re-checked every minute, data every 20 seconds, pictures once a week)
+#  - the remote's messages: the phone remote, the TVs and the lights talk through the tablet instead of ntfy.sh,
+#    so no outside service can limit them. The same calls as ntfy.sh (POST /hub/<channel>, GET /hub/<channels>/sse,
+#    GET /hub/<channels>/json), so the pages only swap the address. It serves nothing but its copies of the public site.
+SITE = 'https://justright21-ace.github.io/sports-ticker/'
+CACHE = os.path.join(HOME, 'site')
+KEEP = 60                                   # recent messages kept (a screen that reconnects doesn't need older ones)
+
+
+class Line:
+    """The message line: every channel's recent messages, and everyone waiting for new ones."""
+    def __init__(self):
+        self.cond = threading.Condition()
+        self.msgs = []                      # (seq, dict)
+        self.seq = 0
+
+    def post(self, topic, text):
+        m = {'id': ''.join(random.choice(string.ascii_letters + string.digits) for _ in range(12)), 'time': int(time.time()),
+             'event': 'message', 'topic': topic, 'message': text}
+        with self.cond:
+            self.seq += 1
+            self.msgs.append((self.seq, m))
+            self.msgs = self.msgs[-KEEP:]
+            self.cond.notify_all()
+        return m
+
+    def wait(self, after, topics, timeout):
+        with self.cond:
+            self.cond.wait_for(lambda: self.seq > after, timeout=timeout)
+            return self.seq, [m for s, m in self.msgs if s > after and m['topic'] in topics]
+
+
+LINE = Line()
+
+
+def fresh_for(path):
+    p = path.lower()
+    if p.startswith('data/') or p.endswith('.json'):
+        return 20
+    if p.endswith(('.html', '.js', '.css', '.webmanifest', '/')) or p == '':
+        return 60
+    return 7 * 86400                        # pictures, sounds, fonts
+
+
+class Site:
+    """The GitHub site, with a copy of each file on the tablet."""
+    def __init__(self):
+        self.mem, self.lock = {}, threading.Lock()
+        os.makedirs(CACHE, exist_ok=True)
+
+    def _file(self, path):
+        return os.path.join(CACHE, hashlib.sha1(path.encode('utf-8')).hexdigest())
+
+    def get(self, path):
+        now = time.time()
+        hit = self.mem.get(path)
+        if hit is None:
+            try:
+                with open(self._file(path) + '.json') as f:
+                    meta = json.load(f)
+                with open(self._file(path), 'rb') as f:
+                    hit = (f.read(), meta['ct'], meta['t'], meta.get('code', 200))
+                self.mem[path] = hit
+            except Exception:
+                hit = None
+        if hit and now - hit[2] < fresh_for(path):
+            return hit
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(SITE + path, headers={'User-Agent': 'fancave-hub'}), timeout=15)
+            body, code = r.read(), r.status
+            ct = r.headers.get('Content-Type') or mimetypes.guess_type(path)[0] or 'application/octet-stream'
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                body, code, ct = b'not found', 404, 'text/plain'
+            elif hit:
+                return hit
+            else:
+                return (b'the site is unreachable right now', 'text/plain', now, 502)
+        except Exception:
+            if hit:
+                return hit                  # the internet blipped: serve the copy
+            return (b'the site is unreachable right now', 'text/plain', now, 502)
+        hit = (body, ct, now, code)
+        with self.lock:
+            self.mem[path] = hit
+            if len(self.mem) > 400:
+                self.mem.pop(next(iter(self.mem)))
+        if code == 200:
+            try:
+                with open(self._file(path), 'wb') as f:
+                    f.write(body)
+                with open(self._file(path) + '.json', 'w') as f:
+                    json.dump({'ct': ct, 't': now, 'code': code, 'path': path}, f)
+            except Exception:
+                pass
+        return hit
+
+
+SITE_COPY = Site()
+
+
+class Handler(BaseHTTPRequestHandler):
+    protocol_version = 'HTTP/1.1'
+
+    def log_message(self, *a):              # quiet: the lights log is for the lights
+        pass
+
+    def _send(self, code, body, ct, extra=None):
+        self.send_response(code)
+        self.send_header('Content-Type', ct)
+        self.send_header('Content-Length', str(len(body)))
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.send_header('Cache-Control', 'no-cache')
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
+        self.end_headers()
+        if self.command != 'HEAD':
+            self.wfile.write(body)
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.send_header('Access-Control-Allow-Methods', 'GET, POST, PUT')
+        self.send_header('Access-Control-Allow-Headers', '*')
+        self.send_header('Content-Length', '0')
+        self.end_headers()
+
+    def _path(self):
+        p = self.path
+        if p.startswith('http://') or p.startswith('https://'):       # asked through a proxy: just the path
+            p = '/' + p.split('://', 1)[1].split('/', 1)[-1] if '/' in p.split('://', 1)[1] else '/'
+        return p.split('?')[0]
+
+    def do_POST(self):
+        path = self._path()
+        if not path.startswith('/hub/'):
+            return self._send(404, b'not found', 'text/plain')
+        topic = path[5:].strip('/')
+        n = int(self.headers.get('Content-Length') or 0)
+        text = self.rfile.read(min(n, 8192)).decode('utf-8', 'replace') if n else ''
+        if not topic or '/' in topic or ',' in topic:
+            return self._send(400, b'bad channel', 'text/plain')
+        m = LINE.post(topic, text)
+        self._send(200, json.dumps(m).encode(), 'application/json')
+
+    do_PUT = do_POST
+
+    def do_HEAD(self):
+        self.do_GET()
+
+    def do_GET(self):
+        path = self._path()
+        if path.startswith('/hub/'):
+            parts = path[5:].strip('/').split('/')
+            if len(parts) == 2 and parts[1] in ('sse', 'json'):
+                return self._stream(parts[0].split(','), parts[1])
+            if parts == ['health']:
+                return self._send(200, b'ok', 'text/plain')
+            return self._send(404, b'not found', 'text/plain')
+        rel = path.lstrip('/')
+        if rel == '' or rel.endswith('/'):
+            rel += 'index.html'
+        if '..' in rel or rel.startswith(('tools/', '.')):
+            return self._send(404, b'not found', 'text/plain')
+        body, ct, _, code = SITE_COPY.get(rel)
+        self._send(code, body, ct)
+
+    def _stream(self, topics, kind):
+        self.send_response(200)
+        self.send_header('Content-Type', 'text/event-stream' if kind == 'sse' else 'application/x-ndjson')
+        self.send_header('Cache-Control', 'no-cache')
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.send_header('Connection', 'close')
+        self.end_headers()
+        self.close_connection = True
+        after = LINE.seq
+
+        def out(obj):
+            line = json.dumps(obj)
+            self.wfile.write((('data: ' + line + '\n\n') if kind == 'sse' else (line + '\n')).encode())
+            self.wfile.flush()
+
+        try:
+            if kind == 'sse':
+                self.wfile.write(b': open\n\n')
+                self.wfile.flush()
+            else:
+                out({'event': 'open', 'time': int(time.time())})
+            while True:
+                after, got = LINE.wait(after, topics, 25)
+                for m in got:
+                    out(m)
+                if not got:                 # nothing for a while: a keepalive, so nothing in between thinks the line is dead
+                    if kind == 'sse':
+                        self.wfile.write(b': keepalive\n\n')
+                        self.wfile.flush()
+                    else:
+                        out({'event': 'keepalive', 'time': int(time.time())})
+        except Exception:
+            return
+
+
+def hub_serve(port=8080):
+    srv = ThreadingHTTPServer(('0.0.0.0', port), Handler)
+    srv.daemon_threads = True
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    return srv
+
+
+NTFY = ['https://ntfy.sh/']                     # where the messages go: the tablet's own hub once it's running
+
+
 # ---------------------------------------------------------------- games
 def get_json(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 fancave-lights'})
@@ -301,7 +528,7 @@ def tell_screens(cfg, info):
     if not info or not cfg.get('screen_follow') or not ch:
         return
     try:
-        req = urllib.request.Request('https://ntfy.sh/' + ch, data=json.dumps(info).encode(),
+        req = urllib.request.Request(NTFY[0] + ch, data=json.dumps(info).encode(),
                                      headers={'User-Agent': 'fancave-lights'}, method='POST')
         urllib.request.urlopen(req, timeout=8).read()
         log('screens told:', info.get('lg'), info.get('away'), '@', info.get('home'))
@@ -713,7 +940,7 @@ class Watcher:
                'showing': ('Only %s @ %s%s' % (f['away'], f['home'], ' + your teams' if self.cfg.get('focus_keep_my_teams', True) else '')) if f else 'Your teams + big games'}
         def go():
             try:
-                urllib.request.urlopen(urllib.request.Request('https://ntfy.sh/fancave-remote-' + code, data=json.dumps(msg).encode(),
+                urllib.request.urlopen(urllib.request.Request(NTFY[0] + 'fancave-remote-' + code, data=json.dumps(msg).encode(),
                                                               headers={'User-Agent': 'fancave-lights'}, method='POST'), timeout=8).read()
             except Exception as e:
                 log('remote: answer failed:', type(e).__name__, e)
@@ -756,7 +983,7 @@ class Watcher:
         while True:
             t0 = time.time()
             try:
-                r = urllib.request.urlopen(urllib.request.Request('https://ntfy.sh/fancave-remote-%s/json' % code, headers={'User-Agent': 'fancave-lights'}), timeout=120)
+                r = urllib.request.urlopen(urllib.request.Request(NTFY[0] + 'fancave-remote-%s/json' % code, headers={'User-Agent': 'fancave-lights'}), timeout=120)
                 log('remote: listening')
                 self.say()
                 for line in r:
@@ -1122,6 +1349,14 @@ async def cmd_run():
             return
         lp.default_exception_handler(ctx)
     loop.set_exception_handler(quiet)
+    if cfg.get('hub', True):
+        try:
+            hub_serve(int(cfg.get('hub_port', 8080)))
+            NTFY[0] = 'http://127.0.0.1:%d/hub/' % int(cfg.get('hub_port', 8080))
+            ip = my_ip() or '<this tablet>'
+            log('hub: on. TVs: http://%s:%d/index.html (matchup.html, stats.html) | remote: http://%s:%d/remote.html' % (ip, int(cfg.get('hub_port', 8080)), ip, int(cfg.get('hub_port', 8080))))
+        except Exception as e:
+            log('hub: could not start (%s: %s), using ntfy.sh' % (type(e).__name__, e))
     w = Watcher(cfg, Bulbs(cfg))
     if cfg.get('remote_code'):
         log('remote: on (holding a game narrows the lights to it%s)' % (' + your teams' if cfg.get('focus_keep_my_teams', True) else ''))
