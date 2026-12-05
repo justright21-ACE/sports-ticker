@@ -1,0 +1,50 @@
+== https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261204&groups=50&limit=400
+HTTP/2 200 
+access-control-allow-origin: *
+--
+HTTP/2 200 
+access-control-allow-origin: *
+--
+HTTP/2 200 
+access-control-allow-origin: *
+--
+== https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261204&groups=50&limit=400&_=7
+HTTP/2 200 
+access-control-allow-origin: *
+--
+HTTP/2 200 
+access-control-allow-origin: *
+--
+HTTP/2 200 
+access-control-allow-origin: *
+--
+== https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261204&groups=80&limit=300
+HTTP/2 200 
+access-control-allow-origin: *
+--
+HTTP/2 200 
+access-control-allow-origin: *
+--
+HTTP/2 200 
+access-control-allow-origin: *
+--
+== https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard
+HTTP/2 200 
+access-control-allow-origin: *
+--
+HTTP/2 200 
+access-control-allow-origin: *
+--
+HTTP/2 200 
+access-control-allow-origin: *
+--
+== https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401827000
+HTTP/2 200 
+access-control-allow-origin: *
+--
+HTTP/2 200 
+access-control-allow-origin: *
+--
+HTTP/2 200 
+access-control-allow-origin: *
+--
