@@ -127,7 +127,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-05g';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-05h';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -224,7 +224,17 @@ function loadGames() {
                    as: A.score, hs: H.score, ar: rk(A), hr: rk(H), state: st.state, detail: st.shortDetail || '', t: Date.parse(ev.date), fav: fav, tv: tvOf(c, l[0], A, H), more: (l[0] === 'ncaab' || l[0] === 'ncaaf') && !fav && !rk(A) && !rk(H) ? l[0] : '' });   // every other D-I game: under More college basketball
       });
     }).catch(function () {});
-  })).then(function () { games = out; drawGames(); loadStars(); drawMine(); });
+  }).concat(jobs.some(function (l) { return l[0] === 'ncaaf'; }) ? [fetch('https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=' + day + '&groups=81&limit=200').then(function (r) { return r.json(); }).then(function (d) {
+    (d.events || []).forEach(function (ev) {              // FCS: the playoffs, the SWAC title game, the Celebration Bowl (any FCS game in December)
+      var c = ev.competitions && ev.competitions[0], cs = (c && c.competitors) || [], A = cs.filter(function (x) { return x.homeAway === 'away'; })[0], H = cs.filter(function (x) { return x.homeAway === 'home'; })[0];
+      var note = ((c && c.notes || [])[0] || {}).headline || '';
+      if (!A || !H || !(/FCS Championship|SWAC Championship|MEAC Championship|Celebration Bowl/i.test(note) || new Date(ev.date).getMonth() === 11)) return;
+      var st = (ev.status && ev.status.type) || {};
+      out.push({ me: '', col: '', path: 'football/college-football', sit: null, lg: 'ncaaf', tag: /FCS Championship/i.test(note) ? 'FCS' : 'HBCU', id: String(ev.id), a: A.team.abbreviation, h: H.team.abbreviation,
+                 an: A.team.shortDisplayName || A.team.displayName, hn: H.team.shortDisplayName || H.team.displayName, as: A.score, hs: H.score, ar: 0, hr: 0, state: st.state, detail: st.shortDetail || '', t: Date.parse(ev.date),
+                 fav: false, tv: tvOf(c, 'ncaaf', A, H), more: '' });
+    });
+  }).catch(function () {})] : [])).then(function () { games = out; drawGames(); loadStars(); drawMine(); });
   loadNassr(day, day, function (L) { nassrToday = L; drawMine(); });
   if (Date.now() - nextAt > 15 * 60000) loadNext();
 }
