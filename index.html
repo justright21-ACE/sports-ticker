@@ -5238,6 +5238,7 @@ function muAll() {
   add(state.data.ncaaf && state.data.ncaaf.games, 'ncaaf');
   try { add(cfbGames(), 'ncaaf'); add(bowlGames(), 'ncaaf'); } catch (e) {}
   add(muExtra.games, 'ncaaf');
+  add(muExtra.fcs, 'ncaaf');                         // FCS: the playoffs, the SWAC title game, the Celebration Bowl (red zone too)
   if (CONFIG.muTeam) { add(state.data.nba && state.data.nba.games, 'nba'); add(state.data.mlb && state.data.mlb.games, 'mlb'); add(state.data.nhl && state.data.nhl.games, 'nhl'); add(state.data.ncaab && state.data.ncaab.games, 'ncaab'); }
   return out;
 }
@@ -5272,6 +5273,19 @@ function muFetch(every) {                       // the whole college slate (a pi
     var out = [], evs = data.events || [];
     for (var i = 0; i < evs.length; i++) { var g = fromEspn(evs[i], 'ncaaf'); if (g) { g.raw = evs[i]; out.push(g); } }
     muExtra.games = out;
+  });
+  if (!CONFIG.smallPo) return;
+  getJSON(ESPN_API + 'football/college-football/scoreboard?dates=' + ymd(new Date(t - 4 * 3600000)).replace(/-/g, '') + '&groups=81&limit=200', function (err, data) {
+    if (err || !data) return;
+    var out = [], evs = data.events || [];
+    for (var i = 0; i < evs.length; i++) {
+      var note = ((((evs[i].competitions || [])[0] || {}).notes || [])[0] || {}).headline || '', ok = false;
+      for (var q = 0; q < SMALL_DIVS.length; q++) if (SMALL_DIVS[q][0] === '81' && smallMatch(q, note, evs[i])) ok = true;
+      if (!ok) continue;
+      var g = fromEspn(evs[i], 'ncaaf');
+      if (g) { g.raw = evs[i]; g.teams.away.rank = 0; g.teams.home.rank = 0; out.push(g); }
+    }
+    muExtra.fcs = out;
   });
 }
 /* the games the matchup view is for: NFL primetime / special games, the Bears, USC, Wisconsin, and the
@@ -13119,6 +13133,7 @@ function loadSmall(cb) {
         var g = fromEspn(evs[e], 'ncaaf');
         if (!g || !g.teams || !g.teams.away || !g.teams.home) continue;
         g.teams.away.rank = 0; g.teams.home.rank = 0;          // ESPN's number here is the regional seed, not a national ranking
+        g.raw = evs[e];                                         // the full feed: the red-zone tag on the cards
         g.div = dv; g.note = note; g.tag = '';            // the page heading names the round
         got[g.id] = g;
       }

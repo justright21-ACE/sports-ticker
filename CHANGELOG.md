@@ -6,6 +6,7 @@ The short guide is in [README.md](README.md); every option, always current, is o
 ## Dec 5 2026: the SWAC title game and the Celebration Bowl
 - The FCS · D-II tab gets an HBCU FOOTBALL section: the SWAC Championship and the Celebration Bowl (the SWAC champion vs. the MEAC champion), with score pages and a crawl stretch, the same as the FCS playoffs. Any other FCS game in December that isn't a playoff game counts too (those are the only two), so it works even if ESPN's game note is worded differently. The MEAC has no title game; its champion plays in the Celebration Bowl.
 - The tab names the divisions that have games up (today: FCS · HBCU).
+- Red zone includes them: the matchup screen's red-zone mode (and its pick of the best football game on) looks at the FCS playoff games, the SWAC title game and the Celebration Bowl too, refreshed every 20 seconds like the FBS games, and their cards get the red-zone tag.
 - The remote's Today's games lists FCS playoff games and these HBCU games (tagged FCS / HBCU), and tapping one puts it on the TVs (the TVs look in ESPN's FCS scoreboard for a pick they can't find in the FBS one).
 
 ## Dec 5 2026: your teams at the top of the remote
