@@ -46,6 +46,7 @@ import getpass
 import ipaddress
 import re
 import json
+import math
 import os
 import sys
 import threading
@@ -100,6 +101,15 @@ DEFAULTS = {
     'quiet_start': 23, 'quiet_end': 7, 'quiet_brightness': 35,
     'milestones': True,                   # Wembanyama milestones, a Bears franchise record, Ronaldo's 1,000th goal: their own light shows
     'fight_songs': True,                  # NFL and college touchdowns: the dance follows the team's fight song (its tempo and feel; the opening line's rhythm for the old ones)
+    'sound': False,                       # sound through a Bluetooth speaker paired with this tablet (needs the Termux:API app + pkg install termux-api).
+                                          # OFF until you turn it on:  python fancave_lights.py sound on   (see "sound" below)
+    'sound_mode': 'all',                  # all: calls + drums and horns with the shows | calls: spoken calls only | off
+    'sound_volume': 9,                    # the tablet's media volume, 0-15
+    'sound_quiet_volume': 4,              # during quiet hours
+    'sound_sync_ms': 300,                 # the speaker starts a moment after it's told to: the lights wait this long so the drums land on the pulses
+    'sound_keepalive_min': 0,             # a speaker that switches itself off when idle: an inaudible sound every this many minutes (0: off)
+    'sound_require_bt': True,             # play only when a Bluetooth speaker is connected (never out of the tablet's own speaker)
+    'sound_calls': {'scores': True, 'redzone': True, 'leads': True, 'close': True, 'pregame': True, 'finals': True, 'milestones': True},
     'dance': True,                        # touchdowns (your teams, big games, the game you hold with the remote) and Ronaldo's goals: the bulbs dance (False: flash together)
     'hub': True,                          # the tablet is the room's hub: serves the ticker to the TVs and carries the remote's messages
     'hub_port': 8080,                     # (TVs: http://<this tablet's address>:8080/index.html)                # the brightest the glow gets (the shows still use 'brightness')
@@ -900,6 +910,243 @@ def fight_show(spec, c1, c2):
     return d
 
 
+# ---------------------------------------------------------------- sound (framework: off until "sound on")
+# Everything is made here: drum hits, a horn chord, a crowd roar, synthesized as WAV files (no recordings are copied), and spoken calls
+# through Android's text-to-speech. Played through Termux:API (termux-media-player, termux-tts-speak, termux-volume) to the Bluetooth
+# speaker paired with this tablet. The drums follow the light show's own steps, so they land on the pulses.
+SOUNDS = os.path.join(HOME, 'sounds')
+SR = 22050
+
+
+def _env_noise(n, tau, amp=1.0, hp=False):
+    out, prev = [], 0.0
+    for i in range(n):
+        v = random.uniform(-1, 1)
+        if hp:
+            v, prev = v - prev, v                                     # a rough high-pass: brighter noise (hats, cymbals)
+        out.append(amp * v * math.exp(-i / (tau * SR)))
+    return out
+
+
+def _kick():
+    n, ph, out = int(0.32 * SR), 0.0, []
+    for i in range(n):
+        t = i / SR
+        ph += 2 * math.pi * (48 + 110 * math.exp(-t / 0.045)) / SR    # the pitch drops fast: a thump
+        out.append(math.sin(ph) * math.exp(-t / 0.13))
+    return out
+
+
+def _snare(amp=0.7):
+    n = int(0.24 * SR)
+    nz = _env_noise(n, 0.055, amp)
+    return [nz[i] + 0.35 * amp * math.sin(2 * math.pi * 185 * i / SR) * math.exp(-i / (0.045 * SR)) for i in range(n)]
+
+
+def _horn(dur=1.5, root=233.08):
+    """A brass-like chord (root, major third, fifth, octave), a few harmonics each, a quick swell and a fade."""
+    n, out = int(dur * SR), []
+    notes = [root, root * 1.26, root * 1.5, root * 2]
+    for i in range(n):
+        t = i / SR
+        env = min(1.0, t / 0.06) * (1.0 if t < dur - 0.35 else max(0.0, (dur - t) / 0.35))
+        vib = 1 + 0.004 * math.sin(2 * math.pi * 5.5 * t)
+        v = 0.0
+        for f in notes:
+            for h in range(1, 6):
+                v += math.sin(2 * math.pi * f * h * vib * t) / (h * 1.6)
+        out.append(0.16 * env * v)
+    return out
+
+
+def _roar(dur=2.6):
+    n, out, lp = int(dur * SR), [], 0.0
+    for i in range(n):
+        t = i / SR
+        lp += 0.12 * (random.uniform(-1, 1) - lp)                     # low-passed noise: a crowd, not static
+        env = min(1.0, t / 0.5) * (1.0 if t < dur - 1.0 else max(0.0, (dur - t) / 1.0))
+        out.append(1.8 * lp * env * (1 + 0.15 * math.sin(2 * math.pi * 0.7 * t)))
+    return out
+
+
+_KIT = {}
+
+
+def _kit():
+    if not _KIT:
+        _KIT.update({'kick': _kick(), 'snare': _snare(0.75), 'soft': _snare(0.35), 'hat': _env_noise(int(0.06 * SR), 0.018, 0.35, hp=True),
+                     'crash': _env_noise(int(1.3 * SR), 0.45, 0.45, hp=True), 'horn': _horn(), 'roar': _roar()})
+    return _KIT
+
+
+def _write_wav(path, buf):
+    import array
+    import wave
+    peak = max(0.001, max(abs(x) for x in buf)) if buf else 1
+    k = min(1.0, 0.9 / peak)
+    a = array.array('h', (int(max(-1.0, min(1.0, x * k)) * 32767) for x in buf))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(a.tobytes())
+
+
+def drum_track(steps, roar=True):
+    """The show's drums, from its own steps: the big hit (every light in the team color, full) = kick + snare; a softer one = a light snare;
+    the other color moving bulb to bulb = a hat; quick color trades = a snare roll; the white pop = a crash with the horn; fades and dark = nothing.
+    Returns the samples, the same length as the show."""
+    kit, t, hits = _kit(), 0.0, []
+    for st in steps:
+        cols, sec = st[0], st[1]
+        bri = st[2] if len(st) > 2 and st[2] else 100
+        ms = st[3] if len(st) > 3 else 0
+        if isinstance(cols, (list, tuple)):
+            if len(cols) == 1 and cols[0] == 'ffffff':
+                hits += [(t, 'crash', 1.0), (t, 'kick', 1.0), (t, 'horn', 1.0)]
+            elif len(cols) == 1 and cols[0] != '000000' and not ms:
+                hits += [(t, 'kick', 1.0), (t, 'snare', 0.9)] if bri >= 90 else [(t, 'soft', 1.0)]
+            elif len(cols) == 3 and not ms:
+                hits.append((t, 'hat', 1.0))
+            elif len(cols) == 2 and sec < 0.45 and not ms:
+                hits.append((t, 'snare', 0.7))
+        t += sec
+    if roar:
+        hits.append((max(0.0, t - 2.6), 'roar', 0.8))
+    buf = [0.0] * int((t + 1.5) * SR)
+    for at, k, g in hits:
+        smp, o = kit[k], int(at * SR)
+        for i in range(min(len(smp), len(buf) - o)):
+            buf[o + i] += g * smp[i]
+    return buf
+
+
+def _say_num(x):
+    return str(int(x)) if str(x).lstrip('-').isdigit() else str(x)
+
+
+class Sound:
+    """The speaker: on only when lights.json says "sound": true, and only with a Bluetooth speaker connected (unless sound_require_bt is false)."""
+    def __init__(self, cfg):
+        self.cfg, self.vol, self.warned, self.busy_until = cfg, None, set(), 0
+
+    def tools(self):
+        import shutil
+        return bool(shutil.which('termux-media-player') and shutil.which('termux-tts-speak'))
+
+    def on(self, movie=0):
+        return bool(self.cfg.get('sound')) and self.cfg.get('sound_mode', 'all') != 'off' and not (movie and time.time() < movie)
+
+    def _once(self, key, *msg):
+        if key not in self.warned:
+            self.warned.add(key)
+            log(*msg)
+
+    async def _run(self, *args, wait=True):
+        try:
+            p = await asyncio.create_subprocess_exec(*args, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL)
+            if not wait:
+                return ''
+            out, _ = await asyncio.wait_for(p.communicate(), timeout=20)
+            return out.decode('utf-8', 'replace')
+        except Exception as e:
+            self._once('run:' + args[0], 'sound:', args[0], 'failed:', type(e).__name__, e, '(is Termux:API installed? pkg install termux-api)')
+            return None
+
+    async def ready(self):
+        """Tools there, and (if asked) a Bluetooth speaker connected. termux-audio-info's answer differs by version: anything in it that
+        says Bluetooth is on counts; if it can't tell, play anyway (and say so once in the log)."""
+        if not self.tools():
+            self._once('tools', 'sound: the Termux:API tools are missing (install the Termux:API app, then: pkg install termux-api)')
+            return False
+        if not self.cfg.get('sound_require_bt', True):
+            return True
+        out = await self._run('termux-audio-info')
+        if not out:
+            self._once('bt?', "sound: can't tell whether the Bluetooth speaker is connected (termux-audio-info); playing anyway")
+            return True
+        try:
+            info = json.loads(out)
+        except ValueError:
+            return True
+        txt = json.dumps(info).lower()
+        if 'bluetooth' not in txt:
+            self._once('bt?', "sound: termux-audio-info doesn't mention Bluetooth; playing anyway")
+            return True
+        for k, v in info.items():
+            if 'bluetooth' in str(k).lower() and v in (True, 'true', 'on', 1, 'connected'):
+                return True
+            if isinstance(v, str) and 'bluetooth' in v.lower():
+                return True
+        self._once('nobt', 'sound: no Bluetooth speaker connected: staying quiet (sound_require_bt)')
+        return False
+
+    async def volume(self):
+        v = int(self.cfg.get('sound_quiet_volume', 4) if quiet_now(self.cfg) else self.cfg.get('sound_volume', 9))
+        v = max(0, min(15, v))
+        if v != self.vol:
+            if await self._run('termux-volume', 'music', str(v)) is not None:
+                self.vol = v
+
+    async def speak(self, text):
+        if not text:
+            return
+        log('sound: "%s"' % text)
+        await self._run('termux-tts-speak', '-r', '1.05', '-s', 'MUSIC', text, wait=False)
+
+    async def play(self, path):
+        await self._run('termux-media-player', 'play', path, wait=False)
+
+    def wav_for(self, steps, roar=True):
+        key = hashlib.sha1(repr((steps, roar)).encode()).hexdigest()[:16]
+        path = os.path.join(SOUNDS, 'show-%s.wav' % key)
+        if not os.path.exists(path):
+            _write_wav(path, drum_track(steps, roar))
+        return path
+
+    async def show(self, steps, kind, call):
+        """With a light show: the drums (mode "all") and the call. Returns once the sound has been started."""
+        if not await self.ready():
+            return False
+        await self.volume()
+        if self.cfg.get('sound_mode', 'all') == 'all' and kind in ('fight', 'dance', 'win', 'gw', 'wemby', 'bearsrec', 'cr7k'):
+            path = await asyncio.to_thread(self.wav_for, steps, kind in ('fight', 'dance', 'win', 'gw', 'cr7k'))
+            await self.play(path)
+        await self.speak(call)
+        return True
+
+    async def call(self, text):
+        if await self.ready():
+            await self.volume()
+            await self.speak(text)
+
+    async def keepalive(self):
+        """A second of very faint noise (not pure silence: some speakers only count real sound as "in use")."""
+        path = os.path.join(SOUNDS, 'keepalive.wav')
+        if not os.path.exists(path):
+            import array
+            import wave
+            os.makedirs(SOUNDS, exist_ok=True)
+            with wave.open(path, 'wb') as w:
+                w.setnchannels(1)
+                w.setsampwidth(2)
+                w.setframerate(SR)
+                w.writeframes(array.array('h', (int(random.uniform(-1, 1) * 40) for _ in range(SR))).tobytes())
+        if await self.ready():
+            await self.play(path)
+
+
+def team_word(t):
+    """How a call names a team: the nickname for pro teams (Bears), the school for college (Wisconsin)."""
+    return str(t.get('shortDisplayName') or t.get('location') or t.get('name') or t.get('abbreviation') or '').strip()
+
+
+def verb_s(name, base):
+    """Bears lead / Wisconsin leads."""
+    return base if name.lower().endswith('s') and not name.lower().endswith(('ss', 'us')) else base + 's'
+
+
 def dance(c1, c2):
     """Your team's touchdown: the bulbs dance instead of flashing together, each its own part (about 14 seconds).
     Steps: ([a color per bulb], seconds, brightness %, fade ms); the list repeats across however many bulbs there are."""
@@ -1003,6 +1250,7 @@ class Watcher:
         self.done = self._load_done()                                 # milestones already celebrated (kept in milestones-done.json)
         self.post = []                                                # postgame: your team's final, for the glow loop (win: ease back; loss: a slow fade)
         self.movie = 0                                                # movie night: no shows or glow until this time (0: off)
+        self.sound, self.names, self.edges = Sound(cfg), {}, {}       # sound (off unless "sound": true), team names for the calls, what's been called
         CFG_TZ[0] = cfg['timezone']
         CFG_TOP10[0] = bool(cfg.get('top10_matchups', True))
 
@@ -1080,6 +1328,7 @@ class Watcher:
                 continue
             gid = str(ev.get('id'))
             self.games[gid] = (str(a['team'].get('abbreviation') or ''), str(h['team'].get('abbreviation') or ''))
+            self.names[gid] = (team_word(a['team']), team_word(h['team']))
             if fin and self.focus and self.focus.get('end') == 'final' and self.is_focus(lg, gid, *self.games[gid]):
                 self.focus['until'] = min(self.focus['until'], time.time() + 900)   # held until the final: done 15 minutes after it
             if ours and live:
@@ -1095,6 +1344,12 @@ class Watcher:
                 if 0 < t0 - time.time() <= 30 * 60:                   # pregame: the bulbs fade into your team's colors
                     self.glow_note(lg, gid, comp, side, ours, 0, 0, 0)
                     self.amb[gid]['pre'] = True
+                    if self.sound.on(self.movie) and self.edge(gid + ':pre', True):
+                        nm = team_word(side[ours[0]]['team'])
+                        tv = ''
+                        for b in comp.get('broadcasts') or []:
+                            tv = tv or ', '.join(b.get('names') or [])
+                        self.call_later('%s %s off in about 30 minutes%s.' % (nm, 'kick' if lg in ('nfl', 'ncaaf') else 'start', ' on ' + tv if tv else ''), 'pregame')
                 else:
                     self.amb.pop(gid, None)
             else:
@@ -1311,6 +1566,13 @@ class Watcher:
         close = {'nfl': 8, 'ncaaf': 8, 'nba': 6, 'wnba': 6, 'ncaab': 6, 'nhl': 1, 'mlb': 2}.get(lg, 1)
         secs = clock_secs(comp)
         tense = abs(my - th) <= close and (per > reg or (per == reg and (lg == 'mlb' or 0 <= secs <= 120)))
+        if self.sound.on(self.movie):
+            nm = team_word(side[me]['team'])
+            if self.edge(gid + ':rz', rz):
+                dd = str(sit.get('downDistanceText') or '').replace('&', 'and')
+                self.call_later('%s in the red zone%s.' % (nm, ', ' + dd if dd else ''), 'redzone')
+            if self.edge(gid + ':tense', tense):
+                self.call_later('Close finish. ' + self.score_words(gid), 'close')
         self.amb[gid] = {'lg': lg, 'ab': ab(me), 'cols': team_colors(lg, side[me]['team']), 'lead': (my > th) - (my < th),
                          'rz': rz, 'opp': opp, 'tense': tense, 'at': time.time(), 'focus': self.is_focus(lg, gid, ab('away'), ab('home')), 'pre': False}
 
@@ -1337,6 +1599,13 @@ class Watcher:
         who = ab(lead) if lead else 'tied'
         if old.get('neutral') and old.get('ab') != who:
             log('game glow:', '%s %s-%s %s:' % (ab('away'), sa, sh, ab('home')), (who + ' takes the lead') if lead else 'tied up')
+            if lead:
+                nm = team_word(side[lead]['team'])
+                self.call_later('%s %s the lead, %d to %d.' % (nm, verb_s(nm, 'take'), max(sa, sh), min(sa, sh)), 'leads')
+            else:
+                self.call_later('Tied up at %d.' % sa, 'leads')
+        if self.sound.on(self.movie) and self.edge(gid + ':tense', tense):
+            self.call_later('Close finish. ' + self.score_words(gid), 'close')
         self.amb[gid] = {'lg': lg, 'ab': who, 'neutral': True, 'big': big, 'margin': abs(sa - sh),
                          'cols': cols(rz) if rz else (cols(lead) if lead else cols('away')),
                          'tie2': '' if lead else (cols('home')[0] or 'ffffff'), 'lead': 1 if lead else 0,
@@ -1441,6 +1710,9 @@ class Watcher:
             me = ours[0]
             self.post.append({'res': 'w' if w in ours else 'l', 'cols': team_colors(lg, side[w if w in ours else me]['team']),
                               'at': time.time() + float(self.cfg['delay_sec']) + 3})
+        if ours and w not in ours:
+            nm = team_word(side[ours[0]]['team'])
+            self.call_later('Final. %s %s, %d to %d.' % (nm, verb_s(nm, 'fall'), max(sa, sh), min(sa, sh)), 'finals')
         if ours and w in ours and self.cfg['moments'].get('wins'):
             self.add(lg, gid + ':win', side[w]['team'], 'WIN', 'win', 0)
         elif basket and w in sides:
@@ -1451,6 +1723,7 @@ class Watcher:
         if gap and now - self.last.get(key, 0) < gap and kind not in ('gw', 'win'):   # the same team again within a minute: one show
             return
         self.last[key] = now
+        said = kind                                                   # (the call goes by what happened: a touchdown, before it becomes a dance / fight song)
         if kind == 'td' and self.cfg.get('dance', True):
             kind = 'dance'                                            # every touchdown the lights show (your teams, big games, the game you're holding): a dance
             spec = fight_of(lg, team) if self.cfg.get('fight_songs', True) else None
@@ -1465,10 +1738,68 @@ class Watcher:
         if self.focused() and not self.is_focus(lg, gid, aw, hm) and not (prio == 0 and self.cfg.get('focus_keep_my_teams', True)):
             log('skipped (remote focus):', label)                    # you're holding another game with the remote
             return
-        info = {'lg': lg, 'id': gid, 'away': aw, 'home': hm, 'team': team.get('abbreviation', ''), 'what': what, 'kind': 'dance' if kind == 'fight' else kind}
+        info = {'lg': lg, 'id': gid, 'away': aw, 'home': hm, 'team': team.get('abbreviation', ''), 'what': what, 'kind': 'dance' if kind == 'fight' else kind,
+                'call': self.call_for(lg, gid, team, what, said)}
         self.seq += 1
         self.queue.put_nowait((prio, self.seq, now + float(self.cfg['delay_sec']), now, kind, team_colors(lg, team), cols2, label, info))
         log('score:' if prio == 0 else 'big game:', label)
+
+    # ---- the spoken calls
+    def score_words(self, gid):
+        """'Bears lead 14 to 10' / 'Tied at 14', from the latest score."""
+        sc, nm = self.seen.get(gid), self.names.get(gid)
+        if not sc or not nm:
+            return ''
+        a, h = int(sc.get('a') or 0), int(sc.get('h') or 0)
+        if a == h:
+            return 'Tied at %d.' % a
+        who = nm[0] if a > h else nm[1]
+        return '%s %s %d to %d.' % (who, verb_s(who, 'lead'), max(a, h), min(a, h))
+
+    def call_for(self, lg, gid, team, what, kind):
+        flags = self.cfg.get('sound_calls') or {}
+        t = team_word(team) or str(team.get('abbreviation', ''))
+        w = re.sub(r'\s*\(.*?\)\s*$', '', str(what or '')).strip()
+        if kind in ('wemby', 'bearsrec', 'cr7k') or lg == 'cr7':
+            if not flags.get('milestones', True):
+                return ''
+            if lg == 'cr7':
+                m = re.search(r'No\. ?([\d,]+)', w)
+                return 'Ronaldo scores!' + (' Goal number %s.' % m.group(1) if m else '')
+            return w.capitalize().replace('Wembanyama', 'Wembanyama,') + '!'
+        if kind == 'win':
+            sc, nm = self.seen.get(gid) or {}, self.names.get(gid)
+            if not flags.get('finals', True) or not sc:
+                return ''
+            a, h = int(sc.get('a') or 0), int(sc.get('h') or 0)
+            return 'Final. %s %s, %d to %d!' % (t, verb_s(t, 'win'), max(a, h), min(a, h))
+        if not flags.get('scores', True) or kind in ('kick',):
+            return 'Kickoff.' if kind == 'kick' and flags.get('scores', True) else ''
+        if kind == 'turnover':
+            return 'Turnover! %s %s it away.' % (t, verb_s(t, 'take'))
+        head = {'td': 'Touchdown, %s!', 'gw': 'Game winner! %s!'}.get(kind) or ('%s, %s.' % (w.capitalize() or 'Score', '%s'))
+        if kind == 'td' and lg not in ('nfl', 'ncaaf'):
+            head = 'Goal, %s!'
+        return (head % t + ' ' + self.score_words(gid)).strip()
+
+    def call_later(self, text, flag):
+        """A call that isn't part of a show (red zone, a lead change, a close finish, pregame, a loss): after the same no-spoilers delay."""
+        if not text or not self.sound.on(self.movie) or not (self.cfg.get('sound_calls') or {}).get(flag, True):
+            return
+
+        async def go():
+            await asyncio.sleep(float(self.cfg['delay_sec']))
+            if self.sound.on(self.movie):
+                await self.sound.call(text)
+        tk = asyncio.ensure_future(go())
+        self.tasks.add(tk)
+        tk.add_done_callback(self.tasks.discard)
+
+    def edge(self, key, now_on):
+        """True the moment something becomes true (not every time it's still true)."""
+        was = self.edges.get(key, False)
+        self.edges[key] = bool(now_on)
+        return bool(now_on) and not was
 
     def focused(self):
         f = self.focus
@@ -1492,6 +1823,9 @@ class Watcher:
         msg = {'cmd': 'here', 'from': 'lights', 'screen': 'lights', 'name': '', 'held': int(f['until'] * 1000) if f else 0, 'glow': self.amb_on,
                'movie': int(mv * 1000), 'quiet': bool(self.cfg.get('quiet_hours', True)), 'quietNow': quiet_now(self.cfg),
                'showing': 'Movie night: lights off' if mv else (('Only %s @ %s%s' % (f['away'], f['home'], ' + your teams' if self.cfg.get('focus_keep_my_teams', True) else '')) if f else 'Your teams + big games')}
+        if self.cfg.get('sound'):                                    # the remote shows its Sound row only once sound is turned on here
+            msg['sound'] = {'mode': self.cfg.get('sound_mode', 'all'), 'vol': int(self.cfg.get('sound_volume', 9)), 'tools': self.sound.tools()}
+
         def go():
             try:
                 urllib.request.urlopen(urllib.request.Request(NTFY[0] + 'fancave-remote-' + code, data=json.dumps(msg).encode(),
@@ -1515,6 +1849,19 @@ class Watcher:
             lg, ab = str(m.get('lg') or ''), str(m.get('team')).upper()
             if self.mine(lg, ab) or lg + ':' + ab in COLORS:
                 self.add(lg, 'cele:%s:%s' % (ab, m.get('what', '')), {'abbreviation': ab}, str(m.get('what') or 'big moment').upper(), 'win', 0)
+        elif cmd == 'sound' and self.cfg.get('sound'):               # the remote's Sound row (only after "sound on" on the tablet)
+            if m.get('mode') in ('all', 'calls', 'off'):
+                self.cfg['sound_mode'] = m['mode']
+                save_key('sound_mode', m['mode'])
+            if m.get('vol') in (1, -1, '1', '-1'):
+                self.cfg['sound_volume'] = max(0, min(15, int(self.cfg.get('sound_volume', 9)) + int(m['vol'])))
+                save_key('sound_volume', self.cfg['sound_volume'])
+            if m.get('act') == 'test':
+                tk = asyncio.ensure_future(self.sound_test('bears'))
+                self.tasks.add(tk)
+                tk.add_done_callback(self.tasks.discard)
+            log('sound (remote):', self.cfg.get('sound_mode'), 'volume', self.cfg.get('sound_volume'))
+            self.say()
         elif cmd == 'glow':                                          # game glow on / off from the remote (kept in lights.json)
             self.amb_on = bool(m.get('on'))
             self.cfg['game_glow'] = self.amb_on
@@ -1617,6 +1964,38 @@ class Watcher:
                     self.next_at[lg] = now + 30
             await asyncio.sleep(2)
 
+    async def sound_loop(self):
+        """Sound housekeeping: make your teams' touchdown drums ahead of time (so the first one isn't late), and the keep-awake sound."""
+        made = False
+        while True:
+            if self.sound.on(self.movie):
+                if not made:
+                    made = True
+                    for key in COLORS:
+                        lg, ab = key.split(':')
+                        if lg in ('nfl', 'ncaaf') and self.mine(lg, ab):
+                            loc = {'usc': 'USC', 'wis': 'Wisconsin'}.get(ab.lower(), '')
+                            spec = fight_of(lg, {'abbreviation': ab, 'location': loc})
+                            try:
+                                await asyncio.to_thread(self.sound.wav_for, fight_show(spec, COLORS[key][0], COLORS[key][1] or 'ffffff'), True)
+                            except Exception as e:
+                                log('sound: could not make the drums:', type(e).__name__, e)
+                ka = float(self.cfg.get('sound_keepalive_min') or 0)
+                if ka > 0 and time.time() - self.edges.get('ka', 0) >= ka * 60 and not self.bulbs.busy:
+                    self.edges['ka'] = time.time()
+                    await self.sound.keepalive()
+            await asyncio.sleep(30)
+
+    async def sound_test(self, name='bears'):
+        lg, ab = NICK.get(name, 'nfl:CHI').split(':')
+        cols = COLORS.get(lg + ':' + ab, ['ffb400', 'ffffff'])
+        spec = fight_of(lg, {'abbreviation': ab, 'location': {'usc': 'USC', 'wisconsin': 'Wisconsin'}.get(name, '')})
+        steps = fight_show(spec, cols[0], cols[1] or 'ffffff')
+        nm = {'bears': 'Bears', 'eagles': 'Eagles', 'usc': 'USC', 'wisconsin': 'Wisconsin'}.get(name, name.title())
+        if await self.sound.show(steps, 'fight', 'Touchdown, %s! This is a sound test.' % nm):
+            await asyncio.sleep(max(0, float(self.cfg.get('sound_sync_ms', 300))) / 1000.0)
+        await self.bulbs.play(steps, 'TEST sound %s' % name)
+
     async def shows(self):
         while True:
             prio, _, at, made, kind, cols, cols2, label, info = await self.queue.get()
@@ -1629,7 +2008,14 @@ class Watcher:
             self.tasks.add(tk)
             tk.add_done_callback(self.tasks.discard)
             try:
-                await self.bulbs.play(pattern(kind, cols, self.cfg, cols2), label)
+                steps = pattern(kind, cols, self.cfg, cols2)
+                if self.sound.on(self.movie):
+                    try:
+                        if await self.sound.show(steps, kind, (info or {}).get('call', '')):
+                            await asyncio.sleep(max(0, float(self.cfg.get('sound_sync_ms', 300))) / 1000.0)
+                    except Exception as e:
+                        log('sound failed:', type(e).__name__, e)
+                await self.bulbs.play(steps, label)
             except Exception as e:
                 log('show failed:', type(e).__name__, e)
 
@@ -1975,7 +2361,9 @@ async def cmd_run():
     w = Watcher(cfg, Bulbs(cfg))
     if cfg.get('remote_code'):
         log('remote: on (holding a game narrows the lights to it%s)' % (' + your teams' if cfg.get('focus_keep_my_teams', True) else ''))
-    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote(), w.cr7(), w.fights(), w.illinois(), w.glow_loop(), w.trackers(), w.milestones())
+    if cfg.get('sound'):
+        log('sound: on (%s, volume %s)%s' % (cfg.get('sound_mode', 'all'), cfg.get('sound_volume', 9), '' if w.sound.tools() else ' but the Termux:API tools are missing: pkg install termux-api'))
+    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote(), w.cr7(), w.fights(), w.illinois(), w.glow_loop(), w.trackers(), w.milestones(), w.sound_loop())
 
 
 def main():
@@ -1984,6 +2372,36 @@ def main():
         asyncio.run(cmd_setup())
     elif cmd == 'test':
         asyncio.run(cmd_test(sys.argv[2:]))
+    elif cmd == 'sound':                                              # sound on | off | calls | all | vol N | keepalive N | test [team] | (nothing: what's set)
+        cfg, a = load_cfg(), [x.lower() for x in sys.argv[2:]]
+        if a[:1] == ['on']:
+            save_key('sound', True)
+        elif a[:1] == ['off']:
+            save_key('sound', False)
+        elif a[:1] in (['calls'], ['all']):
+            save_key('sound_mode', a[0])
+        elif a[:1] == ['vol'] and len(a) > 1 and a[1].isdigit():
+            save_key('sound_volume', max(0, min(15, int(a[1]))))
+        elif a[:1] == ['keepalive'] and len(a) > 1 and a[1].isdigit():
+            save_key('sound_keepalive_min', int(a[1]))
+        elif a[:1] == ['test']:
+            async def t():
+                c = load_cfg()
+                c['sound'], c['sound_mode'] = True, c.get('sound_mode') if c.get('sound_mode') != 'off' else 'all'
+                w = Watcher(c, Bulbs(c))
+                if not w.sound.tools():
+                    print('The Termux:API tools are missing: install the Termux:API app (same place you got Termux), then: pkg install termux-api')
+                await w.sound_test(a[1] if len(a) > 1 else 'bears')
+                await asyncio.sleep(3)
+                await w.bulbs.close()
+            asyncio.run(t())
+            return
+        c = load_cfg()
+        print('Sound: %s | mode: %s | volume: %s (quiet hours %s) | keep-awake: %s | Bluetooth only: %s' % (
+            'ON' if c.get('sound') else 'off', c.get('sound_mode'), c.get('sound_volume'), c.get('sound_quiet_volume'),
+            ('every %s min' % c.get('sound_keepalive_min')) if c.get('sound_keepalive_min') else 'off', 'yes' if c.get('sound_require_bt', True) else 'no'))
+        if a[:1] in (['on'], ['off'], ['calls'], ['all'], ['vol'], ['keepalive']):
+            print('Restart the lights to use it: ./start.sh')
     elif cmd == 'glowlights':                                         # which lights do the game glow: addresses (or their last number), or "all"
         cfg = load_cfg()
         want = sys.argv[2:]
