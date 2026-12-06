@@ -90,6 +90,8 @@ DEFAULTS = {
     'game_glow': True,                    # while your team plays: a low glow in its colors (brighter ahead, dim behind), a slow pulse in the
                                           # red zone, amber when the other team is in yours, a tense pulse in a close finish (the remote turns it on / off)
     'glow_brightness': 60,
+    'glow_lights': [],                    # which lights do the game glow (and pregame / postgame); [] = all of them. The rest do only the shows
+                                          # (touchdowns, scores, wins, milestones). Set it with:  python fancave_lights.py glowlights 192.168.1.101
     'glow_big_games': True,               # none of your teams playing: the glow follows a premier game (NFL prime time, a conference title game,
                                           # a bowl / the Playoff, a title series, the game you hold with the remote) in the leading team's colors
     'pregame': True,                      # your team's game: the bulbs fade into its colors 30 minutes before the start
@@ -232,7 +234,7 @@ class Bulbs:
             log('bulb', ip, ': a light strip (%s), using the strip commands' % d.model)
         return d
 
-    async def _each(self, fn):
+    async def _each(self, fn, ips=None):
         async def one(ip):
             try:
                 await fn(await self._dev(ip))
@@ -244,7 +246,7 @@ class Bulbs:
                     except Exception:
                         pass
                 log('bulb', ip, 'skipped:', type(e).__name__, e)
-        await asyncio.gather(*(one(ip) for ip in self.cfg['bulbs']))
+        await asyncio.gather(*(one(ip) for ip in (ips if ips is not None else self.cfg['bulbs'])))
 
     async def close(self):
         for ip, d in list(self.devs.items()):
@@ -258,7 +260,7 @@ class Bulbs:
         step = float(self.cfg['step_sec'])
         await self.play([((cols[i % 2] or ''), step) for i in range(max(1, n))], label)
 
-    async def snapshot(self):
+    async def snapshot(self, ips=None):
         """Each bulb's light right now (on/off, color or white, brightness), to put back later."""
         from kasa import Module
         saved = {}
@@ -274,11 +276,16 @@ class Bulbs:
                 pass
             saved[d.host] = (d.is_on, tuple(L.hsv) if not ct else None, ct, L.brightness)
 
-        await self._each(keep)
+        await self._each(keep, ips)
         return saved
 
-    async def restore_all(self, saved, ms=0):
-        await self._each(lambda d: self._restore(d, (saved or {}).get(d.host), ms))
+    async def restore_all(self, saved, ms=0, ips=None):
+        await self._each(lambda d: self._restore(d, (saved or {}).get(d.host), ms), ips)
+
+    def glow_ips(self):
+        """The lights that do the game glow: the ones in glow_lights (all of them when it's empty)."""
+        g = [ip for ip in self.cfg['bulbs'] if ip in (self.cfg.get('glow_lights') or [])]
+        return g or list(self.cfg['bulbs'])
 
     async def glow(self, c, bri, ms=1500):
         """Every bulb to one color at a brightness, fading over ms milliseconds."""
@@ -292,7 +299,7 @@ class Bulbs:
                 await d.turn_on()
             await d.modules[Module.Light].set_hsv(hh, s, max(1, min(100, int(bri * soft(self.cfg)))), transition=int(ms))
 
-        await self._each(paint)
+        await self._each(paint, self.glow_ips())
 
     async def play(self, steps, label=''):
         self.busy = True
@@ -1361,18 +1368,19 @@ class Watcher:
                 if self.movie:
                     continue
                 try:
-                    base = saved if active else await self.bulbs.snapshot()
+                    G = self.bulbs.glow_ips()
+                    base = saved if active else await self.bulbs.snapshot(G)
                     c1 = fx['cols'][0] or 'ffffff'
                     if fx['res'] == 'w':                              # a win: the team color, full, then ease back over a minute
                         log('postgame: win, easing back over a minute')
                         await self.bulbs.glow(c1, 100, 1000)
                         await asyncio.sleep(4)
-                        await self.bulbs.restore_all(base, 60000)
+                        await self.bulbs.restore_all(base, 60000, G)
                     else:                                             # a loss: one slow fade
                         log('postgame: loss, one slow fade')
                         await self.bulbs.glow(c1, 25, 3000)
                         await asyncio.sleep(4)
-                        await self.bulbs.restore_all(base, 20000)
+                        await self.bulbs.restore_all(base, 20000, G)
                     active, last = False, None
                 except Exception as e:
                     log('postgame failed:', type(e).__name__, e)
@@ -1387,12 +1395,12 @@ class Watcher:
             try:
                 if not pick:
                     if active and not self.post:                      # (a postgame coming: it does the easing back)
-                        await self.bulbs.restore_all(saved)
+                        await self.bulbs.restore_all(saved, 0, list(saved or {}))
                         active, last = False, None
                         log('game glow: off, the bulbs are back to how they were')
                     continue
                 if not active:
-                    saved, active = await self.bulbs.snapshot(), True
+                    saved, active = await self.bulbs.snapshot(self.bulbs.glow_ips()), True
                     log('game glow: on for', pick['lg'].upper(), pick['ab'] + (' (leading, %s)' % pick['big'] if pick.get('neutral') else ''))
                 frame, pulse = self.glow_frame(pick, tick)
                 if pulse or frame != last:
@@ -1951,6 +1959,20 @@ def main():
         asyncio.run(cmd_setup())
     elif cmd == 'test':
         asyncio.run(cmd_test(sys.argv[2:]))
+    elif cmd == 'glowlights':                                         # which lights do the game glow: addresses (or their last number), or "all"
+        cfg = load_cfg()
+        want = sys.argv[2:]
+        if not want or want[0].lower() == 'all':
+            save_key('glow_lights', [])
+            print('Game glow: every light (%s). Restart with ./start.sh' % ', '.join(cfg['bulbs']))
+            return
+        pick = [ip for ip in cfg['bulbs'] if any(ip == w or ip.split('.')[-1] == w.split('.')[-1] for w in want)]
+        if not pick:
+            print('None of those are in the show. Your lights: %s' % ', '.join(cfg['bulbs']))
+            return
+        save_key('glow_lights', pick)
+        rest = [ip for ip in cfg['bulbs'] if ip not in pick]
+        print('Game glow: %s. Shows only: %s. Restart with ./start.sh' % (', '.join(pick), ', '.join(rest) or 'none'))
     elif cmd == 'find' and len(sys.argv) > 2:
         for f in asyncio.run(scan(sys.argv[2])):
             print('%-15s %-8s %s' % f)
