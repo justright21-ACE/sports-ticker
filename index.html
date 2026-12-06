@@ -8407,6 +8407,11 @@ function timeoutPlays(data, g) {
     }
     if (!/timeout/i.test(ty) && !/^\s*timeout\b/i.test(tx)) continue;
     if (/official|tv |media|injury|referee/i.test(ty + ' ' + tx)) continue;          // not charged to a team
+    var pv = plays[i - 1], pclk = pv && pv.clock && pv.clock.displayValue, clk = pl.clock && pl.clock.displayValue;
+    if (pv && pclk && pclk === clk && ((pv.period && pv.period.number) || 0) === ((pl.period && pl.period.number) || 0) &&
+        /punt|kickoff|touchdown|field goal|extra point|two-point|safety|interception|fumble|end of/i.test(String((pv.type && pv.type.text) || '') + ' ' + String(pv.text || '').slice(0, 60))) continue;
+                                                                                    // right after a punt, a score, a kickoff or a turnover, at the same clock: the TV break
+                                                                                    // (college play-by-play lists it as "Timeout UCLA"), not charged to the team
     if (pl.id && seen[pl.id]) continue;
     if (pl.id) seen[pl.id] = 1;
     var up = tx.toUpperCase().replace(/[.,]/g, ' '), ia = hasName(up, names.away), ih = hasName(up, names.home);
@@ -8480,8 +8485,7 @@ function timeoutsLeft(g, det, s, which, lg) {
     var ck = String((g.raw && g.raw.status && g.raw.status.displayClock) || ''), mm = ck.match(/^(\d+):/);
     if (!((q === 2 || q === 4) && mm && +mm[1] < 3)) sbOk = false;
   }
-  if (lg === 'ncaaf' || g.lg === 'ncaaf') return sbOk ? v : pbp;     // college: ESPN's own count first (its plays list some timeouts twice, or ones that weren't charged)
-  return pbp !== null ? pbp : (sbOk ? v : null);                     // NFL: the numbered play-by-play first (the scoreboard can lag a play behind)
+  return pbp !== null ? pbp : (sbOk ? v : null);                     // the play-by-play first (TV breaks left out; the scoreboard counts them in college and can lag a play in the NFL)
 }
 /* The field, drawn at an angle: stripes, end zones in team colors, goalposts, yard numbers, the line of
    scrimmage (blue) and the line to gain (yellow), a pin over the ball, and the last play as an arc from where
