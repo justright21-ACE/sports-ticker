@@ -265,6 +265,20 @@
   },
   "v": 4
  },
+ "wwe:wiki:Kevin Owens and Sami Zayn": {
+  "at": "2026-12-06T22:58:47.623343+00:00",
+  "name": "Sami Zayn",
+  "photo": {
+   "credit": "Zayn photo: Diego Serrano, CC BY 2.0 (Wikimedia Commons)",
+   "file": "File:Sami Zayn, April 2024.jpg",
+   "kind": "cut",
+   "page": "https://commons.wikimedia.org/wiki/File:Sami_Zayn,_April_2024.jpg",
+   "score": 1.35,
+   "src": "data/stars/sami-zayn-23db4b4007.png",
+   "year": 2024
+  },
+  "v": 4
+ },
  "wwe:wiki:Sami Zayn": {
   "at": "2026-12-05T18:28:37.801615+00:00",
   "name": "Sami Zayn",
