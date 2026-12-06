@@ -2281,7 +2281,7 @@
   .tdchar.photo.run, .tdchar.photo.leap { height: 40vh; top: 38vh; }
   .tfleap { text-align: center; } .tfleap .tdph { max-width: 100%; max-height: 100%; vertical-align: bottom; }
   .tdhelm { position: relative; width: 100%; height: 100%; }
-  .tdhimg { position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: auto; max-width: 100%; max-height: 100%; } .tdhelm svg { width: 100%; height: 100%; }
+  .tdhimg { position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: auto; max-width: 100%; max-height: 100%; } .tdhimg.fl { -webkit-transform: scaleX(-1); transform: scaleX(-1); } .tdhelm svg { width: 100%; height: 100%; }
   .tdhelm .tdlogo { position: absolute; left: 34%; top: 26%; } .tdhelm .tdlogo .logo { width: 11vh; height: 11vh; margin: 0; } .tdhelm .tdlogo .logo img { left: 1.2vh; top: 1.2vh; width: 8.6vh; height: 8.6vh; }
   @-webkit-keyframes tdBound { from { -webkit-transform: translateY(0) rotate(-3deg); } to { -webkit-transform: translateY(-3vh) rotate(3deg); } }
   @keyframes tdBound { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-3vh) rotate(3deg); } }
@@ -6681,8 +6681,9 @@ function muDecorate(pg) {                       // the real helmets on the big s
   for (var i = 0; i < 2; i++) {
     var el = pv.querySelector('.band .side.' + sides[i]), t = pg.game.teams[sides[i]];
     if (!el) continue;
-    var hu = tdHelmetURL(t, pg.lg), u = hu || tdLogoURL(t);              // a helmet is mirrored to face in; a logo never is (it'd read backwards)
-    if (u) el.insertAdjacentHTML('afterbegin', '<img class="muh' + (hu ? '' : ' lg') + (hu && sides[i] === 'home' && !helmetHasWords(hu) ? ' r' : '') + '" src="' + esc(u) + '" alt="">');
+    var hu = tdHelmetURL(t, pg.lg), u = hu || tdLogoURL(t);              // the home helmet faces in (left); a logo never turns (it'd read backwards)
+    var hl = hu && sides[i] === 'home' ? helmetFaceLeft(hu) : '';         // lettering: its own left-facing picture, the words still reading right
+    if (u) el.insertAdjacentHTML('afterbegin', '<img class="muh' + (hu ? '' : ' lg') + (hu && sides[i] === 'home' && !hl ? ' r' : '') + '" src="' + esc(hl || u) + '" alt="">');
   }
   for (var ri = 0; ri < 2; ri++) {                                     // each team's record under its name (a playoff series: the series)
     var rtx = pv.querySelector('.band .side.' + sides[ri] + ' .txt'), rt = pg.game.teams[sides[ri]] || {};
@@ -9683,12 +9684,16 @@ function tdHelmetURL(t, lg) {
   return a && (' ' + HELMETS + ' ').indexOf(' ' + a + ' ') >= 0 ? 'img/helmet/' + a + '.png?v=3' : '';
 }
 /* helmets with lettering (or a letter that isn't the same mirrored): never mirrored, or the words read backwards */
-var HELMET_WORDS = ' BAL CHI GB KC LV NYG NYJ PIT SF c-akron c-alabama-am c-alabama c-auburn c-baylor c-boston-college c-bowling-green c-california c-central-michigan c-charlotte c-cincinnati c-colorado c-duke c-eastern-michigan c-fiu c-florida c-georgia-southern c-georgia-tech c-georgia c-grambling c-houston c-idaho c-incarnate-word c-indiana-state c-iowa-state c-jackson-state c-jacksonville-state c-james-madison c-kansas c-kennesaw-state c-kent-state c-kentucky c-liberty c-louisiana-tech c-lsu c-middle-tennessee c-mississippi-state c-montana c-navy c-nc-state c-nebraska c-new-mexico-state c-north-carolina-at c-north-carolina c-northern-illinois c-northern-iowa c-northwestern c-ohio c-oklahoma-state c-oklahoma c-old-dominion c-ole-miss c-pittsburgh c-purdue c-rice c-rutgers c-sacramento-state c-sam-houston c-san-diego-state c-south-carolina-state c-south-carolina c-stanford c-syracuse c-tennessee-state c-texas-am c-texas-southern c-tulsa c-uc-davis c-ucf c-ucla c-ul-monroe c-umass c-unlv c-utah-state c-utah-tech c-utep c-virginia-tech c-wake-forest c-washington-state c-western-kentucky ';
+var HELMET_WORDS = ' BAL CHI GB KC LV NYG NYJ PIT SF WSH c-akron c-alabama-am c-alabama c-auburn c-baylor c-boston-college c-bowling-green c-california c-central-michigan c-charlotte c-cincinnati c-colorado c-duke c-eastern-michigan c-fiu c-florida c-georgia-southern c-georgia-tech c-georgia c-grambling c-houston c-idaho c-incarnate-word c-indiana-state c-iowa-state c-jackson-state c-jacksonville-state c-james-madison c-kansas c-kennesaw-state c-kent-state c-kentucky c-liberty c-louisiana-tech c-lsu c-middle-tennessee c-mississippi-state c-montana c-navy c-nc-state c-nebraska c-new-mexico-state c-north-carolina-at c-north-carolina c-northern-illinois c-northern-iowa c-northwestern c-ohio c-oklahoma-state c-oklahoma c-old-dominion c-ole-miss c-pittsburgh c-purdue c-rice c-rutgers c-sacramento-state c-sam-houston c-san-diego-state c-south-carolina-state c-south-carolina c-stanford c-syracuse c-tennessee-state c-texas-am c-texas-southern c-tulsa c-uc-davis c-ucf c-ucla c-ul-monroe c-umass c-unlv c-utah-state c-utah-tech c-utep c-virginia-tech c-wake-forest c-washington-state c-western-kentucky ';
 function helmetHasWords(u) { var m = String(u || '').match(/img\/helmet\/([^\/]+)\.png/); return !!m && HELMET_WORDS.indexOf(' ' + m[1] + ' ') >= 0; }
-function tdHelmetHTML(t, lg, col, alt, rim) {
+/* the picture of a helmet facing left (the home side, facing in): one with lettering has its own mirrored copy in img/helmet/l/
+   with the logo turned back so it reads right (the Packers' G, the Bears' C, the Giants' ny); '' = mirror the picture itself */
+function helmetFaceLeft(u) { return helmetHasWords(u) ? String(u).replace('img/helmet/', 'img/helmet/l/').replace(/\?v=\d+/, '') + '?v=1' : ''; }
+function tdHelmetHTML(t, lg, col, alt, rim, left) {
   if (CONFIG.realHelmets) {
-    var hu = tdHelmetURL(t, lg) || tdLogoURL(t), glow = rim ? ' style="-webkit-filter:drop-shadow(0 0 1.2vh ' + alt + ');filter:drop-shadow(0 0 1.2vh ' + alt + ')"' : '';
-    if (hu) return '<img class="tdhimg" src="' + esc(hu) + '" alt=""' + glow + '>';
+    var hh = tdHelmetURL(t, lg), hu = hh || tdLogoURL(t), glow = rim ? ' style="-webkit-filter:drop-shadow(0 0 1.2vh ' + alt + ');filter:drop-shadow(0 0 1.2vh ' + alt + ')"' : '';
+    var hl = left && hh ? helmetFaceLeft(hh) : '';                     // left: facing left (lettering: its own picture; else mirrored)
+    if (hu) return '<img class="tdhimg' + (left && hh && !hl ? ' fl' : '') + '" src="' + esc(hl || hu) + '" alt=""' + glow + '>';
   }                     // a plain helmet in the team's color, its logo as the decal (rim: a light edge, for dark backgrounds)
   return '<div class="tdhelm"><svg viewBox="0 0 200 160"><path d="M30 92 C26 40 70 10 118 14 C160 18 184 52 182 92 C181 112 170 124 152 128 L104 130 C92 130 86 122 84 112 L66 112 C52 112 34 108 30 92 Z" fill="' + col + '"' + (rim ? ' stroke="' + alt + '" stroke-width="5"' : '') + '/>' +
     '<path d="M44 52 C70 22 126 14 168 48" stroke="' + alt + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
@@ -9783,7 +9788,7 @@ function tdFxHTML(g, side, lg, ts, dt, delay, lab, pk) {
     (full ? '<div class="tfname" style="' + d(1.55) + '">' + (first ? '<i>' + esc(first.toUpperCase()) + '</i>' : '') + '<b>' + esc(last.toUpperCase()) + '</b></div>' : '') +
     '<div class="tfslab" style="' + d(0.7) + 'border-color:' + acc + ';background:-webkit-linear-gradient(top, ' + col + ', ' + rgba(ah, 0.9) + ');background:linear-gradient(to bottom, ' + col + ', ' + rgba(ah, 0.9) + ')"></div>' +
     '<div class="tfhel l" style="' + d(0.65) + '">' + tdHelmetHTML(t, lg, col, acc, true) + '</div>' +
-    '<div class="tfhel r" style="' + d(0.65) + '">' + tdHelmetHTML(t, lg, col, acc, true) + '</div>' +
+    '<div class="tfhel r" style="' + d(0.65) + '">' + tdHelmetHTML(t, lg, col, acc, true, true) + '</div>' +
     '<div class="tfword" style="color:#ffffff;' + 'font-size:' + fxSize + 'vh;' + (W.length > 9 ? 'letter-spacing:0.3vw;' : '') + 'text-shadow:' + sh + '">' + word.replace(/animation-delay:([\d.]+)s/g, function (m, x) { return 'animation-delay:' + (+x + (delay || 0)).toFixed(3) + 's'; }) + '</div>' +
     '<div class="tfleap' + (kind && TD_BIRDS[kind] ? ' bird' : '') + '" style="-webkit-animation-delay:' + (delay || 0) + 's,' + ((delay || 0) + 1.1) + 's;animation-delay:' + (delay || 0) + 's,' + ((delay || 0) + 1.1) + 's">' + leap + '</div>' +
     '</div>';
