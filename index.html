@@ -2548,6 +2548,8 @@
   #htv .hthp { display: flex; height: 100%; } #htv .htph { position: relative; width: 63%; margin-right: 1.6vw; border-radius: 1.4vh; overflow: hidden; border: 0.25vh solid #26304f; background: #0b162a; }
   #htv .htimg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
   #htv .hths { position: absolute; left: 0; top: 0; right: 0; bottom: 0; } #htv .hths img { position: absolute; right: 6%; bottom: 0; height: 88%; }
+  #htv .hths img.hthl { right: 50%; bottom: 50%; height: 62%; -webkit-transform: translate(50%, 40%); transform: translate(50%, 40%); }
+  #htv .hths img.hthl.bk { right: auto; left: 6%; bottom: 22%; height: 48%; opacity: 0.9; -webkit-transform: none; transform: none; }
   #htv .htcap { position: absolute; left: 0; right: 0; bottom: 0; padding: 4vh 1.6vw 2.2vh; background: linear-gradient(transparent, rgba(5,8,16,0.94) 35%); }
   #htv .httag { display: inline-block; background: #c8102e; font-size: 1.8vh; font-weight: 900; letter-spacing: 0.3vw; padding: 0.4vh 0.8vw; border-radius: 0.4vh; margin-bottom: 1vh; }
   #htv .htcap b { display: block; font-size: 3.8vh; line-height: 1.15; } #htv .htcap span { font-size: 2.1vh; color: #c9d0e0; font-weight: 700; }
@@ -7615,7 +7617,7 @@ function htParse(data, g, lg) {
     side[String(t.id)] = sd;
   }
   if (!T.away || !T.home) return null;
-  var out = { lg: lg, T: T, drives: [], scoring: [], top: null, box: [], st: { away: {}, home: {} }, videos: parseVideos(data), endWall: 0, firstRecv: '' };
+  var out = { lg: lg, T: T, drives: [], scoring: [], top: null, box: [], st: { away: {}, home: {} }, videos: parseVideos(data), photos: parsePhotos(data), endWall: 0, firstRecv: '' };
   // drives of the first half, each play's start and end on the field (yards to the end zone)
   var D = ((data.drives && data.drives.previous) || []).slice(0), byId = {}, seq = [];
   if (data.drives && data.drives.current && D.indexOf(data.drives.current) < 0) D.push(data.drives.current);
@@ -7772,13 +7774,24 @@ function htHTML(h, seg, loop) {
     if (tp) {
       var words = (tp.play.text.match(/\b[A-Z]\.\s?[A-Z][A-Za-z'\-]+/g) || []);
       for (i = 0; i < V.length && !ph; i++) for (var w = 0; w < words.length; w++) if (V[i].title.toLowerCase().indexOf(words[w].replace(/^[A-Z]\.\s?/, '').toLowerCase()) >= 0) { ph = V[i]; break; }
-      for (i = 0; i < h.box.length && !who; i++) for (var w2 = 0; w2 < words.length; w2++) if (h.box[i].short && h.box[i].short.replace(/\s/g, '') === words[w2].replace(/\s/g, '') && h.box[i].photo) who = h.box[i];
+      var toM = tp.play.text.match(/\bto\s+([A-Z]\.\s?[A-Z][A-Za-z'\-]+)/);   // a pass: the man who caught it first, then the passer
+      if (toM) words.unshift(toM[1]);
+      for (var w2 = 0; w2 < words.length && !who; w2++) for (i = 0; i < h.box.length && !who; i++) if (h.box[i].short && h.box[i].short.replace(/\s/g, '') === words[w2].replace(/\s/g, '')) who = h.box[i];
+      if (who && !who.photo && /^\d+$/.test(who.id)) who = { photo: 'https://a.espncdn.com/i/headshots/' + (lg === 'ncaaf' ? 'college-football' : 'nfl') + '/players/full/' + who.id + '.png', team: who.team, name: who.name };   // ESPN's headshot by player id
     }
-    if (!ph && V.length) ph = V[0];
+    var P = h.photos || [], gp = null;                               // no clip of it: a game photo, the one whose caption names the player first
+    if (!ph && tp) for (i = 0; i < P.length && !gp; i++) for (var w3 = 0; w3 < words.length; w3++) if (P[i].cap.toLowerCase().indexOf(words[w3].replace(/^[A-Z]\.\s?/, '').toLowerCase()) >= 0) { gp = P[i]; break; }
+    if (!ph && !gp && V.length) ph = V[0];
+    if (!ph && !gp && P.length) gp = P[0];
     for (i = 0; i < V.length && rest.length < 3; i++) if (V[i] !== ph) rest.push(V[i]);
     var tt = tp ? h.T[tp.play.side] : null, gain = tp ? Math.round((tp.for === 'home' ? tp.to : 1 - tp.to) * 100) : 0, was = tp ? Math.round((tp.for === 'home' ? tp.from : 1 - tp.from) * 100) : 0;
     var headline = tp ? htClean(tp.play.text) : 'The half’s top play';
-    var photo = ph ? '<img class="htimg" src="' + esc(ph.thumb) + '" alt="">' : (who ? '<div class="hths" style="background:linear-gradient(135deg,#0b162a 20%,' + htCol(who.team) + ' 140%)"><img src="' + esc(who.photo) + '" alt=""></div>' : '<div class="hths" style="background:linear-gradient(135deg,#0b162a 20%,' + (tt ? htCol(tt) : '#26304f') + ' 140%)"></div>');
+    var hT = tt || A, hU = tdHelmetURL({ abbreviation: hT.ab, name: (hT.loc + ' ' + hT.nick).replace(/^\s+/, '') }, lg) || hT.logo;   // the bottom layer: never an empty box
+    var src = ph ? ph.thumb : (gp ? gp.thumb : '');
+    var photo = '<div class="hths" style="background:linear-gradient(135deg,#0b162a 20%,' + (who ? htCol(who.team) : (tt ? htCol(tt) : '#26304f')) + ' 140%)">' +
+                (hU ? '<img class="hthl' + (who ? ' bk' : '') + '" src="' + esc(hU) + '" alt="">' : '') +            // the team's helmet (behind the player, or alone)
+                (who ? '<img src="' + esc(who.photo) + '" alt="" onerror="this.style.display=\'none\'">' : '') + '</div>' +
+                (src ? '<img class="htimg" src="' + esc(src) + '" alt="" onerror="this.style.display=\'none\'">' : '');   // a picture that won't load: the layer under it shows
     var wpSvg = '';
     if (tp) {
       wpSvg = '<svg viewBox="0 0 100 40" preserveAspectRatio="none" class="htwp"><rect x="0" y="0" width="100" height="20" fill="' + ch + '" fill-opacity="0.12"/><rect x="0" y="20" width="100" height="20" fill="' + ca + '" fill-opacity="0.12"/>' +
@@ -7794,7 +7807,7 @@ function htHTML(h, seg, loop) {
       big.sort(function (a, b) { return (b.score * 30 + b.turn * 25 + b.yd) - (a.score * 30 + a.turn * 25 + a.yd); });
       for (i = 0; i < big.length && i < 3; i++) more += '<div class="htth"><span class="httg" style="background:' + htCol(h.T[big[i].side]) + '">' + esc(h.T[big[i].side].ab) + '</span><b>' + esc(htClean(big[i].text)) + '</b></div>';
     }
-    body = '<div class="hthp"><div class="htph">' + photo + '<div class="htcap"><span class="httag">TOP PLAY OF THE HALF</span><b>' + esc(ph && !tp ? ph.title : headline) + '</b><span>' +
+    body = '<div class="hthp"><div class="htph">' + photo + '<div class="htcap"><span class="httag">TOP PLAY OF THE HALF</span><b>' + esc(ph && !tp ? ph.title : (gp && !tp ? gp.title : headline)) + '</b><span>' +
            (tp ? htQ(tp.play.per) + ' · ' + esc(tp.play.clk) + (tt ? ' · ' + esc(htName(tt, lg)) : '') : '') + '</span></div></div>' +
            '<div class="htside"><div class="htp htwpb"><div class="htk">WIN PROBABILITY SWING</div>' + wpSvg + (tp ? '<div class="htswing"><b>+' + tp.pct + '%</b><span>' + esc(htName(h.T[tp.for], lg)) + '’ chances on one play<br>(' + was + '% → ' + gain + '%)</span></div>' : '<div class="htnone">No win probability for this game</div>') + '</div>' +
            '<div class="htp htmore"><div class="htk">MORE FROM THE HALF</div>' + (more || '<div class="htnone">That was the big one</div>') + '</div></div></div>';
@@ -9383,6 +9396,18 @@ function parseVideos(data) {
     out.push({ id: String(v.id), title: v.headline || v.description || 'Highlight', at: Date.parse(v.originalPublishDate || v.lastModified || '') || 0, thumb: th });
   }
   return out;
+}
+/* game photos for the halftime show when there are no highlight clips yet: the pictures on ESPN's stories for this game
+   (the recap, the preview, the game's news), with their captions so the top play's player can be matched */
+function parsePhotos(data) {
+  var out = [], seen = {}, add = function (im, title) {
+    var u = im && (im.url || im.href);
+    if (!u || seen[u] || /logo|\.svg/i.test(u) || (im.width && im.width < 300)) return;
+    seen[u] = 1; out.push({ thumb: u, title: String(im.caption || im.alt || title || ''), cap: String(im.caption || '') });
+  };
+  var A = [].concat((data && data.article) ? [data.article] : [], (data && data.news && data.news.articles) || []), i, j;
+  for (i = 0; i < A.length; i++) for (j = 0; j < ((A[i] && A[i].images) || []).length; j++) add(A[i].images[j], A[i].headline);
+  return out.slice(0, 8);
 }
 var HL_WINDOW = 12 * 3600000;                       // a clip's photo counts for 12 hours
 /* Highlight photo in the big screen's middle panel: when ESPN posts a new clip for a football game on
@@ -13061,7 +13086,8 @@ function rqPages() {
 }
 function rqLogo(t, sz) {                              // a team's logo (or its letters in a circle)
   var href = t && (t.logo || (t.tid ? 'https://a.espncdn.com/i/teamlogos/ncaa/500/' + t.tid + '.png' : ''));
-  return '<span class="rqlogo" style="width:' + sz + 'vh;height:' + sz + 'vh">' + (href ? '<img src="' + esc(smallLogo(href)) + '" alt="" onerror="this.style.display=\'none\';this.parentNode.className+=\' none\'">' : '') +
+  var dk = String(href || '').replace(/(\/teamlogos\/[a-z]+\/)500\//, '$1500-dark/');   // ESPN's version for dark backgrounds (the Giants' blue "ny" disappears on ours)
+  return '<span class="rqlogo" style="width:' + sz + 'vh;height:' + sz + 'vh">' + (href ? '<img src="' + esc(smallLogo(dk)) + '" alt="" onerror="if (this.src.indexOf(\'500-dark\') >= 0) { this.src = \'' + esc(smallLogo(href)).replace(/'/g, '%27') + '\'; } else { this.style.display=\'none\';this.parentNode.className+=\' none\'; }">' : '') +
          '<i style="font-size:' + (sz / 3) + 'vh">' + esc((t && (t.ab || t.team)) || '') + '</i></span>';
 }
 function rqCol(t) { var c = String((t && t.color) || '').replace('#', ''); if (lum(c) < 0.12 && t.alt && lum(t.alt) > lum(c)) c = String(t.alt).replace('#', ''); return lum(c) < 0 ? '#5d6888' : '#' + c; }
