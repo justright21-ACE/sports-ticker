@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: no red zone glow after a score
+- After a touchdown (or a field goal from close in), ESPN's feed keeps the scoring team's ball at the try spot (the 15 or the 2) through the extra point, the commercial and the kickoff. The game glow read that as the red zone and flashed the team's two colors through the whole break (a Bears touchdown today). Now the red zone glow, and the amber for the other team near your end zone, wait from a score until the kickoff: the ball changing hands, the ball out past the 20 (an onside kick the scoring team kept), or 15 minutes. The glow stays on the steady lead / tie / behind color in between. Same for premier games.
+
 ## Dec 6 2026: the Commanders helmet gets the sticker edge
 - WSH was the only NFL helmet without the sticker look: the set's Washington helmet still has the old logo, so it uses its own picture of the current burgundy W. It now has the same white sticker edge and dark outline as the other 31 (the college sticker treatment). A fully flat cartoon version came out blotchy because of the photo's dark shading, so the helmet keeps its picture inside the edge. The NFL helmet links moved to `?v=3` so the TVs fetch the new picture.
 
