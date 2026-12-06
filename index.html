@@ -9680,7 +9680,7 @@ function tdHelmetURL(t, lg) {
   }
   if (lg !== 'nfl') return '';
   var a = String(t.abbreviation || '').toUpperCase(); if (a === 'LAR') a = 'LA';
-  return a && (' ' + HELMETS + ' ').indexOf(' ' + a + ' ') >= 0 ? 'img/helmet/' + a + '.png?v=2' : '';
+  return a && (' ' + HELMETS + ' ').indexOf(' ' + a + ' ') >= 0 ? 'img/helmet/' + a + '.png?v=3' : '';
 }
 /* helmets with lettering (or a letter that isn't the same mirrored): never mirrored, or the words read backwards */
 var HELMET_WORDS = ' BAL CHI GB KC LV NYG NYJ PIT SF c-akron c-alabama-am c-alabama c-auburn c-baylor c-boston-college c-bowling-green c-california c-central-michigan c-charlotte c-cincinnati c-colorado c-duke c-eastern-michigan c-fiu c-florida c-georgia-southern c-georgia-tech c-georgia c-grambling c-houston c-idaho c-incarnate-word c-indiana-state c-iowa-state c-jackson-state c-jacksonville-state c-james-madison c-kansas c-kennesaw-state c-kent-state c-kentucky c-liberty c-louisiana-tech c-lsu c-middle-tennessee c-mississippi-state c-montana c-navy c-nc-state c-nebraska c-new-mexico-state c-north-carolina-at c-north-carolina c-northern-illinois c-northern-iowa c-northwestern c-ohio c-oklahoma-state c-oklahoma c-old-dominion c-ole-miss c-pittsburgh c-purdue c-rice c-rutgers c-sacramento-state c-sam-houston c-san-diego-state c-south-carolina-state c-south-carolina c-stanford c-syracuse c-tennessee-state c-texas-am c-texas-southern c-tulsa c-uc-davis c-ucf c-ucla c-ul-monroe c-umass c-unlv c-utah-state c-utah-tech c-utep c-virginia-tech c-wake-forest c-washington-state c-western-kentucky ';
