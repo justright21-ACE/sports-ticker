@@ -95,6 +95,7 @@ DEFAULTS = {
     'quiet_hours': True,                  # 11 PM to 7 AM: everything plays softer (quiet_start / quiet_end / quiet_brightness %)
     'quiet_start': 23, 'quiet_end': 7, 'quiet_brightness': 35,
     'milestones': True,                   # Wembanyama milestones, a Bears franchise record, Ronaldo's 1,000th goal: their own light shows
+    'fight_songs': True,                  # NFL and college touchdowns: the dance follows the team's fight song (its tempo and feel; the opening line's rhythm for the old ones)
     'dance': True,                        # touchdowns (your teams, big games, the game you hold with the remote) and Ronaldo's goals: the bulbs dance (False: flash together)
     'hub': True,                          # the tablet is the room's hub: serves the ticker to the TVs and carries the remote's messages
     'hub_port': 8080,                     # (TVs: http://<this tablet's address>:8080/index.html)                # the brightest the glow gets (the shows still use 'brightness')
@@ -713,8 +714,151 @@ SHOWS = {                             # name: what it looks like
     'wemby': "a Wembanyama milestone (10 blocks, a triple-double, a round-number career mark): white swats, ten strikes, a silver chase",
     'bearsrec': 'a Bears franchise single-season record: gold, the colors trading, an orange sweep, gold and white',
     'cr7k': "Ronaldo's 1,000th goal: the once-ever 60-second show",
+    'fight': "an NFL or college touchdown: the team's fight song (its opening line, its tempo and feel), about 12 seconds",
     'dance': "a touchdown: the bulbs dance (a white pop, a chase, colors trading, big fades, a bounce), about 14 seconds",
 }
+
+
+# ---- fight songs: each team's touchdown beat ----
+# (beats a minute, feel, opening line). The opening line is the rhythm of the song's first line, as (accent, beats):
+# D = the big hit (every bulb, full), d = a softer hit, u = a light note (the other color, moving bulb to bulb), K = a rest (dark).
+# Songs published in 1930 or before are public domain: those get their opening line. Newer songs get their tempo and feel only.
+# Fan chants (E-A-G-L-E-S, J-E-T-S, Who dey, the Skol clap) are chants, not songs. Tempos are estimates of how the bands play them.
+FIGHT_LINES = {
+    'victors': 'D1 u.5 u.5 D1 u.5 u.5 d1 K1 D1 u.5 u.5 D1 u.5 u.5 d.5 d.5 K1',          # Michigan: Hail! to the victors valiant (1898)
+    'nd': 'D1 D1 u.5 u.5 D1 u.5 d1.5 u.5 u.5 u.5 D1 u.5 u.5 u.5 d1 K1',                   # Notre Dame: Cheer, cheer for old Notre Dame (1908)
+    'onwis': 'D1.5 u.5 u.5 D1.5 K1 D1.5 u.5 u.5 D1.5 K1 d.5 d.5 u.5 u.5 D2',              # Wisconsin: On, Wisconsin! On, Wisconsin! Plunge right through that line (1909)
+    'fighton': 'D1 D1 u.5 u.5 d1 D1 u.5 u.5 D1 D1 u.5 d.5 u.5 D1 K1',                     # USC: Fight on for ol' SC, our men fight on to victory (1922)
+    'msu': 'u.5 u.5 D1 u.5 u.5 D1 d.5 u.5 D1 K.5 u.5 u.5 D1 u.5 u.5 D1 u.5 d1.5 K1',      # Michigan State: On the banks of the Red Cedar (1915)
+    'osu': 'D1 u.5 d1 u.5 D1 u.5 d1.5 K.5 D1 u.5 u.5 D.5 u.5 u.5 d1.5 K1',                # Ohio State: Fight the team across the field (1915)
+    'rouser': 'D.5 u.5 u.5 u.5 D1 d.5 u.5 D2 K1',                                         # Minnesota: Minnesota, hats off to thee (1909)
+    'purdue': 'u.5 u.5 D1 u.5 u.5 D1 u.5 u.5 d1 K.5',                                     # Purdue: To your call once more we rally (1912)
+    'boomer': 'D.75 u.25 D.75 u.25 D.75 u.25 D.75 u.25 D.75 u.25 D.75 u.25 D1 K1',        # Oklahoma: Boomer Sooner (1905)
+    'anchors': 'D1.5 u.5 u1 D2 u.5 u.5 D2 K1',                                            # Navy: Anchors Aweigh (1906)
+    'army': 'u.5 D1 u.5 D1 u.5 D1 u.5 D1.5 K.5',                                          # Army: On, Brave Old Army Team (1911)
+    'aggie': 'u.5 u.5 u.5 D1 d.5 D1 d.5 D1 K1',                                           # Texas A&M: Hullabaloo, Caneck! Caneck! (1920s)
+    'ramblin': 'u.5 u.5 D.5 u.5 D1 u.5 u.5 D.5 u.5 D1 K.5',                               # Georgia Tech: I'm a Ramblin' Wreck from Georgia Tech (1900s)
+    'glory': 'D1.5 u.5 D1.5 u.5 u.5 u.5 D1 u.5 d1.5 K1',                                  # Georgia: Glory, glory to old Georgia (the Battle Hymn)
+    'yea': 'D2 u.5 u.5 u.5 D1.5 K.5 D1 d1 D2',                                            # Alabama: Yea, Alabama! Drown 'em, Tide! (1926)
+    'tigerrag': 'D1 d1 u.5 D1.5 K1 D1 d1 u.5 D1.5 K1',                                    # LSU, Clemson, Memphis: Tiger Rag, "Hold that tiger!" (1917)
+    'txfight': 'D.5 u.5 D1 D.5 u.5 D1 K.5 u.5 u.5 u.5 d.5 u.5 D1.5',                      # Texas: Texas fight! Texas fight! (1928)
+    'oskee': 'D.5 u.5 D.5 D.5 u.5 u.5 D1 K1',                                             # Illinois: Oskee wow-wow, Illinois (1910)
+    'gou': 'D1 d.5 D.5 u.5 u.5 d.5 d.5 u.5 u.5 D2',                                       # Northwestern: Go U Northwestern, break right through that line (1912)
+    'indiana': 'D.5 u.5 u.5 u.5 d1 D.5 u.5 u.5 u.5 D2',                                   # Indiana: Indiana, our Indiana (1912)
+    'neb': 'u.5 u.5 D1 d1 u.5 D1 u.5 D1 K1',                                              # Nebraska: There is no place like Nebraska (1924)
+    'bowdown': 'D1 D1 u.5 D.5 u.5 d1.5 D1 D1 u.5 D.5 u.5 d1.5',                           # Washington: Bow down to Washington (1915)
+    'fightcal': 'D1 u.5 D.5 u.5 u.5 d1 K.5 D1 u.5 D.5 u.5 u.5 d1 K.5',                    # California: Fight for California (1909)
+    'saints': 'u.5 u.5 u.5 D2 K.5 u.5 u.5 u.5 D2 K.5',                                    # Saints: When the Saints Go Marching In (traditional)
+    # fan chants
+    'eagles': 'u.5 u.5 u.5 u.5 u.5 u.5 D1.5 K.5',                                         # E-A-G-L-E-S, EAGLES!
+    'jets': 'D1 d1 D1 d1 K.5 D2',                                                         # J-E-T-S, JETS JETS JETS
+    'whodey': 'D.5 d.5 K.5 D.5 d.5 K.5 D.5 d.5 K.5',                                      # Who dey, who dey, who dey
+    'beardown': 'D1.5 K.5 D1.5 K.5',                                                      # Bear down (two heavy hits)
+    'hog': 'u2 D1 K.5 u2 D1 K.5 u2 D1 K.5 D.5 d.5 D1',                                    # Arkansas: the Hog Call, Wooooo pig sooie (three times, then Razorbacks)
+}
+FIGHT_NFL = {        # team: (beats a minute, feel, opening line or '')
+    'ARI': (124, 'march', ''), 'ATL': (120, 'rock', ''), 'BAL': (132, 'march', ''), 'BUF': (128, 'rock', ''),       # Bills: Shout
+    'CAR': (126, 'march', ''), 'CHI': (120, 'march', 'beardown'), 'CIN': (120, 'rock', 'whodey'), 'CLE': (126, 'march', ''),
+    'DAL': (124, 'march', ''), 'DEN': (132, 'march', ''), 'DET': (128, 'march', ''), 'GB': (136, 'march', ''),
+    'HOU': (120, 'rock', ''), 'IND': (130, 'march', ''), 'JAX': (126, 'march', ''), 'KC': (112, 'drum', ''),
+    'LV': (120, 'rock', ''), 'LAC': (124, 'rock', ''), 'LAR': (118, 'rock', ''), 'MIA': (132, 'march', ''),
+    'MIN': (80, 'skol', ''), 'NE': (128, 'march', ''), 'NO': (120, 'swing', 'saints'), 'NYG': (124, 'march', ''),
+    'NYJ': (126, 'march', 'jets'), 'PHI': (132, 'march', 'eagles'), 'PIT': (126, 'march', ''), 'SF': (128, 'march', ''),
+    'SEA': (122, 'rock', ''), 'TB': (124, 'rock', ''), 'TEN': (126, 'march', ''), 'WSH': (128, 'march', ''), 'WAS': (128, 'march', ''),
+}
+FIGHT_NCAAF = {      # school (ESPN's location name, lower case): (beats a minute, feel, opening line or '')
+    # SEC
+    'alabama': (128, 'march', 'yea'), 'auburn': (132, 'march', ''), 'arkansas': (120, 'chant', 'hog'), 'florida': (132, 'waltz', ''),
+    'georgia': (126, 'march', 'glory'), 'kentucky': (130, 'march', ''), 'lsu': (168, 'swing', 'tigerrag'), 'ole miss': (132, 'march', ''),
+    'mississippi state': (132, 'march', ''), 'missouri': (132, 'march', ''), 'oklahoma': (140, 'march', 'boomer'), 'south carolina': (120, 'rock', ''),
+    'tennessee': (150, 'hoedown', ''), 'texas': (140, 'march', 'txfight'), 'texas a&m': (120, 'march', 'aggie'), 'vanderbilt': (130, 'march', ''),
+    # Big Ten
+    'illinois': (132, 'march', 'oskee'), 'indiana': (128, 'march', 'indiana'), 'iowa': (136, 'march', ''), 'maryland': (132, 'march', ''),
+    'michigan': (144, 'march', 'victors'), 'michigan state': (132, 'march', 'msu'), 'minnesota': (136, 'march', 'rouser'), 'nebraska': (128, 'march', 'neb'),
+    'northwestern': (132, 'march', 'gou'), 'ohio state': (128, 'march', 'osu'), 'oregon': (136, 'march', ''), 'penn state': (128, 'march', ''),
+    'purdue': (128, 'march', 'purdue'), 'rutgers': (130, 'march', ''), 'ucla': (134, 'march', ''), 'usc': (132, 'march', 'fighton'),
+    'washington': (136, 'march', 'bowdown'), 'wisconsin': (132, 'march', 'onwis'),
+    # ACC
+    'boston college': (130, 'march', ''), 'california': (132, 'march', 'fightcal'), 'clemson': (168, 'swing', 'tigerrag'), 'duke': (136, 'march', ''),
+    'florida state': (128, 'march', ''), 'georgia tech': (140, 'hoedown', 'ramblin'), 'louisville': (132, 'march', ''), 'miami': (136, 'march', ''),
+    'nc state': (132, 'march', ''), 'north carolina': (132, 'march', ''), 'pittsburgh': (132, 'march', ''), 'smu': (140, 'swing', ''),
+    'stanford': (116, 'rock', ''), 'syracuse': (130, 'march', ''), 'virginia': (130, 'march', ''), 'virginia tech': (132, 'march', ''),
+    'wake forest': (132, 'march', ''),
+    # Big 12
+    'arizona': (132, 'march', ''), 'arizona state': (132, 'march', ''), 'baylor': (132, 'march', ''), 'byu': (132, 'march', ''),
+    'cincinnati': (132, 'march', ''), 'colorado': (132, 'march', ''), 'houston': (132, 'march', ''), 'iowa state': (132, 'march', ''),
+    'kansas': (128, 'march', ''), 'kansas state': (132, 'march', ''), 'oklahoma state': (132, 'march', ''), 'tcu': (132, 'march', ''),
+    'texas tech': (136, 'march', ''), 'ucf': (132, 'march', ''), 'utah': (132, 'march', ''), 'west virginia': (128, 'march', ''),
+    # independents and others
+    'notre dame': (132, 'march', 'nd'), 'army': (120, 'march', 'army'), 'navy': (120, 'march', 'anchors'), 'memphis': (160, 'swing', 'tigerrag'),
+    'boise state': (132, 'march', ''), 'tulane': (132, 'swing', ''),
+    # HBCU (the SWAC title game, the Celebration Bowl): the bands' up-tempo swing
+    'jackson state': (144, 'hbcu', ''), 'southern': (144, 'hbcu', ''), 'grambling': (144, 'hbcu', ''), 'grambling state': (144, 'hbcu', ''),
+    'florida a&m': (144, 'hbcu', ''), 'prairie view a&m': (144, 'hbcu', ''), 'prairie view': (144, 'hbcu', ''), 'alabama a&m': (144, 'hbcu', ''),
+    'alabama state': (144, 'hbcu', ''), 'south carolina state': (144, 'hbcu', ''), 'north carolina a&t': (144, 'hbcu', ''), 'howard': (144, 'hbcu', ''),
+    'texas southern': (144, 'hbcu', ''), 'bethune-cookman': (144, 'hbcu', ''), 'tennessee state': (144, 'hbcu', ''), 'morgan state': (144, 'hbcu', ''),
+    'norfolk state': (144, 'hbcu', ''), 'delaware state': (144, 'hbcu', ''), 'alcorn state': (144, 'hbcu', ''), 'mississippi valley state': (144, 'hbcu', ''),
+    'arkansas-pine bluff': (144, 'hbcu', ''), 'north carolina central': (144, 'hbcu', ''),
+}
+FIGHT_DEFAULT = (132, 'march', '')    # a school not listed: a standard fight-song march
+FEELS = {             # one bar of each feel, as (accent, beats)
+    'march': [('D', 1), ('u', 1)], 'hoedown': [('D', .5), ('u', .5), ('d', .5), ('u', .5)],
+    'waltz': [('D', 1), ('u', 1), ('u', 1)], 'swing': [('d', 2 / 3.), ('u', 1 / 3.), ('D', 2 / 3.), ('u', 1 / 3.)],
+    'rock': [('d', 1), ('D', 1), ('d', 1), ('D', 1)], 'drum': [('D', 1), ('d', .5), ('d', .5)],
+    'chant': [('D', 1), ('K', 1)], 'hbcu': [('D', .5), ('u', .25), ('u', .25), ('d', .5), ('u', .5)],
+}
+
+
+def fight_of(lg, team):
+    """The team's fight-song beat: (beats a minute, feel, opening line), or None outside the NFL and college football."""
+    if lg == 'nfl':
+        return FIGHT_NFL.get(str(team.get('abbreviation', '')).upper(), FIGHT_DEFAULT)
+    if lg == 'ncaaf':
+        for k in ('location', 'shortDisplayName', 'name', 'displayName'):
+            v = str(team.get(k) or '').strip().lower()
+            if v in FIGHT_NCAAF:
+                return FIGHT_NCAAF[v]
+        return FIGHT_DEFAULT
+    return None
+
+
+def fight_show(spec, c1, c2):
+    """A touchdown to the team's fight song: the opening line, then its beat, then the finish (about 12 seconds)."""
+    bpm, feel, line = spec
+    b, W, K = 60.0 / bpm, 'ffffff', '000000'
+    d, pos = [], [0]
+
+    def hit(acc, beats):
+        sec = max(0.12, beats * b)
+        if acc == 'D':
+            d.append(([c1], sec, 100, 0))
+        elif acc == 'd':
+            d.append(([c1], sec, 60, 0))
+        elif acc == 'u':                                              # the other color, one bulb at a time, moving along
+            d.append(([c2 if j == pos[0] % 3 else c1 for j in range(3)], sec, 80, 0))
+            pos[0] += 1
+        else:
+            d.append(([K], sec, 100, 0))
+    if feel == 'skol':                                                # the Skol clap: the gaps get shorter and shorter, then the roar
+        for g in (3, 3, 2, 2, 1.5, 1.5, 1, 1, .75, .75, .5, .5, .5, .5):
+            d.append(([c1], 0.2, 100, 0))
+            d.append(([K], max(0.12, g * b - 0.2), 100, 0))
+    else:
+        if line in FIGHT_LINES:
+            for tok in FIGHT_LINES[line].split():
+                hit(tok[0], float(tok[1:]))
+        else:                                                         # no line of its own: two pops on the beat to start
+            for acc in ('D', 'u', 'D', 'u'):
+                hit(acc, 1)
+        bar = FEELS.get(feel, FEELS['march'])
+        per = sum(x[1] for x in bar)
+        for i in range(max(2, int(round((4.5 if line in FIGHT_LINES else 6.0) / (per * b))))):   # the beat, 4 to 6 seconds of it
+            for acc, beats in bar:
+                hit(acc, beats)
+    for i in range(4):                                                # the finish: the colors trading, a white pop, the team color
+        d.append(([c1, c2] if i % 2 == 0 else [c2, c1], max(0.12, b / 2), 100, 0))
+    d += [([W], max(0.12, b / 2), 100, 0), ([c1, c2], 1.0, 100, 300), ([c1], 1.2, 100, 500)]
+    return d
 
 
 def dance(c1, c2):
@@ -800,6 +944,8 @@ def pattern(kind, cols, cfg, cols2=None):
         return [(('ffb400', 'ffffff')[i % 2], 0.8) for i in range(8)]
     if kind == 'dance':
         return dance(c1 or 'ffffff', c2 or 'ffffff')
+    if kind == 'fight':                                               # cols2 here is the team's fight-song beat
+        return fight_show(cols2 or FIGHT_DEFAULT, c1 or 'ffffff', c2 or 'ffffff')
     if kind in ('wemby', 'bearsrec', 'cr7k'):
         return milestone_show(kind)
     return alt(int(cfg['quick_flashes']), st)
@@ -1221,6 +1367,9 @@ class Watcher:
         self.last[key] = now
         if kind == 'td' and self.cfg.get('dance', True):
             kind = 'dance'                                            # every touchdown the lights show (your teams, big games, the game you're holding): a dance
+            spec = fight_of(lg, team) if self.cfg.get('fight_songs', True) else None
+            if spec:
+                kind, cols2 = 'fight', spec                           # NFL and college: to the team's fight song
         label = '%s %s %s' % (lg.upper(), team.get('abbreviation', ''), what)
         if self.movie and now < self.movie:
             log('skipped (movie night):', label)
@@ -1230,7 +1379,7 @@ class Watcher:
         if self.focused() and not self.is_focus(lg, gid, aw, hm) and not (prio == 0 and self.cfg.get('focus_keep_my_teams', True)):
             log('skipped (remote focus):', label)                    # you're holding another game with the remote
             return
-        info = {'lg': lg, 'id': gid, 'away': aw, 'home': hm, 'team': team.get('abbreviation', ''), 'what': what, 'kind': kind}
+        info = {'lg': lg, 'id': gid, 'away': aw, 'home': hm, 'team': team.get('abbreviation', ''), 'what': what, 'kind': 'dance' if kind == 'fight' else kind}
         self.seq += 1
         self.queue.put_nowait((prio, self.seq, now + float(self.cfg['delay_sec']), now, kind, team_colors(lg, team), cols2, label, info))
         log('score:' if prio == 0 else 'big game:', label)
@@ -1674,6 +1823,33 @@ async def cmd_test(args):
     if not cfg['bulbs']:
         sys.exit('No bulbs saved yet: run  python3 fancave_lights.py setup')
     words = [w.lower() for w in args]
+    if words and words[0] == 'fight':                                # test fight bears / test fight michigan state / test fight nfl MIN
+        name = ' '.join(words[1:]).strip() or 'bears'
+        if name in NICK:
+            lg, ab = NICK[name].split(':')
+            team, cols = {'abbreviation': ab, 'location': {'usc': 'USC', 'wisconsin': 'Wisconsin'}.get(name, '')}, COLORS[NICK[name]]
+        elif name.startswith('nfl '):
+            lg, team, cols = 'nfl', {'abbreviation': name[4:].upper()}, None
+        else:
+            lg, team, cols = 'ncaaf', {'location': name}, None
+        if not cols:                                                 # the team's colors from ESPN
+            try:
+                q = team['abbreviation'] if lg == 'nfl' else name
+                L = get_json(ESPN + LEAGUES[lg] + '/teams?limit=1000')
+                for t in (x['team'] for s in L['sports'] for g in s['leagues'] for x in g['teams']):
+                    if (lg == 'nfl' and t.get('abbreviation', '').upper() == q.upper()) or (lg == 'ncaaf' and str(t.get('location', '')).lower() == q):
+                        cols = team_colors(lg, t)
+                        break
+            except Exception as e:
+                log('colors: could not look up (%s)' % type(e).__name__)
+        cols = cols or ['ffb400', 'ffffff']
+        spec = fight_of(lg, team)
+        known = (lg == 'nfl' and team.get('abbreviation', '').upper() in FIGHT_NFL) or (lg == 'ncaaf' and name in FIGHT_NCAAF) or name in NICK
+        print('%s: %d beats a minute, %s%s%s' % (name, spec[0], spec[1], ', opening line: ' + spec[2] if spec[2] else '', '' if known else ' (not in the list: the standard march)'))
+        b = Bulbs(cfg)
+        await b.play(fight_show(spec, cols[0], cols[1] or 'ffffff'), 'TEST fight %s' % name)
+        await b.close()
+        return
     key = next((NICK[w] for w in words if w in NICK), 'nfl:CHI')
     kind = next((w for w in words if w in SHOWS), 'quick')
     other = COLORS['nfl:CHI'] if key != 'nfl:CHI' else COLORS['nfl:PHI']
