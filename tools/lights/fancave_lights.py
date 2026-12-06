@@ -93,6 +93,7 @@ DEFAULTS = {
     'glow_brightness': 60,
     'glow_lights': [],                    # which lights do the game glow (and pregame / postgame); [] = all of them. The rest do only the shows
     'rz_split': True,                     # red zone, with glow_lights set: the glow lights pulse red, the other lights (the bar) trade the team's colors
+    'rz_pulse': 0.35,                     # how bright that red pulse gets, as a share of glow_brightness (faint by default)
                                           # (touchdowns, scores, wins, milestones). Set it with:  python fancave_lights.py glowlights 192.168.1.101
     'glow_big_games': True,               # none of your teams playing: the glow follows a premier game (NFL prime time, a conference title game,
                                           # a bowl / the Playoff, a title series, the game you hold with the remote) in the leading team's colors
@@ -1677,7 +1678,7 @@ class Watcher:
                 return (c1 if tick % 6 < 3 else t2, max(3, int(top * 0.4)), 4000), True
             if v['rz']:                                               # a team in the red zone: its colors, back and forth
                 if self.rz_split():                                   # (split: red on the glow lights, the colors on the bar lights)
-                    return ('ff0000', top if tick % 2 else max(3, top // 4), 1500), True
+                    return ('ff0000', self.rz_faint(top, tick), 1900), True
                 return (c1 if tick % 2 else c2, top, 1500), True
             if not v['lead']:                                         # tied: both teams' colors trading (faster at a close finish)
                 if v['tense']:
@@ -1688,13 +1689,19 @@ class Watcher:
             return (c1, max(3, int(top * 0.7)), 3000), False
         if v['rz']:                                                   # your team in the red zone: its colors, back and forth
             if self.rz_split():                                       # (split: the glow lights pulse red, the bar lights get the colors)
-                return ('ff0000', top if tick % 2 else max(3, top // 4), 1500), True
+                return ('ff0000', self.rz_faint(top, tick), 1900), True
             return (c1 if tick % 2 else c2, top, 1500), True
         if v['opp']:                                                  # the other team in your red zone: amber, breathing
             return ('ffb400', top if tick % 2 else max(3, top // 4), 1500), True
         if v['tense']:                                                # a close finish: your color, pulsing faster
             return (c1, top if tick % 2 else max(3, top // 5), 900), True
         return (c1, max(3, int(top * {1: 0.7, 0: 0.4, -1: 0.15}[v['lead']])), 3000), False
+
+    def rz_faint(self, top, tick):
+        """The red zone's red on the TV lights: a faint, slow pulse (between about 35% and 12% of the glow brightness;
+        rz_pulse in lights.json sets the top, 0.35 by default)."""
+        hi = max(4, int(top * float(self.cfg.get('rz_pulse', 0.35))))
+        return hi if tick % 2 else max(2, hi // 3)
 
     def rz_split(self):
         return bool(self.cfg.get('rz_split', True)) and bool(self.bulbs.bar_ips())
