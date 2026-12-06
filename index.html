@@ -1156,8 +1156,8 @@
     body.mview.couch .ptv.mu:not(.bbon):not(.mlbon) .band .center { top: 6vh; }
     body.mview.couch .ptv.mu:not(.bbon):not(.mlbon) .bigsc { font-size: 22vh !important; }
     body.mview.couch .ptv.mu:not(.bbon):not(.mlbon) .clk { font-size: 7.5vh !important; margin-top: 1.5vh; }
-    body.mview.couch .ptv.mu .mutv { font-size: 4.6vh; margin-top: 1.4vh; }
-    body.mview.couch .ptv.mu .mutv svg { width: 4.8vh; height: 3.9vh; }
+    body.mview.couch .ptv.mu:not(.bbon) .mutv { font-size: 4.6vh; margin-top: 1.4vh; }
+    body.mview.couch .ptv.mu:not(.bbon) .mutv svg { width: 4.8vh; height: 3.9vh; }
     body.mview.couch .ptv.mu .p2 > .drv { width: 44vw !important; margin-bottom: 1.2vh; }
     body.mview.couch .ptv.mu .p2 > .drv .ph { font-size: 2.8vh; }
     body.mview.couch .ptv.mu .p2 > .drv .dc { width: 50% !important; }
@@ -1570,6 +1570,8 @@
   .ptv .mutv { display: none; }
   .ptv.mu .mutv { display: block; margin-top: 1.2vh; font-size: 3vh; font-weight: 700; color: #f5b800; letter-spacing: 0.25vw; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ptv.mu .mutv svg { width: 3.2vh; height: 2.6vh; vertical-align: -0.35vh; margin-right: 0.6vw; fill: none; stroke: currentColor; stroke-width: 2; }
+  .ptv.mu.bbon .mutv { position: absolute; left: 0; right: 0; top: -0.2vh; margin: 0; font-size: 2.2vh; text-align: right; padding-right: 1vw; }   /* basketball: the channel up in the corner, clear of the line score */
+  .ptv.mu.bbon .mutv svg { width: 2.4vh; height: 2vh; }
   .ptv.is-live .clk { color: #ffd5d5; }
   .ptv .kick { font-size: 7vh; font-weight: 700; line-height: 8vh; color: #f2f4f8; }
   .ptv .cols { margin-top: 1.4vh; height: 46vh; }
@@ -5514,6 +5516,93 @@ function muCloseList(o) {
   out.sort(function (a, b) { return parseDate(a.g.date) - parseDate(b.g.date) || (a.g.id < b.g.id ? -1 : 1); });
   return out;
 }
+/* =================== CRUNCH TIME: A RED ZONE FOR BASKETBALL ===================
+   The phone remote's NBA / College hoops buttons: the matchup screen whips around the close games late, like the
+   football red zone. In crunch time = the last 5:00 of the 4th quarter (college: the 2nd half) or overtime, within 8.
+   At the wire = the last 1:00 within 3 (or overtime). It stays on a game while it's in crunch time, but goes to one
+   at the wire elsewhere (when this one isn't), or to another in crunch time after 90 s on this one; a game that ends
+   or pulls away gets 25 s for the final / the result, unless one elsewhere is at the wire. Nothing late and close:
+   the closest game in its last period (within 10), else the best game on in that league, else its next tip-off.
+   Nothing in that league today: the usual picks. The whole slate (college: every D-I game), every 15 s. */
+var muHoops = {}, muHz = {};
+var CRUNCH = { secs: 300, within: 8, wire: 60, wireIn: 3, close: 10 };
+function muHoopsFetch(lg, every) {
+  var h = muHoops[lg] || (muHoops[lg] = { at: 0, games: [] }), t = new Date().getTime();
+  if (!ESPN_PATHS[lg] || t - h.at < (every || 15000)) return;
+  h.at = t;
+  getJSON(ESPN_API + ESPN_PATHS[lg] + '/scoreboard?dates=' + ymd(new Date(t - 4 * 3600000)).replace(/-/g, '') + (RM_GROUPS[lg] || '&limit=200'), function (err, data) {
+    if (err || !data) return;
+    var out = [], evs = data.events || [];
+    for (var i = 0; i < evs.length; i++) { var g = fromEspn(evs[i], lg); if (g) { g.raw = evs[i]; out.push(g); } }
+    h.games = out;
+  });
+}
+function hoopsLast(lg) { return lg === 'ncaab' ? 2 : 4; }                 // the last regulation period (college men: halves)
+/* where a live game stands late: 0 = not late and close, 1 = crunch time, 2 = at the wire */
+function crunchLevel(g, lg) {
+  if (!g || !g.live || isHalftime(g)) return 0;
+  var per = quarterOf(g), last = hoopsLast(lg), ot = per > last, cs = clockSecs(g), m = Math.abs(num(scoreOf(g, 'home')) - num(scoreOf(g, 'away')));
+  if (per < last) return 0;
+  if (!ot && (cs < 0 || cs > CRUNCH.secs)) return 0;
+  if (m > CRUNCH.within) return 0;
+  return (ot && m <= CRUNCH.within) || (cs >= 0 && cs <= CRUNCH.wire && m <= CRUNCH.wireIn) ? 2 : 1;
+}
+function hoopsPool(lg) {
+  var h = muHoops[lg], L = (h && h.games.length) ? h.games : ((state.data[lg] && state.data[lg].games) || []), out = [];
+  for (var i = 0; i < L.length; i++) out.push({ g: L[i], lg: lg });
+  return out;
+}
+function muCrunch(lg) {
+  var now = new Date().getTime(), A, i, cur = null, hot = [], cl = [];
+  muHoopsFetch(lg, 15000);
+  A = hoopsPool(lg);
+  if (!A.length) return null;
+  for (i = 0; i < A.length; i++) {
+    var x = A[i], lv = crunchLevel(x.g, x.lg);
+    if (x.g.id === muHz.id) cur = x;
+    if (!lv) continue;
+    var m = Math.abs(num(scoreOf(x.g, 'home')) - num(scoreOf(x.g, 'away'))), cs = clockSecs(x.g);
+    hot.push({ x: x, lv: lv, m: m, cs: cs < 0 ? 999 : cs, ot: quarterOf(x.g) > hoopsLast(lg) });
+  }
+  hot.sort(function (a, b) { return b.lv - a.lv || (b.ot ? 1 : 0) - (a.ot ? 1 : 0) || a.m - b.m || a.cs - b.cs; });
+  var pick = function (y) { muHz = { id: y.g.id, since: now, left: 0 }; return [muPage(y, 60)]; };
+  if (cur) {
+    var me = null, other = null;
+    for (i = 0; i < hot.length; i++) { if (hot[i].x.g.id === cur.g.id) me = hot[i]; else if (!other) other = hot[i]; }
+    if (me) {
+      muHz.left = 0;
+      if (other && other.lv === 2 && me.lv < 2) return pick(other.x);                   // at the wire elsewhere
+      if (other && now - (muHz.since || now) > 90000 && me.lv < 2) return pick(other.x); // 90 s here, another one's close late
+      return [muPage(cur, 60)];
+    }
+    if (!muHz.left) muHz.left = now;                                                      // it ended or pulled away: 25 s for the result
+    if (now - muHz.left < 25000 && !(hot.length && hot[0].lv === 2)) return [muPage(cur, 60)];
+  }
+  if (hot.length) return pick(hot[0].x);
+  for (i = 0; i < A.length; i++) {                                                        // nothing late and close: the closest in its last period
+    var g = A[i].g;
+    if (!g.live || isHalftime(g) || quarterOf(g) < hoopsLast(lg)) continue;
+    var mm = Math.abs(num(scoreOf(g, 'home')) - num(scoreOf(g, 'away')));
+    if (mm <= CRUNCH.close) cl.push({ x: A[i], m: mm });
+  }
+  cl.sort(function (a, b) { return a.m - b.m; });
+  if (cl.length) { if (!cur || cur.g.id !== cl[0].x.g.id) muHz = { id: cl[0].x.g.id, since: now, left: 0 }; return [muPage(cl[0].x, 60)]; }
+  var live = [], soon = [], today = gotdDay();
+  for (i = 0; i < A.length; i++) {
+    var y = A[i];
+    if (/postpon|cancel/i.test((y.g.status || '') + ' ' + (y.g.detail || ''))) continue;
+    if (y.g.live) live.push(y);
+    else if (!isFinal(y.g) && ymd(new Date(parseDate(y.g.date).getTime() - 4 * 3600000)) === today) soon.push(y);
+  }
+  if (live.length) {                                                                      // the best game on (rankings, records, TV), and it stays
+    var held = null, best = null;
+    for (i = 0; i < live.length; i++) { if (live[i].g.id === muHz.id) held = live[i]; if (!best || gotdQuality(live[i].g, lg) > gotdQuality(best.g, lg)) best = live[i]; }
+    var b2 = held || best; if (!held) muHz = { id: b2.g.id, since: now, left: 0 };
+    return [muPage(b2, 60)];
+  }
+  if (soon.length) { soon.sort(function (a, b) { return parseDate(a.g.date) - parseDate(b.g.date) || gotdQuality(b.g, lg) - gotdQuality(a.g, lg); }); return [muPage(soon[0], 60)]; }
+  return null;                                                                            // that league is done for the day: the usual picks
+}
 /* =================== MATCHUP STATS (?view=stats) ===================
    A third screen for the side TVs: the game the matchup screen is on, in more detail. It runs the matchup screen's
    own game picking (red zone and all, and the same clock-aligned switches, so two TVs agree), then rotates panels:
@@ -6119,19 +6208,19 @@ function lightsListen() {                         // one line to ntfy.sh for bot
 /* =================== THE PHONE REMOTE (remote.html) ===================
    Your phone sends commands on a private ntfy.sh channel: fancave-remote-<code>. A screen listens to it when its
    link has &remote=<code> (remembered on that TV after the first time). The code is never in this file.
-   Commands: {cmd:'game', lg, id, away, home, to, hold} put a game up; {cmd:'redzone', on} the matchup screen's red
-   zone on / off; {cmd:'page', page:'wrap'|'rq', hold} the Wire Wrap or RECRUITING on the main screen;
+   Commands: {cmd:'game', lg, id, away, home, to, hold} put a game up; {cmd:'redzone', on, sport} the matchup screen's red
+   zone on / off (sport 'nba' / 'ncaab': basketball crunch time); {cmd:'page', page:'wrap'|'rq', hold} the Wire Wrap or RECRUITING on the main screen;
    {cmd:'normal', to} back to normal; {cmd:'ping'} every screen answers {cmd:'here', screen, name, showing, held}.
    to: 'all', 'main', 'side' (matchup + stats), 'matchup', 'stats'. hold: seconds (0 = until "back to normal", at
    most 4 hours). While the remote holds a screen, kickoffs, crunch time, touchdown jumps and the lights wait. */
-var rm = { code: '', topic: '', pin: null, page: null, rz: null, id: 'tv' + Math.floor(Math.random() * 1e9).toString(36), said: 0, saveWrap: null, saveRq: null };
+var rm = { code: '', topic: '', pin: null, page: null, rz: null, rzs: '', id: 'tv' + Math.floor(Math.random() * 1e9).toString(36), said: 0, saveWrap: null, saveRq: null };
 function rmInit() {
   var c = CONFIG.remoteCode;
   try { if (c) window.localStorage.setItem('fcw_remote', c); else c = window.localStorage.getItem('fcw_remote') || ''; } catch (e) {}
   c = String(c || '').toLowerCase();
   if (c === 'off') { try { window.localStorage.removeItem('fcw_remote'); } catch (e) {} c = ''; }
   if (/^[a-z0-9]{6,24}$/.test(c)) { rm.code = c; rm.topic = 'fancave-remote-' + c; }
-  try { var z = window.localStorage.getItem('fcw_rmrz'); if (z === '1' || z === '0') rm.rz = z === '1'; } catch (e) {}
+  try { var z = window.localStorage.getItem('fcw_rmrz'); if (z === '1' || z === '0') rm.rz = z === '1'; if (z === 'nba' || z === 'ncaab') { rm.rz = false; rm.rzs = z; } } catch (e) {}
 }
 function rmScreen() { return CONFIG.statsView ? 'stats' : (CONFIG.view === 'matchup' ? 'matchup' : 'main'); }
 function rmFor(to) { var s = rmScreen(); return !to || to === 'all' || to === s || (to === 'side' && s !== 'main'); }
@@ -6158,7 +6247,7 @@ function rmSay() {                                  // this screen, to the remot
       var held = rm.pin && rmNow() < rm.pin.until ? rm.pin.until : (rm.page && rmNow() < rm.page.until ? rm.page.until : 0);
       var x = new XMLHttpRequest();
       x.open('POST', NTFY + rm.topic, true);
-      x.send(JSON.stringify({ cmd: 'here', from: rm.id, screen: rmScreen(), name: CONFIG.screenName || '', showing: rmShowing(), held: held, rz: CONFIG.view === 'matchup' ? (rm.rz === null ? 'auto' : (rm.rz ? 'on' : 'off')) : '' }));
+      x.send(JSON.stringify({ cmd: 'here', from: rm.id, screen: rmScreen(), name: CONFIG.screenName || '', showing: rmShowing(), held: held, rz: CONFIG.view === 'matchup' ? (rm.rzs ? rm.rzs : (rm.rz === null ? 'auto' : (rm.rz ? 'on' : 'off'))) : '' }));
     } catch (e) {}
   }, 300 + Math.random() * 2200);
 }
@@ -6181,8 +6270,10 @@ function rmMsg(m) {
     if (CONFIG.view !== 'matchup') { rmEndPage(); setTimeout(function () { try { loadPtDetails(function () { refreshRender(false); }); } catch (e) {} }, 500); }   // its big screen's details
   } else if (m.cmd === 'redzone') {
     if (CONFIG.view !== 'matchup') return;
-    rm.rz = m.on === 'auto' ? null : !!m.on;
-    try { if (rm.rz === null) window.localStorage.removeItem('fcw_rmrz'); else window.localStorage.setItem('fcw_rmrz', rm.rz ? '1' : '0'); } catch (e) {}
+    rm.rzs = m.on === true && (m.sport === 'nba' || m.sport === 'ncaab') ? m.sport : '';   // basketball: crunch time (football red zone off meanwhile)
+    rm.rz = m.on === 'auto' ? null : (rm.rzs ? false : !!m.on);
+    muHz = {};
+    try { if (rm.rz === null) window.localStorage.removeItem('fcw_rmrz'); else window.localStorage.setItem('fcw_rmrz', rm.rzs || (rm.rz ? '1' : '0')); } catch (e) {}
     if (rm.rz !== null) rm.pin = null;
   } else if (m.cmd === 'page' && CONFIG.view !== 'matchup') {
     rmEndPage(); rm.pin = null;
@@ -6192,7 +6283,7 @@ function rmMsg(m) {
     rm.page = { kind: m.page, until: rmNow() + hold };
   } else if (m.cmd === 'normal') {
     rm.pin = null; rmEndPage();
-    if (CONFIG.view === 'matchup') { rm.rz = null; try { window.localStorage.removeItem('fcw_rmrz'); } catch (e) {} }
+    if (CONFIG.view === 'matchup') { rm.rz = null; rm.rzs = ''; try { window.localStorage.removeItem('fcw_rmrz'); } catch (e) {} }
   } else return;
   if (m.cmd === 'page' && m.page === 'wrap') { rmPill(); try { loadWrap(function () { rmRedraw(); rmSay(); }); } catch (e) {} return; }   // the Wrap reads its games first
   rmRedraw();
@@ -6286,6 +6377,7 @@ function muPages() {
   if (rmx) return [muPage(rmx, 60)];                                   // the phone remote's pick
   var lpx = lightsPinned();
   if (lpx) return [muPage(lpx, 60)];                                   // the lights just went off for this game
+  if (rm.rzs && !CONFIG.muTeam) { var hz = muCrunch(rm.rzs); if (hz) return hz; }   // the remote's NBA / college hoops crunch time
   var once = muOnce();
   if (!once && muRzSeason() && muFootballLive()) once = { use: 'redzone', lgs: ['nfl', 'ncaaf'], auto: true };   // the season default (football on)
   if (once && once.use === 'close' && !CONFIG.muTeam) {                // a one-night switch: every close college game, in turn (none close: the best game on)
@@ -10379,7 +10471,7 @@ function fastOne(it, cb) {                      // just that game's league + day
       if (String(evs[i].id) !== String(it.g.eid || '') && String(evs[i].id) !== String(it.g.id)) continue;
       var ng = fromEspn(evs[i], lg);
       if (!ng) break;
-      var lists = [state.data[lg] ? state.data[lg].games : [], lg === 'ncaab' ? tourCbb.games : [], lg === 'ncaab' ? majorCbb.games : [], lg === 'ncaaf' ? muExtra.games : []];
+      var lists = [state.data[lg] ? state.data[lg].games : [], lg === 'ncaab' ? tourCbb.games : [], lg === 'ncaab' ? majorCbb.games : [], lg === 'ncaaf' ? muExtra.games : [], muHoops[lg] ? muHoops[lg].games : []];
       for (var L = 0; L < lists.length; L++) for (var b = 0; b < lists[L].length; b++) if (lists[L][b].id === ng.id) {
         var old = lists[L][b], cp = {};
         for (var key in ng) cp[key] = ng[key];
