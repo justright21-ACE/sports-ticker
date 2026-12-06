@@ -720,15 +720,16 @@ def big_game(lg, ev, comp, side, per, live, fin):
     return ''
 
 
-PREMIER = ('your pick', 'prime time', 'bowl / CFP', 'conference title', 'title series')   # the game glow's premier games, most important first
+PREMIER = ('your pick', 'prime time', 'bowl / CFP', 'conference title', 'title series', 'FCS playoffs')   # the game glow's premier games, most important first
 
 
 FCS_BIG = re.compile(r'SWAC Championship|MEAC Championship|Celebration Bowl|FCS Championship\W+(National )?Championship|FCS Championship Game', re.I)
 
 
-def fcs_big():
-    """The FCS games the lights treat as big games (the ones the TVs show too): the SWAC title game, the Celebration Bowl
-    (any non-playoff FCS game in December is one of those two), and the FCS title game. Not the earlier playoff rounds."""
+def fcs_big(focus_id=''):
+    """The FCS games the lights look at: the SWAC title game, the Celebration Bowl (any non-playoff FCS game in December is one of
+    those two) and the FCS title game, as big games; the earlier playoff rounds for the premier glow only (marked _fcs: no shows,
+    unless you hold one with the remote); and any FCS game you hold with the remote."""
     try:
         data = get_json(ESPN + 'football/college-football/scoreboard?groups=81&limit=200')
     except Exception:
@@ -741,6 +742,9 @@ def fcs_big():
         except (KeyError, IndexError, TypeError, ValueError):
             continue
         if FCS_BIG.search(nt) or (dec and not re.search(r'FCS Championship', nt, re.I)):
+            out.append(ev)
+        elif re.search(r'FCS Championship', nt, re.I) or str(ev.get('id')) == str(focus_id):
+            ev['_fcs'] = True
             out.append(ev)
     return out
 
@@ -1309,6 +1313,8 @@ class Watcher:
             if lg == 'ncaaf' and ((ev.get('season') or {}).get('type') == 3 or re_search(r'\bBowl\b|CFP|College Football Playoff', notes(ev, comp))):
                 ours += [x for x in ('away', 'home') if x not in ours and str(side[x]['team'].get('id')) in BOWL_TEAMS]   # Illinois / Northwestern in a bowl: yours
             big = big_game(lg, ev, comp, side, per, live, fin) if self.cfg['big_games'] else ''
+            if ev.get('_fcs'):
+                big = 'FCS playoffs'                                  # an earlier FCS playoff round: the glow when nothing bigger is on, no shows
             if lg == 'nfl' and not self.cfg['primetime_nfl'] and big == 'prime time':
                 big = ''
             if lg == 'nfl' and not big and not ours and self.cfg.get('nfl_late_window'):
@@ -1368,6 +1374,8 @@ class Watcher:
             self.plays[gid] = str(lp.get('id') or lp.get('text') or '')
             if first or p is None:                                    # first look at this game: its score is the starting point
                 continue
+            if ev.get('_fcs') and not self.is_focus(lg, gid, *self.games[gid]):
+                continue                                              # (glow only: its touchdowns don't get shows unless you hold the game)
             prio = 0 if ours else 1
             sides = ours if ours and not self.cfg['opponents'] else ['away', 'home']
             tag = (' (' + big + ')') if big and not ours else ''
@@ -1955,7 +1963,8 @@ class Watcher:
                 try:
                     data = await asyncio.to_thread(get_json, ESPN + path + '/scoreboard' + q)
                     if lg == 'ncaaf' and self.cfg['big_games']:
-                        data.setdefault('events', []).extend(await asyncio.to_thread(fcs_big))   # the SWAC title game, the Celebration Bowl, the FCS title game
+                        fx = self.focused()
+                        data.setdefault('events', []).extend(await asyncio.to_thread(fcs_big, fx['id'] if fx and fx['lg'] == 'ncaaf' else ''))   # the SWAC title game, the Celebration Bowl, the FCS title game
                     live = self.check(lg, data, first[lg])
                     first[lg] = False
                     self.next_at[lg] = now + (8 if live else 60)      # a game it's watching is on: every 8 seconds
