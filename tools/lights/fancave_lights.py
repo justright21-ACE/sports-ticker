@@ -1358,6 +1358,8 @@ class Watcher:
                         self.call_later('%s %s off in about 30 minutes%s.' % (nm, 'kick' if lg in ('nfl', 'ncaaf') else 'start', ' on ' + tv if tv else ''), 'pregame')
                 else:
                     self.amb.pop(gid, None)
+            elif not ours and state == 'pre' and self.cfg.get('glow_big_games', True) and self.is_focus(lg, gid, *self.games[gid]):
+                self.glow_pick_pre(lg, gid, side)                     # a game you picked that hasn't started: both teams' colors, softly
             else:
                 self.amb.pop(gid, None)
             if live:
@@ -1620,6 +1622,15 @@ class Watcher:
                          'rz': bool(rz), 'opp': False, 'tense': tense, 'at': time.time(),
                          'focus': self.is_focus(lg, gid, ab('away'), ab('home')), 'pre': False}
 
+    def glow_pick_pre(self, lg, gid, side):
+        """A game picked with the remote before kickoff: the two teams' colors trading slowly, soft, so you can see the pick took.
+        At kickoff it becomes the leader glow."""
+        if gid not in self.amb:
+            log('game glow: your pick, before kickoff:', '%s at %s' % self.names.get(gid, self.games.get(gid, ('', ''))))
+        self.amb[gid] = {'lg': lg, 'ab': 'pregame', 'neutral': True, 'pick_pre': True, 'big': 'your pick', 'margin': 0,
+                         'cols': team_colors(lg, side['away']['team']), 'tie2': team_colors(lg, side['home']['team'])[0] or 'ffffff',
+                         'lead': 0, 'rz': False, 'opp': False, 'tense': False, 'at': time.time(), 'focus': True, 'pre': False}
+
     def glow_frame(self, v, tick):
         """(color, brightness, fade ms), and whether it pulses."""
         c1 = v['cols'][0] or 'ffffff'
@@ -1629,6 +1640,8 @@ class Watcher:
             return (c1, max(3, int(top * 0.45)), 20000), False
         if v.get('neutral'):                                          # a premier game, none of your teams: the leader's colors
             t2 = v.get('tie2') or c2
+            if v.get('pick_pre'):                                     # your pick, before kickoff: the two teams, slowly, soft
+                return (c1 if tick % 6 < 3 else t2, max(3, int(top * 0.4)), 4000), True
             if v['rz']:                                               # a team in the red zone: its colors, back and forth
                 return (c1 if tick % 2 else c2, top, 1500), True
             if not v['lead']:                                         # tied: both teams' colors trading (faster at a close finish)
