@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: red zone split between the two sets of lights
+- When the team being followed is in the red zone (your team, or the team with the ball in a premier game), the lights near the TVs (`glow_lights`, the string lights) pulse red, and the other lights (the bar lights) trade the team's two colors. When the drive ends, the bar lights go back to how they were (2-second fade) and the TV lights go back to the normal glow. The amber "other team near your end zone" glow stays on the TV lights only. With no `glow_lights` set (every light glows), nothing changes: the team's colors, as before. `"rz_split": false` in lights.json turns it off.
+
 ## Dec 6 2026: helmets face each other, lettering always reads right
 - The matchup screen mirrors the home helmet so the two face each other. A helmet with lettering or a letter logo (the Packers' G, the Bears' C, the Giants' ny, the Chiefs, Raiders, Steelers, 49ers, Jets, Commanders, the Ravens' B, and 79 college helmets: Alabama's 14, Georgia's G, Cal, Gators, Tulsa, STATE, ...) used to stay facing the same way as the away helmet so its words wouldn't read backwards. Each now has its own left-facing picture (img/helmet/l/): the helmet mirrored, with the logo turned back so it reads right, the way the right side of a real helmet looks. The Ravens keep the bird facing forward with the B reading right. Kent State is the one exception (its K runs into the facemask in the picture), so it still faces the same way as the away helmet.
 - The scoring package's two sliding helmets face in the same way (the right one uses the left-facing picture, or a mirrored one when there's no lettering).
