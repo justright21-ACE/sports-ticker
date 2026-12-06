@@ -6,26 +6,20 @@ jobs:
     steps:
       - run: |
           B=https://site.api.espn.com/apis/site/v2/sports/football/college-football
-          curl -s --compressed "$B/scoreboard?dates=20261207-20270126&seasontype=3&groups=80&limit=300" -o fbs.json
-          curl -s --compressed "$B/scoreboard?dates=20261207-20270126&seasontype=3&limit=300" -o all.json
-          python3 - <<'PY'
-          import json
-          for f in ('fbs.json','all.json'):
-              d=json.load(open(f)); ev=d.get('events',[]); print(f, len(ev))
-          d=json.load(open('fbs.json'))
-          for e in d.get('events',[]):
+          for q in "dates=20261212-20270125&limit=300" "dates=20261212-20270125&groups=80&limit=300" "seasontype=3&week=1&groups=80&limit=300" "seasontype=3&week=999&groups=80&limit=300" "dates=20261219&groups=80" "dates=20261218" "dates=20261230&groups=80" "dates=20270101&groups=80" "dates=20261215&groups=80" "dates=2026&seasontype=3&groups=80&limit=300"; do
+            curl -s --compressed "$B/scoreboard?$q" -o x.json
+            python3 -c "
+          import json,sys; d=json.load(open('x.json')); ev=d.get('events',[]); print('Q $q ->', len(ev), (d.get('season') or {}), [ (d.get('week') or {}).get('number')])
+          for e in ev[:60]:
               c=e['competitions'][0]; n=(c.get('notes') or [{}])[0].get('headline','')
               cs=c['competitors']; a=[x for x in cs if x['homeAway']=='away'][0]; h=[x for x in cs if x['homeAway']=='home'][0]
-              def t(x): return '%s(%s,r%s,seed%s,%s)'%(x['team'].get('abbreviation'),x['team'].get('id'),(x.get('curatedRank') or {}).get('current'),x.get('seed', x.get('seedNumber')),(x.get('records') or [{}])[0].get('summary'))
-              b=[bb.get('names') for bb in c.get('broadcasts') or []]
-              print(e['date'], '|', n, '|', t(a), '@', t(h), '|', b, '|', (c.get('venue') or {}).get('fullName'), '|', e.get('name'), '|', e['status']['type']['state'])
-          e=d['events'][0] if d.get('events') else None
-          if e:
-              c=e['competitions'][0]; print(json.dumps({k:v for k,v in c.items() if k not in ('competitors',)}, indent=0)[:2500]); print(json.dumps(c['competitors'][0], indent=0)[:2000])
-          # CFP ones fully
+              t=lambda x: '%s(%s r%s s%s %s)'%(x['team'].get('abbreviation'),x['team'].get('id'),(x.get('curatedRank') or {}).get('current'),x.get('seed'),(x.get('records') or [{}])[0].get('summary'))
+              print('  ', e['date'], '|', n, '|', t(a), '@', t(h), '|', [b.get('names') for b in c.get('broadcasts') or []], '|', (c.get('venue') or {}).get('fullName'), '|', e.get('name'), '|', e['status']['type']['state'])
+          "
+          done
+          curl -s --compressed "$B/scoreboard?dates=20261219&groups=80" -o y.json
+          python3 -c "
+          import json; d=json.load(open('y.json'))
           for e in d.get('events',[]):
-              n=(e['competitions'][0].get('notes') or [{}])[0].get('headline','')
-              if 'Playoff' in n or 'CFP' in n:
-                  print('CFPKEYS', json.dumps(e['competitions'][0]['competitors'][0], indent=0)[:1500]); break
-          PY
-          curl -s --compressed "https://site.api.espn.com/apis/v2/sports/football/college-football/standings" | head -c 300; echo
+              c=e['competitions'][0]; print(json.dumps(c['competitors'][0])[:1800]); print(json.dumps({k:v for k,v in c.items() if k!='competitors'})[:1800]); break
+          "
