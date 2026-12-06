@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: helmets face each other, lettering always reads right
+- The matchup screen mirrors the home helmet so the two face each other. A helmet with lettering or a letter logo (the Packers' G, the Bears' C, the Giants' ny, the Chiefs, Raiders, Steelers, 49ers, Jets, Commanders, the Ravens' B, and 79 college helmets: Alabama's 14, Georgia's G, Cal, Gators, Tulsa, STATE, ...) used to stay facing the same way as the away helmet so its words wouldn't read backwards. Each now has its own left-facing picture (img/helmet/l/): the helmet mirrored, with the logo turned back so it reads right, the way the right side of a real helmet looks. The Ravens keep the bird facing forward with the B reading right. Kent State is the one exception (its K runs into the facemask in the picture), so it still faces the same way as the away helmet.
+- The scoring package's two sliding helmets face in the same way (the right one uses the left-facing picture, or a mirrored one when there's no lettering).
+
 ## Dec 6 2026: no red zone glow after a score
 - After a touchdown (or a field goal from close in), ESPN's feed keeps the scoring team's ball at the try spot (the 15 or the 2) through the extra point, the commercial and the kickoff. The game glow read that as the red zone and flashed the team's two colors through the whole break (a Bears touchdown today). Now the red zone glow, and the amber for the other team near your end zone, wait from a score until the kickoff: the ball changing hands, the ball out past the 20 (an onside kick the scoring team kept), or 15 minutes. The glow stays on the steady lead / tie / behind color in between. Same for premier games.
 
