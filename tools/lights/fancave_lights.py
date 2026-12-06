@@ -223,6 +223,11 @@ class Bulbs:
                 raise RuntimeError('no answer from ' + ip)
             self.devs[ip] = d
         await d.update()
+        if str(getattr(d, 'model', '') or '').upper().startswith(('KL400', 'KL420', 'KL430')) and \
+                getattr(d, 'LIGHT_SERVICE', '') == 'smartlife.iot.smartbulb.lightingservice':
+            d.LIGHT_SERVICE = 'smartlife.iot.lightStrip'             # a Kasa light strip taken for a bulb: it only answers to the strip's commands
+            d.SET_LIGHT_METHOD = 'set_light_state'                   # ("module not support" otherwise)
+            log('bulb', ip, ': a light strip (%s), using the strip commands' % d.model)
         return d
 
     async def _each(self, fn):

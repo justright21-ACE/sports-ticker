@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: Kasa light strips join the shows
+- A Kasa light strip (KL400 / KL420 / KL430) that the bulb library takes for a plain bulb (its firmware leaves out the strip length it looks for) failed every change with "module not support". The lights now send it the strip's own commands, so it plays the shows with the bulbs.
+
 ## Dec 5 2026: lights setup won't save a login Kasa turns down
 - If the color lights all turn down the email / password during setup, setup says so and saves nothing (the lights keep the login they had). It used to save it anyway, and every bulb then failed with "Device response did not match our challenge".
 - The setup list marks those lights "(wrong Kasa email / password?)", and the pick question says to leave out a porch or outdoor light.
