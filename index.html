@@ -8459,24 +8459,29 @@ function challengesLeft(det, which) {
    scoreboard, unless it says neither team has a timeout left (then show nothing rather than
    something wrong). null = don't show the bars. */
 function sbTimeout(v) { return v === undefined || v === null || v === '' || isNaN(+v) ? NaN : +v; }
-function timeoutsLeft(g, det, s, which) {
+function timeoutsLeft(g, det, s, which, lg) {
   var q = quarterOf(g);
-  if (det && det.tos && q >= 1 && q <= 4) {
+  function used(sd) {                                                // from the play-by-play, this half: how many this side has used (-1: can't tell)
     var top = 0, nums = {}, nn = 0, un = 0, lo = q <= 2 ? 1 : 3, hi = q <= 2 ? 2 : 4;
     for (var i = 0; i < det.tos.list.length; i++) {
       var t = det.tos.list[i];
-      if (t.side !== which || t.per < lo || t.per > hi) continue;
+      if (t.side !== sd || t.per < lo || t.per > hi) continue;
       if (t.n) { if (!nums[t.n]) { nums[t.n] = 1; nn++; } if (t.n > top) top = t.n; } else un++;
     }
-    return Math.max(0, 3 - Math.max(top, nn + un));                 // ESPN numbers them ("Timeout #2"): one listed twice counts once; a lost challenge counts too
+    return Math.max(top, nn + un);                                   // ESPN numbers them ("Timeout #2"): one listed twice counts once; a lost challenge counts too
   }
-  var h = sbTimeout(s.homeTimeouts), a = sbTimeout(s.awayTimeouts), v = which === 'home' ? h : a;
-  if (isNaN(v) || v < 0 || v > 3) return null;
-  if (h === 0 && a === 0) {                                          // both out of timeouts: only believable in the last 3 minutes of a half
+  var pbp = null;
+  if (det && det.tos && q >= 1 && q <= 4) {
+    var ua = used('away'), uh = used('home');
+    if (ua <= 3 && uh <= 3) pbp = Math.max(0, 3 - (which === 'home' ? uh : ua));   // more than 3 in a half: the plays list extras (it happens in college), don't trust it
+  }
+  var h = sbTimeout(s.homeTimeouts), a = sbTimeout(s.awayTimeouts), v = which === 'home' ? h : a, sbOk = !isNaN(v) && v >= 0 && v <= 3;
+  if (sbOk && h === 0 && a === 0) {                                  // both out of timeouts: only believable in the last 3 minutes of a half
     var ck = String((g.raw && g.raw.status && g.raw.status.displayClock) || ''), mm = ck.match(/^(\d+):/);
-    if (!((q === 2 || q === 4) && mm && +mm[1] < 3)) return null;
+    if (!((q === 2 || q === 4) && mm && +mm[1] < 3)) sbOk = false;
   }
-  return v;
+  if (lg === 'ncaaf' || g.lg === 'ncaaf') return sbOk ? v : pbp;     // college: ESPN's own count first (its plays list some timeouts twice, or ones that weren't charged)
+  return pbp !== null ? pbp : (sbOk ? v : null);                     // NFL: the numbered play-by-play first (the scoreboard can lag a play behind)
 }
 /* The field, drawn at an angle: stripes, end zones in team colors, goalposts, yard numbers, the line of
    scrimmage (blue) and the line to gain (yellow), a pin over the ball, and the last play as an arc from where
@@ -8790,7 +8795,7 @@ function ptHTML(g, kind, lg) {
     var poss = g.live && s.possession && String(s.possession) === String((cp.team || {}).id);
     var rec = recOf(cp, 'total'), split = pre ? recOf(cp, which === 'home' ? 'home' : 'road') : '';
     var subTxt = esc(t.short || nickname(t.name)) + (rec ? ' · ' + esc(rec) : '') + (split ? ' · ' + esc(split) + (which === 'home' ? ' home' : ' away') : '');
-    var tLeft = timeoutsLeft(g, det, s, which), tos = timeouts(tLeft), tch = '';
+    var tLeft = timeoutsLeft(g, det, s, which, lg), tos = timeouts(tLeft), tch = '';
     if (CONFIG.view === 'matchup' && foot && g.live) {                 // the matchup screen: timeouts and challenges left, as numbers
       var cLeft = challengesLeft(det, which), qn = quarterOf(g), ckm = String(((g.raw || {}).status || {}).displayClock || '').match(/^(\d+):/);
       var booth = lg === 'nfl' && (qn > 4 || ((qn === 2 || qn === 4) && ckm && +ckm[1] < 2));   // NFL: no coach's challenges in the last 2 minutes of a half / OT
@@ -10138,7 +10143,7 @@ function cardTimeouts(e, lg) {
   var c = compOf(e), s = c && c.situation, q = quarterOf(e) || e.per || 0;
   if (!s || q < 4) return null;
   if (q === 4) { var cs = clockSecs(e); if (cs < 0 || cs > 300) return null; }
-  var det = e.eid && ptDetail[e.eid], A = timeoutsLeft(e, det, s, 'away'), H = timeoutsLeft(e, det, s, 'home');
+  var det = e.eid && ptDetail[e.eid], A = timeoutsLeft(e, det, s, 'away', lg), H = timeoutsLeft(e, det, s, 'home', lg);
   return A === null && H === null ? null : { away: A, home: H, max: q > 4 ? (lg === 'ncaaf' ? 1 : 2) : 3 };
 }
 function ctosHTML(n, max) {
