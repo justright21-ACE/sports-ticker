@@ -92,6 +92,7 @@ DEFAULTS = {
                                           # red zone, amber when the other team is in yours, a tense pulse in a close finish (the remote turns it on / off)
     'glow_brightness': 60,
     'glow_lights': [],                    # which lights do the game glow (and pregame / postgame); [] = all of them. The rest do only the shows
+    'rz_split': True,                     # red zone, with glow_lights set: the glow lights pulse red, the other lights (the bar) trade the team's colors
                                           # (touchdowns, scores, wins, milestones). Set it with:  python fancave_lights.py glowlights 192.168.1.101
     'glow_big_games': True,               # none of your teams playing: the glow follows a premier game (NFL prime time, a conference title game,
                                           # a bowl / the Playoff, a title series, the game you hold with the remote) in the leading team's colors
@@ -297,8 +298,13 @@ class Bulbs:
         g = [ip for ip in self.cfg['bulbs'] if ip in (self.cfg.get('glow_lights') or [])]
         return g or list(self.cfg['bulbs'])
 
-    async def glow(self, c, bri, ms=1500):
-        """Every bulb to one color at a brightness, fading over ms milliseconds."""
+    def bar_ips(self):
+        """The lights that aren't glow lights (the bar lights): [] when every light glows."""
+        g = self.glow_ips()
+        return [ip for ip in self.cfg['bulbs'] if ip not in g]
+
+    async def glow(self, c, bri, ms=1500, ips=None):
+        """The glow lights (or the lights in ips) to one color at a brightness, fading over ms milliseconds."""
         from kasa import Module
         hh, s = hsv_of(c)
 
@@ -309,7 +315,7 @@ class Bulbs:
                 await d.turn_on()
             await d.modules[Module.Light].set_hsv(hh, s, max(1, min(100, int(bri * soft(self.cfg)))), transition=int(ms))
 
-        await self._each(paint, self.glow_ips())
+        await self._each(paint, ips if ips is not None else self.glow_ips())
 
     async def play(self, steps, label=''):
         self.busy = True
@@ -1664,6 +1670,8 @@ class Watcher:
             if v.get('pick_pre'):                                     # your pick, before kickoff: the two teams, slowly, soft
                 return (c1 if tick % 6 < 3 else t2, max(3, int(top * 0.4)), 4000), True
             if v['rz']:                                               # a team in the red zone: its colors, back and forth
+                if self.rz_split():                                   # (split: red on the glow lights, the colors on the bar lights)
+                    return ('ff0000', top if tick % 2 else max(3, top // 4), 1500), True
                 return (c1 if tick % 2 else c2, top, 1500), True
             if not v['lead']:                                         # tied: both teams' colors trading (faster at a close finish)
                 if v['tense']:
@@ -1673,6 +1681,8 @@ class Watcher:
                 return (c1, top if tick % 2 else max(3, top // 5), 900), True
             return (c1, max(3, int(top * 0.7)), 3000), False
         if v['rz']:                                                   # your team in the red zone: its colors, back and forth
+            if self.rz_split():                                       # (split: the glow lights pulse red, the bar lights get the colors)
+                return ('ff0000', top if tick % 2 else max(3, top // 4), 1500), True
             return (c1 if tick % 2 else c2, top, 1500), True
         if v['opp']:                                                  # the other team in your red zone: amber, breathing
             return ('ffb400', top if tick % 2 else max(3, top // 4), 1500), True
@@ -1680,10 +1690,23 @@ class Watcher:
             return (c1, top if tick % 2 else max(3, top // 5), 900), True
         return (c1, max(3, int(top * {1: 0.7, 0: 0.4, -1: 0.15}[v['lead']])), 3000), False
 
+    def rz_split(self):
+        return bool(self.cfg.get('rz_split', True)) and bool(self.bulbs.bar_ips())
+
+    def bar_frame(self, v, tick):
+        """Red zone, split: the bar lights trade the team's colors (the team with the ball), at the glow brightness. Else None."""
+        if not v or v.get('pre') or v.get('pick_pre') or not v.get('rz') or not self.rz_split():
+            return None
+        c1 = v['cols'][0] or 'ffffff'
+        c2 = v['cols'][1] or c1
+        top = max(5, min(100, int(self.cfg.get('glow_brightness', 60))))
+        return (c1 if tick % 2 else c2, top, 1500)
+
     async def glow_loop(self):
         """Game glow: every 2 seconds, the bulbs follow your live game (a show plays over it, then the glow comes back).
         When the game ends, or you turn it off, the bulbs go back to how they were."""
         saved, active, last, tick, order = None, False, None, 0, list(LEAGUES)
+        bsaved = None                                                 # the bar lights as they were, while the red zone has them
         while True:
             await asyncio.sleep(2)
             tick += 1
@@ -1726,6 +1749,19 @@ class Watcher:
                                                                order.index(v['lg']) if v['lg'] in order else 99))[0]
             if self.bulbs.busy:
                 continue
+            try:
+                bf = self.bar_frame(pick, tick)
+                if bf:
+                    if bsaved is None:
+                        bsaved = await self.bulbs.snapshot(self.bulbs.bar_ips())
+                        log('red zone: the bar lights take the team colors, the glow lights pulse red')
+                    await self.bulbs.glow(*bf, ips=self.bulbs.bar_ips())
+                elif bsaved is not None:
+                    await self.bulbs.restore_all(bsaved, 2000, list(bsaved))
+                    bsaved = None
+                    log('red zone over: the bar lights are back to how they were')
+            except Exception as e:
+                log('red zone bar lights failed:', type(e).__name__, e)
             try:
                 if not pick:
                     if active and not self.post:                      # (a postgame coming: it does the easing back)
