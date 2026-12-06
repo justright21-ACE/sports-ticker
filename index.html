@@ -9688,7 +9688,11 @@ var HELMET_WORDS = ' BAL CHI GB KC LV NYG NYJ PIT SF WSH c-akron c-alabama-am c-
 function helmetHasWords(u) { var m = String(u || '').match(/img\/helmet\/([^\/]+)\.png/); return !!m && HELMET_WORDS.indexOf(' ' + m[1] + ' ') >= 0; }
 /* the picture of a helmet facing left (the home side, facing in): one with lettering has its own mirrored copy in img/helmet/l/
    with the logo turned back so it reads right (the Packers' G, the Bears' C, the Giants' ny); '' = mirror the picture itself */
-function helmetFaceLeft(u) { return helmetHasWords(u) ? String(u).replace('img/helmet/', 'img/helmet/l/').replace(/\?v=\d+/, '') + '?v=1' : ''; }
+function helmetFaceLeft(u) {
+  if (!helmetHasWords(u)) return '';
+  if (/\/c-kent-state\.png/.test(u)) return u;                      // no good left-facing copy (the K runs into the facemask): facing the same way
+  return String(u).replace('img/helmet/', 'img/helmet/l/').replace(/\?v=\d+/, '') + '?v=1';
+}
 function tdHelmetHTML(t, lg, col, alt, rim, left) {
   if (CONFIG.realHelmets) {
     var hh = tdHelmetURL(t, lg), hu = hh || tdLogoURL(t), glow = rim ? ' style="-webkit-filter:drop-shadow(0 0 1.2vh ' + alt + ');filter:drop-shadow(0 0 1.2vh ' + alt + ')"' : '';
