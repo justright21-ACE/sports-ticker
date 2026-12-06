@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: pick which lights glow
+- New setting glow_lights: the lights that do the game glow (your teams, premier games, pregame and postgame). The rest do only the shows (touchdowns and fight songs, scores, wins, milestones). Empty = every light, as before.
+- Set it on the tablet: python fancave_lights.py glowlights 192.168.1.101  (the last number works too: glowlights 101; back to all: glowlights all), then ./start.sh.
+
 ## Dec 5 2026: the game glow follows premier games
 - When none of your teams is playing, the game glow follows a premier game in the colors of the team in the lead, and switches the moment the other team goes ahead. Premier games: the game you hold with the remote, NFL prime time (Thursday, Sunday and Monday night), bowls and the Playoff, conference title games, and title series (NBA Finals, Stanley Cup Final, World Series).
 - Tied: both teams' colors trading slowly. A team in the red zone: its colors back and forth. A close finish: the leader's color pulsing faster (tied: both colors, faster).
