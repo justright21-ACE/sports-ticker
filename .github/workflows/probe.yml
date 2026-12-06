@@ -5,21 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          B=https://site.api.espn.com/apis/site/v2/sports/football/college-football
-          for q in "dates=20261212-20270125&limit=300" "dates=20261212-20270125&groups=80&limit=300" "seasontype=3&week=1&groups=80&limit=300" "seasontype=3&week=999&groups=80&limit=300" "dates=20261219&groups=80" "dates=20261218" "dates=20261230&groups=80" "dates=20270101&groups=80" "dates=20261215&groups=80" "dates=2026&seasontype=3&groups=80&limit=300"; do
-            curl -s --compressed "$B/scoreboard?$q" -o x.json
-            python3 -c "
-          import json,sys; d=json.load(open('x.json')); ev=d.get('events',[]); print('Q $q ->', len(ev), (d.get('season') or {}), [ (d.get('week') or {}).get('number')])
-          for e in ev[:60]:
-              c=e['competitions'][0]; n=(c.get('notes') or [{}])[0].get('headline','')
-              cs=c['competitors']; a=[x for x in cs if x['homeAway']=='away'][0]; h=[x for x in cs if x['homeAway']=='home'][0]
-              t=lambda x: '%s(%s r%s s%s %s)'%(x['team'].get('abbreviation'),x['team'].get('id'),(x.get('curatedRank') or {}).get('current'),x.get('seed'),(x.get('records') or [{}])[0].get('summary'))
-              print('  ', e['date'], '|', n, '|', t(a), '@', t(h), '|', [b.get('names') for b in c.get('broadcasts') or []], '|', (c.get('venue') or {}).get('fullName'), '|', e.get('name'), '|', e['status']['type']['state'])
-          "
-          done
-          curl -s --compressed "$B/scoreboard?dates=20261219&groups=80" -o y.json
-          python3 -c "
-          import json; d=json.load(open('y.json'))
-          for e in d.get('events',[]):
-              c=e['competitions'][0]; print(json.dumps(c['competitors'][0])[:1800]); print(json.dumps({k:v for k,v in c.items() if k!='competitors'})[:1800]); break
-          "
+          mkdir out
+          curl -s --compressed "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?seasontype=3&week=1&groups=80&limit=300" -o out/post.json
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: post, path: out }
