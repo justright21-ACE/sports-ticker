@@ -9691,7 +9691,7 @@ function helmetHasWords(u) { var m = String(u || '').match(/img\/helmet\/([^\/]+
 function helmetFaceLeft(u) {
   if (!helmetHasWords(u)) return '';
   if (/\/c-kent-state\.png/.test(u)) return u;                      // no good left-facing copy (the K runs into the facemask): facing the same way
-  return String(u).replace('img/helmet/', 'img/helmet/l/').replace(/\?v=\d+/, '') + '?v=1';
+  return String(u).replace('img/helmet/', 'img/helmet/l/').replace(/\?v=\d+/, '') + '?v=2';   // (v=2: the logos lean the mirrored way, Dec 6)
 }
 function tdHelmetHTML(t, lg, col, alt, rim, left) {
   if (CONFIG.realHelmets) {
