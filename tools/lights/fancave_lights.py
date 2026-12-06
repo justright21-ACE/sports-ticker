@@ -1062,8 +1062,9 @@ class Watcher:
                 self.focus['until'] = min(self.focus['until'], time.time() + 900)   # held until the final: done 15 minutes after it
             if ours and live:
                 self.glow_note(lg, gid, comp, side, ours, sa, sh, per)
-            elif not ours and live and big in PREMIER and self.cfg.get('glow_big_games', True):
-                self.glow_lead(lg, gid, comp, side, sa, sh, per, big)    # a premier game: the leader's colors
+            elif not ours and live and self.cfg.get('glow_big_games', True) and \
+                    (big in PREMIER or self.is_focus(lg, gid, *self.games[gid])):   # (the game you hold, whatever else it is: a close one, an upset)
+                self.glow_lead(lg, gid, comp, side, sa, sh, per, big if big in PREMIER else 'your pick')    # the leader's colors
             elif ours and state == 'pre' and self.cfg.get('pregame', True):
                 try:
                     t0 = datetime.datetime.fromisoformat(str(ev.get('date')).replace('Z', '+00:00')).timestamp()

@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: the glow follows the game you hold with the remote
+- Any game you hold with the remote gets the leader-color glow, even one that isn't a premier game (a close finish, an upset, a regular-season game), and it comes ahead of your teams' games while you hold it. When the hold ends, the glow goes back to your team's game or the premier game.
+
 ## Dec 5 2026: pick which lights glow
 - New setting glow_lights: the lights that do the game glow (your teams, premier games, pregame and postgame). The rest do only the shows (touchdowns and fight songs, scores, wins, milestones). Empty = every light, as before.
 - Set it on the tablet: python fancave_lights.py glowlights 192.168.1.101  (the last number works too: glowlights 101; back to all: glowlights all), then ./start.sh.
