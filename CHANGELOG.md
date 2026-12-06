@@ -4,6 +4,7 @@ Everything that's been built, in the order it was added, in full detail (this wa
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
 ## Dec 6 2026: red zone split between the two sets of lights
+- The touchdown in sync: after a score from the red zone, the red zone pulse carries on until the score's light show has played (after delay_sec and anything ahead of it in line), so the lights never give the score away before the TV shows it. The show takes every light (string and bar) together, then all of them settle: the string lights to the steady glow, the bar lights back to how they were. The extra point after the touchdown doesn't restart the pulse.
 - When the team being followed is in the red zone (your team, or the team with the ball in a premier game), the lights near the TVs (`glow_lights`, the string lights) pulse red, and the other lights (the bar lights) trade the team's two colors. When the drive ends, the bar lights go back to how they were (2-second fade) and the TV lights go back to the normal glow. The amber "other team near your end zone" glow stays on the TV lights only. With no `glow_lights` set (every light glows), nothing changes: the team's colors, as before. `"rz_split": false` in lights.json turns it off.
 
 ## Dec 6 2026: helmets face each other, lettering always reads right

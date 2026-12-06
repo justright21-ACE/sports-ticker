@@ -1563,10 +1563,12 @@ class Watcher:
         """True between a score and the next kickoff: the feed keeps the scoring team's ball at the try spot (the 15 or the 2)
         through the extra point, the commercial and the kickoff, which reads like the red zone. Over when the ball changes
         hands (the kickoff), it's out past the 20 (an onside kick they kept), or after 15 minutes. Both red zone glows wait
-        (your team's colors, and the amber for the other team near your end zone)."""
+        (your team's colors, and the amber for the other team near your end zone). Not before the score's light show has played:
+        the red zone carries on until then (delay_sec, the queue), so the lights never give the score away early."""
         old, self.sc[gid] = self.sc.get(gid), (sa, sh)
         if old is not None and old != (sa, sh) and sa + sh > sum(old):
-            self.tryspot[gid] = {'pos': pos, 'at': time.time()}
+            was = self.tryspot.get(gid) or {}                         # (the extra point after a touchdown: the same wait, already shown)
+            self.tryspot[gid] = {'pos': pos, 'at': time.time(), 'shown': was.get('shown', False)}
         t = self.tryspot.get(gid)
         if not t:
             return False
@@ -1575,6 +1577,10 @@ class Watcher:
             return False
         if not t['pos']:
             t['pos'] = pos
+        if not t.get('shown'):                                        # the red zone keeps going until the score's light show has played
+            if time.time() < t['at'] + float(self.cfg['delay_sec']) + 3 or self.bulbs.busy or not self.queue.empty():
+                return False                                          # (no early tell before the TV shows it; the show takes every light)
+            t['shown'] = True
         return True
 
     def glow_note(self, lg, gid, comp, side, ours, sa, sh, per):
