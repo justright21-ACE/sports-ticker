@@ -59,6 +59,7 @@
   .sheet .row { display: flex; gap: 8px; margin-top: 8px; } .sheet .row input { flex: 1; }
   .close { float: right; background: none; border: 0; color: #9aa6c4; font-size: 26px; line-height: 1; }
   .note { color: #8a94b0; font-size: 12px; margin: 8px 2px; }
+  .sndl { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #f5b800; margin-right: 6px; }
   /* your teams, at the top */
   .yt .yr { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px; border: 0; border-top: 1px solid #1d2645; background: none; color: #fff; font: inherit; text-align: left; }
   .yt .yr:first-child { border-top: 0; } .yt .yr:active { transform: scale(.98); } .yt .yr.held { background: #1a2550; } .yt .yr.later { opacity: .8; }
@@ -127,7 +128,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-05j';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-05k';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -196,7 +197,11 @@ function drawScreens(msg) {
              '<button class="glow' + (s.glow ? ' on' : '') + '" onclick="glowSet(' + (s.glow ? 'false' : 'true') + ')">Game glow ' + (s.glow ? 'ON' : 'OFF') + '</button>' +
              (s.quiet !== undefined ? '<button class="glow' + (s.movie ? ' on' : '') + '" onclick="lightsAct(\'movie\',' + (s.movie ? 'false' : 'true') + ')">Movie night ' + (s.movie ? 'ON' : 'OFF') + '</button>' +
                '<button class="glow' + (s.quiet ? ' on' : '') + '" onclick="lightsAct(\'quiet\',' + (s.quiet ? 'false' : 'true') + ')">Quiet 11PM\u20137AM ' + (s.quiet ? 'ON' : 'OFF') + '</button>' +
-               '<button class="glow" onclick="lightsAct(\'test\')">Test flash</button>' : '') + '</div>' : '') + '</div>';
+               '<button class="glow" onclick="lightsAct(\'test\')">Test flash</button>' : '') + '</div>' : '') +
+           (s.screen === 'lights' && s.sound ? '<div class="lbtns"><span class="sndl">SOUND' + (s.sound.tools ? '' : ' (Termux:API missing)') + '</span>' +   // only once sound is turned on at the tablet
+             ['all', 'calls', 'off'].map(function (k) { return '<button class="glow' + (s.sound.mode === k ? ' on' : '') + '" onclick="soundSet({mode:\'' + k + '\'})">' + { all: 'On', calls: 'Calls only', off: 'Off' }[k] + '</button>'; }).join('') +
+             '<button class="glow" onclick="soundSet({vol:-1})">Vol \u2212</button><button class="glow" onclick="soundSet({vol:1})">Vol + (' + s.sound.vol + ')</button>' +
+             '<button class="glow" onclick="soundSet({act:\'test\'})">Test</button></div>' : '') + '</div>';
   }).join('') : '<div class="none">' + esc(msg || 'Looking for screens…') + '</div>';
   if (typeof drawMine === 'function' && $('yt')) try { drawMine(); } catch (e) {}
   if (L.length && !L.some(function (x) { return x.screen === 'lights'; }) && pinged && Date.now() - pinged > 5500)          // the lights didn't answer: they can't follow your pick
@@ -208,6 +213,7 @@ function lightsAct(act, on) {
   var label = act === 'test' ? 'Test flash on the lights' : (act === 'movie' ? (on ? 'Movie night: lights off for 4 hours' : 'Movie night off') : (on ? 'Quiet hours on (11 PM\u20137 AM)' : 'Quiet hours off'));
   send({ cmd: 'lights', act: act, on: on, hours: 4 }, label); if (act !== 'test') setTimeout(ping, 1500);
 }
+function soundSet(o) { o.cmd = 'sound'; send(o, o.act ? 'Sound test: Bears touchdown' : (o.mode ? 'Sound: ' + { all: 'on', calls: 'calls only', off: 'off' }[o.mode] : 'Volume ' + (o.vol > 0 ? 'up' : 'down'))); setTimeout(ping, 1500); }
 function glowSet(on) { send({ cmd: 'glow', on: on }, on ? 'Game glow on' : 'Game glow off'); setTimeout(ping, 1500); }
 function ymd(d) { return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
 function loadGames() {
