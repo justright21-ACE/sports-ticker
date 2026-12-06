@@ -5350,7 +5350,7 @@ function muFeatured(x) {
      5. the best matchup (ranked vs ranked, the best records, national TV)
    Ties go to the sport ranked higher (CONFIG.sportRank, ?sportrank=nba,mlb,...), then the better matchup.
    When it's over (45 min after the final) the next one on the day's list takes over. */
-var GOTD_KEY = 'fcw_gotd', gotd = null, gotdBoot = new Date().getTime(), muRz = {};
+var GOTD_KEY = 'fcw_gotd', gotd = null, gotdBoot = new Date().getTime(), muRz = {}, muTot = {}, muTD = {};
 try { gotd = JSON.parse(window.localStorage.getItem(GOTD_KEY)); } catch (e) {}
 /* one-night switches for the matchup screen, by game day (a day runs to 4 AM): 'gotd' = the game of the day beats
    prime-time football that night only; skip = teams whose games are passed over that night ("the next game");
@@ -6312,28 +6312,37 @@ function muPages() {
     if (x && !done1) { if (x.g.live) muPin = x.g.id; return [muPage(x, 60)]; }   // a one-day switch lets go 45 min after its game ends
     if (CONFIG.muTeam) return [];                                      // tonight's switch: the usual pick until its game turns up
   }
-  if (once && once.use === 'redzone' && !CONFIG.muTeam) {              // a one-day switch, like the RedZone channel: whoever's inside the 20 (the closest to the goal line first);
-    muFetch(20000);                                                    // it stays on that drive till it ends (and ~25 s more for the score), then the next; nobody there: the best-rated game
-    var rzL = once.lgs || ['ncaaf', 'nfl'], rzA = muAll(), rzIn = [], cur = null, rzi;
-    for (rzi = 0; rzi < rzA.length; rzi++) {
+  if (once && once.use === 'redzone' && !CONFIG.muTeam) {              // like the RedZone channel: whoever's inside the 20 (closest to the goal line first). It stays
+    muFetch(20000);                                                    // on a drive, but not if a game elsewhere just scored a touchdown (that one, ~20 s), another
+    var rzL = once.lgs || ['ncaaf', 'nfl'], rzA = muAll(), rzIn = [], cur = null, rzi, tdNew = null;   // team gets to the goal line (inside the 5) while this one's
+    for (rzi = 0; rzi < rzA.length; rzi++) {                           // farther out, or it's been on one drive 90 s with others waiting. Nobody there: the best game
       var rx = rzA[rzi];
       if (rzL.indexOf(rx.lg) < 0 || !rx.g.live || muOnBigTV(rx, rzA)) continue;   // (your team's game: it's on the big TV)
+      var tot = num(scoreOf(rx.g, 'away')) + num(scoreOf(rx.g, 'home'));
+      if (muTot[rx.g.id] !== undefined && tot - muTot[rx.g.id] >= 6) muTD[rx.g.id] = now;   // a touchdown just now (6+ points at once)
+      muTot[rx.g.id] = tot;
+      if (muTD[rx.g.id] && now - muTD[rx.g.id] < 20000 && rx.g.id !== muRz.id && !(muRz.td && muRz.td === muTD[rx.g.id])) tdNew = tdNew || rx;
       var rr = redZoneOf(rx.g, rx.lg);
       if (rx.g.id === muRz.id) cur = rx;
       if (rr) { var ym = String(rr.spot).match(/(\d+)\s*$/); rzIn.push({ x: rx, yd: ym ? +ym[1] : 20, q: gotdQuality(rx.g, rx.lg) }); }
     }
+    rzIn.sort(function (a, b) { return a.yd - b.yd || b.q - a.q; });
+    var pickRz = function (x, td) { muRz = { id: x.g.id, left: 0, since: now, td: td || 0 }; return [muPage(x, 60)]; };
+    if (cur && muRz.td && now - muRz.td < 20000) return [muPage(cur, 60)];   // showing a touchdown from elsewhere: its ~20 s
+    if (tdNew) return pickRz(tdNew, muTD[tdNew.g.id]);
     if (cur) {
-      var stillIn = false;
-      for (rzi = 0; rzi < rzIn.length; rzi++) if (rzIn[rzi].x.g.id === cur.g.id) stillIn = true;
-      if (stillIn) { muRz.left = 0; return [muPage(cur, 60)]; }
+      var mine = null, other = null;
+      for (rzi = 0; rzi < rzIn.length; rzi++) { if (rzIn[rzi].x.g.id === cur.g.id) mine = rzIn[rzi]; else if (!other) other = rzIn[rzi]; }
+      if (mine) {
+        muRz.left = 0;
+        if (other && other.yd <= 5 && mine.yd > 10) return pickRz(other.x);                         // the goal line elsewhere
+        if (other && now - (muRz.since || now) > 90000) return pickRz(other.x);                     // long drive, others waiting
+        return [muPage(cur, 60)];
+      }
       if (!muRz.left) muRz.left = now;
-      if (now - muRz.left < 25000) return [muPage(cur, 60)];           // the drive just ended: stay for the touchdown / field goal (or the stop)
+      if (now - muRz.left < 25000 && !(rzIn.length && rzIn[0].yd <= 10)) return [muPage(cur, 60)];   // the drive just ended: stay for the score (or the stop), unless someone's inside the 10
     }
-    if (rzIn.length) {
-      rzIn.sort(function (a, b) { return a.yd - b.yd || b.q - a.q; });
-      muRz = { id: rzIn[0].x.g.id, left: 0 };
-      return [muPage(rzIn[0].x, 60)];
-    }
+    if (rzIn.length) return pickRz(rzIn[0].x);
     muRz = {};
     var rb = once.auto ? muBestFootball() : muBest(null, once.lg || 'ncaaf', true);
     if (rb) return [muPage(rb, 60)];
