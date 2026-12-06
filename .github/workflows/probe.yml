@@ -1,12 +1,12 @@
 name: probe (temporary)
 on: workflow_dispatch
+permissions: { contents: write }
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          mkdir out
-          curl -s --compressed "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?seasontype=3&week=1&groups=80&limit=300" -o out/post.json
-          ls -la out
-      - uses: actions/upload-artifact@v4
-        with: { name: post, path: out }
+          mkdir d && cd d && git init -q -b probe-data
+          curl -s --compressed "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?seasontype=3&week=1&groups=80&limit=300" -o post.json
+          git -c user.name=probe -c user.email=probe@x add post.json && git -c user.name=probe -c user.email=probe@x commit -qm data
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" probe-data
