@@ -1745,7 +1745,7 @@ async def scan(base_ip, creds=None):
                 name = d.alias or ''
             except Exception as e:
                 msg = str(e).lower()
-                name = '(wrong Kasa email / password?)' if 'auth' in msg or 'credential' in msg or 'login' in msg else '(no name: %s)' % type(e).__name__
+                name = '(wrong Kasa email / password?)' if 'auth' in msg or 'credential' in msg or 'login' in msg or 'challenge' in msg or 'Authentication' in type(e).__name__ else '(no name: %s)' % type(e).__name__
             try:
                 await d.disconnect()
             except Exception:
@@ -1802,11 +1802,16 @@ async def cmd_setup():
         for i, (ip, model, name) in enumerate(found, 1):
             print('  %d. %-15s %-8s %s' % (i, ip, model, name))
         bulbs = [f for f in found if str(f[1]).upper().startswith(('KL', 'LB', 'L5', 'L6', 'L9'))]
+        locked = [f for f in bulbs if 'password' in f[2]]
+        if locked and len(locked) >= len(bulbs) - 1:                   # the new-style bulbs all turned the login down: don't save it
+            print('\nKasa turned down that email / password (%d of your %d color lights said so). Nothing was saved, and the lights keep the login they had.' % (len(locked), len(bulbs)))
+            print('Check the password by signing in to the Kasa app with it, then run setup again and type it exactly (capitals count).')
+            return
         if not bulbs:
             print('\nNo color bulbs answered (KL125s would show as KL125). Is every lamp with one in it switched on?')
             print('Turn them on (the Kasa app should show them online), then run setup again. Nothing was changed.')
             return
-        pick = ask('Which ones flash? Numbers separated by spaces, or Enter for every bulb (%d)' % len(bulbs))
+        pick = ask('Which ones join the shows? Numbers separated by spaces (leave out a porch or outdoor light), or Enter for every color light (%d)' % len(bulbs))
         ips = [found[int(x) - 1][0] for x in pick.split() if x.isdigit() and 0 < int(x) <= len(found)] if pick else [b[0] for b in bulbs]
         if not ips:
             print('No bulbs picked. Nothing was changed.')

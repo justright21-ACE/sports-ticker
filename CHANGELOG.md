@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: lights setup won't save a login Kasa turns down
+- If the color lights all turn down the email / password during setup, setup says so and saves nothing (the lights keep the login they had). It used to save it anyway, and every bulb then failed with "Device response did not match our challenge".
+- The setup list marks those lights "(wrong Kasa email / password?)", and the pick question says to leave out a porch or outdoor light.
+
 ## Dec 5 2026: touchdowns to the fight song
 - NFL and college touchdowns now play to the scoring team's fight song instead of the standard dance: the song's opening line, then its beat (tempo and feel: march, hoedown, waltz, swing, rock, drum, chant, HBCU band swing), then the finish, about 11 to 15 seconds.
 - Fight songs published in 1930 or before are in the public domain, and those play their opening line's rhythm: Michigan, Notre Dame, Wisconsin, USC, Michigan State, Ohio State, Minnesota, Purdue, Oklahoma, Navy, Army, Texas A&M, Georgia Tech, Georgia, Alabama, Tiger Rag (LSU, Clemson, Memphis), Texas, Illinois, Northwestern, Indiana, Nebraska, Washington, California, and the Saints. Newer songs (Bear Down, Fly Eagles Fly, Rocky Top and others) get their tempo and feel only. Fan chants: E-A-G-L-E-S, J-E-T-S, Who dey, Bear down, the Hog Call, the Skol clap.
