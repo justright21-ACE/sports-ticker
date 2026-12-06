@@ -713,6 +713,28 @@ def big_game(lg, ev, comp, side, per, live, fin):
 PREMIER = ('your pick', 'prime time', 'bowl / CFP', 'conference title', 'title series')   # the game glow's premier games, most important first
 
 
+FCS_BIG = re.compile(r'SWAC Championship|MEAC Championship|Celebration Bowl|FCS Championship\W+(National )?Championship|FCS Championship Game', re.I)
+
+
+def fcs_big():
+    """The FCS games the lights treat as big games (the ones the TVs show too): the SWAC title game, the Celebration Bowl
+    (any non-playoff FCS game in December is one of those two), and the FCS title game. Not the earlier playoff rounds."""
+    try:
+        data = get_json(ESPN + 'football/college-football/scoreboard?groups=81&limit=200')
+    except Exception:
+        return []
+    out = []
+    for ev in data.get('events', []):
+        try:
+            nt = notes(ev, ev['competitions'][0])
+            dec = local_time(ev['date'], CFG_TZ[0]).month == 12
+        except (KeyError, IndexError, TypeError, ValueError):
+            continue
+        if FCS_BIG.search(nt) or (dec and not re.search(r'FCS Championship', nt, re.I)):
+            out.append(ev)
+    return out
+
+
 def re_search(pat, txt):
     import re
     return re.search(pat, txt or '', re.I) is not None
@@ -1585,6 +1607,8 @@ class Watcher:
                 q = {'ncaaf': '?groups=80&limit=300', 'ncaab': '?groups=50&limit=400'}.get(lg, '?limit=200')
                 try:
                     data = await asyncio.to_thread(get_json, ESPN + path + '/scoreboard' + q)
+                    if lg == 'ncaaf' and self.cfg['big_games']:
+                        data.setdefault('events', []).extend(await asyncio.to_thread(fcs_big))   # the SWAC title game, the Celebration Bowl, the FCS title game
                     live = self.check(lg, data, first[lg])
                     first[lg] = False
                     self.next_at[lg] = now + (8 if live else 60)      # a game it's watching is on: every 8 seconds

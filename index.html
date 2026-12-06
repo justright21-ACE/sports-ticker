@@ -10771,9 +10771,9 @@ function winHTML(g, w, root) {
 }
 function twoMinute(g, lg) {
   if (!g.live || lg === 'mlb') return false;
-  var q = quarterOf(g), m = String(g.detail || '').match(/^(\d+):(\d+)/);
+  var q = quarterOf(g), cs = clockSecs(g);                         // (the last minute reads "45.2" in basketball and hockey, not "0:45")
   var late = lg === 'nhl' ? q >= 3 : (lg === 'nfl' || lg === 'ncaaf' ? (q === 2 || q >= 4) : q >= 4);
-  return late && !!m && (+m[1] * 60 + +m[2]) <= 120;
+  return late && cs >= 0 && cs <= 120;
 }
 function scoreLabel(lg, d, lp, lpType) {
   if (lg === 'mlb') return d > 1 ? d + ' RUNS SCORE' : 'RUN SCORES';
@@ -10920,7 +10920,7 @@ function ptAnimate(pg) {
   // a score since this screen was last up: banner in the scoring team's color, then the number flips
   if (prev && !fin && (a > prev.a || h > prev.h) && pg.lg !== 'nba' && pg.lg !== 'wnba' && pg.lg !== 'ncaab') {
     var side = a - prev.a >= h - prev.h ? 'away' : 'home', d = side === 'away' ? a - prev.a : h - prev.h, t = g.teams[side];
-    var lab = scoreLabel(pg.lg, d, ((sitN.lastPlay || {}).text || ''), (((sitN.lastPlay || {}).type || {}).text || '')), lead = (prev.a - prev.h) * (a - h) <= 0 && a !== h && prev.a !== prev.h ? ' TAKE THE LEAD' : (a === h ? ' TIE IT' : '');
+    var lab = scoreLabel(pg.lg, d, ((sitN.lastPlay || {}).text || ''), (((sitN.lastPlay || {}).type || {}).text || '')), lead = (prev.a - prev.h) * (a - h) <= 0 && a !== h ? ' TAKE THE LEAD' : (a === h ? ' TIE IT' : '');   // (breaking a tie is taking the lead too)
     var fx = CONFIG.tdFx && FX_WORDS[lab] && (pg.lg === 'nfl' || pg.lg === 'ncaaf');
     if (fx) {                                                       // the touchdown package instead of the flat banner
       var dtx = ptDetail[g.eid], tsx = tdScorer(g, dtx, side, side === 'away' ? prev.a : prev.h) || scorerFromPlays(g, dtx, lab, prev.play), pkx = null;

@@ -127,7 +127,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-05i';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-05j';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -162,7 +162,10 @@ function listen() {
   screens = {}; drawScreens();
   es = new EventSource(NTFY + topic + '/sse');
   es.onopen = function () { $('conn').innerHTML = '<i class="dot on"></i>connected'; ping(); };
-  es.onerror = function () { $('conn').innerHTML = '<i class="dot"></i>reconnecting'; };
+  es.onerror = function () {                        // the browser retries a dropped line itself; one it closed for good (the tablet restarting): open it again
+    $('conn').innerHTML = '<i class="dot"></i>reconnecting';
+    if (es && es.readyState === 2) { clearTimeout(listen.t); listen.t = setTimeout(listen, 3000); }
+  };
   es.onmessage = function (e) {
     try { var d = JSON.parse(e.data), m = JSON.parse(d.message); if (m.cmd !== 'here') return; m.at = Date.now(); screens[skey(m)] = m; drawScreens(); } catch (x) {}
   };
@@ -208,7 +211,7 @@ function lightsAct(act, on) {
 function glowSet(on) { send({ cmd: 'glow', on: on }, on ? 'Game glow on' : 'Game glow off'); setTimeout(ping, 1500); }
 function ymd(d) { return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
 function loadGames() {
-  var mo = new Date().getMonth() + 1, day = ymd(new Date()), jobs = LGS.filter(function (l) { return l[3].indexOf(mo) >= 0; }), out = [];
+  var mo = new Date().getMonth() + 1, day = ymd(new Date(Date.now() - 4 * 3600000)), jobs = LGS.filter(function (l) { return l[3].indexOf(mo) >= 0; }), out = [];
   $('games').innerHTML = '<div class="none">Loading games…</div>';
   Promise.all(jobs.map(function (l) {
     var q = 'https://site.api.espn.com/apis/site/v2/sports/' + l[1] + '/scoreboard?dates=' + day + (l[0] === 'ncaaf' ? '&groups=80&limit=300' : (l[0] === 'ncaab' ? '&groups=50&limit=400' : '&limit=200'));
@@ -246,7 +249,7 @@ function teamCol(t) {                               // the team's color, or its 
   var lum = function (h) { h = String(h || ''); if (!/^[0-9a-f]{6}$/i.test(h)) return -1; var v = parseInt(h, 16); return 0.299 * (v >> 16) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255); };
   return lum(t.color) > 40 ? '#' + t.color : (lum(t.alternateColor) > 40 ? '#' + t.alternateColor : '#8a94b0');
 }
-function plusDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return ymd(d); }
+function plusDays(n) { var d = new Date(Date.now() - 4 * 3600000); d.setDate(d.getDate() + n); return ymd(d); }   // (the day turns over at 4 AM, like the TVs)
 function loadNext() {                                 // the next week: each of your teams' next game (one fetch per league, every 15 minutes)
   nextAt = Date.now();
   var mo = new Date().getMonth() + 1, from = plusDays(1), to = plusDays(7), out = [];
@@ -410,7 +413,7 @@ $('refresh').onclick = ping; $('reload').onclick = loadGames;
 $('gear').onclick = function () { $('setup').className = 'sheet on'; };
 $('setupClose').onclick = function () { $('setup').className = 'sheet'; };
 $('codeUse').onclick = function () { var c = $('codeIn').value.trim().toLowerCase(); if (!/^[a-z0-9]{6,24}$/.test(c)) return toast('Codes are 6 to 24 letters and numbers'); setCode(c); toast('Using ' + c); $('setup').className = 'sheet'; };
-document.addEventListener('visibilitychange', function () { if (!document.hidden) selfUpdate(); if (!document.hidden && topic) { loadGames(); ping(); } });
+document.addEventListener('visibilitychange', function () { if (!document.hidden) selfUpdate(); if (!document.hidden && topic) { loadGames(); if (!es || es.readyState === 2) listen(); else ping(); } });   // (a line that closed while the phone slept: open it again)
 setInterval(selfUpdate, 10 * 60000); setTimeout(selfUpdate, 3000);
 var saved = ''; try { saved = localStorage.getItem('fcr_code') || ''; } catch (e) {}
 var fromLink = (location.search.match(/[?&]code=([a-z0-9]{6,24})/i) || [])[1];
