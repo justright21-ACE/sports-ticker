@@ -90,6 +90,8 @@ DEFAULTS = {
     'game_glow': True,                    # while your team plays: a low glow in its colors (brighter ahead, dim behind), a slow pulse in the
                                           # red zone, amber when the other team is in yours, a tense pulse in a close finish (the remote turns it on / off)
     'glow_brightness': 60,
+    'glow_big_games': True,               # none of your teams playing: the glow follows a premier game (NFL prime time, a conference title game,
+                                          # a bowl / the Playoff, a title series, the game you hold with the remote) in the leading team's colors
     'pregame': True,                      # your team's game: the bulbs fade into its colors 30 minutes before the start
     'postgame': True,                     # after a win the bulbs ease back over a minute; after a loss, one slow fade
     'quiet_hours': True,                  # 11 PM to 7 AM: everything plays softer (quiet_start / quiet_end / quiet_brightness %)
@@ -701,6 +703,9 @@ def big_game(lg, ev, comp, side, per, live, fin):
     return ''
 
 
+PREMIER = ('your pick', 'prime time', 'bowl / CFP', 'conference title', 'title series')   # the game glow's premier games, most important first
+
+
 def re_search(pat, txt):
     import re
     return re.search(pat, txt or '', re.I) is not None
@@ -1050,6 +1055,8 @@ class Watcher:
                 self.focus['until'] = min(self.focus['until'], time.time() + 900)   # held until the final: done 15 minutes after it
             if ours and live:
                 self.glow_note(lg, gid, comp, side, ours, sa, sh, per)
+            elif not ours and live and big in PREMIER and self.cfg.get('glow_big_games', True):
+                self.glow_lead(lg, gid, comp, side, sa, sh, per, big)    # a premier game: the leader's colors
             elif ours and state == 'pre' and self.cfg.get('pregame', True):
                 try:
                     t0 = datetime.datetime.fromisoformat(str(ev.get('date')).replace('Z', '+00:00')).timestamp()
@@ -1277,6 +1284,35 @@ class Watcher:
         self.amb[gid] = {'lg': lg, 'ab': ab(me), 'cols': team_colors(lg, side[me]['team']), 'lead': (my > th) - (my < th),
                          'rz': rz, 'opp': opp, 'tense': tense, 'at': time.time(), 'focus': self.is_focus(lg, gid, ab('away'), ab('home')), 'pre': False}
 
+    def glow_lead(self, lg, gid, comp, side, sa, sh, per, big):
+        """Game glow for a premier game none of your teams is in: the team in the lead, its colors (tied: both teams, trading slowly)."""
+        ab = lambda x: str(side[x]['team'].get('abbreviation') or '').upper()
+        cols = lambda x: team_colors(lg, side[x]['team'])
+        lead = 'away' if sa > sh else ('home' if sh > sa else '')
+        sit = comp.get('situation') or {}
+        rz = ''
+        if lg in ('nfl', 'ncaaf'):
+            pos = str(sit.get('possession') or '')
+            try:
+                yds = int(sit.get('yardsToEndzone') or 99)
+            except (TypeError, ValueError):
+                yds = 99
+            if pos and (sit.get('isRedZone') or 0 < yds <= 20):
+                rz = next((x for x in ('away', 'home') if str(side[x]['team'].get('id')) == pos), '')
+        reg = {'nfl': 4, 'ncaaf': 4, 'nba': 4, 'wnba': 4, 'ncaab': 2, 'nhl': 3, 'mlb': 9}.get(lg, 2)
+        close = {'nfl': 8, 'ncaaf': 8, 'nba': 6, 'wnba': 6, 'ncaab': 6, 'nhl': 1, 'mlb': 2}.get(lg, 1)
+        secs = clock_secs(comp)
+        tense = abs(sa - sh) <= close and (per > reg or (per == reg and (lg == 'mlb' or 0 <= secs <= 120)))
+        old = self.amb.get(gid) or {}
+        who = ab(lead) if lead else 'tied'
+        if old.get('neutral') and old.get('ab') != who:
+            log('game glow:', '%s %s-%s %s:' % (ab('away'), sa, sh, ab('home')), (who + ' takes the lead') if lead else 'tied up')
+        self.amb[gid] = {'lg': lg, 'ab': who, 'neutral': True, 'big': big, 'margin': abs(sa - sh),
+                         'cols': cols(rz) if rz else (cols(lead) if lead else cols('away')),
+                         'tie2': '' if lead else (cols('home')[0] or 'ffffff'), 'lead': 1 if lead else 0,
+                         'rz': bool(rz), 'opp': False, 'tense': tense, 'at': time.time(),
+                         'focus': self.is_focus(lg, gid, ab('away'), ab('home')), 'pre': False}
+
     def glow_frame(self, v, tick):
         """(color, brightness, fade ms), and whether it pulses."""
         c1 = v['cols'][0] or 'ffffff'
@@ -1284,6 +1320,17 @@ class Watcher:
         top = max(5, min(100, int(self.cfg.get('glow_brightness', 60))))
         if v.get('pre'):                                              # pregame: a slow fade in (20 seconds) to a soft glow
             return (c1, max(3, int(top * 0.45)), 20000), False
+        if v.get('neutral'):                                          # a premier game, none of your teams: the leader's colors
+            t2 = v.get('tie2') or c2
+            if v['rz']:                                               # a team in the red zone: its colors, back and forth
+                return (c1 if tick % 2 else c2, top, 1500), True
+            if not v['lead']:                                         # tied: both teams' colors trading (faster at a close finish)
+                if v['tense']:
+                    return (c1 if tick % 2 else t2, top, 900), True
+                return (c1 if tick % 4 < 2 else t2, max(3, int(top * 0.5)), 3000), True
+            if v['tense']:                                            # a close finish: the leader's color, pulsing faster
+                return (c1, top if tick % 2 else max(3, top // 5), 900), True
+            return (c1, max(3, int(top * 0.7)), 3000), False
         if v['rz']:                                                   # your team in the red zone: its colors, back and forth
             return (c1 if tick % 2 else c2, top, 1500), True
         if v['opp']:                                                  # the other team in your red zone: amber, breathing
@@ -1331,7 +1378,10 @@ class Watcher:
                     log('postgame failed:', type(e).__name__, e)
                 continue
             if self.amb_on and self.amb and not self.movie:
-                pick = sorted(self.amb.values(), key=lambda v: (not v['focus'], order.index(v['lg']) if v['lg'] in order else 99))[0]
+                pick = sorted(self.amb.values(), key=lambda v: (not v['focus'], bool(v.get('neutral')),       # the game you hold, your teams, then
+                                                               PREMIER.index(v['big']) if v.get('big') in PREMIER else 0,   # the biggest premier game,
+                                                               v.get('margin', 0) if v.get('neutral') else 0,                # the closest one
+                                                               order.index(v['lg']) if v['lg'] in order else 99))[0]
             if self.bulbs.busy:
                 continue
             try:
@@ -1343,7 +1393,7 @@ class Watcher:
                     continue
                 if not active:
                     saved, active = await self.bulbs.snapshot(), True
-                    log('game glow: on for', pick['lg'].upper(), pick['ab'])
+                    log('game glow: on for', pick['lg'].upper(), pick['ab'] + (' (leading, %s)' % pick['big'] if pick.get('neutral') else ''))
                 frame, pulse = self.glow_frame(pick, tick)
                 if pulse or frame != last:
                     await self.bulbs.glow(*frame)

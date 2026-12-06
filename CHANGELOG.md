@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: the game glow follows premier games
+- When none of your teams is playing, the game glow follows a premier game in the colors of the team in the lead, and switches the moment the other team goes ahead. Premier games: the game you hold with the remote, NFL prime time (Thursday, Sunday and Monday night), bowls and the Playoff, conference title games, and title series (NBA Finals, Stanley Cup Final, World Series).
+- Tied: both teams' colors trading slowly. A team in the red zone: its colors back and forth. A close finish: the leader's color pulsing faster (tied: both colors, faster).
+- Your teams still come first; with several premier games on, the glow takes the game you hold, then the biggest (prime time, the Playoff, a title game), then the closest score. The remote's Game glow button turns both off; "glow_big_games": false in lights.json turns off just this part.
+
 ## Dec 5 2026: Kasa light strips join the shows
 - A Kasa light strip (KL400 / KL420 / KL430) that the bulb library takes for a plain bulb (its firmware leaves out the strip length it looks for) failed every change with "module not support". The lights now send it the strip's own commands, so it plays the shows with the bulbs.
 
