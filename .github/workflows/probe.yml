@@ -1,0 +1,26 @@
+name: probe (temporary)
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          get = lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=20))
+          sb = get('https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261205&groups=80&limit=300')
+          for ev in sb['events']:
+              c = ev['competitions'][0]
+              if ev['id'] != '401869534': continue
+              print('EVENT', ev['name'], ev['status']['type']['shortDetail'], [x.get('score') for x in c['competitors']])
+              s = c.get('situation') or {}
+              print('  situation timeouts: home(IU)', repr(s.get('homeTimeouts')), 'away(UCLA)', repr(s.get('awayTimeouts')))
+          d = get('https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869534')
+          dr = d.get('drives') or {}
+          plays = [p for L in (dr.get('previous') or []) + ([dr['current']] if dr.get('current') else []) for p in (L.get('plays') or [])]
+          for p in plays:
+              per = (p.get('period') or {}).get('number')
+              if per and per >= 3:
+                  print('   Q%s %-6s %-22s | %s' % (per, (p.get('clock') or {}).get('displayValue'), (p.get('type') or {}).get('text', '')[:22], p.get('text', '')[:110]))
+          print('situation in summary:', json.dumps(d.get('situation'))[:400])
+          PY
