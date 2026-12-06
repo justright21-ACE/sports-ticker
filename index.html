@@ -6057,12 +6057,15 @@ function lightsListen() {                         // one line to ntfy.sh for bot
         if (rm.topic && d.topic === rm.topic) rmMsg(m); else lightsMsg(m);
       } catch (x) {}
     };
-    lights.es.onopen = function () { lights.retry = 0; if (rm.topic && !rm.said) { rm.said = 1; rmSay(); } };   // tell the remote this screen is here
+    lights.es.onopen = function () {                 // tell the remote this screen is here (through the tablet: again after every reconnect)
+      lights.retry = 0;
+      if (rm.topic && (!rm.said || NTFY.indexOf('/hub/') > 0)) { rm.said = 1; rmSay(); }
+    };
     lights.es.onerror = function () {                // the browser retries a dropped line by itself; one it gave up on (refused, or the service is busy):
       if (lights.es && lights.es.readyState === 2) { // start over later, waiting longer each time (1, 2, 4... up to 15 minutes) so the house's screens
         try { lights.es.close(); } catch (x) {}      // never keep ntfy.sh's limit for this Wi-Fi used up
         lights.es = null;
-        lights.retry = Math.min((lights.retry || 30) * 2, 900);
+        lights.retry = NTFY.indexOf('/hub/') > 0 ? Math.min((lights.retry || 2) * 2, 60) : Math.min((lights.retry || 30) * 2, 900);   // the tablet has no limit: back within a minute
         setTimeout(lightsListen, lights.retry * 1000 * (0.75 + Math.random() * 0.5));
       }
     };
@@ -6099,7 +6102,11 @@ function rmShowing() {
   if (pg.rq) return 'Recruiting';
   return (LEAGUE_NAMES[pg.lg] || String(pg.lg || '').toUpperCase()) + ' scores';
 }
-setInterval(function () { if (rm.topic && NTFY.indexOf('/hub/') > 0) rmSay(); }, 5 * 60000);   // through the tablet: check in every 5 minutes (the remote shows who's gone quiet)
+setInterval(function () {                         // through the tablet: check in every 5 minutes (the remote shows who's gone quiet),
+  if (!rm.topic || NTFY.indexOf('/hub/') < 0) return;
+  if (!lights.es || lights.es.readyState === 2) { lights.retry = 0; lightsListen(); }   // and a line that's down (the tablet restarted): open it again now
+  rmSay();
+}, 5 * 60000);
 function rmSay() {                                  // this screen, to the remote (a moment later, so screens don't all answer at once)
   if (!rm.topic) return;
   setTimeout(function () {

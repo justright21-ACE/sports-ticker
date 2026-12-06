@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 5 2026: TVs find the tablet again right after it restarts
+- When the tablet restarts (./start.sh, an update), each TV's line to it dropped, and a TV that gave up waited longer each time (up to 15 minutes, a rule meant for ntfy.sh's limits). Through the tablet it now tries again within a minute, says "here" to the remote after every reconnect, and the 5-minute check-in reopens a line that's down. Before this, the remote could show a TV as not heard from for 15 minutes or more after a restart.
+
 ## Dec 5 2026: the glow follows the game you hold with the remote
 - Any game you hold with the remote gets the leader-color glow, even one that isn't a premier game (a close finish, an upset, a regular-season game), and it comes ahead of your teams' games while you hold it. When the hold ends, the glow goes back to your team's game or the premier game.
 
