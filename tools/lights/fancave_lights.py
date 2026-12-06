@@ -1255,6 +1255,7 @@ class Watcher:
         self.post = []                                                # postgame: your team's final, for the glow loop (win: ease back; loss: a slow fade)
         self.movie = 0                                                # movie night: no shows or glow until this time (0: off)
         self.sound, self.names, self.edges = Sound(cfg), {}, {}       # sound (off unless "sound": true), team names for the calls, what's been called
+        self.sc, self.tryspot = {}, {}                               # each glowing game's last score; a score's try / kickoff wait (no red zone glow)
         CFG_TZ[0] = cfg['timezone']
         CFG_TOP10[0] = bool(cfg.get('top10_matchups', True))
 
@@ -1552,6 +1553,24 @@ class Watcher:
                 self.mark(key)
                 self.add('nfl', 'mile:' + key, {'abbreviation': 'CHI'}, 'BEARS RECORD: %s, %s' % (r['player'], r['label']), 'bearsrec', 0, gap=0)
 
+    def after_score(self, gid, sa, sh, pos, yds):
+        """True between a score and the next kickoff: the feed keeps the scoring team's ball at the try spot (the 15 or the 2)
+        through the extra point, the commercial and the kickoff, which reads like the red zone. Over when the ball changes
+        hands (the kickoff), it's out past the 20 (an onside kick they kept), or after 15 minutes. Both red zone glows wait
+        (your team's colors, and the amber for the other team near your end zone)."""
+        old, self.sc[gid] = self.sc.get(gid), (sa, sh)
+        if old is not None and old != (sa, sh) and sa + sh > sum(old):
+            self.tryspot[gid] = {'pos': pos, 'at': time.time()}
+        t = self.tryspot.get(gid)
+        if not t:
+            return False
+        if (pos and t['pos'] and pos != t['pos']) or 20 < yds < 99 or time.time() - t['at'] > 900:   # (99: no ball spot in the feed, e.g. at a break)
+            self.tryspot.pop(gid, None)
+            return False
+        if not t['pos']:
+            t['pos'] = pos
+        return True
+
     def glow_note(self, lg, gid, comp, side, ours, sa, sh, per):
         """Game glow: where your team's live game stands (ahead / behind, red zones, a close finish)."""
         ab = lambda x: str(side[x]['team'].get('abbreviation') or '').upper()
@@ -1569,7 +1588,8 @@ class Watcher:
                 yds = int(sit.get('yardsToEndzone') or 99)
             except (TypeError, ValueError):
                 yds = 99
-            if pos and (sit.get('isRedZone') or 0 < yds <= 20):
+            held = self.after_score(gid, sa, sh, pos, yds)          # (every update, so it sees each score)
+            if pos and (sit.get('isRedZone') or 0 < yds <= 20) and not held:
                 rz = pos == str(side[me]['team'].get('id'))
                 opp = pos == str(side[op]['team'].get('id'))
         reg = {'nfl': 4, 'ncaaf': 4, 'nba': 4, 'wnba': 4, 'ncaab': 2, 'nhl': 3, 'mlb': 9}.get(lg, 2)
@@ -1599,7 +1619,8 @@ class Watcher:
                 yds = int(sit.get('yardsToEndzone') or 99)
             except (TypeError, ValueError):
                 yds = 99
-            if pos and (sit.get('isRedZone') or 0 < yds <= 20):
+            held = self.after_score(gid, sa, sh, pos, yds)          # (every update, so it sees each score)
+            if pos and (sit.get('isRedZone') or 0 < yds <= 20) and not held:
                 rz = next((x for x in ('away', 'home') if str(side[x]['team'].get('id')) == pos), '')
         reg = {'nfl': 4, 'ncaaf': 4, 'nba': 4, 'wnba': 4, 'ncaab': 2, 'nhl': 3, 'mlb': 9}.get(lg, 2)
         close = {'nfl': 8, 'ncaaf': 8, 'nba': 6, 'wnba': 6, 'ncaab': 6, 'nhl': 1, 'mlb': 2}.get(lg, 1)
