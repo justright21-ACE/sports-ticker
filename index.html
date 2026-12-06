@@ -2400,6 +2400,27 @@
 
   /* =========== THE HALFTIME SHOW (matchup screen) =========== */
   #htv * { -webkit-box-sizing: border-box; box-sizing: border-box; }
+  /* ---- bowl schedule ---- */
+  .bsl { padding-top: 0.6vh; }
+  .bsg { position: relative; display: -webkit-box; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; height: 7.4vh; margin-bottom: 0.9vh; background: #121a30; border: 0.25vh solid #232d4b; border-radius: 1vh; padding: 0 1.2vw; -webkit-box-sizing: border-box; box-sizing: border-box; }
+  .bsg.cfp { border-color: #3a4775; background: #141d3a; } .bsg.fav { border-color: #f5c400; background: #1d1a10; } .bsg.live { border-color: #e74c3c; }
+  .bsw { width: 11%; -webkit-flex: none; flex: none; } .bsw b { display: block; font-size: 2.3vh; font-weight: 900; letter-spacing: 0.1vw; color: #fff; } .bsw b.same { color: #5d6888; } .bsw b.lv { color: #ff5a4a; }
+  .bsw span { display: block; font-size: 2.1vh; font-weight: 700; color: #9aa6c4; white-space: nowrap; }
+  .bsb { width: 25%; -webkit-flex: none; flex: none; overflow: hidden; padding-right: 1vw; -webkit-box-sizing: border-box; box-sizing: border-box; }
+  .bsb b { display: block; font-size: 2.6vh; font-weight: 900; color: #ffd76a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bsb span { display: block; font-size: 1.9vh; font-weight: 700; color: #8a94b0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .bsb em { font-style: normal; color: #7fb2ff; }
+  .bsm { -webkit-flex: 1; flex: 1; display: -webkit-box; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; min-width: 0; }
+  .bst { -webkit-flex: 1; flex: 1; display: -webkit-box; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; min-width: 0; }
+  .bst .logo { width: 5vh; height: 5vh; -webkit-flex: none; flex: none; margin-right: 0.8vw; }
+  .bsn { font-size: 2.8vh; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .bsn i { font-style: normal; font-size: 1.9vh; font-weight: 900; color: #9aa6c4; margin-right: 0.4vw; }
+  .bsr { font-size: 1.9vh; font-weight: 700; color: #7c86a3; margin-left: 0.6vw; white-space: nowrap; -webkit-flex: none; flex: none; }
+  .bss { margin-left: auto; padding: 0 1vw; font-size: 3.2vh; font-weight: 900; color: #fff; -webkit-flex: none; flex: none; }
+  .bst.lost .bsn, .bst.lost .bss { color: #6b7591; } .bst.won .bss { color: #ffd76a; } .bst.tbd .bsn { color: #6b7591; font-style: italic; font-weight: 700; }
+  .bsv { width: 3vw; -webkit-flex: none; flex: none; text-align: center; font-size: 2vh; font-weight: 800; color: #5d6888; font-style: italic; }
+  .bstv { width: 9%; -webkit-flex: none; flex: none; text-align: right; font-size: 2.3vh; font-weight: 900; color: #f5b800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bsy { position: absolute; right: 1vw; top: -1.1vh; font-size: 1.3vh; font-weight: 900; letter-spacing: 0.15vw; background: #f5c400; color: #0b1020; padding: 0 0.6vw; border-radius: 0.4vh; }
+  @media (max-aspect-ratio: 3/2) { .bsr { display: none; } .bsw { width: 13%; } .bsb { width: 24%; } .bsn { font-size: 2.4vh; } .bsb b { font-size: 2.3vh; } .bsw b { font-size: 2vh; } .bsw span { font-size: 1.8vh; } .bstv { font-size: 2vh; width: 10%; } }
   /* ---- your bowl / Playoff game, the Heisman ---- */
   .bowl, .heis { text-align: center; padding-top: 3vh; }
   .bowl .bwn { font-size: 5vh; font-weight: 900; letter-spacing: 0.4vw; color: #f5c400; }
@@ -2880,6 +2901,7 @@ var CONFIG = {
   lightsChannel: 'fancave-wire-lights-q7m2x9',   // the ntfy.sh channel the lights program posts to (same name in tools/lights)
   illinoisRanked: true,  // an Illinois school in the college football / basketball Top 25 counts as one of your teams while it's ranked (?illinois=0 off)
   bowlCard: true,        // December / January: your college teams' bowl or Playoff game, a card from when it's set to kickoff (?bowl=0 off)
+  bowlSched: true,       // bowl season (Selection Day to the title game): BOWL SCHEDULE screens, the bowls coming up with matchups, times and channels (?bowlsched=0 off)
   stakes: true,          // matchup screen, your team's game: WHAT'S AT STAKE (the seed as it stands, with a win, with a loss; ESPN's playoff chances) (?stakes=0 off)
   yearReview: true,      // New Year's Day (and the morning after): THE YEAR IN REVIEW, the year's champions and your teams' year (?review=0 off, ?review=1 always)
   wemby: true,           // WEMBY WATCH: on Spurs game days, Wembanyama's live line, what he's close to, his milestones; Bedard and a Bears record watch along the bottom (?wemby=0 off)
@@ -3130,6 +3152,7 @@ function readParams() {
     if (k === 'hockey') CONFIG.hockeyPanel = v !== '0';
     if (k === 'stars') CONFIG.starShow = v === '0' ? false : (v === 'test' || v === 'all' ? v : true);
     if (k === 'bowl') CONFIG.bowlCard = v !== '0';
+    if (k === 'bowlsched') CONFIG.bowlSched = v !== '0';
     if (k === 'illinois') CONFIG.illinoisRanked = v !== '0';
     if (k === 'heisman') CONFIG.heisman = v !== '0';
     if (k === 'calendar') CONFIG.calendar = v !== '0';
@@ -5225,6 +5248,7 @@ function buildPages() {
   pages = pages.concat(hsPages());
   pages = pages.concat(rqPages());
   pages = pages.concat(bowlPages());
+  pages = pages.concat(bowlSchedPages());
   pages = pages.concat(calPages());
   pages = pages.concat(wemPages());
   pages = yrPages().concat(pages);                               // New Year's Day: the year in review leads the loop
@@ -8207,6 +8231,115 @@ function bowlHTML(b) {
   return '<div class="bowl"><div class="bwn">' + esc(bowlName(b).toUpperCase()) + '</div><div class="bwm">' + side(me) + '<div class="bwvs">VS</div>' + side(op) + '</div>' +
          '<div class="bwd">' + esc(when) + (tv ? ' · <i>' + esc(tv) + '</i>' : '') + '</div><div class="bwv">' + esc([v.fullName, [ad.city, ad.state].filter(Boolean).join(', ')].filter(Boolean).join(' · ')) + '</div>' +
          '<div class="bwc">' + (days <= 1 ? 'TOMORROW' : days + ' DAYS') + '</div></div>';
+}
+/* =================== BOWL SCHEDULE ===================
+   Bowl season (Selection Day to the title game), in the main loop: every FBS postseason game coming up, in order,
+   8 to a screen, 2 screens (16 games): the day and time (live: the clock, then the final), the bowl (sponsor names
+   dropped: "Union Home Mortgage Gasparilla Bowl" -> "Gasparilla Bowl"; Playoff games say which round), where, both teams
+   with logo, ranking and record, and the channel. Your teams' games in gold. Finals stay up for the day they were
+   played (to 4 AM). From ESPN's postseason scoreboard, every 20 minutes (every minute while one's on). ?bowlsched=0 off */
+var bsched = { at: 0, list: [] };
+var BOWL_BASE = ['Salute to Veterans', 'San Juan', 'Boca Raton', 'Gasparilla', 'Myrtle Beach', 'Famous Idaho Potato', 'Puerto Rico', 'Cure',
+  'Independence', 'New Orleans', 'Armed Forces', 'Poinsettia', 'Frisco', 'New Mexico', 'Hawaiʻi', 'Hawaii', 'Pinstripe', 'Fenway', "Duke's Mayo",
+  '68 Ventures', 'Cactus', 'Military', 'Holiday', 'Birmingham', 'Pop-Tarts', 'Alamo', 'Gator', 'Music City', 'ReliaQuest', 'Sun', 'Las Vegas',
+  'Texas', 'Citrus', 'First Responder', 'Arizona', 'Liberty', 'Fiesta', 'Cotton', 'Peach', 'Rose', 'Orange', 'Sugar', 'LA', 'Camellia', 'Bahamas',
+  'Quick Lane', 'GameAbove Sports', 'Rate', 'Xbox', 'Celebration', 'Guaranteed Rate', 'Lending Tree', 'Hometown Lenders'];
+function bowlShort(note) {                         // [name, Playoff round or '']
+  var n = String(note || '').replace(/\s+Presented by .*$/i, '').replace(/\s+Game$/i, ''), rd = '', m;
+  if ((m = n.match(/College Football Playoff\s+(First Round|Quarterfinal|Semifinal)(?:\s+(?:at|in)\s+(?:the\s+)?(.*))?/i))) { rd = 'CFP ' + m[1]; n = m[2] || ''; }
+  else if (/National Championship/i.test(n)) return ['National Championship', 'CFP TITLE GAME'];
+  if (/Frisco Football Classic/i.test(n)) return ['Frisco Football Classic', rd];
+  var best = '';
+  for (var i = 0; i < BOWL_BASE.length; i++) {
+    var re = new RegExp('(^|\\s)' + BOWL_BASE[i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' Bowl\\b', 'i');
+    if (re.test(n) && BOWL_BASE[i].length > best.length) best = BOWL_BASE[i];
+  }
+  if (best) n = best + ' Bowl';
+  return [n || (rd ? '' : 'Bowl game'), rd];
+}
+function loadBowlSched(cb) {
+  var now = new Date(), t = now.getTime(), m = now.getMonth(), hot = false, i;
+  for (i = 0; i < bsched.list.length; i++) { var g = bsched.list[i].g; if (g.live || (!isFinal(g) && parseDate(g.date).getTime() - t < 20 * 60000 && parseDate(g.date).getTime() > t - 5 * 3600000)) hot = true; }
+  if (DEMO || !CONFIG.bowlSched || !inList(CONFIG.leagues, 'ncaaf') || !(m === 11 || m === 0) || t - bsched.at < (hot ? 60000 : 20 * 60000)) return cb();
+  bsched.at = t;
+  getJSON(ESPN_API + 'football/college-football/scoreboard?seasontype=3&week=1&groups=80&limit=300', function (err, data) {
+    var evs = (!err && data && data.events) || [], out = [];
+    for (var j = 0; j < evs.length; j++) {
+      var c = (evs[j].competitions || [])[0] || {}, gg = fromEspn(evs[j], 'ncaaf');
+      if (!gg) continue;
+      var nt = ((c.notes || [])[0] || {}).headline || evs[j].name || '', ad = (c.venue || {}).address || {};
+      out.push({ g: gg, nm: bowlShort(nt), city: [ad.city, ad.state].filter(Boolean).join(', '), stad: (c.venue || {}).fullName || '' });
+    }
+    if (!err && data) { bsched.list = out; bsched.list.sort(function (a, b) { return parseDate(a.g.date) - parseDate(b.g.date) || (a.g.id < b.g.id ? -1 : 1); }); }
+    cb();
+  });
+}
+function bsTbd(t) { return !t || /^TBD$/i.test(t.abbreviation || '') || +t.tid < 0; }
+/* the games for the screens: today's (finals included, to 4 AM) and the next ones, 16 at most */
+function bsGames() {
+  var now = new Date().getTime(), day = ymd(new Date(now - 4 * 3600000)), out = [];
+  for (var i = 0; i < bsched.list.length; i++) {
+    var x = bsched.list[i], d = parseDate(x.g.date).getTime(), gday = ymd(new Date(d - 4 * 3600000));
+    if (gday < day) continue;                                         // played on an earlier day
+    if (/postpon|cancel/i.test((x.g.status || '') + ' ' + (x.g.detail || '')) && gday !== day) continue;
+    out.push(x);
+  }
+  return out.slice(0, 16);
+}
+function bowlSchedPages() {
+  var P = [], L, n;
+  if (!CONFIG.bowlSched || CONFIG.view === 'matchup' || !bsched.list.length) return P;
+  L = bsGames(); n = Math.ceil(L.length / 8);
+  for (var i = 0; i < n; i++) P.push({ lg: 'ncaaf', bsched: true, part: i, games: [], hold: 16, num: 'bsched' + i, of: n, key: 'bsched:' + i });
+  return P;
+}
+function bsHeadSub(pg) {
+  var L = bsGames(), a = L[pg.part * 8], b = L[Math.min(L.length, pg.part * 8 + 8) - 1], left = 0;
+  for (var i = 0; i < bsched.list.length; i++) if (!isFinal(bsched.list[i].g)) left++;
+  if (!a) return '';
+  var da = parseDate(a.g.date), db = parseDate(b.g.date), f = function (d) { return MONTHS[d.getMonth()].charAt(0) + MONTHS[d.getMonth()].slice(1).toLowerCase() + ' ' + d.getDate(); };
+  return (f(da) === f(db) ? f(da) : f(da) + ' – ' + f(db)) + ' · ' + left + ' game' + (left === 1 ? '' : 's') + ' left' + (pg.of > 1 ? ' · ' + (pg.part + 1) + ' of ' + pg.of : '');
+}
+/* a Playoff quarterfinal's open slot: the first-round game whose winner fills it. The 4 byes are the top 4 seeds (the hosts,
+   by CFP ranking), the first-round hosts seeds 5-8; seed s meets the winner of the game hosted by seed 9 - s */
+function bsQfFeed(x) {
+  if (!/Quarterfinal/i.test(x.nm[1] || '')) return '';
+  var byes = [], frs = [], i, me = bsTbd(x.g.teams.home) ? x.g.teams.away : x.g.teams.home;
+  for (i = 0; i < bsched.list.length; i++) {
+    var y = bsched.list[i], t = bsTbd(y.g.teams.home) ? y.g.teams.away : y.g.teams.home;
+    if (/Quarterfinal/i.test(y.nm[1] || '') && !bsTbd(t)) byes.push(t);
+    if (/First Round/i.test(y.nm[1] || '')) frs.push(y.g);
+  }
+  if (byes.length !== 4 || frs.length !== 4) return '';
+  for (i = 0; i < 4; i++) if (!byes[i].rank || !frs[i].teams.home.rank) return '';
+  byes.sort(function (a, b) { return a.rank - b.rank; }); frs.sort(function (a, b) { return a.teams.home.rank - b.teams.home.rank; });
+  for (i = 0; i < 4; i++) if (byes[i].tid === me.tid) { var f = frs[3 - i]; return 'Winner ' + (f.teams.away.short || f.teams.away.abbreviation) + ' / ' + (f.teams.home.short || f.teams.home.abbreviation); }
+  return '';
+}
+function bowlSchedHTML(pg) {
+  var L = bsGames().slice(pg.part * 8, pg.part * 8 + 8), h = '<div class="bsl">', lastDay = '', now = new Date().getTime();
+  for (var i = 0; i < L.length; i++) {
+    var x = L[i], g = x.g, d = parseDate(g.date), fin = isFinal(g), on = g.live || fin, A = g.teams.away, H = g.teams.home;
+    var dk = ymd(new Date(d.getTime() - 4 * 3600000)), when;
+    var sa = num(scoreOf(g, 'away')), sh = num(scoreOf(g, 'home')), wa = fin && sa > sh, wh = fin && sh > sa;
+    if (g.live) when = '<b class="lv">LIVE</b><span>' + esc(g.detail.replace(/\s*-\s*/, ' · ')) + '</span>';
+    else if (fin) when = '<b>FINAL</b><span>' + esc(/OT/.test(g.detail) ? g.detail.replace(/^Final\/?/, '') || 'OT' : (DAYS[d.getDay()] + ' ' + MONTHS[d.getMonth()] + ' ' + d.getDate())) + '</span>';
+    else when = '<b' + (dk === lastDay ? ' class="same"' : '') + '>' + DAYS[d.getDay()] + ' ' + MONTHS[d.getMonth()] + ' ' + d.getDate() + '</b><span>' + esc(timeStr(d)) + '</span>';
+    lastDay = dk;
+    var feed = bsQfFeed(x);
+    var side = function (t, won, lost, sc) {
+      if (bsTbd(t)) return '<div class="bst tbd"><span class="bsn">' + esc(feed || 'To be decided') + '</span></div>';
+      return '<div class="bst' + (won ? ' won' : '') + (lost ? ' lost' : '') + '">' + logoHTML(t, 'ncaaf') + '<span class="bsn">' + (t.rank ? '<i>' + t.rank + '</i>' : '') + esc(t.short || t.loc || t.abbreviation) +
+             '</span><span class="bsr">' + esc(t.rec || '') + '</span>' + (on ? '<span class="bss">' + esc(String(sc)) + '</span>' : '') + '</div>';
+    };
+    var fav = isFav(g, 'ncaaf');
+    h += '<div class="bsg' + (fav ? ' fav' : '') + (x.nm[1] ? ' cfp' : '') + (g.live ? ' live' : '') + '">' +
+         '<div class="bsw">' + when + '</div>' +
+         '<div class="bsb"><b>' + esc(x.nm[0] || x.nm[1]) + '</b><span>' + (x.nm[1] && x.nm[0] ? '<em>' + esc(x.nm[1].toUpperCase()) + '</em> · ' : '') + esc(x.city || x.stad) + '</span></div>' +
+         '<div class="bsm">' + side(A, wa, wh, sa) + '<div class="bsv">' + (on ? '' : 'vs') + '</div>' + side(H, wh, wa, sh) + '</div>' +
+         '<div class="bstv">' + (fin ? '' : esc(g.tv || '')) + '</div>' + (fav ? '<div class="bsy">YOUR TEAM</div>' : '') + '</div>';
+  }
+  return h + '</div>';
 }
 function loadHeisman(cb) {
   var now = new Date().getTime(), hd = parseDate(HEISMAN.day + 'T' + HEISMAN.time + ':00').getTime();
@@ -14683,6 +14816,12 @@ function renderPage() {
     try { $('cards').innerHTML = calHTML(); } catch (err) { $('cards').innerHTML = ''; }
     return;
   }
+  if (pg.bsched) {                                    // BOWL SCHEDULE
+    renderTabs('ncaaf');
+    $('heading').innerHTML = '<span class="lg">BOWL SCHEDULE</span><span class="sub">' + esc(bsHeadSub(pg)) + '</span>';
+    try { $('cards').innerHTML = bowlSchedHTML(pg); } catch (err) { $('cards').innerHTML = ''; }
+    return;
+  }
   if (pg.bowl || pg.heis) {                           // YOUR BOWL / PLAYOFF GAME, THE HEISMAN
     renderTabs('ncaaf');
     $('heading').innerHTML = pg.bowl ? '<span class="lg">' + esc(pg.bowl.ab) + '</span><span class="sub">' + esc(/playoff|cfp/i.test(bowlName(pg.bowl)) ? 'College Football Playoff' : 'Bowl game') + '</span>'
@@ -15346,7 +15485,7 @@ function refreshAll() {
     // the close-game lists, the missing odds), injuries need the game details
     runAll([loadTeams, loadNews, loadBreaking, loadNflPower, loadCfpOdds, loadPerf, loadH2h, loadGolf, loadEplTable, loadFighters, loadMajorCfb, loadMajorCbb,
             loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadYear, loadTrackers, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadRecruits, loadSmall, loadWweCards, loadRecords, loadWrap], function () {
-    runAll([loadChampBackfill, loadCrawlFull, rmExtraFresh, loadPtDetails, loadStandings, loadCfpConf, loadConfChamps, loadBowls, loadHeisman, loadCfpGames], function () {
+    runAll([loadChampBackfill, loadCrawlFull, rmExtraFresh, loadPtDetails, loadStandings, loadCfpConf, loadConfChamps, loadBowls, loadBowlSched, loadHeisman, loadCfpGames], function () {
     loadInjuries(function () {
       panelPhotoCheck();            // upset / close-game score / Bears TD / your team won; new highlight photo
       for (var swId in spotWait) lateSpot(swId);
