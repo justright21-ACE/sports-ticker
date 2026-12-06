@@ -1541,6 +1541,9 @@
   .ptv .bigsc.b3 { font-size: 9.4vh; letter-spacing: 0; } .ptv .bigsc.b3 span { margin: 0 0.6vw; }   /* basketball's 3-digit scores */
   .narrow .ptv .bigsc.b3 { font-size: 8vh; }
   .ptv .clk { font-size: 3.4vh; font-weight: 600; color: #a5aec4; letter-spacing: 0.15vw; text-transform: uppercase; }
+  .ptv .mutv { display: none; }
+  .ptv.mu .mutv { display: block; margin-top: 1.2vh; font-size: 3vh; font-weight: 700; color: #f5b800; letter-spacing: 0.25vw; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ptv.mu .mutv svg { width: 3.2vh; height: 2.6vh; vertical-align: -0.35vh; margin-right: 0.6vw; fill: none; stroke: currentColor; stroke-width: 2; }
   .ptv.is-live .clk { color: #ffd5d5; }
   .ptv .kick { font-size: 7vh; font-weight: 700; line-height: 8vh; color: #f2f4f8; }
   .ptv .cols { margin-top: 1.4vh; height: 46vh; }
@@ -3499,10 +3502,12 @@ function tvPick(c, lg, teams) {
   var sides = ['away', 'home'];
   for (i = 0; i < 2; i++) { var t = teams && teams[sides[i]]; if (t && inList(fav, t.abbreviation)) for (k = 0; k < loc[sides[i]].length; k++) add(out, loc[sides[i]][k]); }
   for (i = 0; i < nat.length; i++) add(out, nat[i]);
+  if (!out.length) for (i = 0; i < 2; i++) for (k = 0; k < loc[sides[i]].length; k++) add(out, loc[sides[i]][k]);   // only on regional channels: still say where
   if (!out.length && !B.length && !G.length && c && typeof c.broadcast === 'string') add(out, c.broadcast.replace(/\//g, ' / '));
   return out.slice(0, 2).join(' / ');
 }
 /* the channel line for a game: the parsed pick, else ESPN's first name */
+var TV_ICON = '<svg viewBox="0 0 24 20"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 1l4 3 4-3"/></svg>';   // a plain TV set
 function tvSoon(e) { return !!(e && e.tv && !e.live && !isFinal(e) && !/postpon|cancel/i.test(String(e.status || '') + ' ' + String(e.detail || ''))); }
 function tvLine(g, c, lg) {
   if (g && g.tv) return g.tv;
@@ -8823,7 +8828,8 @@ function ptHTML(g, kind, lg) {
       '<div class="clk" style="margin-top:2.4vh;letter-spacing:0.3vw">' + startWord + '</div><div class="kick">' + esc(timeStr(parseDate(g.date))) +
       '</div><div class="clk">' + esc([bc, wx].join(' · ').replace(/^ · | · $/g, '')) + '</div>')
     : '<div class="bigsc' + (Math.max(num(scoreOf(g, 'away')), num(scoreOf(g, 'home'))) >= 100 ? ' b3' : '') + '"><b class="sa">' + esc(scoreOf(g, 'away')) + '</b><span>–</span><b class="sh">' + esc(scoreOf(g, 'home')) + '</b></div><div class="clk">' +
-      (g.live ? (rvn ? '<span class="rvc">' + REVIEW_TV + 'VIDEO REVIEW</span>' : inj && !inj.side ? '<span class="injc">' + INJ_X + 'INJURY</span>' : '<span class="dot"></span>') + esc(clockText(g, lg)) : 'FINAL' + (/OT/i.test(g.detail) ? ' / OT' : '')) + '</div>';
+      (g.live ? (rvn ? '<span class="rvc">' + REVIEW_TV + 'VIDEO REVIEW</span>' : inj && !inj.side ? '<span class="injc">' + INJ_X + 'INJURY</span>' : '<span class="dot"></span>') + esc(clockText(g, lg)) : 'FINAL' + (/OT/i.test(g.detail) ? ' / OT' : '')) + '</div>' +
+      (g.live && bc ? '<div class="mutv">' + TV_ICON + esc(bc) + '</div>' : '');   // the matchup screen: where the game is on (its header line, which says so, is hidden there)
   var band = '<div class="band">' + (hc ? '<div class="bstripe" style="background:#' + hc + '"></div>' : '') +
     side(a, ca, 'away') + '<div class="center">' + center + '</div>' + side(h, ch, 'home') +
     winBarHTML(g, lg, det) +
