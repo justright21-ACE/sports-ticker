@@ -2988,6 +2988,7 @@ var CONFIG = {
   // Bears and USC: always a big screen; live (not halftime) it holds 5 minutes, and their score, plays
   // and stats are re-checked every 10 seconds (?fast=0 goes back to every 30)
   mustWatch: { nfl: ['CHI'], ncaaf: ['USC'] },
+  muSkipMine: true,      // matchup screen, red zone: while your team's game (mustWatch: the Bears, USC) is on the big TV and other football is live, show the other games (?skipmine=0 off)
   alwaysScreen: { nfl: ['PHI'] },   // also keep their big screen on primetime nights (without taking over like the Bears)
   mustWatchHoldSec: 300,
   fastRefreshSec: 10,    // seconds between score checks while a game you care about is live (?fast=0: the normal pace)
@@ -3226,6 +3227,7 @@ function readParams() {
     if (k === 'h2h') CONFIG.h2h = v !== '0';
     if (k === 'cardtos') CONFIG.cardTimeouts = v !== '0';
     if (k === 'couch') CONFIG.muCouch = v !== '0';
+    if (k === 'skipmine') CONFIG.muSkipMine = v !== '0';
     if (k === 'stale') CONFIG.staleMin = v === '0' ? 0 : Math.max(2, +v || 10);
     if (k === 'autoreload') CONFIG.autoReload = v !== '0';
     if (k === 'favjump') CONFIG.favScoreJump = v !== '0';
@@ -5362,13 +5364,19 @@ function muOnce() { var o = MU_ONCE[gotdDay()]; return !o ? null : (typeof o ===
 /* the season default: red zone style while football is on (live NFL / college); nobody inside the 20: the best live football
    game (the Bears / USC first), staying on it till a drive gets close; no football on: the usual picks */
 function muRzSeason() { if (rm.rz !== null) return rm.rz && !CONFIG.muTeam; return !!CONFIG.muRedZone && gotdDay() < CONFIG.muRedZone && !footballOff(new Date()) && !CONFIG.muTeam; }
+function muOnBigTV(x, A) {                            // your team's game (the Bears, USC): you're watching it on the big TV, so the
+  if (!CONFIG.muSkipMine || !x || !isMustWatch(x.g, x.lg)) return false;   // red zone screen shows the rest, as long as other football is on
+  A = A || muAll();
+  for (var i = 0; i < A.length; i++) if ((A[i].lg === 'nfl' || A[i].lg === 'ncaaf') && A[i].g.live && !isMustWatch(A[i].g, A[i].lg) && !muSkipped(A[i].g)) return true;
+  return false;
+}
 function muFootballLive() { var A = muAll(); for (var i = 0; i < A.length; i++) if ((A[i].lg === 'nfl' || A[i].lg === 'ncaaf') && A[i].g.live) return true; return false; }
 var muRzBest = '';
 function muBestFootball() {
   var A = muAll(), best = null, bq = -1e9, keep = null;
   for (var i = 0; i < A.length; i++) {
     var x = A[i], g = x.g;
-    if ((x.lg !== 'nfl' && x.lg !== 'ncaaf') || !g.live || muSkipped(g)) continue;
+    if ((x.lg !== 'nfl' && x.lg !== 'ncaaf') || !g.live || muSkipped(g) || muOnBigTV(x, A)) continue;
     if (g.id === muRzBest) keep = x;
     var q = gotdQuality(g, x.lg) + (g.teams.away.rank && g.teams.away.rank <= 25 ? (26 - g.teams.away.rank) * 1.5 : 0) + (g.teams.home.rank && g.teams.home.rank <= 25 ? (26 - g.teams.home.rank) * 1.5 : 0);
     if (isMustWatch(g, x.lg)) q += 1000;                              // the Bears / USC first
@@ -6050,6 +6058,7 @@ function lightsMsg(m) {
   if (!x || lightsBusy(x.g)) return;
   if (CONFIG.view === 'matchup') {
     if (CONFIG.muTeam) return;                                         // a screen pinned to one team (?team=) stays on it
+    if (muRzSeason() && muOnBigTV(x)) return;                          // your team scored: it's on the big TV; the red zone screen keeps going
     var cur = state.pages[state.pageIndex], now = new Date().getTime();
     lights.pin = { m: m, at: now, until: now + CONFIG.lightsHoldSec * 1000 };
     if (!cur || !cur.game || cur.game.id !== x.g.id) { buildPages(); state.pageIndex = 0; renderPage(); scheduleRotate(); }
@@ -6308,7 +6317,7 @@ function muPages() {
     var rzL = once.lgs || ['ncaaf', 'nfl'], rzA = muAll(), rzIn = [], cur = null, rzi;
     for (rzi = 0; rzi < rzA.length; rzi++) {
       var rx = rzA[rzi];
-      if (rzL.indexOf(rx.lg) < 0 || !rx.g.live) continue;
+      if (rzL.indexOf(rx.lg) < 0 || !rx.g.live || muOnBigTV(rx, rzA)) continue;   // (your team's game: it's on the big TV)
       var rr = redZoneOf(rx.g, rx.lg);
       if (rx.g.id === muRz.id) cur = rx;
       if (rr) { var ym = String(rr.spot).match(/(\d+)\s*$/); rzIn.push({ x: rx, yd: ym ? +ym[1] : 20, q: gotdQuality(rx.g, rx.lg) }); }
