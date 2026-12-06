@@ -6,8 +6,8 @@ jobs:
     steps:
       - run: |
           B=https://site.api.espn.com/apis/site/v2/sports/football/college-football
-          curl -s "$B/scoreboard?dates=20261207-20270126&seasontype=3&groups=80&limit=300" -o fbs.json
-          curl -s "$B/scoreboard?dates=20261207-20270126&seasontype=3&limit=300" -o all.json
+          curl -s --compressed "$B/scoreboard?dates=20261207-20270126&seasontype=3&groups=80&limit=300" -o fbs.json
+          curl -s --compressed "$B/scoreboard?dates=20261207-20270126&seasontype=3&limit=300" -o all.json
           python3 - <<'PY'
           import json
           for f in ('fbs.json','all.json'):
@@ -28,4 +28,4 @@ jobs:
               if 'Playoff' in n or 'CFP' in n:
                   print('CFPKEYS', json.dumps(e['competitions'][0]['competitors'][0], indent=0)[:1500]); break
           PY
-          curl -s "https://site.api.espn.com/apis/v2/sports/football/college-football/standings" | head -c 300; echo
+          curl -s --compressed "https://site.api.espn.com/apis/v2/sports/football/college-football/standings" | head -c 300; echo
