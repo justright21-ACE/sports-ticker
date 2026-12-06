@@ -1,0 +1,9 @@
+name: probe (temporary)
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in "i/teamlogos/nfl/500-dark/nyg.png" "i/teamlogos/nfl/500-dark/chi.png" "i/teamlogos/ncaa/500-dark/275.png" "i/teamlogos/ncaa/500-dark/2464.png" "i/teamlogos/ncaa/500-dark/999999.png" "i/teamlogos/nba/500-dark/sa.png"; do
+            a=$(curl -s -o /tmp/a -w "%{http_code} %{size_download} %{content_type}" "https://a.espncdn.com/$u"); b=$(curl -s -o /tmp/b -w "%{http_code} %{size_download}" "https://a.espncdn.com/combiner/i?img=/$u&w=80&h=80"); echo "$u | direct $a | combiner $b"; done
