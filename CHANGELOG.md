@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: star matchups only use players on the team now
+- The matchup screen's STAR MATCHUP for Texans at Steelers (Sunday night) showed Aaron Rodgers, who was cut by the Steelers weeks ago: the stars come from the season's stat leaders, and he still led the team in passing. Each side's star now has to be on the team's current ESPN roster and not out for the game (injured reserve, out, suspended); otherwise the next one is picked (tools/stars/stars.py).
+
 ## Dec 6 2026: the bar lights show who's in the red zone
 - One rule per set of lights. The bar lights show whoever is inside the 20: your team's colors on your drive, the other team's colors on theirs (Arizona red and white driving on the Eagles). The TV lights pulse (faint red) only on your team's drive; on the other team's they stay on your steady glow (or the close-finish pulse). The amber warning is gone: it read like a team color (gold) and wasn't one. With every light glowing (no glow_lights), the other team's drive shows their colors back and forth instead of amber. Premier games: the bar lights show whoever's driving, the TV lights pulse red.
 
