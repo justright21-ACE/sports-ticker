@@ -98,7 +98,7 @@
     <button class="btn" id="usc" disabled>USC GAME<small id="uscSub">not today</small></button>
     <button class="btn" id="wis" disabled>BADGERS GAME<small id="wisSub">not today</small></button>
     <button class="btn" id="csat">COLLEGE SATURDAY<small id="csatSub">main TV: everything</small></button>
-    <button class="btn" id="wrap">WIRE WRAP<small>main TV</small></button>
+    <button class="btn" id="wrap">WIRE WRAP<small>all 3 TVs</small></button>
     <button class="btn" id="rq">RECRUITING<small>main TV</small></button>
   </div>
   <h2>Red zone <small style="margin-left:8px;color:#8a94b0;letter-spacing:0;text-transform:none;font-weight:600">matchup screen</small></h2>
@@ -131,7 +131,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-06e';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-06f';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -447,7 +447,7 @@ $('reloadTv').onclick = function () {
   send({ cmd: 'reload', to: 'all', time: Date.now() }, 'Refreshing every screen: back in about 10 seconds');
   setTimeout(function () { screens = {}; drawScreens(); ping(); }, 12000);     // then ask who's back
 };
-$('wrap').onclick = function () { send({ cmd: 'page', page: 'wrap', to: 'main', hold: hold }, 'The Wire Wrap on the main TV' + holdLabel()); };
+$('wrap').onclick = function () { send({ cmd: 'page', page: 'wrap', to: 'all', hold: hold }, 'The Wire Wrap on all three TVs' + holdLabel()); };
 $('rq').onclick = function () { send({ cmd: 'page', page: 'rq', to: 'main', hold: hold }, 'Recruiting on the main TV' + holdLabel()); };
 $('refresh').onclick = ping; $('reload').onclick = loadGames;
 $('gear').onclick = function () { $('setup').className = 'sheet on'; };
