@@ -325,6 +325,9 @@ class Bulbs:
         await self._each(keep, ips)
         return saved
 
+    async def all_off(self, ips=None):
+        await self._each(lambda d: d.turn_off(), ips)
+
     async def restore_all(self, saved, ms=0, ips=None):
         await self._each(lambda d: self._restore(d, (saved or {}).get(d.host), ms), ips)
 
@@ -440,6 +443,8 @@ class Bulbs:
                     pass
             await d.turn_off()
             return
+        if not d.is_on:
+            await d.turn_on()                                       # (a light that was turned off since: back on)
         if ct:
             await L.set_color_temp(ct, brightness=br, transition=int(ms))
         elif hsv:
@@ -1349,7 +1354,9 @@ class Watcher:
         self.glow_said = ''                                          # the glow's last logged state
         self.mygames = {}                                             # your teams' games seen on the scoreboards (the home colors)
         self.home_on = bool(cfg.get('home_colors', True))             # the remote's Home colors switch
-        self.hold = 0                                                 # the remote's Hold lights: nothing changes the lights until this time
+        self.hold = float(cfg.get('hold_until') or 0)                 # the remote's Hold lights: nothing changes the lights until this time (kept over a restart)
+        self.off = bool(cfg.get('lights_off'))
+        self.loop = None                        # the remote's Lights off: every light off, and nothing turns them on until you tap it again
         self.home_bar = self.home_tv = ''                             # what the home colors last put on the bar / TV lights ('' = not applied)
         self.home_said = ''
         self.sound, self.names, self.edges = Sound(cfg), {}, {}       # sound (off unless "sound": true), team names for the calls, what's been called
@@ -1835,7 +1842,42 @@ class Watcher:
         return 'mlb:CHW', 'baseball season'
 
     def held(self):
-        return bool(self.hold and time.time() < self.hold)
+        return self.off or bool(self.hold and time.time() < self.hold)
+
+    async def lights_off(self, on):
+        """The remote's Lights off. On: how every light is now goes into lights-off.json, then every light goes off and stays off
+        (no shows, glow or home colors, even after a restart or an update). Off: the lights come back (ones that were already off:
+        soft warm white), and the usual rules take over again."""
+        path = os.path.join(HOME, 'lights-off.json')
+        if on:
+            self.off = True
+            save_key('lights_off', True)
+            try:
+                snap = await self.bulbs.snapshot()
+                with open(path, 'w') as f:
+                    json.dump({k: list(v) if isinstance(v, tuple) else v for k, v in snap.items()}, f)
+            except Exception as e:
+                log('lights off: could not save how the lights were:', type(e).__name__, e)
+            while self.bulbs.busy:
+                await asyncio.sleep(0.5)                              # (a show that's playing: let it finish first)
+            await self.bulbs.all_off()
+            log('lights: OFF (remote); nothing turns them on until Lights on')
+        else:
+            self.off = False
+            save_key('lights_off', False)
+            self.post = []                                            # (a postgame from while they were off: too late now)
+            snap = {}
+            try:
+                with open(path) as f:
+                    snap = {k: (v[0], tuple(v[1]) if v[1] else None, v[2], v[3]) for k, v in json.load(f).items()}
+                os.remove(path)
+            except Exception:
+                pass
+            back = {ip: (snap[ip] if ip in snap and snap[ip][0] else (True, None, 2700, 40)) for ip in self.cfg['bulbs']}
+            await self.bulbs.restore_all(back, 2000)
+            self.home_bar = self.home_tv = ''                         # the home colors paint again (daytime)
+            log('lights: back ON (remote)')
+        self.say()
 
     def home_target(self):
         """The home colors to show now, or None (switched off, night, movie night)."""
@@ -2146,8 +2188,8 @@ class Watcher:
         msg = {'cmd': 'here', 'from': 'lights', 'screen': 'lights', 'name': '', 'held': int(f['until'] * 1000) if f else 0, 'glow': self.amb_on,
                'movie': int(mv * 1000), 'quiet': bool(self.cfg.get('quiet_hours', True)), 'quietNow': quiet_now(self.cfg),
                'home': {'on': self.home_on, 'team': self.HOME_NAME.get(self.home_team()[0], ''), 'why': self.home_team()[1], 'now': bool(self.home_target())},
-               'hold': int(self.hold * 1000) if self.held() else 0,
-               'showing': 'On hold: nothing changes the lights' if self.held() else 'Movie night: lights off' if mv else (('Only %s @ %s%s' % (f['away'], f['home'], ' + your teams' if self.cfg.get('focus_keep_my_teams', True) else '')) if f else 'Your teams + big games')}
+               'hold': int(self.hold * 1000) if self.hold and time.time() < self.hold else 0, 'off': self.off,
+               'showing': 'Lights OFF: nothing turns them on until you tap Lights on' if self.off else 'On hold: nothing changes the lights' if self.held() else 'Movie night: lights off' if mv else (('Only %s @ %s%s' % (f['away'], f['home'], ' + your teams' if self.cfg.get('focus_keep_my_teams', True) else '')) if f else 'Your teams + big games')}
         if self.cfg.get('sound'):                                    # the remote shows its Sound row only once sound is turned on here
             msg['sound'] = {'mode': self.cfg.get('sound_mode', 'all'), 'vol': int(self.cfg.get('sound_volume', 9)), 'tools': self.sound.tools()}
 
@@ -2182,9 +2224,7 @@ class Watcher:
                 self.cfg['sound_volume'] = max(0, min(15, int(self.cfg.get('sound_volume', 9)) + int(m['vol'])))
                 save_key('sound_volume', self.cfg['sound_volume'])
             if m.get('act') == 'test':
-                tk = asyncio.ensure_future(self.sound_test('bears'))
-                self.tasks.add(tk)
-                tk.add_done_callback(self.tasks.discard)
+                asyncio.run_coroutine_threadsafe(self.sound_test('bears'), self.loop)
             log('sound (remote):', self.cfg.get('sound_mode'), 'volume', self.cfg.get('sound_volume'))
             self.say()
         elif cmd == 'glow':                                          # game glow on / off from the remote (kept in lights.json)
@@ -2219,9 +2259,13 @@ class Watcher:
             elif act == 'hold':
                 hrs = min(float(m.get('hours') or 12), 12)
                 self.hold = time.time() + hrs * 3600 if m.get('on') else 0
+                save_key('hold_until', self.hold)
                 if not self.hold:
                     self.home_bar = self.home_tv = ''
                 log('lights:', 'on hold (nothing changes them) for up to %g hours' % hrs if self.hold else 'off hold', '(remote)')
+            elif act == 'off':
+                asyncio.run_coroutine_threadsafe(self.lights_off(bool(m.get('on'))), self.loop)
+                return
             elif act == 'quiet':
                 self.cfg['quiet_hours'] = bool(m.get('on'))
                 try:
@@ -2704,6 +2748,7 @@ async def cmd_run():
         except Exception as e:
             log('hub: could not start (%s: %s), using ntfy.sh' % (type(e).__name__, e))
     w = Watcher(cfg, Bulbs(cfg))
+    w.loop = loop                                                  # (the remote's line runs in a thread: light changes from it go onto this loop)
     if cfg.get('remote_code'):
         log('remote: on (holding a game narrows the lights to it%s)' % (' + your teams' if cfg.get('focus_keep_my_teams', True) else ''))
     if cfg.get('sound'):
