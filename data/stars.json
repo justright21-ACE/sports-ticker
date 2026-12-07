@@ -1,160 +1,6 @@
 {
- "updated": "2026-12-07T01:02:32.721547+00:00",
+ "updated": "2026-12-07T23:23:57.459592+00:00",
  "nfl": {
-  "401873107": {
-   "date": "2026-12-07T01:20Z",
-   "name": "HOU @ PIT",
-   "marquee": false,
-   "matchups": [
-    {
-     "kind": "QB VS PASS RUSHER",
-     "a": {
-      "id": "4432577",
-      "name": "C.J. Stroud",
-      "pos": "QB",
-      "jersey": "7",
-      "team": "HOU",
-      "teamName": "Houston Texans",
-      "teamNick": "Texans",
-      "color": "021018",
-      "alt": "eb0028",
-      "years": 3,
-      "age": 25,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4432577.png",
-      "score": 1.56,
-      "star": 1.24,
-      "known": 0.31,
-      "ranks": {
-       "passingYards": 6,
-       "passingTouchdowns": 3
-      },
-      "season": {
-       "completions": "248",
-       "passingAttempts": "389",
-       "completionPct": "63.8",
-       "passingYards": "3,002",
-       "yardsPerPassAttempt": "7.7",
-       "passingTouchdowns": "24",
-       "interceptions": "4",
-       "longPassing": "63",
-       "sacks": "26",
-       "QBRating": "103.6",
-       "rushingAttempts": "34",
-       "rushingYards": "174",
-       "yardsPerRushAttempt": "5.1",
-       "rushingTouchdowns": "1",
-       "longRushing": "26"
-      },
-      "first": "C.J.",
-      "last": "Stroud",
-      "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4432577.png",
-       "kind": "head",
-       "credit": ""
-      }
-     },
-     "b": {
-      "id": "3045282",
-      "name": "T.J. Watt",
-      "pos": "LB",
-      "jersey": "90",
-      "team": "PIT",
-      "teamName": "Pittsburgh Steelers",
-      "teamNick": "Steelers",
-      "color": "000000",
-      "alt": "ffb612",
-      "years": 9,
-      "age": 32,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3045282.png",
-      "score": 1.38,
-      "star": 0.77,
-      "known": 0.61,
-      "ranks": {
-       "sacks": 15,
-       "interceptions": 60
-      },
-      "season": {
-       "totalTackles": "28",
-       "soloTackles": "18",
-       "assistTackles": "10",
-       "sacks": "7.5",
-       "fumblesForced": "1",
-       "fumblesRecovered": "2",
-       "fumblesRecoveredYards": "0",
-       "interceptions": "1",
-       "interceptionYards": "35",
-       "avgInterceptionYards": "35.0",
-       "interceptionTouchdowns": "1",
-       "longInterception": "35",
-       "passesDefended": "4",
-       "stuffs": "8.5",
-       "stuffYards": "28",
-       "kicksBlocked": "0"
-      },
-      "first": "T.J.",
-      "last": "Watt",
-      "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3045282.png",
-       "kind": "head",
-       "credit": ""
-      }
-     },
-     "rows": [
-      {
-       "k": "",
-       "win": "",
-       "ka": "PASS YARDS",
-       "a": "3,002",
-       "ra": "6TH IN NFL",
-       "kb": "TACKLES",
-       "b": "28",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "TOUCHDOWNS",
-       "a": "24",
-       "ra": "3RD IN NFL",
-       "kb": "SACKS",
-       "b": "7.5",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "INTERCEPTIONS",
-       "a": "4",
-       "ra": "",
-       "kb": "INTERCEPTIONS",
-       "b": "1",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "COMPLETION %",
-       "a": "63.8",
-       "ra": "",
-       "kb": "FORCED FUMBLES",
-       "b": "1",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "PASSER RATING",
-       "a": "103.6",
-       "ra": "",
-       "kb": "PASSES DEFENDED",
-       "b": "4",
-       "rb": ""
-      }
-     ],
-     "note": "Stroud is 3rd in the NFL in passing touchdowns (24)."
-    }
-   ]
-  },
   "401873108": {
    "date": "2026-12-08T01:15Z",
    "name": "DAL @ SEA",
@@ -175,13 +21,13 @@
       "years": 10,
       "age": 33,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/2577417.png",
-      "score": 2.17,
-      "star": 1.42,
+      "score": 2.13,
+      "star": 1.38,
       "known": 0.75,
       "ranks": {
-       "passingYards": 1,
+       "passingYards": 4,
        "passingTouchdowns": 2,
-       "rushingTouchdowns": 31
+       "rushingTouchdowns": 32
       },
       "season": {
        "completions": "295",
@@ -259,7 +105,7 @@
        "win": "",
        "ka": "PASS YARDS",
        "a": "3,340",
-       "ra": "1ST IN NFL",
+       "ra": "4TH IN NFL",
        "kb": "CATCHES",
        "b": "86",
        "rb": "3RD IN NFL"
@@ -305,12 +151,143 @@
        "rb": ""
       }
      ],
-     "note": "Prescott leads the NFL in passing yards (3,340). Smith-Njigba leads the NFL in receiving yards (1,345)."
+     "note": "Prescott is 2nd in the NFL in passing touchdowns (27). Smith-Njigba leads the NFL in receiving yards (1,345)."
     }
    ]
   }
  },
  "fights": [
+  {
+   "promo": "UFC",
+   "event": "UFC 335: Oliveira vs. Lopes",
+   "eid": "600061401",
+   "date": "2026-12-13T02:00Z",
+   "billing": "MAIN EVENT",
+   "wclass": "Lightweight",
+   "rounds": 5,
+   "a": {
+    "id": "2504169",
+    "name": "Charles Oliveira",
+    "first": "Charles",
+    "last": "Oliveira",
+    "nick": "Do Bronxs",
+    "slpm": "3.23",
+    "strdef": "49%",
+    "tdavg": "2.29",
+    "tddef": "55%",
+    "aft": "07:58",
+    "country": "Brazil",
+    "height": "5' 10\"",
+    "reach": "74\"",
+    "age": 37,
+    "stance": "Orthodox",
+    "wclass": "Lightweight",
+    "record": "37-11-0",
+    "ko": "10",
+    "sub": "22",
+    "titleWins": "3",
+    "photo": {
+     "kind": "stand",
+     "left": "https://a.espncdn.com/i/headshots/mma/players/stance/left/2504169.png",
+     "right": "https://a.espncdn.com/i/headshots/mma/players/stance/right/2504169.png",
+     "ufc": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-03/OLIVEIRA_CHARLES_L_BMFMOCK.png?itok=Up-QPLgQ",
+     "credit": ""
+    }
+   },
+   "b": {
+    "id": "4881999",
+    "name": "Diego Lopes",
+    "first": "Diego",
+    "last": "Lopes",
+    "nick": "",
+    "slpm": "3.79",
+    "strdef": "47%",
+    "tdavg": "0.82",
+    "tddef": "69%",
+    "aft": "11:34",
+    "country": "Brazil",
+    "height": "5' 11\"",
+    "reach": "72.5\"",
+    "age": 31,
+    "stance": "Orthodox",
+    "wclass": "Lightweight",
+    "record": "28-8-0",
+    "ko": "12",
+    "sub": "12",
+    "titleWins": "5",
+    "photo": {
+     "kind": "stand",
+     "left": "https://a.espncdn.com/i/headshots/mma/players/stance/left/4881999.png",
+     "right": "https://a.espncdn.com/i/headshots/mma/players/stance/right/4881999.png",
+     "ufc": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-06/LOPES_DIEGO_L_06-14.png?itok=UQIuHbZC",
+     "credit": ""
+    }
+   },
+   "rows": [
+    {
+     "k": "RECORD",
+     "a": "37-11-0",
+     "b": "28-8-0",
+     "win": ""
+    },
+    {
+     "k": "KO / TKO WINS",
+     "a": "10",
+     "b": "12",
+     "win": "b"
+    },
+    {
+     "k": "SUBMISSION WINS",
+     "a": "22",
+     "b": "12",
+     "win": "a"
+    },
+    {
+     "k": "HEIGHT",
+     "a": "5' 10\"",
+     "b": "5' 11\"",
+     "win": "b"
+    },
+    {
+     "k": "REACH",
+     "a": "74\"",
+     "b": "72.5\"",
+     "win": "a"
+    },
+    {
+     "k": "STRIKES LANDED / MIN",
+     "a": "3.23",
+     "b": "3.79",
+     "win": "b"
+    },
+    {
+     "k": "STRIKING DEFENSE",
+     "a": "49%",
+     "b": "47%",
+     "win": "a"
+    },
+    {
+     "k": "TAKEDOWNS / 15 MIN",
+     "a": "2.29",
+     "b": "0.82",
+     "win": "a"
+    },
+    {
+     "k": "AGE",
+     "a": "37",
+     "b": "31",
+     "win": ""
+    },
+    {
+     "k": "STANCE",
+     "a": "Orthodox",
+     "b": "Orthodox",
+     "win": ""
+    }
+   ],
+   "note": "10 of Oliveira\u2019s 37 wins are knockouts.",
+   "tv": "Paramount+"
+  },
   {
    "promo": "WWE",
    "event": "Wrestlepalooza",
