@@ -2979,7 +2979,7 @@ var CONFIG = {
   lightsHoldSec: 60,     // the matchup screen stays on that game this long
   lightsMainSec: 40,     // the main screen stays on it this long
   statsView: false,      // ?view=stats: the Matchup Stats screen (the side TVs): the game the matchup screen is on, in detail
-  statsPanelSec: 15,     // seconds per Matchup Stats panel (?statsec=)
+  statsPanelSec: 20,     // seconds per Matchup Stats panel (?statsec=) (was 15; 20 since the pictures and league news, Dec 6)
   statsPics: true,       // Matchup Stats: an IN PICTURES panel (ESPN's game photos and clip stills) and a picture by each scoring play (?statpics=0 off)
   statsLeague: true,     // Matchup Stats: AROUND THE NFL (or that league), the league's other news with pictures, its own clearly labeled panel (?statleague=0 off)
   statsHl: true,         // Matchup Stats: a highlight ESPN just posted slides into the corner for 20 seconds (?stathl=0 off)
@@ -6159,7 +6159,7 @@ function statsPanelHTML(kind, pg, s) {
   if (kind === 'league') {
     var LN = s.league || [];
     if (!LN.length) return '<div class="stempty">No league news right now</div>';
-    var li = Math.floor(new Date().getTime() / 7500) % LN.length, N = LN[li], ld = '';
+    var li = Math.floor(new Date().getTime() / 10000) % LN.length, N = LN[li], ld = '';
     for (i = 0; i < LN.length; i++) ld += '<i' + (i === li ? ' class="on"' : '') + '></i>';
     return '<div class="stpics stleague"><div class="stk">' + esc(stLeagueName(lg)) + '<span class="stlnw">LEAGUE NEWS \u00b7 NOT FROM THIS GAME</span><span class="stpn">' + (li + 1) + ' OF ' + LN.length + ' ' + ld + '</span></div>' +
       '<div class="stpic stlpic"><img src="' + esc(N.img) + '" alt="" onerror="this.parentNode.className=\'stpic stlpic none\'"></div>' +
@@ -6168,7 +6168,7 @@ function statsPanelHTML(kind, pg, s) {
   if (kind === 'pics') {
     var PX = stPics(s);
     if (!PX.length) return '<div class="stempty">No photos from this game yet</div>';
-    var px = Math.floor(new Date().getTime() / 7500) % PX.length, P = PX[px], dots = '';
+    var px = Math.floor(new Date().getTime() / 10000) % PX.length, P = PX[px], dots = '';
     for (i = 0; i < PX.length; i++) dots += '<i' + (i === px ? ' class="on"' : '') + '></i>';
     return '<div class="stpics"><div class="stk">IN PICTURES<span class="stpn">' + (px + 1) + ' OF ' + PX.length + ' ' + dots + '</span></div>' +
       '<div class="stpic"><img src="' + esc(P.src) + '" alt="" onerror="this.parentNode.className=\'stpic none\'"><b class="stpb"></b>' + (P.clip ? '<span class="stplay"></span>' : '') + '</div>' +
@@ -6284,7 +6284,7 @@ function statsTick() {
   var g = pg && pg.game, ph = g ? statsPhase(g) : '', s0 = g && stv.gid === g.id ? stv.sum : null, list = stPanels(ph, s0);
   var pi = statsPi(list);
   if (s0) { try { stHighlight(pg, s0); } catch (e) {} }
-  var key = g ? [g.id, pi, stv.ver, ph, list[pi] && (list[pi][0] === 'pics' || list[pi][0] === 'league') ? Math.floor(new Date().getTime() / 7500) : '', g.detail, g.scores && g.scores.total ? g.scores.total.away + '-' + g.scores.total.home : ''].join('|') : 'none';
+  var key = g ? [g.id, pi, stv.ver, ph, list[pi] && (list[pi][0] === 'pics' || list[pi][0] === 'league') ? Math.floor(new Date().getTime() / 10000) : '', g.detail, g.scores && g.scores.total ? g.scores.total.away + '-' + g.scores.total.home : ''].join('|') : 'none';
   if (key !== stv.key) { stv.key = key; try { statsRender(); } catch (e) {} }
 }
 /* ---- the lights: when the FanCave lights put on a show for a game, the screens put that game up ----

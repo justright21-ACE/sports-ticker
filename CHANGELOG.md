@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: Matchup Stats panels stay up longer
+- Each Matchup Stats panel now stays 20 seconds (was 15), with the pictures and league news in the rotation; IN PICTURES and AROUND THE NFL change pictures every 10 seconds (two per visit). `?statsec=` still sets it.
+
 ## Dec 6 2026: AROUND THE NFL on Matchup Stats
 - The league's other news that rides along in a game's feed now has its own panel at the end of the Matchup Stats rotation: AROUND THE NFL (AROUND COLLEGE FOOTBALL, THE NBA, THE NHL...), with a blue LEAGUE NEWS · NOT FROM THIS GAME tag, in a darker frame than the game's own panels: the story's photo, headline, summary and time, a new one every 7.5 seconds (up to 6). Stories about this game's two teams stay out of it (they belong to the game). `?statleague=0` off.
 
