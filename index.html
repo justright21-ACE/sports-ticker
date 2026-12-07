@@ -2750,7 +2750,7 @@
   .narrow .wrteam h3, .narrow .wrlr h3 { font-size: 4.4vh; } .narrow .wrlr p { font-size: 2.8vh; } .narrow .wrnum b { font-size: 22vh; } .narrow .wropen h1 { font-size: 8vh; }
 
   /* ===== MATCHUP STATS (?view=stats) ===== */
-  body.sview > *:not(#statsv) { display: none !important; }
+  body.sview > *:not(#statsv):not(#sthl) { display: none !important; }
   #statsv { position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: #0b1020; color: #fff; overflow: hidden; z-index: 50; }
   #statsv .sthdr { position: absolute; left: 0; right: 0; top: 0; height: 17vh; display: flex; align-items: center; padding: 0 2vw; border-bottom: .4vh solid #f5b800; }
   #statsv .sttm { display: flex; align-items: center; width: 37%; min-width: 0; } #statsv .sttm.r { flex-direction: row-reverse; text-align: right; }
@@ -2814,6 +2814,26 @@
   #statsv .stsr { display: flex; align-items: center; font-size: 2.2vh; font-weight: 600; padding: .8vh 0; border-top: .2vh solid #26304f; line-height: 1.25; }
   #statsv .stq { width: 3.4vw; color: #9aa6c4; font-weight: 900; font-size: 1.9vh; flex: none; } #statsv .stab { width: 4.6vw; font-weight: 900; flex: none; }
   #statsv .sttx { flex: 1; min-width: 0; } #statsv .sts { margin-left: 1vw; font-weight: 900; flex: none; }
+  #statsv .stsr.pic { padding: .5vh 0; } #statsv .stsp { width: 9.6vh; height: 5.4vh; margin-right: 1vw; flex: none; border-radius: .6vh; overflow: hidden; background: #1c2647; position: relative; }
+  #statsv .stsp img { width: 100%; height: 100%; object-fit: cover; display: block; } #statsv .stsp.head { width: 5.4vh; margin: 0 3.1vh 0 1.1vh; border-radius: 50%; } #statsv .stsp.head img { object-position: 50% 10%; }
+  #statsv .stsp.clip:after { content: ''; position: absolute; left: 50%; top: 50%; margin: -1vh 0 0 -.6vh; border-left: 1.7vh solid rgba(255,255,255,.92); border-top: 1vh solid transparent; border-bottom: 1vh solid transparent; }
+  #statsv .stsp.none { background: transparent; }
+  #statsv .stpics { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: #121a33; border: .25vh solid #26304f; border-radius: 1.2vh; padding: 2vh 1.6vw; box-sizing: border-box; }
+  #statsv .stpics .stk { font-size: 3vh; } #statsv .stpn { float: right; font-size: 1.8vh; color: #8a94b0; letter-spacing: .15vw; }
+  #statsv .stpn i { display: inline-block; width: 1vh; height: 1vh; border-radius: 50%; background: #2f3a5e; margin-left: .5vw; vertical-align: middle; } #statsv .stpn i.on { background: #f5b800; }
+  #statsv .stpic { position: absolute; left: 1.6vw; right: 1.6vw; top: 7.5vh; bottom: 13vh; border-radius: 1vh; overflow: hidden; background: #0b1226; }
+  #statsv .stpic img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; display: block; }
+  #statsv .stpic.none:after { content: 'Photo unavailable'; position: absolute; left: 0; right: 0; top: 45%; text-align: center; color: #5d6888; font-size: 2.4vh; font-weight: 800; }
+  #statsv .stplay { position: absolute; z-index: 2; left: 50%; top: 50%; margin: -3.5vh 0 0 -2.2vh; border-left: 5.4vh solid rgba(255,255,255,.85); border-top: 3.5vh solid transparent; border-bottom: 3.5vh solid transparent; }
+  #statsv .stpc { position: absolute; left: 1.6vw; right: 1.6vw; bottom: 2vh; height: 10vh; font-size: 3vh; font-weight: 800; line-height: 1.25; overflow: hidden; }
+  #statsv .stpc small { display: block; font-size: 1.7vh; color: #8a94b0; letter-spacing: .15vw; margin-top: .6vh; }
+  #sthl { position: fixed; right: 2vw; bottom: 3vh; width: 30vw; z-index: 60; background: #0e1530; border: .3vh solid #f5b800; border-radius: 1.4vh; overflow: hidden; box-shadow: 0 2vh 6vh rgba(0,0,0,.6); -webkit-animation: sthIn .6s cubic-bezier(.2,.9,.3,1.1) both; animation: sthIn .6s cubic-bezier(.2,.9,.3,1.1) both; }
+  #sthl.out { -webkit-animation: sthOut .8s ease-in both; animation: sthOut .8s ease-in both; }
+  @-webkit-keyframes sthIn { from { -webkit-transform: translateX(120%); } to { -webkit-transform: none; } } @keyframes sthIn { from { transform: translateX(120%); } to { transform: none; } }
+  @-webkit-keyframes sthOut { to { -webkit-transform: translateX(120%); } } @keyframes sthOut { to { transform: translateX(120%); } }
+  #sthl .sthp { position: relative; height: 16.9vw; max-height: 32vh; background: #0b1226; } #sthl .sthp img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #sthl .sthp i { position: absolute; left: 50%; top: 50%; margin: -2.6vh 0 0 -1.6vh; border-left: 4vh solid rgba(255,255,255,.9); border-top: 2.6vh solid transparent; border-bottom: 2.6vh solid transparent; }
+  #sthl .stht { padding: 1.2vh 1.2vw; } #sthl .stht em { font-style: normal; font-size: 1.6vh; font-weight: 900; letter-spacing: .2vw; color: #f5b800; } #sthl .stht b { display: block; font-size: 2.5vh; margin-top: .4vh; line-height: 1.2; max-height: 6vh; overflow: hidden; }
   #statsv .stls td { font-size: 2.6vh; font-weight: 800; text-align: center; padding: .9vh 0; border-top: .2vh solid #26304f; }
   #statsv .stls td.h { color: #9aa6c4; font-size: 1.9vh; border-top: 0; } #statsv .stls td.n { text-align: left; width: 18%; } #statsv .stls td.t { color: #f5b800; font-weight: 900; }
   #statsv .stkv { margin-top: 1.4vh; font-size: 2.2vh; color: #c9d0e0; font-weight: 600; } #statsv .stkv b { color: #fff; }
@@ -2834,6 +2854,7 @@
   body.sview.narrow #statsv .sttape .stv { font-size: 3vh; width: 24%; } body.sview.narrow #statsv .sttape .stc { font-size: 2vh; }
   body.sview.narrow #statsv .stchip, body.sview.narrow #statsv .stir, body.sview.narrow #statsv .stbox td, body.sview.narrow #statsv .stsr, body.sview.narrow #statsv .stkp { font-size: 1.9vh; }
   body.sview.narrow #statsv .ststake p { font-size: 2.1vh; } body.sview.narrow #statsv .stlv .stv { font-size: 2.7vh; width: 19%; }
+  body.sview.narrow #statsv .stsp { width: 7.2vh; height: 4vh; } body.sview.narrow #statsv .stsp.head { width: 4vh; margin: 0 2.2vh 0 1vh; } body.sview.narrow #sthl { width: 44vw; }
   body.sview.narrow #statsv .sttag { width: 11vw; font-size: 1.3vh; } body.sview.narrow #statsv .stq { width: 4.4vw; } body.sview.narrow #statsv .stab { width: 6vw; }
 </style>
 </head>
@@ -2954,6 +2975,8 @@ var CONFIG = {
   lightsMainSec: 40,     // the main screen stays on it this long
   statsView: false,      // ?view=stats: the Matchup Stats screen (the side TVs): the game the matchup screen is on, in detail
   statsPanelSec: 15,     // seconds per Matchup Stats panel (?statsec=)
+  statsPics: true,       // Matchup Stats: an IN PICTURES panel (ESPN's game photos and clip stills) and a picture by each scoring play (?statpics=0 off)
+  statsHl: true,         // Matchup Stats: a highlight ESPN just posted slides into the corner for 20 seconds (?stathl=0 off)
   statsMaxGrow: 1.5,     // how much a short Matchup Stats panel may grow to fill the screen (?statsgrow=1 keeps them as drawn)
   statsPanel: '',        // ?statpanel=tape|form|context|team|box|scoring: stay on one panel
   records: true,         // a record broken or tied (league, national, conference, all-time; your teams' own records too), from ESPN's headlines: a RECORD BROKEN flash once, then the bottom bar's RECORD BOOK for the day (?records=0 off, ?rectest=<headline> to preview)
@@ -3185,6 +3208,8 @@ function readParams() {
     if (k === 'lightsfollow') CONFIG.lightsFollow = v !== '0';
     if (k === 'remote') CONFIG.remoteCode = v;
     if (k === 'hockey') CONFIG.hockeyPanel = v !== '0';
+    if (k === 'statpics') CONFIG.statsPics = v !== '0';
+    if (k === 'stathl') CONFIG.statsHl = v !== '0';
     if (k === 'hkgoal') CONFIG.hkGoal = v !== '0';
     if (k === 'stars') CONFIG.starShow = v === '0' ? false : (v === 'test' || v === 'all' ? v : true);
     if (k === 'bowl') CONFIG.bowlCard = v !== '0';
@@ -5819,7 +5844,61 @@ function statsParse(d, lg) {
   }
   var gi = d.gameInfo || {};
   s.venue = (gi.venue && gi.venue.fullName) || '';
+  s.videos = parseVideos(d);                                             // the game's highlight clips (still frame, title, posted at)
+  s.photos = parsePhotos(d);                                             // the photos on ESPN's stories for this game
+  s.ids = {};                                                            // player name -> ESPN id (headshots for the scoring list)
+  var BP = (d.boxscore && d.boxscore.players) || [];
+  for (i = 0; i < BP.length; i++) for (j = 0; j < (BP[i].statistics || []).length; j++) {
+    var AT = BP[i].statistics[j].athletes || [];
+    for (var q2 = 0; q2 < AT.length; q2++) { var ath = AT[q2].athlete || {}; if (ath.id && ath.displayName) s.ids[ath.displayName.toLowerCase()] = String(ath.id); }
+  }
   return s;
+}
+/* ---- pictures on the stats screen ---- */
+var ST_HEAD = { nfl: 'nfl', ncaaf: 'college-football', nba: 'nba', nhl: 'nhl', ncaab: 'mens-college-basketball', wnba: 'wnba', mlb: 'mlb' };
+function stPics(s) {                                   // IN PICTURES: the newest clip stills first, then the story photos (8 at most)
+  var V = (s.videos || []).slice(0).sort(function (a, b) { return (b.at || 0) - (a.at || 0); }), out = [], seen = {}, i;
+  for (i = 0; i < V.length; i++) if (!seen[V[i].thumb]) { seen[V[i].thumb] = 1; out.push({ src: V[i].thumb, cap: V[i].title, clip: true, at: V[i].at }); }
+  for (i = 0; i < (s.photos || []).length; i++) if (!seen[s.photos[i].thumb]) { seen[s.photos[i].thumb] = 1; out.push({ src: s.photos[i].thumb, cap: s.photos[i].cap || s.photos[i].title, clip: false }); }
+  return out.slice(0, 8);
+}
+function stPanels(ph, s) {                             // the panels, with IN PICTURES after SCORING (before kickoff: last) once there's something to show
+  var L = ST_PANELS[ph === 'pre' ? 'pre' : 'live'].slice(0);
+  if (CONFIG.statsPics && s && stPics(s).length) { var at = 0; for (var i = 0; i < L.length; i++) if (L[i][0] === 'scoring') at = i + 1; L.splice(at || L.length, 0, ['pics', 'IN PICTURES']); }
+  return L;
+}
+function stScorer(text) {                              // "Jerry Jeudy 4-yd pass from Deshaun Watson" -> "Jerry Jeudy"
+  var m = String(text || '').match(/^([A-Z][\w.'\-]+(?: (?:[A-Z][\w.'\-]+|St\.|Jr\.|II|III)){1,3})/);
+  return m ? m[1].replace(/\s+(Jr\.|II|III)$/, '') : '';
+}
+function stScoringPics(s) {                            // each scoring play's picture: its highlight clip's still (matched by the scorer's last name), else his headshot
+  var V = (s.videos || []).slice(0).sort(function (a, b) { return (a.at || 0) - (b.at || 0); }), used = {}, out = [], i, j;
+  for (i = 0; i < s.scoring.length; i++) {
+    var nm = stScorer(s.scoring[i].text), last = nm ? nm.split(' ').pop().toLowerCase() : '', pic = null;
+    if (last.length > 2) for (j = 0; j < V.length && !pic; j++) if (!used[V[j].id] && V[j].title.toLowerCase().indexOf(last) >= 0) { used[V[j].id] = 1; pic = { src: V[j].thumb, clip: true }; }
+    if (!pic && nm && s.ids[nm.toLowerCase()] && ST_HEAD[s.lg]) pic = { src: 'https://a.espncdn.com/i/headshots/' + ST_HEAD[s.lg] + '/players/full/' + s.ids[nm.toLowerCase()] + '.png', clip: false };
+    out.push(pic);
+  }
+  return out;
+}
+var sthl = { seen: {}, primed: '', until: 0 };
+function stHighlight(pg, s) {                          // a highlight ESPN just posted: its still in the corner for 20 seconds
+  if (!CONFIG.statsHl || !s || !pg || !pg.game.live) return;
+  var now = new Date().getTime(), V = s.videos || [], newest = null, prime = sthl.primed !== pg.game.id;
+  for (var i = 0; i < V.length; i++) {
+    if (sthl.seen[V[i].id]) continue;
+    sthl.seen[V[i].id] = 1;
+    if (prime || (V[i].at && now - V[i].at > 30 * 60000)) continue;       // what was already up when the game came on / old: no
+    if (!newest || (V[i].at || 0) > (newest.at || 0)) newest = V[i];
+  }
+  sthl.primed = pg.game.id;
+  if (!newest) return;
+  var old = $('sthl'); if (old) old.parentNode.removeChild(old);
+  var el = document.createElement('div');
+  el.id = 'sthl';
+  el.innerHTML = '<div class="sthp"><img src="' + esc(newest.thumb) + '" alt="" onerror="var b=document.getElementById(\'sthl\');if(b)b.parentNode.removeChild(b)"><i></i></div><div class="stht"><em>NEW HIGHLIGHT</em><b>' + esc(newest.title) + '</b></div>';
+  document.body.appendChild(el);
+  setTimeout(function () { el.className = 'out'; setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 800); }, 20000);
 }
 
 /* ---- numbers ---- */
@@ -6066,12 +6145,21 @@ function statsPanelHTML(kind, pg, s) {
     };
     return '<div class="stk">BOX SCORE · TOP PERFORMERS</div><div class="sttwo">' + bx('away') + bx('home') + '</div>';
   }
+  if (kind === 'pics') {
+    var PX = stPics(s);
+    if (!PX.length) return '<div class="stempty">No photos from this game yet</div>';
+    var px = Math.floor(new Date().getTime() / 7500) % PX.length, P = PX[px], dots = '';
+    for (i = 0; i < PX.length; i++) dots += '<i' + (i === px ? ' class="on"' : '') + '></i>';
+    return '<div class="stpics"><div class="stk">IN PICTURES<span class="stpn">' + (px + 1) + ' OF ' + PX.length + ' ' + dots + '</span></div>' +
+      '<div class="stpic"><img src="' + esc(P.src) + '" alt="" onerror="this.parentNode.className=\'stpic none\'"><b class="stpb"></b>' + (P.clip ? '<span class="stplay"></span>' : '') + '</div>' +
+      '<div class="stpc">' + esc(P.cap || '') + '<small>' + (P.clip ? 'HIGHLIGHT \u00b7 ' : '') + 'ESPN</small></div></div>';
+  }
   if (kind === 'scoring') {
     var sp2 = statsSport(lg), left = '';
     if (s.scoring.length && sp2 !== 'hoop') {
-      var SC = s.scoring.slice(-8);
+      var SC = s.scoring.slice(-8), SP = CONFIG.statsPics ? stScoringPics(s).slice(-8) : [];
       left = '<div class="stpanel stscr"><div class="stk stk0">' + (sp2 === 'hockey' ? 'GOALS' : 'SCORING SUMMARY') + (s.scoring.length > 8 ? ' · LAST 8' : '') + '</div>';
-      for (i = 0; i < SC.length; i++) left += '<div class="stsr"><span class="stq">' + (SC[i].per > (sp2 === 'hockey' ? 3 : 4) ? 'OT' : SC[i].per + (sp2 === 'hockey' ? 'P' : 'Q')) + '</span><span class="stab" style="color:' + stTxt(SC[i].ab === A.ab ? ca : ch) + '">' + esc(SC[i].ab) + '</span><span class="sttx">' + esc(SC[i].text) + '</span><span class="sts">' + esc(String(SC[i].a) + '–' + String(SC[i].h)) + '</span></div>';
+      for (i = 0; i < SC.length; i++) left += '<div class="stsr' + (SP.length ? ' pic' : '') + '">' + (SP.length ? (SP[i] ? '<span class="stsp' + (SP[i].clip ? ' clip' : ' head') + '"><img src="' + esc(SP[i].src) + '" alt="" onerror="this.style.display=\'none\'"></span>' : '<span class="stsp none"></span>') : '') + '<span class="stq">' + (SC[i].per > (sp2 === 'hockey' ? 3 : 4) ? 'OT' : SC[i].per + (sp2 === 'hockey' ? 'P' : 'Q')) + '</span><span class="stab" style="color:' + stTxt(SC[i].ab === A.ab ? ca : ch) + '">' + esc(SC[i].ab) + '</span><span class="sttx">' + esc(SC[i].text) + '</span><span class="sts">' + esc(String(SC[i].a) + '–' + String(SC[i].h)) + '</span></div>';
       left += '</div>';
     }
     var ls = '<div class="stpanel stls"><div class="stk stk0">BY ' + (sp2 === 'hockey' ? 'PERIOD' : (lg === 'ncaab' ? 'HALF' : 'QUARTER')) + '</div><table><tr><td></td>';
@@ -6160,22 +6248,23 @@ function statsRender() {
   if (!el) { el = document.createElement('div'); el.id = 'statsv'; document.body.appendChild(el); }
   var pg = statsCur();
   if (!pg) { el.innerHTML = '<div class="stnone"><b>MATCHUP STATS</b><span>No game on the matchup screen right now</span></div>'; stv.key = 'none'; return; }
-  var g = pg.game, ph = statsPhase(g), s = stv.gid === g.id ? stv.sum : null, list = ST_PANELS[ph === 'pre' ? 'pre' : 'live'];
+  var g = pg.game, ph = statsPhase(g), s = stv.gid === g.id ? stv.sum : null, list = stPanels(ph, s);
   var pi = statsPi(list), segs = '';
   for (var i = 0; i < list.length; i++) segs += i === pi ? '<b>' + list[i][1] + '</b>' : '<span>' + list[i][1] + '</span>';
   var body = '';
   if (!s) body = '<div class="stempty">' + (stv.busy || stv.gid !== g.id ? 'Loading the matchup…' : 'No detailed stats for this game') + '</div>';
   else { try { body = statsPanelHTML(list[pi][0], pg, s); } catch (e) { body = '<div class="stempty">Stats are on their way…</div>'; } }
-  el.innerHTML = statsHead(pg, s, ph) + '<div class="stbar"><span class="stpill">MATCHUP STATS</span><span class="stsegs">' + segs + '</span><span class="stfol">&#9679; FOLLOWING MATCHUP</span></div>' + statsProg(list) + '<div class="stmain">' + (/^<div class="stempty"/.test(body) ? body : '<div class="stfit">' + body + '</div>') + '</div>';
+  el.innerHTML = statsHead(pg, s, ph) + '<div class="stbar"><span class="stpill">MATCHUP STATS</span><span class="stsegs">' + segs + '</span><span class="stfol">&#9679; FOLLOWING MATCHUP</span></div>' + statsProg(list) + '<div class="stmain">' + (/^<div class="st(empty|pics)"/.test(body) ? body : '<div class="stfit">' + body + '</div>') + '</div>';
   statsFit();
 }
 function statsTick() {
   if (!CONFIG.statsView) return;
   var pg = statsCur();
   if (pg) statsLoad(pg.game, pg.lg);
-  var g = pg && pg.game, ph = g ? statsPhase(g) : '', list = ST_PANELS[ph === 'pre' ? 'pre' : 'live'];
+  var g = pg && pg.game, ph = g ? statsPhase(g) : '', s0 = g && stv.gid === g.id ? stv.sum : null, list = stPanels(ph, s0);
   var pi = statsPi(list);
-  var key = g ? [g.id, pi, stv.ver, ph, g.detail, g.scores && g.scores.total ? g.scores.total.away + '-' + g.scores.total.home : ''].join('|') : 'none';
+  if (s0) { try { stHighlight(pg, s0); } catch (e) {} }
+  var key = g ? [g.id, pi, stv.ver, ph, list[pi] && list[pi][0] === 'pics' ? Math.floor(new Date().getTime() / 7500) : '', g.detail, g.scores && g.scores.total ? g.scores.total.away + '-' + g.scores.total.home : ''].join('|') : 'none';
   if (key !== stv.key) { stv.key = key; try { statsRender(); } catch (e) {} }
 }
 /* ---- the lights: when the FanCave lights put on a show for a game, the screens put that game up ----
