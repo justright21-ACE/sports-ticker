@@ -129,7 +129,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-06a';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-06b';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -162,16 +162,21 @@ function send(msg, label) {
 function listen() {
   if (es) try { es.close(); } catch (e) {}
   screens = {}; drawScreens();
-  es = new EventSource(NTFY + topic + '/sse');
-  es.onopen = function () { $('conn').innerHTML = '<i class="dot on"></i>connected'; ping(); };
+  es = new EventSource(NTFY + topic + '/sse'); listen.heard = Date.now(); listen.ka = 0;
+  es.onopen = function () { listen.heard = Date.now(); $('conn').innerHTML = '<i class="dot on"></i>connected'; ping(); };
   es.onerror = function () {                        // the browser retries a dropped line itself; one it closed for good (the tablet restarting): open it again
     $('conn').innerHTML = '<i class="dot"></i>reconnecting';
     if (es && es.readyState === 2) { clearTimeout(listen.t); listen.t = setTimeout(listen, 3000); }
   };
   es.onmessage = function (e) {
-    try { var d = JSON.parse(e.data), m = JSON.parse(d.message); if (m.cmd !== 'here') return; m.at = Date.now(); screens[skey(m)] = m; drawScreens(); } catch (x) {}
+    listen.heard = Date.now();
+    try { var d = JSON.parse(e.data); if (d.event === 'keepalive') { listen.ka = 1; return; } var m = JSON.parse(d.message); if (m.cmd !== 'here') return; m.at = Date.now(); screens[skey(m)] = m; drawScreens(); } catch (x) {}
   };
 }
+setInterval(function () {                          // a line that quietly died (nothing heard, not even the keepalive): open it again
+  if (!es || !listen.ka || document.hidden) return;
+  if (Date.now() - (listen.heard || 0) > (NTFY.indexOf('/hub/') > 0 ? 70000 : 150000)) listen();
+}, 15000);
 var pinged = 0, pingErr = 0;
 function skey(m) { return (m.screen || '') + '|' + (m.name || ''); }
 /* through the tablet: every screen's last check-in (each checks in every 5 minutes), so one that's gone quiet shows up in red */

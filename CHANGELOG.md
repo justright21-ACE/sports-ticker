@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: screens notice a dead line to the tablet and reconnect
+- Sunday night the remote reached the tablet (the lights took the Blackhawks pick) but none of the TVs: their lines to the tablet looked open but had quietly died (a Wi-Fi blip can do that), and nothing noticed until each page was reloaded. The tablet now sends a keepalive every 25 seconds that the pages can see (like ntfy.sh's). A TV that hears nothing, not even that, for 70 seconds (ntfy.sh: 150) opens its line again and asks for what it missed in between (`?since=`, the last 2 minutes at most), so a remote tap during the gap still lands. The remote does the same for its screen list. Needs the tablet update; until then the pages behave as before.
+
 ## Dec 6 2026: football first for the game glow
 - While football is on (one of your teams, or a premier game like Sunday Night Football), the glow stays on it: your other sports (the Blackhawks, the Bulls, the Spurs...) no longer take the lights over. A game you pick with the remote still wins, whatever the sport. With no football on, your other teams' games glow as before. (Sunday night the Blackhawks' red took the string lights instead of the Texans–Steelers tie.)
 

@@ -6193,7 +6193,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-function lightsListen() {                         // one line to ntfy.sh for both the lights' channel and your private remote channel
+function lightsListen(since) {                    // one line to ntfy.sh for both the lights' channel and your private remote channel
   var tops = [];
   if (CONFIG.lightsFollow) {                         // with a remote code: the lights' private channel (its name is never in the repo); without one, the old public one
     var lc = rm.topic ? rm.topic.replace(/^fancave-remote-/, 'fancave-lights-') : CONFIG.lightsChannel;
@@ -6202,10 +6202,13 @@ function lightsListen() {                         // one line to ntfy.sh for bot
   if (rm.topic) tops.push(rm.topic);
   if (!tops.length || OUTER || DEMO || !window.EventSource) return;
   try {
-    lights.es = new EventSource(NTFY + tops.join(',') + '/sse');
+    lights.es = new EventSource(NTFY + tops.join(',') + '/sse' + (since ? '?since=' + since : ''));
+    lights.heard = new Date().getTime();
     lights.es.onmessage = function (e) {
+      lights.heard = new Date().getTime();
       try {
         var d = JSON.parse(e.data);
+        if (d && d.event === 'keepalive') lights.ka = 1;               // the line says it's alive every ~25 s (the tablet) / 45 s (ntfy.sh)
         if (!d || d.event !== 'message' || lights.seen[d.id]) return;
         lights.seen[d.id] = 1;
         if (d.time && d.time < (lights.maxT || 0) - 300) return;     // an old note replayed after a reconnect (by ntfy's clock, so a TV's own clock doesn't matter)
@@ -6215,7 +6218,7 @@ function lightsListen() {                         // one line to ntfy.sh for bot
       } catch (x) {}
     };
     lights.es.onopen = function () {                 // tell the remote this screen is here (through the tablet: again after every reconnect)
-      lights.retry = 0;
+      lights.retry = 0; lights.heard = new Date().getTime();
       if (rm.topic && (!rm.said || NTFY.indexOf('/hub/') > 0)) { rm.said = 1; rmSay(); }
     };
     lights.es.onerror = function () {                // the browser retries a dropped line by itself; one it gave up on (refused, or the service is busy):
@@ -6259,6 +6262,18 @@ function rmShowing() {
   if (pg.rq) return 'Recruiting';
   return (LEAGUE_NAMES[pg.lg] || String(pg.lg || '').toUpperCase()) + ' scores';
 }
+/* a line that looks open but has quietly died (a Wi-Fi blip can leave it that way): nothing heard, not even the keepalive
+   the line sends every 25 s (ntfy.sh: 45 s), for 70 s (ntfy.sh: 150 s): open it again, asking for what was missed meanwhile.
+   (Dec 6: the remote reached the tablet and the lights, but no TV, until each page was reloaded.) */
+setInterval(function () {
+  if (!lights.es || !lights.ka || OUTER || DEMO) return;
+  var hub = NTFY.indexOf('/hub/') > 0, quiet = new Date().getTime() - (lights.heard || 0);
+  if (quiet < (hub ? 70000 : 150000) || (lights.es.readyState === 0 && quiet < 120000)) return;
+  var since = Math.floor(((lights.heard || new Date().getTime()) - 10000) / 1000);
+  try { lights.es.close(); } catch (e) {}
+  lights.es = null; lights.ka = 0; lights.retry = 0;
+  lightsListen(since);
+}, 15000);
 setInterval(function () {                         // through the tablet: check in every 5 minutes (the remote shows who's gone quiet),
   if (!rm.topic || NTFY.indexOf('/hub/') < 0) return;
   if (!lights.es || lights.es.readyState === 2) { lights.retry = 0; lightsListen(); }   // and a line that's down (the tablet restarted): open it again now

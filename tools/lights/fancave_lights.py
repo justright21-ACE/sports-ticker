@@ -51,7 +51,7 @@ import os
 import sys
 import threading
 import time
-import urllib.request
+import urllib.request, urllib.parse
 
 HOME = os.path.expanduser('~/fancave-lights')
 CFG = os.path.join(HOME, 'lights.json')
@@ -568,7 +568,12 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith('/hub/'):
             parts = path[5:].strip('/').split('/')
             if len(parts) == 2 and parts[1] in ('sse', 'json'):
-                return self._stream(parts[0].split(','), parts[1])
+                q = urllib.parse.parse_qs(self.path.split('?', 1)[1]) if '?' in self.path else {}
+                try:
+                    since = int((q.get('since') or ['0'])[0])
+                except ValueError:
+                    since = 0
+                return self._stream(parts[0].split(','), parts[1], since)
             if parts == ['health']:
                 return self._send(200, b'ok', 'text/plain')
             if len(parts) == 2 and parts[0] == 'status':                # every screen's last check-in on a channel
@@ -582,7 +587,7 @@ class Handler(BaseHTTPRequestHandler):
         body, ct, _, code = SITE_COPY.get(rel)
         self._send(code, body, ct)
 
-    def _stream(self, topics, kind):
+    def _stream(self, topics, kind, since=0):
         self.send_response(200)
         self.send_header('Content-Type', 'text/event-stream' if kind == 'sse' else 'application/x-ndjson')
         self.send_header('Cache-Control', 'no-cache')
@@ -603,16 +608,18 @@ class Handler(BaseHTTPRequestHandler):
                 self.wfile.flush()
             else:
                 out({'event': 'open', 'time': int(time.time())})
+            if since:                       # a screen coming back after its line stalled: what it missed (2 minutes at most)
+                since = max(since, int(time.time()) - 120)
+                with LINE.cond:
+                    missed = [m for _, m in LINE.msgs if m['topic'] in topics and m['time'] >= since]
+                for m in missed:
+                    out(m)
             while True:
                 after, got = LINE.wait(after, topics, 25)
                 for m in got:
                     out(m)
-                if not got:                 # nothing for a while: a keepalive, so nothing in between thinks the line is dead
-                    if kind == 'sse':
-                        self.wfile.write(b': keepalive\n\n')
-                        self.wfile.flush()
-                    else:
-                        out({'event': 'keepalive', 'time': int(time.time())})
+                if not got:                 # nothing for a while: a keepalive the page can see (like ntfy.sh's), so a screen whose
+                    out({'event': 'keepalive', 'time': int(time.time())})   # line has quietly died (Wi-Fi blip) notices and reconnects
         except Exception:
             return
 
