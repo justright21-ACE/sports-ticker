@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: the Nightcap on all three TVs
+- When the Wire Wrap comes on at the end of the night, the side screens join it instead of lingering on a finished game. The matchup screen (corner monitor) shows TONIGHT'S FINALS: one final at a time, your teams first and then the biggest games, with both helmets facing each other, the score, a line on how it was won, the player of the game and what's next. Matchup Stats (right TV) shows THE NIGHT IN NUMBERS: top performers, your teams' results, tomorrow's games and around the leagues (a panel you've pinned still sticks).
+- The remote's WIRE WRAP button now reaches all three TVs (it was the main TV only). A side screen goes back to its games when the Wrap ends. `?wrapsides=0` keeps a side screen out of it.
+
 ## Dec 6 2026: Steelers and Raiders left-facing helmets redone
 - The left-facing Steelers helmet's logo was turned the wrong way (its oval leaned toward the back, crowding the shell's edge and losing part of its gray ring), and the Raiders' shield the same. The Steelers now keep the mirrored oval with its full ring, with the logo inside put back the right way round (Steelers reading right); the Raiders shield is turned back as drawn. Pictures are `?v=3`.
 

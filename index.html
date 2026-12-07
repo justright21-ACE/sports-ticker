@@ -2438,6 +2438,36 @@
 
   /* =========== THE HALFTIME SHOW (matchup screen) =========== */
   #htv * { -webkit-box-sizing: border-box; box-sizing: border-box; }
+  /* ---- the Wrap on the side screens ---- */
+  #wrapmu { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 40; background: radial-gradient(ellipse at 50% 40%, #121a30, #05070d 75%); color: #fff; overflow: hidden; }
+  #wrapmu .xwmtop { position: absolute; top: 3vh; left: 3vw; right: 3vw; display: flex; align-items: center; justify-content: space-between; }
+  #wrapmu .xwmtag { font-size: 2.8vh; font-weight: 900; letter-spacing: .4vw; color: #f5b800; } #wrapmu .xwmtag small { margin-left: 1vw; font-size: 2vh; letter-spacing: .15vw; color: #8a94b0; }
+  #wrapmu .xwmdots { font-size: 2vh; font-weight: 800; letter-spacing: .1vw; color: #8a94b0; display: flex; align-items: center; } #wrapmu .xwmdots i { width: 1.3vh; height: 1.3vh; border-radius: 50%; background: #2f3a5e; margin-left: .5vw; } #wrapmu .xwmdots i.on { background: #f5b800; }
+  #wrapmu .xwmlg { position: absolute; top: 8vh; left: 0; right: 0; text-align: center; font-size: 2.2vh; font-weight: 800; letter-spacing: .3vw; color: #9aa6c4; }
+  #wrapmu .xwms { position: absolute; top: 13vh; width: 30vw; text-align: center; } #wrapmu .xwms.away { left: 2vw; } #wrapmu .xwms.home { right: 2vw; }
+  #wrapmu .xwmh { height: 27vh; max-width: 28vw; object-fit: contain; } #wrapmu .xwmh.fl { -webkit-transform: scaleX(-1); transform: scaleX(-1); } #wrapmu .xwmh.lg { height: 22vh; margin: 2.5vh 0; }
+  #wrapmu .xwms.lose .xwmh { opacity: .45; -webkit-filter: grayscale(.6); filter: grayscale(.6); } #wrapmu .xwms.lose .xwmn { color: #7c86a3; }
+  #wrapmu .xwmn { font-size: 5.6vh; font-weight: 900; letter-spacing: .3vw; margin-top: 1vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #wrapmu .xwmn small { display: block; font-size: 2.4vh; letter-spacing: .2vw; color: #8a94b0; margin-top: .4vh; } #wrapmu .xwmn small.me { color: #f5b800; }
+  #wrapmu .xwms.lose .xwmn small { color: #8a94b0; }
+  #wrapmu .xwmsc { position: absolute; top: 15vh; left: 30vw; right: 30vw; text-align: center; font-size: 19vh; font-weight: 900; line-height: 1; white-space: nowrap; } #wrapmu .xwmsc span { color: #5d6888; margin: 0 1vw; } #wrapmu .xwmsc b.lo { color: #7c86a3; }
+  #wrapmu .xwmst { position: absolute; top: 37vh; left: 50%; width: 30vh; margin-left: -15vh; height: 7vh; line-height: 6.3vh; text-align: center; font-size: 4.8vh; font-weight: 900; letter-spacing: .6vw; border: .45vh solid #fff; border-radius: 1vh; background: rgba(226,61,61,.92); -webkit-transform: rotate(-6deg); transform: rotate(-6deg); }
+  #wrapmu .xwmhl { position: absolute; top: 58vh; left: 10vw; right: 10vw; text-align: center; font-size: 4vh; font-weight: 800; line-height: 1.25; max-height: 10.5vh; overflow: hidden; }
+  #wrapmu .xwmpog { position: absolute; bottom: 6vh; left: 50%; -webkit-transform: translateX(-50%); transform: translateX(-50%); display: flex; align-items: center; background: #121a33; border: .3vh solid #26304f; border-radius: 2vh; padding: 2vh 2.4vw; white-space: nowrap; }
+  #wrapmu .xwmph { width: 12vh; height: 12vh; border-radius: 50%; background: #2a3350; overflow: hidden; margin-right: 1.6vw; flex: none; } #wrapmu .xwmph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+  #wrapmu .xwmpog em { display: block; font-style: normal; font-size: 2vh; font-weight: 900; letter-spacing: .25vw; color: #f5b800; } #wrapmu .xwmpog b { display: block; font-size: 4.2vh; margin: .3vh 0; } #wrapmu .xwmpog span { font-size: 2.8vh; color: #c9d0e0; font-weight: 700; }
+  #wrapmu .xwmnx { position: absolute; right: 3vw; bottom: 8vh; text-align: right; font-size: 2vh; font-weight: 800; letter-spacing: .15vw; color: #8a94b0; } #wrapmu .xwmnx b { display: block; font-size: 2.6vh; color: #fff; letter-spacing: 0; margin-top: .5vh; }
+  @media (max-aspect-ratio: 3/2) { #wrapmu .xwmsc { font-size: 13vh; top: 17vh; } #wrapmu .xwmh { height: 20vh; } #wrapmu .xwmn { font-size: 4vh; } #wrapmu .xwmst { top: 33vh; } #wrapmu .xwmnx { display: none; } #wrapmu .xwmhl { top: 52vh; font-size: 3.4vh; } }
+  #statsv .wsh { height: 14vh; background: linear-gradient(90deg, #141b33, #1d2547); display: flex; align-items: center; padding: 0 2.6vw; border-bottom: .45vh solid #f5b800; }
+  #statsv .wsh b { font-size: 6vh; font-weight: 900; letter-spacing: .3vw; } #statsv .wsh b span { color: #f5b800; } #statsv .wsh small { margin-left: 1.6vw; font-size: 2.8vh; color: #9aa6c4; font-weight: 700; }
+  #statsv .wsm { top: 24vh; } #statsv .wsp { position: absolute; left: 0; right: 0; top: 0; bottom: 0; box-sizing: border-box; padding: 2.4vh 2.4vw; }
+  #statsv .wsp .stk { font-size: 3.2vh; margin-bottom: 1.6vh; }
+  #statsv .wsr { display: flex; align-items: center; border-top: .2vh solid #26304f; padding: 1vh 0; } #statsv .wsph { width: 8vh; height: 8vh; border-radius: 50%; background: #2a3350; overflow: hidden; flex: none; margin-right: 1.4vw; } #statsv .wsph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+  #statsv .wslg { width: 5vw; flex: none; font-size: 1.9vh; font-weight: 900; color: #8a94b0; letter-spacing: .1vw; } #statsv .wsn { flex: 1; min-width: 0; } #statsv .wsn b { display: block; font-size: 3.4vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #statsv .wsn small { font-size: 2.2vh; color: #9aa6c4; font-weight: 700; }
+  #statsv .wsv { font-size: 3vh; font-weight: 900; text-align: right; white-space: nowrap; margin-left: 1vw; }
+  #statsv .wst { display: flex; align-items: center; border-top: .2vh solid #26304f; padding: 2vh 0; } #statsv .wstn { width: 26%; font-size: 4.4vh; font-weight: 900; } #statsv .wstr { width: 20%; font-size: 4.4vh; font-weight: 900; } #statsv .wstr.w { color: #3ddc84; } #statsv .wstr.l { color: #ff6a5a; }
+  #statsv .wstp { flex: 1; font-size: 2.8vh; font-weight: 700; color: #c9d0e0; } #statsv .wstp small { display: block; font-size: 2.3vh; color: #f5b800; margin-top: .4vh; }
+  #statsv .wsg { display: flex; align-items: center; border-top: .2vh solid #26304f; padding: 2vh 0; font-size: 3.6vh; font-weight: 800; } #statsv .wsg.mine { color: #ffd76a; } #statsv .wsgl { width: 7vw; font-size: 2vh; color: #8a94b0; font-weight: 900; } #statsv .wsgm { flex: 1; } #statsv .wsgt { color: #f5b800; font-size: 3vh; }
+  #statsv .wsnw { border-top: .2vh solid #26304f; padding: 1.8vh 0; } #statsv .wsnw .wslg { display: block; width: auto; margin-bottom: .4vh; } #statsv .wsnw b { display: block; font-size: 3.4vh; line-height: 1.2; } #statsv .wsnw small { display: block; font-size: 2.3vh; color: #9aa6c4; margin-top: .6vh; line-height: 1.3; max-height: 6vh; overflow: hidden; }
   /* ---- bowl schedule ---- */
   .bsl { padding-top: 0.6vh; }
   .bsg { position: relative; display: -webkit-box; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; height: 7.4vh; margin-bottom: 0.9vh; background: #121a30; border: 0.25vh solid #232d4b; border-radius: 1vh; padding: 0 1.2vw; -webkit-box-sizing: border-box; box-sizing: border-box; }
@@ -3142,6 +3172,7 @@ var CONFIG = {
   windowHours: 24,       // screens show live games and games starting within this many hours...
   resultsHours: 12,      // ...plus results of games that ended within this many hours
   wrapPreview: '',       // THE WIRE WRAP preview: ?wrap=1 (morning or night by the time of day), ?wrap=morning, ?wrap=night
+  wrapSides: true,       // the Wrap on the side screens too: the matchup screen shows TONIGHT'S FINALS, Matchup Stats THE NIGHT IN NUMBERS (?wrapsides=0 off)
   wrapLive: true,        // ...on the schedule: Morning Wrap 6-10 AM, Nightcap after the night's last game till 2 AM (on since Nov 29; ?wrap=0 turns it off on one TV)
   idleHideHours: 72,     // a sport with nothing live, nothing starting within this many hours and no result in the last resultsHours: no tab at all (no standings / rankings screens either) (?idlehide=0 off)
   cardsPerPage: 6,       // 2 rows of 3 (bigger cards, easier to read from across the room)
@@ -3307,6 +3338,7 @@ function readParams() {
     if (k === 'hs') CONFIG.hs = v !== '0';
     if (k === 'recruit') CONFIG.recruiting = v === '0' ? false : 'force';
     if (k === 'idlehide') CONFIG.idleHideHours = +v || 0;
+    if (k === 'wrapsides') CONFIG.wrapSides = v !== '0';
     if (k === 'wrap') { CONFIG.wrapPreview = v === '0' ? '' : (v || '1'); if (v === '0') CONFIG.wrapLive = false; }
     if (k === 'hsfb') CONFIG.hsFootball = v === '1';
     if (k === 'hockeylast') CONFIG.hockeyLast = v !== '0';
@@ -5354,7 +5386,7 @@ function buildPages() {
     pages = mixed;
   }
   var curKey = state.pages[state.pageIndex] && state.pages[state.pageIndex].key;
-  if (CONFIG.view === 'matchup') pages = muPages();
+  if (CONFIG.view === 'matchup') { var swp = []; try { swp = wrapSideOn() ? wrapMuPages() : []; } catch (e) { swp = []; } pages = swp.length ? swp : muPages(); }
   state.pages = pages;
   state.pageIndex = 0;
   for (var y = 0; y < pages.length; y++) if (pages[y].key === curKey) { state.pageIndex = y; break; }
@@ -6270,6 +6302,7 @@ function statsProg(list) {                           // a bar under the panel na
 function statsRender() {
   var el = $('statsv');
   if (!el) { el = document.createElement('div'); el.id = 'statsv'; document.body.appendChild(el); }
+  if (wrapSideOn()) { try { el.innerHTML = wrapStatsHTML(); } catch (e) { el.innerHTML = '<div class="stempty">The night\u2019s numbers are on their way\u2026</div>'; } return; }
   var pg = statsCur();
   if (!pg) { el.innerHTML = '<div class="stnone"><b>MATCHUP STATS</b><span>No game on the matchup screen right now</span></div>'; stv.key = 'none'; return; }
   var g = pg.game, ph = statsPhase(g), s = stv.gid === g.id ? stv.sum : null, list = stPanels(ph, s);
@@ -6283,6 +6316,11 @@ function statsRender() {
 }
 function statsTick() {
   if (!CONFIG.statsView) return;
+  if (wrapSideOn()) {
+    var wk = 'wrap|' + wrap.built + '|' + wrap.at + '|' + Math.floor(new Date().getTime() / (CONFIG.statsPanelSec * 1000));
+    if (wk !== stv.key) { stv.key = wk; try { statsRender(); } catch (e) {} }
+    return;
+  }
   var pg = statsCur();
   if (pg) statsLoad(pg.game, pg.lg);
   var g = pg && pg.game, ph = g ? statsPhase(g) : '', s0 = g && stv.gid === g.id ? stv.sum : null, list = stPanels(ph, s0);
@@ -6468,6 +6506,10 @@ function rmMsg(m) {
     muHz = {};
     try { if (rm.rz === null) window.localStorage.removeItem('fcw_rmrz'); else window.localStorage.setItem('fcw_rmrz', rm.rzs || (rm.rz ? '1' : '0')); } catch (e) {}
     if (rm.rz !== null) rm.pin = null;
+  } else if (m.cmd === 'page' && CONFIG.view === 'matchup' && m.page === 'wrap' && CONFIG.wrapSides) {   // the side screens join the Wrap
+    rmEndPage(); rm.pin = null;
+    rm.saveWrap = CONFIG.wrapPreview; CONFIG.wrapPreview = new Date().getHours() < 15 ? 'morning' : 'night';
+    rm.page = { kind: 'wrap', until: rmNow() + hold };
   } else if (m.cmd === 'page' && CONFIG.view !== 'matchup') {
     rmEndPage(); rm.pin = null;
     if (m.page === 'wrap') { rm.saveWrap = CONFIG.wrapPreview; CONFIG.wrapPreview = new Date().getHours() < 15 ? 'morning' : 'night'; }
@@ -11755,7 +11797,7 @@ var wrap = { at: 0, mode: '', games: {}, news: [], newsAt: 0, newsMode: '', page
 function wrapMode() {
   var q = CONFIG.wrapPreview, h = new Date().getHours();
   if (q) return q === 'night' ? 'night' : (q === 'morning' ? 'morning' : (h >= 3 && h < 15 ? 'morning' : 'night'));
-  if (!CONFIG.wrapLive || CONFIG.view === 'matchup') return '';
+  if (!CONFIG.wrapLive || (CONFIG.view === 'matchup' && !CONFIG.wrapSides)) return '';
   if (h >= 6 && h < 10) return wrapInterrupt() ? '' : 'morning';
   if ((h >= 21 || h < 2) && wrapNightReady()) return 'night';
   return '';
@@ -12269,6 +12311,122 @@ function wrapToday(mode) {
 }
 
 /* ---- the screens ---- */
+/* ---- the Wrap on the side screens ----
+   Matchup screen: TONIGHT'S FINALS (morning: LAST NIGHT'S FINALS), one finished game at a time, ~12 s each: your teams
+   first, then the biggest games (upsets, overtime, close, prime time / ranked / playoffs), 12 at most. Matchup Stats:
+   THE NIGHT IN NUMBERS, panels in turn: top performers, your teams (result, where they stand, what's next), tomorrow
+   (today, in the morning), around the leagues (the night's news). Same schedule and data as the main TV's Wrap. */
+function wrapSideOn() { return CONFIG.view === 'matchup' && CONFIG.wrapSides && !!wrap.built && wrap.built === wrapMode(); }
+function wrapMuList() {
+  var all = wrapFinals(wrap.built), mine = wrapMine(all), out = [], seen = {}, i;
+  for (i = 0; i < mine.length; i++) { out.push({ g: mine[i].g, f: mine[i].f, mine: mine[i] }); seen[mine[i].g.id] = 1; }
+  var rest = [];
+  for (i = 0; i < all.length; i++) if (!seen[all[i].id]) { var f = wrapFacts(all[i]); rest.push({ g: all[i], f: f, s: wrapImpact(all[i], f) }); }
+  rest.sort(function (p, q) { return q.s - p.s; });
+  for (i = 0; i < rest.length && out.length < 12; i++) out.push(rest[i]);
+  return out;
+}
+function wrapMuPages() {
+  var L = wrapMuList(), P = [];
+  for (var i = 0; i < L.length; i++) P.push({ wrapmu: true, x: L[i], n: i + 1, of: L.length, next: L[i + 1] || null, lg: L[i].g.lg, hold: 12, games: [], num: 'wm' + i, key: 'wrapmu:' + L[i].g.id });
+  return P;
+}
+function wrapHelmet(t, lg, left) {               // the team's helmet (football), else its logo
+  var hh = tdHelmetURL({ abbreviation: t.ab, name: t.name }, lg), hl = left && hh ? helmetFaceLeft(hh) : '';
+  if (hh) return '<img class="xwmh' + (left && !hl ? ' fl' : '') + '" src="' + esc(hl || hh) + '" alt="">';
+  return t.logo ? '<img class="xwmh lg" src="' + esc(t.logo) + '" alt="">' : '';
+}
+function wrapMuHTML(pg) {
+  var x = pg.x, g = x.g, f = x.f, lg = g.lg, A = g.a, H = g.h, wa = f.win === 'away', wh = f.win === 'home', i;
+  var me = x.mine ? x.mine.sd : '', pog = null, ps = 0;
+  for (i = 0; i < g.ldr.length; i++) { var sc = wrapPerfScore(g.ldr[i], lg) + (f.win && g.ldr[i].tid === g[f.win].tid ? 0.4 : 0); if (sc > ps) { ps = sc; pog = g.ldr[i]; } }
+  var tm = pog ? (pog.tid === A.tid ? A : (pog.tid === H.tid ? H : null)) : null;
+  var dots = ''; for (i = 0; i < pg.of; i++) dots += '<i' + (i === pg.n - 1 ? ' class="on"' : '') + '></i>';
+  var side = function (t, sd, won, lost) {
+    return '<div class="xwms ' + sd + (lost ? ' lose' : '') + '">' + wrapHelmet(t, lg, sd === 'home') + '<div class="xwmn">' + esc(String(wrapRk(t, lg)).toUpperCase()) + (me === sd ? '<small class="me">YOUR TEAM</small>' : (t.rec ? '<small>' + esc(t.rec) + '</small>' : '')) + '</div></div>';
+  };
+  var tag = (WRAP_NAME[lg] || lg.toUpperCase()) + (g.note ? ' · ' + esc(String(g.note).toUpperCase()) : '') + (f.up ? ' · UPSET' : '');
+  var hl = g.recap || (x.mine ? x.mine.head : '') || wrapSentence(g, f);
+  var nx = pg.next ? wrapNm(pg.next.g.a, pg.next.g.lg) + ' ' + pg.next.g.a.score + ', ' + wrapNm(pg.next.g.h, pg.next.g.lg) + ' ' + pg.next.g.h.score : '';
+  return '<div class="xwmtop"><div class="xwmtag">' + (wrap.built === 'morning' ? 'MORNING WRAP' : 'NIGHTCAP') + '<small>' + (wrap.built === 'morning' ? 'LAST NIGHT’S FINALS' : 'TONIGHT’S FINALS') + '</small></div>' +
+    '<div class="xwmdots">' + pg.n + ' OF ' + pg.of + ' ' + dots + '</div></div><div class="xwmlg">' + tag + '</div>' +
+    side(A, 'away', wa, wh) + side(H, 'home', wh, wa) +
+    '<div class="xwmsc"><b class="' + (wh ? 'lo' : '') + '">' + A.score + '</b><span>–</span><b class="' + (wa ? 'lo' : '') + '">' + H.score + '</b></div>' +
+    '<div class="xwmst">FINAL' + (f.ot ? (f.so ? ' / SO' : ' / OT') : '') + '</div>' +
+    '<div class="xwmhl">' + esc(hl) + '</div>' +
+    (pog ? '<div class="xwmpog"><div class="xwmph">' + (pog.hs ? '<img src="' + esc(pog.hs) + '" alt="" onerror="this.style.display=\'none\'">' : '') + '</div><div><em>PLAYER OF THE GAME</em><b>' + esc(pog.full || pog.who) + (tm ? ' · ' + esc(tm.ab) : '') + '</b><span>' + esc(wrapStatLine(pog, lg)) + '</span></div></div>' : '') +
+    (nx ? '<div class="xwmnx">UP NEXT<b>' + esc(nx) + '</b></div>' : '');
+}
+function wrapMuRender(pg) {
+  var el = $('wrapmu');
+  if (!pg || !pg.wrapmu) { if (el) el.parentNode.removeChild(el); return false; }
+  if (!el) { el = document.createElement('div'); el.id = 'wrapmu'; document.body.appendChild(el); }
+  try { el.innerHTML = wrapMuHTML(pg); } catch (e) { el.innerHTML = ''; }
+  return true;
+}
+/* Matchup Stats during the Wrap */
+var WRAP_ST = [['perf', 'TOP PERFORMERS'], ['mine', 'YOUR TEAMS'], ['next', 'TOMORROW'], ['news', 'AROUND THE LEAGUES']];
+function wrapStPanels() {
+  var all = wrapFinals(wrap.built), L = [];
+  if (wrapPerfsN(all, 6).length) L.push(WRAP_ST[0]);
+  if (wrapMine(all).length) L.push(WRAP_ST[1]);
+  if (wrapToday(wrap.built).length) L.push(wrap.built === 'morning' ? ['next', 'TODAY'] : WRAP_ST[2]);
+  if (wrap.news.length) L.push(WRAP_ST[3]);
+  return L;
+}
+function wrapPerfsN(all, n) {
+  var out = [], seen = {};
+  for (var i = 0; i < all.length; i++) for (var j = 0; j < all[i].ldr.length; j++) {
+    var g = all[i], L = g.ldr[j], s = wrapPerfScore(L, g.lg);
+    if (s < 0.45 || seen[L.full]) continue;
+    seen[L.full] = 1;
+    var tm = L.tid === g.a.tid ? g.a : (L.tid === g.h.tid ? g.h : null);
+    out.push({ L: L, g: g, tm: tm, s: s + (isFav({ teams: { away: { abbreviation: g.a.ab }, home: { abbreviation: g.h.ab } } }, g.lg) ? 0.3 : 0) });
+  }
+  out.sort(function (p, q) { return q.s - p.s; });
+  return out.slice(0, n);
+}
+function wrapStatsHTML() {
+  var L = wrapStPanels(), all = wrapFinals(wrap.built), i;
+  var night = wrap.built === 'morning' ? 'MORNING WRAP' : 'NIGHTCAP', d = new Date();
+  if (!L.length) return '<div class="sthead wsh"><b>' + night + '</b></div><div class="stempty">The night’s numbers are on their way…</div>';
+  var pi = Math.floor(d.getTime() / (CONFIG.statsPanelSec * 1000)) % L.length, kind, segs = '', body = '';
+  for (i = 0; i < L.length; i++) if (CONFIG.statsPanel && L[i][0] === CONFIG.statsPanel) pi = i;   // ?statpanel=perf pins one
+  kind = L[pi][0];
+  for (i = 0; i < L.length; i++) segs += i === pi ? '<b>' + L[i][1] + '</b>' : '<span>' + L[i][1] + '</span>';
+  if (kind === 'perf') {
+    var P = wrapPerfsN(all, 6);
+    body = '<div class="stpanel wsp"><div class="stk">TOP PERFORMERS · ' + (wrap.built === 'morning' ? 'LAST NIGHT' : 'TONIGHT') + '</div>';
+    for (i = 0; i < P.length; i++) {
+      var p = P[i], op = p.tm === p.g.a ? p.g.h : p.g.a, won = p.tm && p.tm.score > op.score;
+      body += '<div class="wsr"><span class="wsph">' + (p.L.hs ? '<img src="' + esc(p.L.hs) + '" alt="" onerror="this.style.display=\'none\'">' : '') + '</span><span class="wslg">' + esc(WRAP_NAME[p.g.lg] === 'COLLEGE FOOTBALL' ? 'CFB' : (WRAP_NAME[p.g.lg] === 'COLLEGE BASKETBALL' ? 'CBB' : p.g.lg.toUpperCase())) + '</span>' +
+              '<span class="wsn"><b>' + esc(p.L.full || p.L.who) + '</b><small>' + esc((p.tm ? p.tm.ab + ' · ' + (won ? 'beat ' : 'lost to ') + op.ab + ' ' + p.tm.score + '–' + op.score : '')) + '</small></span><span class="wsv">' + esc(wrapStatLine(p.L, p.g.lg)) + '</span></div>';
+    }
+    body += '</div>';
+  } else if (kind === 'mine') {
+    var M = wrapMine(all);
+    body = '<div class="stpanel wsp"><div class="stk">YOUR TEAMS</div>';
+    for (i = 0; i < M.length && i < 6; i++) {
+      var c = M[i], stn = wrapStand(c.g.lg, c.me.ab);
+      body += '<div class="wst"><span class="wstn">' + esc(wrapNm(c.me, c.g.lg)) + '</span><span class="wstr ' + (c.won ? 'w' : (c.lost ? 'l' : '')) + '">' + (c.won ? 'W ' : (c.lost ? 'L ' : 'T ')) + c.me.score + '–' + c.op.score + '</span>' +
+              '<span class="wstp">' + (stn ? esc(wrapPlace(stn, c.g.lg)) : '') + (c.next ? '<small>Next: ' + c.next + '</small>' : '') + '</span></div>';
+    }
+    body += '</div>';
+  } else if (kind === 'next') {
+    var T = wrapToday(wrap.built);
+    body = '<div class="stpanel wsp"><div class="stk">' + (wrap.built === 'morning' ? 'TODAY' : 'TOMORROW') + '</div>';
+    for (i = 0; i < T.length; i++) { var g = T[i].g, t = T[i].t;
+      body += '<div class="wsg' + (T[i].mine ? ' mine' : '') + '"><span class="wsgl">' + esc(T[i].lg.toUpperCase()) + '</span><span class="wsgm">' + esc(wrapCollege(T[i].lg) ? (g.teams.away.short || g.teams.away.name) : nickname(g.teams.away.name)) + ' at ' + esc(wrapCollege(T[i].lg) ? (g.teams.home.short || g.teams.home.name) : nickname(g.teams.home.name)) + '</span><span class="wsgt">' + esc(timeStr(t)) + (g.tv ? ' · ' + esc(g.tv) : '') + '</span></div>'; }
+    body += '</div>';
+  } else {
+    body = '<div class="stpanel wsp"><div class="stk">AROUND THE LEAGUES</div>';
+    for (i = 0; i < wrap.news.length; i++) body += '<div class="wsnw"><span class="wslg">' + esc(String(WRAP_NAME[wrap.news[i].lg] || '').replace('COLLEGE FOOTBALL', 'CFB')) + '</span><b>' + esc(wrap.news[i].h) + '</b>' + (wrap.news[i].d ? '<small>' + esc(wrap.news[i].d) + '</small>' : '') + '</div>';
+    body += '</div>';
+  }
+  var dl = DAYS[d.getDay()].charAt(0) + DAYS[d.getDay()].substr(1).toLowerCase() + ' ' + MONTHS[d.getMonth()].charAt(0) + MONTHS[d.getMonth()].substr(1).toLowerCase() + ' ' + d.getDate();
+  return '<div class="wsh"><b>' + night.replace('CAP', '<span>CAP</span>').replace(' WRAP', ' <span>WRAP</span>') + '</b><small>The night in numbers · ' + dl + '</small></div>' +
+         '<div class="stbar"><span class="stpill">' + night + '</span><span class="stsegs">' + segs + '</span></div>' + statsProg(L) + '<div class="stmain wsm">' + body + '</div>';
+}
 function wrapBuild(mode) {
   var all = wrapFinals(mode), P = [], i;
   if (!all.length) return P;
@@ -15030,6 +15188,7 @@ function rankHTML(lg, rk) {
 
 function renderPage() {
   var pg = state.pages[state.pageIndex];
+  if (CONFIG.view === 'matchup' && !CONFIG.statsView && wrapMuRender(pg)) return;   // the Wrap: TONIGHT'S FINALS
   if (!pg && CONFIG.view === 'matchup') { $('msg').style.display = 'none'; $('cards').innerHTML = '<div class="mumsg">No game on right now</div>'; return; }
   if (!pg) {
     renderTabs('');
