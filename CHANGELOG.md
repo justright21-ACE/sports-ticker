@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: white only when it's really the team's color
+- A bulb can't show black, gray or silver, so those came out white (Steelers gold and white, Bengals orange and white, Eagles green and white...). Now white is used only when it's really one of the team's colors: ESPN's own white (a red-and-white school), or a team whose silver / gray is a main color (Lions, Raiders, Cowboys, Colts, Jets, Rams, Spurs, White Sox...). Otherwise the team's other real color stands in (Steelers blue, Jaguars gold, Buccaneers orange, Patriots red, Seahawks green, Ravens gold), or the team's one color (Bengals orange, Eagles green, Bulls red, Falcons red...). The touchdown dance's quick white pops are part of the show and stay.
+
 ## Dec 6 2026: Steelers lights: gold and blue
 - The Steelers' colors on the lights were gold and white (their black can't show on a bulb, so it came out white). Now gold and the blue from their logo, in the glow, red zones, shows and fight song.
 

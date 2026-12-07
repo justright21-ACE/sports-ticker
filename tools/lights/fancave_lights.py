@@ -121,8 +121,8 @@ DEFAULTS = {
 }
 # your teams' colors, already bulb-friendly (a bulb can't show navy or black: those become a bright version or white)
 COLORS = {
-    'nfl:CHI': ['ff4a00', '1a3cff'], 'nfl:PHI': ['00c060', 'ffffff'], 'ncaaf:USC': ['ff0018', 'ffb400'],
-    'ncaaf:WIS': ['ff0000', 'ffffff'], 'nba:CHI': ['ff0030', 'ffffff'], 'nba:SA': ['ffffff', 'b0c4d0'],
+    'nfl:CHI': ['ff4a00', '1a3cff'], 'nfl:PHI': ['00c060', '00c060'], 'ncaaf:USC': ['ff0018', 'ffb400'],
+    'ncaaf:WIS': ['ff0000', 'ffffff'], 'nba:CHI': ['ff0030', 'ff0030'], 'nba:SA': ['ffffff', 'b0c4d0'],
     'nba:SAS': ['ffffff', 'b0c4d0'], 'mlb:CHW': ['ffffff', 'b0c4d0'], 'mlb:CWS': ['ffffff', 'b0c4d0'],
     'nfl:PIT': ['ffb000', '1a4dff'],      # Steelers: gold, and the logo's blue (their black can't show on a bulb: it came out white)
     'nhl:CHI': ['ff0020', 'ffc000'], 'ncaab:USC': ['ff0018', 'ffb400'], 'ncaab:WIS': ['ff0000', 'ffffff'],
@@ -207,16 +207,44 @@ def bulb_color(h):
     return ''.join('%02x' % min(255, round(v * k)) for v in c)
 
 
+# white only where it's really the team's color. A bulb can't show black, gray or silver (they come out white), so those are left
+# out and a team's other real color is used instead (THIRD); with none, the one color. Teams whose silver / gray really is
+# a main color (the Lions, Raiders, Cowboys...) keep white for it. ESPN's own white (a red-and-white school) always stays.
+THIRD = {'nfl:PIT': '1a4dff', 'nfl:JAX': 'ffb020', 'nfl:TB': 'ff7a00', 'nfl:NE': 'ff1030', 'nfl:SEA': '7aff20', 'nfl:BAL': 'ffb000'}
+KEEP_SILVER = {'nfl:DET', 'nfl:LV', 'nfl:DAL', 'nfl:IND', 'nfl:NYJ', 'nfl:LA', 'nba:SA', 'nba:SAS', 'nba:BKN', 'mlb:CHW', 'mlb:CWS', 'nhl:VGK', 'nhl:LA'}
+
+
+def color_kind(h):
+    """'color', 'white' (a real white: very light, no tint) or 'dark' (black, gray, silver: not showable on a bulb)."""
+    c = _rgb(h)
+    if not c:
+        return 'dark'
+    mx, mn = max(c), min(c)
+    if mx and (mx - mn) / mx > 0.3:
+        return 'color'
+    return 'white' if mn >= 225 else 'dark'
+
+
 def team_colors(lg, team):
     ab = str(team.get('abbreviation', '')).upper()
-    if lg + ':' + ab in COLORS:
-        return COLORS[lg + ':' + ab]
-    c1, c2 = bulb_color(team.get('color')), bulb_color(team.get('alternateColor'))
-    if c1 == 'ffffff' and c2 != 'ffffff':
-        c1, c2 = c2, c1
-    if c2 == c1:
-        c2 = 'ffffff' if c1 != 'ffffff' else ''         # all white: white and your normal light, back and forth
-    return [c1, c2]
+    key = lg + ':' + ab
+    if key in COLORS:
+        return COLORS[key]
+    out = []
+    for h in (team.get('color'), team.get('alternateColor')):
+        k = color_kind(h)
+        c = bulb_color(h)
+        if k == 'color' or k == 'white' or key in KEEP_SILVER:
+            if c not in out:
+                out.append(c)
+    if key in THIRD and THIRD[key] not in out:
+        out.append(THIRD[key])
+    out = [c for c in out if c != 'ffffff'] + [c for c in out if c == 'ffffff']   # a real color first, white second
+    if not out:
+        return ['ffffff', '']                                         # all black / gray: white and your normal light, back and forth
+    if len(out) == 1:
+        return [out[0], out[0]] if out[0] != 'ffffff' else ['ffffff', '']
+    return out[:2]
 
 
 def hsv_of(h):
