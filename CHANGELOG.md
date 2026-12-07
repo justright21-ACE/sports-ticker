@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: football first for the game glow
+- While football is on (one of your teams, or a premier game like Sunday Night Football), the glow stays on it: your other sports (the Blackhawks, the Bulls, the Spurs...) no longer take the lights over. A game you pick with the remote still wins, whatever the sport. With no football on, your other teams' games glow as before. (Sunday night the Blackhawks' red took the string lights instead of the Texans–Steelers tie.)
+
 ## Dec 6 2026: star matchups only use players on the team now
 - The matchup screen's STAR MATCHUP for Texans at Steelers (Sunday night) showed Aaron Rodgers, who was cut by the Steelers weeks ago: the stars come from the season's stat leaders, and he still led the team in passing. Each side's star now has to be on the team's current ESPN roster and not out for the game (injured reserve, out, suspended); otherwise the next one is picked (tools/stars/stars.py).
 
