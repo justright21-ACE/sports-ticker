@@ -733,6 +733,10 @@ def big_game(lg, ev, comp, side, per, live, fin):
         return 'title series'
     if lg == 'ncaab' and re_search(r"Men's Basketball Championship|NCAA Tournament|First Four", nt):
         return 'March Madness'
+    if lg == 'nhl' and season == 3:
+        return 'hockey playoffs'                                    # every NHL playoff game: goal lamps (the Final is 'title series')
+    if lg == 'nhl' and live and national_tv(comp):
+        return 'hockey national'                                    # a national-TV NHL game (TNT, ESPN, ABC): goal lamps
     if not (live or fin):
         return ''
     margin, cs = abs(sa - sh), clock_secs(comp)
@@ -790,6 +794,7 @@ CFG_TZ = ['America/Chicago']
 SHOWS = {                             # name: what it looks like
     'td': 'touchdown: the team colors back and forth, 10 changes',
     'quick': 'field goal / goal / home run: 4 quick changes',
+    'goal': 'hockey goal: the goal lamp (red strobe, a red light spinning around the room, then the team colors)',
     'win': 'your team wins: a white strobe, then the team colors 12 times',
     'gw': 'a game-winner in the last seconds / overtime: a fast white strobe, then the team colors 14 times',
     'turnover': 'interception / fumble recovery / pick-six: 6 fast changes',
@@ -1263,6 +1268,14 @@ def pattern(kind, cols, cfg, cols2=None):
         return [(c1, 2.0), ('', 1.0), (o[0], 2.0), ('', 1.0), (c1, 2.0), (o[0], 2.0)]
     if kind == 'record':
         return [(('ffb400', 'ffffff')[i % 2], 0.8) for i in range(8)]
+    if kind == 'goal':                                                # hockey: the goal lamp. A red strobe, the red light spinning
+        r = 'ff0000'                                                  # around the room over the team's color, then the team's colors
+        base = c1 or 'ffffff'
+        hh, ss = hsv_of(base)
+        if ss > 50 and (hh <= 18 or hh >= 340):                       # a red team (the Blackhawks): the red spins over its other color
+            base = c2 or 'ffffff'
+        spin = [([r if (j - i) % 4 == 0 else base for j in range(4)], 0.32, 100, 0) for i in range(10)]
+        return [(r, 0.22), ('', 0.14)] * 3 + spin + alt(6, 0.5)
     if kind == 'dance':
         return dance(c1 or 'ffffff', c2 or 'ffffff')
     if kind == 'fight':                                               # cols2 here is the team's fight-song beat
@@ -1346,6 +1359,8 @@ class Watcher:
             if lg == 'ncaaf' and ((ev.get('season') or {}).get('type') == 3 or re_search(r'\bBowl\b|CFP|College Football Playoff', notes(ev, comp))):
                 ours += [x for x in ('away', 'home') if x not in ours and str(side[x]['team'].get('id')) in BOWL_TEAMS]   # Illinois / Northwestern in a bowl: yours
             big = big_game(lg, ev, comp, side, per, live, fin) if self.cfg['big_games'] else ''
+            if big == 'hockey national' and any(v['lg'] in ('nfl', 'ncaaf') for v in self.amb.values()):
+                big = ''                                              # football's on: a national-TV hockey game waits (football first)
             if ev.get('_fcs'):
                 big = 'FCS playoffs'                                  # an earlier FCS playoff round: the glow when nothing bigger is on, no shows
             if lg == 'nfl' and not self.cfg['primetime_nfl'] and big == 'prime time':
@@ -1435,7 +1450,7 @@ class Watcher:
             for x, d in (('away', sa - p['a']), ('home', sh - p['h'])):
                 if d <= 0 or x not in sides:
                     continue
-                kind, what = ('td' if lg in ('epl', 'ucl') else 'quick'), 'goal'
+                kind, what = ('td' if lg in ('epl', 'ucl') else ('goal' if lg == 'nhl' else 'quick')), 'goal'
                 if lg in ('nfl', 'ncaaf'):
                     if d < 2:
                         continue                                      # the extra point: part of the touchdown
@@ -1923,6 +1938,8 @@ class Watcher:
             return 'Turnover! %s %s it away.' % (t, verb_s(t, 'take'))
         head = {'td': 'Touchdown, %s!', 'gw': 'Game winner! %s!'}.get(kind) or ('%s, %s.' % (w.capitalize() or 'Score', '%s'))
         if kind == 'td' and lg not in ('nfl', 'ncaaf'):
+            head = 'Goal, %s!'
+        if kind == 'goal':
             head = 'Goal, %s!'
         return (head % t + ' ' + self.score_words(gid)).strip()
 

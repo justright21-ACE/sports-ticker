@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: hockey goals
+- Matchup screen: when the hockey game on it matters (the Blackhawks, a national-TV game, the playoffs and the Stanley Cup Final, or one you picked with the remote), each goal gets a ~7-second package: the puck slides into the net, a goal light spins in the scoring team's colors with its beams sweeping the screen and GOAL! slams down, then who scored (his ESPN photo, which goal of the season, the assists, power play / shorthanded / empty net) over the new score. An overtime goal is OVERTIME WINNER!, a player's third goal of the game is HAT TRICK! with hats falling (about 9.5 seconds). A POWER PLAY banner drops in when one starts, and EMPTY NET when a team pulls its goalie (only if ESPN's play-by-play lists it). From ESPN's game feed, so it lands within about 10 seconds of the goal. `?hkgoal=0` turns it off; `hkGoalTest()` / `hkGoalTest('ot')` / `hkGoalTest('hat')` in the console plays one.
+- Lights: a hockey goal is now the goal lamp: a red strobe, a red light spinning around the room over the team's color (the Blackhawks: over their gold), then the team's colors, about 7 seconds. Blackhawks goals always; every goal in NHL playoff games and national-TV games too, unless football is on (football first). Test: `python fancave_lights.py test blackhawks goal`.
+
 ## Dec 6 2026: REFRESH SCREENS on the remote
 - A new button under BACK TO NORMAL: REFRESH SCREENS reloads every TV's page at once (a second or two apart), as if you'd pressed refresh on each: the newest version and a fresh line to the tablet. The Screens list fills back in about 10 seconds later. A refresh that arrives late (a screen catching up after its line came back) is ignored if it's more than 3 minutes old.
 

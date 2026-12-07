@@ -1010,6 +1010,40 @@
     .ptv.mu .bbpn b { font-size: 2.3vh; } .ptv.mu .bbpn i { font-size: 1.4vh; }
     .ptv.mu .bbph.sm { width: 7vw; } .ptv.mu .bbcn { left: 7.8vw; right: 7vw; } .ptv.mu .bbcn b { font-size: 2.3vh; } .ptv.mu .bbcn i { font-size: 1.5vh; } .ptv.mu .bbres { font-size: 2.1vh; padding: 0 0.8vh; }
     .ptv.mu .bbsl b { font-size: 3vh; } .ptv.mu .bbsl span { font-size: 1.5vh; } .ptv.mu .bbsl span i { font-size: 1.3vh; } .ptv.mu .bbtl { font-size: 1.6vh; } .ptv.mu .bbtl .tod b { width: 1vh; height: 1vh; } }
+  /* hockey: GOAL! */
+  .hkg { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 9000; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #22050b, #030408 75%); -webkit-animation: hkIn 0.25s ease-out both; animation: hkIn 0.25s ease-out both; }
+  .hkg.out { -webkit-animation: hkOut 0.7s ease-in both; animation: hkOut 0.7s ease-in both; }
+  @-webkit-keyframes hkIn { from { opacity: 0; } to { opacity: 1; } } @keyframes hkIn { from { opacity: 0; } to { opacity: 1; } }
+  @-webkit-keyframes hkOut { from { opacity: 1; } to { opacity: 0; } } @keyframes hkOut { from { opacity: 1; } to { opacity: 0; } }
+  .hkbeam { position: absolute; left: 50%; top: 4vh; width: 260vh; height: 260vh; margin: -130vh 0 0 -130vh; opacity: 0; -webkit-animation: hkBeam 1.3s linear 1.1s infinite, hkFadeIn 0.3s 1.1s both; animation: hkBeam 1.3s linear 1.1s infinite, hkFadeIn 0.3s 1.1s both; }
+  @-webkit-keyframes hkBeam { from { -webkit-transform: rotate(0deg); } to { -webkit-transform: rotate(360deg); } } @keyframes hkBeam { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @-webkit-keyframes hkFadeIn { from { opacity: 0; } to { opacity: 1; } } @keyframes hkFadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .hklamp { position: absolute; left: 50%; top: 1vh; width: 11vh; height: 11vh; margin-left: -5.5vh; border-radius: 50%; opacity: 0.25; -webkit-animation: hkLamp 0.45s 1.1s ease-in-out infinite alternate; animation: hkLamp 0.45s 1.1s ease-in-out infinite alternate; }
+  @-webkit-keyframes hkLamp { from { opacity: 0.55; } to { opacity: 1; } } @keyframes hkLamp { from { opacity: 0.55; } to { opacity: 1; } }
+  .hknet { position: absolute; right: 8vw; top: 50vh; width: 15vh; height: 17vh; border: 0.9vh solid #c8102e; border-left: 0; background: repeating-linear-gradient(45deg, rgba(255,255,255,0.16) 0 0.4vh, transparent 0.4vh 1.6vh), repeating-linear-gradient(-45deg, rgba(255,255,255,0.16) 0 0.4vh, transparent 0.4vh 1.6vh); -webkit-animation: hkGone 0.4s 1.4s both; animation: hkGone 0.4s 1.4s both; }
+  .hkpuck { position: absolute; left: -8vh; top: 58vh; width: 7vh; height: 2.6vh; border-radius: 50%; background: #111; box-shadow: 0 0 0 0.4vh #555; -webkit-animation: hkPuck 0.9s cubic-bezier(.3,.6,.4,1) 0.15s both, hkGone 0.3s 1.4s forwards; animation: hkPuck 0.9s cubic-bezier(.3,.6,.4,1) 0.15s both, hkGone 0.3s 1.4s forwards; }
+  @-webkit-keyframes hkPuck { from { left: -8vh; } to { left: calc(92vw - 12vh); } } @keyframes hkPuck { from { left: -8vh; } to { left: calc(92vw - 12vh); } }
+  @-webkit-keyframes hkGone { to { opacity: 0; } } @keyframes hkGone { to { opacity: 0; } }
+  .hkgw { position: absolute; left: 0; right: 0; top: 22vh; text-align: center; font-size: 26vh; font-weight: 900; font-style: italic; letter-spacing: 2vw; color: #fff; white-space: nowrap; -webkit-animation: hkSlam 0.5s cubic-bezier(.2,1.6,.4,1) 1.1s both, hkUp 0.6s 3.4s forwards; animation: hkSlam 0.5s cubic-bezier(.2,1.6,.4,1) 1.1s both, hkUp 0.6s 3.4s forwards; }
+  .hkg.ot .hkgw, .hkg.hat .hkgw { font-size: 17vh; letter-spacing: 1vw; top: 26vh; }
+  @-webkit-keyframes hkSlam { from { opacity: 0; -webkit-transform: scale(3); } to { opacity: 1; -webkit-transform: scale(1); } } @keyframes hkSlam { from { opacity: 0; transform: scale(3); } to { opacity: 1; transform: scale(1); } }
+  @-webkit-keyframes hkUp { to { top: 5vh; -webkit-transform: scale(0.45); } } @keyframes hkUp { to { top: 5vh; transform: scale(0.45); } }
+  .hkg.ot .hkgw, .hkg.hat .hkgw { -webkit-animation: hkSlam 0.5s cubic-bezier(.2,1.6,.4,1) 1.1s both, hkUp 0.6s 4.6s forwards; animation: hkSlam 0.5s cubic-bezier(.2,1.6,.4,1) 1.1s both, hkUp 0.6s 4.6s forwards; }
+  .hkwho { position: absolute; left: 0; right: 0; top: 34vh; display: flex; align-items: center; justify-content: center; opacity: 0; -webkit-animation: hkFadeIn 0.5s 3.7s both; animation: hkFadeIn 0.5s 3.7s both; }
+  .hkg.ot .hkwho, .hkg.hat .hkwho { -webkit-animation-delay: 4.9s; animation-delay: 4.9s; }
+  .hkph { width: 26vh; height: 26vh; border-radius: 50%; border: 0.8vh solid #c8102e; background: #1a1d29; overflow: hidden; margin-right: 3vw; -webkit-flex: none; flex: none; }
+  .hkph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+  .hknm { font-size: 9vh; font-weight: 900; color: #fff; max-width: 60vw; } .hknm small { display: block; font-size: 3.4vh; font-weight: 800; letter-spacing: 0.15vw; color: rgba(255,255,255,0.75); margin-top: 1vh; }
+  .hksb { position: absolute; left: 50%; bottom: 7vh; -webkit-transform: translateX(-50%); transform: translateX(-50%); display: flex; align-items: center; white-space: nowrap; background: rgba(0,0,0,0.55); border: 0.3vh solid #c8102e; border-radius: 1.6vh; padding: 1.6vh 3vw; opacity: 0; -webkit-animation: hkFadeIn 0.5s 3.7s both; animation: hkFadeIn 0.5s 3.7s both; }
+  .hkg.ot .hksb, .hkg.hat .hksb { -webkit-animation-delay: 4.9s; animation-delay: 4.9s; }
+  .hksb .t { font-size: 6vh; font-weight: 900; letter-spacing: 0.3vw; margin: 0 1.6vw; } .hksb .s { font-size: 10vh; font-weight: 900; margin: 0 1.4vw; } .hksb .c { font-size: 3vh; font-weight: 800; color: rgba(255,255,255,0.7); margin: 0 1.4vw; }
+  .hkhat { position: absolute; top: -10vh; width: 7vh; height: 4.2vh; -webkit-animation: hkHat 3.2s ease-in both; animation: hkHat 3.2s ease-in both; } .hkhat svg { width: 100%; height: 100%; }
+  @-webkit-keyframes hkHat { from { top: -10vh; -webkit-transform: rotate(0); } to { top: 104vh; -webkit-transform: rotate(540deg); } } @keyframes hkHat { from { top: -10vh; transform: rotate(0); } to { top: 104vh; transform: rotate(540deg); } }
+  .hkban { position: fixed; left: 0; right: 0; top: 0; z-index: 8900; display: flex; align-items: center; justify-content: center; padding: 1.6vh 0; color: #fff; -webkit-animation: hkBan 5.2s ease both; animation: hkBan 5.2s ease both; }
+  .hkban b { font-size: 6vh; font-weight: 900; letter-spacing: 0.6vw; font-style: italic; margin-right: 2vw; } .hkban span { font-size: 3.4vh; font-weight: 800; letter-spacing: 0.2vw; }
+  @-webkit-keyframes hkBan { 0% { -webkit-transform: translateY(-100%); } 8%, 90% { -webkit-transform: translateY(0); } 100% { -webkit-transform: translateY(-100%); } }
+  @keyframes hkBan { 0% { transform: translateY(-100%); } 8%, 90% { transform: translateY(0); } 100% { transform: translateY(-100%); } }
+  @media (max-aspect-ratio: 3/2) { .hkgw { font-size: 18vh; } .hkg.ot .hkgw, .hkg.hat .hkgw { font-size: 11vh; } .hknm { font-size: 6vh; } .hknm small { font-size: 2.6vh; } .hkph { width: 20vh; height: 20vh; } .hksb .s { font-size: 7vh; } .hksb .t { font-size: 4.4vh; } }
   /* hockey on the matchup screen (on top of the basketball layout) */
   .ptv.mu .hkpp { border-radius: 1vh; padding: 1.4vh 1.2vw; margin-bottom: 1.6vh; color: #fff; }
   .ptv.mu .hkpt { font-size: 2.2vh; font-weight: 900; letter-spacing: 0.25vw; } .ptv.mu .hkpc { font-size: 8vh; font-weight: 900; line-height: 1; margin: 0.4vh 0; }
@@ -2913,6 +2947,7 @@ var CONFIG = {
   starEvery: 90,         // ...out of every this many (every screen in step)
   halftimeShow: true,    // matchup screen, football: a HALFTIME SHOW at halftime (scoring drives, top play, star of the half, what to watch) (?htshow=0 off, ?htshow=test shows it for any football game)
   hockeyPanel: true,     // matchup screen, hockey: power play countdown, shots, goalies | the rink with this period's shots | momentum (?hockey=0 off)
+  hkGoal: true,          // matchup screen, hockey that matters (the Blackhawks, national TV, the playoffs, your remote pick): the GOAL! package, power play and empty net banners (?hkgoal=0 off)
   remoteCode: '',        // ?remote=<code>: listen to your phone remote (remote.html shows the code); remembered on that screen (?remote=off forgets it)
   screenName: '',        // ?name=left: what the phone remote calls this screen
   lightsHoldSec: 60,     // the matchup screen stays on that game this long
@@ -3150,6 +3185,7 @@ function readParams() {
     if (k === 'lightsfollow') CONFIG.lightsFollow = v !== '0';
     if (k === 'remote') CONFIG.remoteCode = v;
     if (k === 'hockey') CONFIG.hockeyPanel = v !== '0';
+    if (k === 'hkgoal') CONFIG.hkGoal = v !== '0';
     if (k === 'stars') CONFIG.starShow = v === '0' ? false : (v === 'test' || v === 'all' ? v : true);
     if (k === 'bowl') CONFIG.bowlCard = v !== '0';
     if (k === 'bowlsched') CONFIG.bowlSched = v !== '0';
@@ -7512,7 +7548,12 @@ function loadPtDetails(cb) {
         det.snap = lastSnap(data);
         det.videos = parseVideos(data);
         det.box = perfRows(data);                                        // every player's line: the leaders panels pick the best games
-        if (/^hockey\//.test(path[g.id] || '')) { try { det.hk = hkParse(data, g); } catch (hkErr) { det.hk = null; } }
+        if (/^hockey\//.test(path[g.id] || '')) {
+          try { det.hk = hkParse(data, g); } catch (hkErr) { det.hk = null; }
+          var hbc = (data.header && data.header.competitions && data.header.competitions[0] && data.header.competitions[0].broadcasts) || [];
+          for (var hb = 0; hb < hbc.length; hb++) if (/national/i.test(String((hbc[hb].market && (hbc[hb].market.type || hbc[hb].market)) || ''))) det.hkNat = true;
+          if (det.hk) { try { hkWatch(g, det); } catch (hwErr) {} }
+        }
         var hts = data.header && data.header.competitions && data.header.competitions[0] && data.header.competitions[0].status;   // the halftime show's material
         if (/^football\//.test(path[g.id] || 'football/nfl') && CONFIG.view === 'matchup' && ((hts && hts.type && hts.type.name === 'STATUS_HALFTIME') || CONFIG.halftimeShow === 'test')) { try { det.ht = htParse(data, g, mwl); } catch (htErr) { det.ht = null; } }
         if (/^basketball\//.test(path[g.id] || '')) det.bb = bbParse(data, g, /college/.test(path[g.id]) ? 'ncaab' : (/wnba/.test(path[g.id]) ? 'wnba' : 'nba'));
@@ -8536,7 +8577,9 @@ function hkParse(data, g) {
     if (el < 0) el = 0;
     var t = hkAbs(per, el, post), c = x.coordinate || null, pm = x.type && x.type.penaltyMinutes ? +x.type.penaltyMinutes : 0;
     var who = (x.participants && x.participants[0] && x.participants[0].athlete) || {};
-    var e = { ty: ty, side: side, per: per, el: el, t: t, x: c && c.x !== undefined ? +c.x : null, y: c && c.y !== undefined ? +c.y : null, text: String(x.text || ''), who: who.shortName || who.displayName || '', strength: (x.strength && x.strength.abbreviation) || '' };
+    var e = { ty: ty, side: side, per: per, el: el, t: t, x: c && c.x !== undefined ? +c.x : null, y: c && c.y !== undefined ? +c.y : null, text: String(x.text || ''), who: who.shortName || who.displayName || '', strength: (x.strength && x.strength.abbreviation) || '',
+              whoId: who.id ? String(who.id) : '', whoFull: who.displayName || who.shortName || '', id: String(x.id || i), en: !!x.emptyNet || /empty[\s-]?net/i.test(String(x.text || '')) };
+    if (!HK_SHOT.test(ty) && side && /pulled|extra attacker|goalie (?:out|off)|empty[\s-]?net/i.test(ty + ' ' + e.text)) out.pulled = { side: side, t: t, id: e.id };
     out.per = per; out.el = el;
     if (HK_SHOT.test(ty) && side) {
       e.kind = /goal/i.test(ty) ? 'goal' : (/shot/i.test(ty) ? 'shot' : (/missed/i.test(ty) ? 'miss' : 'block'));
@@ -8619,6 +8662,87 @@ function hkRinkSVG(g, hk, cA, cH) {
   if (!P.length) o += '<text x="0" y="30" text-anchor="middle" font-size="4.4" fill="rgba(255,255,255,0.5)">No shots yet this period</text>';
   return o + '</svg>';
 }
+/* =================== HOCKEY: GOAL! (matchup screen) ===================
+   When the matchup screen has a hockey game up that matters (the Blackhawks, a national-TV game, the playoffs, or one you
+   picked with the remote), each goal gets a ~7-second package: the puck slides in, the goal light spins in the scoring team's
+   colors and GOAL! slams down, then who scored (his ESPN photo, his goal number this season, the assists, power play /
+   shorthanded / empty net) over the new score. An overtime goal is OVERTIME WINNER!, a player's third goal of the game is a
+   HAT TRICK! with hats falling. Also: a POWER PLAY banner when one starts, and EMPTY NET when a team pulls its goalie
+   (when ESPN's play-by-play lists it). From ESPN's game feed (every ~10 s while it's on). ?hkgoal=0 off */
+var hkSeen = {}, hkPP = {}, hkPull = {};
+function hkEligible(g, det) {
+  if (!CONFIG.hkGoal) return false;
+  var rp = rmPinned();
+  return isFav(g, 'nhl') || !!(det.hk && det.hk.post) || !!det.hkNat || (rp && rp.g && rp.g.id === g.id) || !!CONFIG.muTeam || /STANLEY CUP|PLAYOFF/i.test(g.tag || '');
+}
+function hkOnScreen(g) { var pg = state.pages[state.pageIndex]; return CONFIG.view === 'matchup' && !CONFIG.statsView && pg && pg.game && pg.game.id === g.id; }
+function hkWatch(g, det) {
+  var k = g.eid || g.id, hk = det.hk, n = hk.goals.length, pp = '';
+  try { pp = hkPower(hk).pp; } catch (e) {}
+  if (hkSeen[k] === undefined) { hkSeen[k] = n; hkPP[k] = pp; hkPull[k] = hk.pulled ? hk.pulled.id : ''; return; }   // the goals already scored: no show
+  var show = hkOnScreen(g) && hkEligible(g, det) && g.live !== false;
+  if (n > hkSeen[k]) {
+    var gl = hk.goals[n - 1], same = 0;
+    for (var i = 0; i < n; i++) if ((gl.whoId && hk.goals[i].whoId === gl.whoId) || (!gl.whoId && hk.goals[i].who === gl.who)) same++;
+    if (show) hkGoalShow(g, gl, { hat: same === 3, ot: gl.per > 3 });
+  } else if (show && pp && pp !== hkPP[k]) hkBanner(g, pp, 'POWER PLAY', '2:00 · ' + (g.teams[pp].short || g.teams[pp].abbreviation));
+  if (show && hk.pulled && hk.pulled.id !== hkPull[k] && n === hkSeen[k]) hkBanner(g, hk.pulled.side, 'EMPTY NET', (g.teams[hk.pulled.side].short || g.teams[hk.pulled.side].abbreviation) + ' pulls the goalie');
+  hkSeen[k] = n; hkPP[k] = pp; hkPull[k] = hk.pulled ? hk.pulled.id : '';
+}
+function hkCols(t) {
+  var look = teamLook(t, 'nhl') || {}, c = '#' + String(look.color || t.color || 'c8102e').replace('#', ''), a = '#' + String(look.alt || t.alt || 'ffffff').replace('#', '');
+  if (c.toLowerCase() === a.toLowerCase()) a = '#ffffff';
+  return [c, a];
+}
+function hkGoalText(gl) {                              // "Connor Bedard (12) Wrist Shot, assists: Tyler Bertuzzi (8), Alex Vlasic (10)"
+  var t = gl.text || '', m = t.match(/\((\d+)\)/), as = t.match(/assists?:\s*(.+)$/i), A = [];
+  if (as) { var L = as[1].split(/,|\band\b/); for (var i = 0; i < L.length; i++) { var nm = L[i].replace(/\(\d+\)/g, '').replace(/^\s+|\s+$/g, ''); if (nm && !/unassisted/i.test(nm)) A.push(nm.replace(/^(\S)\S*\s+/, '$1. ')); } }
+  return { num: m ? +m[1] : 0, assists: A, unassisted: /unassisted/i.test(t) };
+}
+function hkGoalShow(g, gl, o) {
+  var t = g.teams[gl.side] || {}, C = hkCols(t), info = hkGoalText(gl), old = $('hkgoal');
+  if (old) old.parentNode.removeChild(old);
+  var sa = scoreOf(g, 'away'), sh = scoreOf(g, 'home'), bits = [];
+  if (info.num) bits.push(info.num === 1 ? 'HIS 1ST OF THE SEASON' : 'HIS ' + ordinal(info.num).toUpperCase());
+  if (info.assists.length) bits.push('ASSISTS: ' + info.assists.join(', ').toUpperCase()); else if (info.unassisted) bits.push('UNASSISTED');
+  if (gl.strength === 'power-play') bits.push('POWER PLAY'); else if (gl.strength === 'shorthanded') bits.push('SHORTHANDED');
+  if (gl.en) bits.push('EMPTY NET');
+  var big = o.ot ? 'OVERTIME WINNER!' : (o.hat ? 'HAT TRICK!' : 'GOAL!'), ph = gl.whoId ? 'https://a.espncdn.com/i/headshots/nhl/players/full/' + gl.whoId + '.png' : '';
+  var nm = String(gl.whoFull || gl.who || t.short || t.abbreviation || '').toUpperCase(), hats = '';
+  if (o.hat) for (var h = 0; h < 18; h++) hats += '<i class="hkhat" style="left:' + (3 + h * 5.4 + (h % 3) * 1.3).toFixed(1) + '%;-webkit-animation-delay:' + (1.6 + (h % 6) * 0.22).toFixed(2) + 's;animation-delay:' + (1.6 + (h % 6) * 0.22).toFixed(2) + 's"><svg viewBox="0 0 40 24"><path d="M4 20 C4 6 36 6 36 20 Z" fill="' + (h % 2 ? C[0] : C[1]) + '"/><path d="M2 20 L38 20" stroke="' + (h % 2 ? C[1] : C[0]) + '" stroke-width="4"/></svg></i>';
+  var el = document.createElement('div');
+  el.id = 'hkgoal'; el.className = 'hkg' + (o.ot ? ' ot' : '') + (o.hat ? ' hat' : '');
+  el.innerHTML = '<div class="hkbeam" style="background:conic-gradient(from 0deg,transparent 0deg,' + C[0] + 'cc 16deg,transparent 40deg,transparent 180deg,' + C[0] + 'cc 196deg,transparent 220deg)"></div>' +
+    '<div class="hklamp" style="background:radial-gradient(circle,#fff 0,' + C[0] + ' 35%,#000 100%);box-shadow:0 0 14vh 7vh ' + C[0] + '"></div>' +
+    '<div class="hknet" style="border-color:' + C[0] + '"></div><div class="hkpuck"></div>' +
+    '<div class="hkgw" style="text-shadow:0 0 5vh ' + C[0] + ',1vh 1vh 0 ' + C[0] + '">' + big + '</div>' +
+    '<div class="hkwho">' + (ph ? '<div class="hkph" style="border-color:' + C[0] + '"><img src="' + esc(ph) + '" alt="" onerror="this.style.display=\'none\'"></div>' : '') +
+      '<div class="hknm">' + esc(nm) + '<small>' + esc(bits.join(' · ')) + '</small></div></div>' +
+    '<div class="hksb" style="border-color:' + C[0] + '"><span class="t">' + esc(g.teams.away.abbreviation) + '</span><span class="s">' + esc(String(sa)) + '</span><span class="c">' + esc(hkPerLabel(gl.per) + ' · ' + hkSecs(hkLen(gl.per, !!g.post) - gl.el)) + '</span><span class="s">' + esc(String(sh)) + '</span><span class="t">' + esc(g.teams.home.abbreviation) + '</span></div>' + hats;
+  document.body.appendChild(el);
+  var gw = el.querySelector('.hkgw'), vh = window.innerHeight / 100;          // the big word fits the screen's width (OVERTIME WINNER! on a 4:3 screen)
+  if (gw) gw.style.fontSize = Math.round(Math.min((o.ot || o.hat ? 17 : 26) * vh, window.innerWidth * 0.88 / (big.length * 0.8))) + 'px';
+  var len = o.ot || o.hat ? 9500 : 7500;
+  state.animUntil = Math.max(state.animUntil || 0, new Date().getTime() + len);
+  setTimeout(function () { var x = $('hkgoal'); if (x === el) { el.className += ' out'; setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 700); } }, len - 700);
+}
+function hkBanner(g, side, head, sub) {
+  var t = g.teams[side] || {}, C = hkCols(t), old = $('hkban');
+  if (old) old.parentNode.removeChild(old);
+  var el = document.createElement('div');
+  el.id = 'hkban'; el.className = 'hkban';
+  el.style.background = 'linear-gradient(90deg,' + C[0] + ',' + C[0] + 'cc)';
+  el.innerHTML = '<b>' + esc(head) + '</b><span>' + esc(sub) + '</span>';
+  document.body.appendChild(el);
+  setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 5200);
+}
+window.hkGoalTest = function (kind) {                 // for testing: the goal package on whatever hockey game is up
+  var pg = state.pages[state.pageIndex], g = pg && pg.game;
+  if (!g) return 'no game';
+  hkGoalShow(g, { side: 'home', per: kind === 'ot' ? 4 : 3, el: 950, whoId: '4697382', whoFull: 'Connor Bedard', who: 'C. Bedard', strength: 'power-play', en: false,
+                  text: 'Connor Bedard (12) Wrist Shot, assists: Tyler Bertuzzi (8), Alex Vlasic (10)' }, { ot: kind === 'ot', hat: kind === 'hat' });
+  return 'ok';
+};
 function hkPanelHTML(g, lg, hk) {
   var A = g.teams.away, H = g.teams.home, cA = '#' + (barColor(A, lg) || 'cfd6e6'), cH = '#' + (barColor(H, lg) || '8a94a8'), live = g.live && !isHalftime(g);
   var st = (ptDetail[g.eid] && ptDetail[g.eid].stats) || {}, xa = st[A.tid] || {}, xh = st[H.tid] || {};
