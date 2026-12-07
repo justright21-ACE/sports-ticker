@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: Steelers and Raiders left-facing helmets redone
+- The left-facing Steelers helmet's logo was turned the wrong way (its oval leaned toward the back, crowding the shell's edge and losing part of its gray ring), and the Raiders' shield the same. The Steelers now keep the mirrored oval with its full ring, with the logo inside put back the right way round (Steelers reading right); the Raiders shield is turned back as drawn. Pictures are `?v=3`.
+
 ## Dec 6 2026: FINAL stamp in the clock's place
 - On the matchup screen the red FINAL stamp sat at the bottom of the score area, right over the betting line row (HOU -2.5 · O/U 38.5 · PIT covered). It now stamps down just under the score, where the clock was (the clock hides at the final), clear of everything else, at every screen size.
 
