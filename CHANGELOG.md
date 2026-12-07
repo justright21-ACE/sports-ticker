@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: home colors, and Hold lights
+- The room rests in the season's team colors, soft and steady (40%), split between the team's two colors across the bulbs: the bar lights always, and the TV lights whenever no game is glowing (a game's glow, red zones and shows still take them as before, and the home colors come back after). Whose colors: the Bears on a Bears game day; the White Sox in the playoffs (never over a Bears game); on a college day USC and Wisconsin by the clock (whoever's playing now, else whoever plays next; same kickoff: USC; both done: on to the default); otherwise the season's: the Bears from September through the Super Bowl, then the Bulls (a Spurs or Blackhawks game day without a Bulls game: theirs; basketball waits for football to end), and the White Sox from late March through August.
+- Only from 8 AM to 11 PM (`home_start` / `home_end`); at night, when switched off, or on movie night the lights go back to how they were before the team colors that day.
+- A change you make in the Kasa app stays until something in a game changes the lights (a show, the end of a red zone drive, the end of a game's glow, the next team's turn); then the home colors come back.
+- Remote, Lights row: **Home colors** (on / off; shows whose colors are up) and **Hold lights**: while held nothing changes the lights at all (no shows, no glow, no home colors), up to 12 hours or until you tap it again. `"home_colors": false` and `"home_brightness"` in lights.json.
+
 ## Dec 6 2026: only this game's pictures
 - Halftime of Texans-Steelers showed a 49ers photo: ESPN's game feed also carries the league's news, and its photos were treated as the game's. Now a story's photos count only if it names one of the two teams (the game's own story always counts), and a highlight clip only if its title names one of the teams or a player in this game. Same for the halftime top play, IN PICTURES and the scoring pictures.
 

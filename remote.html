@@ -131,7 +131,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-06c';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-06d';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -207,7 +207,9 @@ function drawScreens(msg) {
              '<button class="glow' + (s.glow ? ' on' : '') + '" onclick="glowSet(' + (s.glow ? 'false' : 'true') + ')">Game glow ' + (s.glow ? 'ON' : 'OFF') + '</button>' +
              (s.quiet !== undefined ? '<button class="glow' + (s.movie ? ' on' : '') + '" onclick="lightsAct(\'movie\',' + (s.movie ? 'false' : 'true') + ')">Movie night ' + (s.movie ? 'ON' : 'OFF') + '</button>' +
                '<button class="glow' + (s.quiet ? ' on' : '') + '" onclick="lightsAct(\'quiet\',' + (s.quiet ? 'false' : 'true') + ')">Quiet 11PM\u20137AM ' + (s.quiet ? 'ON' : 'OFF') + '</button>' +
-               '<button class="glow" onclick="lightsAct(\'test\')">Test flash</button>' : '') + '</div>' : '') +
+               '<button class="glow" onclick="lightsAct(\'test\')">Test flash</button>' : '') +
+             (s.home ? '<button class="glow' + (s.home.on ? ' on' : '') + '" onclick="lightsAct(\'home\',' + (s.home.on ? 'false' : 'true') + ')">Home colors ' + (s.home.on ? (s.home.now ? esc(s.home.team).toUpperCase() : 'ON (night: off)') : 'OFF') + '</button>' +
+               '<button class="glow' + (s.hold ? ' on' : '') + '" onclick="lightsAct(\'hold\',' + (s.hold ? 'false' : 'true') + ')">' + (s.hold ? 'On hold: tap to let go' : 'Hold lights') + '</button>' : '') + '</div>' : '') +
            (s.screen === 'lights' && s.sound ? '<div class="lbtns"><span class="sndl">SOUND' + (s.sound.tools ? '' : ' (Termux:API missing)') + '</span>' +   // only once sound is turned on at the tablet
              ['all', 'calls', 'off'].map(function (k) { return '<button class="glow' + (s.sound.mode === k ? ' on' : '') + '" onclick="soundSet({mode:\'' + k + '\'})">' + { all: 'On', calls: 'Calls only', off: 'Off' }[k] + '</button>'; }).join('') +
              '<button class="glow" onclick="soundSet({vol:-1})">Vol \u2212</button><button class="glow" onclick="soundSet({vol:1})">Vol + (' + s.sound.vol + ')</button>' +
@@ -220,8 +222,10 @@ function drawScreens(msg) {
 /* game glow: the lights glow in your team's colors while it plays (brighter ahead, red zone pulse, amber when the other team is close) */
 /* the lights: movie night (no shows or glow for 4 hours, or until you turn it off), quiet hours (softer 11 PM-7 AM), a test flash */
 function lightsAct(act, on) {
-  var label = act === 'test' ? 'Test flash on the lights' : (act === 'movie' ? (on ? 'Movie night: lights off for 4 hours' : 'Movie night off') : (on ? 'Quiet hours on (11 PM\u20137 AM)' : 'Quiet hours off'));
-  send({ cmd: 'lights', act: act, on: on, hours: 4 }, label); if (act !== 'test') setTimeout(ping, 1500);
+  var label = act === 'test' ? 'Test flash on the lights' : (act === 'movie' ? (on ? 'Movie night: lights off for 4 hours' : 'Movie night off') :
+    (act === 'home' ? (on ? 'Home colors on' : 'Home colors off: the lights back to how they were') : (act === 'hold' ? (on ? 'Lights on hold: nothing changes them until you let go' : 'Lights off hold') :
+    (on ? 'Quiet hours on (11 PM\u20137 AM)' : 'Quiet hours off'))));
+  send({ cmd: 'lights', act: act, on: on, hours: act === 'hold' ? 12 : 4 }, label); if (act !== 'test') setTimeout(ping, 1500);
 }
 function soundSet(o) { o.cmd = 'sound'; send(o, o.act ? 'Sound test: Bears touchdown' : (o.mode ? 'Sound: ' + { all: 'on', calls: 'calls only', off: 'off' }[o.mode] : 'Volume ' + (o.vol > 0 ? 'up' : 'down'))); setTimeout(ping, 1500); }
 function glowSet(on) { send({ cmd: 'glow', on: on }, on ? 'Game glow on' : 'Game glow off'); setTimeout(ping, 1500); }
