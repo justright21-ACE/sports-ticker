@@ -895,6 +895,8 @@
   .ptv.done .stamp { opacity: 1; }
   .ptv.done .center .clk { visibility: hidden; }                     /* the stamp says it instead */
   .nomotion .ptv.done .center .clk { visibility: visible; } .nomotion .ptv .stamp { display: none; }
+  .ptv.mu .stamp { top: 31vh; bottom: auto; width: 30vh; margin-left: -15vh; height: 6vh; line-height: 5.4vh; font-size: 4vh; }   /* matchup screen: FINAL in the clock's place under the score, not over the lines (Dec 6) */
+  .ptv.mu.bbon .stamp { top: 14vh; height: 4.6vh; line-height: 4vh; font-size: 3vh; width: 26vh; margin-left: -13vh; }
   .ptv.done .side.win .ptlogo { -webkit-transform: scale(1.14); transform: scale(1.14); -webkit-transition: -webkit-transform 0.6s 1.8s; transition: transform 0.6s 1.8s; }
   .ptv.done .side.lose { opacity: 0.5; -webkit-transition: opacity 0.6s 1.8s; transition: opacity 0.6s 1.8s; }
   /* big play (15+ yard run or pass): a runner sprints across, or a ball flies into a pair of hands */
@@ -1191,6 +1193,7 @@
     body.mview.couch .ptv.mu:not(.bbon):not(.mlbon) .band .center { top: 6vh; }
     body.mview.couch .ptv.mu:not(.bbon):not(.mlbon) .bigsc { font-size: 22vh !important; }
     body.mview.couch .ptv.mu:not(.bbon):not(.mlbon) .clk { font-size: 7.5vh !important; margin-top: 1.5vh; }
+    body.mview.couch .ptv.mu:not(.bbon):not(.mlbon) .stamp { top: 30vh; height: 7.4vh; line-height: 6.8vh; font-size: 5vh; width: 34vh; margin-left: -17vh; }
     body.mview.couch .ptv.mu:not(.bbon) .mutv { font-size: 4.6vh; margin-top: 1.4vh; }
     body.mview.couch .ptv.mu:not(.bbon) .mutv svg { width: 4.8vh; height: 3.9vh; }
     body.mview.couch .ptv.mu .p2 > .drv { width: 44vw !important; margin-bottom: 1.2vh; }

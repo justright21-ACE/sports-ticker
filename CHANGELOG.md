@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: FINAL stamp in the clock's place
+- On the matchup screen the red FINAL stamp sat at the bottom of the score area, right over the betting line row (HOU -2.5 · O/U 38.5 · PIT covered). It now stamps down just under the score, where the clock was (the clock hides at the final), clear of everything else, at every screen size.
+
 ## Dec 6 2026: Edward's Sports Wire
 - The ticker is now EDWARD'S SPORTS WIRE (top left of every screen, the browser tab, the halftime show, the settings page), and the phone remote SPORTS WIRE REMOTE (its home-screen name: Sports Wire). The tablet program, the repo and the links are unchanged, so nothing needs re-pointing. TVs on the old version still recognize the new one and reload into it.
 
