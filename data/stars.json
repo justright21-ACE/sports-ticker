@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T22:58:47.623343+00:00",
+ "updated": "2026-12-07T01:02:32.721547+00:00",
  "nfl": {
   "401873107": {
    "date": "2026-12-07T01:20Z",
    "name": "HOU @ PIT",
-   "marquee": true,
+   "marquee": false,
    "matchups": [
     {
-     "kind": "QB VS QB",
+     "kind": "QB VS PASS RUSHER",
      "a": {
       "id": "4432577",
       "name": "C.J. Stroud",
@@ -54,90 +54,101 @@
       }
      },
      "b": {
-      "id": "8439",
-      "name": "Aaron Rodgers",
-      "pos": "QB",
-      "jersey": "8",
+      "id": "3045282",
+      "name": "T.J. Watt",
+      "pos": "LB",
+      "jersey": "90",
       "team": "PIT",
       "teamName": "Pittsburgh Steelers",
       "teamNick": "Steelers",
       "color": "000000",
       "alt": "ffb612",
-      "years": 21,
-      "age": 43,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/8439.png",
-      "score": 1.75,
-      "star": 1.0,
-      "known": 0.75,
+      "years": 9,
+      "age": 32,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3045282.png",
+      "score": 1.38,
+      "star": 0.77,
+      "known": 0.61,
       "ranks": {
-       "passingYards": 18,
-       "passingTouchdowns": 14
+       "sacks": 15,
+       "interceptions": 60
       },
       "season": {
-       "completions": "220",
-       "passingAttempts": "361",
-       "completionPct": "60.9",
-       "passingYards": "2,241",
-       "yardsPerPassAttempt": "6.2",
-       "passingTouchdowns": "16",
-       "interceptions": "6",
-       "longPassing": "80",
-       "sacks": "31",
-       "QBRating": "86.6",
-       "rushingAttempts": "19",
-       "rushingYards": "51",
-       "yardsPerRushAttempt": "2.7",
-       "rushingTouchdowns": "0",
-       "longRushing": "12"
+       "totalTackles": "28",
+       "soloTackles": "18",
+       "assistTackles": "10",
+       "sacks": "7.5",
+       "fumblesForced": "1",
+       "fumblesRecovered": "2",
+       "fumblesRecoveredYards": "0",
+       "interceptions": "1",
+       "interceptionYards": "35",
+       "avgInterceptionYards": "35.0",
+       "interceptionTouchdowns": "1",
+       "longInterception": "35",
+       "passesDefended": "4",
+       "stuffs": "8.5",
+       "stuffYards": "28",
+       "kicksBlocked": "0"
       },
-      "first": "Aaron",
-      "last": "Rodgers",
+      "first": "T.J.",
+      "last": "Watt",
       "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/8439.png",
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3045282.png",
        "kind": "head",
        "credit": ""
       }
      },
      "rows": [
       {
-       "k": "PASS YARDS",
+       "k": "",
+       "win": "",
+       "ka": "PASS YARDS",
        "a": "3,002",
-       "b": "2,241",
        "ra": "6TH IN NFL",
-       "rb": "",
-       "win": "a"
+       "kb": "TACKLES",
+       "b": "28",
+       "rb": ""
       },
       {
-       "k": "TOUCHDOWNS",
+       "k": "",
+       "win": "",
+       "ka": "TOUCHDOWNS",
        "a": "24",
-       "b": "16",
        "ra": "3RD IN NFL",
-       "rb": "",
-       "win": "a"
+       "kb": "SACKS",
+       "b": "7.5",
+       "rb": ""
       },
       {
-       "k": "INTERCEPTIONS",
+       "k": "",
+       "win": "",
+       "ka": "INTERCEPTIONS",
        "a": "4",
-       "b": "6",
        "ra": "",
-       "rb": "",
-       "win": "a"
+       "kb": "INTERCEPTIONS",
+       "b": "1",
+       "rb": ""
       },
       {
-       "k": "COMPLETION %",
+       "k": "",
+       "win": "",
+       "ka": "COMPLETION %",
        "a": "63.8",
-       "b": "60.9",
        "ra": "",
-       "rb": "",
-       "win": "a"
+       "kb": "FORCED FUMBLES",
+       "b": "1",
+       "rb": ""
       },
       {
-       "k": "PASSER RATING",
+       "k": "",
+       "win": "",
+       "ka": "PASSER RATING",
        "a": "103.6",
-       "b": "86.6",
        "ra": "",
-       "rb": "",
-       "win": "a"
+       "kb": "PASSES DEFENDED",
+       "b": "4",
+       "rb": ""
       }
      ],
      "note": "Stroud is 3rd in the NFL in passing touchdowns (24)."
@@ -391,25 +402,25 @@
    "wclass": "Singles match for the Undisputed WWE Championship",
    "rounds": "",
    "a": {
-    "id": "wiki:Kevin Owens and Sami Zayn",
+    "id": "wiki:Sami Zayn",
     "name": "Sami Zayn",
     "first": "Sami",
     "last": "Zayn",
-    "wiki": "Kevin Owens and Sami Zayn",
+    "wiki": "Sami Zayn",
     "age": "",
     "nick": "",
-    "height": "",
-    "weight": "",
+    "height": "6'1\"",
+    "weight": "212 lb",
     "from": "",
-    "debut": "2007",
+    "debut": "2002",
     "title": "Singles match for the Undisputed WWE Championship",
     "photo": {
-     "src": "data/stars/sami-zayn-23db4b4007.png",
-     "kind": "cut",
-     "credit": "Zayn photo: Diego Serrano, CC BY 2.0 (Wikimedia Commons)",
-     "page": "https://commons.wikimedia.org/wiki/File:Sami_Zayn,_April_2024.jpg",
-     "file": "File:Sami Zayn, April 2024.jpg",
+     "credit": "Zayn photo: Diego Serrano, CC BY 4.0 (Wikimedia Commons)",
+     "file": "File:Sami Zayn, WrestleMania XL.jpg",
+     "kind": "stand",
+     "page": "https://commons.wikimedia.org/wiki/File:Sami_Zayn,_WrestleMania_XL.jpg",
      "score": 1.35,
+     "src": "data/stars/sami-zayn-27acbb96b9.png",
      "year": 2024
     }
    },
@@ -438,15 +449,15 @@
    "rows": [
     {
      "k": "HEIGHT",
-     "a": "\u2013",
+     "a": "6'1\"",
      "b": "6'0\"",
-     "win": ""
+     "win": "a"
     },
     {
      "k": "WEIGHT",
-     "a": "\u2013",
+     "a": "212 lb",
      "b": "242 lb",
-     "win": ""
+     "win": "b"
     },
     {
      "k": "AGE",
@@ -456,7 +467,7 @@
     },
     {
      "k": "IN WWE SINCE",
-     "a": "2007",
+     "a": "2002",
      "b": "2000",
      "win": ""
     }
