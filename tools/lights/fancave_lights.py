@@ -124,6 +124,7 @@ COLORS = {
     'nfl:CHI': ['ff4a00', '1a3cff'], 'nfl:PHI': ['00c060', 'ffffff'], 'ncaaf:USC': ['ff0018', 'ffb400'],
     'ncaaf:WIS': ['ff0000', 'ffffff'], 'nba:CHI': ['ff0030', 'ffffff'], 'nba:SA': ['ffffff', 'b0c4d0'],
     'nba:SAS': ['ffffff', 'b0c4d0'], 'mlb:CHW': ['ffffff', 'b0c4d0'], 'mlb:CWS': ['ffffff', 'b0c4d0'],
+    'nfl:PIT': ['ffb000', '1a4dff'],      # Steelers: gold, and the logo's blue (their black can't show on a bulb: it came out white)
     'nhl:CHI': ['ff0020', 'ffc000'], 'ncaab:USC': ['ff0018', 'ffb400'], 'ncaab:WIS': ['ff0000', 'ffffff'],
     'cr7:NASSR': ['ffd400', '1a4dff'], 'fight:UFC': ['ff0000', 'ffb400'], 'fight:BOX': ['ffb400', 'ffffff'],
 }

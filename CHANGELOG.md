@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: Steelers lights: gold and blue
+- The Steelers' colors on the lights were gold and white (their black can't show on a bulb, so it came out white). Now gold and the blue from their logo, in the glow, red zones, shows and fight song.
+
 ## Dec 6 2026: red zone bar lights hold still
 - During a red zone the bar lights no longer flip back and forth every 2 seconds: they're set once, split between the driving team's two colors (two bulbs one color, one the other), steady, and go back to the home colors when the drive ends. The TV lights still do the faint red pulse on your team's drive.
 
