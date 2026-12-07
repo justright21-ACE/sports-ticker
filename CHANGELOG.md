@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 7 2026: the side screens' Nightcap sticks to football in football season
+- From Aug 20 to Feb 15, Tonight's Finals (matchup screen) and The Night in Numbers (Matchup Stats) leave out hockey and basketball, except games with your teams (Bulls, Blackhawks, Spurs...). That covers the finals, top performers, tomorrow's games and the news. The main TV's Wrap is unchanged. `?wrapsidefb=0` turns it off.
+
 ## Dec 6 2026: Edwards' Sports Wire
 - The name is your last name, Edwards, so the ticker now reads EDWARDS' SPORTS WIRE (it said EDWARD'S): top left of every screen, the browser tabs, the halftime show, the settings page and the remote's home-screen name.
 

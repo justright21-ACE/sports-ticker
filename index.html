@@ -3172,7 +3172,8 @@ var CONFIG = {
   windowHours: 24,       // screens show live games and games starting within this many hours...
   resultsHours: 12,      // ...plus results of games that ended within this many hours
   wrapPreview: '',       // THE WIRE WRAP preview: ?wrap=1 (morning or night by the time of day), ?wrap=morning, ?wrap=night
-  wrapSides: true,       // the Wrap on the side screens too: the matchup screen shows TONIGHT'S FINALS, Matchup Stats THE NIGHT IN NUMBERS (?wrapsides=0 off)
+  wrapSides: true,
+  wrapSideFb: true,      // football season (Aug 20 to Feb 15): the side screens' Wrap leaves out hockey and basketball except your teams (?wrapsidefb=0 off)       // the Wrap on the side screens too: the matchup screen shows TONIGHT'S FINALS, Matchup Stats THE NIGHT IN NUMBERS (?wrapsides=0 off)
   wrapLive: true,        // ...on the schedule: Morning Wrap 6-10 AM, Nightcap after the night's last game till 2 AM (on since Nov 29; ?wrap=0 turns it off on one TV)
   idleHideHours: 72,     // a sport with nothing live, nothing starting within this many hours and no result in the last resultsHours: no tab at all (no standings / rankings screens either) (?idlehide=0 off)
   cardsPerPage: 6,       // 2 rows of 3 (bigger cards, easier to read from across the room)
@@ -3339,6 +3340,7 @@ function readParams() {
     if (k === 'recruit') CONFIG.recruiting = v === '0' ? false : 'force';
     if (k === 'idlehide') CONFIG.idleHideHours = +v || 0;
     if (k === 'wrapsides') CONFIG.wrapSides = v !== '0';
+    if (k === 'wrapsidefb') CONFIG.wrapSideFb = v !== '0';
     if (k === 'wrap') { CONFIG.wrapPreview = v === '0' ? '' : (v || '1'); if (v === '0') CONFIG.wrapLive = false; }
     if (k === 'hsfb') CONFIG.hsFootball = v === '1';
     if (k === 'hockeylast') CONFIG.hockeyLast = v !== '0';
@@ -12316,12 +12318,17 @@ function wrapToday(mode) {
    first, then the biggest games (upsets, overtime, close, prime time / ranked / playoffs), 12 at most. Matchup Stats:
    THE NIGHT IN NUMBERS, panels in turn: top performers, your teams (result, where they stand, what's next), tomorrow
    (today, in the morning), around the leagues (the night's news). Same schedule and data as the main TV's Wrap. */
+var WRAP_FB_HOLD = { nba: 1, nhl: 1, ncaab: 1, wnba: 1 };
+function wrapFbSeason() { var d = new Date(), m = d.getMonth(), dd = d.getDate(); return m >= 8 || m === 0 || (m === 1 && dd <= 15) || (m === 7 && dd >= 20); }
+function wrapSideOK(lg, mine) { return !!mine || !CONFIG.wrapSideFb || !WRAP_FB_HOLD[lg] || !wrapFbSeason(); }   // football season: hockey and basketball only for your teams
+function wrapSideToday() { var T = wrapToday(wrap.built), o = []; for (var i = 0; i < T.length; i++) if (wrapSideOK(T[i].lg, T[i].mine)) o.push(T[i]); return o; }
+function wrapSideNews() { var o = []; for (var i = 0; i < wrap.news.length; i++) if (wrapSideOK(wrap.news[i].lg, false)) o.push(wrap.news[i]); return o; }
 function wrapSideOn() { return CONFIG.view === 'matchup' && CONFIG.wrapSides && !!wrap.built && wrap.built === wrapMode(); }
 function wrapMuList() {
   var all = wrapFinals(wrap.built), mine = wrapMine(all), out = [], seen = {}, i;
   for (i = 0; i < mine.length; i++) { out.push({ g: mine[i].g, f: mine[i].f, mine: mine[i] }); seen[mine[i].g.id] = 1; }
   var rest = [];
-  for (i = 0; i < all.length; i++) if (!seen[all[i].id]) { var f = wrapFacts(all[i]); rest.push({ g: all[i], f: f, s: wrapImpact(all[i], f) }); }
+  for (i = 0; i < all.length; i++) if (!seen[all[i].id] && wrapSideOK(all[i].lg, false)) { var f = wrapFacts(all[i]); rest.push({ g: all[i], f: f, s: wrapImpact(all[i], f) }); }
   rest.sort(function (p, q) { return q.s - p.s; });
   for (i = 0; i < rest.length && out.length < 12; i++) out.push(rest[i]);
   return out;
@@ -12370,18 +12377,18 @@ function wrapStPanels() {
   var all = wrapFinals(wrap.built), L = [];
   if (wrapPerfsN(all, 6).length) L.push(WRAP_ST[0]);
   if (wrapMine(all).length) L.push(WRAP_ST[1]);
-  if (wrapToday(wrap.built).length) L.push(wrap.built === 'morning' ? ['next', 'TODAY'] : WRAP_ST[2]);
-  if (wrap.news.length) L.push(WRAP_ST[3]);
+  if (wrapSideToday().length) L.push(wrap.built === 'morning' ? ['next', 'TODAY'] : WRAP_ST[2]);
+  if (wrapSideNews().length) L.push(WRAP_ST[3]);
   return L;
 }
 function wrapPerfsN(all, n) {
   var out = [], seen = {};
   for (var i = 0; i < all.length; i++) for (var j = 0; j < all[i].ldr.length; j++) {
-    var g = all[i], L = g.ldr[j], s = wrapPerfScore(L, g.lg);
-    if (s < 0.45 || seen[L.full]) continue;
+    var g = all[i], L = g.ldr[j], s = wrapPerfScore(L, g.lg), fav = isFav({ teams: { away: { abbreviation: g.a.ab }, home: { abbreviation: g.h.ab } } }, g.lg);
+    if (s < 0.45 || seen[L.full] || !wrapSideOK(g.lg, fav)) continue;
     seen[L.full] = 1;
     var tm = L.tid === g.a.tid ? g.a : (L.tid === g.h.tid ? g.h : null);
-    out.push({ L: L, g: g, tm: tm, s: s + (isFav({ teams: { away: { abbreviation: g.a.ab }, home: { abbreviation: g.h.ab } } }, g.lg) ? 0.3 : 0) });
+    out.push({ L: L, g: g, tm: tm, s: s + (fav ? 0.3 : 0) });
   }
   out.sort(function (p, q) { return q.s - p.s; });
   return out.slice(0, n);
@@ -12413,14 +12420,15 @@ function wrapStatsHTML() {
     }
     body += '</div>';
   } else if (kind === 'next') {
-    var T = wrapToday(wrap.built);
+    var T = wrapSideToday();
     body = '<div class="stpanel wsp"><div class="stk">' + (wrap.built === 'morning' ? 'TODAY' : 'TOMORROW') + '</div>';
     for (i = 0; i < T.length; i++) { var g = T[i].g, t = T[i].t;
       body += '<div class="wsg' + (T[i].mine ? ' mine' : '') + '"><span class="wsgl">' + esc(T[i].lg.toUpperCase()) + '</span><span class="wsgm">' + esc(wrapCollege(T[i].lg) ? (g.teams.away.short || g.teams.away.name) : nickname(g.teams.away.name)) + ' at ' + esc(wrapCollege(T[i].lg) ? (g.teams.home.short || g.teams.home.name) : nickname(g.teams.home.name)) + '</span><span class="wsgt">' + esc(timeStr(t)) + (g.tv ? ' · ' + esc(g.tv) : '') + '</span></div>'; }
     body += '</div>';
   } else {
     body = '<div class="stpanel wsp"><div class="stk">AROUND THE LEAGUES</div>';
-    for (i = 0; i < wrap.news.length; i++) body += '<div class="wsnw"><span class="wslg">' + esc(String(WRAP_NAME[wrap.news[i].lg] || '').replace('COLLEGE FOOTBALL', 'CFB')) + '</span><b>' + esc(wrap.news[i].h) + '</b>' + (wrap.news[i].d ? '<small>' + esc(wrap.news[i].d) + '</small>' : '') + '</div>';
+    var NW = wrapSideNews();
+    for (i = 0; i < NW.length; i++) body += '<div class="wsnw"><span class="wslg">' + esc(String(WRAP_NAME[NW[i].lg] || '').replace('COLLEGE FOOTBALL', 'CFB')) + '</span><b>' + esc(NW[i].h) + '</b>' + (NW[i].d ? '<small>' + esc(NW[i].d) + '</small>' : '') + '</div>';
     body += '</div>';
   }
   var dl = DAYS[d.getDay()].charAt(0) + DAYS[d.getDay()].substr(1).toLowerCase() + ' ' + MONTHS[d.getMonth()].charAt(0) + MONTHS[d.getMonth()].substr(1).toLowerCase() + ' ' + d.getDate();
