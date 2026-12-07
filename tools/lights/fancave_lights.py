@@ -92,6 +92,9 @@ DEFAULTS = {
                                           # red zone, amber when the other team is in yours, a tense pulse in a close finish (the remote turns it on / off)
     'glow_brightness': 60,
     'glow_lights': [],                    # which lights do the game glow (and pregame / postgame); [] = all of them. The rest do only the shows
+    'home_colors': True,                  # the season's team colors as the room's resting light (bar lights; the TV lights too while no game glows)
+    'home_start': 8, 'home_end': 23,      # ...from 8 AM to 11 PM; at night the lights go back to how they were (no team colors)
+    'home_brightness': 40,                # soft and steady
     'rz_split': True,                     # red zone, with glow_lights set: the bar lights trade the colors of the team inside the 20 (either team); the glow lights pulse red only on your drive
     'rz_pulse': 0.35,                     # how bright that red pulse gets, as a share of glow_brightness (faint by default)
                                           # (touchdowns, scores, wins, milestones). Set it with:  python fancave_lights.py glowlights 192.168.1.101
@@ -305,6 +308,22 @@ class Bulbs:
         """The lights that aren't glow lights (the bar lights): [] when every light glows."""
         g = self.glow_ips()
         return [ip for ip in self.cfg['bulbs'] if ip not in g]
+
+    async def split(self, ips, cols, bri, ms=3000):
+        """The lights in ips split between two colors (one, the other, one...), steady."""
+        from kasa import Module
+        order = list(ips)
+
+        async def paint(d):
+            if Module.Light not in d.modules:
+                return
+            c = (cols[order.index(d.host) % 2] if d.host in order else cols[0]) or 'ffffff'
+            hh, s = hsv_of(c)
+            if not d.is_on:
+                await d.turn_on()
+            await d.modules[Module.Light].set_hsv(hh, s, max(1, min(100, int(bri * soft(self.cfg)))), transition=int(ms))
+
+        await self._each(paint, order)
 
     async def glow(self, c, bri, ms=1500, ips=None):
         """The glow lights (or the lights in ips) to one color at a brightness, fading over ms milliseconds."""
@@ -1299,6 +1318,11 @@ class Watcher:
         self.post = []                                                # postgame: your team's final, for the glow loop (win: ease back; loss: a slow fade)
         self.movie = 0                                                # movie night: no shows or glow until this time (0: off)
         self.glow_said = ''                                          # the glow's last logged state
+        self.mygames = {}                                             # your teams' games seen on the scoreboards (the home colors)
+        self.home_on = bool(cfg.get('home_colors', True))             # the remote's Home colors switch
+        self.hold = 0                                                 # the remote's Hold lights: nothing changes the lights until this time
+        self.home_bar = self.home_tv = ''                             # what the home colors last put on the bar / TV lights ('' = not applied)
+        self.home_said = ''
         self.sound, self.names, self.edges = Sound(cfg), {}, {}       # sound (off unless "sound": true), team names for the calls, what's been called
         self.sc, self.tryspot = {}, {}                               # each glowing game's last score; a score's try / kickoff wait (no red zone glow)
         CFG_TZ[0] = cfg['timezone']
@@ -1356,6 +1380,14 @@ class Watcher:
                 continue
             live, fin = state == 'in', state == 'post'
             ours = [x for x in ('away', 'home') if self.mine(lg, side[x]['team'].get('abbreviation'))]
+            for x in ours:                                            # (the home colors: whose day it is)
+                try:
+                    kt = local_time(ev['date'], self.cfg['timezone'])
+                    self.mygames['%s:%s:%s' % (lg, str(side[x]['team'].get('abbreviation') or '').upper(), ev.get('id'))] = {
+                        'lg': lg, 'ab': str(side[x]['team'].get('abbreviation') or '').upper(), 't': kt.timestamp(), 'day': kt.date(), 'state': state,
+                        'post': (ev.get('season') or {}).get('type') == 3, 'seen': time.time()}
+                except (KeyError, ValueError, TypeError):
+                    pass
             if lg == 'ncaaf' and ((ev.get('season') or {}).get('type') == 3 or re_search(r'\bBowl\b|CFP|College Football Playoff', notes(ev, comp))):
                 ours += [x for x in ('away', 'home') if x not in ours and str(side[x]['team'].get('id')) in BOWL_TEAMS]   # Illinois / Northwestern in a bowl: yours
             big = big_game(lg, ev, comp, side, per, live, fin) if self.cfg['big_games'] else ''
@@ -1739,6 +1771,80 @@ class Watcher:
             return (c1, top if tick % 2 else max(3, top // 5), 900), True
         return (c1, max(3, int(top * {1: 0.7, 0: 0.4, -1: 0.15}[v['lead']])), 3000), False
 
+    HOME_NAME = {'nfl:CHI': 'Bears', 'ncaaf:USC': 'USC', 'ncaaf:WIS': 'Wisconsin', 'mlb:CHW': 'White Sox', 'nba:CHI': 'Bulls', 'nba:SA': 'Spurs', 'nhl:CHI': 'Blackhawks'}
+
+    def home_team(self):
+        """Whose colors the room rests in today: (key like 'nfl:CHI', why).
+        The Bears on a Bears game day; the White Sox in the playoffs (but not over a Bears game); on a college day USC and
+        Wisconsin by the clock (the one playing now, else the next one up; both done: on to the default); otherwise the season's:
+        the Bears from September to the Super Bowl, then the Bulls (a Spurs or Blackhawks game day without the Bulls: them),
+        the White Sox from late March through August."""
+        now, today = time.time(), datetime.date.today()
+        G = [g for g in self.mygames.values() if now - g['seen'] < 6 * 3600]
+        def on(lg, ab, day=today):
+            return [g for g in G if g['lg'] == lg and g['ab'] == ab and g['day'] == day]
+        if on('nfl', 'CHI'):
+            return 'nfl:CHI', 'Bears game day'
+        sox = [g for g in G if g['lg'] == 'mlb' and g['ab'] in ('CHW', 'CWS') and g['post'] and abs((g['day'] - today).days) <= 2]
+        if sox:
+            return 'mlb:CHW', 'White Sox in the playoffs'
+        cf = [g for g in on('ncaaf', 'USC') + on('ncaaf', 'WIS') if g['state'] != 'post']
+        if cf:
+            live = [g for g in cf if g['state'] == 'in']
+            pick = sorted(live or cf, key=lambda g: (g['t'], g['ab'] != 'USC'))[0]
+            return 'ncaaf:' + pick['ab'], ('%s playing now' if live else '%s plays next') % self.HOME_NAME['ncaaf:' + pick['ab']]
+        m, d = today.month, today.day
+        if m >= 9 or m == 1 or (m == 2 and d <= 14):
+            return 'nfl:CHI', 'football season'
+        if m <= 2 or (m == 3 and d < 25):
+            if not on('nba', 'CHI'):
+                if on('nba', 'SA'):
+                    return 'nba:SA', 'Spurs game day'
+                if on('nhl', 'CHI'):
+                    return 'nhl:CHI', 'Blackhawks game day'
+            return 'nba:CHI', 'basketball season'
+        return 'mlb:CHW', 'baseball season'
+
+    def held(self):
+        return bool(self.hold and time.time() < self.hold)
+
+    def home_target(self):
+        """The home colors to show now, or None (switched off, night, movie night)."""
+        if not self.home_on or not self.cfg.get('home_colors', True) or (self.movie and time.time() < self.movie):
+            return None
+        h = datetime.datetime.now().hour
+        a, b = int(self.cfg.get('home_start', 8)), int(self.cfg.get('home_end', 23))
+        if not ((a <= h < b) if a < b else (h >= a or h < b)):
+            return None
+        key, why = self.home_team()
+        return key, why, COLORS.get(key) or ['ffffff', 'ffffff']
+
+    async def home_paint(self, ips, cols, tag):
+        if not ips:
+            return
+        normal = os.path.join(HOME, 'home-normal.json')             # how the lights were before the team colors (put back at night)
+        if not os.path.exists(normal):
+            try:
+                snap = await self.bulbs.snapshot()
+                with open(normal, 'w') as f:
+                    json.dump({k: list(v) if isinstance(v, tuple) else v for k, v in snap.items()}, f)
+            except Exception as e:
+                log('home colors: could not save how the lights were:', type(e).__name__, e)
+        await self.bulbs.split(ips, cols, int(self.cfg.get('home_brightness', 40)), 3000)
+
+    async def home_off(self):
+        """Night / switched off: the lights back to how they were before the team colors."""
+        normal = os.path.join(HOME, 'home-normal.json')
+        ips = [ip for ip in self.cfg['bulbs'] if (self.home_bar and ip in self.bulbs.bar_ips()) or (self.home_tv and ip in self.bulbs.glow_ips())]
+        self.home_bar = self.home_tv = ''
+        try:
+            with open(normal) as f:
+                snap = {k: (v[0], tuple(v[1]) if v[1] else None, v[2], v[3]) for k, v in json.load(f).items()}
+            await self.bulbs.restore_all(snap, 5000, ips)
+            os.remove(normal)
+        except Exception as e:
+            log('home colors: could not put the lights back:', type(e).__name__, e)
+
     def glow_mode(self, v):
         """The glow in words, for the log: whose game, and what the lights are showing."""
         who = '%s %s' % (v['lg'].upper(), v['ab'])
@@ -1790,6 +1896,8 @@ class Watcher:
                 self.say()                                            # check in with the remote's list every 5 minutes
             for k in [k for k, v in self.amb.items() if now - v['at'] > 150]:
                 self.amb.pop(k, None)                                 # not seen for a minute: over, or no longer watched
+            if self.held():
+                continue                                              # the remote's Hold lights: nothing changes them
             pick = None
             if self.movie and now > self.movie:
                 self.movie = 0
@@ -1826,6 +1934,25 @@ class Watcher:
                                                                order.index(v['lg']) if v['lg'] in order else 99))[0]
             if self.bulbs.busy:
                 continue
+            try:                                                      # the home colors: the bar lights (and the TV lights while nothing glows)
+                ht = self.home_target()
+                if ht:
+                    if ht[0] + ht[1] != self.home_said:
+                        self.home_said = ht[0] + ht[1]
+                        log('home colors: %s (%s)' % (self.HOME_NAME.get(ht[0], ht[0]), ht[1]))
+                    if bsaved is None and self.home_bar != ht[0]:
+                        await self.home_paint(self.bulbs.bar_ips(), ht[2], 'bar')
+                        self.home_bar = ht[0]
+                    if not pick and not active and self.home_tv != ht[0]:
+                        await self.home_paint(self.bulbs.glow_ips(), ht[2], 'tv')
+                        self.home_tv = ht[0]
+                elif self.home_bar or self.home_tv:
+                    if self.home_said:
+                        log('home colors: off (night, switched off or movie night), the lights back to how they were')
+                        self.home_said = ''
+                    await self.home_off()
+            except Exception as e:
+                log('home colors failed:', type(e).__name__, e)
             try:
                 bf = self.bar_frame(pick, tick)
                 if bf:
@@ -1836,6 +1963,7 @@ class Watcher:
                 elif bsaved is not None:
                     await self.bulbs.restore_all(bsaved, 2000, list(bsaved))
                     bsaved = None
+                    self.home_bar = ''                                # (the home colors go back on, even over a change made in the Kasa app)
                     log('red zone over: the bar lights are back to how they were')
             except Exception as e:
                 log('red zone bar lights failed:', type(e).__name__, e)
@@ -1844,6 +1972,7 @@ class Watcher:
                     if active and not self.post:                      # (a postgame coming: it does the easing back)
                         await self.bulbs.restore_all(saved, 0, list(saved or {}))
                         active, last = False, None
+                        self.home_tv = ''
                         log('game glow: off, the bulbs are back to how they were')
                     continue
                 if not active:
@@ -1983,7 +2112,9 @@ class Watcher:
         mv = self.movie if self.movie and time.time() < self.movie else 0
         msg = {'cmd': 'here', 'from': 'lights', 'screen': 'lights', 'name': '', 'held': int(f['until'] * 1000) if f else 0, 'glow': self.amb_on,
                'movie': int(mv * 1000), 'quiet': bool(self.cfg.get('quiet_hours', True)), 'quietNow': quiet_now(self.cfg),
-               'showing': 'Movie night: lights off' if mv else (('Only %s @ %s%s' % (f['away'], f['home'], ' + your teams' if self.cfg.get('focus_keep_my_teams', True) else '')) if f else 'Your teams + big games')}
+               'home': {'on': self.home_on, 'team': self.HOME_NAME.get(self.home_team()[0], ''), 'why': self.home_team()[1], 'now': bool(self.home_target())},
+               'hold': int(self.hold * 1000) if self.held() else 0,
+               'showing': 'On hold: nothing changes the lights' if self.held() else 'Movie night: lights off' if mv else (('Only %s @ %s%s' % (f['away'], f['home'], ' + your teams' if self.cfg.get('focus_keep_my_teams', True) else '')) if f else 'Your teams + big games')}
         if self.cfg.get('sound'):                                    # the remote shows its Sound row only once sound is turned on here
             msg['sound'] = {'mode': self.cfg.get('sound_mode', 'all'), 'vol': int(self.cfg.get('sound_volume', 9)), 'tools': self.sound.tools()}
 
@@ -2043,6 +2174,21 @@ class Watcher:
                 hrs = min(float(m.get('hours') or 4), 12)
                 self.movie = time.time() + hrs * 3600 if m.get('on') else 0
                 log('movie night:', ('on for %g hours' % hrs) if self.movie else 'off', '(remote)')
+            elif act == 'home':
+                self.home_on = bool(m.get('on'))
+                self.cfg['home_colors'] = self.home_on
+                try:
+                    save_key('home_colors', self.home_on)
+                except Exception:
+                    pass
+                self.home_bar = self.home_tv = '' if self.home_on else self.home_tv
+                log('home colors:', 'on' if self.home_on else 'off', '(remote)')
+            elif act == 'hold':
+                hrs = min(float(m.get('hours') or 12), 12)
+                self.hold = time.time() + hrs * 3600 if m.get('on') else 0
+                if not self.hold:
+                    self.home_bar = self.home_tv = ''
+                log('lights:', 'on hold (nothing changes them) for up to %g hours' % hrs if self.hold else 'off hold', '(remote)')
             elif act == 'quiet':
                 self.cfg['quiet_hours'] = bool(m.get('on'))
                 try:
@@ -2166,6 +2312,9 @@ class Watcher:
                 continue
             if at > time.time():
                 await asyncio.sleep(at - time.time())
+            if self.held():
+                log('skipped (lights on hold):', label)
+                continue
             tk = asyncio.create_task(asyncio.to_thread(tell_screens, self.cfg, info))   # the TVs jump to the game as the lights go
             self.tasks.add(tk)
             tk.add_done_callback(self.tasks.discard)
@@ -2178,6 +2327,7 @@ class Watcher:
                     except Exception as e:
                         log('sound failed:', type(e).__name__, e)
                 await self.bulbs.play(steps, label)
+                self.home_bar = self.home_tv = ''                     # after a show: the home colors back (even over a change made in the Kasa app)
             except Exception as e:
                 log('show failed:', type(e).__name__, e)
 
