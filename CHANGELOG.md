@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: the bar lights show who's in the red zone
+- One rule per set of lights. The bar lights show whoever is inside the 20: your team's colors on your drive, the other team's colors on theirs (Arizona red and white driving on the Eagles). The TV lights pulse (faint red) only on your team's drive; on the other team's they stay on your steady glow (or the close-finish pulse). The amber warning is gone: it read like a team color (gold) and wasn't one. With every light glowing (no glow_lights), the other team's drive shows their colors back and forth instead of amber. Premier games: the bar lights show whoever's driving, the TV lights pulse red.
+
 ## Dec 6 2026: lights that drop out of a show get put back
 - During a Bills touchdown show (a close game), bar light .52 stopped answering for a moment ("not a KLAP message") and missed being put back, so it could stay on a show color. Now a light that drops out during a show is put back after the show (up to 3 tries, a few seconds apart), and one that doesn't answer before the show is asked again so it can be put back. The log says when it happens.
 - The log now says what the game glow is doing each time it changes (ahead / behind / tied, red zone, the other team inside your 20, close finish), so it's easy to tell why the lights look the way they do.

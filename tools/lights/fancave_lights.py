@@ -92,7 +92,7 @@ DEFAULTS = {
                                           # red zone, amber when the other team is in yours, a tense pulse in a close finish (the remote turns it on / off)
     'glow_brightness': 60,
     'glow_lights': [],                    # which lights do the game glow (and pregame / postgame); [] = all of them. The rest do only the shows
-    'rz_split': True,                     # red zone, with glow_lights set: the glow lights pulse red, the other lights (the bar) trade the team's colors
+    'rz_split': True,                     # red zone, with glow_lights set: the bar lights trade the colors of the team inside the 20 (either team); the glow lights pulse red only on your drive
     'rz_pulse': 0.35,                     # how bright that red pulse gets, as a share of glow_brightness (faint by default)
                                           # (touchdowns, scores, wins, milestones). Set it with:  python fancave_lights.py glowlights 192.168.1.101
     'glow_big_games': True,               # none of your teams playing: the glow follows a premier game (NFL prime time, a conference title game,
@@ -1634,7 +1634,8 @@ class Watcher:
                 self.call_later('%s in the red zone%s.' % (nm, ', ' + dd if dd else ''), 'redzone')
             if self.edge(gid + ':tense', tense):
                 self.call_later('Close finish. ' + self.score_words(gid), 'close')
-        self.amb[gid] = {'lg': lg, 'ab': ab(me), 'cols': team_colors(lg, side[me]['team']), 'lead': (my > th) - (my < th),
+        self.amb[gid] = {'lg': lg, 'ab': ab(me), 'cols': team_colors(lg, side[me]['team']), 'ocols': team_colors(lg, side[op]['team']), 'oab': ab(op),
+                         'lead': (my > th) - (my < th),
                          'rz': rz, 'opp': opp, 'tense': tense, 'at': time.time(), 'focus': self.is_focus(lg, gid, ab('away'), ab('home')), 'pre': False}
 
     def glow_lead(self, lg, gid, comp, side, sa, sh, per, big):
@@ -1709,8 +1710,9 @@ class Watcher:
             if self.rz_split():                                       # (split: the glow lights pulse red, the bar lights get the colors)
                 return ('ff0000', self.rz_faint(top, tick), 1900), True
             return (c1 if tick % 2 else c2, top, 1500), True
-        if v['opp']:                                                  # the other team in your red zone: amber, breathing
-            return ('ffb400', top if tick % 2 else max(3, top // 4), 1500), True
+        if v['opp'] and not self.rz_split():                          # the other team in your red zone, every light glowing: their colors
+            o = v.get('ocols') or ['ffb400', 'ffffff']                  # back and forth (split: the bar lights show it; the TV lights stay calm)
+            return ((o[0] or 'ffffff') if tick % 2 else (o[1] or o[0] or 'ffffff'), top, 1500), True
         if v['tense']:                                                # a close finish: your color, pulsing faster
             return (c1, top if tick % 2 else max(3, top // 5), 900), True
         return (c1, max(3, int(top * {1: 0.7, 0: 0.4, -1: 0.15}[v['lead']])), 3000), False
@@ -1726,7 +1728,7 @@ class Watcher:
         if v['rz']:
             return who + (': red zone, TV lights pulse red, bar lights team colors' if split else ': red zone, team colors back and forth')
         if v.get('opp'):
-            return who + ': the other team inside your 20, TV lights amber pulse'
+            return who + ': %s inside your 20, ' % v.get('oab', 'the other team') + ('bar lights their colors, TV lights steady' if split else 'their colors back and forth')
         if not v['lead']:
             return who + ': tied' + (', close finish (fast pulse)' if v['tense'] else '')
         if v.get('neutral'):
@@ -1743,11 +1745,13 @@ class Watcher:
         return bool(self.cfg.get('rz_split', True)) and bool(self.bulbs.bar_ips())
 
     def bar_frame(self, v, tick):
-        """Red zone, split: the bar lights trade the team's colors (the team with the ball), at the glow brightness. Else None."""
-        if not v or v.get('pre') or v.get('pick_pre') or not v.get('rz') or not self.rz_split():
+        """Red zone, split: the bar lights trade the colors of the team inside the 20 (yours, or the other team on its drive
+        toward your end zone; a premier game: the team with the ball), at the glow brightness. Else None."""
+        if not v or v.get('pre') or v.get('pick_pre') or not (v.get('rz') or v.get('opp')) or not self.rz_split():
             return None
-        c1 = v['cols'][0] or 'ffffff'
-        c2 = v['cols'][1] or c1
+        C = v['cols'] if v.get('rz') else (v.get('ocols') or ['ffb400', 'ffffff'])
+        c1 = C[0] or 'ffffff'
+        c2 = C[1] or c1
         top = max(5, min(100, int(self.cfg.get('glow_brightness', 60))))
         return (c1 if tick % 2 else c2, top, 1500)
 
@@ -1803,7 +1807,7 @@ class Watcher:
                 if bf:
                     if bsaved is None:
                         bsaved = await self.bulbs.snapshot(self.bulbs.bar_ips())
-                        log('red zone: the bar lights take the team colors, the glow lights pulse red')
+                        log('red zone: the bar lights take the colors of the team inside the 20')
                     await self.bulbs.glow(*bf, ips=self.bulbs.bar_ips())
                 elif bsaved is not None:
                     await self.bulbs.restore_all(bsaved, 2000, list(bsaved))
