@@ -1873,21 +1873,22 @@ class Watcher:
         return bool(self.cfg.get('rz_split', True)) and bool(self.bulbs.bar_ips())
 
     def bar_frame(self, v, tick):
-        """Red zone, split: the bar lights trade the colors of the team inside the 20 (yours, or the other team on its drive
-        toward your end zone; a premier game: the team with the ball), at the glow brightness. Else None."""
+        """Red zone, split: the bar lights in the colors of the team inside the 20 (yours, or the other team on its drive
+        toward your end zone; a premier game: the team with the ball), steady, split 2 and 1 between its two colors. Else None."""
         if not v or v.get('pre') or v.get('pick_pre') or not (v.get('rz') or v.get('opp')) or not self.rz_split():
             return None
         C = v['cols'] if v.get('rz') else (v.get('ocols') or ['ffb400', 'ffffff'])
         c1 = C[0] or 'ffffff'
         c2 = C[1] or c1
         top = max(5, min(100, int(self.cfg.get('glow_brightness', 60))))
-        return (c1 if tick % 2 else c2, top, 1500)
+        return ((c1, c2), top)                                        # steady: the bar lights split between the two colors (2 and 1), no pulsing
 
     async def glow_loop(self):
         """Game glow: every 2 seconds, the bulbs follow your live game (a show plays over it, then the glow comes back).
         When the game ends, or you turn it off, the bulbs go back to how they were."""
         saved, active, last, tick, order = None, False, None, 0, list(LEAGUES)
         bsaved = None                                                 # the bar lights as they were, while the red zone has them
+        bar_last = None
         while True:
             await asyncio.sleep(2)
             tick += 1
@@ -1959,7 +1960,10 @@ class Watcher:
                     if bsaved is None:
                         bsaved = await self.bulbs.snapshot(self.bulbs.bar_ips())
                         log('red zone: the bar lights take the colors of the team inside the 20')
-                    await self.bulbs.glow(*bf, ips=self.bulbs.bar_ips())
+                        bar_last = None
+                    if bf != bar_last:                                # set once (and again only if the team inside the 20 changes)
+                        await self.bulbs.split(self.bulbs.bar_ips(), list(bf[0]), bf[1], 1500)
+                        bar_last = bf
                 elif bsaved is not None:
                     await self.bulbs.restore_all(bsaved, 2000, list(bsaved))
                     bsaved = None

@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: red zone bar lights hold still
+- During a red zone the bar lights no longer flip back and forth every 2 seconds: they're set once, split between the driving team's two colors (two bulbs one color, one the other), steady, and go back to the home colors when the drive ends. The TV lights still do the faint red pulse on your team's drive.
+
 ## Dec 6 2026: Matchup Stats panels stay up longer
 - Each Matchup Stats panel now stays 20 seconds (was 15), with the pictures and league news in the rotation; IN PICTURES and AROUND THE NFL change pictures every 10 seconds (two per visit). `?statsec=` still sets it.
 
