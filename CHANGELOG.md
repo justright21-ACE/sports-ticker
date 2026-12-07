@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: AROUND THE NFL on Matchup Stats
+- The league's other news that rides along in a game's feed now has its own panel at the end of the Matchup Stats rotation: AROUND THE NFL (AROUND COLLEGE FOOTBALL, THE NBA, THE NHL...), with a blue LEAGUE NEWS · NOT FROM THIS GAME tag, in a darker frame than the game's own panels: the story's photo, headline, summary and time, a new one every 7.5 seconds (up to 6). Stories about this game's two teams stay out of it (they belong to the game). `?statleague=0` off.
+
 ## Dec 6 2026: home colors, and Hold lights
 - The room rests in the season's team colors, soft and steady (40%), split between the team's two colors across the bulbs: the bar lights always, and the TV lights whenever no game is glowing (a game's glow, red zones and shows still take them as before, and the home colors come back after). Whose colors: the Bears on a Bears game day; the White Sox in the playoffs (never over a Bears game); on a college day USC and Wisconsin by the clock (whoever's playing now, else whoever plays next; same kickoff: USC; both done: on to the default); otherwise the season's: the Bears from September through the Super Bowl, then the Bulls (a Spurs or Blackhawks game day without a Bulls game: theirs; basketball waits for football to end), and the White Sox from late March through August.
 - Only from 8 AM to 11 PM (`home_start` / `home_end`); at night, when switched off, or on movie night the lights go back to how they were before the team colors that day.
