@@ -9848,10 +9848,21 @@ var upsetSeen = {}, upsetPrimed = false, upsetShown = {};
    ESPN's game page lists highlight clips; the big screen borrows a new clip's photo and headline (below).
    (Playing the clips themselves was retired Dec 1 2026: no TV browser here played them well.) */
 function parseVideos(data) {
-  var V = (data && data.videos) || [], out = [];
+  var V = (data && data.videos) || [], out = [], keys = [], hc = (data && data.header && data.header.competitions && data.header.competitions[0]) || {}, k, j;
+  for (k = 0; k < (hc.competitors || []).length; k++) { var tm = hc.competitors[k].team || {}; if (tm.name) keys.push(String(tm.name).toLowerCase()); if (tm.location) keys.push(String(tm.location).toLowerCase()); if (tm.abbreviation) keys.push(String(tm.abbreviation).toLowerCase()); }
+  var BP = (data && data.boxscore && data.boxscore.players) || [];             // and the players in this game (a clip's title names the player more often than the team)
+  for (k = 0; k < BP.length; k++) for (j = 0; j < (BP[k].statistics || []).length; j++) {
+    var AT = BP[k].statistics[j].athletes || [];
+    for (var q = 0; q < AT.length; q++) { var ln = String((AT[q].athlete && AT[q].athlete.lastName) || ((AT[q].athlete && AT[q].athlete.displayName) || '').split(' ').pop() || '').toLowerCase(); if (ln.length > 3) keys.push(ln); }
+  }
   for (var i = 0; i < V.length; i++) {
     var v = V[i] || {}, th = v.thumbnail || (v.posterImages && v.posterImages['default'] && v.posterImages['default'].href) || '';
     if (!v.id || !th) continue;
+    if (hc.competitors && keys.length) {                                          // only this game's clips (another game's can ride along in the feed)
+      var tt = String((v.headline || '') + ' ' + (v.description || '')).toLowerCase(), hit = false;
+      for (j = 0; j < keys.length && !hit; j++) if (keys[j].length > 1 && new RegExp('\\b' + keys[j].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(tt)) hit = true;
+      if (!hit) continue;
+    }
     out.push({ id: String(v.id), title: v.headline || v.description || 'Highlight', at: Date.parse(v.originalPublishDate || v.lastModified || '') || 0, thumb: th });
   }
   return out;
@@ -9865,7 +9876,22 @@ function parsePhotos(data) {
     seen[u] = 1; out.push({ thumb: u, title: String(im.caption || im.alt || title || ''), cap: String(im.caption || '') });
   };
   var A = [].concat((data && data.article) ? [data.article] : [], (data && data.news && data.news.articles) || []), i, j;
-  for (i = 0; i < A.length; i++) for (j = 0; j < ((A[i] && A[i].images) || []).length; j++) add(A[i].images[j], A[i].headline);
+  /* the summary's "news" is the league's news, not this game's (Dec 6: a 49ers photo at halftime of Texans-Steelers): a story counts
+     only if it names one of these two teams; the game's own story (data.article) always does */
+  var hc = (data && data.header && data.header.competitions && data.header.competitions[0]) || {}, names = [];
+  for (i = 0; i < (hc.competitors || []).length; i++) { var tm = hc.competitors[i].team || {};
+    if (tm.name) names.push(String(tm.name).toLowerCase()); if (tm.location) names.push(String(tm.location).toLowerCase()); if (tm.displayName) names.push(String(tm.displayName).toLowerCase()); }
+  var ours = function (x) {
+    if (!names.length) return true;
+    var txt = [x.headline, x.description, x.linkText].join(' ').toLowerCase();
+    for (var k = 0; k < ((x && x.images) || []).length; k++) txt += ' ' + String(x.images[k].caption || '').toLowerCase();
+    for (var n = 0; n < names.length; n++) if (names[n].length > 2 && txt.indexOf(names[n]) >= 0) return true;
+    return false;
+  };
+  for (i = 0; i < A.length; i++) {
+    if (!A[i] || (i > 0 || !data.article) && !ours(A[i])) continue;
+    for (j = 0; j < (A[i].images || []).length; j++) add(A[i].images[j], A[i].headline);
+  }
   return out.slice(0, 8);
 }
 var HL_WINDOW = 12 * 3600000;                       // a clip's photo counts for 12 hours

@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: only this game's pictures
+- Halftime of Texans-Steelers showed a 49ers photo: ESPN's game feed also carries the league's news, and its photos were treated as the game's. Now a story's photos count only if it names one of the two teams (the game's own story always counts), and a highlight clip only if its title names one of the teams or a player in this game. Same for the halftime top play, IN PICTURES and the scoring pictures.
+
 ## Dec 6 2026: pictures on Matchup Stats
 - IN PICTURES: a new panel in the Matchup Stats rotation (after SCORING; before kickoff, last), once ESPN has pictures for the game: the newest highlight clip stills first (with a play mark), then the photos on ESPN's stories for the game, one big at a time with its caption, a new one every 7.5 seconds, up to 8. Pictures are linked from ESPN, never copied. `?statpics=0` off.
 - SCORING with pictures: each scoring play gets a small picture: its highlight clip's still (matched by the scorer's last name in the clip's title), or the scorer's ESPN headshot until the clip is posted.
