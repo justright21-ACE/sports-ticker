@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 7 2026: Lights off on the remote
+- A **Lights off** button leads the remote's Lights row. It turns every FanCave light off (the bar lights and the TV string lights; not the porch light or the plugs) and nothing turns them back on: no shows, glow, home colors or postgame, even after the tablet restarts or updates itself. The button turns red (LIGHTS OFF: tap to turn on). Tap it again and the lights come back the way they were (any that were already off: soft warm white), then the usual rules take over.
+- Hold lights now also lasts through a restart or an update (it used to drop, and the home colors would paint again).
+- Fixed: the remote's sound Test button (it could fail to start).
+
 ## Dec 7 2026: the side screens' Nightcap sticks to football in football season
 - From Aug 20 to Feb 15, Tonight's Finals (matchup screen) and The Night in Numbers (Matchup Stats) leave out hockey and basketball, except games with your teams (Bulls, Blackhawks, Spurs...). That covers the finals, top performers, tomorrow's games and the news. The main TV's Wrap is unchanged. `?wrapsidefb=0` turns it off.
 
