@@ -1796,7 +1796,9 @@ class Watcher:
                     log('postgame failed:', type(e).__name__, e)
                 continue
             if self.amb_on and self.amb and not self.movie:
-                pick = sorted(self.amb.values(), key=lambda v: (not v['focus'], bool(v.get('neutral')),       # the game you hold, your teams, then
+                pick = sorted(self.amb.values(), key=lambda v: (not v['focus'],                                # the game you hold, then football
+                                                               v['lg'] not in ('nfl', 'ncaaf'),                               # (yours or a premier game) over every
+                                                               bool(v.get('neutral')),                                        # other sport (the Blackhawks wait), your teams, then
                                                                PREMIER.index(v['big']) if v.get('big') in PREMIER else 0,   # the biggest premier game,
                                                                v.get('margin', 0) if v.get('neutral') else 0,                # the closest one
                                                                order.index(v['lg']) if v['lg'] in order else 99))[0]
