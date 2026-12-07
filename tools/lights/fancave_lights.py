@@ -225,6 +225,7 @@ def hsv_of(h):
 class Bulbs:
     def __init__(self, cfg):
         self.cfg, self.devs, self.busy = cfg, {}, False
+        self.failed = set()                                         # bulbs that dropped a command (a show puts them back after)
 
     def _creds(self):
         from kasa import Credentials
@@ -258,6 +259,7 @@ class Bulbs:
                     except Exception:
                         pass
                 log('bulb', ip, 'skipped:', type(e).__name__, e)
+                self.failed.add(ip)
         await asyncio.gather(*(one(ip) for ip in (ips if ips is not None else self.cfg['bulbs'])))
 
     async def close(self):
@@ -327,7 +329,12 @@ class Bulbs:
 
     async def _play(self, steps, label=''):
         from kasa import Module
+        self.failed = set()
         saved = await self.snapshot()
+        if self.failed:                                             # one didn't answer: ask it again, or it can't be put back after
+            again, self.failed = list(self.failed), set()
+            await asyncio.sleep(1)
+            saved.update(await self.snapshot(again))
         log('show', label, '(%d changes)' % len(steps))
         order = list(self.cfg['bulbs'])
         top = int(self.cfg['brightness']) * soft(self.cfg)
@@ -359,6 +366,16 @@ class Bulbs:
             await self._each(paint)
             await asyncio.sleep(max(0.1, step - (time.time() - t0)))
         await self._each(lambda d: self._restore(d, saved.get(d.host)))
+        for tries in range(3):                                      # a bulb that dropped out during the show: put it back too, or it stays
+            back = [ip for ip in self.failed if ip in saved]        # stuck on a show color (Bills blue, Dec 6)
+            if not back:
+                break
+            self.failed = set()
+            await asyncio.sleep(2 + 2 * tries)
+            log('show over: putting back', ', '.join(back), '(it dropped out during the show)')
+            await self._each(lambda d: self._restore(d, saved.get(d.host)), back)
+        if self.failed:
+            log('show over: could not put back', ', '.join(sorted(self.failed)), '- it may be stuck on a show color until the next show or glow change')
 
     async def _restore(self, d, s, ms=0):
         from kasa import Module
@@ -1261,6 +1278,7 @@ class Watcher:
         self.done = self._load_done()                                 # milestones already celebrated (kept in milestones-done.json)
         self.post = []                                                # postgame: your team's final, for the glow loop (win: ease back; loss: a slow fade)
         self.movie = 0                                                # movie night: no shows or glow until this time (0: off)
+        self.glow_said = ''                                          # the glow's last logged state
         self.sound, self.names, self.edges = Sound(cfg), {}, {}       # sound (off unless "sound": true), team names for the calls, what's been called
         self.sc, self.tryspot = {}, {}                               # each glowing game's last score; a score's try / kickoff wait (no red zone glow)
         CFG_TZ[0] = cfg['timezone']
@@ -1697,6 +1715,24 @@ class Watcher:
             return (c1, top if tick % 2 else max(3, top // 5), 900), True
         return (c1, max(3, int(top * {1: 0.7, 0: 0.4, -1: 0.15}[v['lead']])), 3000), False
 
+    def glow_mode(self, v):
+        """The glow in words, for the log: whose game, and what the lights are showing."""
+        who = '%s %s' % (v['lg'].upper(), v['ab'])
+        split = self.rz_split()
+        if v.get('pre'):
+            return who + ': pregame fade-in'
+        if v.get('pick_pre'):
+            return 'your pick, before kickoff: both teams, soft'
+        if v['rz']:
+            return who + (': red zone, TV lights pulse red, bar lights team colors' if split else ': red zone, team colors back and forth')
+        if v.get('opp'):
+            return who + ': the other team inside your 20, TV lights amber pulse'
+        if not v['lead']:
+            return who + ': tied' + (', close finish (fast pulse)' if v['tense'] else '')
+        if v.get('neutral'):
+            return who + ' leading (%s)' % v.get('big', '') + (', close finish (fast pulse)' if v['tense'] else '')
+        return who + (' ahead' if v['lead'] > 0 else ' behind') + (', close finish (fast pulse)' if v['tense'] else '')
+
     def rz_faint(self, top, tick):
         """The red zone's red on the TV lights: a faint, slow pulse (between about 35% and 12% of the glow brightness;
         rz_pulse in lights.json sets the top, 0.35 by default)."""
@@ -1786,6 +1822,10 @@ class Watcher:
                     saved, active = await self.bulbs.snapshot(self.bulbs.glow_ips()), True
                     log('game glow: on for', pick['lg'].upper(), pick['ab'] + (' (leading, %s)' % pick['big'] if pick.get('neutral') else ''))
                 frame, pulse = self.glow_frame(pick, tick)
+                md = self.glow_mode(pick)
+                if md != self.glow_said:                              # what the lights are doing, in the log (once per change)
+                    self.glow_said = md
+                    log('game glow:', md)
                 if pulse or frame != last:
                     await self.bulbs.glow(*frame)
                     last = frame
