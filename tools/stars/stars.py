@@ -204,8 +204,33 @@ def team_candidates(tid, leaders, season):
     return cands
 
 
+ROSTERS = {}
+OUT_STATUS = re.compile(r'injured reserve|^out$|suspend|physically unable|non-football|reserve', re.I)
+
+
+def roster(tid):
+    """The team's current roster from ESPN: {athlete id: injury / roster status ('' when healthy)}. None if it can't be read."""
+    if tid in ROSTERS: return ROSTERS[tid]
+    d = fetch(ESPN + 'football/nfl/teams/%s/roster' % tid) or {}
+    out = {}
+    for grp in d.get('athletes') or []:
+        for a in grp.get('items') or []:
+            inj = ' '.join(str(i.get('status') or '') for i in (a.get('injuries') or []))
+            st = (a.get('status') or {}).get('name') or ''
+            out[str(a.get('id'))] = (inj + ' ' + ('' if st.lower() == 'active' else st)).strip()
+    ROSTERS[tid] = out if out else None
+    return ROSTERS[tid]
+
+
 def pick_star(tid, ab, leaders, cache, season):
     cands = team_candidates(tid, leaders, season)
+    ro = roster(tid)
+    if ro is not None:                                       # season leaders include players who've been cut, traded or hurt
+        for aid in list(cands):                              # (Aaron Rodgers, cut by the Steelers in Nov 2026): only players on the
+            if aid not in ro:                                # roster now, and not out for the game
+                log('   %-3s %s: not on the roster now, skipped' % (ab, aid)); cands.pop(aid)
+            elif OUT_STATUS.search(ro[aid]):
+                log('   %-3s %s: %s, skipped' % (ab, aid, ro[aid])); cands.pop(aid)
     scored = sorted(((star_score(x['ranks']), aid) for aid, x in cands.items()), reverse=True)[:6]
     best = None
     for s, aid in scored:
