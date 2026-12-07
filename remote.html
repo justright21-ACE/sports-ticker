@@ -28,6 +28,7 @@
   .scr b { font-size: 15px; } .scr span { display: block; font-size: 13px; color: #9aa6c4; } .scr em { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 800; color: #0b1020; background: #f5b800; padding: 3px 7px; border-radius: 6px; }
   .none { padding: 14px; color: #9aa6c4; font-size: 14px; }
   .big { display: block; width: 100%; padding: 16px; border-radius: 14px; border: 0; background: #f5b800; color: #0b1020; font-size: 17px; font-weight: 900; letter-spacing: .5px; margin-top: 14px; }
+  .big.alt { background: #1c2647; color: #fff; border: 1px solid #2f3a5e; margin-top: 10px; } .big.alt small { display: block; font-size: 12px; font-weight: 600; color: #9aa6c4; letter-spacing: 0; margin-top: 3px; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .btn { padding: 14px 10px; border-radius: 12px; border: 1px solid #2f3a5e; background: #172042; color: #fff; font-size: 15px; font-weight: 800; text-align: center; }
   .btn small { display: block; font-size: 12px; color: #9aa6c4; font-weight: 600; margin-top: 2px; } .btn:disabled { opacity: .35; }
@@ -84,6 +85,7 @@
   <div class="card" id="screens"><div class="none">Looking for screens…</div></div>
 
   <button class="big" id="normal">BACK TO NORMAL</button>
+  <button class="big alt" id="reloadTv">REFRESH SCREENS<small>reloads every TV's page, like pressing refresh on each one</small></button>
 
   <h2>Send to</h2>
   <div class="chips" id="to"><button class="chip on" data-v="all">Every screen</button><button class="chip" data-v="main">Main TV</button><button class="chip" data-v="side">Side TVs</button></div>
@@ -129,7 +131,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-06b';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-06c';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -437,6 +439,10 @@ function crunchOf(g) {
   return g.per > last || secs <= 300;
 }
 $('normal').onclick = function () { send({ cmd: 'normal', to: 'all' }, 'Every screen back to normal'); };
+$('reloadTv').onclick = function () {
+  send({ cmd: 'reload', to: 'all', time: Date.now() }, 'Refreshing every screen: back in about 10 seconds');
+  setTimeout(function () { screens = {}; drawScreens(); ping(); }, 12000);     // then ask who's back
+};
 $('wrap').onclick = function () { send({ cmd: 'page', page: 'wrap', to: 'main', hold: hold }, 'The Wire Wrap on the main TV' + holdLabel()); };
 $('rq').onclick = function () { send({ cmd: 'page', page: 'rq', to: 'main', hold: hold }, 'Recruiting on the main TV' + holdLabel()); };
 $('refresh').onclick = ping; $('reload').onclick = loadGames;

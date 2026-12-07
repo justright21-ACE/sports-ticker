@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: REFRESH SCREENS on the remote
+- A new button under BACK TO NORMAL: REFRESH SCREENS reloads every TV's page at once (a second or two apart), as if you'd pressed refresh on each: the newest version and a fresh line to the tablet. The Screens list fills back in about 10 seconds later. A refresh that arrives late (a screen catching up after its line came back) is ignored if it's more than 3 minutes old.
+
 ## Dec 6 2026: screens notice a dead line to the tablet and reconnect
 - Sunday night the remote reached the tablet (the lights took the Blackhawks pick) but none of the TVs: their lines to the tablet looked open but had quietly died (a Wi-Fi blip can do that), and nothing noticed until each page was reloaded. The tablet now sends a keepalive every 25 seconds that the pages can see (like ntfy.sh's). A TV that hears nothing, not even that, for 70 seconds (ntfy.sh: 150) opens its line again and asks for what it missed in between (`?since=`, the last 2 minutes at most), so a remote tap during the gap still lands. The remote does the same for its screen list. Needs the tablet update; until then the pages behave as before.
 

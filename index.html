@@ -6237,7 +6237,7 @@ function lightsListen(since) {                    // one line to ntfy.sh for bot
    link has &remote=<code> (remembered on that TV after the first time). The code is never in this file.
    Commands: {cmd:'game', lg, id, away, home, to, hold} put a game up; {cmd:'redzone', on, sport} the matchup screen's red
    zone on / off (sport 'nba' / 'ncaab': basketball crunch time); {cmd:'page', page:'wrap'|'rq', hold} the Wire Wrap or RECRUITING on the main screen;
-   {cmd:'normal', to} back to normal; {cmd:'ping'} every screen answers {cmd:'here', screen, name, showing, held}.
+   {cmd:'normal', to} back to normal; {cmd:'reload', to, time} start the page over; {cmd:'ping'} every screen answers {cmd:'here', screen, name, showing, held}.
    to: 'all', 'main', 'side' (matchup + stats), 'matchup', 'stats'. hold: seconds (0 = until "back to normal", at
    most 4 hours). While the remote holds a screen, kickoffs, crunch time, touchdown jumps and the lights wait. */
 var rm = { code: '', topic: '', pin: null, page: null, rz: null, rzs: '', id: 'tv' + Math.floor(Math.random() * 1e9).toString(36), said: 0, saveWrap: null, saveRq: null };
@@ -6295,6 +6295,11 @@ function rmMsg(m) {
   if (!m || !m.cmd || m.cmd === 'here') return;
   if (m.cmd === 'ping') return rmSay();
   if (!rmFor(m.to)) return;
+  if (m.cmd === 'reload') {                                            // the remote's REFRESH SCREENS: start this page over (the newest version, a fresh line)
+    if (m.time && m.time < new Date().getTime() - 3 * 60000) return;     // (an old one replayed: no)
+    setTimeout(reloadNow, 300 + Math.floor(Math.random() * 2500));       // not every screen at the same instant
+    return;
+  }
   var hold = Math.min(+m.hold > 0 ? +m.hold : 4 * 3600, 4 * 3600) * 1000;
   if (m.cmd === 'game' && m.lg) {
     if (!lightsGame(m)) {                                                // not a game this screen has: fetch it on its own (a lower-ranked college game, say)
