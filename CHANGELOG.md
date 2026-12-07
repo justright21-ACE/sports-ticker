@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 6 2026: Edwards' Sports Wire
+- The name is your last name, Edwards, so the ticker now reads EDWARDS' SPORTS WIRE (it said EDWARD'S): top left of every screen, the browser tabs, the halftime show, the settings page and the remote's home-screen name.
+
 ## Dec 6 2026: the Nightcap on all three TVs
 - When the Wire Wrap comes on at the end of the night, the side screens join it instead of lingering on a finished game. The matchup screen (corner monitor) shows TONIGHT'S FINALS: one final at a time, your teams first and then the biggest games, with both helmets facing each other, the score, a line on how it was won, the player of the game and what's next. Matchup Stats (right TV) shows THE NIGHT IN NUMBERS: top performers, your teams' results, tomorrow's games and around the leagues (a panel you've pinned still sticks).
 - The remote's WIRE WRAP button now reaches all three TVs (it was the main TV only). A side screen goes back to its games when the Wrap ends. `?wrapsides=0` keeps a side screen out of it.

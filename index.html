@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Edward's Sports Wire</title>
+<title>Edwards' Sports Wire</title>
 <!-- FanCave: the old name stays in this note, so TVs still on an older version see this as the ticker and reload into it -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Barlow+Condensed:500,600,700&display=swap">
 <!--
@@ -2901,7 +2901,7 @@
 <div id="shift">
   <div id="top">
     <div id="tabs"></div>
-    <div id="brand">Edward's Sports <span>Wire</span></div>
+    <div id="brand">Edwards' Sports <span>Wire</span></div>
     <div id="clock"></div>
     <div id="holstrip"></div>
   </div>
@@ -8084,7 +8084,7 @@ function htHTML(h, seg, loop) {
   var A = h.T.away, H = h.T.home, ca = htCol(A), ch = htCol(H), lg = h.lg, i;
   if (HT_SEGS[seg][0] === 'title') {
     var left = htLeft(h);
-    return '<div class="htrays"></div><div class="httc"><div class="htbig">HALFTIME</div><div class="htsub">EDWARD\u2019S SPORTS WIRE HALFTIME SHOW</div><div class="htrow">' +
+    return '<div class="htrays"></div><div class="httc"><div class="htbig">HALFTIME</div><div class="htsub">EDWARDS\u2019 SPORTS WIRE HALFTIME SHOW</div><div class="htrow">' +
            '<div class="httm">' + rqLogo({ logo: A.logo, ab: A.ab }, 20) + '<div class="htnm">' + esc(htName(A, lg).toUpperCase()) + '</div><div class="htrec">' + esc(A.rec) + '</div></div>' +
            '<div class="htsc">' + A.score + '<i>–</i>' + H.score + '</div>' +
            '<div class="httm">' + rqLogo({ logo: H.logo, ab: H.ab }, 20) + '<div class="htnm">' + esc(htName(H, lg).toUpperCase()) + '</div><div class="htrec">' + esc(H.rec) + '</div></div></div>' +
