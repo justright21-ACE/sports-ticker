@@ -215,6 +215,12 @@
   "photo": null,
   "v": 4
  },
+ "wwe:wiki:Chad Gable": {
+  "at": "2026-12-08T21:37:14.627922+00:00",
+  "name": "Chad Gable",
+  "photo": null,
+  "v": 4
+ },
  "wwe:wiki:Chelsea Green": {
   "at": "2026-12-05T18:28:37.801615+00:00",
   "name": "Chelsea Green",
@@ -226,6 +232,20 @@
    "score": 1.4,
    "src": "data/stars/chelsea-green-6b9f0995af.png",
    "year": 2025
+  },
+  "v": 4
+ },
+ "wwe:wiki:Ethan Page": {
+  "at": "2026-12-08T21:37:14.627922+00:00",
+  "name": "Ethan Page",
+  "photo": {
+   "credit": "Page photo: Brandon Oliver, CC BY 2.0 (Wikimedia Commons)",
+   "file": "File:Ethan Page (cropped).jpg",
+   "kind": "cut",
+   "page": "https://commons.wikimedia.org/wiki/File:Ethan_Page_(cropped).jpg",
+   "score": 1.03,
+   "src": "data/stars/ethan-page-d95ae0cc73.png",
+   "year": 2019
   },
   "v": 4
  },
