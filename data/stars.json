@@ -1,161 +1,6 @@
 {
- "updated": "2026-12-07T23:23:57.459592+00:00",
- "nfl": {
-  "401873108": {
-   "date": "2026-12-08T01:15Z",
-   "name": "DAL @ SEA",
-   "marquee": true,
-   "matchups": [
-    {
-     "kind": "QB VS RECEIVER",
-     "a": {
-      "id": "2577417",
-      "name": "Dak Prescott",
-      "pos": "QB",
-      "jersey": "4",
-      "team": "DAL",
-      "teamName": "Dallas Cowboys",
-      "teamNick": "Cowboys",
-      "color": "002a5c",
-      "alt": "b0b7bc",
-      "years": 10,
-      "age": 33,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/2577417.png",
-      "score": 2.13,
-      "star": 1.38,
-      "known": 0.75,
-      "ranks": {
-       "passingYards": 4,
-       "passingTouchdowns": 2,
-       "rushingTouchdowns": 32
-      },
-      "season": {
-       "completions": "295",
-       "passingAttempts": "448",
-       "completionPct": "65.8",
-       "passingYards": "3,340",
-       "yardsPerPassAttempt": "7.5",
-       "passingTouchdowns": "27",
-       "interceptions": "7",
-       "longPassing": "53",
-       "sacks": "18",
-       "QBRating": "101.6",
-       "rushingAttempts": "35",
-       "rushingYards": "137",
-       "yardsPerRushAttempt": "3.9",
-       "rushingTouchdowns": "3",
-       "longRushing": "14"
-      },
-      "first": "Dak",
-      "last": "Prescott",
-      "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/2577417.png",
-       "kind": "head",
-       "credit": ""
-      }
-     },
-     "b": {
-      "id": "4430878",
-      "name": "Jaxon Smith-Njigba",
-      "pos": "WR",
-      "jersey": "11",
-      "team": "SEA",
-      "teamName": "Seattle Seahawks",
-      "teamNick": "Seahawks",
-      "color": "002a5c",
-      "alt": "69be28",
-      "years": 3,
-      "age": 24,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4430878.png",
-      "score": 1.85,
-      "star": 1.41,
-      "known": 0.44,
-      "ranks": {
-       "receivingYards": 1,
-       "receptions": 3,
-       "receivingTouchdowns": 1
-      },
-      "season": {
-       "receptions": "86",
-       "receivingTargets": "117",
-       "receivingYards": "1,345",
-       "yardsPerReception": "15.6",
-       "receivingTouchdowns": "11",
-       "longReception": "82",
-       "receivingFirstDowns": "61",
-       "rushingAttempts": "3",
-       "rushingYards": "29",
-       "yardsPerRushAttempt": "9.7",
-       "rushingTouchdowns": "0",
-       "longRushing": "16",
-       "fumbles": "0",
-       "fumblesLost": "0"
-      },
-      "first": "Jaxon",
-      "last": "Smith-Njigba",
-      "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4430878.png",
-       "kind": "head",
-       "credit": ""
-      }
-     },
-     "rows": [
-      {
-       "k": "",
-       "win": "",
-       "ka": "PASS YARDS",
-       "a": "3,340",
-       "ra": "4TH IN NFL",
-       "kb": "CATCHES",
-       "b": "86",
-       "rb": "3RD IN NFL"
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "TOUCHDOWNS",
-       "a": "27",
-       "ra": "2ND IN NFL",
-       "kb": "REC YARDS",
-       "b": "1,345",
-       "rb": "1ST IN NFL"
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "INTERCEPTIONS",
-       "a": "7",
-       "ra": "",
-       "kb": "TOUCHDOWNS",
-       "b": "11",
-       "rb": "1ST IN NFL"
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "COMPLETION %",
-       "a": "65.8",
-       "ra": "",
-       "kb": "YARDS / CATCH",
-       "b": "15.6",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "PASSER RATING",
-       "a": "101.6",
-       "ra": "",
-       "kb": "LONGEST",
-       "b": "82",
-       "rb": ""
-      }
-     ],
-     "note": "Prescott is 2nd in the NFL in passing touchdowns (27). Smith-Njigba leads the NFL in receiving yards (1,345)."
-    }
-   ]
-  }
- },
+ "updated": "2026-12-08T21:37:14.627922+00:00",
+ "nfl": {},
  "fights": [
   {
    "promo": "UFC",
@@ -291,171 +136,7 @@
   {
    "promo": "WWE",
    "event": "Wrestlepalooza",
-   "eid": "wwe2599797-4",
-   "date": "2026-12-12T00:00:00Z",
-   "billing": "MAIN EVENT",
-   "wclass": "Singles match",
-   "rounds": "",
-   "a": {
-    "id": "wiki:Finn B\u00e1lor",
-    "name": "\"The Demon\" Finn B\u00e1lor",
-    "first": "\"The Demon\" Finn",
-    "last": "B\u00e1lor",
-    "wiki": "Finn B\u00e1lor",
-    "age": "",
-    "nick": "",
-    "height": "5'11\"",
-    "weight": "190 lb",
-    "from": "",
-    "debut": "2001",
-    "title": "",
-    "photo": {
-     "credit": "B\u00e1lor photo: Diego Serrano, CC BY 2.0 (Wikimedia Commons)",
-     "file": "File:Finn B\u00e1lor RR25.jpg",
-     "kind": "cut",
-     "page": "https://commons.wikimedia.org/wiki/File:Finn_B%C3%A1lor_RR25.jpg",
-     "score": 1.31,
-     "src": "data/stars/the-demon-finn-b-lor-5c39d5e5ba.png",
-     "year": 2025
-    }
-   },
-   "b": {
-    "id": "wiki:Gunther (wrestler)",
-    "name": "Gunther",
-    "first": "",
-    "last": "Gunther",
-    "wiki": "Gunther (wrestler)",
-    "age": 39,
-    "nick": "",
-    "height": "6'4\"",
-    "weight": "250 lb",
-    "from": "",
-    "debut": "2005",
-    "photo": {
-     "credit": "Gunther photo: Diego Serrano, CC BY 4.0 (Wikimedia Commons)",
-     "file": "File:Gunther, WrestleMania XL.jpg",
-     "kind": "stand",
-     "page": "https://commons.wikimedia.org/wiki/File:Gunther,_WrestleMania_XL.jpg",
-     "score": 1.31,
-     "src": "data/stars/gunther-f4dd3e504b.png",
-     "year": 2024
-    }
-   },
-   "rows": [
-    {
-     "k": "HEIGHT",
-     "a": "5'11\"",
-     "b": "6'4\"",
-     "win": "b"
-    },
-    {
-     "k": "WEIGHT",
-     "a": "190 lb",
-     "b": "250 lb",
-     "win": "b"
-    },
-    {
-     "k": "AGE",
-     "a": "\u2013",
-     "b": "39",
-     "win": ""
-    },
-    {
-     "k": "IN WWE SINCE",
-     "a": "2001",
-     "b": "2005",
-     "win": ""
-    }
-   ],
-   "note": "Singles match",
-   "tv": "ESPN"
-  },
-  {
-   "promo": "WWE",
-   "event": "Wrestlepalooza",
    "eid": "wwe2599797-3",
-   "date": "2026-12-12T00:00:00Z",
-   "billing": "TITLE MATCH",
-   "wclass": "Singles match for the Undisputed WWE Championship",
-   "rounds": "",
-   "a": {
-    "id": "wiki:Sami Zayn",
-    "name": "Sami Zayn",
-    "first": "Sami",
-    "last": "Zayn",
-    "wiki": "Sami Zayn",
-    "age": "",
-    "nick": "",
-    "height": "6'1\"",
-    "weight": "212 lb",
-    "from": "",
-    "debut": "2002",
-    "title": "Singles match for the Undisputed WWE Championship",
-    "photo": {
-     "credit": "Zayn photo: Diego Serrano, CC BY 4.0 (Wikimedia Commons)",
-     "file": "File:Sami Zayn, WrestleMania XL.jpg",
-     "kind": "stand",
-     "page": "https://commons.wikimedia.org/wiki/File:Sami_Zayn,_WrestleMania_XL.jpg",
-     "score": 1.35,
-     "src": "data/stars/sami-zayn-27acbb96b9.png",
-     "year": 2024
-    }
-   },
-   "b": {
-    "id": "wiki:Kevin Owens",
-    "name": "Kevin Owens",
-    "first": "Kevin",
-    "last": "Owens",
-    "wiki": "Kevin Owens",
-    "age": 42,
-    "nick": "",
-    "height": "6'0\"",
-    "weight": "242 lb",
-    "from": "",
-    "debut": "2000",
-    "photo": {
-     "credit": "Owens photo: Diego Serrano, CC BY 2.0 (Wikimedia Commons)",
-     "file": "File:Kevin Owens RR25.jpg",
-     "kind": "stand",
-     "page": "https://commons.wikimedia.org/wiki/File:Kevin_Owens_RR25.jpg",
-     "score": 1.37,
-     "src": "data/stars/kevin-owens-d9882291c1.png",
-     "year": 2025
-    }
-   },
-   "rows": [
-    {
-     "k": "HEIGHT",
-     "a": "6'1\"",
-     "b": "6'0\"",
-     "win": "a"
-    },
-    {
-     "k": "WEIGHT",
-     "a": "212 lb",
-     "b": "242 lb",
-     "win": "b"
-    },
-    {
-     "k": "AGE",
-     "a": "\u2013",
-     "b": "42",
-     "win": ""
-    },
-    {
-     "k": "IN WWE SINCE",
-     "a": "2002",
-     "b": "2000",
-     "win": ""
-    }
-   ],
-   "note": "Singles match for the Undisputed WWE Championship",
-   "tv": "ESPN"
-  },
-  {
-   "promo": "WWE",
-   "event": "Wrestlepalooza",
-   "eid": "wwe2599797-2",
    "date": "2026-12-12T00:00:00Z",
    "billing": "TITLE MATCH",
    "wclass": "Singles match for the WWE Women's Championship",
@@ -532,6 +213,80 @@
     }
    ],
    "note": "Singles match for the WWE Women's Championship",
+   "tv": "ESPN"
+  },
+  {
+   "promo": "WWE",
+   "event": "Wrestlepalooza",
+   "eid": "wwe2599797-2",
+   "date": "2026-12-12T00:00:00Z",
+   "billing": "TITLE MATCH",
+   "wclass": "Singles match for the WWE Intercontinental Championship",
+   "rounds": "",
+   "a": {
+    "id": "wiki:Ethan Page",
+    "name": "Ethan Page",
+    "first": "Ethan",
+    "last": "Page",
+    "wiki": "Ethan Page",
+    "age": 37,
+    "nick": "",
+    "height": "6'2\"",
+    "weight": "225 lb",
+    "from": "",
+    "debut": "2006",
+    "title": "Singles match for the WWE Intercontinental Championship",
+    "photo": {
+     "src": "data/stars/ethan-page-d95ae0cc73.png",
+     "kind": "cut",
+     "credit": "Page photo: Brandon Oliver, CC BY 2.0 (Wikimedia Commons)",
+     "page": "https://commons.wikimedia.org/wiki/File:Ethan_Page_(cropped).jpg",
+     "file": "File:Ethan Page (cropped).jpg",
+     "score": 1.03,
+     "year": 2019
+    }
+   },
+   "b": {
+    "id": "wiki:Chad Gable",
+    "name": "Chad Gable",
+    "first": "Chad",
+    "last": "Gable",
+    "wiki": "Chad Gable",
+    "age": 40,
+    "nick": "",
+    "height": "5'8\"",
+    "weight": "202 lb",
+    "from": "",
+    "debut": "2003",
+    "photo": null
+   },
+   "rows": [
+    {
+     "k": "HEIGHT",
+     "a": "6'2\"",
+     "b": "5'8\"",
+     "win": "a"
+    },
+    {
+     "k": "WEIGHT",
+     "a": "225 lb",
+     "b": "202 lb",
+     "win": "a"
+    },
+    {
+     "k": "AGE",
+     "a": "37",
+     "b": "40",
+     "win": ""
+    },
+    {
+     "k": "IN WWE SINCE",
+     "a": "2006",
+     "b": "2003",
+     "win": ""
+    }
+   ],
+   "note": "Singles match for the WWE Intercontinental Championship",
    "tv": "ESPN"
   }
  ]
