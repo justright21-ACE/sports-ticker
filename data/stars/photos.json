@@ -1,4 +1,18 @@
 {
+ "nfl:12483": {
+  "at": "2026-12-10T00:24:35.896442+00:00",
+  "name": "Matthew Stafford",
+  "photo": {
+   "credit": "Stafford photo: Sewageboy, CC BY-SA 4.0 (Wikimedia Commons)",
+   "file": "File:Stafford 6 731 (cropped 2).jpg",
+   "kind": "stand",
+   "page": "https://commons.wikimedia.org/wiki/File:Stafford_6_731_(cropped_2).jpg",
+   "score": 1.3,
+   "src": "data/stars/matthew-stafford-afe8d1f0d6.png",
+   "year": 2023
+  },
+  "v": 4
+ },
  "nfl:14880": {
   "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Kirk Cousins",
@@ -11,6 +25,12 @@
    "src": "data/stars/kirk-cousins-9a4f973a58.png",
    "year": 2022
   },
+  "v": 4
+ },
+ "nfl:15864": {
+  "at": "2026-12-10T00:24:35.896442+00:00",
+  "name": "Geno Smith",
+  "photo": null,
   "v": 4
  },
  "nfl:2577417": {
@@ -45,6 +65,12 @@
   "photo": null,
   "v": 4
  },
+ "nfl:3043078": {
+  "at": "2026-12-10T00:24:35.896442+00:00",
+  "name": "Derrick Henry",
+  "photo": null,
+  "v": 4
+ },
  "nfl:3043107": {
   "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Alex Anzalone",
@@ -57,6 +83,20 @@
   "photo": null,
   "v": 4
  },
+ "nfl:3046779": {
+  "at": "2026-12-10T00:24:35.896442+00:00",
+  "name": "Jared Goff",
+  "photo": {
+   "credit": "Goff photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
+   "file": "File:Jared Goff 2022.jpg",
+   "kind": "stand",
+   "page": "https://commons.wikimedia.org/wiki/File:Jared_Goff_2022.jpg",
+   "score": 1.2,
+   "src": "data/stars/jared-goff-6403ffef3f.png",
+   "year": 2022
+  },
+  "v": 4
+ },
  "nfl:3117251": {
   "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Christian McCaffrey",
@@ -66,6 +106,12 @@
  "nfl:3122840": {
   "at": "2026-12-04T14:18:53.340775+00:00",
   "name": "Deshaun Watson",
+  "photo": null,
+  "v": 4
+ },
+ "nfl:3139477": {
+  "at": "2026-12-10T00:24:35.896442+00:00",
+  "name": "Patrick Mahomes",
   "photo": null,
   "v": 4
  },
@@ -137,6 +183,20 @@
   "photo": null,
   "v": 4
  },
+ "nfl:4242335": {
+  "at": "2026-12-10T00:24:35.896442+00:00",
+  "name": "Jonathan Taylor",
+  "photo": {
+   "credit": "Taylor photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
+   "file": "File:Jonathan Taylor 2022.jpg",
+   "kind": "cut",
+   "page": "https://commons.wikimedia.org/wiki/File:Jonathan_Taylor_2022.jpg",
+   "score": 1.19,
+   "src": "data/stars/jonathan-taylor-e852ade235.png",
+   "year": 2022
+  },
+  "v": 4
+ },
  "nfl:4360310": {
   "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Trevor Lawrence",
@@ -206,6 +266,18 @@
  "nfl:4432577": {
   "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "C.J. Stroud",
+  "photo": null,
+  "v": 4
+ },
+ "nfl:4432665": {
+  "at": "2026-12-10T00:24:35.896442+00:00",
+  "name": "Brock Bowers",
+  "photo": null,
+  "v": 4
+ },
+ "nfl:4569173": {
+  "at": "2026-12-10T00:24:35.896442+00:00",
+  "name": "Rhamondre Stevenson",
   "photo": null,
   "v": 4
  },
