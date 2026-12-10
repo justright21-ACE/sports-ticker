@@ -1,6 +1,2280 @@
 {
- "updated": "2026-12-08T21:37:14.627922+00:00",
- "nfl": {},
+ "updated": "2026-12-10T00:24:35.896442+00:00",
+ "nfl": {
+  "401873109": {
+   "date": "2026-12-11T01:15Z",
+   "name": "MIN @ NE",
+   "marquee": false,
+   "matchups": [
+    {
+     "kind": "QB VS RUNNING BACK",
+     "a": {
+      "id": "14880",
+      "name": "Kirk Cousins",
+      "pos": "QB",
+      "jersey": "8",
+      "team": "MIN",
+      "teamName": "Minnesota Vikings",
+      "teamNick": "Vikings",
+      "color": "4f2683",
+      "alt": "ffc62f",
+      "years": 14,
+      "age": 38,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/14880.png",
+      "score": 2.05,
+      "star": 1.3,
+      "known": 0.75,
+      "ranks": {
+       "passingYards": 4,
+       "passingTouchdowns": 4,
+       "rushingTouchdowns": 45
+      },
+      "season": {
+       "completions": "296",
+       "passingAttempts": "455",
+       "completionPct": "65.1",
+       "passingYards": "3,350",
+       "yardsPerPassAttempt": "7.4",
+       "passingTouchdowns": "25",
+       "interceptions": "12",
+       "longPassing": "64",
+       "sacks": "18",
+       "QBRating": "94.3",
+       "rushingAttempts": "37",
+       "rushingYards": "20",
+       "yardsPerRushAttempt": "0.5",
+       "rushingTouchdowns": "2",
+       "longRushing": "8"
+      },
+      "first": "Kirk",
+      "last": "Cousins",
+      "photo": {
+       "credit": "Cousins photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
+       "file": "File:Cousins 2022.jpg",
+       "kind": "cut",
+       "page": "https://commons.wikimedia.org/wiki/File:Cousins_2022.jpg",
+       "score": 1.17,
+       "src": "data/stars/kirk-cousins-9a4f973a58.png",
+       "year": 2022
+      }
+     },
+     "b": {
+      "id": "4569173",
+      "name": "Rhamondre Stevenson",
+      "pos": "RB",
+      "jersey": "38",
+      "team": "NE",
+      "teamName": "New England Patriots",
+      "teamNick": "Patriots",
+      "color": "002a5c",
+      "alt": "c60c30",
+      "years": 5,
+      "age": 28,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4569173.png",
+      "score": 1.21,
+      "star": 0.78,
+      "known": 0.44,
+      "ranks": {
+       "rushingYards": 22,
+       "rushingTouchdowns": 21
+      },
+      "season": {
+       "rushingAttempts": "143",
+       "rushingYards": "604",
+       "yardsPerRushAttempt": "4.2",
+       "rushingTouchdowns": "5",
+       "longRushing": "52",
+       "receptions": "35",
+       "receivingYards": "314",
+       "yardsPerReception": "9.0",
+       "receivingTouchdowns": "3",
+       "longReception": "48",
+       "fumbles": "3",
+       "fumblesLost": "2"
+      },
+      "first": "Rhamondre",
+      "last": "Stevenson",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4569173.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "rows": [
+      {
+       "k": "",
+       "win": "",
+       "ka": "PASS YARDS",
+       "a": "3,350",
+       "ra": "4TH IN NFL",
+       "kb": "RUSH YARDS",
+       "b": "604",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "TOUCHDOWNS",
+       "a": "25",
+       "ra": "4TH IN NFL",
+       "kb": "RUSH TD",
+       "b": "5",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "INTERCEPTIONS",
+       "a": "12",
+       "ra": "",
+       "kb": "YARDS / CARRY",
+       "b": "4.2",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "COMPLETION %",
+       "a": "65.1",
+       "ra": "",
+       "kb": "CATCHES",
+       "b": "35",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "PASSER RATING",
+       "a": "94.3",
+       "ra": "",
+       "kb": "REC YARDS",
+       "b": "314",
+       "rb": ""
+      }
+     ],
+     "note": "Cousins is 4th in the NFL in passing yards (3,350)."
+    }
+   ]
+  },
+  "401873119": {
+   "date": "2026-12-13T18:00Z",
+   "name": "KC @ CIN",
+   "marquee": true,
+   "matchups": [
+    {
+     "kind": "QB VS QB",
+     "a": {
+      "id": "3139477",
+      "name": "Patrick Mahomes",
+      "pos": "QB",
+      "jersey": "15",
+      "team": "KC",
+      "teamName": "Kansas City Chiefs",
+      "teamNick": "Chiefs",
+      "color": "e31837",
+      "alt": "ffb612",
+      "years": 9,
+      "age": 31,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3139477.png",
+      "score": 1.88,
+      "star": 1.15,
+      "known": 0.73,
+      "ranks": {
+       "passingYards": 8,
+       "passingTouchdowns": 8
+      },
+      "season": {
+       "completions": "270",
+       "passingAttempts": "409",
+       "completionPct": "66.0",
+       "passingYards": "3,198",
+       "yardsPerPassAttempt": "7.8",
+       "passingTouchdowns": "22",
+       "interceptions": "6",
+       "longPassing": "73",
+       "sacks": "14",
+       "QBRating": "101.5",
+       "rushingAttempts": "33",
+       "rushingYards": "128",
+       "yardsPerRushAttempt": "3.9",
+       "rushingTouchdowns": "1",
+       "longRushing": "15"
+      },
+      "first": "Patrick",
+      "last": "Mahomes",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3139477.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "b": {
+      "id": "3915511",
+      "name": "Joe Burrow",
+      "pos": "QB",
+      "jersey": "9",
+      "team": "CIN",
+      "teamName": "Cincinnati Bengals",
+      "teamNick": "Bengals",
+      "color": "fb4f14",
+      "alt": "000000",
+      "years": 6,
+      "age": 29,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3915511.png",
+      "score": 2.0,
+      "star": 1.44,
+      "known": 0.57,
+      "ranks": {
+       "passingYards": 1,
+       "passingTouchdowns": 1,
+       "rushingTouchdowns": 27
+      },
+      "season": {
+       "completions": "317",
+       "passingAttempts": "445",
+       "completionPct": "71.2",
+       "passingYards": "3,542",
+       "yardsPerPassAttempt": "8.0",
+       "passingTouchdowns": "30",
+       "interceptions": "7",
+       "longPassing": "53",
+       "sacks": "26",
+       "QBRating": "110.5",
+       "rushingAttempts": "35",
+       "rushingYards": "119",
+       "yardsPerRushAttempt": "3.4",
+       "rushingTouchdowns": "4",
+       "longRushing": "12"
+      },
+      "first": "Joe",
+      "last": "Burrow",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3915511.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "rows": [
+      {
+       "k": "PASS YARDS",
+       "a": "3,198",
+       "b": "3,542",
+       "ra": "8TH IN NFL",
+       "rb": "1ST IN NFL",
+       "win": "b"
+      },
+      {
+       "k": "TOUCHDOWNS",
+       "a": "22",
+       "b": "30",
+       "ra": "8TH IN NFL",
+       "rb": "1ST IN NFL",
+       "win": "b"
+      },
+      {
+       "k": "INTERCEPTIONS",
+       "a": "6",
+       "b": "7",
+       "ra": "",
+       "rb": "",
+       "win": "a"
+      },
+      {
+       "k": "COMPLETION %",
+       "a": "66.0",
+       "b": "71.2",
+       "ra": "",
+       "rb": "",
+       "win": "b"
+      },
+      {
+       "k": "PASSER RATING",
+       "a": "101.5",
+       "b": "110.5",
+       "ra": "",
+       "rb": "",
+       "win": "b"
+      }
+     ],
+     "note": "Mahomes is 8th in the NFL in passing yards (3,198). Burrow leads the NFL in passing yards (3,542)."
+    }
+   ]
+  },
+  "401873110": {
+   "date": "2026-12-13T18:00Z",
+   "name": "ATL @ CLE",
+   "marquee": true,
+   "matchups": [
+    {
+     "kind": "RUNNING BACK VS DEFENSIVE BACK",
+     "a": {
+      "id": "4430807",
+      "name": "Bijan Robinson",
+      "pos": "RB",
+      "jersey": "7",
+      "team": "ATL",
+      "teamName": "Atlanta Falcons",
+      "teamNick": "Falcons",
+      "color": "a71930",
+      "alt": "000000",
+      "years": 3,
+      "age": 24,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4430807.png",
+      "score": 1.58,
+      "star": 1.12,
+      "known": 0.46,
+      "ranks": {
+       "rushingYards": 4,
+       "rushingTouchdowns": 14,
+       "receptions": 52
+      },
+      "season": {
+       "rushingAttempts": "227",
+       "rushingYards": "1,120",
+       "yardsPerRushAttempt": "4.9",
+       "rushingTouchdowns": "7",
+       "longRushing": "59",
+       "receptions": "43",
+       "receivingYards": "362",
+       "yardsPerReception": "8.4",
+       "receivingTouchdowns": "1",
+       "longReception": "28",
+       "fumbles": "5",
+       "fumblesLost": "0"
+      },
+      "first": "Bijan",
+      "last": "Robinson",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4430807.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "b": {
+      "id": "3915535",
+      "name": "Denzel Ward",
+      "pos": "CB",
+      "jersey": "21",
+      "team": "CLE",
+      "teamName": "Cleveland Browns",
+      "teamNick": "Browns",
+      "color": "472a08",
+      "alt": "ff3c00",
+      "years": 8,
+      "age": 29,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3915535.png",
+      "score": 1.65,
+      "star": 0.94,
+      "known": 0.71,
+      "ranks": {
+       "interceptions": 6,
+       "passesDefended": 1
+      },
+      "season": {
+       "totalTackles": "45",
+       "soloTackles": "26",
+       "assistTackles": "19",
+       "sacks": "0",
+       "fumblesForced": "2",
+       "fumblesRecovered": "1",
+       "fumblesRecoveredYards": "0",
+       "interceptions": "4",
+       "interceptionYards": "34",
+       "avgInterceptionYards": "8.5",
+       "interceptionTouchdowns": "0",
+       "longInterception": "34",
+       "passesDefended": "16",
+       "stuffs": "0.5",
+       "stuffYards": "0",
+       "kicksBlocked": "0"
+      },
+      "first": "Denzel",
+      "last": "Ward",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3915535.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "rows": [
+      {
+       "k": "",
+       "win": "",
+       "ka": "RUSH YARDS",
+       "a": "1,120",
+       "ra": "4TH IN NFL",
+       "kb": "TACKLES",
+       "b": "45",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "RUSH TD",
+       "a": "7",
+       "ra": "",
+       "kb": "SACKS",
+       "b": "0",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "YARDS / CARRY",
+       "a": "4.9",
+       "ra": "",
+       "kb": "INTERCEPTIONS",
+       "b": "4",
+       "rb": "6TH IN NFL"
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "CATCHES",
+       "a": "43",
+       "ra": "",
+       "kb": "FORCED FUMBLES",
+       "b": "2",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "REC YARDS",
+       "a": "362",
+       "ra": "",
+       "kb": "PASSES DEFENDED",
+       "b": "16",
+       "rb": "1ST IN NFL"
+      }
+     ],
+     "note": "Robinson is 4th in the NFL in rushing yards (1,120). Ward leads the NFL in passes defended (16)."
+    }
+   ]
+  },
+  "401873117": {
+   "date": "2026-12-13T18:00Z",
+   "name": "TEN @ DET",
+   "marquee": true,
+   "matchups": [
+    {
+     "kind": "RUNNING BACK VS QB",
+     "a": {
+      "id": "3916148",
+      "name": "Tony Pollard",
+      "pos": "RB",
+      "jersey": "20",
+      "team": "TEN",
+      "teamName": "Tennessee Titans",
+      "teamNick": "Titans",
+      "color": "4495d2",
+      "alt": "001532",
+      "years": 7,
+      "age": 29,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3916148.png",
+      "score": 1.7,
+      "star": 1.03,
+      "known": 0.67,
+      "ranks": {
+       "rushingYards": 7,
+       "rushingTouchdowns": 16
+      },
+      "season": {
+       "rushingAttempts": "220",
+       "rushingYards": "918",
+       "yardsPerRushAttempt": "4.2",
+       "rushingTouchdowns": "6",
+       "longRushing": "40",
+       "receptions": "28",
+       "receivingYards": "155",
+       "yardsPerReception": "5.5",
+       "receivingTouchdowns": "1",
+       "longReception": "32",
+       "fumbles": "1",
+       "fumblesLost": "0"
+      },
+      "first": "Tony",
+      "last": "Pollard",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3916148.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "b": {
+      "id": "3046779",
+      "name": "Jared Goff",
+      "pos": "QB",
+      "jersey": "16",
+      "team": "DET",
+      "teamName": "Detroit Lions",
+      "teamNick": "Lions",
+      "color": "0076b6",
+      "alt": "bbbbbb",
+      "years": 10,
+      "age": 32,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3046779.png",
+      "score": 1.95,
+      "star": 1.2,
+      "known": 0.75,
+      "ranks": {
+       "passingYards": 5,
+       "passingTouchdowns": 7
+      },
+      "season": {
+       "completions": "269",
+       "passingAttempts": "397",
+       "completionPct": "67.8",
+       "passingYards": "3,287",
+       "yardsPerPassAttempt": "8.3",
+       "passingTouchdowns": "22",
+       "interceptions": "5",
+       "longPassing": "57",
+       "sacks": "25",
+       "QBRating": "106.3",
+       "rushingAttempts": "34",
+       "rushingYards": "55",
+       "yardsPerRushAttempt": "1.6",
+       "rushingTouchdowns": "1",
+       "longRushing": "10"
+      },
+      "first": "Jared",
+      "last": "Goff",
+      "photo": {
+       "src": "data/stars/jared-goff-6403ffef3f.png",
+       "kind": "stand",
+       "credit": "Goff photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
+       "page": "https://commons.wikimedia.org/wiki/File:Jared_Goff_2022.jpg",
+       "file": "File:Jared Goff 2022.jpg",
+       "score": 1.2,
+       "year": 2022
+      }
+     },
+     "rows": [
+      {
+       "k": "",
+       "win": "",
+       "ka": "RUSH YARDS",
+       "a": "918",
+       "ra": "7TH IN NFL",
+       "kb": "PASS YARDS",
+       "b": "3,287",
+       "rb": "5TH IN NFL"
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "RUSH TD",
+       "a": "6",
+       "ra": "",
+       "kb": "TOUCHDOWNS",
+       "b": "22",
+       "rb": "7TH IN NFL"
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "YARDS / CARRY",
+       "a": "4.2",
+       "ra": "",
+       "kb": "INTERCEPTIONS",
+       "b": "5",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "CATCHES",
+       "a": "28",
+       "ra": "",
+       "kb": "COMPLETION %",
+       "b": "67.8",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "REC YARDS",
+       "a": "155",
+       "ra": "",
+       "kb": "PASSER RATING",
+       "b": "106.3",
+       "rb": ""
+      }
+     ],
+     "note": "Pollard is 7th in the NFL in rushing yards (918). Goff is 5th in the NFL in passing yards (3,287)."
+    }
+   ]
+  },
+  "401873111": {
+   "date": "2026-12-13T18:00Z",
+   "name": "CHI @ MIA",
+   "marquee": false,
+   "matchups": [
+    {
+     "kind": "PASS RUSHER VS LINEBACKER",
+     "a": {
+      "id": "4035369",
+      "name": "Jeffery Simmons",
+      "pos": "DT",
+      "jersey": "99",
+      "team": "CHI",
+      "teamName": "Chicago Bears",
+      "teamNick": "Bears",
+      "color": "0b1c3a",
+      "alt": "e64100",
+      "years": 7,
+      "age": 29,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4035369.png",
+      "score": 1.59,
+      "star": 0.9,
+      "known": 0.69,
+      "ranks": {
+       "sacks": 7
+      },
+      "season": {
+       "totalTackles": "56",
+       "soloTackles": "32",
+       "assistTackles": "24",
+       "sacks": "10",
+       "fumblesForced": "2",
+       "fumblesRecovered": "1",
+       "fumblesRecoveredYards": "0",
+       "interceptions": "0",
+       "interceptionYards": "0",
+       "avgInterceptionYards": "0.0",
+       "interceptionTouchdowns": "0",
+       "longInterception": "0",
+       "passesDefended": "6",
+       "stuffs": "7.5",
+       "stuffYards": "6",
+       "kicksBlocked": "0"
+      },
+      "first": "Jeffery",
+      "last": "Simmons",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4035369.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "b": {
+      "id": "4043130",
+      "name": "Jordyn Brooks",
+      "pos": "LB",
+      "jersey": "20",
+      "team": "MIA",
+      "teamName": "Miami Dolphins",
+      "teamNick": "Dolphins",
+      "color": "008e97",
+      "alt": "fc4c02",
+      "years": 6,
+      "age": 29,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4043130.png",
+      "score": 1.17,
+      "star": 0.5,
+      "known": 0.67,
+      "ranks": {
+       "totalTackles": 11
+      },
+      "season": {
+       "totalTackles": "106",
+       "soloTackles": "45",
+       "assistTackles": "61",
+       "sacks": "1",
+       "fumblesForced": "1",
+       "fumblesRecovered": "0",
+       "fumblesRecoveredYards": "0",
+       "interceptions": "0",
+       "interceptionYards": "0",
+       "avgInterceptionYards": "0.0",
+       "interceptionTouchdowns": "0",
+       "longInterception": "0",
+       "passesDefended": "3",
+       "stuffs": "6.5",
+       "stuffYards": "2",
+       "kicksBlocked": "0"
+      },
+      "first": "Jordyn",
+      "last": "Brooks",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4043130.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "rows": [
+      {
+       "k": "TACKLES",
+       "a": "56",
+       "b": "106",
+       "ra": "",
+       "rb": "",
+       "win": "b"
+      },
+      {
+       "k": "SACKS",
+       "a": "10",
+       "b": "1",
+       "ra": "7TH IN NFL",
+       "rb": "",
+       "win": "a"
+      },
+      {
+       "k": "INTERCEPTIONS",
+       "a": "0",
+       "b": "0",
+       "ra": "",
+       "rb": "",
+       "win": ""
+      },
+      {
+       "k": "FORCED FUMBLES",
+       "a": "2",
+       "b": "1",
+       "ra": "",
+       "rb": "",
+       "win": "a"
+      },
+      {
+       "k": "PASSES DEFENDED",
+       "a": "6",
+       "b": "3",
+       "ra": "",
+       "rb": "",
+       "win": "a"
+      }
+     ],
+     "note": "Simmons is 7th in the NFL in sacks (10)."
+    }
+   ]
+  },
+  "401873112": {
+   "date": "2026-12-13T18:00Z",
+   "name": "DEN @ NYJ",
+   "marquee": false,
+   "matchups": [
+    {
+     "kind": "PASS RUSHER VS QB",
+     "a": {
+      "id": "2612151",
+      "name": "Alex Singleton",
+      "pos": "LB",
+      "jersey": "49",
+      "team": "DEN",
+      "teamName": "Denver Broncos",
+      "teamNick": "Broncos",
+      "color": "0a2343",
+      "alt": "fc4c02",
+      "years": 7,
+      "age": 33,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/2612151.png",
+      "score": 1.31,
+      "star": 0.61,
+      "known": 0.69,
+      "ranks": {
+       "totalTackles": 1,
+       "sacks": 58
+      },
+      "season": {
+       "totalTackles": "137",
+       "soloTackles": "60",
+       "assistTackles": "77",
+       "sacks": "4",
+       "fumblesForced": "0",
+       "fumblesRecovered": "0",
+       "fumblesRecoveredYards": "0",
+       "interceptions": "0",
+       "interceptionYards": "0",
+       "avgInterceptionYards": "0.0",
+       "interceptionTouchdowns": "0",
+       "longInterception": "0",
+       "passesDefended": "3",
+       "stuffs": "8.5",
+       "stuffYards": "4",
+       "kicksBlocked": "0"
+      },
+      "first": "Alex",
+      "last": "Singleton",
+      "photo": {
+       "credit": "Singleton photo: Tennessee Titans, CC BY 4.0 (Wikimedia Commons)",
+       "file": "File:Singleton 2025.png",
+       "kind": "stand",
+       "page": "https://commons.wikimedia.org/wiki/File:Singleton_2025.png",
+       "score": 1.76,
+       "src": "data/stars/alex-singleton-3e450b2d36.png",
+       "year": 2025
+      }
+     },
+     "b": {
+      "id": "15864",
+      "name": "Geno Smith",
+      "pos": "QB",
+      "jersey": "7",
+      "team": "NYJ",
+      "teamName": "New York Jets",
+      "teamNick": "Jets",
+      "color": "115740",
+      "alt": "ffffff",
+      "years": 13,
+      "age": 36,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/15864.png",
+      "score": 1.68,
+      "star": 1.03,
+      "known": 0.65,
+      "ranks": {
+       "passingYards": 13,
+       "passingTouchdowns": 15
+      },
+      "season": {
+       "completions": "227",
+       "passingAttempts": "335",
+       "completionPct": "67.8",
+       "passingYards": "2,645",
+       "yardsPerPassAttempt": "7.9",
+       "passingTouchdowns": "16",
+       "interceptions": "3",
+       "longPassing": "60",
+       "sacks": "32",
+       "QBRating": "103.6",
+       "rushingAttempts": "27",
+       "rushingYards": "56",
+       "yardsPerRushAttempt": "2.1",
+       "rushingTouchdowns": "0",
+       "longRushing": "11"
+      },
+      "first": "Geno",
+      "last": "Smith",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/15864.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "rows": [
+      {
+       "k": "",
+       "win": "",
+       "ka": "TACKLES",
+       "a": "137",
+       "ra": "1ST IN NFL",
+       "kb": "PASS YARDS",
+       "b": "2,645",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "SACKS",
+       "a": "4",
+       "ra": "",
+       "kb": "TOUCHDOWNS",
+       "b": "16",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "INTERCEPTIONS",
+       "a": "0",
+       "ra": "",
+       "kb": "INTERCEPTIONS",
+       "b": "3",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "FORCED FUMBLES",
+       "a": "0",
+       "ra": "",
+       "kb": "COMPLETION %",
+       "b": "67.8",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "PASSES DEFENDED",
+       "a": "3",
+       "ra": "",
+       "kb": "PASSER RATING",
+       "b": "103.6",
+       "rb": ""
+      }
+     ],
+     "note": "Singleton leads the NFL in tackles (137)."
+    }
+   ]
+  },
+  "401873114": {
+   "date": "2026-12-13T18:00Z",
+   "name": "IND @ PHI",
+   "marquee": false,
+   "matchups": [
+    {
+     "kind": "RUNNING BACK VS RUNNING BACK",
+     "a": {
+      "id": "4242335",
+      "name": "Jonathan Taylor",
+      "pos": "RB",
+      "jersey": "28",
+      "team": "IND",
+      "teamName": "Indianapolis Colts",
+      "teamNick": "Colts",
+      "color": "003b75",
+      "alt": "ffffff",
+      "years": 6,
+      "age": 27,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4242335.png",
+      "score": 1.72,
+      "star": 1.05,
+      "known": 0.67,
+      "ranks": {
+       "rushingYards": 8,
+       "rushingTouchdowns": 9
+      },
+      "season": {
+       "rushingAttempts": "209",
+       "rushingYards": "893",
+       "yardsPerRushAttempt": "4.3",
+       "rushingTouchdowns": "10",
+       "longRushing": "38",
+       "receptions": "35",
+       "receivingYards": "292",
+       "yardsPerReception": "8.3",
+       "receivingTouchdowns": "0",
+       "longReception": "38",
+       "fumbles": "5",
+       "fumblesLost": "4"
+      },
+      "first": "Jonathan",
+      "last": "Taylor",
+      "photo": {
+       "src": "data/stars/jonathan-taylor-e852ade235.png",
+       "kind": "cut",
+       "credit": "Taylor photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
+       "page": "https://commons.wikimedia.org/wiki/File:Jonathan_Taylor_2022.jpg",
+       "file": "File:Jonathan Taylor 2022.jpg",
+       "score": 1.19,
+       "year": 2022
+      }
+     },
+     "b": {
+      "id": "3929630",
+      "name": "Saquon Barkley",
+      "pos": "RB",
+      "jersey": "26",
+      "team": "PHI",
+      "teamName": "Philadelphia Eagles",
+      "teamNick": "Eagles",
+      "color": "06424d",
+      "alt": "000000",
+      "years": 8,
+      "age": 29,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3929630.png",
+      "score": 1.45,
+      "star": 0.74,
+      "known": 0.71,
+      "ranks": {
+       "rushingYards": 28,
+       "rushingTouchdowns": 17
+      },
+      "season": {
+       "rushingAttempts": "104",
+       "rushingYards": "478",
+       "yardsPerRushAttempt": "4.6",
+       "rushingTouchdowns": "6",
+       "longRushing": "42",
+       "receptions": "8",
+       "receivingYards": "49",
+       "yardsPerReception": "6.1",
+       "receivingTouchdowns": "0",
+       "longReception": "24",
+       "fumbles": "1",
+       "fumblesLost": "0"
+      },
+      "first": "Saquon",
+      "last": "Barkley",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3929630.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "rows": [
+      {
+       "k": "RUSH YARDS",
+       "a": "893",
+       "b": "478",
+       "ra": "8TH IN NFL",
+       "rb": "",
+       "win": "a"
+      },
+      {
+       "k": "RUSH TD",
+       "a": "10",
+       "b": "6",
+       "ra": "9TH IN NFL",
+       "rb": "",
+       "win": "a"
+      },
+      {
+       "k": "YARDS / CARRY",
+       "a": "4.3",
+       "b": "4.6",
+       "ra": "",
+       "rb": "",
+       "win": "b"
+      },
+      {
+       "k": "CATCHES",
+       "a": "35",
+       "b": "8",
+       "ra": "",
+       "rb": "",
+       "win": "a"
+      },
+      {
+       "k": "REC YARDS",
+       "a": "292",
+       "b": "49",
+       "ra": "",
+       "rb": "",
+       "win": "a"
+      }
+     ],
+     "note": "Taylor is 8th in the NFL in rushing yards (893)."
+    }
+   ]
+  },
+  "401873113": {
+   "date": "2026-12-13T18:00Z",
+   "name": "HOU @ WSH",
+   "marquee": true,
+   "matchups": [
+    {
+     "kind": "QB VS RECEIVER",
+     "a": {
+      "id": "4432577",
+      "name": "C.J. Stroud",
+      "pos": "QB",
+      "jersey": "7",
+      "team": "HOU",
+      "teamName": "Houston Texans",
+      "teamNick": "Texans",
+      "color": "021018",
+      "alt": "eb0028",
+      "years": 3,
+      "age": 25,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4432577.png",
+      "score": 1.53,
+      "star": 1.21,
+      "known": 0.32,
+      "ranks": {
+       "passingYards": 6,
+       "passingTouchdowns": 5
+      },
+      "season": {
+       "completions": "273",
+       "passingAttempts": "428",
+       "completionPct": "63.8",
+       "passingYards": "3,240",
+       "yardsPerPassAttempt": "7.6",
+       "passingTouchdowns": "25",
+       "interceptions": "5",
+       "longPassing": "63",
+       "sacks": "27",
+       "QBRating": "101.4",
+       "rushingAttempts": "36",
+       "rushingYards": "177",
+       "yardsPerRushAttempt": "4.9",
+       "rushingTouchdowns": "1",
+       "longRushing": "26"
+      },
+      "first": "C.J.",
+      "last": "Stroud",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4432577.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "b": {
+      "id": "2976212",
+      "name": "Stefon Diggs",
+      "pos": "WR",
+      "jersey": "3",
+      "team": "WSH",
+      "teamName": "Washington Commanders",
+      "teamNick": "Commanders",
+      "color": "5a1414",
+      "alt": "ffb612",
+      "years": 11,
+      "age": 33,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/2976212.png",
+      "score": 1.62,
+      "star": 0.87,
+      "known": 0.75,
+      "ranks": {
+       "receivingYards": 47,
+       "receptions": 28,
+       "receivingTouchdowns": 10
+      },
+      "season": {
+       "receptions": "50",
+       "receivingTargets": "78",
+       "receivingYards": "527",
+       "yardsPerReception": "10.5",
+       "receivingTouchdowns": "6",
+       "longReception": "42",
+       "receivingFirstDowns": "27",
+       "rushingAttempts": "0",
+       "rushingYards": "0",
+       "yardsPerRushAttempt": "0.0",
+       "rushingTouchdowns": "0",
+       "longRushing": "0",
+       "fumbles": "0",
+       "fumblesLost": "0"
+      },
+      "first": "Stefon",
+      "last": "Diggs",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/2976212.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "rows": [
+      {
+       "k": "",
+       "win": "",
+       "ka": "PASS YARDS",
+       "a": "3,240",
+       "ra": "6TH IN NFL",
+       "kb": "CATCHES",
+       "b": "50",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "TOUCHDOWNS",
+       "a": "25",
+       "ra": "5TH IN NFL",
+       "kb": "REC YARDS",
+       "b": "527",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "INTERCEPTIONS",
+       "a": "5",
+       "ra": "",
+       "kb": "TOUCHDOWNS",
+       "b": "6",
+       "rb": "10TH IN NFL"
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "COMPLETION %",
+       "a": "63.8",
+       "ra": "",
+       "kb": "YARDS / CATCH",
+       "b": "10.5",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "PASSER RATING",
+       "a": "101.4",
+       "ra": "",
+       "kb": "LONGEST",
+       "b": "42",
+       "rb": ""
+      }
+     ],
+     "note": "Stroud is 5th in the NFL in passing touchdowns (25). Diggs is 10th in the NFL in receiving touchdowns (6)."
+    }
+   ]
+  },
+  "401873115": {
+   "date": "2026-12-13T18:00Z",
+   "name": "NO @ CAR",
+   "marquee": true,
+   "matchups": [
+    {
+     "kind": "RECEIVER VS RUNNING BACK",
+     "a": {
+      "id": "4361370",
+      "name": "Chris Olave",
+      "pos": "WR",
+      "jersey": "12",
+      "team": "NO",
+      "teamName": "New Orleans Saints",
+      "teamNick": "Saints",
+      "color": "d3bc8d",
+      "alt": "000000",
+      "years": 4,
+      "age": 26,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4361370.png",
+      "score": 1.53,
+      "star": 1.08,
+      "known": 0.45,
+      "ranks": {
+       "receivingYards": 6,
+       "receptions": 6
+      },
+      "season": {
+       "receptions": "76",
+       "receivingTargets": "120",
+       "receivingYards": "1,004",
+       "yardsPerReception": "13.2",
+       "receivingTouchdowns": "2",
+       "longReception": "47",
+       "receivingFirstDowns": "57",
+       "rushingAttempts": "0",
+       "rushingYards": "0",
+       "yardsPerRushAttempt": "0.0",
+       "rushingTouchdowns": "0",
+       "longRushing": "0",
+       "fumbles": "0",
+       "fumblesLost": "0"
+      },
+      "first": "Chris",
+      "last": "Olave",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4361370.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "b": {
+      "id": "4241416",
+      "name": "Chuba Hubbard",
+      "pos": "RB",
+      "jersey": "30",
+      "team": "CAR",
+      "teamName": "Carolina Panthers",
+      "teamNick": "Panthers",
+      "color": "0085ca",
+      "alt": "000000",
+      "years": 5,
+      "age": 27,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4241416.png",
+      "score": 1.6,
+      "star": 1.12,
+      "known": 0.47,
+      "ranks": {
+       "rushingYards": 5,
+       "rushingTouchdowns": 2
+      },
+      "season": {
+       "rushingAttempts": "224",
+       "rushingYards": "1,080",
+       "yardsPerRushAttempt": "4.8",
+       "rushingTouchdowns": "12",
+       "longRushing": "71",
+       "receptions": "39",
+       "receivingYards": "310",
+       "yardsPerReception": "7.9",
+       "receivingTouchdowns": "2",
+       "longReception": "34",
+       "fumbles": "1",
+       "fumblesLost": "0"
+      },
+      "first": "Chuba",
+      "last": "Hubbard",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4241416.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "rows": [
+      {
+       "k": "",
+       "win": "",
+       "ka": "CATCHES",
+       "a": "76",
+       "ra": "6TH IN NFL",
+       "kb": "RUSH YARDS",
+       "b": "1,080",
+       "rb": "5TH IN NFL"
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "REC YARDS",
+       "a": "1,004",
+       "ra": "6TH IN NFL",
+       "kb": "RUSH TD",
+       "b": "12",
+       "rb": "2ND IN NFL"
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "TOUCHDOWNS",
+       "a": "2",
+       "ra": "",
+       "kb": "YARDS / CARRY",
+       "b": "4.8",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "YARDS / CATCH",
+       "a": "13.2",
+       "ra": "",
+       "kb": "CATCHES",
+       "b": "39",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "LONGEST",
+       "a": "47",
+       "ra": "",
+       "kb": "REC YARDS",
+       "b": "310",
+       "rb": ""
+      }
+     ],
+     "note": "Olave is 6th in the NFL in receiving yards (1,004). Hubbard is 2nd in the NFL in rushing touchdowns (12)."
+    }
+   ]
+  },
+  "401873116": {
+   "date": "2026-12-13T18:00Z",
+   "name": "TB @ BAL",
+   "marquee": true,
+   "matchups": [
+    {
+     "kind": "LINEBACKER VS RUNNING BACK",
+     "a": {
+      "id": "3043107",
+      "name": "Alex Anzalone",
+      "pos": "LB",
+      "jersey": "34",
+      "team": "TB",
+      "teamName": "Tampa Bay Buccaneers",
+      "teamNick": "Buccaneers",
+      "color": "bd1c36",
+      "alt": "3e3a35",
+      "years": 9,
+      "age": 32,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3043107.png",
+      "score": 1.54,
+      "star": 0.84,
+      "known": 0.71,
+      "ranks": {
+       "interceptions": 2
+      },
+      "season": {
+       "totalTackles": "58",
+       "soloTackles": "23",
+       "assistTackles": "35",
+       "sacks": "1",
+       "fumblesForced": "0",
+       "fumblesRecovered": "0",
+       "fumblesRecoveredYards": "0",
+       "interceptions": "5",
+       "interceptionYards": "31",
+       "avgInterceptionYards": "6.2",
+       "interceptionTouchdowns": "0",
+       "longInterception": "12",
+       "passesDefended": "5",
+       "stuffs": "2.5",
+       "stuffYards": "2",
+       "kicksBlocked": "0"
+      },
+      "first": "Alex",
+      "last": "Anzalone",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3043107.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "b": {
+      "id": "3043078",
+      "name": "Derrick Henry",
+      "pos": "RB",
+      "jersey": "22",
+      "team": "BAL",
+      "teamName": "Baltimore Ravens",
+      "teamNick": "Ravens",
+      "color": "29126f",
+      "alt": "000000",
+      "years": 10,
+      "age": 32,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3043078.png",
+      "score": 1.78,
+      "star": 1.03,
+      "known": 0.75,
+      "ranks": {
+       "rushingYards": 10,
+       "rushingTouchdowns": 5
+      },
+      "season": {
+       "rushingAttempts": "218",
+       "rushingYards": "876",
+       "yardsPerRushAttempt": "4.0",
+       "rushingTouchdowns": "11",
+       "longRushing": "32",
+       "receptions": "22",
+       "receivingYards": "105",
+       "yardsPerReception": "4.8",
+       "receivingTouchdowns": "1",
+       "longReception": "20",
+       "fumbles": "2",
+       "fumblesLost": "2"
+      },
+      "first": "Derrick",
+      "last": "Henry",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3043078.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "rows": [
+      {
+       "k": "",
+       "win": "",
+       "ka": "TACKLES",
+       "a": "58",
+       "ra": "",
+       "kb": "RUSH YARDS",
+       "b": "876",
+       "rb": "10TH IN NFL"
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "SACKS",
+       "a": "1",
+       "ra": "",
+       "kb": "RUSH TD",
+       "b": "11",
+       "rb": "5TH IN NFL"
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "INTERCEPTIONS",
+       "a": "5",
+       "ra": "2ND IN NFL",
+       "kb": "YARDS / CARRY",
+       "b": "4.0",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "FORCED FUMBLES",
+       "a": "0",
+       "ra": "",
+       "kb": "CATCHES",
+       "b": "22",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "PASSES DEFENDED",
+       "a": "5",
+       "ra": "",
+       "kb": "REC YARDS",
+       "b": "105",
+       "rb": ""
+      }
+     ],
+     "note": "Anzalone is 2nd in the NFL in interceptions (5). Henry is 5th in the NFL in rushing touchdowns (11)."
+    }
+   ]
+  },
+  "401873118": {
+   "date": "2026-12-13T21:05Z",
+   "name": "LAC @ LV",
+   "marquee": false,
+   "matchups": [
+    {
+     "kind": "QB VS RECEIVER",
+     "a": {
+      "id": "4038941",
+      "name": "Justin Herbert",
+      "pos": "QB",
+      "jersey": "10",
+      "team": "LAC",
+      "teamName": "Los Angeles Chargers",
+      "teamNick": "Chargers",
+      "color": "0080c6",
+      "alt": "ffc20e",
+      "years": 6,
+      "age": 28,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4038941.png",
+      "score": 1.48,
+      "star": 0.87,
+      "known": 0.61,
+      "ranks": {
+       "passingYards": 22,
+       "rushingYards": 51,
+       "passingTouchdowns": 26,
+       "rushingTouchdowns": 51
+      },
+      "season": {
+       "completions": "188",
+       "passingAttempts": "302",
+       "completionPct": "62.3",
+       "passingYards": "2,040",
+       "yardsPerPassAttempt": "6.8",
+       "passingTouchdowns": "8",
+       "interceptions": "13",
+       "longPassing": "58",
+       "sacks": "41",
+       "QBRating": "73.0",
+       "rushingAttempts": "52",
+       "rushingYards": "287",
+       "yardsPerRushAttempt": "5.5",
+       "rushingTouchdowns": "2",
+       "longRushing": "26"
+      },
+      "first": "Justin",
+      "last": "Herbert",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4038941.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "b": {
+      "id": "4432665",
+      "name": "Brock Bowers",
+      "pos": "TE",
+      "jersey": "89",
+      "team": "LV",
+      "teamName": "Las Vegas Raiders",
+      "teamNick": "Raiders",
+      "color": "000000",
+      "alt": "a5acaf",
+      "years": 2,
+      "age": 23,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4432665.png",
+      "score": 1.19,
+      "star": 0.87,
+      "known": 0.32,
+      "ranks": {
+       "receivingYards": 25,
+       "receptions": 30,
+       "receivingTouchdowns": 17
+      },
+      "season": {
+       "receptions": "50",
+       "receivingTargets": "70",
+       "receivingYards": "676",
+       "yardsPerReception": "13.5",
+       "receivingTouchdowns": "6",
+       "longReception": "33",
+       "receivingFirstDowns": "35",
+       "rushingAttempts": "1",
+       "rushingYards": "2",
+       "yardsPerRushAttempt": "2.0",
+       "rushingTouchdowns": "0",
+       "longRushing": "2",
+       "fumbles": "2",
+       "fumblesLost": "2"
+      },
+      "first": "Brock",
+      "last": "Bowers",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4432665.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "rows": [
+      {
+       "k": "",
+       "win": "",
+       "ka": "PASS YARDS",
+       "a": "2,040",
+       "ra": "",
+       "kb": "CATCHES",
+       "b": "50",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "TOUCHDOWNS",
+       "a": "8",
+       "ra": "",
+       "kb": "REC YARDS",
+       "b": "676",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "INTERCEPTIONS",
+       "a": "13",
+       "ra": "",
+       "kb": "TOUCHDOWNS",
+       "b": "6",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "COMPLETION %",
+       "a": "62.3",
+       "ra": "",
+       "kb": "YARDS / CATCH",
+       "b": "13.5",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "PASSER RATING",
+       "a": "73.0",
+       "ra": "",
+       "kb": "LONGEST",
+       "b": "33",
+       "rb": ""
+      }
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "401873120": {
+   "date": "2026-12-13T21:25Z",
+   "name": "LAR @ SF",
+   "marquee": true,
+   "matchups": [
+    {
+     "kind": "QB VS RUNNING BACK",
+     "a": {
+      "id": "12483",
+      "name": "Matthew Stafford",
+      "pos": "QB",
+      "jersey": "9",
+      "team": "LAR",
+      "teamName": "Los Angeles Rams",
+      "teamNick": "Rams",
+      "color": "003594",
+      "alt": "ffd100",
+      "years": 17,
+      "age": 38,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/12483.png",
+      "score": 1.83,
+      "star": 1.08,
+      "known": 0.75,
+      "ranks": {
+       "passingYards": 11,
+       "passingTouchdowns": 11
+      },
+      "season": {
+       "completions": "278",
+       "passingAttempts": "417",
+       "completionPct": "66.7",
+       "passingYards": "2,889",
+       "yardsPerPassAttempt": "6.9",
+       "passingTouchdowns": "20",
+       "interceptions": "11",
+       "longPassing": "64",
+       "sacks": "19",
+       "QBRating": "91.5",
+       "rushingAttempts": "21",
+       "rushingYards": "29",
+       "yardsPerRushAttempt": "1.4",
+       "rushingTouchdowns": "0",
+       "longRushing": "10"
+      },
+      "first": "Matthew",
+      "last": "Stafford",
+      "photo": {
+       "src": "data/stars/matthew-stafford-afe8d1f0d6.png",
+       "kind": "stand",
+       "credit": "Stafford photo: Sewageboy, CC BY-SA 4.0 (Wikimedia Commons)",
+       "page": "https://commons.wikimedia.org/wiki/File:Stafford_6_731_(cropped_2).jpg",
+       "file": "File:Stafford 6 731 (cropped 2).jpg",
+       "score": 1.3,
+       "year": 2023
+      }
+     },
+     "b": {
+      "id": "3117251",
+      "name": "Christian McCaffrey",
+      "pos": "RB",
+      "jersey": "23",
+      "team": "SF",
+      "teamName": "San Francisco 49ers",
+      "teamNick": "49ers",
+      "color": "aa0000",
+      "alt": "b3995d",
+      "years": 9,
+      "age": 30,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3117251.png",
+      "score": 1.85,
+      "star": 1.12,
+      "known": 0.73,
+      "ranks": {
+       "rushingYards": 15,
+       "receivingYards": 51,
+       "rushingTouchdowns": 6,
+       "receptions": 26,
+       "receivingTouchdowns": 20
+      },
+      "season": {
+       "rushingAttempts": "155",
+       "rushingYards": "718",
+       "yardsPerRushAttempt": "4.6",
+       "rushingTouchdowns": "11",
+       "longRushing": "39",
+       "receptions": "52",
+       "receivingYards": "513",
+       "yardsPerReception": "9.9",
+       "receivingTouchdowns": "5",
+       "longReception": "74",
+       "fumbles": "1",
+       "fumblesLost": "1"
+      },
+      "first": "Christian",
+      "last": "McCaffrey",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3117251.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "rows": [
+      {
+       "k": "",
+       "win": "",
+       "ka": "PASS YARDS",
+       "a": "2,889",
+       "ra": "",
+       "kb": "RUSH YARDS",
+       "b": "718",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "TOUCHDOWNS",
+       "a": "20",
+       "ra": "",
+       "kb": "RUSH TD",
+       "b": "11",
+       "rb": "6TH IN NFL"
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "INTERCEPTIONS",
+       "a": "11",
+       "ra": "",
+       "kb": "YARDS / CARRY",
+       "b": "4.6",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "COMPLETION %",
+       "a": "66.7",
+       "ra": "",
+       "kb": "CATCHES",
+       "b": "52",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "PASSER RATING",
+       "a": "91.5",
+       "ra": "",
+       "kb": "REC YARDS",
+       "b": "513",
+       "rb": ""
+      }
+     ],
+     "note": "McCaffrey is 6th in the NFL in rushing touchdowns (11)."
+    }
+   ]
+  },
+  "401873121": {
+   "date": "2026-12-13T21:25Z",
+   "name": "NYG @ SEA",
+   "marquee": true,
+   "matchups": [
+    {
+     "kind": "QB VS RECEIVER",
+     "a": {
+      "id": "2969939",
+      "name": "Jameis Winston",
+      "pos": "QB",
+      "jersey": "19",
+      "team": "NYG",
+      "teamName": "New York Giants",
+      "teamNick": "Giants",
+      "color": "003c7f",
+      "alt": "c9243f",
+      "years": 11,
+      "age": 32,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/2969939.png",
+      "score": 1.59,
+      "star": 0.91,
+      "known": 0.67,
+      "ranks": {
+       "passingYards": 30,
+       "passingTouchdowns": 24,
+       "rushingTouchdowns": 26
+      },
+      "season": {
+       "completions": "96",
+       "passingAttempts": "167",
+       "completionPct": "57.5",
+       "passingYards": "1,028",
+       "yardsPerPassAttempt": "6.2",
+       "passingTouchdowns": "8",
+       "interceptions": "5",
+       "longPassing": "40",
+       "sacks": "17",
+       "QBRating": "79.1",
+       "rushingAttempts": "27",
+       "rushingYards": "72",
+       "yardsPerRushAttempt": "2.7",
+       "rushingTouchdowns": "4",
+       "longRushing": "15"
+      },
+      "first": "Jameis",
+      "last": "Winston",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/2969939.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "b": {
+      "id": "4430878",
+      "name": "Jaxon Smith-Njigba",
+      "pos": "WR",
+      "jersey": "11",
+      "team": "SEA",
+      "teamName": "Seattle Seahawks",
+      "teamNick": "Seahawks",
+      "color": "002a5c",
+      "alt": "69be28",
+      "years": 3,
+      "age": 24,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4430878.png",
+      "score": 1.85,
+      "star": 1.41,
+      "known": 0.45,
+      "ranks": {
+       "receivingYards": 1,
+       "receptions": 3,
+       "receivingTouchdowns": 1
+      },
+      "season": {
+       "receptions": "88",
+       "receivingTargets": "120",
+       "receivingYards": "1,377",
+       "yardsPerReception": "15.6",
+       "receivingTouchdowns": "11",
+       "longReception": "82",
+       "receivingFirstDowns": "63",
+       "rushingAttempts": "3",
+       "rushingYards": "29",
+       "yardsPerRushAttempt": "9.7",
+       "rushingTouchdowns": "0",
+       "longRushing": "16",
+       "fumbles": "0",
+       "fumblesLost": "0"
+      },
+      "first": "Jaxon",
+      "last": "Smith-Njigba",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4430878.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "rows": [
+      {
+       "k": "",
+       "win": "",
+       "ka": "PASS YARDS",
+       "a": "1,028",
+       "ra": "",
+       "kb": "CATCHES",
+       "b": "88",
+       "rb": "3RD IN NFL"
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "TOUCHDOWNS",
+       "a": "8",
+       "ra": "",
+       "kb": "REC YARDS",
+       "b": "1,377",
+       "rb": "1ST IN NFL"
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "INTERCEPTIONS",
+       "a": "5",
+       "ra": "",
+       "kb": "TOUCHDOWNS",
+       "b": "11",
+       "rb": "1ST IN NFL"
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "COMPLETION %",
+       "a": "57.5",
+       "ra": "",
+       "kb": "YARDS / CATCH",
+       "b": "15.6",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "PASSER RATING",
+       "a": "79.1",
+       "ra": "",
+       "kb": "LONGEST",
+       "b": "82",
+       "rb": ""
+      }
+     ],
+     "note": "Smith-Njigba leads the NFL in receiving yards (1,377)."
+    }
+   ]
+  },
+  "401873122": {
+   "date": "2026-12-14T01:20Z",
+   "name": "BUF @ GB",
+   "marquee": true,
+   "matchups": [
+    {
+     "kind": "QB VS QB",
+     "a": {
+      "id": "3918298",
+      "name": "Josh Allen",
+      "pos": "QB",
+      "jersey": "17",
+      "team": "BUF",
+      "teamName": "Buffalo Bills",
+      "teamNick": "Bills",
+      "color": "00338d",
+      "alt": "d50a0a",
+      "years": 8,
+      "age": 30,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3918298.png",
+      "score": 1.97,
+      "star": 1.26,
+      "known": 0.71,
+      "ranks": {
+       "passingYards": 12,
+       "rushingYards": 32,
+       "passingTouchdowns": 16,
+       "rushingTouchdowns": 7
+      },
+      "season": {
+       "completions": "222",
+       "passingAttempts": "354",
+       "completionPct": "62.7",
+       "passingYards": "2,825",
+       "yardsPerPassAttempt": "8.0",
+       "passingTouchdowns": "16",
+       "interceptions": "12",
+       "longPassing": "61",
+       "sacks": "23",
+       "QBRating": "88.5",
+       "rushingAttempts": "81",
+       "rushingYards": "403",
+       "yardsPerRushAttempt": "5.0",
+       "rushingTouchdowns": "11",
+       "longRushing": "22"
+      },
+      "first": "Josh",
+      "last": "Allen",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3918298.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "b": {
+      "id": "4036378",
+      "name": "Jordan Love",
+      "pos": "QB",
+      "jersey": "10",
+      "team": "GB",
+      "teamName": "Green Bay Packers",
+      "teamNick": "Packers",
+      "color": "204e32",
+      "alt": "ffb612",
+      "years": 6,
+      "age": 28,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4036378.png",
+      "score": 1.68,
+      "star": 1.29,
+      "known": 0.39,
+      "ranks": {
+       "passingYards": 3,
+       "passingTouchdowns": 6,
+       "rushingTouchdowns": 50
+      },
+      "season": {
+       "completions": "268",
+       "passingAttempts": "428",
+       "completionPct": "62.6",
+       "passingYards": "3,380",
+       "yardsPerPassAttempt": "7.9",
+       "passingTouchdowns": "24",
+       "interceptions": "10",
+       "longPassing": "81",
+       "sacks": "28",
+       "QBRating": "96.1",
+       "rushingAttempts": "14",
+       "rushingYards": "30",
+       "yardsPerRushAttempt": "2.1",
+       "rushingTouchdowns": "2",
+       "longRushing": "13"
+      },
+      "first": "Jordan",
+      "last": "Love",
+      "photo": {
+       "credit": "Love photo: SecretName101, CC BY-SA 4.0 (Wikimedia Commons)",
+       "file": "File:Jordan Love against Chicago Bears Oct 11, 2026.jpg",
+       "kind": "stand",
+       "page": "https://commons.wikimedia.org/wiki/File:Jordan_Love_against_Chicago_Bears_Oct_11,_2026.jpg",
+       "score": 1.45,
+       "src": "data/stars/jordan-love-ecfb39a312.png",
+       "year": 2026
+      }
+     },
+     "rows": [
+      {
+       "k": "PASS YARDS",
+       "a": "2,825",
+       "b": "3,380",
+       "ra": "",
+       "rb": "3RD IN NFL",
+       "win": "b"
+      },
+      {
+       "k": "TOUCHDOWNS",
+       "a": "16",
+       "b": "24",
+       "ra": "",
+       "rb": "6TH IN NFL",
+       "win": "b"
+      },
+      {
+       "k": "INTERCEPTIONS",
+       "a": "12",
+       "b": "10",
+       "ra": "",
+       "rb": "",
+       "win": "b"
+      },
+      {
+       "k": "COMPLETION %",
+       "a": "62.7",
+       "b": "62.6",
+       "ra": "",
+       "rb": "",
+       "win": "a"
+      },
+      {
+       "k": "PASSER RATING",
+       "a": "88.5",
+       "b": "96.1",
+       "ra": "",
+       "rb": "",
+       "win": "b"
+      }
+     ],
+     "note": "Allen is 7th in the NFL in rushing touchdowns (11). Love is 3rd in the NFL in passing yards (3,380)."
+    }
+   ]
+  },
+  "401873123": {
+   "date": "2026-12-15T01:15Z",
+   "name": "PIT @ JAX",
+   "marquee": false,
+   "matchups": [
+    {
+     "kind": "PASS RUSHER VS QB",
+     "a": {
+      "id": "3045282",
+      "name": "T.J. Watt",
+      "pos": "LB",
+      "jersey": "90",
+      "team": "PIT",
+      "teamName": "Pittsburgh Steelers",
+      "teamNick": "Steelers",
+      "color": "000000",
+      "alt": "ffb612",
+      "years": 9,
+      "age": 32,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3045282.png",
+      "score": 1.41,
+      "star": 0.8,
+      "known": 0.61,
+      "ranks": {
+       "sacks": 13
+      },
+      "season": {
+       "totalTackles": "31",
+       "soloTackles": "20",
+       "assistTackles": "11",
+       "sacks": "8.5",
+       "fumblesForced": "1",
+       "fumblesRecovered": "2",
+       "fumblesRecoveredYards": "0",
+       "interceptions": "1",
+       "interceptionYards": "35",
+       "avgInterceptionYards": "35.0",
+       "interceptionTouchdowns": "1",
+       "longInterception": "35",
+       "passesDefended": "4",
+       "stuffs": "9.5",
+       "stuffYards": "32",
+       "kicksBlocked": "0"
+      },
+      "first": "T.J.",
+      "last": "Watt",
+      "photo": {
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3045282.png",
+       "kind": "head",
+       "credit": ""
+      }
+     },
+     "b": {
+      "id": "4360310",
+      "name": "Trevor Lawrence",
+      "pos": "QB",
+      "jersey": "16",
+      "team": "JAX",
+      "teamName": "Jacksonville Jaguars",
+      "teamNick": "Jaguars",
+      "color": "007487",
+      "alt": "d7a22a",
+      "years": 5,
+      "age": 27,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4360310.png",
+      "score": 1.64,
+      "star": 1.16,
+      "known": 0.48,
+      "ranks": {
+       "passingYards": 9,
+       "passingTouchdowns": 9,
+       "rushingTouchdowns": 53
+      },
+      "season": {
+       "completions": "239",
+       "passingAttempts": "375",
+       "completionPct": "63.7",
+       "passingYards": "2,992",
+       "yardsPerPassAttempt": "8.0",
+       "passingTouchdowns": "22",
+       "interceptions": "10",
+       "longPassing": "52",
+       "sacks": "20",
+       "QBRating": "96.9",
+       "rushingAttempts": "35",
+       "rushingYards": "160",
+       "yardsPerRushAttempt": "4.6",
+       "rushingTouchdowns": "2",
+       "longRushing": "26"
+      },
+      "first": "Trevor",
+      "last": "Lawrence",
+      "photo": {
+       "credit": "Lawrence photo: All-Pro Reels from District of Columbia, USA, CC BY-SA 2.0 (Wikimedia Commons)",
+       "file": "File:Trevor Lawrence vs Commanders 2022.jpg",
+       "kind": "stand",
+       "page": "https://commons.wikimedia.org/wiki/File:Trevor_Lawrence_vs_Commanders_2022.jpg",
+       "score": 1.24,
+       "src": "data/stars/trevor-lawrence-d471767608.png",
+       "year": 2022
+      }
+     },
+     "rows": [
+      {
+       "k": "",
+       "win": "",
+       "ka": "TACKLES",
+       "a": "31",
+       "ra": "",
+       "kb": "PASS YARDS",
+       "b": "2,992",
+       "rb": "9TH IN NFL"
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "SACKS",
+       "a": "8.5",
+       "ra": "",
+       "kb": "TOUCHDOWNS",
+       "b": "22",
+       "rb": "9TH IN NFL"
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "INTERCEPTIONS",
+       "a": "1",
+       "ra": "",
+       "kb": "INTERCEPTIONS",
+       "b": "10",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "FORCED FUMBLES",
+       "a": "1",
+       "ra": "",
+       "kb": "COMPLETION %",
+       "b": "63.7",
+       "rb": ""
+      },
+      {
+       "k": "",
+       "win": "",
+       "ka": "PASSES DEFENDED",
+       "a": "4",
+       "ra": "",
+       "kb": "PASSER RATING",
+       "b": "96.9",
+       "rb": ""
+      }
+     ],
+     "note": "Lawrence is 9th in the NFL in passing yards (2,992)."
+    }
+   ]
+  }
+ },
  "fights": [
   {
    "promo": "UFC",
@@ -132,162 +2406,6 @@
    ],
    "note": "10 of Oliveira\u2019s 37 wins are knockouts.",
    "tv": "Paramount+"
-  },
-  {
-   "promo": "WWE",
-   "event": "Wrestlepalooza",
-   "eid": "wwe2599797-3",
-   "date": "2026-12-12T00:00:00Z",
-   "billing": "TITLE MATCH",
-   "wclass": "Singles match for the WWE Women's Championship",
-   "rounds": "",
-   "a": {
-    "id": "wiki:Tiffany Stratton",
-    "name": "Tiffany Stratton",
-    "first": "Tiffany",
-    "last": "Stratton",
-    "wiki": "Tiffany Stratton",
-    "age": 27,
-    "nick": "",
-    "height": "",
-    "weight": "143 lb",
-    "from": "",
-    "debut": "2021",
-    "title": "Singles match for the WWE Women's Championship",
-    "photo": {
-     "credit": "Stratton photo: Pfc. Jaquari Lindsey, Public domain (Wikimedia Commons)",
-     "file": "File:Tiffany Stratton Fort Bragg\u2019s Army\u2019s 250th Birthday Celebration (3).jpg",
-     "kind": "stand",
-     "page": "https://commons.wikimedia.org/wiki/File:Tiffany_Stratton_Fort_Bragg%E2%80%99s_Army%E2%80%99s_250th_Birthday_Celebration_(3).jpg",
-     "score": 1.4,
-     "src": "data/stars/tiffany-stratton-84ff963033.png",
-     "year": 2025
-    }
-   },
-   "b": {
-    "id": "wiki:Chelsea Green",
-    "name": "Chelsea Green",
-    "first": "Chelsea",
-    "last": "Green",
-    "wiki": "Chelsea Green",
-    "age": 35,
-    "nick": "",
-    "height": "5'7\"",
-    "weight": "125 lb",
-    "from": "",
-    "debut": "2014",
-    "photo": {
-     "credit": "Green photo: Diego Serrano, CC BY 2.0 (Wikimedia Commons)",
-     "file": "File:Chelsea Green RR25 (1).jpg",
-     "kind": "stand",
-     "page": "https://commons.wikimedia.org/wiki/File:Chelsea_Green_RR25_(1).jpg",
-     "score": 1.4,
-     "src": "data/stars/chelsea-green-6b9f0995af.png",
-     "year": 2025
-    }
-   },
-   "rows": [
-    {
-     "k": "HEIGHT",
-     "a": "\u2013",
-     "b": "5'7\"",
-     "win": ""
-    },
-    {
-     "k": "WEIGHT",
-     "a": "143 lb",
-     "b": "125 lb",
-     "win": "a"
-    },
-    {
-     "k": "AGE",
-     "a": "27",
-     "b": "35",
-     "win": ""
-    },
-    {
-     "k": "IN WWE SINCE",
-     "a": "2021",
-     "b": "2014",
-     "win": ""
-    }
-   ],
-   "note": "Singles match for the WWE Women's Championship",
-   "tv": "ESPN"
-  },
-  {
-   "promo": "WWE",
-   "event": "Wrestlepalooza",
-   "eid": "wwe2599797-2",
-   "date": "2026-12-12T00:00:00Z",
-   "billing": "TITLE MATCH",
-   "wclass": "Singles match for the WWE Intercontinental Championship",
-   "rounds": "",
-   "a": {
-    "id": "wiki:Ethan Page",
-    "name": "Ethan Page",
-    "first": "Ethan",
-    "last": "Page",
-    "wiki": "Ethan Page",
-    "age": 37,
-    "nick": "",
-    "height": "6'2\"",
-    "weight": "225 lb",
-    "from": "",
-    "debut": "2006",
-    "title": "Singles match for the WWE Intercontinental Championship",
-    "photo": {
-     "src": "data/stars/ethan-page-d95ae0cc73.png",
-     "kind": "cut",
-     "credit": "Page photo: Brandon Oliver, CC BY 2.0 (Wikimedia Commons)",
-     "page": "https://commons.wikimedia.org/wiki/File:Ethan_Page_(cropped).jpg",
-     "file": "File:Ethan Page (cropped).jpg",
-     "score": 1.03,
-     "year": 2019
-    }
-   },
-   "b": {
-    "id": "wiki:Chad Gable",
-    "name": "Chad Gable",
-    "first": "Chad",
-    "last": "Gable",
-    "wiki": "Chad Gable",
-    "age": 40,
-    "nick": "",
-    "height": "5'8\"",
-    "weight": "202 lb",
-    "from": "",
-    "debut": "2003",
-    "photo": null
-   },
-   "rows": [
-    {
-     "k": "HEIGHT",
-     "a": "6'2\"",
-     "b": "5'8\"",
-     "win": "a"
-    },
-    {
-     "k": "WEIGHT",
-     "a": "225 lb",
-     "b": "202 lb",
-     "win": "a"
-    },
-    {
-     "k": "AGE",
-     "a": "37",
-     "b": "40",
-     "win": ""
-    },
-    {
-     "k": "IN WWE SINCE",
-     "a": "2006",
-     "b": "2003",
-     "win": ""
-    }
-   ],
-   "note": "Singles match for the WWE Intercontinental Championship",
-   "tv": "ESPN"
   }
  ]
 }
