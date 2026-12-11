@@ -1,161 +1,6 @@
 {
- "updated": "2026-12-10T00:24:35.896442+00:00",
+ "updated": "2026-12-11T02:57:19.515915+00:00",
  "nfl": {
-  "401873109": {
-   "date": "2026-12-11T01:15Z",
-   "name": "MIN @ NE",
-   "marquee": false,
-   "matchups": [
-    {
-     "kind": "QB VS RUNNING BACK",
-     "a": {
-      "id": "14880",
-      "name": "Kirk Cousins",
-      "pos": "QB",
-      "jersey": "8",
-      "team": "MIN",
-      "teamName": "Minnesota Vikings",
-      "teamNick": "Vikings",
-      "color": "4f2683",
-      "alt": "ffc62f",
-      "years": 14,
-      "age": 38,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/14880.png",
-      "score": 2.05,
-      "star": 1.3,
-      "known": 0.75,
-      "ranks": {
-       "passingYards": 4,
-       "passingTouchdowns": 4,
-       "rushingTouchdowns": 45
-      },
-      "season": {
-       "completions": "296",
-       "passingAttempts": "455",
-       "completionPct": "65.1",
-       "passingYards": "3,350",
-       "yardsPerPassAttempt": "7.4",
-       "passingTouchdowns": "25",
-       "interceptions": "12",
-       "longPassing": "64",
-       "sacks": "18",
-       "QBRating": "94.3",
-       "rushingAttempts": "37",
-       "rushingYards": "20",
-       "yardsPerRushAttempt": "0.5",
-       "rushingTouchdowns": "2",
-       "longRushing": "8"
-      },
-      "first": "Kirk",
-      "last": "Cousins",
-      "photo": {
-       "credit": "Cousins photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
-       "file": "File:Cousins 2022.jpg",
-       "kind": "cut",
-       "page": "https://commons.wikimedia.org/wiki/File:Cousins_2022.jpg",
-       "score": 1.17,
-       "src": "data/stars/kirk-cousins-9a4f973a58.png",
-       "year": 2022
-      }
-     },
-     "b": {
-      "id": "4569173",
-      "name": "Rhamondre Stevenson",
-      "pos": "RB",
-      "jersey": "38",
-      "team": "NE",
-      "teamName": "New England Patriots",
-      "teamNick": "Patriots",
-      "color": "002a5c",
-      "alt": "c60c30",
-      "years": 5,
-      "age": 28,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4569173.png",
-      "score": 1.21,
-      "star": 0.78,
-      "known": 0.44,
-      "ranks": {
-       "rushingYards": 22,
-       "rushingTouchdowns": 21
-      },
-      "season": {
-       "rushingAttempts": "143",
-       "rushingYards": "604",
-       "yardsPerRushAttempt": "4.2",
-       "rushingTouchdowns": "5",
-       "longRushing": "52",
-       "receptions": "35",
-       "receivingYards": "314",
-       "yardsPerReception": "9.0",
-       "receivingTouchdowns": "3",
-       "longReception": "48",
-       "fumbles": "3",
-       "fumblesLost": "2"
-      },
-      "first": "Rhamondre",
-      "last": "Stevenson",
-      "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4569173.png",
-       "kind": "head",
-       "credit": ""
-      }
-     },
-     "rows": [
-      {
-       "k": "",
-       "win": "",
-       "ka": "PASS YARDS",
-       "a": "3,350",
-       "ra": "4TH IN NFL",
-       "kb": "RUSH YARDS",
-       "b": "604",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "TOUCHDOWNS",
-       "a": "25",
-       "ra": "4TH IN NFL",
-       "kb": "RUSH TD",
-       "b": "5",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "INTERCEPTIONS",
-       "a": "12",
-       "ra": "",
-       "kb": "YARDS / CARRY",
-       "b": "4.2",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "COMPLETION %",
-       "a": "65.1",
-       "ra": "",
-       "kb": "CATCHES",
-       "b": "35",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "PASSER RATING",
-       "a": "94.3",
-       "ra": "",
-       "kb": "REC YARDS",
-       "b": "314",
-       "rb": ""
-      }
-     ],
-     "note": "Cousins is 4th in the NFL in passing yards (3,350)."
-    }
-   ]
-  },
   "401873119": {
    "date": "2026-12-13T18:00Z",
    "name": "KC @ CIN",
@@ -541,12 +386,12 @@
       "first": "Jared",
       "last": "Goff",
       "photo": {
-       "src": "data/stars/jared-goff-6403ffef3f.png",
-       "kind": "stand",
        "credit": "Goff photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Jared_Goff_2022.jpg",
        "file": "File:Jared Goff 2022.jpg",
+       "kind": "stand",
+       "page": "https://commons.wikimedia.org/wiki/File:Jared_Goff_2022.jpg",
        "score": 1.2,
+       "src": "data/stars/jared-goff-6403ffef3f.png",
        "year": 2022
       }
      },
@@ -951,12 +796,12 @@
       "first": "Jonathan",
       "last": "Taylor",
       "photo": {
-       "src": "data/stars/jonathan-taylor-e852ade235.png",
-       "kind": "cut",
        "credit": "Taylor photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Jonathan_Taylor_2022.jpg",
        "file": "File:Jonathan Taylor 2022.jpg",
+       "kind": "cut",
+       "page": "https://commons.wikimedia.org/wiki/File:Jonathan_Taylor_2022.jpg",
        "score": 1.19,
+       "src": "data/stars/jonathan-taylor-e852ade235.png",
        "year": 2022
       }
      },
@@ -1702,12 +1547,12 @@
       "first": "Matthew",
       "last": "Stafford",
       "photo": {
-       "src": "data/stars/matthew-stafford-afe8d1f0d6.png",
-       "kind": "stand",
        "credit": "Stafford photo: Sewageboy, CC BY-SA 4.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Stafford_6_731_(cropped_2).jpg",
        "file": "File:Stafford 6 731 (cropped 2).jpg",
+       "kind": "stand",
+       "page": "https://commons.wikimedia.org/wiki/File:Stafford_6_731_(cropped_2).jpg",
        "score": 1.3,
+       "src": "data/stars/matthew-stafford-afe8d1f0d6.png",
        "year": 2023
       }
      },
@@ -2309,7 +2154,7 @@
      "kind": "stand",
      "left": "https://a.espncdn.com/i/headshots/mma/players/stance/left/2504169.png",
      "right": "https://a.espncdn.com/i/headshots/mma/players/stance/right/2504169.png",
-     "ufc": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-03/OLIVEIRA_CHARLES_L_BMFMOCK.png?itok=Up-QPLgQ",
+     "ufc": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-12/OLIVEIRA_CHARLES_L_BELT_12-12.png?itok=h-mLwga9",
      "credit": ""
     }
    },
@@ -2406,6 +2251,162 @@
    ],
    "note": "10 of Oliveira\u2019s 37 wins are knockouts.",
    "tv": "Paramount+"
+  },
+  {
+   "promo": "WWE",
+   "event": "Wrestlepalooza",
+   "eid": "wwe2599797-3",
+   "date": "2026-12-12T12:00:00Z",
+   "billing": "TITLE MATCH",
+   "wclass": "Singles match for the WWE Women's Championship",
+   "rounds": "",
+   "a": {
+    "id": "wiki:Tiffany Stratton",
+    "name": "Tiffany Stratton",
+    "first": "Tiffany",
+    "last": "Stratton",
+    "wiki": "Tiffany Stratton",
+    "age": 27,
+    "nick": "",
+    "height": "",
+    "weight": "143 lb",
+    "from": "",
+    "debut": "2021",
+    "title": "Singles match for the WWE Women's Championship",
+    "photo": {
+     "credit": "Stratton photo: Pfc. Jaquari Lindsey, Public domain (Wikimedia Commons)",
+     "file": "File:Tiffany Stratton Fort Bragg\u2019s Army\u2019s 250th Birthday Celebration (3).jpg",
+     "kind": "stand",
+     "page": "https://commons.wikimedia.org/wiki/File:Tiffany_Stratton_Fort_Bragg%E2%80%99s_Army%E2%80%99s_250th_Birthday_Celebration_(3).jpg",
+     "score": 1.4,
+     "src": "data/stars/tiffany-stratton-84ff963033.png",
+     "year": 2025
+    }
+   },
+   "b": {
+    "id": "wiki:Chelsea Green",
+    "name": "Chelsea Green",
+    "first": "Chelsea",
+    "last": "Green",
+    "wiki": "Chelsea Green",
+    "age": 35,
+    "nick": "",
+    "height": "5'7\"",
+    "weight": "125 lb",
+    "from": "",
+    "debut": "2014",
+    "photo": {
+     "credit": "Green photo: Diego Serrano, CC BY 2.0 (Wikimedia Commons)",
+     "file": "File:Chelsea Green RR25 (1).jpg",
+     "kind": "stand",
+     "page": "https://commons.wikimedia.org/wiki/File:Chelsea_Green_RR25_(1).jpg",
+     "score": 1.4,
+     "src": "data/stars/chelsea-green-6b9f0995af.png",
+     "year": 2025
+    }
+   },
+   "rows": [
+    {
+     "k": "HEIGHT",
+     "a": "\u2013",
+     "b": "5'7\"",
+     "win": ""
+    },
+    {
+     "k": "WEIGHT",
+     "a": "143 lb",
+     "b": "125 lb",
+     "win": "a"
+    },
+    {
+     "k": "AGE",
+     "a": "27",
+     "b": "35",
+     "win": ""
+    },
+    {
+     "k": "IN WWE SINCE",
+     "a": "2021",
+     "b": "2014",
+     "win": ""
+    }
+   ],
+   "note": "Singles match for the WWE Women's Championship",
+   "tv": "ESPN"
+  },
+  {
+   "promo": "WWE",
+   "event": "Wrestlepalooza",
+   "eid": "wwe2599797-2",
+   "date": "2026-12-12T12:00:00Z",
+   "billing": "TITLE MATCH",
+   "wclass": "Singles match for the WWE Intercontinental Championship",
+   "rounds": "",
+   "a": {
+    "id": "wiki:Ethan Page",
+    "name": "Ethan Page",
+    "first": "Ethan",
+    "last": "Page",
+    "wiki": "Ethan Page",
+    "age": 37,
+    "nick": "",
+    "height": "6'2\"",
+    "weight": "225 lb",
+    "from": "",
+    "debut": "2006",
+    "title": "Singles match for the WWE Intercontinental Championship",
+    "photo": {
+     "credit": "Page photo: Brandon Oliver, CC BY 2.0 (Wikimedia Commons)",
+     "file": "File:Ethan Page (cropped).jpg",
+     "kind": "cut",
+     "page": "https://commons.wikimedia.org/wiki/File:Ethan_Page_(cropped).jpg",
+     "score": 1.03,
+     "src": "data/stars/ethan-page-d95ae0cc73.png",
+     "year": 2019
+    }
+   },
+   "b": {
+    "id": "wiki:Chad Gable",
+    "name": "Chad Gable",
+    "first": "Chad",
+    "last": "Gable",
+    "wiki": "Chad Gable",
+    "age": 40,
+    "nick": "",
+    "height": "5'8\"",
+    "weight": "202 lb",
+    "from": "",
+    "debut": "2003",
+    "photo": null
+   },
+   "rows": [
+    {
+     "k": "HEIGHT",
+     "a": "6'2\"",
+     "b": "5'8\"",
+     "win": "a"
+    },
+    {
+     "k": "WEIGHT",
+     "a": "225 lb",
+     "b": "202 lb",
+     "win": "a"
+    },
+    {
+     "k": "AGE",
+     "a": "37",
+     "b": "40",
+     "win": ""
+    },
+    {
+     "k": "IN WWE SINCE",
+     "a": "2006",
+     "b": "2003",
+     "win": ""
+    }
+   ],
+   "note": "Singles match for the WWE Intercontinental Championship",
+   "tv": "ESPN"
   }
  ]
 }
