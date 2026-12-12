@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T02:57:19.515915+00:00",
+ "updated": "2026-12-12T02:56:34.673171+00:00",
  "nfl": {
   "401873119": {
    "date": "2026-12-13T18:00Z",
@@ -67,10 +67,10 @@
       "age": 29,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3915511.png",
       "score": 2.0,
-      "star": 1.44,
+      "star": 1.43,
       "known": 0.57,
       "ranks": {
-       "passingYards": 1,
+       "passingYards": 2,
        "passingTouchdowns": 1,
        "rushingTouchdowns": 27
       },
@@ -105,7 +105,7 @@
        "a": "3,198",
        "b": "3,542",
        "ra": "8TH IN NFL",
-       "rb": "1ST IN NFL",
+       "rb": "2ND IN NFL",
        "win": "b"
       },
       {
@@ -141,7 +141,7 @@
        "win": "b"
       }
      ],
-     "note": "Mahomes is 8th in the NFL in passing yards (3,198). Burrow leads the NFL in passing yards (3,542)."
+     "note": "Mahomes is 8th in the NFL in passing yards (3,198). Burrow leads the NFL in passing touchdowns (30)."
     }
    ]
   },
@@ -171,7 +171,7 @@
       "ranks": {
        "rushingYards": 4,
        "rushingTouchdowns": 14,
-       "receptions": 52
+       "receptions": 53
       },
       "season": {
        "rushingAttempts": "227",
@@ -614,12 +614,12 @@
       "years": 7,
       "age": 33,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/2612151.png",
-      "score": 1.31,
-      "star": 0.61,
+      "score": 1.29,
+      "star": 0.6,
       "known": 0.69,
       "ranks": {
        "totalTackles": 1,
-       "sacks": 58
+       "sacks": 60
       },
       "season": {
        "totalTackles": "137",
@@ -958,12 +958,12 @@
       "years": 11,
       "age": 33,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/2976212.png",
-      "score": 1.62,
-      "star": 0.87,
+      "score": 1.61,
+      "star": 0.86,
       "known": 0.75,
       "ranks": {
-       "receivingYards": 47,
-       "receptions": 28,
+       "receivingYards": 48,
+       "receptions": 29,
        "receivingTouchdowns": 10
       },
       "season": {
@@ -1576,7 +1576,7 @@
        "rushingYards": 15,
        "receivingYards": 51,
        "rushingTouchdowns": 6,
-       "receptions": 26,
+       "receptions": 27,
        "receivingTouchdowns": 20
       },
       "season": {
@@ -1836,7 +1836,7 @@
       "known": 0.71,
       "ranks": {
        "passingYards": 12,
-       "rushingYards": 32,
+       "rushingYards": 33,
        "passingTouchdowns": 16,
        "rushingTouchdowns": 7
       },
@@ -1878,11 +1878,11 @@
       "years": 6,
       "age": 28,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4036378.png",
-      "score": 1.68,
-      "star": 1.29,
+      "score": 1.66,
+      "star": 1.27,
       "known": 0.39,
       "ranks": {
-       "passingYards": 3,
+       "passingYards": 4,
        "passingTouchdowns": 6,
        "rushingTouchdowns": 50
       },
@@ -1921,7 +1921,7 @@
        "a": "2,825",
        "b": "3,380",
        "ra": "",
-       "rb": "3RD IN NFL",
+       "rb": "4TH IN NFL",
        "win": "b"
       },
       {
@@ -1957,7 +1957,7 @@
        "win": "b"
       }
      ],
-     "note": "Allen is 7th in the NFL in rushing touchdowns (11). Love is 3rd in the NFL in passing yards (3,380)."
+     "note": "Allen is 7th in the NFL in rushing touchdowns (11). Love is 4th in the NFL in passing yards (3,380)."
     }
    ]
   },
