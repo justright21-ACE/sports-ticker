@@ -2469,6 +2469,27 @@
   #statsv .wstp { flex: 1; font-size: 2.8vh; font-weight: 700; color: #c9d0e0; } #statsv .wstp small { display: block; font-size: 2.3vh; color: #f5b800; margin-top: .4vh; }
   #statsv .wsg { display: flex; align-items: center; border-top: .2vh solid #26304f; padding: 2vh 0; font-size: 3.6vh; font-weight: 800; } #statsv .wsg.mine { color: #ffd76a; } #statsv .wsgl { width: 7vw; font-size: 2vh; color: #8a94b0; font-weight: 900; } #statsv .wsgm { flex: 1; } #statsv .wsgt { color: #f5b800; font-size: 3vh; }
   #statsv .wsnw { border-top: .2vh solid #26304f; padding: 1.8vh 0; } #statsv .wsnw .wslg { display: block; width: auto; margin-bottom: .4vh; } #statsv .wsnw b { display: block; font-size: 3.4vh; line-height: 1.2; } #statsv .wsnw small { display: block; font-size: 2.3vh; color: #9aa6c4; margin-top: .6vh; line-height: 1.3; max-height: 6vh; overflow: hidden; }
+  /* ---- the game's weather on the matchup screen (wxFx) ---- */
+  #wxfx { position: fixed; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; pointer-events: none; z-index: 40; }
+  #wxfx .wl { position: absolute; right: 0; bottom: 0; background-repeat: repeat; will-change: transform;
+              -webkit-animation-timing-function: linear; animation-timing-function: linear; -webkit-animation-iteration-count: infinite; animation-iteration-count: infinite; }
+  #wxfx .sway { position: absolute; left: 0; top: 0; right: 0; bottom: 0; -webkit-animation: wxSway 5s ease-in-out infinite alternate; animation: wxSway 5s ease-in-out infinite alternate; }
+  #wxfx .flash { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #dfe8ff; opacity: 0; -webkit-animation: wxFlash 11s linear infinite; animation: wxFlash 11s linear infinite; }
+  #wxfx .fogb { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(175,185,200,0.07); }
+  #wxfx .fog { position: absolute; left: -100vh; top: 0; right: 0; bottom: 0; background-image: radial-gradient(closest-side, rgba(205,212,226,0.2), rgba(205,212,226,0)), radial-gradient(closest-side, rgba(205,212,226,0.15), rgba(205,212,226,0));
+              background-size: 100vh 100vh, 100vh 100vh; background-position: -20vh -25vh, 30vh 45vh; background-repeat: repeat; -webkit-animation: wxBlow 60s linear infinite; animation: wxBlow 60s linear infinite; }
+  @-webkit-keyframes wxF0 { from { -webkit-transform: translate3d(0,0,0); } to { -webkit-transform: translate3d(0,50vh,0); } }
+  @keyframes wxF0 { from { transform: translate3d(0,0,0); } to { transform: translate3d(0,50vh,0); } }
+  @-webkit-keyframes wxF1 { from { -webkit-transform: translate3d(0,0,0); } to { -webkit-transform: translate3d(25vh,50vh,0); } }
+  @keyframes wxF1 { from { transform: translate3d(0,0,0); } to { transform: translate3d(25vh,50vh,0); } }
+  @-webkit-keyframes wxF2 { from { -webkit-transform: translate3d(0,0,0); } to { -webkit-transform: translate3d(50vh,50vh,0); } }
+  @keyframes wxF2 { from { transform: translate3d(0,0,0); } to { transform: translate3d(50vh,50vh,0); } }
+  @-webkit-keyframes wxBlow { from { -webkit-transform: translate3d(0,0,0); } to { -webkit-transform: translate3d(100vh,0,0); } }
+  @keyframes wxBlow { from { transform: translate3d(0,0,0); } to { transform: translate3d(100vh,0,0); } }
+  @-webkit-keyframes wxSway { from { -webkit-transform: translate3d(-1.6vw,0,0); } to { -webkit-transform: translate3d(1.6vw,0,0); } }
+  @keyframes wxSway { from { transform: translate3d(-1.6vw,0,0); } to { transform: translate3d(1.6vw,0,0); } }
+  @-webkit-keyframes wxFlash { 0%, 61%, 63.5%, 64.5%, 66.5%, 100% { opacity: 0; } 62% { opacity: 0.16; } 65.2% { opacity: 0.22; } }
+  @keyframes wxFlash { 0%, 61%, 63.5%, 64.5%, 66.5%, 100% { opacity: 0; } 62% { opacity: 0.16; } 65.2% { opacity: 0.22; } }
   /* ---- bowl schedule ---- */
   .bsl { padding-top: 0.6vh; }
   .bsg { position: relative; display: -webkit-box; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; height: 7.4vh; margin-bottom: 0.9vh; background: #121a30; border: 0.25vh solid #232d4b; border-radius: 1vh; padding: 0 1.2vw; -webkit-box-sizing: border-box; box-sizing: border-box; }
@@ -3137,6 +3158,7 @@ var CONFIG = {
   ptBadges: true,        // NFL primetime / special games: the broadcast badge (SNF, MNF, TNF, Thanksgiving...) as the tab (?badges=0: the words)
   pageBar: true,         // the thin bar that fills up until the next screen (?pbar=0 off)
   weather: true,         // game-time weather (outdoor games, not domes) on the big screens and the matchup view, from Open-Meteo (?weather=0)
+  wxFx: true,           // matchup screen: the game's weather falling across the screen (snow, rain, drizzle, a storm, fog; wind blows it sideways) (?wxfx=0 off)
   quickStart: true,      // a reload comes up straight away with the last scores while fresh ones load (?quickstart=0)
   bbPanel: true,         // matchup view, basketball: top scorers, the last shot on a court, team stats, quarters, timeouts / fouls (?bbpanel=0)
   bbMain: true,          // main ticker: CLOSE / UPSET basketball big screens get the full basketball screen (scorers, shot court, team stats) (?bbmain=0)
@@ -3321,6 +3343,7 @@ function readParams() {
     if (k === 'badges') CONFIG.ptBadges = v !== '0';
     if (k === 'pbar') CONFIG.pageBar = v !== '0';
     if (k === 'weather') CONFIG.weather = v !== '0';
+    if (k === 'wxfx') CONFIG.wxFx = v !== '0';
     if (k === 'mlbzone') CONFIG.mlbZone = v !== '0';
     if (k === 'mlbhit') CONFIG.mlbHit = v !== '0';
     if (k === 'bbpanel') CONFIG.bbPanel = v !== '0';
@@ -9425,6 +9448,73 @@ function wxIcon(code, day) {                        // a small drawn icon
   if ((code >= 71 && code <= 77) || code === 85 || code === 86) return o + '<g transform="translate(0 -3)">' + cloud + '</g>' + flakes + '</svg>';
   return o + '<g transform="translate(0 -3)">' + cloud + '</g>' + drops + '</svg>';
 }
+/* =========== THE GAME'S WEATHER, FALLING (matchup screen) ===========
+   Outdoor games with weather (the same Open-Meteo reading as the weather line: now during the game, the kickoff forecast
+   before it): snow or heavy snow, drizzle, rain or heavy rain, a thunderstorm (rain plus a soft flash now and then), fog
+   drifting by; 20+ mph wind slants the rain and snow and, with nothing falling, sends wisps across. Drawn as a few
+   tiled pictures sliding past (no per-flake work), see-through enough that the score reads through it. ?wxfx=0 off. */
+var wxFxKey = '';
+function wxFxKind(w) {
+  if (!w) return '';
+  var c = w.code, k = '';
+  if (c >= 95) k = 'storm';
+  else if (c === 75 || c === 86) k = 'snowheavy';
+  else if ((c >= 71 && c <= 77) || c === 85) k = 'snow';
+  else if ((c >= 65 && c <= 67) || c === 82) k = 'rainheavy';
+  else if ((c >= 61 && c <= 64) || c === 80 || c === 81) k = 'rain';
+  else if (c >= 51 && c <= 57) k = 'drizzle';
+  else if (c === 45 || c === 48) k = 'fog';
+  var wind = (w.wind || 0) >= 30 ? 2 : ((w.wind || 0) >= 20 ? 1 : 0);
+  return k || wind ? k + '|' + wind : '';
+}
+function wxFxTile(kind, slant) {                       // one tile of drops / flakes / wisps, evenly spread (a jittered grid, so no clumps that
+  var W = kind === 'wisp' ? 300 : (slant ? 100 : 200), H = kind === 'wisp' ? 100 : 200;    // give the repeat away), wrapped at the edges so it tiles seamlessly
+  var n = { drizzle: 24, rain: 36, rainheavy: 64, snow: 30, snowheavy: 64, wisp: 6 }[kind] || 30, o = '', i, dx, dy, rnd = Math.random;
+  if (slant && kind !== 'wisp') n = Math.round(n / 2);
+  var cols = Math.max(1, Math.round(Math.sqrt(n * W / H))), rows = Math.max(1, Math.ceil(n / cols));
+  for (i = 0; i < cols * rows; i++) {
+    var x = ((i % cols) + rnd()) * W / cols, y = (Math.floor(i / cols) + rnd()) * H / rows, sh;
+    if (kind === 'snow' || kind === 'snowheavy') sh = function (px, py, a) { return '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + a.r + '" fill="#fff" fill-opacity="' + a.o + '"/>'; };
+    else if (kind === 'wisp') sh = function (px, py, a) { return '<rect x="' + px.toFixed(1) + '" y="' + py.toFixed(1) + '" width="' + a.l + '" height="1.6" rx="0.8" fill="url(#g)"/>'; };
+    else sh = function (px, py, a) { return '<line x1="' + px.toFixed(1) + '" y1="' + py.toFixed(1) + '" x2="' + (px + a.sx).toFixed(1) + '" y2="' + (py + a.l).toFixed(1) + '" stroke="#cfe0ff" stroke-opacity="' + a.o + '" stroke-width="' + a.w + '" stroke-linecap="round"/>'; };
+    var L = kind === 'drizzle' ? 6 + rnd() * 5 : (kind === 'rainheavy' ? 18 + rnd() * 16 : 12 + rnd() * 12);
+    var a = { r: (1.1 + rnd() * (kind === 'snowheavy' ? 2.4 : 1.8)).toFixed(1), o: (0.45 + rnd() * 0.5).toFixed(2), l: kind === 'wisp' ? Math.round(50 + rnd() * 90) : L,
+              sx: slant ? L * 0.5 : 0, w: kind === 'drizzle' ? 1 : (kind === 'rainheavy' ? 1.6 : 1.3) };
+    for (dx = -1; dx <= 0; dx++) for (dy = -1; dy <= 0; dy++) o += sh(x + dx * W, y + dy * H, a);   // (and its copies a tile over, for the ones crossing an edge)
+  }
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
+            (kind === 'wisp' ? '<defs><linearGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>' : '') + o + '</svg>';
+  return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+}
+function wxFxLayer(kind, slant, secs, anim, op) {     // tiles are 50vh tall (wisps 33vh), the layer reaches one tile up / left of the screen and slides one tile
+  var w = kind === 'wisp' ? 100 : (slant ? 25 : 50), h = kind === 'wisp' ? 33.4 : 50, mx = { wxF0: 0, wxF1: 25, wxF2: 50, wxBlow: 100 }[anim], my = anim === 'wxBlow' ? 0 : 50;
+  return '<div class="wl" style="left:-' + mx + 'vh;top:-' + my + 'vh;background-image:' + wxFxTile(kind, slant).replace(/"/g, '&quot;') + ';background-size:' + w + 'vh ' + h + 'vh;opacity:' + op +
+         ';-webkit-animation-name:' + anim + ';animation-name:' + anim + ';-webkit-animation-duration:' + secs + 's;animation-duration:' + secs + 's"></div>';
+}
+function wxFxHTML(key) {
+  var p = key.split('|'), k = p[0], wind = +p[1], sl = wind > 0, F = sl ? (k.indexOf('snow') === 0 ? 'wxF2' : 'wxF1') : 'wxF0', h = '';
+  if (k === 'drizzle') h = wxFxLayer('drizzle', sl, 1.6, F, 0.55) + wxFxLayer('drizzle', sl, 2.3, F, 0.35);
+  else if (k === 'rain') h = wxFxLayer('rain', sl, 0.75, F, 0.55) + wxFxLayer('rain', sl, 1.05, F, 0.35);
+  else if (k === 'rainheavy' || k === 'storm') h = wxFxLayer('rainheavy', sl, 0.5, F, 0.5) + wxFxLayer('rainheavy', sl, 0.7, F, 0.33) + wxFxLayer('rain', sl, 0.95, F, 0.25);
+  else if (k === 'snow') h = '<div class="sway">' + wxFxLayer('snow', sl, sl ? 4.5 : 9, F, 0.75) + '</div>' + wxFxLayer('snow', sl, sl ? 7 : 14, F, 0.45);
+  else if (k === 'snowheavy') h = '<div class="sway">' + wxFxLayer('snowheavy', sl, sl ? 3.5 : 6.5, F, 0.8) + '</div>' + wxFxLayer('snowheavy', sl, sl ? 5 : 10, F, 0.5) + wxFxLayer('snow', sl, sl ? 7 : 14, F, 0.35);
+  else if (k === 'fog') h = '<div class="fogb"></div><div class="fog"></div>';
+  if (k === 'storm') h += '<div class="flash"></div>';
+  if (wind && (!k || k === 'fog' || k === 'drizzle')) h += wxFxLayer('wisp', false, wind > 1 ? 1.3 : 2, 'wxBlow', wind > 1 ? 0.5 : 0.35) + wxFxLayer('wisp', false, wind > 1 ? 1.9 : 2.8, 'wxBlow', 0.25);
+  return h;
+}
+function wxFxUpdate() {
+  var pg = state.pages && state.pages[state.pageIndex], key = '';
+  if (CONFIG.wxFx && CONFIG.weather && CONFIG.view === 'matchup' && !CONFIG.statsView && pg && pg.pt && pg.game && !isFinal(pg.game) && !document.getElementById('wrapmu') && !(typeof wrapSideOn === 'function' && wrapSideOn()))
+    key = wxFxKind(wxGet(pg.game, pg.lg));
+  if (key === wxFxKey) return;
+  wxFxKey = key;
+  var el = document.getElementById('wxfx');
+  if (!key) { if (el) el.parentNode.removeChild(el); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'wxfx'; document.body.appendChild(el); }
+  el.innerHTML = wxFxHTML(key);
+}
+setInterval(function () { try { wxFxUpdate(); } catch (e) {} }, 3000);
 function wxDir(deg) { return deg == null ? '' : ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(((+deg % 360) + 360) % 360 / 45) % 8]; }
 function wxHTML(g, lg, cls) {                          // "[icon] 41° Cloudy · Wind 12 NW" (before the game: "at kickoff", rain chance)
   var w = wxGet(g, lg);
