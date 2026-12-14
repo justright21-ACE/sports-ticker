@@ -15,8 +15,8 @@
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; background: #0b1020; color: #e8ecf5; font: 16px/1.4 -apple-system, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  body { padding: env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 90px); }
-  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; padding: 14px 16px 12px; background: rgba(11,16,32,0.96); border-bottom: 2px solid #f5b800; }
+  body { padding: 0 0 calc(env(safe-area-inset-bottom) + 90px); }
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; padding: calc(env(safe-area-inset-top) + 14px) 16px 12px;   /* (below the iPad's clock and battery, even scrolled) */ background: rgba(11,16,32,0.96); border-bottom: 2px solid #f5b800; }
   header h1 { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: .5px; flex: 1; } header h1 span { color: #f5b800; }
   .dot { width: 9px; height: 9px; border-radius: 50%; background: #5d6888; display: inline-block; margin-right: 6px; } .dot.on { background: #3ddc84; }
   #conn { font-size: 13px; color: #9aa6c4; font-weight: 600; } .gear { margin-left: 12px; background: none; border: 0; color: #9aa6c4; font-size: 22px; padding: 2px 4px; }
@@ -132,7 +132,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-07a';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-13a';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -232,6 +232,10 @@ function lightsAct(act, on) {
 function soundSet(o) { o.cmd = 'sound'; send(o, o.act ? 'Sound test: Bears touchdown' : (o.mode ? 'Sound: ' + { all: 'on', calls: 'calls only', off: 'off' }[o.mode] : 'Volume ' + (o.vol > 0 ? 'up' : 'down'))); setTimeout(ping, 1500); }
 function glowSet(on) { send({ cmd: 'glow', on: on }, on ? 'Game glow on' : 'Game glow off'); setTimeout(ping, 1500); }
 function ymd(d) { return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
+function isToday(ev, day) {                         // ESPN hands back a bowl or playoff week whole: keep only today's games (and any still live)
+  var st = ((ev.status && ev.status.type) || {}).state;
+  return st === 'in' || ymd(new Date(Date.parse(ev.date) - 4 * 3600000)) === day;
+}
 function loadGames() {
   var mo = new Date().getMonth() + 1, day = ymd(new Date(Date.now() - 4 * 3600000)), jobs = LGS.filter(function (l) { return l[3].indexOf(mo) >= 0; }), out = [];
   $('games').innerHTML = '<div class="none">Loading games…</div>';
@@ -240,7 +244,7 @@ function loadGames() {
     return fetch(q).then(function (r) { return r.json(); }).then(function (d) {
       (d.events || []).forEach(function (ev) {
         var c = ev.competitions && ev.competitions[0], cs = (c && c.competitors) || [], A = cs.filter(function (x) { return x.homeAway === 'away'; })[0], H = cs.filter(function (x) { return x.homeAway === 'home'; })[0];
-        if (!A || !H) return;
+        if (!A || !H || !isToday(ev, day)) return;
         var st = (ev.status && ev.status.type) || {}, fav = FAV[l[0]] && (FAV[l[0]].indexOf(A.team.abbreviation) >= 0 || FAV[l[0]].indexOf(H.team.abbreviation) >= 0);
         var rk = function (x) { var r = x.curatedRank && x.curatedRank.current; return r && r <= 25 ? r : 0; };
         var me = fav ? (FAV[l[0]].indexOf(A.team.abbreviation) >= 0 ? A : H) : null, sit = c.situation, pos = sit && (String(sit.possession) === String(A.team.id) ? A : (String(sit.possession) === String(H.team.id) ? H : null));
@@ -253,7 +257,7 @@ function loadGames() {
     (d.events || []).forEach(function (ev) {              // FCS: the playoffs, the SWAC title game, the Celebration Bowl (any FCS game in December)
       var c = ev.competitions && ev.competitions[0], cs = (c && c.competitors) || [], A = cs.filter(function (x) { return x.homeAway === 'away'; })[0], H = cs.filter(function (x) { return x.homeAway === 'home'; })[0];
       var note = ((c && c.notes || [])[0] || {}).headline || '';
-      if (!A || !H || !(/FCS Championship|SWAC Championship|MEAC Championship|Celebration Bowl/i.test(note) || new Date(ev.date).getMonth() === 11)) return;
+      if (!A || !H || !isToday(ev, day) || !(/FCS Championship|SWAC Championship|MEAC Championship|Celebration Bowl/i.test(note) || new Date(ev.date).getMonth() === 11)) return;
       var st = (ev.status && ev.status.type) || {};
       out.push({ me: '', col: '', path: 'football/college-football', sit: null, lg: 'ncaaf', tag: /FCS Championship/i.test(note) ? 'FCS' : 'HBCU', id: String(ev.id), a: A.team.abbreviation, h: H.team.abbreviation,
                  an: A.team.shortDisplayName || A.team.displayName, hn: H.team.shortDisplayName || H.team.displayName, as: A.score, hs: H.score, ar: 0, hr: 0, state: st.state, detail: st.shortDetail || '', t: Date.parse(ev.date),
