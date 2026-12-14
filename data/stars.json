@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T01:25:31.171626+00:00",
+ "updated": "2026-12-14T06:49:32.516962+00:00",
  "nfl": {
   "401873123": {
    "date": "2026-12-15T01:15Z",
@@ -21,11 +21,11 @@
       "years": 9,
       "age": 32,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3045282.png",
-      "score": 1.41,
-      "star": 0.8,
+      "score": 1.39,
+      "star": 0.78,
       "known": 0.61,
       "ranks": {
-       "sacks": 13
+       "sacks": 14
       },
       "season": {
        "totalTackles": "31",
@@ -66,13 +66,13 @@
       "years": 5,
       "age": 27,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4360310.png",
-      "score": 1.64,
-      "star": 1.16,
+      "score": 1.6,
+      "star": 1.11,
       "known": 0.48,
       "ranks": {
-       "passingYards": 9,
-       "passingTouchdowns": 9,
-       "rushingTouchdowns": 53
+       "passingYards": 12,
+       "passingTouchdowns": 10,
+       "rushingTouchdowns": 56
       },
       "season": {
        "completions": "239",
@@ -112,7 +112,7 @@
        "ra": "",
        "kb": "PASS YARDS",
        "b": "2,992",
-       "rb": "9TH IN NFL"
+       "rb": ""
       },
       {
        "k": "",
@@ -122,7 +122,7 @@
        "ra": "",
        "kb": "TOUCHDOWNS",
        "b": "22",
-       "rb": "9TH IN NFL"
+       "rb": "10TH IN NFL"
       },
       {
        "k": "",
@@ -155,7 +155,7 @@
        "rb": ""
       }
      ],
-     "note": "Lawrence is 9th in the NFL in passing yards (2,992)."
+     "note": "Lawrence is 10th in the NFL in passing touchdowns (22)."
     }
    ]
   }
