@@ -2890,7 +2890,9 @@
   body.sview.narrow #statsv .sttm b { font-size: 3.6vh; } body.sview.narrow #statsv .sttm b.l { font-size: 2.9vh; } body.sview.narrow #statsv .sttm b.xl { font-size: 2.4vh; } body.sview.narrow #statsv .sttm span { font-size: 1.9vh; }
   body.sview.narrow #statsv .stsc { font-size: 5.6vh; } body.sview.narrow #statsv .stsc.pre { font-size: 4.4vh; }
   body.sview.narrow #statsv .stst, body.sview.narrow #statsv .stbar { font-size: 1.6vh; letter-spacing: .05vw; }
-  body.sview.narrow #statsv .stfol { display: none; }
+  body.sview.narrow #statsv .stfol:not(.strm) { display: none; }
+  body.sview #rmpill { display: none !important; }                                     /* Matchup Stats: the REMOTE tag sits in the tab row, not over the stats */
+  #statsv .stfol.strm { color: #c9d1e3; } #statsv .stfol.strm b { color: #f5b800; margin-right: .5vw; }
   body.sview.narrow #statsv .sttape .stv { font-size: 3vh; width: 24%; } body.sview.narrow #statsv .sttape .stc { font-size: 2vh; }
   body.sview.narrow #statsv .stchip, body.sview.narrow #statsv .stir, body.sview.narrow #statsv .stbox td, body.sview.narrow #statsv .stsr, body.sview.narrow #statsv .stkp { font-size: 1.9vh; }
   body.sview.narrow #statsv .ststake p { font-size: 2.1vh; } body.sview.narrow #statsv .stlv .stv { font-size: 2.7vh; width: 19%; }
@@ -6314,7 +6316,7 @@ function statsRender() {
   var body = '';
   if (!s) body = '<div class="stempty">' + (stv.busy || stv.gid !== g.id ? 'Loading the matchup…' : 'No detailed stats for this game') + '</div>';
   else { try { body = statsPanelHTML(list[pi][0], pg, s); } catch (e) { body = '<div class="stempty">Stats are on their way…</div>'; } }
-  el.innerHTML = statsHead(pg, s, ph) + '<div class="stbar"><span class="stpill">MATCHUP STATS</span><span class="stsegs">' + segs + '</span><span class="stfol">&#9679; FOLLOWING MATCHUP</span></div>' + statsProg(list) + '<div class="stmain">' + (/^<div class="st(empty|pics)[" ]/.test(body) ? body : '<div class="stfit">' + body + '</div>') + '</div>';
+  el.innerHTML = statsHead(pg, s, ph) + '<div class="stbar"><span class="stpill">MATCHUP STATS</span><span class="stsegs">' + segs + '</span>' + (rmPillText() ? '<span class="stfol strm"><b>REMOTE</b> ' + rmPillText() + '</span>' : '<span class="stfol">&#9679; FOLLOWING MATCHUP</span>') + '</div>' + statsProg(list) + '<div class="stmain">' + (/^<div class="st(empty|pics)[" ]/.test(body) ? body : '<div class="stfit">' + body + '</div>') + '</div>';
   statsFit();
 }
 function statsTick() {
@@ -6582,12 +6584,16 @@ function rmMainHold() {                             // main screen: the remote's
   pbarRun(0);
   return true;
 }
-function rmPill() {                                 // a small tag while the remote holds this screen
-  var el = $('rmpill'), held = rmHeld();
-  if (!held) { if (el) el.style.display = 'none'; return; }
-  if (!el) { el = document.createElement('div'); el.id = 'rmpill'; document.body.appendChild(el); }
+function rmPillText() {                             // how long the remote holds this screen ('' when it isn't)
+  if (!rmHeld()) return '';
   var until = rm.pin && rmNow() < rm.pin.until ? rm.pin.until : rm.page.until, left = Math.max(0, Math.round((until - rmNow()) / 60000));
-  el.innerHTML = '<b>REMOTE</b>' + (rm.pin && rm.pin.m.end === 'final' && rmNow() < rm.pin.until && !rm.pin.finAt ? 'until the final' : (left > 120 ? 'until you say' : (left >= 1 ? left + ' min' : 'under a minute')));
+  return rm.pin && rm.pin.m.end === 'final' && rmNow() < rm.pin.until && !rm.pin.finAt ? 'until the final' : (left > 120 ? 'until you say' : (left >= 1 ? left + ' min' : 'under a minute'));
+}
+function rmPill() {                                 // a small tag while the remote holds this screen (Matchup Stats: in its tab row instead)
+  var el = $('rmpill'), t = rmPillText();
+  if (!t) { if (el) el.style.display = 'none'; return; }
+  if (!el) { el = document.createElement('div'); el.id = 'rmpill'; document.body.appendChild(el); }
+  el.innerHTML = '<b>REMOTE</b>' + t;
   el.style.display = 'block';
 }
 function rmTick() {                                 // a hold that ran out: back to the usual
