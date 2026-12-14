@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""High school scores for The FanCave Wire.
+"""High school scores for Edwards' Sports Wire.
 
 Run by .github/workflows/hs-scores.yml every 10 minutes. Reads IHSA's public playoff pages
 (plain HTML, updated by IHSA after games) and writes data/hs.json, which the ticker reads.
@@ -20,7 +20,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'data', 'hs.json')
-UA = 'Mozilla/5.0 (FanCave Wire ticker; scores for a home TV)'
+UA = 'Mozilla/5.0 (Edwards Sports Wire ticker; scores for a home TV)'
 CENTRAL = timezone(timedelta(hours=-6))          # IHSA times are Central; playoffs are in standard time (Nov / Feb-Mar)
 MONTHS = {m: i + 1 for i, m in enumerate(['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}
 ROUNDS = ['Opening Round', 'First Round', 'Second Round', 'Quarterfinals', 'Semifinals', 'Championship', 'Third Place', 'Finals']

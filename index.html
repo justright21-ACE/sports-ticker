@@ -3061,7 +3061,7 @@ var CONFIG = {
   realHelmets: true,     // real helmet pictures (NFL) / the team logo (college, Washington) in place of the drawn helmets (?helmets=0)        // the touchdown run / package use real cut-out animal photos (img/td/), not the drawings (?tdphotos=0)
   tdRun: true,           // a touchdown in a game with its own big screen, while that screen isn't up: the team's animal (or helmet) runs across and sweeps onto the game (?tdrun=0 off; ?tdtest=CHI to preview one)
   fighterPics: true,     // COMBAT cards: each fighter's photo and country flag (?fighterpics=0 off)
-  muRedZone: '2027-02-15',  // matchup screen: red zone style whenever football is on (NFL + college), until this day (the day after the Super Bowl); a one-day switch in MU_ONCE still wins (?redzone=0 off)
+  muRedZone: true,      // matchup screen: red zone style whenever football is on (NFL + college), every season from college's Week 0 to the Super Bowl (footballOff); a date ('2027-02-15') ends it early; a one-day switch in MU_ONCE still wins (?redzone=0 off)
   hockeyLast: true,      // matchup screen: while football is in season, any other game beats a hockey game (?hockeylast=0)
   recruiting: true,      // RECRUITING tab (data/recruits.json, a GitHub job): signing periods + after the college season through Feb (?recruit=1 always, ?recruit=0 off)
   recruitHoldSec: 18,    // seconds per recruiting screen
@@ -3110,7 +3110,7 @@ var CONFIG = {
   trophyPhotos: true,    // ...otherwise a photo of the trophy from Wikipedia, if it has its own article (?trophyphoto=0: drawn icons only)      // your own trophy photos in img/trophies/, by slug: { 'paul-bunyan-s-axe': 'axe.png' }
   panelPhotos: true,     // a new ESPN highlight's photo + headline replaces the field graphic on a football big screen for a bit (?panelphoto=0 off)
   panelPhotoSec: 15,
-  injuries: true,        // injury stoppage: while the newest play says a player was hurt, an INJURY tag on the game's card and on its big screen, until the next snap (?injury=0 off)
+  injuryTag: true,       // injury stoppage: while the newest play says a player was hurt, an INJURY tag on the game's card and on its big screen, until the next snap (?injury=0 off)
   reviews: true,         // replay reviews: OVERTURNED (touchdown / turnover / catch / spot) or a failed coach's challenge, CALL STANDS (?reviews=0 off)
   showTv: true,          // upcoming games: the channel or streaming service (from ESPN) on the cards, the bottom bar, the big screens and the next-game lines (?tv=0 off)
   bigPenalties: true,    // a yellow FLAG banner on the matchup screen for every penalty (accepted, declined or offsetting) (?flags=0 off)
@@ -3382,7 +3382,7 @@ function readParams() {
     if (k === 'finalhold' && +v > 0) CONFIG.finalHoldSec = +v;
     if (k === 'breaking') CONFIG.breaking = v !== '0';
     if (k === 'bowls') CONFIG.bowls = v !== '0';
-    if (k === 'injury') CONFIG.injuries = v !== '0';
+    if (k === 'injury') CONFIG.injuryTag = v !== '0';
     if (k === 'bigplay') CONFIG.bigPlayYds = Math.max(5, +v || 15);
     if (k === 'crawlall') CONFIG.crawlAllCollege = v !== '0';
     if (k === 'panelphoto') CONFIG.panelPhotos = v !== '0';
@@ -5509,7 +5509,7 @@ var MU_ONCE = { '2026-11-19': { use: 'gotd', skip: ['SA'] }, '2026-11-20': { use
 function muOnce() { var o = MU_ONCE[gotdDay()]; return !o ? null : (typeof o === 'string' ? { use: o, skip: [] } : o); }
 /* the season default: red zone style while football is on (live NFL / college); nobody inside the 20: the best live football
    game (the Bears / USC first), staying on it till a drive gets close; no football on: the usual picks */
-function muRzSeason() { if (rm.rz !== null) return rm.rz && !CONFIG.muTeam; return !!CONFIG.muRedZone && gotdDay() < CONFIG.muRedZone && !footballOff(new Date()) && !CONFIG.muTeam; }
+function muRzSeason() { if (rm.rz !== null) return rm.rz && !CONFIG.muTeam; return !!CONFIG.muRedZone && (CONFIG.muRedZone === true || gotdDay() < CONFIG.muRedZone) && !footballOff(new Date()) && !CONFIG.muTeam; }
 function muOnBigTV(x, A) {                            // your team's game (the Bears, USC): you're watching it on the big TV, so the
   if (!CONFIG.muSkipMine || !x || !isMustWatch(x.g, x.lg)) return false;   // red zone screen shows the rest, as long as other football is on
   A = A || muAll();
@@ -8226,6 +8226,10 @@ var bowls = { at: 0, list: [] }, heis = { at: 0, fin: [], win: '', winAt: 0, pic
 var HEISMAN = { day: '2026-12-12', time: '18:00', tv: 'ABC', where: 'New York City', note: '' };   // CT: 7 p.m. ET on ABC (ESPN, announced Dec 5)
 /* the start time and channel, once ESPN announces them ("...Heisman Trophy Ceremony Saturday at 7 p.m. ET on ABC"): read from its
    college football headlines during Heisman week and kept on this screen */
+(function () {                                   // a new season: the ceremony is the second Saturday of December (time and channel get read from ESPN's headlines that week)
+  var n = new Date(), y = n.getFullYear();
+  if (n.getMonth() >= 7 && +HEISMAN.day.slice(0, 4) < y) { HEISMAN.day = y + '-12-' + pad(nthDow(y, 11, 6, 2)); HEISMAN.time = '18:00'; HEISMAN.tv = 'ABC'; HEISMAN.note = 'Time to be announced'; }
+})();
 (function () { try { var sv = JSON.parse(window.localStorage.getItem('fcw_heis_' + HEISMAN.day) || 'null'); if (sv && sv.time) { HEISMAN.time = sv.time; if (sv.tv) HEISMAN.tv = sv.tv; HEISMAN.note = ''; } } catch (e) {} })();
 function heisTimeFrom(txt) {
   var m = String(txt || '').match(/heisman[\s\S]{0,160}?\b(\d{1,2})(?::(\d{2}))?\s*(?:p\.\s?m\.?|pm)\s*(ET|EST|Eastern|CT|CST|Central)\b(?:[\s\S]{0,40}?\bon\s+(ABC|ESPN2?|ESPNU)\b)?/i);
@@ -10623,7 +10627,7 @@ function injuryFromPlay(p) {
   return { id: p.id || tx, who: m ? m[2] : '', abbr: m && m[1] ? m[1] : '' };
 }
 function injuryOf(g, lg) {
-  if (!CONFIG.injuries || !g.live || isHalftime(g)) return null;
+  if (!CONFIG.injuryTag || !g.live || isHalftime(g)) return null;
   var c = compOf(g), s = c && c.situation, lp = s && s.lastPlay, det = g.eid && ptDetail[g.eid], R = (det && det.recent) || [];
   var cur = lp && lp.text ? lp : R[R.length - 1];
   if (!cur || !cur.text) return null;
@@ -12365,7 +12369,7 @@ function wrapToday(mode) {
    THE NIGHT IN NUMBERS, panels in turn: top performers, your teams (result, where they stand, what's next), tomorrow
    (today, in the morning), around the leagues (the night's news). Same schedule and data as the main TV's Wrap. */
 var WRAP_FB_HOLD = { nba: 1, nhl: 1, ncaab: 1, wnba: 1 };
-function wrapFbSeason() { var d = new Date(), m = d.getMonth(), dd = d.getDate(); return m >= 8 || m === 0 || (m === 1 && dd <= 15) || (m === 7 && dd >= 20); }
+function wrapFbSeason() { return !footballOff(new Date()); }   // college's Week 0 to the Super Bowl
 function wrapSideOK(lg, mine) { return !!mine || !CONFIG.wrapSideFb || !WRAP_FB_HOLD[lg] || !wrapFbSeason(); }   // football season: hockey and basketball only for your teams
 function wrapSideToday() { var T = wrapToday(wrap.built), o = []; for (var i = 0; i < T.length; i++) if (wrapSideOK(T[i].lg, T[i].mine)) o.push(T[i]); return o; }
 function wrapSideNews() { var o = []; for (var i = 0; i < wrap.news.length; i++) if (wrapSideOK(wrap.news[i].lg, false)) o.push(wrap.news[i]); return o; }
