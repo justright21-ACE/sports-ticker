@@ -4,6 +4,7 @@ Everything that's been built, in the order it was added, in full detail (this wa
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
 ## Dec 14 2026: a sound sample pack to choose from
+- Round 2: Jamie liked Michael without the radio treatment but found him a little stiff, so four livelier Michael versions (faster; faster and brighter with a PA presence; blended with Kokoro's Puck; blended with Fenrir), with livelier wording, are at the top of samples.html.
 - `samples.html`: three open-source voices (Kokoro, Apache-2.0: Michael, Onyx, George) calling touchdowns, scores, field goals, interceptions, a hockey goal, the red zone and the final, with an old-radio treatment (AM band, warmth, stadium echo, a crowd underneath); and original music on real-instrument sounds (FluidR3 sound font, MIT): ballpark organ and brass band touchdowns, field goal, hockey goal with a horn and our own goal anthem, ballgame, red zone, close finish, a crowd. Made by tools/sound/make_samples.py; the voices come from the "Sound samples" GitHub job (the model is downloaded there, never stored). Nothing plays on the screens yet.
 
 ## Dec 14 2026: a sound test page for the matchup TV
