@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 14 2026: HEAD TO HEAD goes back as far as it takes
+- Matchup Stats' HEAD TO HEAD now shows the last 3 times the two teams met, however long ago (it only looked at this season and last). It walks back through the away team's past seasons, regular season and playoffs/bowls, one season at a time, until it has 3: up to 20 seasons for football, 6 for basketball and hockey. Old seasons are looked up once a day per matchup. Example: Steelers at Jaguars finds Oct 2023, Nov 2020 and the Jan 2018 playoff game.
+
 ## Dec 14 2026: KEY PLAYERS skips players who are gone
 - Matchup Stats' KEY PLAYERS for Steelers at Jaguars (MNF) listed Aaron Rodgers: it shows ESPN's season leaders, and he still leads the Steelers in passing after being cut. The same fix as the star matchups (Dec 6), now on the TVs: KEY PLAYERS and the matchup screen's team leaders skip anyone not on the team's current NFL roster or out for the season (IR, suspended, PUP), and take the next leader ESPN lists, or leave that line out. The roster is read once every 12 hours a team.
 

@@ -5756,7 +5756,7 @@ function muCrunch(lg) {
    and schedule (every 6 hours). */
 var ST_PANELS = { pre: [['tape', 'TALE OF THE TAPE'], ['form', 'FORM & HISTORY'], ['context', 'CONTEXT']],
                   live: [['team', 'TEAM STATS'], ['box', 'BOX SCORE'], ['scoring', 'SCORING'], ['tape', 'THE TAPE']] };
-var stv = { eid: '', gid: '', lg: '', at: 0, sum: null, ts: {}, tsAt: {}, sch: {}, schAt: {}, busy: false, ver: 0, key: '', eids: {}, tick: 0 };
+var stv = { eid: '', gid: '', lg: '', at: 0, sum: null, ts: {}, tsAt: {}, sch: {}, schAt: {}, schYr: {}, walk: {}, busy: false, ver: 0, key: '', eids: {}, tick: 0 };
 
 function statsSport(lg) { return lg === 'nfl' || lg === 'ncaaf' ? 'foot' : (lg === 'nba' || lg === 'ncaab' || lg === 'wnba' || lg === 'ncaaw' ? 'hoop' : (lg === 'nhl' ? 'hockey' : 'other')); }
 function statsCur() { var pg = state.pages[state.pageIndex]; return pg && pg.pt && pg.game ? pg : null; }
@@ -5793,19 +5793,36 @@ function statsLoad(g, lg) {
     });
   });
 }
-function statsExtras(lg, s) {                        // each team's season stats and schedule (6 hours), football: last season's too
+function statsExtras(lg, s) {                        // each team's season stats and schedule (6 hours), and older seasons for the head to head
   var now = new Date().getTime(), path = ESPN_PATHS[lg], ids = [s.teams.away.id, s.teams.home.id], i;
   var want = function (store, at, k) { return !at[k] || now - at[k] > 6 * 3600000; };
   for (i = 0; i < ids.length; i++) (function (id) {
     if (!id) return;
     if (want(stv.ts, stv.tsAt, lg + id)) { stv.tsAt[lg + id] = now; getJSON(ESPN_API + path + '/teams/' + id + '/statistics', function (err, d) { if (!err && d && d.results) { stv.ts[lg + id] = d.results; stv.ver++; } }); }
-    if (want(stv.sch, stv.schAt, lg + id)) { stv.schAt[lg + id] = now; getJSON(ESPN_API + path + '/teams/' + id + '/schedule', function (err, d) { if (!err && d && d.events) { stv.sch[lg + id] = statsSched(d.events, id); stv.ver++; } }); }
+    if (want(stv.sch, stv.schAt, lg + id)) { stv.schAt[lg + id] = now; getJSON(ESPN_API + path + '/teams/' + id + '/schedule', function (err, d) { if (!err && d && d.events) { stv.sch[lg + id] = statsSched(d.events, id); if (d.season && d.season.year) stv.schYr[lg + id] = +d.season.year; stv.ver++; } }); }
   })(ids[i]);
-  var yr = new Date().getFullYear() - (new Date().getMonth() < 6 ? 1 : 0) - 1, pk = lg + ids[0] + ':' + yr;
-  if (statsSport(lg) === 'foot' && ids[0] && want(stv.sch, stv.schAt, pk)) {
-    stv.schAt[pk] = now;
-    getJSON(ESPN_API + path + '/teams/' + ids[0] + '/schedule?season=' + yr, function (err, d) { if (!err && d && d.events) { stv.sch[pk] = statsSched(d.events, ids[0]); stv.ver++; } });
-  }
+  stMeetWalk(lg, s);
+}
+/* HEAD TO HEAD: the last 3 times these two met, however long ago. The away team's older seasons (regular season and playoffs /
+   bowls), one season at a time, until 3 meetings turn up: up to 20 seasons back for football (NFL teams from different
+   conferences meet about every 4 years), 6 for the rest (they meet several times a season). Finished seasons don't change,
+   so each pair is looked up once per day. */
+function stMeetBack(lg) { return statsSport(lg) === 'foot' ? 20 : 6; }
+function stMeetWalk(lg, s) {
+  var a = s.teams.away, h = s.teams.home, path = ESPN_PATHS[lg], k0 = lg + a.id, cy = stv.schYr[k0], wk = k0 + '-' + h.id, now = new Date().getTime();
+  if (!cy || !a.id || !h.id || !path || DEMO || (stv.walk[wk] && now - stv.walk[wk].at < 24 * 3600000)) return;
+  var W = stv.walk[wk] = { at: now, back: 0, done: false };
+  var step = function () {
+    if (stMeetings(s, true).length >= 3 || W.back >= stMeetBack(lg)) { W.done = true; stv.ver++; return; }
+    W.back++;
+    var yr = cy - W.back, key = k0 + ':' + yr;
+    if (stv.sch[key]) { step(); return; }
+    var got = [], left = 2;
+    var fin = function () { if (--left) return; stv.sch[key] = got; stv.ver++; setTimeout(step, 400); };
+    getJSON(ESPN_API + path + '/teams/' + a.id + '/schedule?season=' + yr + '&seasontype=2', function (err, d) { if (!err && d && d.events) got = got.concat(statsSched(d.events, a.id)); fin(); });
+    getJSON(ESPN_API + path + '/teams/' + a.id + '/schedule?season=' + yr + '&seasontype=3', function (err, d) { if (!err && d && d.events) got = got.concat(statsSched(d.events, a.id)); fin(); });
+  };
+  step();
 }
 function statsSched(evs, id) {                       // a team's finished games: [{t, opp, oppId, home, us, them, res, ot}]
   var out = [];
@@ -6109,9 +6126,10 @@ function stForm(s, sd) {                               // last 5: from the summa
   for (var i = 0; i < sc.length && out.length < 5; i++) out.push({ res: sc[i].res, opp: sc[i].opp, home: sc[i].home, us: sc[i].us, them: sc[i].them, ot: sc[i].ot, t: sc[i].t });
   return out;
 }
-function stMeetings(s) {                               // the last few times these two met (this season, and last season for football)
-  var a = s.teams.away, h = s.teams.home, yr = new Date().getFullYear() - (new Date().getMonth() < 6 ? 1 : 0) - 1, seen = {}, out = [];
-  var lists = [stv.sch[s.lg + a.id] || [], stv.sch[s.lg + a.id + ':' + yr] || []];
+function stMeetings(s, all) {                          // the last 3 times these two met, however long ago (stMeetWalk looks them up)
+  var a = s.teams.away, h = s.teams.home, cy = stv.schYr[s.lg + a.id], seen = {}, out = [];
+  var lists = [stv.sch[s.lg + a.id] || []];
+  for (var y = 1; cy && y <= stMeetBack(s.lg); y++) if (stv.sch[s.lg + a.id + ':' + (cy - y)]) lists.push(stv.sch[s.lg + a.id + ':' + (cy - y)]);
   for (var k = 0; k < lists.length; k++) for (var i = 0; i < lists[k].length; i++) {
     var m = lists[k][i];
     var dk = ymd(new Date(m.t));
@@ -6119,8 +6137,8 @@ function stMeetings(s) {                               // the last few times the
     seen[dk] = 1;
     out.push({ t: m.t, win: m.res === 'W' ? a.ab : (m.res === 'L' ? h.ab : ''), hi: Math.max(m.us, m.them), lo: Math.min(m.us, m.them), at: m.home ? a.ab : h.ab, ot: m.ot });
   }
-  out.sort(function (x, y) { return y.t - x.t; });
-  return out.slice(0, 3);
+  out.sort(function (x, y2) { return y2.t - x.t; });
+  return all ? out : out.slice(0, 3);
 }
 
 /* ---- drawing ---- */
@@ -6177,7 +6195,7 @@ function statsPanelHTML(kind, pg, s) {
     var Mt = stMeetings(s), mh = '';
     for (i = 0; i < Mt.length; i++) { var md = new Date(Mt[i].t); mh += '<div class="stchip"><span class="stmd">' + esc(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][md.getMonth()] + ' ' + md.getDate() + ', ' + md.getFullYear()) + '</span>' + esc(Mt[i].win || 'Tie') + ' ' + Mt[i].hi + '–' + Mt[i].lo + (Mt[i].ot ? ' (OT)' : '') + '<em>at ' + esc(Mt[i].at) + '</em></div>'; }
     return '<div class="stk">LAST 5 GAMES \u00b7 MOST RECENT FIRST</div><div class="sttwo">' + fcol('away') + fcol('home') + '</div><div class="stk stk2">HEAD TO HEAD' + (s.series && s.series.summary ? ' · ' + esc(String(s.series.summary).toUpperCase()) : '') + '</div><div class="stpanel sth2h">' +
-           (mh || '<div class="stchip">' + (s.series ? esc(s.series.title) + ': first meeting this season' : 'No meetings in the last two seasons') + '</div>') + '</div>';
+           (mh || '<div class="stchip">' + (s.series ? esc(s.series.title) + ': first meeting this season' : (function () { var W = stv.walk[s.lg + s.teams.away.id + '-' + s.teams.home.id]; return W && W.done ? 'No meetings in the last ' + stMeetBack(s.lg) + ' seasons' : 'Looking up their past meetings…'; })()) + '</div>') + '</div>';
   }
   if (kind === 'context') {
     var ij = function (sd) {
