@@ -1,0 +1,37 @@
+name: Sound samples
+# Makes the sound sample pack (tools/sound/make_samples.py -> sounds/samples/*.mp3, heard on samples.html): calls in three
+# open-source Kokoro voices with an old-radio treatment, and original organ / brass band pieces played with the FluidR3
+# sound font. Run by hand (Actions > Sound samples > Run workflow); the voice model is downloaded here, not stored.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sound-samples
+  cancel-in-progress: false
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q fluidsynth fluid-soundfont-gm espeak-ng ffmpeg
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9.4" soundfile mido scipy numpy
+      - name: Make the samples
+        run: python tools/sound/make_samples.py
+      - name: Save
+        run: |
+          git add -A sounds/samples
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "fancave-scores"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Sound sample pack"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound samples · Edwards' Sports Wire</title>
+<style>
+  body { margin: 0; background: #05070d; color: #f2f4f8; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; padding: 22px 18px 60px; max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 26px; letter-spacing: 2px; margin: 0 0 4px; } h1 span { color: #f5b800; }
+  .sub { color: #9aa6c4; font-size: 15px; line-height: 1.5; margin-bottom: 18px; }
+  h2 { font-size: 13px; letter-spacing: 3px; color: #f5b800; margin: 26px 0 10px; }
+  .s { background: #0f1628; border: 1px solid #222c48; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .s b { font-size: 17px; } .s p { margin: 4px 0 8px; color: #9aa6c4; font-size: 14px; line-height: 1.4; }
+  audio { width: 100%; height: 40px; }
+  .miss { color: #f5b800; font-size: 13px; display: none; }
+  .note { background: #141c33; border-left: 4px solid #f5b800; border-radius: 8px; padding: 12px 14px; color: #c9d1e3; font-size: 14px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<h1>SOUND SAMPLES <span>· pick what sounds right</span></h1>
+<div class="sub">Nothing here is copied. The voices are an open-source voice model (Kokoro) with an old-radio treatment, the music is written for the ticker and played on organ and brass band sounds from an open sound library, and the crowd is built from scratch. Tell Claude which voice and which pieces you like, and what to change.</div>
+
+<h2>THE WHOLE THING · A TOUCHDOWN CALL</h2>
+<div id="together"></div>
+
+<h2>THE VOICES · OLD-RADIO TREATMENT</h2>
+<div id="voices"></div>
+
+<h2>THE MUSIC</h2>
+<div id="music"></div>
+
+<h2>YOUR OWN SONGS</h2>
+<div class="note">Songs like a team's real goal or touchdown song can't go into the ticker's public files. If you own a copy, it can live on the lights tablet only, and the matchup TV plays it from there for your team's goals and touchdowns.</div>
+
+<script>
+var S = {
+  together: [['together-michael', 'Voice: Michael', 'Crowd, the brass touchdown, "Touchdown, Bears!" over it, then the score.'],
+             ['together-onyx', 'Voice: Onyx', 'The same, in a deeper voice.'],
+             ['together-george', 'Voice: George', 'The same, in a British voice.']],
+  voices: [['voice-michael', 'Michael (American)', 'Touchdown · the score · field goal · interception · hockey goal · red zone · ballgame.'],
+           ['voice-onyx', 'Onyx (American, deeper)', 'The same seven calls.'],
+           ['voice-george', 'George (British)', 'The same seven calls.'],
+           ['voice-michael-clean', 'Michael, without the radio treatment', 'To hear what the treatment adds.']],
+  music: [['organ-touchdown', 'Ballpark organ touchdown', 'A climb that speeds up, a big chord, then a call-and-answer riff.'],
+          ['brass-touchdown', 'Brass band touchdown', 'A drumline lead-in, then a fanfare with timpani and cymbals.'],
+          ['field-goal', 'Field goal', 'A timpani roll that builds, a brass hit, a short organ "it\'s good."'],
+          ['goal-hockey', 'Hockey goal', 'A long low horn, then a short stomping goal anthem (our own).'],
+          ['ballgame', 'Ballgame', 'A stately organ close-out for the final.'],
+          ['red-zone', 'Red zone', 'Low brass climbing over a snare roll.'],
+          ['close-finish', 'Close finish', 'A timpani heartbeat under an uneasy organ chord.'],
+          ['crowd-roar', 'Crowd roar', 'The crowd on its own.']]
+};
+for (var k in S) {
+  var h = '';
+  for (var i = 0; i < S[k].length; i++) {
+    var x = S[k][i];
+    h += '<div class="s"><b>' + x[1] + '</b><p>' + x[2] + '</p><audio controls preload="none" src="sounds/samples/' + x[0] + '.mp3" onerror="this.nextSibling.style.display=\'block\'"></audio><div class="miss">Not made yet.</div></div>';
+  }
+  document.getElementById(k).innerHTML = h;
+}
+</script>
+</body>
+</html>
