@@ -2504,6 +2504,15 @@
   .heis .hsn { font-size: 2.6vh; color: #9aa6c4; font-weight: 700; margin-top: 1.4vh; }
   .heis .hsf { margin-top: 5vh; } .heis .hsf span { display: block; font-size: 2.4vh; letter-spacing: 0.5vw; color: #9aa6c4; font-weight: 800; margin-bottom: 1.4vh; }
   .heis .hsf b { display: inline-block; font-size: 4.6vh; font-weight: 900; margin: 0 1.6vw; }
+  .heis.hswin { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; text-align: left; padding: 3vh 3vw 0; height: 70vh; box-sizing: border-box; }   /* the winner: his picture with the trophy, the words beside it */
+  .heis .hsp { -webkit-flex: none; flex: none; width: 46vw; height: 62vh; border-radius: 1.2vh; overflow: hidden; background: #0b1020; border: 0.3vh solid #f5c400; box-shadow: 0 1vh 3vh rgba(0,0,0,0.5); }
+  .heis .hsp img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+  .heis .hsp.hsh { width: 30vw; height: 30vw; max-height: 60vh; max-width: 60vh; border-radius: 50%; background: #1b2440; } .heis .hsp.hsh img { object-fit: contain; object-position: center bottom; }
+  .heis .hstx { -webkit-flex: 1; flex: 1; min-width: 0; padding-left: 3.5vw; }
+  .heis.hswin .hsk { margin-top: 0; font-size: 4.4vh; } .heis.hswin .hsw { font-size: 10vh; margin-top: 2vh; } .heis .hss { font-size: 3.6vh; font-weight: 800; letter-spacing: 0.3vw; color: #9aa6c4; margin-top: 1.6vh; }
+  .heis.hswin .hsd { font-size: 3.2vh; color: #dfe5f2; }
+  .heis .hsm { margin-top: 3vh; } .heis .hsm img { width: 14vh; height: 14vh; border-radius: 50%; background: #1b2440; border: 0.3vh solid #f5c400; object-fit: cover; object-position: center top; }
+  @media (max-aspect-ratio: 3/2) { .heis .hsp { width: 42vw; height: 46vw; max-height: 64vh; } .heis.hswin .hsw { font-size: 6.4vw; } .heis.hswin .hsk { font-size: 2.6vw; } .heis .hss { font-size: 2.2vw; } .heis.hswin .hsd { font-size: 2vw; } }
   /* ---- matchup screen: what's at stake ---- */
   .mustk { position: absolute; top: 1vh; left: 50%; -webkit-transform: translateX(-50%); transform: translateX(-50%); z-index: 5; white-space: nowrap; display: -webkit-box; display: -webkit-flex; display: flex; align-items: center;
            background: rgba(11,16,32,0.86); border: 0.25vh solid #2b3555; border-radius: 3vh; padding: 0.5vh 1.4vw; font-size: 2vh; }
@@ -8213,7 +8222,7 @@ function htTick() {
    channel, a countdown. Heisman week (the Monday after the title games to the ceremony): the ceremony card with the
    finalists (from ESPN's headlines); after it, the winner for a day. */
 var BOWL_IDS = { USC: '30', WIS: '275' };                   // ESPN team ids (other favorites: found in today's games)
-var bowls = { at: 0, list: [] }, heis = { at: 0, fin: [], win: '', winAt: 0 };
+var bowls = { at: 0, list: [] }, heis = { at: 0, fin: [], win: '', winAt: 0, pic: '', picQ: 0, cap: '', ath: '', school: '' };
 var HEISMAN = { day: '2026-12-12', time: '18:00', tv: 'ABC', where: 'New York City', note: '' };   // CT: 7 p.m. ET on ABC (ESPN, announced Dec 5)
 /* the start time and channel, once ESPN announces them ("...Heisman Trophy Ceremony Saturday at 7 p.m. ET on ABC"): read from its
    college football headlines during Heisman week and kept on this screen */
@@ -8585,12 +8594,42 @@ function loadHeisman(cb) {
         if (ok.length >= 3 && ok.length <= 6) heis.fin = ok;
       }
     }
+    if (heis.win) heisPic(A);
     cb();
   });
 }
+/* the winner's picture: ESPN's own news photo (linked, not copied), best one first: the winner holding the trophy (its caption
+   says Heisman or trophy), else any photo from a story about him winning; plus his headshot and school, from the story's tags */
+function heisPic(A) {
+  var last = String(heis.win).split(' ').pop().toLowerCase();
+  for (var i = 0; i < A.length; i++) {
+    var a = A[i], txt = (String(a.headline || '') + ' ' + String(a.description || '')).toLowerCase();
+    if (txt.indexOf(last) < 0 || !/heisman/.test(txt)) continue;
+    var C = a.categories || [];
+    for (var c = 0; c < C.length; c++) {
+      if (C[c].type === 'athlete' && C[c].athleteId && String(C[c].description || '').toLowerCase().indexOf(last) >= 0 && !heis.ath) heis.ath = String(C[c].athleteId);
+      if (C[c].type === 'team' && C[c].description && !heis.school) heis.school = String(C[c].description);
+    }
+    var I = a.images || [];
+    for (var k = 0; k < I.length; k++) {
+      var im = I[k], cap = String(im.caption || im.alt || '');
+      if (!im.url || /\.gif(\?|$)/i.test(im.url)) continue;
+      var q = (/heisman|trophy/i.test(cap) ? 4 : 0) + (cap.toLowerCase().indexOf(last) >= 0 ? 2 : 0) + (/ wins /i.test(a.headline || '') ? 1 : 0) + ((im.width || 0) >= 800 ? 1 : 0);
+      if (q > heis.picQ) { heis.picQ = q; heis.pic = String(im.url); heis.cap = cap; }
+    }
+  }
+}
 function heisHTML() {
   var d = parseDate(HEISMAN.day + 'T' + HEISMAN.time + ':00'), h = '<div class="heis">';
-  if (heis.win) return h + '<div class="hsk">THE ' + (function (n) { return n + (n % 100 > 10 && n % 100 < 14 ? 'TH' : ({ 1: 'ST', 2: 'ND', 3: 'RD' })[n % 10] || 'TH'); })(d.getFullYear() - 1934) + ' HEISMAN TROPHY</div><div class="hsw">' + esc(heis.win.toUpperCase()) + '</div><div class="hsd">wins college football’s top individual award</div></div>';
+  if (heis.win) {
+    var nth = (function (n) { return n + (n % 100 > 10 && n % 100 < 14 ? 'TH' : ({ 1: 'ST', 2: 'ND', 3: 'RD' })[n % 10] || 'TH'); })(d.getFullYear() - 1934);
+    var hs = heis.ath ? 'https://a.espncdn.com/i/headshots/college-football/players/full/' + heis.ath + '.png' : '';
+    var pic = heis.pic ? '<div class="hsp"><img src="' + esc(heis.pic) + '" alt="" onerror="this.parentNode.style.display=\'none\'"></div>'
+                       : (hs ? '<div class="hsp hsh"><img src="' + esc(hs) + '" alt="" onerror="this.parentNode.style.display=\'none\'"></div>' : '');
+    return h.replace('class="heis"', 'class="heis' + (pic ? ' hswin' : '') + '"') + pic + '<div class="hstx"><div class="hsk">THE ' + nth + ' HEISMAN TROPHY</div><div class="hsw">' + esc(heis.win.toUpperCase()) + '</div>' +
+           (heis.school ? '<div class="hss">' + esc(heis.school.toUpperCase()) + '</div>' : '') + '<div class="hsd">wins college football’s top individual award</div>' +
+           (heis.pic && hs ? '<div class="hsm"><img src="' + esc(hs) + '" alt="" onerror="this.style.display=\'none\'"></div>' : '') + '</div></div>';
+  }
   h += '<div class="hsk">THE HEISMAN TROPHY</div><div class="hsd">' + esc(DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate() + ' · ' + timeStr(d) + ' · ' + HEISMAN.tv + ' · ' + HEISMAN.where) + '</div>' +
        (HEISMAN.note ? '<div class="hsn">' + esc(HEISMAN.note) + '</div>' : '');
   h += heis.fin.length ? '<div class="hsf"><span>FINALISTS</span>' + heis.fin.map(function (n) { return '<b>' + esc(n) + '</b>'; }).join('') + '</div>' : '<div class="hsn">Finalists announced the Monday after the conference title games</div>';
