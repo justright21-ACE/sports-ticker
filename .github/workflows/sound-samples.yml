@@ -4,6 +4,11 @@ name: Sound samples
 # sound font. Run by hand (Actions > Sound samples > Run workflow); the voice model is downloaded here, not stored.
 on:
   workflow_dispatch:
+    inputs:
+      what:
+        description: 'What to make (empty: everything; --round2: the livelier Michael set)'
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -25,7 +30,7 @@ jobs:
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q "kokoro>=0.9.4" soundfile mido scipy numpy
       - name: Make the samples
-        run: python tools/sound/make_samples.py
+        run: python tools/sound/make_samples.py ${{ inputs.what }}
       - name: Save
         run: |
           git add -A sounds/samples

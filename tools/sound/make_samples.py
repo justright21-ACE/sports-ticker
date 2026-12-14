@@ -315,8 +315,54 @@ def voices():
             mp3(w, 'together-' + name)
 
 
+# ---------- round 2: Michael, livelier (Dec 14: Jamie liked Michael without the radio, but "a little too staunch") ----------
+LIVE_LINES = ['Touchdown! Touchdown, Bears!', 'And the Bears lead it, twenty-one to seventeen!', "Kick is up... it's GOOD!",
+              'Picked off! Intercepted at the forty!', "That's the ballgame! Bears win, twenty-four to twenty!"]
+PRESENCE = 'highpass=f=90,equalizer=f=3200:t=q:w=1.2:g=4,equalizer=f=200:t=q:w=1:g=-2,acompressor=threshold=0.12:ratio=3:attack=6:release=90:makeup=2,aecho=0.8:0.25:35:0.12'
+ROUND2 = [('a-faster', 'am_michael', 1.22, 0, False, 'Faster, tighter delivery'),
+          ('b-faster-brighter', 'am_michael', 1.22, 1, True, 'Faster, a touch higher, with a PA-style presence'),
+          ('c-blend-puck', [('am_michael', 0.6), ('am_puck', 0.4)], 1.18, 1, True, 'Michael blended with a livelier voice (Puck)'),
+          ('d-blend-fenrir', [('am_michael', 0.6), ('am_fenrir', 0.4)], 1.18, 0, True, 'Michael blended with a punchier voice (Fenrir)')]
+
+
+def voices_round2():
+    from kokoro import KPipeline
+    os.makedirs(TMP, exist_ok=True)
+    print('round 2 (Michael, livelier):')
+    pipe = KPipeline(lang_code='a')
+    for name, voice, speed, semis, presence, _ in ROUND2:
+        if isinstance(voice, list):
+            v = None
+            for vn, w in voice:
+                t = pipe.load_voice(vn) * w
+                v = t if v is None else v + t
+            voice = v
+        lay, t = [], 0.5
+        for k, text in enumerate(LIVE_LINES):
+            audio = np.concatenate([np.asarray(a) for _, _, a in pipe(text, voice=voice, speed=speed)])
+            raw = os.path.join(TMP, 'r2-%s-%d.wav' % (name, k))
+            sf.write(raw, audio, 24000)
+            af = []
+            if semis:                                                  # a touch higher, same speed
+                r = 2 ** (semis / 12.0)
+                af.append('asetrate=%d,aresample=24000,atempo=%.4f' % (int(24000 * r), 1 / r))
+            af.append('aresample=%d' % SR)
+            if presence:
+                af.append(PRESENCE)
+            out = os.path.join(TMP, 'r2-%s-%d-44.wav' % (name, k))
+            run(['ffmpeg', '-y', '-i', raw, '-af', ','.join(af), '-ac', '1', out])
+            a, _ = sf.read(out)
+            lay.append((out, t, 1.0))
+            t += len(a) / SR + 0.9
+        w = os.path.join(TMP, 'r2-%s.wav' % name)
+        mix(lay, t + 0.3, w)
+        mp3(w, 'michael2-' + name)
+
+
 if __name__ == '__main__':
     want = sys.argv[1:] or ['--music', '--voices']
+    if '--round2' in want:
+        voices_round2()
     if '--music' in want or '--voices' in want:
         music()                                                        # (the voices' "together" mixes use the brass touchdown)
     if '--voices' in want:
