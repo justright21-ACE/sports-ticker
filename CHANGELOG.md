@@ -4,7 +4,7 @@ Everything that's been built, in the order it was added, in full detail (this wa
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
 ## Dec 13 2026: the REMOTE tag moves off the top scorers
-- On the matchup screen the yellow REMOTE tag (shown while the remote holds a game) sat over the bottom-left scorer card. It now sits small in the top right corner, clear of the helmets, the scorers and the holiday tag. The main TV and Matchup Stats keep it where it was.
+- On the matchup screen the yellow REMOTE tag (shown while the remote holds a game) sat over the bottom-left scorer card. It now sits small in the top right corner, clear of the helmets, the scorers and the holiday tag. On Matchup Stats it moves into the tab row (REMOTE 6 min, where FOLLOWING MATCHUP usually is), so it never sits over the stats either. The main TV keeps it where it was.
 
 ## Dec 7 2026: Lights off on the remote
 - A **Lights off** button leads the remote's Lights row. It turns every FanCave light off (the bar lights and the TV string lights; not the porch light or the plugs) and nothing turns them back on: no shows, glow, home colors or postgame, even after the tablet restarts or updates itself. The button turns red (LIGHTS OFF: tap to turn on). Tap it again and the lights come back the way they were (any that were already off: soft warm white), then the usual rules take over.
