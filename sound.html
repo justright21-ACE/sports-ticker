@@ -45,16 +45,16 @@
   <button data-s="voldn">VOLUME −<small>Softer</small></button>
   <button data-s="stop">STOP<small>Silence everything</small></button>
   <button data-s="tone">TEST TONE<small>A plain beep, to check it's working</small></button>
-  <button data-s="yt">BEAR DOWN · YOUTUBE<small>The real song, through YouTube's own player</small></button>
+  <button data-s="yt">PLAY THE YOUTUBE SONG<small>Through YouTube's own player</small></button>
   <button data-s="ytstop">STOP YOUTUBE<small>Close the YouTube player</small></button>
 </div>
 
 <div class="row">
   <div class="card"><b>WHAT THIS TV'S BROWSER CAN DO</b><div id="caps">Checking…</div></div>
   <div class="card"><b>PLAYING SOUND WITHOUT A CLICK</b><div id="auto">Testing in a few seconds…</div></div>
-  <div class="card"><b>YOUTUBE PLAYER</b><div id="ytr">Press BEAR DOWN · YOUTUBE to test: does it play here, is it allowed outside YouTube, and does an ad come first?</div></div>
+  <div class="card"><b>YOUTUBE PLAYER</b><div id="ytr">Press PLAY THE YOUTUBE SONG to test: does it play here, is it allowed outside YouTube, and does an ad come first?</div></div>
 </div>
-<div id="ytbox"><div class="ytl">NOW PLAYING · BEAR DOWN</div><div id="ytp"></div><div id="ytmsg"></div></div>
+<div id="ytbox"><div class="ytl">NOW PLAYING</div><div id="ytp"></div><div id="ytmsg"></div></div>
 <div id="lock">Press OK on the TV remote (or click) to turn the sound on</div>
 
 <script>
@@ -160,7 +160,7 @@ function say(text) {
 /* The real song through YouTube's embedded player (YouTube's rules: a visible player of at least 200 x 200, and it starts
    only once it's on screen). This test shows whether the TV's browser plays it, whether the owner allows it to be played
    outside YouTube, and whether an ad comes first. */
-var YT_ID = 'CQn_Lv9xYtA', ytp = null, ytT0 = 0, ytAd = false;
+var YT_ID = (String(location.search).match(/[?&]yt=([\w-]{6,20})/) || [])[1] || 'kTVggUHghMs', ytp = null, ytT0 = 0, ytAd = false;   // ?yt=<video id> to test another
 function ytSay(h) { $('ytr').innerHTML = h; ytBox(h); }
 var ytReady = false, ytWant = false;
 function ytStart() {
@@ -175,7 +175,7 @@ function ytLoad() {                                    // the player is made whe
     ytT0 = new Date().getTime();
     ytp = new YT.Player('ytp', { width: 420, height: 236, videoId: YT_ID, playerVars: { autoplay: 0, controls: 1, rel: 0, playsinline: 1, origin: location.protocol + '//' + location.host },
       events: {
-        onReady: function (e) { ytReady = true; e.target.setVolume(100); ytSay('YouTube is ready. Press BEAR DOWN · YOUTUBE.'); if (ytWant) { ytWant = false; e.target.playVideo(); } },
+        onReady: function (e) { ytReady = true; e.target.setVolume(100); ytSay('YouTube is ready. Press PLAY THE YOUTUBE SONG.'); if (ytWant) { ytWant = false; e.target.playVideo(); } },
         onStateChange: function (e) {
           if (e.data === 1) {
             var d = ytp.getVideoData ? ytp.getVideoData() : {}, late = (new Date().getTime() - ytT0) / 1000;
