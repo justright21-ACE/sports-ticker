@@ -24,6 +24,7 @@
   #ytbox { position: fixed; right: 2vw; top: 2vh; width: 420px; background: #0c1222; border: 2px solid #f5b800; border-radius: 10px; padding: 8px; display: none; z-index: 5; }
   #ytbox .ytl { font-size: 14px; font-weight: 900; letter-spacing: 2px; color: #f5b800; margin: 0 0 6px 2px; }
   #ytp, #ytbox iframe { width: 420px; height: 236px; display: block; }
+  #ytmsg { font-size: 15px; line-height: 1.4; margin-top: 6px; color: #dfe5f2; }
   #lock { position: fixed; left: 0; right: 0; bottom: 0; padding: 2vh; text-align: center; background: #f5b800; color: #0b1020; font-weight: 900; font-size: 3vh; display: none; }
 </style>
 </head>
@@ -53,7 +54,7 @@
   <div class="card"><b>PLAYING SOUND WITHOUT A CLICK</b><div id="auto">Testing in a few seconds…</div></div>
   <div class="card"><b>YOUTUBE PLAYER</b><div id="ytr">Press BEAR DOWN · YOUTUBE to test: does it play here, is it allowed outside YouTube, and does an ad come first?</div></div>
 </div>
-<div id="ytbox"><div class="ytl">NOW PLAYING · BEAR DOWN</div><div id="ytp"></div></div>
+<div id="ytbox"><div class="ytl">NOW PLAYING · BEAR DOWN</div><div id="ytp"></div><div id="ytmsg"></div></div>
 <div id="lock">Press OK on the TV remote (or click) to turn the sound on</div>
 
 <script>
@@ -160,16 +161,21 @@ function say(text) {
    only once it's on screen). This test shows whether the TV's browser plays it, whether the owner allows it to be played
    outside YouTube, and whether an ad comes first. */
 var YT_ID = 'CQn_Lv9xYtA', ytp = null, ytT0 = 0, ytAd = false;
-function ytSay(h) { $('ytr').innerHTML = h; }
+function ytSay(h) { $('ytr').innerHTML = h; ytBox(h); }
+var ytReady = false, ytWant = false;
 function ytStart() {
   $('ytbox').style.display = 'block';
-  if (ytp && ytp.playVideo) { ytp.seekTo(0, true); ytp.playVideo(); ytT0 = new Date().getTime(); return; }
-  ytSay('Loading YouTube…');
+  ytT0 = new Date().getTime();
+  if (ytp && ytReady) { ytSay('Starting…'); try { ytp.seekTo(0, true); ytp.playVideo(); } catch (e) {} return; }
+  ytWant = true;
+  ytSay(ytp ? 'YouTube is still loading… (press again in a moment if nothing happens)' : 'YouTube didn\'t load on this TV yet. Wait a few seconds and press again.');
+}
+function ytLoad() {                                    // the player is made when the page opens, so the press itself can start it
   window.onYouTubeIframeAPIReady = function () {
     ytT0 = new Date().getTime();
-    ytp = new YT.Player('ytp', { width: 420, height: 236, videoId: YT_ID, playerVars: { autoplay: 1, controls: 1, rel: 0, playsinline: 1 },
+    ytp = new YT.Player('ytp', { width: 420, height: 236, videoId: YT_ID, playerVars: { autoplay: 0, controls: 1, rel: 0, playsinline: 1, origin: location.protocol + '//' + location.host },
       events: {
-        onReady: function (e) { e.target.setVolume(Math.round(vol * 100)); e.target.playVideo(); },
+        onReady: function (e) { ytReady = true; e.target.setVolume(100); ytSay('YouTube is ready. Press BEAR DOWN · YOUTUBE.'); if (ytWant) { ytWant = false; e.target.playVideo(); } },
         onStateChange: function (e) {
           if (e.data === 1) {
             var d = ytp.getVideoData ? ytp.getVideoData() : {}, late = (new Date().getTime() - ytT0) / 1000;
@@ -189,6 +195,7 @@ function ytStart() {
   sc.onerror = function () { ytSay('<span class="no">✗ Couldn\'t reach YouTube from this TV.</span>'); };
   document.getElementsByTagName('head')[0].appendChild(sc);
 }
+function ytBox(h) { var b = document.getElementById('ytmsg'); if (b) b.innerHTML = h; }
 function ytStop() { if (ytp && ytp.stopVideo) try { ytp.stopVideo(); } catch (e) {} $('ytbox').style.display = 'none'; }
 function play(k, btn) {
   if (k === 'yt') { ytStart(); return; }
@@ -235,6 +242,7 @@ if (window.speechSynthesis && speechSynthesis.addEventListener) try { speechSynt
 caps();
 B[0].focus();
 setTimeout(autoTest, 2500);
+try { ytLoad(); } catch (e) { ytSay('<span class="no">✗ YouTube couldn\'t start here: ' + String(e.message || e).replace(/[<>&]/g, '') + '</span>'); }
 </script>
 </body>
 </html>
