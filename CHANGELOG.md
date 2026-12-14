@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 14 2026: a sound test page for the matchup TV
+- `sound.html` (http://192.168.1.100:8080/sound.html on the Samsung): plays the planned sound effects through the TV's own speakers, all made in the browser (no recordings): touchdown (crowd swell, drums, horn hits), field goal, goal horn, final buzzer, crowd roar, red zone alert, close-finish heartbeat, a spoken call, volume, stop, test tone. It also shows what the TV's browser supports and whether it lets a page start sound without a click (the matchup screen needs that to play sound on scores by itself). Works with the TV remote's arrows and OK. Nothing on the screens changes yet.
+
 ## Dec 14 2026: the game's weather on the matchup screen
 - Outdoor games now show their weather falling across the matchup screen, from the same reading as the weather line (now during the game, the kickoff forecast before it): light snow (drifting), heavy snow, drizzle, rain, heavy rain, a thunderstorm (heavy rain and a soft flash now and then) and fog drifting by. Wind of 20 mph or more slants the rain and snow, and on a dry windy day sends wisps across the screen (30+ mph: faster). Never for domes, basketball or hockey, finals, Matchup Stats or the Nightcap. Drawn as a few sliding see-through layers, light enough for the TV browsers, and the score reads through it. `?wxfx=0` turns it off.
 
