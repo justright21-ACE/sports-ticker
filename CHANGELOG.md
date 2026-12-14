@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 14 2026: a sound sample pack to choose from
+- `samples.html`: three open-source voices (Kokoro, Apache-2.0: Michael, Onyx, George) calling touchdowns, scores, field goals, interceptions, a hockey goal, the red zone and the final, with an old-radio treatment (AM band, warmth, stadium echo, a crowd underneath); and original music on real-instrument sounds (FluidR3 sound font, MIT): ballpark organ and brass band touchdowns, field goal, hockey goal with a horn and our own goal anthem, ballgame, red zone, close finish, a crowd. Made by tools/sound/make_samples.py; the voices come from the "Sound samples" GitHub job (the model is downloaded there, never stored). Nothing plays on the screens yet.
+
 ## Dec 14 2026: a sound test page for the matchup TV
 - `sound.html` (http://192.168.1.100:8080/sound.html on the Samsung): plays the planned sound effects through the TV's own speakers, all made in the browser (no recordings): touchdown (crowd swell, drums, horn hits), field goal, goal horn, final buzzer, crowd roar, red zone alert, close-finish heartbeat, a spoken call, volume, stop, test tone. It also shows what the TV's browser supports and whether it lets a page start sound without a click (the matchup screen needs that to play sound on scores by itself). Works with the TV remote's arrows and OK. Nothing on the screens changes yet.
 
