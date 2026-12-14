@@ -21,6 +21,9 @@
   .card:last-child { margin-right: 0; }
   .card b { color: #f5b800; letter-spacing: 0.1vw; font-size: 1.8vh; display: block; margin-bottom: 0.6vh; }
   .ok { color: #3ddc84; } .no { color: #ff6b6b; } .meh { color: #f5b800; }
+  #ytbox { position: fixed; right: 2vw; top: 2vh; width: 420px; background: #0c1222; border: 2px solid #f5b800; border-radius: 10px; padding: 8px; display: none; z-index: 5; }
+  #ytbox .ytl { font-size: 14px; font-weight: 900; letter-spacing: 2px; color: #f5b800; margin: 0 0 6px 2px; }
+  #ytp, #ytbox iframe { width: 420px; height: 236px; display: block; }
   #lock { position: fixed; left: 0; right: 0; bottom: 0; padding: 2vh; text-align: center; background: #f5b800; color: #0b1020; font-weight: 900; font-size: 3vh; display: none; }
 </style>
 </head>
@@ -41,12 +44,16 @@
   <button data-s="voldn">VOLUME −<small>Softer</small></button>
   <button data-s="stop">STOP<small>Silence everything</small></button>
   <button data-s="tone">TEST TONE<small>A plain beep, to check it's working</small></button>
+  <button data-s="yt">BEAR DOWN · YOUTUBE<small>The real song, through YouTube's own player</small></button>
+  <button data-s="ytstop">STOP YOUTUBE<small>Close the YouTube player</small></button>
 </div>
 
 <div class="row">
   <div class="card"><b>WHAT THIS TV'S BROWSER CAN DO</b><div id="caps">Checking…</div></div>
   <div class="card"><b>PLAYING SOUND WITHOUT A CLICK</b><div id="auto">Testing in a few seconds…</div></div>
+  <div class="card"><b>YOUTUBE PLAYER</b><div id="ytr">Press BEAR DOWN · YOUTUBE to test: does it play here, is it allowed outside YouTube, and does an ad come first?</div></div>
 </div>
+<div id="ytbox"><div class="ytl">NOW PLAYING · BEAR DOWN</div><div id="ytp"></div></div>
 <div id="lock">Press OK on the TV remote (or click) to turn the sound on</div>
 
 <script>
@@ -149,7 +156,43 @@ function say(text) {
   if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { $('caps').innerHTML += '<br><span class="no">No spoken voice in this browser.</span>'; return; }
   try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.rate = 1.05; u.volume = vol; speechSynthesis.speak(u); } catch (e) {}
 }
+/* The real song through YouTube's embedded player (YouTube's rules: a visible player of at least 200 x 200, and it starts
+   only once it's on screen). This test shows whether the TV's browser plays it, whether the owner allows it to be played
+   outside YouTube, and whether an ad comes first. */
+var YT_ID = 'CQn_Lv9xYtA', ytp = null, ytT0 = 0, ytAd = false;
+function ytSay(h) { $('ytr').innerHTML = h; }
+function ytStart() {
+  $('ytbox').style.display = 'block';
+  if (ytp && ytp.playVideo) { ytp.seekTo(0, true); ytp.playVideo(); ytT0 = new Date().getTime(); return; }
+  ytSay('Loading YouTube…');
+  window.onYouTubeIframeAPIReady = function () {
+    ytT0 = new Date().getTime();
+    ytp = new YT.Player('ytp', { width: 420, height: 236, videoId: YT_ID, playerVars: { autoplay: 1, controls: 1, rel: 0, playsinline: 1 },
+      events: {
+        onReady: function (e) { e.target.setVolume(Math.round(vol * 100)); e.target.playVideo(); },
+        onStateChange: function (e) {
+          if (e.data === 1) {
+            var d = ytp.getVideoData ? ytp.getVideoData() : {}, late = (new Date().getTime() - ytT0) / 1000;
+            ytSay('<span class="ok">✓ Playing</span>' + (d && d.title ? ': ' + String(d.title).replace(/[<>&]/g, '') : '') + ' · started ' + late.toFixed(1) + ' s after the press' +
+                  (late > 6 ? '<br><span class="meh">That long a wait usually means an ad played first.</span>' : '<br>If an ad showed before the song, tell Claude.'));
+          }
+        },
+        onError: function (e) {
+          var c = e.data;
+          ytSay(c === 101 || c === 150 || c === 153 ? '<span class="no">✗ The song\'s owner doesn\'t allow it to play outside YouTube</span> (code ' + c + '). We\'d need another upload of it, or your own copy.'
+                : '<span class="no">✗ YouTube error ' + c + '</span>' + (c === 5 ? ' (this browser\'s video player can\'t play it)' : ''));
+        },
+        onAutoplayBlocked: function () { ytSay('<span class="meh">The browser blocked it from starting by itself.</span> Press play on the player.'); }
+      } });
+  };
+  var sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api';
+  sc.onerror = function () { ytSay('<span class="no">✗ Couldn\'t reach YouTube from this TV.</span>'); };
+  document.getElementsByTagName('head')[0].appendChild(sc);
+}
+function ytStop() { if (ytp && ytp.stopVideo) try { ytp.stopVideo(); } catch (e) {} $('ytbox').style.display = 'none'; }
 function play(k, btn) {
+  if (k === 'yt') { ytStart(); return; }
+  if (k === 'ytstop') { ytStop(); return; }
   if (k === 'say') { unlock(); say('Touchdown, Bears! Bears lead 21 to 17.'); return; }
   if (k === 'volup' || k === 'voldn') { vol = Math.max(0.1, Math.min(1, vol + (k === 'volup' ? 0.1 : -0.1))); if (master) master.gain.value = vol; $('vol').innerHTML = 'Sound level ' + Math.round(vol * 100) + '%'; unlock(); if (ctx) SOUNDS.tone(ctx.currentTime + 0.02); return; }
   if (k === 'stop') { for (var i = live.length - 1; i >= 0; i--) try { live[i].stop(0); } catch (e) {} live = []; if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e2) {} return; }
