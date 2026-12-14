@@ -1841,6 +1841,14 @@ class Watcher:
             return 'nba:CHI', 'basketball season'
         return 'mlb:CHW', 'baseball season'
 
+    def enqueue(self, item):
+        """A show into the queue, from the loop or from the remote's thread (there it has to go through the loop, or the shows
+        task may not wake up for it)."""
+        if self.loop and threading.current_thread() is not threading.main_thread():
+            self.loop.call_soon_threadsafe(self.queue.put_nowait, item)
+        else:
+            self.queue.put_nowait(item)
+
     def held(self):
         return self.off or bool(self.hold and time.time() < self.hold)
 
@@ -2104,7 +2112,7 @@ class Watcher:
         info = {'lg': lg, 'id': gid, 'away': aw, 'home': hm, 'team': team.get('abbreviation', ''), 'what': what, 'kind': 'dance' if kind == 'fight' else kind,
                 'call': self.call_for(lg, gid, team, what, said)}
         self.seq += 1
-        self.queue.put_nowait((prio, self.seq, now + float(self.cfg['delay_sec']), now, kind, team_colors(lg, team), cols2, label, info))
+        self.enqueue((prio, self.seq, now + float(self.cfg['delay_sec']), now, kind, team_colors(lg, team), cols2, label, info))
         log('score:' if prio == 0 else 'big game:', label)
 
     # ---- the spoken calls
@@ -2241,7 +2249,7 @@ class Watcher:
             if act == 'test':
                 self.seq += 1
                 cols = COLORS.get('nfl:CHI')
-                self.queue.put_nowait((0, self.seq, time.time(), time.time(), 'dance', cols, None, 'TEST (remote)', None))
+                self.enqueue((0, self.seq, time.time(), time.time(), 'dance', cols, None, 'TEST (remote)', None))
                 log('remote: test flash')
             elif act == 'movie':
                 hrs = min(float(m.get('hours') or 4), 12)
@@ -2433,7 +2441,7 @@ class Watcher:
                         seen[r[0]] = time.time()
                         if primed and time.time() - r[1] < 4 * 3600:
                             self.seq += 1
-                            self.queue.put_nowait((1, self.seq, time.time(), time.time(), 'record', ['ffb400', 'ffffff'], None, 'RECORD: ' + r[2], None))
+                            self.enqueue((1, self.seq, time.time(), time.time(), 'record', ['ffb400', 'ffffff'], None, 'RECORD: ' + r[2], None))
                             log('record:', r[2])
                 cut = time.time() - 5 * 86400
                 seen = {k: v for k, v in seen.items() if v > cut}

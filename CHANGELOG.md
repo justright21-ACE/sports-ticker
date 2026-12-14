@@ -3,6 +3,15 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 13 2026: full code review
+- Checked every file: the ticker's script is still plain ES5 with no undefined names, the remote, help and forwarding pages parse, the Python jobs and the lights program compile, every data file and workflow is valid, the TV safety check passes on all screens and sizes, and about 150 saved screen tests ran with no page errors. No keys, passwords or remote code in the repo; the only pictures stored here are credited Wikimedia Commons photos and our own art.
+- Fixed: one setting name did two jobs. `?injury=0` (the INJURY tag during a live stoppage) also switched off the injury reports. They're separate now (`?injury=0` the tag, `?injuries=0` the reports).
+- Fixed for next season: the matchup screen's red zone mode was set to end for good on Feb 15, 2027. It now follows the football calendar every year (college's Week 0 to the Super Bowl). The side screens' Nightcap football window uses the same calendar.
+- Fixed for next season: the Heisman screen was pinned to Dec 12, 2026. From August on it moves itself to the second Saturday of December (time and channel still read from ESPN's headlines that week).
+- Remote: Your teams' next game skips games already played (ESPN's bowl weeks come back whole), so USC and Wisconsin show their bowl dates.
+- Lights: a Test flash or a celebration sent from the remote now wakes the lights right away (it went into the show line from the remote's thread and could sit there until the next tick).
+- README: new name, the Lights row, the star jobs, and a short list of the few things to update once a season.
+
 ## Dec 13 2026: the Heisman winner gets his picture
 - The Heisman winner screen now shows ESPN's news photo of the winner (best pick: one whose caption mentions the Heisman or the trophy, so usually him holding it), with his headshot and school beside his name. No photo yet: his headshot in a big circle. Nothing found: the words alone, as before. Pictures are linked from ESPN, not copied; the trophy is never drawn.
 
