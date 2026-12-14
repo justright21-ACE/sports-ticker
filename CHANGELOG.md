@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 14 2026: KEY PLAYERS skips players who are gone
+- Matchup Stats' KEY PLAYERS for Steelers at Jaguars (MNF) listed Aaron Rodgers: it shows ESPN's season leaders, and he still leads the Steelers in passing after being cut. The same fix as the star matchups (Dec 6), now on the TVs: KEY PLAYERS and the matchup screen's team leaders skip anyone not on the team's current NFL roster or out for the season (IR, suspended, PUP), and take the next leader ESPN lists, or leave that line out. The roster is read once every 12 hours a team.
+
 ## Dec 13 2026: full code review
 - Checked every file: the ticker's script is still plain ES5 with no undefined names, the remote, help and forwarding pages parse, the Python jobs and the lights program compile, every data file and workflow is valid, the TV safety check passes on all screens and sizes, and about 150 saved screen tests ran with no page errors. No keys, passwords or remote code in the repo; the only pictures stored here are credited Wikimedia Commons photos and our own art.
 - Fixed: one setting name did two jobs. `?injury=0` (the INJURY tag during a live stoppage) also switched off the injury reports. They're separate now (`?injury=0` the tag, `?injuries=0` the reports).

@@ -5861,7 +5861,9 @@ function statsParse(d, lg) {
     var sd4 = sideOf(ld[i].team);
     if (!sd4) continue;
     for (j = 0; j < (ld[i].leaders || []).length; j++) { var L = ld[i].leaders[j], top = L.leaders && L.leaders[0];
-      if (top && top.athlete) s.leaders[sd4].push({ cat: L.name, lab: L.displayName || L.name, val: top.displayValue || '', who: top.athlete.displayName || '', pos: (top.athlete.position && top.athlete.position.abbreviation) || '' }); }
+      if (top && top.athlete) { var cand = [];
+        for (var c4 = 0; c4 < L.leaders.length; c4++) { var e4 = L.leaders[c4]; if (e4 && e4.athlete) cand.push({ val: e4.displayValue || '', who: e4.athlete.displayName || '', pos: (e4.athlete.position && e4.athlete.position.abbreviation) || '', aid: String(e4.athlete.id || '') }); }
+        s.leaders[sd4].push({ cat: L.name, lab: L.displayName || L.name, val: cand[0].val, who: cand[0].who, pos: cand[0].pos, aid: cand[0].aid, cand: cand }); } }
   }
   var sp = d.scoringPlays || [];
   if (!sp.length && d.plays) for (i = 0; i < d.plays.length; i++) if (d.plays[i].scoringPlay) sp.push(d.plays[i]);
@@ -6185,8 +6187,13 @@ function statsPanelHTML(kind, pg, s) {
       return '<div class="stpanel stinj"><div class="stk stk0">' + esc(String(s.teams[sd].nick || s.teams[sd].name).toUpperCase()) + ' INJURIES</div>' + (rows || '<div class="stir">None reported</div>') + '</div>';
     };
     var stk = stStake(s), kp = '', sides = ['away', 'home'];
-    for (var k = 0; k < 2; k++) { var Ld = s.leaders[sides[k]];
-      for (var j2 = 0; j2 < Ld.length && j2 < 3; j2++) kp += '<div class="stkp"><b>' + esc(Ld[j2].who) + '</b> <small>' + esc(s.teams[sides[k]].ab + (Ld[j2].pos ? ' · ' + Ld[j2].pos : '')) + '</small> ' + esc(Ld[j2].val) + '</div>'; }
+    for (var k = 0; k < 2; k++) { var Ld = s.leaders[sides[k]], shown = 0;
+      for (var j2 = 0; j2 < Ld.length && shown < 3; j2++) {
+        var C2 = Ld[j2].cand || [Ld[j2]], who2 = null;
+        for (var c2 = 0; c2 < C2.length && !who2; c2++) if (!rosterGone(lg, s.teams[sides[k]].id, C2[c2].aid)) who2 = C2[c2];   // (cut, traded or out for the season: the next one, else none)
+        if (!who2) continue;
+        shown++;
+        kp += '<div class="stkp"><b>' + esc(who2.who) + '</b> <small>' + esc(s.teams[sides[k]].ab + (who2.pos ? ' · ' + who2.pos : '')) + '</small> ' + esc(who2.val) + '</div>'; } }
     return '<div class="sttwo"><div class="stcol">' + ij('away') + ij('home') + '</div><div class="stpanel ststake"><div class="stk stk0">WHERE THEY STAND</div>' + stk.map(function (x) { return '<p>' + x + '</p>'; }).join('') +
            (kp ? '<div class="stk stk2">KEY PLAYERS · SEASON</div>' + kp : '') + '</div></div>';
   }
@@ -9489,7 +9496,8 @@ function ptHTML(g, kind, lg) {
     if (bg.length) return bg;
     var list = (det.leaders && det.leaders[tid]) || cp.leaders || [], out = [], i, seen = {};
     for (i = 0; i < list.length && out.length < 3; i++) {             // per-team leaders (ESPN game feed or scoreboard)
-      var e1 = list[i].leaders && list[i].leaders[0];
+      var e1 = null;
+      for (var q1 = 0; list[i].leaders && q1 < list[i].leaders.length && !e1; q1++) { var x1 = list[i].leaders[q1]; if (x1 && !rosterGone(lg, tid, x1.athlete && x1.athlete.id)) e1 = x1; }   // (not a player who's been cut)
       if (e1 && CATS[list[i].name] && !seen[list[i].name]) { seen[list[i].name] = 1; out.push({ cat: CATS[list[i].name], en: e1 }); }
     }
     if (!out.length) {                                                  // else: game leaders who play for this team
@@ -9777,14 +9785,26 @@ function loadKickers(lg, tid) {
   if (c && (c.busy || now - c.at < 12 * 3600000)) return;
   kickCache[k] = { at: c ? c.at : 0, list: c ? c.list : [], busy: true };
   getJSON(ESPN_API + (lg === 'ncaaf' ? 'football/college-football' : 'football/nfl') + '/teams/' + tid + '/roster', function (err, data) {
-    var out = [], A = (data && data.athletes) || [];
+    var out = [], ids = {}, A = (data && data.athletes) || [];
     var take = function (a) {
+      if (a && a.id) ids[String(a.id)] = (function () { var t = ''; for (var q = 0; q < (a.injuries || []).length; q++) t += ' ' + (a.injuries[q].status || ''); return t + ' ' + ((a.status && a.status.name) || ''); })();
       var pos = String((a && a.position && (a.position.abbreviation || a.position.name)) || '').toUpperCase();
       if (a && (pos === 'PK' || pos === 'K' || pos === 'PLACEKICKER')) out.push({ id: a.id, name: a.displayName || a.fullName || '', jersey: a.jersey || '', hs: a.headshot, tid: String(tid) });
     };
     for (var i = 0; i < A.length; i++) { if (A[i] && A[i].items) for (var j = 0; j < A[i].items.length; j++) take(A[i].items[j]); else take(A[i]); }   // NFL: grouped; college: one list
-    kickCache[k] = { at: err ? now - 11 * 3600000 : now, list: err ? (c ? c.list : []) : out };   // a failed fetch: try again in an hour
+    kickCache[k] = { at: err ? now - 11 * 3600000 : now, list: err ? (c ? c.list : []) : out, ids: err || !out.length && !Object.keys(ids).length ? (c && c.ids) : ids };   // a failed fetch: try again in an hour
   });
+}
+/* NFL season leaders still list players who've been cut, traded or put on IR (Aaron Rodgers led the Steelers in passing for weeks
+   after he was cut): KEY PLAYERS and the matchup screen's leaders skip anyone not on the team's roster now, or out for the season.
+   The roster comes with the kicker fetch above (once every 12 hours a team); until it's in, nobody is skipped. */
+function rosterGone(lg, tid, aid) {
+  if (lg !== 'nfl' || !tid || !aid || DEMO) return false;
+  loadKickers(lg, tid);
+  var c = kickCache[lg + ':' + tid];
+  if (!c || !c.ids) return false;
+  var st = c.ids[String(aid)];
+  return st === undefined || /injured reserve|suspend|physically unable|non-football/i.test(st);
 }
 function kickerFor(lg, tid, name) {                // by last name; with no name, the team's only kicker
   var c = kickCache[lg + ':' + tid], L = (c && c.list) || [];
