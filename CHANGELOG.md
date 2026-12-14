@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 13 2026: the remote's Today's games shows only today
+- ESPN hands back the whole bowl season (and an FCS playoff round) when asked for one day, so Today's games was listing USC–Ole Miss (Dec 31), Wisconsin–Oklahoma (Jan 2) and other future bowls as if they were today, with just a time. It now keeps only games on today's date (plus any still live). The USC / Wisconsin buttons say "not today" until their bowl day; Your teams shows them as their next game.
+- The remote's top bar stays below the iPad's clock and battery when you scroll.
+
 ## Dec 13 2026: the REMOTE tag moves off the top scorers
 - On the matchup screen the yellow REMOTE tag (shown while the remote holds a game) sat over the bottom-left scorer card. It now sits small in the top right corner, clear of the helmets, the scorers and the holiday tag. On Matchup Stats it moves into the tab row (REMOTE 6 min, where FOLLOWING MATCHUP usually is), so it never sits over the stats either. The main TV keeps it where it was.
 
