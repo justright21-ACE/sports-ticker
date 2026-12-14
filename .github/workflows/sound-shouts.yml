@@ -1,0 +1,36 @@
+name: Sound shouts
+# Round 3 of the sound samples (tools/sound/make_shouts.py -> sounds/samples/shout-*.mp3, heard on samples.html):
+# shouted touchdown calls from Chatterbox (Resemble AI, MIT) in its own built-in voice with emotion exaggeration.
+# No reference recording is used. Run by hand; the model is downloaded here, not stored.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sound-shouts
+  cancel-in-progress: false
+jobs:
+  shouts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg
+          pip install -q chatterbox-tts soundfile mido scipy
+      - name: Make the shouts
+        run: python tools/sound/make_shouts.py
+      - name: Save
+        run: |
+          git add -A sounds/samples
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "fancave-scores"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Sound samples: Chatterbox shouts"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1
