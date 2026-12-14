@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound test · Edwards' Sports Wire</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05070d; color: #f2f4f8; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  body { padding: 3vh 4vw; box-sizing: border-box; }
+  h1 { margin: 0 0 0.6vh; font-size: 4.4vh; letter-spacing: 0.3vw; }
+  h1 span { color: #f5b800; }
+  .sub { color: #9aa6c4; font-size: 2.2vh; margin-bottom: 2.4vh; }
+  .grid { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -0.6vw; }
+  button { -webkit-appearance: none; appearance: none; width: 21vw; margin: 0.8vh 0.6vw; padding: 2.2vh 1vw; border-radius: 1.2vh; border: 0.35vh solid #2a3658; background: #121a2e; color: #f2f4f8;
+           font-size: 2.6vh; font-weight: 800; letter-spacing: 0.1vw; text-align: left; cursor: pointer; }
+  button small { display: block; font-size: 1.7vh; font-weight: 500; color: #9aa6c4; margin-top: 0.6vh; letter-spacing: 0; }
+  button:focus, button:hover { outline: none; border-color: #f5b800; background: #1c2744; }
+  button.playing { border-color: #3ddc84; }
+  .row { margin-top: 2.6vh; display: -webkit-box; display: -webkit-flex; display: flex; }
+  .card { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; background: #0c1222; border: 1px solid #222c48; border-radius: 1.2vh; padding: 1.6vh 1.4vw; margin-right: 1.2vw; font-size: 2.1vh; line-height: 1.5; }
+  .card:last-child { margin-right: 0; }
+  .card b { color: #f5b800; letter-spacing: 0.1vw; font-size: 1.8vh; display: block; margin-bottom: 0.6vh; }
+  .ok { color: #3ddc84; } .no { color: #ff6b6b; } .meh { color: #f5b800; }
+  #lock { position: fixed; left: 0; right: 0; bottom: 0; padding: 2vh; text-align: center; background: #f5b800; color: #0b1020; font-weight: 900; font-size: 3vh; display: none; }
+</style>
+</head>
+<body>
+<h1>SOUND TEST <span>· the matchup TV's speakers</span></h1>
+<div class="sub">Every sound here is made right in the browser (nothing recorded or copied). Use the TV remote's arrows and OK, or the pointer. Turn the TV volume to a normal level first.</div>
+
+<div class="grid" id="grid">
+  <button data-s="td">TOUCHDOWN<small>Crowd swell, drums, horn hits</small></button>
+  <button data-s="fg">FIELD GOAL<small>Drum roll and one horn hit</small></button>
+  <button data-s="goal">GOAL HORN<small>Hockey goal, a low horn</small></button>
+  <button data-s="buzz">FINAL BUZZER<small>End of the game</small></button>
+  <button data-s="crowd">CROWD ROAR<small>Big play swell</small></button>
+  <button data-s="rz">RED ZONE<small>A short alert, your team inside the 20</small></button>
+  <button data-s="beat">CLOSE FINISH<small>Heartbeat, last two minutes</small></button>
+  <button data-s="say">SPOKEN CALL<small>"Touchdown, Bears! Bears lead 21 to 17."</small></button>
+  <button data-s="volup">VOLUME +<small id="vol">Sound level 70%</small></button>
+  <button data-s="voldn">VOLUME −<small>Softer</small></button>
+  <button data-s="stop">STOP<small>Silence everything</small></button>
+  <button data-s="tone">TEST TONE<small>A plain beep, to check it's working</small></button>
+</div>
+
+<div class="row">
+  <div class="card"><b>WHAT THIS TV'S BROWSER CAN DO</b><div id="caps">Checking…</div></div>
+  <div class="card"><b>PLAYING SOUND WITHOUT A CLICK</b><div id="auto">Testing in a few seconds…</div></div>
+</div>
+<div id="lock">Press OK on the TV remote (or click) to turn the sound on</div>
+
+<script>
+/* Sound test for the matchup TV. Everything is synthesized with the Web Audio API: drums (a falling sine for the kick,
+   filtered noise for the snare and hat), brass-like chords (sawtooth through a low-pass filter), a crowd (band-passed
+   noise that swells), a hockey-style horn, a buzzer and a heartbeat. The spoken call uses the browser's own voice, if
+   it has one. The cards show what the browser supports, and whether it lets a page play sound before anyone clicks
+   (which the matchup screen will need for sound on scores). ES5, like the rest of the ticker. */
+var AC = window.AudioContext || window.webkitAudioContext, ctx = null, master = null, comp = null, noise = null, vol = 0.7, live = [];
+function $(id) { return document.getElementById(id); }
+function setup() {
+  if (ctx || !AC) return ctx;
+  try { ctx = new AC(); } catch (e) { ctx = null; return null; }
+  comp = ctx.createDynamicsCompressor ? ctx.createDynamicsCompressor() : null;
+  master = ctx.createGain(); master.gain.value = vol;
+  if (comp) { master.connect(comp); comp.connect(ctx.destination); } else master.connect(ctx.destination);
+  var n = ctx.sampleRate * 2, b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0), last = 0;
+  for (var i = 0; i < n; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = w * 0.6 + last * 3; }   // white with a little brown in it
+  noise = b;
+  return ctx;
+}
+function unlock() {
+  setup();
+  if (ctx && ctx.state === 'suspended' && ctx.resume) ctx.resume();
+  $('lock').style.display = 'none';
+  caps();
+}
+function env(g, t, a, peak, hold, rel) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.setValueAtTime(peak, t + a + hold); g.gain.exponentialRampToValueAtTime(0.0001, t + a + hold + rel); }
+function track(node, stopAt) { live.push(node); try { node.stop(stopAt); } catch (e) {} node.onended = function () { var i = live.indexOf(node); if (i >= 0) live.splice(i, 1); }; }
+function kick(t, lvl) {
+  var o = ctx.createOscillator(), g = ctx.createGain();
+  o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.18);
+  env(g, t, 0.004, lvl || 0.9, 0.02, 0.22); o.connect(g); g.connect(master); o.start(t); track(o, t + 0.3);
+}
+function noiseHit(t, type, freq, q, lvl, len) {
+  var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  s.buffer = noise; f.type = type; f.frequency.value = freq; f.Q.value = q || 0.8;
+  env(g, t, 0.003, lvl, 0.01, len); s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random()); track(s, t + len + 0.1);
+}
+function snare(t, lvl) {
+  noiseHit(t, 'bandpass', 1900, 0.7, (lvl || 0.6), 0.16);
+  var o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = 185;
+  env(g, t, 0.003, (lvl || 0.6) * 0.5, 0.01, 0.09); o.connect(g); g.connect(master); o.start(t); track(o, t + 0.15);
+}
+function hat(t, lvl) { noiseHit(t, 'highpass', 7000, 0.7, lvl || 0.25, 0.05); }
+function brass(t, notes, len, lvl, bright) {           // a brass-like chord: detuned sawtooths through a low-pass that opens up
+  var f = ctx.createBiquadFilter(), g = ctx.createGain();
+  f.type = 'lowpass'; f.Q.value = 1.2;
+  f.frequency.setValueAtTime(400, t); f.frequency.linearRampToValueAtTime(bright || 2600, t + 0.08); f.frequency.linearRampToValueAtTime((bright || 2600) * 0.6, t + len);
+  env(g, t, 0.03, lvl || 0.22, len - 0.12, 0.18); f.connect(g); g.connect(master);
+  for (var i = 0; i < notes.length; i++) for (var dt = -1; dt <= 1; dt += 2) {
+    var o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = notes[i]; o.detune.value = dt * 7;
+    o.connect(f); o.start(t); track(o, t + len + 0.25);
+  }
+}
+function crowd(t, len, lvl) {                          // a crowd: band-passed noise that swells and settles, with a little wobble
+  var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), f2 = ctx.createBiquadFilter(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
+  s.buffer = noise; s.loop = true; f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 0.5; f2.type = 'lowpass'; f2.frequency.value = 3200;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(lvl || 0.5, t + len * 0.35); g.gain.setValueAtTime(lvl || 0.5, t + len * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  lfo.frequency.value = 3.3; lg.gain.value = 180; lfo.connect(lg); lg.connect(f.frequency);
+  s.connect(f); f.connect(f2); f2.connect(g); g.connect(master); s.start(t); lfo.start(t); track(s, t + len + 0.1); track(lfo, t + len + 0.1);
+}
+var N = { C3: 130.81, F2: 87.31, A2: 110, C4: 261.63, E4: 329.63, G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, Bb3: 233.08, D4: 293.66, F4: 349.23 };
+var SOUNDS = {
+  td: function (t) {                                   // crowd swell under a drum line, then three horn hits and a held chord (our own pattern)
+    crowd(t, 4.2, 0.42);
+    var beat = 0.19, pat = 'K.S.KKS.K.S.KKSS';
+    for (var i = 0; i < pat.length; i++) { var c = pat.charAt(i), at = t + 0.15 + i * beat; if (c === 'K') kick(at); if (c === 'S') snare(at); hat(at, 0.18); }
+    var h = t + 0.15 + pat.length * beat;
+    brass(h, [N.C4, N.E4, N.G4], 0.16, 0.2); brass(h + 0.24, [N.C4, N.E4, N.G4], 0.16, 0.2); kick(h); kick(h + 0.24);
+    brass(h + 0.48, [N.C4, N.F4, N.A4], 0.2, 0.2); kick(h + 0.48);
+    brass(h + 0.76, [N.C4, N.E4, N.G4, N.C5], 1.3, 0.24, 3200); kick(h + 0.76); snare(h + 0.76, 0.7);
+  },
+  fg: function (t) {
+    for (var i = 0; i < 14; i++) snare(t + i * 0.055, 0.18 + i * 0.03);
+    kick(t + 0.8); brass(t + 0.8, [N.D4, N.F4, N.A4, N.D5], 0.9, 0.22); crowd(t + 0.7, 2.2, 0.3);
+  },
+  goal: function (t) {                                 // a low, wide horn: three detuned notes with a slow wobble, about 3 seconds
+    var f = ctx.createBiquadFilter(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
+    f.type = 'lowpass'; f.frequency.value = 900; f.Q.value = 2; env(g, t, 0.12, 0.3, 2.6, 0.5); f.connect(g); g.connect(master);
+    lfo.frequency.value = 5.5; lg.gain.value = 6; lfo.connect(lg); lfo.start(t); track(lfo, t + 3.4);
+    var fr = [N.F2, N.A2, N.C3, N.F2 * 2];
+    for (var i = 0; i < fr.length; i++) { var o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = fr[i]; lg.connect(o.detune); o.connect(f); o.start(t); track(o, t + 3.4); }
+    crowd(t + 0.2, 3.6, 0.4);
+  },
+  buzz: function (t) {
+    var g = ctx.createGain(), f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2400; env(g, t, 0.01, 0.2, 1.3, 0.08); f.connect(g); g.connect(master);
+    var fr = [196, 207.6];
+    for (var i = 0; i < fr.length; i++) { var o = ctx.createOscillator(); o.type = 'square'; o.frequency.value = fr[i]; o.connect(f); o.start(t); track(o, t + 1.5); }
+  },
+  crowd: function (t) { crowd(t, 3.5, 0.55); kick(t + 0.05, 0.5); },
+  rz: function (t) {
+    for (var i = 0; i < 3; i++) { var o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = i < 2 ? 880 : 1174.66; env(g, t + i * 0.16, 0.005, 0.22, 0.05, 0.12); o.connect(g); g.connect(master); o.start(t + i * 0.16); track(o, t + i * 0.16 + 0.3); }
+    kick(t, 0.5); kick(t + 0.32, 0.6);
+  },
+  beat: function (t) { for (var i = 0; i < 6; i++) { kick(t + i * 0.82, 0.75); kick(t + i * 0.82 + 0.24, 0.5); } },
+  tone: function (t) { var o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 660; env(g, t, 0.01, 0.25, 0.5, 0.1); o.connect(g); g.connect(master); o.start(t); track(o, t + 0.7); }
+};
+function say(text) {
+  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { $('caps').innerHTML += '<br><span class="no">No spoken voice in this browser.</span>'; return; }
+  try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.rate = 1.05; u.volume = vol; speechSynthesis.speak(u); } catch (e) {}
+}
+function play(k, btn) {
+  if (k === 'say') { unlock(); say('Touchdown, Bears! Bears lead 21 to 17.'); return; }
+  if (k === 'volup' || k === 'voldn') { vol = Math.max(0.1, Math.min(1, vol + (k === 'volup' ? 0.1 : -0.1))); if (master) master.gain.value = vol; $('vol').innerHTML = 'Sound level ' + Math.round(vol * 100) + '%'; unlock(); if (ctx) SOUNDS.tone(ctx.currentTime + 0.02); return; }
+  if (k === 'stop') { for (var i = live.length - 1; i >= 0; i--) try { live[i].stop(0); } catch (e) {} live = []; if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e2) {} return; }
+  unlock();
+  if (!ctx || !SOUNDS[k]) return;
+  SOUNDS[k](ctx.currentTime + 0.05);
+  if (btn) { btn.className = 'playing'; setTimeout(function () { btn.className = ''; }, 1500); }
+}
+function caps() {
+  var h = [];
+  h.push(AC ? '<span class="ok">✓ Web Audio</span> (drums, horns, crowd)' + (ctx ? ' · ' + ctx.sampleRate + ' Hz · ' + ctx.state : '') : '<span class="no">✗ No Web Audio</span>');
+  var sp = window.speechSynthesis && window.SpeechSynthesisUtterance, v = sp && speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
+  var en = []; for (var i = 0; i < v.length; i++) if (/^en/i.test(v[i].lang)) en.push(v[i].name);
+  h.push(sp ? '<span class="ok">✓ Spoken voice</span> · ' + v.length + ' voices' + (en.length ? ' (English: ' + en.slice(0, 3).join(', ') + (en.length > 3 ? '…' : '') + ')' : ' (none English yet)') : '<span class="meh">✗ No spoken voice</span> (sounds still work)');
+  h.push('Browser: ' + String(navigator.userAgent).replace(/[<>&]/g, '').slice(0, 140));
+  $('caps').innerHTML = h.join('<br>');
+}
+function autoTest() {                                   // can a page start sound on its own, with nobody clicking? (needed for scores)
+  setup();
+  if (!ctx) { $('auto').innerHTML = '<span class="no">No Web Audio, so no.</span>'; return; }
+  var tried = ctx.state;
+  if (ctx.resume) try { ctx.resume(); } catch (e) {}
+  setTimeout(function () {
+    if (ctx.state === 'running') { SOUNDS.tone(ctx.currentTime + 0.02); $('auto').innerHTML = '<span class="ok">✓ Yes.</span> This browser let the page start sound by itself (you should have heard one beep). Scores can play sound with nobody touching the TV.'; }
+    else { $('auto').innerHTML = '<span class="meh">Not without a click.</span> The browser started sound as "' + tried + '". After the TV turns on or the page reloads, someone presses OK once on the matchup screen and sound stays on until the next reload.'; $('lock').style.display = 'block'; }
+    caps();
+  }, 600);
+}
+var B = document.querySelectorAll('#grid button');
+for (var i = 0; i < B.length; i++) B[i].onclick = (function (b) { return function () { play(b.getAttribute('data-s'), b); }; })(B[i]);
+document.addEventListener('keydown', function (e) {    // the TV remote's arrows move between the buttons (4 across)
+  var k = e.keyCode, cur = -1, L = Array.prototype.slice.call(B);
+  for (var i = 0; i < L.length; i++) if (L[i] === document.activeElement) cur = i;
+  var to = cur < 0 ? 0 : cur + (k === 39 ? 1 : k === 37 ? -1 : k === 40 ? 4 : k === 38 ? -4 : 0);
+  if ((k >= 37 && k <= 40) && to >= 0 && to < L.length) { L[to].focus(); e.preventDefault(); }
+  if (k === 13 && cur < 0) unlock();
+});
+document.addEventListener('click', function () { if (ctx && ctx.state !== 'running') unlock(); });
+if (window.speechSynthesis && speechSynthesis.addEventListener) try { speechSynthesis.addEventListener('voiceschanged', caps); } catch (e) {}
+caps();
+B[0].focus();
+setTimeout(autoTest, 2500);
+</script>
+</body>
+</html>
