@@ -3,6 +3,14 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 14 2026: the playoffs instead of the regular season
+- Once a league's postseason starts, its regular-season screens go: standings, the Playoff Picture, the Top 25, the CFP chances, the NFL power rankings, the stat leaders, the NBA Cup. Its playoff screens stay or take their place:
+  - College football (from Selection Day): the CFP bracket and the bowl schedule (the conference standings and the Top 25 are gone now). The awards and Heisman screens stay.
+  - March Madness: its bracket (as before).
+  - NFL: a new PLAYOFF BRACKET: AFC on the left, NFC on the right, seeds 1-7 from the final standings, the No. 1 seed's bye, the wild card games, the divisional round re-seeded (No. 1 plays the lowest seed left), the conference title games and the Super Bowl in the middle; scores, LIVE, times and channels, winners moving on, your teams outlined in gold.
+  - NBA, NHL, MLB, WNBA: a new THE PLAYOFFS screen: every series in the rounds being played, both teams in their colors with their wins, "BOS leads series 3-1 · TUE 7:00 PM" under each, the loser faded when it's over.
+- From ESPN's postseason scoreboard (every 20 minutes, every 2 while a game is on). `?postonly=0` brings the old screens back.
+
 ## Dec 14 2026: Matchup Stats plays the moments too
 - The Matchup Stats TV now plays the same moments as the matchup screen, over its stats: the touchdown / field goal / safety package, the win celebration at the final, reviews, turnovers, big plays, the red zone alert. The matchup screen's own picture stays hidden; only what plays on top of it shows. Same timing as the matchup screen (one trigger).
 
