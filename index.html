@@ -3083,6 +3083,7 @@ var CONFIG = {
   tdRun: true,           // a touchdown in a game with its own big screen, while that screen isn't up: the team's animal (or helmet) runs across and sweeps onto the game (?tdrun=0 off; ?tdtest=CHI to preview one)
   fighterPics: true,     // COMBAT cards: each fighter's photo and country flag (?fighterpics=0 off)
   muRedZone: true,      // matchup screen: red zone style whenever football is on (NFL + college), every season from college's Week 0 to the Super Bowl (footballOff); a date ('2027-02-15') ends it early; a one-day switch in MU_ONCE still wins (?redzone=0 off)
+  muPremierHold: true,  // matchup screen: a premier football game on (MNF / SNF / TNF and the other NFL showcase nights, the Saturday ABC night game, the Playoff and the big bowls, conference title games, USC / Wisconsin) holds the screen; no red zone hopping and no jumping for the lights, unless the remote picks the red zone or another game (?premier=0 off)
   hockeyLast: true,      // matchup screen: while football is in season, any other game beats a hockey game (?hockeylast=0)
   recruiting: true,      // RECRUITING tab (data/recruits.json, a GitHub job): signing periods + after the college season through Feb (?recruit=1 always, ?recruit=0 off)
   recruitHoldSec: 18,    // seconds per recruiting screen
@@ -3380,6 +3381,7 @@ function readParams() {
     if (k === 'hsfb') CONFIG.hsFootball = v === '1';
     if (k === 'hockeylast') CONFIG.hockeyLast = v !== '0';
     if (k === 'redzone' && v === '0') CONFIG.muRedZone = '';
+    if (k === 'premier') CONFIG.muPremierHold = v !== '0';
     if (k === 'fighterpics') CONFIG.fighterPics = v !== '0';
     if (k === 'tdrun') CONFIG.tdRun = v !== '0';
     if (k === 'tdfx') CONFIG.tdFx = v !== '0';
@@ -5539,6 +5541,32 @@ function muOnBigTV(x, A) {                            // your team's game (the B
   for (var i = 0; i < A.length; i++) if ((A[i].lg === 'nfl' || A[i].lg === 'ncaaf') && A[i].g.live && !isMustWatch(A[i].g, A[i].lg) && !muSkipped(A[i].g)) return true;
   return false;
 }
+/* PREMIER HOLD (Dec 14): during a premier football game the matchup screen stays on it. The red zone hopping, a light show
+   for another game and the season's auto picks all wait; the remote still wins (a game sent from it, the red zone or crunch
+   time picked on it). Your own team's game (Bears, USC) still goes to the big TV while other football is on, as before.
+   Two premier games at once: the bigger one, and it stays put once picked. */
+var muPremId = '';
+function muIsPremier(x) {
+  var g = x.g;
+  if (x.lg === 'nfl') return !!ptKind(g);                                       // MNF, SNF, TNF, Thanksgiving, Christmas, Saturday showcases, overseas
+  if (x.lg !== 'ncaaf') return false;
+  if (muFeatured(x)) return true;                                               // USC, Wisconsin, the Saturday ABC night game
+  return /College Football Playoff|National Championship|Championship|\b(Rose|Sugar|Orange|Cotton|Fiesta|Peach) Bowl/i.test(String(g.note || ''));
+}
+function muPremier() {
+  if (!CONFIG.muPremierHold || CONFIG.muTeam || rm.rz !== null || rm.rzs) return null;   // the remote picked the red zone / crunch time (or ?team=): not tonight
+  var A = muAll(), keep = null, best = null, bq = -1e9;
+  for (var i = 0; i < A.length; i++) {
+    var x = A[i];
+    if ((x.lg !== 'nfl' && x.lg !== 'ncaaf') || !x.g.live || !muIsPremier(x) || muOnBigTV(x, A)) continue;   // (your own team's game is on the big TV: as before, not this screen while other football is on)
+    if (x.g.id === muPremId) keep = x;
+    var q = gotdQuality(x.g, x.lg) + (isMustWatch(x.g, x.lg) ? -500 : 0) + (x.lg === 'nfl' ? 50 : 0);
+    if (q > bq) { bq = q; best = x; }
+  }
+  var pick = keep || best;
+  muPremId = pick ? pick.g.id : '';
+  return pick;
+}
 function muFootballLive() { var A = muAll(); for (var i = 0; i < A.length; i++) if ((A[i].lg === 'nfl' || A[i].lg === 'ncaaf') && A[i].g.live) return true; return false; }
 var muRzBest = '';
 function muBestFootball() {
@@ -6423,6 +6451,7 @@ function lightsMsg(m) {
   if (CONFIG.view === 'matchup') {
     if (CONFIG.muTeam) return;                                         // a screen pinned to one team (?team=) stays on it
     if (muRzSeason() && muOnBigTV(x)) return;                          // your team scored: it's on the big TV; the red zone screen keeps going
+    var pm = muPremier(); if (pm && pm.g.id !== x.g.id) return;        // a premier game is holding the screen
     var cur = state.pages[state.pageIndex], now = new Date().getTime();
     lights.pin = { m: m, at: now, until: now + CONFIG.lightsHoldSec * 1000 };
     if (!cur || !cur.game || cur.game.id !== x.g.id) { buildPages(); state.pageIndex = 0; renderPage(); scheduleRotate(); }
@@ -6676,6 +6705,8 @@ function muPages() {
   if (new Date().getDay() === 6) muFetch();                           // Saturday: the whole college slate, for the ABC night game
   var rmx = rmPinned();
   if (rmx) return [muPage(rmx, 60)];                                   // the phone remote's pick
+  var prem = muPremier();
+  if (prem) return [muPage(prem, 60)];                                 // a premier game holds the screen (Dec 14)
   var lpx = lightsPinned();
   if (lpx) return [muPage(lpx, 60)];                                   // the lights just went off for this game
   if (rm.rzs && !CONFIG.muTeam) { var hz = muCrunch(rm.rzs); if (hz) return hz; }   // the remote's NBA / college hoops crunch time
