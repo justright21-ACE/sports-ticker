@@ -1,5 +1,5 @@
 name: probe
-# run 1797307847
+# run 1797308085
 on: { push: { branches: [probe-espn], paths: ['.github/workflows/probe.yml'] } }
 permissions: { contents: write }
 jobs:
@@ -8,13 +8,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p out/raw4; cd out/raw4
+          mkdir -p out/raw5; cd out/raw5
           C=https://sports.core.api.espn.com/v2/sports/football/leagues/college-football
-          g() { curl -s -m 60 -A "Mozilla/5.0" -H "Origin: https://justright21-ace.github.io" -D "$1.h" -o "$1" "$2"; echo "$1 $(wc -c < $1)"; grep -i "access-control" "$1.h"; }
-          g awards.json "$C/seasons/2026/awards?limit=100"
-          g awards-hd.json "$C/awards?limit=100"
-          for id in $(python3 -c "import json;d=json.load(open('awards.json'));print(' '.join(i['\$ref'].split('/awards/')[1].split('?')[0] for i in d.get('items',[])))" 2>/dev/null); do g a-$id.json "$C/seasons/2026/awards/$id"; done
-          ls | head -80
+          g() { curl -s -m 60 -A "Mozilla/5.0" -o "$1" "$2"; echo "$1 $(wc -c < $1)"; }
+          for id in 5079720 5145410 2112091 156842 4921108; do g ath-$id.json "$C/seasons/2026/athletes/$id"; done
+          g news.json "https://site.api.espn.com/apis/site/v2/sports/football/college-football/news?limit=50"
       - run: |
           git config user.name probe; git config user.email probe@users.noreply.github.com
-          git add out/raw4; git commit -qm "probe data" || true; git push -q
+          git add out/raw5; git commit -qm "probe data" || true; git push -q
