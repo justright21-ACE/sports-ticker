@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 14 2026: Matchup Stats plays the moments too
+- The Matchup Stats TV now plays the same moments as the matchup screen, over its stats: the touchdown / field goal / safety package, the win celebration at the final, reviews, turnovers, big plays, the red zone alert. The matchup screen's own picture stays hidden; only what plays on top of it shows. Same timing as the matchup screen (one trigger).
+
+## Dec 14 2026: college football awards
+- December and January, in the college rotation: the season's award winners from ESPN's awards list, with each winner's ESPN photo and school. THE BIG WINNERS first (everyone with two or more: Jeremiah Smith's Heisman, Maxwell, Walter Camp and Biletnikoff; the Heisman winner gets the Heisman-night photo when there is one), then the rest, 8 to a screen: Davey O'Brien, Doak Walker, Mackey, Rimington, Outland, Lombardi, Bednarik, Nagurski, Butkus, Thorpe, Lott, Unitas, Hornung, Groza, Ray Guy, Burlsworth, Campbell, Wuerffel, Home Depot Coach of the Year, Teevens. Each award in a gold plate with a plain trophy symbol (no award logos). Shows once 8 or more are in; read twice a day. `?awards=0` turns it off.
+
 ## Dec 14 2026: one trigger for the screens and the lights
 - Each TV used to find out about a score on its own (every 30 seconds, each on its own clock) and the lights on theirs, so on MNF the two TVs went off far apart and the lights a minute later. Now whoever sees a football score first tells everyone through the tablet: the lights send each score the moment they see it (they look every 8 seconds during your games and big games), and a TV that sees one first sends it too.
 - Every TV puts the new score on the game right away and does what it always does with it (the touchdown / field goal / safety package, the jump to the game, the red zone switch). The score is held until that TV's own feed catches up (4 minutes at most), so an older copy of the feed can't take it back or set the package off twice.

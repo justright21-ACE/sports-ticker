@@ -280,6 +280,36 @@
   .cfpb .cfptro { position: absolute; right: -1%; top: 0; width: 20%; height: 100%; opacity: 0.2; text-align: center; pointer-events: none; }
   .cfpb .cfptro img { height: 100%; }
   #updated .hpw { color: #fff; background: #c62828; padding: 0 0.8vw; border-radius: 0.4vh; font-weight: 800; letter-spacing: 0.05vw; }
+  /* college football awards (Dec 14) */
+  .awd { position: relative; height: 66vh; }
+  .awd.big { display: -webkit-box; display: -webkit-flex; display: flex; }
+  .awd.big .awc { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; margin: 0 0.7vw; border-radius: 1.2vh; overflow: hidden; position: relative; text-align: center; border: 0.2vh solid rgba(255,255,255,0.12);
+    -webkit-animation: awIn 0.6s cubic-bezier(.2,.9,.3,1) both; animation: awIn 0.6s cubic-bezier(.2,.9,.3,1) both; }
+  .awd.big .awph { position: relative; height: 27vh; margin-top: 1.5vh; }
+  .awd .awph img.awhs { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; height: 100%; max-width: 100%; }
+  .awd.big .awph img.awhs.wide { height: 100%; width: 100%; max-width: none; -o-object-fit: cover; object-fit: cover; }
+  .awd .awph img.awlg { position: absolute; right: 4%; top: 2%; height: 30%; opacity: 0.9; }
+  .awd.big .awnm { font-size: 3.6vh; font-weight: 900; letter-spacing: 0.1vw; color: #fff; margin-top: 1.4vh; padding: 0 0.6vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .awd.big .awps { font-size: 2vh; font-weight: 800; letter-spacing: 0.12vw; color: #c9d3ee; margin-top: 0.4vh; }
+  .awd.big .awpls { margin: 1.6vh 1vw 0; }
+  .awd .awpl { position: relative; display: block; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #f5b800; background: rgba(245,184,0,0.1); border: 0.2vh solid rgba(245,184,0,0.55); border-radius: 0.6vh;
+    padding: 0.5vh 0.6vw 0.5vh 3.2vh; margin-bottom: 0.8vh; font-size: 1.9vh; -webkit-animation: awPl 0.45s ease-out both; animation: awPl 0.45s ease-out both; }
+  .awd .awpl svg { position: absolute; left: 0.6vh; top: 50%; margin-top: -1.1vh; width: 2.2vh; height: 2.2vh; }
+  .awd .awpl b { font-weight: 900; letter-spacing: 0.1vw; color: #ffe08a; }
+  .awd .awpl.hz { background: linear-gradient(to right, #f5b800, #c98a00); background: -webkit-linear-gradient(left, #f5b800, #c98a00); color: #1a1200; border-color: #ffe08a; } .awd .awpl.hz b { color: #1a1200; }
+  .awd.big .awct { position: absolute; left: 0; right: 0; bottom: 1.4vh; font-size: 1.6vh; font-weight: 800; letter-spacing: 0.3vw; color: #8a94b0; }
+  .awd.grid .awg { position: relative; float: left; width: 48.6%; height: 15.6vh; margin: 0 0.7% 1.6vh; background: #121a30; border-left: 0.9vh solid #33405c; border-radius: 0.8vh; overflow: hidden;
+    -webkit-box-sizing: border-box; box-sizing: border-box; -webkit-animation: awIn 0.5s ease-out both; animation: awIn 0.5s ease-out both; }
+  .awd.grid .awph { position: absolute; left: 0; top: 0; bottom: 0; width: 20vh; background: rgba(255,255,255,0.04); }
+  .awd.grid .awph img.awlg { height: 34%; right: 3%; top: 4%; }
+  .awd.grid .awtx { position: absolute; left: 21.5vh; right: 1vw; top: 1.2vh; }
+  .awd.grid .awpl { display: inline-block; max-width: 100%; margin-bottom: 0.4vh; -webkit-box-sizing: border-box; box-sizing: border-box; }
+  .awd.grid .awds { font-size: 1.6vh; font-weight: 700; color: #8a94b0; letter-spacing: 0.05vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .awd.grid .awnm { font-size: 3.4vh; font-weight: 900; color: #fff; margin-top: 0.6vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .awd.grid .awps { font-size: 1.8vh; font-weight: 800; letter-spacing: 0.1vw; color: #c9d3ee; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .narrow .awd.big .awnm { font-size: 2.8vh; } .narrow .awd .awpl { font-size: 1.55vh; letter-spacing: 0; } .narrow .awd .awpl b { letter-spacing: 0; }
+  @-webkit-keyframes awIn { from { opacity: 0; -webkit-transform: translateY(3vh); } to { opacity: 1; -webkit-transform: translateY(0); } } @keyframes awIn { from { opacity: 0; transform: translateY(3vh); } to { opacity: 1; transform: translateY(0); } }
+  @-webkit-keyframes awPl { from { opacity: 0; -webkit-transform: translateX(-2vw); } to { opacity: 1; -webkit-transform: translateX(0); } } @keyframes awPl { from { opacity: 0; transform: translateX(-2vw); } to { opacity: 1; transform: translateX(0); } }
   /* Super Bowl night (Dec 14) */
   .sbp { position: absolute; left: 0; right: 0; top: 0; bottom: 0; text-align: center; overflow: hidden; background: -webkit-radial-gradient(50% 40%, ellipse, #1c2a52 0%, #05070d 70%); background: radial-gradient(ellipse at 50% 40%, #1c2a52 0%, #05070d 70%); }
   .sbtag { position: relative; z-index: 2; margin-top: 4vh; font-size: 7.5vh; font-weight: 900; letter-spacing: 0.6vw; color: #f5b800; text-shadow: 0 0 3vh rgba(245,184,0,0.45); }
@@ -2903,7 +2933,15 @@
   .narrow .wrteam h3, .narrow .wrlr h3 { font-size: 4.4vh; } .narrow .wrlr p { font-size: 2.8vh; } .narrow .wrnum b { font-size: 22vh; } .narrow .wropen h1 { font-size: 8vh; }
 
   /* ===== MATCHUP STATS (?view=stats) ===== */
-  body.sview > *:not(#statsv):not(#sthl) { display: none !important; }
+  body.sview > *:not(#statsv):not(#sthl):not(#shift) { display: none !important; }
+  body.sview #shift { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 90; pointer-events: none; background: transparent !important; }
+  body.sview #shift > *:not(#board) { display: none !important; }
+  /* Matchup Stats plays the matchup screen's moments over its stats (Dec 14): the touchdown / field goal / safety package,
+     the win, reviews, turnovers, big plays... the matchup screen's own picture stays hidden (marked .ptb), only what's added on top shows */
+  body.sview #board { z-index: 90; pointer-events: none; background: transparent !important; }
+  body.sview #board > *:not(#cards) { display: none !important; }
+  body.sview #cards, body.sview #cards .ptv { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+  body.sview #cards > *:not(.ptv), body.sview #cards .ptv > .ptb { visibility: hidden !important; }
   #statsv { position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: #0b1020; color: #fff; overflow: hidden; z-index: 50; }
   #statsv .sthdr { position: absolute; left: 0; right: 0; top: 0; height: 17vh; display: flex; align-items: center; padding: 0 2vw; border-bottom: .4vh solid #f5b800; }
   #statsv .sttm { display: flex; align-items: center; width: 37%; min-width: 0; } #statsv .sttm.r { flex-direction: row-reverse; text-align: right; }
@@ -3203,6 +3241,7 @@ var CONFIG = {
   playoffPictureFrom: { nba: '02-16', nhl: '02-09', mlb: '07-16', wnba: '07-21' },   // month-day each season, about when the All-Star break ends
   cfpOdds: true,         // college football: a "CFP chances" screen after the Top 25 (the 25 best chances to make the playoff, ESPN's Football Power Index) (?cfpodds=0 off)
   cfpBracket: true,      // once the CFP rankings are out: a 12-team CFP bracket screen before the Top 25 (?cfpbracket=0 off)
+  cfbAwards: true,       // December and January: the season's college football award winners, with their pictures (?awards=0 off)
   hubScores: true,       // one trigger (Dec 14): whoever sees a football score first (the tablet or a TV) tells the others through the tablet, so the screens and the lights go together (?hubscores=0 off)
   sbParty: true,         // Super Bowl night (3 hours before kickoff to an hour after the final): the main TV stays on the Super Bowl, with its own screens and bigger scoring moments (?sbparty=0 off)
   sbHalftime: { 2027: 'Jay-Z' },   // the halftime show by the Super Bowl's year (NFL.com, Dec 2026), on the Super Bowl screens
@@ -3514,6 +3553,7 @@ function readParams() {
     if (k === 'mucfp') CONFIG.muCfp = v !== '0';
     if (k === 'sbparty') CONFIG.sbParty = v !== '0';
     if (k === 'hubscores') CONFIG.hubScores = v !== '0';
+    if (k === 'awards') CONFIG.cfbAwards = v !== '0';
     if (k === 'picture') CONFIG.playoffPicture = v !== '0';
     if (k === 'nbacup') CONFIG.nbaCupOn = v !== '0';
     if (k === 'lines') CONFIG.linesScreen = v !== '0';
@@ -5488,6 +5528,7 @@ function buildPages() {
   pages = pages.concat(hsPages());
   pages = pages.concat(rqPages());
   pages = pages.concat(bowlPages());
+  pages = pages.concat(awardPages());                             // college football's award winners (Dec 14)
   pages = pages.concat(bowlSchedPages());
   pages = pages.concat(calPages());
   pages = pages.concat(wemPages());
@@ -8637,6 +8678,115 @@ function loadBowls(cb) {
       done();
     });
   }, function () { bowls.list = out; cb(); });
+}
+/* =========== COLLEGE FOOTBALL AWARDS (Dec 14) ===========
+   The season's award winners, from ESPN's own awards list (the Heisman, Maxwell, Walter Camp, Davey O'Brien, Doak Walker,
+   Biletnikoff, Mackey, Rimington, Outland, Lombardi, Bednarik, Nagurski, Butkus, Thorpe, Lott, Unitas, Hornung, Groza,
+   Ray Guy, Burlsworth, Campbell, Wuerffel, Coach of the Year...), each winner's ESPN photo and school. In the college
+   rotation from the time 8 or more are in until the end of January: THE BIG WINNERS (everyone who won two or more,
+   the Heisman winner first, with the Heisman photo when there is one), then the rest, 8 to a screen. Read twice a day
+   (kept on the TV between). ?awards=0 off */
+var awd = { at: 0, season: 0, list: [] }, AWD_KEY = 'fcw_awards';
+try { var aw0 = JSON.parse(window.localStorage.getItem(AWD_KEY)); if (aw0 && aw0.list) awd = aw0; } catch (e) {}
+var AWD_ORDER = ['heisman', 'maxwell', 'walter camp', "davey o'brien", 'doak walker', 'biletnikoff', 'mackey', 'rimington', 'outland', 'lombardi', 'bednarik',
+                 'nagurski', 'butkus', 'thorpe', 'lott', 'unitas', 'hornung', 'groza', 'ray guy', 'burlsworth', 'campbell', 'wuerffel', 'home depot', 'teevens'];
+function awdSeason() { var n = new Date(); return n.getMonth() === 11 ? n.getFullYear() : (n.getMonth() === 0 ? n.getFullYear() - 1 : 0); }
+function awdRank(nm) { nm = String(nm).toLowerCase(); for (var i = 0; i < AWD_ORDER.length; i++) if (nm.indexOf(AWD_ORDER[i]) >= 0) return i; return 99; }
+function awdName(a) { var n = String(a.award || '').replace(/\s+Memorial\b/i, '').replace(/^The\s+/i, ''); return /home depot/i.test(n) ? 'Home Depot Coach of the Year' : n; }
+function awdHttps(u) { return String(u || '').replace(/^http:/, 'https:'); }
+function loadAwards(cb) {
+  var yr = awdSeason(), now = new Date().getTime();
+  if (DEMO || !CONFIG.cfbAwards || CONFIG.view === 'matchup' || !inList(CONFIG.leagues, 'ncaaf') || !yr) return cb();
+  if (awd.season === yr && now - awd.at < (awd.list.length >= 8 ? 12 : 2) * 3600000) return cb();
+  awd.at = now;
+  var C = 'https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/';
+  getJSON(C + 'seasons/' + yr + '/awards?limit=100', function (err, d) {
+    var refs = (!err && d && d.items) || [], out = [];
+    if (!refs.length) return cb();
+    runEach(refs.length, function (i, done) {
+      getJSON(awdHttps(refs[i].$ref), function (e2, a) {
+        var w = (!e2 && a && a.winners) || [];
+        for (var k = 0; k < w.length; k++) {
+          var am = String((w[k].athlete && w[k].athlete.$ref) || '').match(/athletes\/(\d+)/), tm = String((w[k].team && w[k].team.$ref) || '').match(/teams\/(\d+)/);
+          if (am) out.push({ award: String(a.name || ''), what: String(a.description || ''), aid: am[1], aref: awdHttps(w[k].athlete.$ref), tid: tm ? tm[1] : '', tref: tm ? awdHttps(w[k].team.$ref) : '' });
+        }
+        done();
+      });
+    }, function () {
+      var ath = {}, tms = {}, ids = [], tids = [], j;
+      for (j = 0; j < out.length; j++) { if (!ath[out[j].aid]) { ath[out[j].aid] = 1; ids.push(out[j]); } if (out[j].tid && !(cfpConf.info && cfpConf.info[out[j].tid]) && !tms[out[j].tid]) { tms[out[j].tid] = 1; tids.push(out[j]); } }
+      var people = {}, teamsX = {};
+      runEach(ids.length + tids.length, function (i, done) {
+        if (i < ids.length) getJSON(ids[i].aref, function (e3, p) {
+          if (!e3 && p) people[ids[i].aid] = { name: String(p.displayName || p.fullName || ''), pos: String((p.position && p.position.abbreviation) || ''), hs: (p.headshot && p.headshot.href) || '', yr: String((p.experience && p.experience.abbreviation) || '') };
+          done();
+        });
+        else { var x = tids[i - ids.length]; getJSON(x.tref, function (e4, t) { if (!e4 && t) teamsX[x.tid] = { tid: x.tid, name: String(t.location || t.shortDisplayName || t.displayName || ''), abbreviation: String(t.abbreviation || ''), color: t.color || '', alt: t.alternateColor || '', logo: (t.logos && t.logos[0] && t.logos[0].href) || '' }; done(); }); }
+      }, function () {
+        var L = [];
+        for (var q = 0; q < out.length; q++) {
+          var o = out[q], pp = people[o.aid];
+          if (!pp || !pp.name) continue;
+          var tt = (cfpConf.info && cfpConf.info[o.tid]) || teamsX[o.tid] || { tid: o.tid, name: '', abbreviation: '', color: '', alt: '', logo: '' };
+          L.push({ award: o.award, what: o.what, r: awdRank(o.award), aid: o.aid, name: pp.name, pos: pp.pos, hs: pp.hs, team: { tid: tt.tid, name: tt.name, abbreviation: tt.abbreviation, color: tt.color, alt: tt.alt, logo: tt.logo } });
+        }
+        L.sort(function (a, b) { return a.r - b.r || (a.award < b.award ? -1 : 1); });
+        if (L.length) { awd = { at: now, season: yr, list: L }; try { window.localStorage.setItem(AWD_KEY, JSON.stringify(awd)); } catch (e) {} }
+        cb();
+      });
+    });
+  });
+}
+function awdPeople() {                             // one entry per person, their awards in order
+  var by = {}, P = [], i;
+  for (i = 0; i < awd.list.length; i++) {
+    var x = awd.list[i];
+    if (!by[x.aid]) { by[x.aid] = { aid: x.aid, name: x.name, pos: x.pos, hs: x.hs, team: x.team, aw: [], r: x.r }; P.push(by[x.aid]); }
+    by[x.aid].aw.push(x);
+    by[x.aid].r = Math.min(by[x.aid].r, x.r);
+  }
+  P.sort(function (a, b) { return (b.aw.length > 1 ? 1 : 0) - (a.aw.length > 1 ? 1 : 0) || a.r - b.r; });
+  return P;
+}
+function awardPages() {
+  var n = new Date(), P = [];
+  if (!CONFIG.cfbAwards || CONFIG.view === 'matchup' || awd.season !== awdSeason() || awd.list.length < 8 || (n.getMonth() === 0 && n.getDate() > 31)) return P;
+  var ppl = awdPeople(), multi = [], rest = [], i;
+  for (i = 0; i < ppl.length; i++) (ppl[i].aw.length > 1 && multi.length < 4 ? multi : rest).push(ppl[i]);
+  var of = (multi.length ? 1 : 0) + Math.ceil(rest.length / 8);
+  if (multi.length) P.push({ lg: 'ncaaf', awd: true, big: multi, idx: 1, of: of, hold: 18, num: 'awd0', games: [], key: 'awards:0' });
+  for (i = 0; i < rest.length; i += 8) P.push({ lg: 'ncaaf', awd: true, grid: rest.slice(i, i + 8), idx: P.length + 1, of: of, hold: 16, num: 'awd' + (i / 8 + 1), games: [], key: 'awards:' + (i / 8 + 1) });
+  return P;
+}
+var AWD_CUP = '<svg viewBox="0 0 24 24"><path d="M7 3h10v3h3v2c0 2.4-1.7 4.3-4 4.8-.6 1.6-1.9 2.8-3.5 3.1V19h3v2H8.5v-2h3v-3.1c-1.6-.3-2.9-1.5-3.5-3.1C5.7 12.3 4 10.4 4 8V6h3V3zm10 5v2.7c1.2-.4 2-1.5 2-2.7h-2zM5 8c0 1.2.8 2.3 2 2.7V8H5z" fill="currentColor"/></svg>';
+function awdShot(p, big) {
+  var u = p.hs || ('https://a.espncdn.com/i/headshots/college-football/players/full/' + p.aid + '.png');
+  if (big && heis.pic && p.aw[0] && /heisman/i.test(p.aw[0].award) && heis.ath && String(heis.ath) === String(p.aid)) u = heis.pic;   // the Heisman winner: the night's photo
+  var lg = p.team.logo || ('https://a.espncdn.com/i/teamlogos/ncaa/500/' + p.team.tid + '.png');
+  return '<div class="awph"><img class="awlg" src="' + esc(lg) + '" alt="" onerror="this.style.display=\'none\'"><img class="awhs' + (u === heis.pic ? ' wide' : '') + '" src="' + esc(u) + '" alt="" onerror="this.style.display=\'none\'"></div>';
+}
+function awdCol(t) { var c = String(t.color || '33405c').replace('#', ''); return /^[0-9a-f]{6}$/i.test(c) ? c : '33405c'; }
+function awdWho(p) { var a0 = p.aw[0] || {}, pos = /coach|teevens|home depot/i.test(a0.what + ' ' + a0.award) ? 'COACH' : (p.pos && p.pos !== '-' ? p.pos : ''); return esc([pos, String(p.team.name || '').toUpperCase()].filter(Boolean).join(' · ')); }
+function awardsHTML(pg) {
+  var h = '', i, k;
+  if (pg.big) {
+    h = '<div class="awd big n' + pg.big.length + '">';
+    for (i = 0; i < pg.big.length; i++) {
+      var p = pg.big[i], c = awdCol(p.team), pl = '';
+      for (k = 0; k < p.aw.length; k++) pl += '<div class="awpl' + (/heisman/i.test(p.aw[k].award) ? ' hz' : '') + '" style="-webkit-animation-delay:' + (0.4 + i * 0.15 + k * 0.12).toFixed(2) + 's;animation-delay:' + (0.4 + i * 0.15 + k * 0.12).toFixed(2) + 's">' + AWD_CUP + '<b>' + esc(awdName(p.aw[k]).toUpperCase()) + '</b></div>';
+      h += '<div class="awc" style="background:linear-gradient(to bottom, #' + c + ' 0%, rgba(8,12,24,0.95) 62%);background:-webkit-linear-gradient(top, #' + c + ' 0%, rgba(8,12,24,0.95) 62%);-webkit-animation-delay:' + (i * 0.15) + 's;animation-delay:' + (i * 0.15) + 's">' +
+        awdShot(p, true) + '<div class="awnm">' + esc(String(p.name).toUpperCase()) + '</div><div class="awps">' + awdWho(p) + '</div><div class="awpls">' + pl + '</div><div class="awct">' + p.aw.length + ' AWARDS</div></div>';
+    }
+    return h + '</div>';
+  }
+  h = '<div class="awd grid">';
+  for (i = 0; i < pg.grid.length; i++) {
+    var q = pg.grid[i], c2 = awdCol(q.team), a = q.aw[0];
+    h += '<div class="awg" style="border-left-color:#' + c2 + ';-webkit-animation-delay:' + (i * 0.08).toFixed(2) + 's;animation-delay:' + (i * 0.08).toFixed(2) + 's">' + awdShot(q, false) +
+      '<div class="awtx"><div class="awpl">' + AWD_CUP + '<b>' + esc(awdName(a).toUpperCase()) + '</b></div><div class="awds">' + esc(String(a.what)) + '</div>' +
+      '<div class="awnm">' + esc(q.name) + '</div><div class="awps">' + awdWho(q) + '</div></div></div>';
+  }
+  return h + '</div>';
 }
 function bowlPages() {
   var P = [], now = new Date().getTime();
@@ -15966,6 +16116,12 @@ function renderPage() {
   $('msg').style.display = 'none';
   $('heading').style.display = pg.pt ? 'none' : '';
   if (!pg.pt) { ptLastKey = ''; bzbRun = {}; }
+  if (pg.awd) {                                       // college football awards (Dec 14)
+    renderTabs('ncaaf');
+    $('heading').innerHTML = '<span class="lg">' + (LEAGUE_NAMES.ncaaf || 'NCAAF') + '</span><span class="sub">' + awd.season + ' Awards · ' + (pg.big ? 'The big winners' : 'The winners') + '</span>' + (pg.of > 1 ? '<span class="page">' + pg.idx + ' / ' + pg.of + '</span>' : '');
+    try { $('cards').innerHTML = awardsHTML(pg); } catch (err) { $('cards').innerHTML = ''; }
+    return;
+  }
   if (pg.sbp) {                                       // Super Bowl night (Dec 14)
     renderTabs('nfl'); $('heading').style.display = 'none';
     try { $('cards').innerHTML = sbHTML(pg); } catch (err) { $('cards').innerHTML = ''; }
@@ -16166,6 +16322,7 @@ function renderPage() {
       else bbMainDecorate(pg);
       var bgb = CONFIG.bgBadge && pg.lg === 'nfl' ? ptBadge(pg.kind) : '', pv0 = bgb && $('cards').querySelector('.ptv');
       if (pv0) pv0.insertAdjacentHTML('beforeend', '<div class="ptbg ' + CONFIG.bgBadge + '"><img src="img/badge/' + bgb + '.png" alt=""></div>');   // the broadcast badge, faint, over the screen
+      if (CONFIG.statsView) { var pvs = $('cards').querySelector('.ptv'); for (var ci = 0; pvs && ci < pvs.children.length; ci++) pvs.children[ci].setAttribute('class', (pvs.children[ci].getAttribute('class') || '') + ' ptb'); }   // Matchup Stats: only the moments show
       try { fitInjuries(); } catch (e3) {}
       try { ptAnimate(pg); } catch (e2) {}
     } catch (err) {                                      // never let this screen stop the ticker
@@ -16710,7 +16867,7 @@ function refreshAll() {
     // the extras in three waves, everything in a wave at once: the second needs the first (rankings, the season calendar,
     // the close-game lists, the missing odds), injuries need the game details
     runAll([loadTeams, loadNews, loadBreaking, loadNflPower, loadCfpOdds, loadPerf, loadH2h, loadGolf, loadEplTable, loadFighters, loadMajorCfb, loadMajorCbb,
-            loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadYear, loadTrackers, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadRecruits, loadSmall, loadWweCards, loadRecords, loadWrap], function () {
+            loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadYear, loadTrackers, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadAwards, loadCup, loadCr7, loadHs, loadRecruits, loadSmall, loadWweCards, loadRecords, loadWrap], function () {
     runAll([loadChampBackfill, loadCrawlFull, rmExtraFresh, loadPtDetails, loadStandings, loadCfpConf, loadConfChamps, loadBowls, loadBowlSched, loadHeisman, loadCfpGames, loadNflWeek], function () {
     loadInjuries(function () {
       try { hubFix(); } catch (e) {}
