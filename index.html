@@ -279,6 +279,47 @@
   .cfpb { background: -webkit-radial-gradient(92% 45%, ellipse, rgba(245,184,0,0.13), rgba(0,0,0,0) 45%); background: radial-gradient(ellipse at 92% 45%, rgba(245,184,0,0.13), rgba(0,0,0,0) 45%); }
   .cfpb .cfptro { position: absolute; right: -1%; top: 0; width: 20%; height: 100%; opacity: 0.2; text-align: center; pointer-events: none; }
   .cfpb .cfptro img { height: 100%; }
+  #updated .hpw { color: #fff; background: #c62828; padding: 0 0.8vw; border-radius: 0.4vh; font-weight: 800; letter-spacing: 0.05vw; }
+  /* Super Bowl night (Dec 14) */
+  .sbp { position: absolute; left: 0; right: 0; top: 0; bottom: 0; text-align: center; overflow: hidden; background: -webkit-radial-gradient(50% 40%, ellipse, #1c2a52 0%, #05070d 70%); background: radial-gradient(ellipse at 50% 40%, #1c2a52 0%, #05070d 70%); }
+  .sbtag { position: relative; z-index: 2; margin-top: 4vh; font-size: 7.5vh; font-weight: 900; letter-spacing: 0.6vw; color: #f5b800; text-shadow: 0 0 3vh rgba(245,184,0,0.45); }
+  .sbrow { position: relative; z-index: 2; margin-top: 4vh; white-space: nowrap; }
+  .sbt, .sbmid { display: inline-block; vertical-align: middle; } .sbt { width: 34%; }
+  .sbh { position: relative; height: 26vh; } .sbh .tdhelm { width: 30vh; height: 24vh; margin: 0 auto; }
+  .sbn { font-size: 5.6vh; font-weight: 900; letter-spacing: 0.3vw; margin-top: 1.5vh; color: #fff; } .sbr { font-size: 3vh; color: #9aa6c4; font-weight: 700; margin-top: 0.6vh; }
+  .sbs { font-size: 12vh; font-weight: 900; color: #fff; line-height: 1.05; }
+  .sbmid { width: 26%; } .sbmid i { display: block; font-style: normal; font-size: 2.8vh; font-weight: 800; letter-spacing: 0.3vw; color: #9aa6c4; } .sbmid b { display: block; font-size: 9vh; font-weight: 900; color: #fff; margin: 1vh 0; }
+  .sbsub { position: relative; z-index: 2; margin-top: 4vh; font-size: 2.8vh; font-weight: 800; letter-spacing: 0.25vw; color: #c9d3ee; }
+  .sbp.champ .sbtag { margin-top: 5vh; font-size: 6vh; color: #fff; } .sbch { position: relative; z-index: 2; height: 34vh; margin-top: 2vh; } .sbch .tdhelm { width: 40vh; height: 32vh; margin: 0 auto; }
+  .sbwin { position: relative; z-index: 2; font-size: 10vh; font-weight: 900; letter-spacing: 0.4vw; color: #fff; text-shadow: 0 1vh 3vh rgba(0,0,0,0.6); }
+  .sbfin { position: relative; z-index: 2; font-size: 3.4vh; font-weight: 800; letter-spacing: 0.2vw; color: #f5d36b; }
+  .sbconf { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+  .sbconf i { position: absolute; top: -4vh; width: 1.1vh; height: 2.2vh; opacity: 0.95; -webkit-animation: sbFall 4s linear infinite; animation: sbFall 4s linear infinite; }
+  .sbconf i:nth-child(3n) { width: 1.6vh; height: 1vh; } .sbconf i:nth-child(4n) { border-radius: 50%; width: 1.2vh; height: 1.2vh; }
+  @-webkit-keyframes sbFall { 0% { -webkit-transform: translate(0,0) rotate(0); } 50% { -webkit-transform: translate(3vw,55vh) rotate(260deg); } 100% { -webkit-transform: translate(-2vw,112vh) rotate(560deg); } }
+  @keyframes sbFall { 0% { transform: translate(0,0) rotate(0); } 50% { transform: translate(3vw,55vh) rotate(260deg); } 100% { transform: translate(-2vw,112vh) rotate(560deg); } }
+  .tdfx .sbconf i { -webkit-animation-iteration-count: 2; animation-iteration-count: 2; }
+  .tdfx .tfsb { left: 0; right: 0; top: 4vh; text-align: center; font-size: 4.4vh; font-weight: 900; letter-spacing: 0.8vw; color: #f5b800; opacity: 0; text-shadow: 0 0 2.4vh rgba(245,184,0,0.7), 0.3vh 0.3vh 0 #000;
+          -webkit-animation: tfStamp 0.4s cubic-bezier(.2,1.7,.4,1) 1 both; animation: tfStamp 0.4s cubic-bezier(.2,1.7,.4,1) 1 both; }
+  /* CFP bracket on the matchup screen (Dec 14): the winner slides into its next game */
+  #cfpmu { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 40; background: radial-gradient(ellipse at 50% 40%, #121a30, #05070d 75%); color: #fff; overflow: hidden; }
+  #cfpmu .cmtop { position: absolute; top: 3vh; left: 3vw; right: 3vw; height: 10vh; white-space: nowrap; }
+  #cfpmu .cmtop > div { display: inline-block; vertical-align: middle; }
+  #cfpmu .cmlogo { height: 9vh; vertical-align: middle; margin-right: 1.4vw; }
+  #cfpmu .cmt { font-size: 4.6vh; font-weight: 900; letter-spacing: 0.3vw; color: #f5b800; line-height: 1.1; }
+  #cfpmu .cmt.j { color: #fff; text-shadow: 0 0 2vh rgba(245,184,0,0.6); -webkit-animation: cmIn 0.6s cubic-bezier(.2,1.4,.4,1) 0.2s both; animation: cmIn 0.6s cubic-bezier(.2,1.4,.4,1) 0.2s both; }
+  #cfpmu .cms { font-size: 2.4vh; font-weight: 800; letter-spacing: 0.12vw; color: #9aa6c4; margin-top: 0.6vh; max-width: 82vw; overflow: hidden; text-overflow: ellipsis; }
+  #cfpmu .cmbr { position: absolute; top: 15vh; left: 3vw; width: 85.5vw; -webkit-transform: scale(1.1); transform: scale(1.1); -webkit-transform-origin: 0 0; transform-origin: 0 0; }
+  #cfpmu .cfpb { height: 70vh; } #cfpmu .cfpb .bnote { display: none; }
+  @media (max-aspect-ratio: 3/2) { #cfpmu .cfpb .bxi { font-size: 1.3vh; letter-spacing: 0; } }
+  .cfpb .br2.adv { -webkit-animation: cfpAdv 1.1s cubic-bezier(.2,.9,.3,1) 0.9s both, cfpGlow 0.8s ease-in-out 2s 4 alternate; animation: cfpAdv 1.1s cubic-bezier(.2,.9,.3,1) 0.9s both, cfpGlow 0.8s ease-in-out 2s 4 alternate; }
+  .cfpb .br2.jl { -webkit-animation: cfpDim 0.8s ease 0.3s both; animation: cfpDim 0.8s ease 0.3s both; }
+  @-webkit-keyframes cfpAdv { from { -webkit-transform: translateX(-115%); opacity: 0; } to { -webkit-transform: translateX(0); opacity: 1; } }
+  @keyframes cfpAdv { from { transform: translateX(-115%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  @-webkit-keyframes cfpGlow { from { box-shadow: 0 0 0 0 rgba(245,184,0,0); } to { box-shadow: 0 0 0 0.4vh #f5b800, 0 0 3vh rgba(245,184,0,0.8); } }
+  @keyframes cfpGlow { from { box-shadow: 0 0 0 0 rgba(245,184,0,0); } to { box-shadow: 0 0 0 0.4vh #f5b800, 0 0 3vh rgba(245,184,0,0.8); } }
+  @-webkit-keyframes cfpDim { from { opacity: 1; } to { opacity: 0.42; } } @keyframes cfpDim { from { opacity: 1; } to { opacity: 0.42; } }
+  @-webkit-keyframes cmIn { from { opacity: 0; -webkit-transform: scale(1.4); } to { opacity: 1; -webkit-transform: scale(1); } } @keyframes cmIn { from { opacity: 0; transform: scale(1.4); } to { opacity: 1; transform: scale(1); } }
   /* CFP bracket */
   .cfpb { position: relative; height: 68vh; }
   .cfpb .cl { position: relative; height: 3.4vh; font-size: 2vh; line-height: 3.4vh; font-weight: 700; letter-spacing: 0.2vw; color: #f5b800; }
@@ -3162,6 +3203,9 @@ var CONFIG = {
   playoffPictureFrom: { nba: '02-16', nhl: '02-09', mlb: '07-16', wnba: '07-21' },   // month-day each season, about when the All-Star break ends
   cfpOdds: true,         // college football: a "CFP chances" screen after the Top 25 (the 25 best chances to make the playoff, ESPN's Football Power Index) (?cfpodds=0 off)
   cfpBracket: true,      // once the CFP rankings are out: a 12-team CFP bracket screen before the Top 25 (?cfpbracket=0 off)
+  sbParty: true,         // Super Bowl night (3 hours before kickoff to an hour after the final): the main TV stays on the Super Bowl, with its own screens and bigger scoring moments (?sbparty=0 off)
+  sbHalftime: { 2027: 'Jay-Z' },   // the halftime show by the Super Bowl's year (NFL.com, Dec 2026), on the Super Bowl screens
+  muCfp: true,           // matchup screen, Playoff days: the bracket between Playoff games, and the winner moving on after each one (?mucfp=0 off)
   cbbUpset: true,        // college hoops: unranked team leading a ranked one in the 2nd half gets a CLOSE screen (?cbbupset=0 off)
   upsetAlert: true,      // ranked college team losing in the 2nd half, by any margin: UPSET screen (primetime-style), banner and jump (?upset=0 off)
   nflUpset: true,        // NFL: a betting favorite by more than nflUpsetSpread trailing at halftime or later gets the UPSET screen (?nflupset=0 off)
@@ -3466,6 +3510,8 @@ function readParams() {
     if (k === 'upsetsec') CONFIG.upsetHoldSec = Math.max(10, +v || 90);
     if (k === 'cbbupset') CONFIG.cbbUpset = v !== '0';
     if (k === 'cfpbracket') CONFIG.cfpBracket = v !== '0';
+    if (k === 'mucfp') CONFIG.muCfp = v !== '0';
+    if (k === 'sbparty') CONFIG.sbParty = v !== '0';
     if (k === 'picture') CONFIG.playoffPicture = v !== '0';
     if (k === 'nbacup') CONFIG.nbaCupOn = v !== '0';
     if (k === 'lines') CONFIG.linesScreen = v !== '0';
@@ -5349,7 +5395,8 @@ function windowLabel(lg, games) {
 
 function buildPages() {
   var wm = CONFIG.view !== 'matchup' ? wrapMode() : '';
-  if (wm && wrap.built === wm) {                     // THE WIRE WRAP: its screens instead of the normal rotation
+  var sbNow = null; try { sbNow = sbOn(); } catch (e) {}
+  if (wm && wrap.built === wm && !sbNow) {           // THE WIRE WRAP: its screens instead of the normal rotation (after Super Bowl night's hour)
     var wp = [];
     try { wp = wrapBuild(wm); } catch (e) { wp = []; }
     if (wp.length) {
@@ -5471,8 +5518,9 @@ function buildPages() {
     }
     pages = mixed;
   }
+  try { pages = sbPages(pages); } catch (e) {}                       // Super Bowl night (Dec 14)
   var curKey = state.pages[state.pageIndex] && state.pages[state.pageIndex].key;
-  if (CONFIG.view === 'matchup') { var swp = []; try { swp = wrapSideOn() ? wrapMuPages() : []; } catch (e) { swp = []; } pages = swp.length ? swp : muPages(); }
+  if (CONFIG.view === 'matchup') { var swp = []; try { swp = wrapSideOn() ? wrapMuPages() : []; } catch (e) { swp = []; } pages = swp.length ? swp : muPages(); if (!swp.length) { try { pages = muCfpAdd(pages); } catch (e) {} } }
   state.pages = pages;
   state.pageIndex = 0;
   for (var y = 0; y < pages.length; y++) if (pages[y].key === curKey) { state.pageIndex = y; break; }
@@ -6603,7 +6651,34 @@ setInterval(function () {                         // through the tablet: check i
   if (!rm.topic || NTFY.indexOf('/hub/') < 0) return;
   if (!lights.es || lights.es.readyState === 2) { lights.retry = 0; lightsListen(); }   // and a line that's down (the tablet restarted): open it again now
   rmSay();
-}, 5 * 60000);
+}, 2 * 60000);                                     // (every 2 minutes since Dec 14: the health check)
+/* =========== HEALTH CHECK (Dec 14) ===========
+   Each check-in carries this screen's health: how old its scores are, whether loads keep failing, page errors in the
+   last hour, how long since the tablet's line was heard, its size. The tablet puts every screen's check-in together with
+   its own checks (the lights, the scores feed, its updates) at /hub/report/<channel>; the remote shows it, and the main
+   TV shows a warning in its bottom line only when something's wrong while one of your teams plays or is 30 minutes out. */
+var hpErr = [], hpT0 = new Date().getTime(), hpRep = null;
+try { window.addEventListener('error', function (e) { hpErr.push({ t: new Date().getTime(), m: String((e && e.message) || 'error').slice(0, 80) }); if (hpErr.length > 20) hpErr.shift(); }); } catch (e) {}
+function hpNow() {
+  var now = new Date().getTime(), n = 0, last = '';
+  for (var i = 0; i < hpErr.length; i++) if (now - hpErr[i].t < 3600000) { n++; last = hpErr[i].m; }
+  return { d: state.lastOk ? Math.round((now - state.lastOk.getTime()) / 1000) : -1, f: state.failures || 0, e: n, em: last,
+           ln: lights.heard ? Math.round((now - lights.heard) / 1000) : -1, w: window.innerWidth, h: window.innerHeight, up: Math.round((now - hpT0) / 60000) };
+}
+function hpLoad() {                                  // the main TV: the tablet's report, once a minute
+  if (!rm.topic || NTFY.indexOf('/hub/') < 0 || CONFIG.view === 'matchup' || CONFIG.statsView || OUTER || DEMO) return;
+  var x = new XMLHttpRequest();
+  x.open('GET', NTFY + 'report/' + rm.topic, true);
+  x.onreadystatechange = function () { if (x.readyState !== 4) return; try { hpRep = x.status === 200 ? JSON.parse(x.responseText) : null; } catch (e) { hpRep = null; } renderFoot(); };
+  try { x.send(); } catch (e) {}
+}
+setInterval(hpLoad, 60000); setTimeout(hpLoad, 20000);
+function hpWarn() {                                  // the one line for the main TV, or ''
+  var r = hpRep;
+  if (!r || !r.game || !r.game.soon || r.level !== 'red' || !r.items) return '';
+  for (var i = 0; i < r.items.length; i++) if (r.items[i].level === 'red') return r.items[i].name + ': ' + r.items[i].why;
+  return '';
+}
 function rmSay() {                                  // this screen, to the remote (a moment later, so screens don't all answer at once)
   if (!rm.topic) return;
   setTimeout(function () {
@@ -6611,7 +6686,7 @@ function rmSay() {                                  // this screen, to the remot
       var held = rm.pin && rmNow() < rm.pin.until ? rm.pin.until : (rm.page && rmNow() < rm.page.until ? rm.page.until : 0);
       var x = new XMLHttpRequest();
       x.open('POST', NTFY + rm.topic, true);
-      x.send(JSON.stringify({ cmd: 'here', from: rm.id, screen: rmScreen(), name: CONFIG.screenName || '', showing: rmShowing(), held: held, rz: CONFIG.view === 'matchup' ? (rm.rzs ? rm.rzs : (rm.rz === null ? 'auto' : (rm.rz ? 'on' : 'off'))) : '' }));
+      x.send(JSON.stringify({ cmd: 'here', from: rm.id, hp: hpNow(), screen: rmScreen(), name: CONFIG.screenName || '', showing: rmShowing(), held: held, rz: CONFIG.view === 'matchup' ? (rm.rzs ? rm.rzs : (rm.rz === null ? 'auto' : (rm.rz ? 'on' : 'off'))) : '' }));
     } catch (e) {}
   }, 300 + Math.random() * 2200);
 }
@@ -7332,6 +7407,8 @@ var PT_DAYS = { 2: ['TUE', 'Tuesday'], 3: ['WED', 'Wednesday'], 4: ['THU', 'Thur
 function thanksgivingOf(y) { var d = new Date(y, 10, 1); return 1 + ((4 - d.getDay() + 7) % 7) + 21; }   // 4th Thursday of November
 function ptKind(g) {
   var d = parseDate(g.date), day = d.getDay(), night = d.getHours() >= 18, mo = d.getMonth(), dt = d.getDate(), tg = thanksgivingOf(d.getFullYear());
+  var pk = nflPostKind(g, d);                                     // the playoffs and the Super Bowl (Dec 14: the Super Bowl was "Sunday Night Football")
+  if (pk) return pk;
   if (!CONFIG.specialDays) return PT_NAMES[day] && night ? PT_NAMES[day] : null;   // the old way: SNF / MNF / TNF only
   if (mo === 10 && dt === tg) return ['THANKSGIVING', night ? 'Thanksgiving Night Football' : 'Thanksgiving Football'];
   if (mo === 10 && dt === tg - 1) return ['WED', 'Thanksgiving Eve Football'];
@@ -7345,6 +7422,86 @@ function ptKind(g) {
   if (day === 4 && night) return PT_NAMES[4];
   return [PT_DAYS[day][0], PT_DAYS[day][1] + (night ? ' Night Football' : ' Football')];
 }
+function romanNum(n) { var V = [[50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']], o = ''; for (var i = 0; i < V.length; i++) while (n >= V[i][0]) { o += V[i][1]; n -= V[i][0]; } return o; }
+function nflPostKind(g, d) {
+  var t = String(g.tag || '') + ' ' + String(g.note || ''), m;
+  var sbDay = d.getMonth() === 1 && d.getDay() === 0 && d.getDate() === nthDow(d.getFullYear(), 1, 0, 2);   // the 2nd Sunday of February
+  if (/SUPER BOWL/i.test(t) || (sbDay && !/\b(AFC|NFC)\b/.test(String((g.teams && g.teams.away && g.teams.away.abbreviation) || '')))) {
+    m = String(g.note || '').match(/Super Bowl\s+([LXVI]+)/i);
+    return ['SUPER BOWL', 'Super Bowl ' + (m ? m[1].toUpperCase() : romanNum(d.getFullYear() - 1966))];
+  }
+  if ((m = t.match(/\b(AFC|NFC)\s+CHAMP/i))) return [m[1].toUpperCase() + ' CHAMP', m[1].toUpperCase() + ' Championship'];
+  if (/DIVISIONAL/i.test(t)) return ['DIVISIONAL', 'NFL Divisional Round'];
+  if (/WILD\s*CARD/i.test(t)) return ['WILD CARD', 'NFL Wild Card Weekend'];
+  return null;
+}
+/* =========== SUPER BOWL NIGHT (Dec 14) ===========
+   From 3 hours before kickoff to an hour after the final, the main TV stays on the Super Bowl: before kickoff its own
+   screen (the matchup, a kickoff countdown, where, the channel, the halftime show) in turn with the game screen; the game
+   screen all game long; at halftime the halftime screen in turn with it; after the final the champions, in their colors
+   with confetti. Every score in it gets the touchdown package with gold confetti and the Super Bowl's name. The matchup
+   screen holds it already (a premier game); the remote's pick still wins. ?sbparty=0 off */
+function sbGame() {
+  var d = state.data.nfl, i;
+  if (!d || !d.games) return null;
+  for (i = 0; i < d.games.length; i++) { var k = ptKind(d.games[i]); if (k && k[0] === 'SUPER BOWL') return d.games[i]; }
+  return null;
+}
+function sbIs(g, lg) { if (lg !== 'nfl' || !g) return false; var k = ptKind(g); return !!(k && k[0] === 'SUPER BOWL'); }
+function sbOn() {
+  if (!CONFIG.sbParty || CONFIG.view === 'matchup' || CONFIG.statsView) return null;
+  var g = sbGame(), now = new Date().getTime();
+  if (!g || now < parseDate(g.date).getTime() - 3 * 3600000) return null;
+  if (isFinal(g) && now - seenFinal(g.id, now) > 60 * 60000) return null;
+  try { if (rmHeld()) return null; } catch (e) {}
+  return g;
+}
+function sbPages(pages) {
+  var g = sbOn();
+  if (!g) return pages;
+  var kd = ptKind(g), pt = function (h) { return { pt: true, lg: 'nfl', game: g, kind: kd, hold: h, key: 'sbpt:' + g.id, num: 'sbpt', of: 1, games: [] }; };
+  var sp = function (ph, h) { return { sbp: true, ph: ph, lg: 'nfl', game: g, hold: h, key: 'sb:' + ph, num: 'sb', of: 1, games: [] }; };
+  if (isFinal(g)) return [sp('champ', 45), pt(25)];
+  if (g.live && isHalftime(g)) return [pt(35), sp('half', 25)];
+  if (g.live) return [pt(600)];
+  return [sp('pre', 30), pt(30)];
+}
+function sbConfetti(cols, n) {
+  var h = '<div class="sbconf">';
+  for (var i = 0; i < n; i++) {
+    var x = (i * 37 + 11) % 100, dl = ((i * 53) % 40) / 10, du = 3.2 + ((i * 29) % 25) / 10, c = cols[i % cols.length];
+    h += '<i style="left:' + x + '%;background:' + c + ';-webkit-animation-delay:' + dl + 's;animation-delay:' + dl + 's;-webkit-animation-duration:' + du + 's;animation-duration:' + du + 's"></i>';
+  }
+  return h + '</div>';
+}
+function sbHTML(pg) {
+  var g = pg.game, A = g.teams.away, H = g.teams.home, kd = ptKind(g), nm = kd[1].toUpperCase(), ko = parseDate(g.date);
+  function look(t) { var L = teamLook(t, 'nfl') || {}; return { c: '#' + String(L.color || homeColor(t, 'nfl') || '33405c').replace('#', ''), a: '#' + String(L.alt || t.alt || 'ffffff').replace('#', '') }; }
+  var la = look(A), lh = look(H), sa = scoreOf(g, 'away'), sh = scoreOf(g, 'home'), hs = String((CONFIG.sbHalftime || {})[ko.getFullYear()] || '').toUpperCase();
+  function side(t, L, left, sc) {
+    return '<div class="sbt' + (left ? ' l' : ' r') + '"><div class="sbh">' + tdHelmetHTML(t, 'nfl', L.c, L.a, true, !left) + '</div>' +
+      '<div class="sbn">' + esc(String(t.short || nickname(t.name) || t.abbreviation).toUpperCase()) + '</div>' + (sc !== null ? '<div class="sbs">' + esc(sc) + '</div>' : '<div class="sbr">' + esc(t.rec || '') + '</div>') + '</div>';
+  }
+  var cp = compOf(g) || {}, vn = cp.venue || {}, va = vn.address || {}, where = [vn.fullName ? vn.fullName + (va.city ? ', ' + va.city : '') : '', tvLine(g, cp, 'nfl')].filter(Boolean).join(' · ');
+  if (pg.ph === 'champ') {
+    var w = num(sa) > num(sh) ? A : H, lw = w === A ? la : lh, lo = w === A ? H : A;
+    return '<div class="sbp champ" style="background:radial-gradient(ellipse at 50% 45%, ' + lw.c + ' 0%, #05070d 72%);background:-webkit-radial-gradient(50% 45%, ellipse, ' + lw.c + ' 0%, #05070d 72%)">' + sbConfetti([lw.c, lw.a, '#f5b800', '#ffffff'], 70) +
+      '<div class="sbtag">' + esc(nm) + ' CHAMPIONS</div><div class="sbch">' + tdHelmetHTML(w, 'nfl', lw.c, lw.a, true) + '</div>' +
+      '<div class="sbwin">' + esc(String(w.name || w.short || w.abbreviation).toUpperCase()) + '</div>' +
+      '<div class="sbfin">FINAL · ' + esc(String(w.short || nickname(w.name) || w.abbreviation).toUpperCase()) + ' ' + esc(w === A ? sa : sh) + ', ' + esc(String(lo.short || nickname(lo.name) || lo.abbreviation).toUpperCase()) + ' ' + esc(w === A ? sh : sa) + '</div></div>';
+  }
+  var mid, sub;
+  if (pg.ph === 'half') { mid = '<div class="sbmid"><b>HALFTIME</b></div>'; sub = (hs ? 'THE HALFTIME SHOW: ' + hs + ' · ' : '') + 'THE SECOND HALF IS NEXT'; }
+  else { mid = '<div class="sbmid"><i>KICKOFF IN</i><b class="sbcd" data-t="' + ko.getTime() + '">' + sbLeft(ko.getTime()) + '</b><i>' + esc(DAYS[ko.getDay()] + ' ' + timeStr(ko)) + '</i></div>';
+         sub = where.toUpperCase() + (hs ? ' · HALFTIME: ' + hs : ''); }
+  return '<div class="sbp">' + '<div class="sbtag">' + esc(nm) + '</div>' +
+    '<div class="sbrow">' + side(A, la, true, pg.ph === 'half' ? sa : null) + mid + side(H, lh, false, pg.ph === 'half' ? sh : null) + '</div><div class="sbsub">' + esc(sub) + '</div></div>';
+}
+function sbLeft(t) {
+  var s = Math.max(0, Math.round((t - new Date().getTime()) / 1000)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
+  return (h ? h + ':' + pad(m) : m) + ':' + pad(x);
+}
+setInterval(function () { var e = document.querySelector && document.querySelector('.sbcd'); if (e) e.innerHTML = sbLeft(+e.getAttribute('data-t')); }, 1000);
 /* Featured games with their own tab + detailed screen: NFL primetime and World Series games */
 /* Championship series (World Series, NBA Finals, Stanley Cup Final, WNBA Finals): every game gets the
    big screen all game day, like football, not just the last 4 hours */
@@ -10630,7 +10787,8 @@ function tdFxHTML(g, side, lg, ts, dt, delay, lab, pk, ex) {
   for (var k3 = 0; k3 < pts; k3++) pip += '<i style="' + d(1.25 + k3 * 0.18) + 'background:' + acc + ';box-shadow:0 0 1.4vh ' + acc + '"></i>';
   if (pts) extra += '<div class="tfpts" style="' + d(1.1) + 'color:' + acc + '">+' + pts + '<div>' + pip + '</div></div>';
   var ah = acc.replace('#', '');
-  return '<div class="tdfx ' + (side === 'home' ? 'sr' : 'sl') + '"' + st + '>' +
+  if (sbIs(g, lg)) extra += sbConfetti([acc, '#f5b800', '#ffffff', col], 46) + '<div class="tfsb" style="' + d(0.9) + '">' + esc(ptKind(g)[1].toUpperCase()) + '</div>';   // Super Bowl: bigger (Dec 14)
+  return '<div class="tdfx ' + (side === 'home' ? 'sr' : 'sl') + (sbIs(g, lg) ? ' sb' : '') + '"' + st + '>' +
     '<div class="tfshade" style="' + dd(0.3) + '"></div>' +
     '<div class="tfglow" style="' + d(0.5) + 'background:-webkit-radial-gradient(50% 100%, ellipse, ' + rgba(ah, 0.85) + ' 0%, ' + rgba(ah, 0.35) + ' 40%, transparent 70%);background:radial-gradient(ellipse at 50% 100%, ' + rgba(ah, 0.85) + ' 0%, ' + rgba(ah, 0.35) + ' 40%, transparent 70%)"></div>' +
     (url || full ? '<div class="tfpic" style="' + d(1.35) + '">' + (url ? '<img src="' + esc(url) + '" alt="" onerror="this.style.display=\'none\'">' : '') + '</div>' : '') +
@@ -14565,6 +14723,70 @@ function cfpColor(t) {                                    // the team's color, f
   }
   return t.color ? panelColor(t, 'ncaaf') : '33405c';
 }
+/* =========== CFP BRACKET ON THE MATCHUP SCREEN (Dec 14) ===========
+   On a Playoff day, while no football is on: the bracket between the Playoff games (with the next game's time), and for
+   45 minutes after each one ends the bracket again with the winner sliding into its next game ("INDIANA MOVES ON").
+   Never while a game is live (premier games hold the screen), never over the remote's pick. ?mucfp=0 off */
+function cfpMuJust() {                                 // the Playoff game that ended last, within 45 minutes (as this screen saw it)
+  var now = new Date().getTime(), best = null, i;
+  for (i = 0; i < cfpGames.list.length; i++) {
+    var g = cfpGames.list[i];
+    if (g.state !== 'post' || !g.win || !g.id || now - g.t > 8 * 3600000) continue;
+    var at = seenFinal('cfp' + g.id, now);
+    if (now - at < 45 * 60000 && (!best || at > best.at)) best = { g: g, at: at };
+  }
+  if (!best) return null;
+  var lose = best.g.tids[0] === best.g.win ? best.g.tids[1] : best.g.tids[0];
+  return { id: best.g.id, win: best.g.win, lose: lose, g: best.g };
+}
+function cfpMuToday() {                                // Playoff games today (the day runs to 4 AM)
+  var day = ymd(new Date(new Date().getTime() - 4 * 3600000)), out = [];
+  for (var i = 0; i < cfpGames.list.length; i++) if (ymd(new Date(cfpGames.list[i].t - 4 * 3600000)) === day) out.push(cfpGames.list[i]);
+  out.sort(function (a, b) { return a.t - b.t; });
+  return out;
+}
+function muCfpAdd(pages) {
+  if (!CONFIG.muCfp || !CONFIG.cfpBracket || CONFIG.muTeam || rmPinned()) return pages;
+  var f = cfpField(), i;
+  if (!f || !f.official || !cfpGames.list.length) return pages;
+  for (i = 0; i < pages.length; i++) if (pages[i].game && pages[i].game.live && (pages[i].lg === 'nfl' || pages[i].lg === 'ncaaf')) return pages;   // football on: it holds
+  var just = cfpMuJust(), T = cfpMuToday(), live = false;
+  for (i = 0; i < T.length; i++) if (T[i].state === 'in') live = true;
+  if (live || (!just && !T.length)) return pages;
+  var bp = { lg: 'ncaaf', cfpmu: true, just: just, hold: just ? 40 : 25, games: [], num: 'cfpmu', of: 1, key: 'cfpmu' + (just ? ':' + just.id : '') };
+  return just ? [bp].concat(pages) : pages.concat([bp]);
+}
+function cfpMuHead(pg) {
+  var j = pg.just, T = cfpMuToday(), nx = null, i, d, top = 'COLLEGE FOOTBALL PLAYOFF', sub = '';
+  function nm(g, tid) { return String(g.names[tid] || '').toUpperCase(); }
+  function when(g) { d = new Date(g.t); var bn = bowlShort(g.note), where = bn[0] || bn[1].replace(/^CFP /, ''); return ((where ? where + ' · ' : '') + (ymd(d) === ymd(new Date()) ? 'TODAY' : DAYS[d.getDay()] + ' ' + MONTHS[d.getMonth()] + ' ' + d.getDate()) + ' ' + timeStr(d) + (g.tv ? ' · ' + g.tv : '')).toUpperCase(); }
+  if (j) {
+    var g = j.g, wn = nm(g, j.win), ln = nm(g, j.lose);
+    top = wn + (/CHAMPIONSHIP/i.test(g.note) ? ' WINS THE NATIONAL TITLE' : ' MOVES ON');
+    sub = 'FINAL · ' + wn + ' ' + (g.sc[j.win] || '') + ', ' + ln + ' ' + (g.sc[j.lose] || '');
+    for (i = 0; i < cfpGames.list.length; i++) { var x = cfpGames.list[i]; if (x.state === 'pre' && x.tids.indexOf(j.win) >= 0 && (!nx || x.t < nx.t)) nx = x; }
+    var f = cfpField(), opp = '';
+    if (!nx && f) {                                    // ESPN hasn't filled in the next game yet: the bracket says who's waiting
+      var sd = 0, TOPS = { 8: 1, 9: 1, 5: 4, 12: 4, 7: 2, 10: 2, 6: 3, 11: 3 };
+      for (i = 0; i < f.seeds.length; i++) if (String(f.seeds[i].e.team.tid) === j.win) sd = f.seeds[i].seed;
+      var tp = TOPS[sd] && f.seeds[TOPS[sd] - 1];
+      if (tp && /first round/i.test(g.note)) { opp = '#' + tp.seed + ' ' + String(tp.e.team.name || tp.e.team.abbreviation).toUpperCase(); nx = cfpGameOf(tp, null); }
+    }
+    if (nx) { var on = nx.tids[0] === j.win ? nx.tids[1] : nx.tids[0]; opp = opp || (nm(nx, on) && on !== j.win ? nm(nx, on) : ''); sub += ' · NEXT: ' + (opp ? 'VS ' + opp + ' · ' : '') + when(nx); }
+  } else {
+    for (i = 0; i < T.length; i++) if (T[i].state === 'pre') { nx = T[i]; break; }
+    if (nx) { var a = nx.tids[0], b = nx.tids[1]; sub = 'NEXT: ' + (nm(nx, a) && nm(nx, b) ? nm(nx, a) + ' VS ' + nm(nx, b) + ' · ' : '') + when(nx); }
+    else sub = "TODAY'S PLAYOFF GAMES ARE FINAL";
+  }
+  return '<div class="cmtop"><img class="cmlogo" src="img/cfp-logo.png" onerror="this.style.display=\'none\'" alt=""><div><div class="cmt' + (j ? ' j' : '') + '">' + esc(top) + '</div><div class="cms">' + esc(sub) + '</div></div></div>';
+}
+function cfpMuRender(pg) {
+  var el = $('cfpmu');
+  if (!pg || !pg.cfpmu) { if (el) el.parentNode.removeChild(el); return false; }
+  if (!el) { el = document.createElement('div'); el.id = 'cfpmu'; document.body.appendChild(el); }
+  try { el.innerHTML = cfpMuHead(pg) + '<div class="cmbr">' + cfpBracketHTML({ just: pg.just }) + '</div>'; } catch (e) { el.innerHTML = ''; }
+  return true;
+}
 /* the Playoff's games once the field is set: ESPN's postseason scoreboard (the games marked CFP / College Football
    Playoff), so the bracket shows each game's day, time and channel, the score while it's on, and the winners moving on */
 var cfpGames = { at: 0, list: [] };
@@ -14579,11 +14801,11 @@ function loadCfpGames(cb) {
       var c = (evs[j].competitions || [])[0] || {}, nt = '', k;
       for (k = 0; k < (c.notes || []).length; k++) nt += ' ' + (c.notes[k].headline || '');
       if (!/college football playoff|\bcfp\b|national championship/i.test(nt + ' ' + (evs[j].name || ''))) continue;
-      var st = (c.status || evs[j].status || {}), cs = c.competitors || [], g = { tids: [], sc: {}, win: '', t: parseDate(evs[j].date).getTime(), state: (st.type && st.type.state) || 'pre',
+      var st = (c.status || evs[j].status || {}), cs = c.competitors || [], g = { id: String(evs[j].id || ''), names: {}, tids: [], sc: {}, win: '', t: parseDate(evs[j].date).getTime(), state: (st.type && st.type.state) || 'pre',
                 detail: (st.type && st.type.shortDetail) || '', tv: tvPick(c, 'ncaaf', null), note: nt.replace(/^\s+/, ''), city: ((c.venue || {}).address || {}).city || '' };
       for (k = 0; k < cs.length; k++) {
         var tid = String((cs[k].team || {}).id || '');
-        g.tids.push(tid); g.sc[tid] = cs[k].score;
+        g.tids.push(tid); g.sc[tid] = cs[k].score; g.names[tid] = (cs[k].team || {}).location || (cs[k].team || {}).shortDisplayName || (cs[k].team || {}).abbreviation || '';
         if (cs[k].winner) g.win = tid;
       }
       out.push(g);
@@ -14600,14 +14822,16 @@ function cfpGameOf(a, b) {                              // the game between thes
   }
   return null;
 }
-function cfpBracketHTML() {
-  var f = cfpField();
+function cfpBracketHTML(opt) {
+  var f = cfpField(), just = (opt && opt.just) || null;
   if (!f) return '';
   var S = f.seeds, TOP = 3.8, GAP = 15.6, BH = 10.8, RH = 5.4;
   function row(x, dim, g) {
     if (!x) return '<div class="br2 tbd"><span class="sd"></span><span class="tn">' + esc(dim || 'TBD') + '</span></div>';
     var e = x.e, star = x.auto && x.auto !== 'ND' ? '<b class="st">★</b>' : '', tid = String(e.team.tid), on = g && g.state !== 'pre';
     var cl = (isFav({ teams: { away: e.team, home: e.team } }, 'ncaaf') ? ' fav' : '') + (g && g.win ? (g.win === tid ? ' won' : ' lost') : '');
+    if (just && tid === just.win && !(g && g.win)) cl += ' adv';                   // the team that just won, sliding into its next game
+    if (just && tid === just.lose && g && g.id === just.id) cl += ' jl';           // ...and the team it beat, fading
     return '<div class="br2' + cl + '" style="background-color:#' + cfpColor(e.team) + '"><span class="sd">' + x.seed + '</span>' + logoHTML(e.team, 'ncaaf') +
       '<span class="tn">' + star + esc(e.team.name || e.team.abbreviation) + (e.nr ? ' <i>NR</i>' : (e.rank !== x.seed ? ' <i>#' + e.rank + '</i>' : '')) + '</span><span class="rc' + (on ? ' scr' : '') + '">' + esc(on ? (g.sc[tid] || '0') : (e.rec || '')) + '</span></div>';
   }
@@ -15000,6 +15224,7 @@ var PIC_LIVE = { nfl: 1, nba: 1, wnba: 1, mlb: 1 };
 function picLiveGames(lg) {
   var d = state.data[lg], out = {}, any = false;
   if (!PIC_LIVE[lg] || !d || !d.games || seasonPhase[lg] === 3) return null;
+  if (lg === 'nfl') { var F = nflFinalsSince(); for (var fk in F) if (F.hasOwnProperty(fk)) { out[fk] = F[fk]; any = true; } }   // today's finals the standings don't have yet (Dec 14)
   for (var i = 0; i < d.games.length; i++) {
     var g = d.games[i], t = g.scores && g.scores.total;
     if (!g.live || g.post || !t || !g.teams || !g.teams.away || !g.teams.home) continue;
@@ -15139,22 +15364,169 @@ function picHTML(lg) {
     html += '</div></div>';
   }
   if (notes.length) {
-    html += '<div class="picnotes"><div class="strow psec" style="height:' + em + ';line-height:' + em + '">' + (lv ? 'CLINCHING · GOING INTO TODAY' : 'CLINCHING') + '</div>';
+    html += '<div class="picnotes"><div class="strow psec" style="height:' + em + ';line-height:' + em + '">' + (lg === 'nfl' && nflHasFinals() ? 'CLINCHING · TODAY\'S FINALS COUNTED' : (lv ? 'CLINCHING · GOING INTO TODAY' : 'CLINCHING')) + '</div>';
     for (i = 0; i < notes.length; i++) html += '<div class="strow picnote" style="height:' + em + ';line-height:' + em + '">' + logoHTML({ abbreviation: notes[i].ab }, lg) + '<span>' + esc(notes[i].text) + '</span></div>';
     html += '</div>';
   }
   return html + '</div>';
 }
+/* =========== NFL CLINCHING AS GAMES END, AND THIS WEEK'S SCENARIOS (Dec 14) ===========
+   The standings are read before a slate starts and again after it's over, so on a Sunday the 12:00 finals weren't in the
+   clinching lines until the night games ended. Now the week's games come from ESPN's scoreboard (every 3 minutes while
+   games are on): finals that started after the standings were read count right away (the Playoff Picture too), and the
+   games still to play this week give the "clinch with..." lines: the fewest results that make it certain (worst case
+   for everything else, no tiebreakers counted, so they're always true; there can be more ways). */
+var nflWk = { at: 0, games: [] };
+function loadNflWeek(cb) {
+  if (DEMO || !CONFIG.playoffPicture || !inList(CONFIG.leagues, 'nfl') || seasonPhase.nfl === 3 || seasonPhase.nfl === 4) return cb();
+  var now = new Date().getTime(), hot = false, i;
+  for (i = 0; i < nflWk.games.length; i++) { var x = nflWk.games[i]; if (x.st === 'in' || (x.st === 'pre' && x.t - now < 15 * 60000 && x.t > now - 5 * 3600000)) hot = true; }
+  if (now - nflWk.at < (hot ? 3 : 30) * 60000) return cb();
+  nflWk.at = now;
+  getJSON(ESPN_API + 'football/nfl/scoreboard', function (err, data) {
+    if (!err && data && data.events) {
+      var out = [], reg = !data.season || +data.season.type === 2;
+      for (var j = 0; reg && j < data.events.length; j++) {
+        var ev = data.events[j], c = (ev.competitions || [])[0] || {}, cs = c.competitors || [], st = ((c.status || ev.status || {}).type || {}), g = { id: String(ev.id), t: parseDate(ev.date).getTime(), st: st.state || 'pre' };
+        for (var k = 0; k < cs.length; k++) { var ab = String((cs[k].team || {}).abbreviation || '').toUpperCase(); if (cs[k].homeAway === 'home') { g.h = ab; g.hs = num(cs[k].score); } else { g.a = ab; g.as = num(cs[k].score); } }
+        if (g.a && g.h) out.push(g);
+      }
+      nflWk.games = out;
+    }
+    cb();
+  });
+}
+function nflHasFinals() { var F = nflFinalsSince(); for (var k in F) if (F.hasOwnProperty(k)) return true; return false; }
+function nflFinalsSince() {                            // { ABBR: result } for finals the standings don't include yet
+  var c = standCache.nfl, out = {};
+  if (!c || !c.at) return out;
+  for (var i = 0; i < nflWk.games.length; i++) {
+    var g = nflWk.games[i];
+    if (g.st !== 'post' || g.t < c.at || isNaN(g.as) || isNaN(g.hs)) continue;
+    out[g.a] = { r: g.as > g.hs ? 'w' : (g.as < g.hs ? 'l' : 't'), me: g.as, op: g.hs, vs: g.h, fin: true };
+    out[g.h] = { r: g.hs > g.as ? 'w' : (g.hs < g.as ? 'l' : 't'), me: g.hs, op: g.as, vs: g.a, fin: true };
+  }
+  return out;
+}
+function nflConfs() {                                  // the standings as conferences of divisions, with today's finals counted
+  var c = standCache.nfl, F = nflFinalsSince(), out = [], i, j, q;
+  if (!c || !c.screens) return out;
+  for (i = 0; i < c.screens.length; i++) {
+    var conf = [];
+    for (j = 0; j < c.screens[i].boxes.length; j++) {
+      var bx = c.screens[i].boxes[j], rows = [];
+      for (q = 0; q < bx.rows.length; q++) {
+        var r = bx.rows[q], ab = String(r.team.abbreviation).toUpperCase(), f = F[ab];
+        rows.push({ ab: ab, nm: r.team.name || ab, team: r.team, clinch: r.clinch, w: r.w + (f && f.r === 'w' ? 1 : 0), l: r.l + (f && f.r === 'l' ? 1 : 0), t: r.t + (f && f.r === 't' ? 1 : 0) });
+      }
+      conf.push({ title: bx.title, rows: rows });
+    }
+    out.push(conf);
+  }
+  return out;
+}
+var NFL_G = 17;
+function nflMaxP(x) { return 2 * (NFL_G - x.l - x.t) + x.t; }
+function nflDivClinched(conf, me) {                    // me ahead of every rival's best possible finish
+  for (var j = 0; j < conf.length; j++) {
+    if (conf[j].rows.indexOf(me) < 0) continue;
+    for (var k = 0; k < conf[j].rows.length; k++) { var rv = conf[j].rows[k]; if (rv !== me && nflMaxP(rv) >= 2 * me.w + me.t) return false; }
+    return true;
+  }
+  return false;
+}
+function nflSpotClinched(conf, me) {                   // at most 2 teams could take wild cards ahead of me (or I win the division)
+  if (nflDivClinched(conf, me)) return true;
+  var mine = 2 * me.w + me.t, over = 0;
+  for (var d = 0; d < conf.length; d++) {
+    var cnt = 0;
+    for (var k = 0; k < conf[d].rows.length; k++) if (conf[d].rows[k] !== me && nflMaxP(conf[d].rows[k]) >= mine) cnt++;
+    if (cnt) over += cnt - 1;
+  }
+  return over <= 2;
+}
+function nflScenarios(conf, me, test) {                // the smallest sets of this week's results that clinch (2 at most)
+  var all = [], i, k;
+  if (test(conf, me)) return null;
+  var byAb = {};
+  for (i = 0; i < conf.length; i++) for (k = 0; k < conf[i].rows.length; k++) byAb[conf[i].rows[k].ab] = conf[i].rows[k];
+  var mineBest = 2 * (me.w + 1) + me.t, G = [];
+  for (i = 0; i < nflWk.games.length; i++) {
+    var g = nflWk.games[i];
+    if (g.st === 'post' && standCache.nfl && g.t >= standCache.nfl.at) continue;              // counted already
+    if (g.st === 'post') continue;
+    var A = byAb[g.a], H = byAb[g.h];
+    if (!A && !H) continue;
+    var mine = g.a === me.ab || g.h === me.ab, threat = (A && A !== me && nflMaxP(A) >= mineBest - 2) || (H && H !== me && nflMaxP(H) >= mineBest - 2);
+    if (mine || threat) G.push({ g: g, A: A, H: H, mine: mine, close: Math.max(A && A !== me ? nflMaxP(A) : 0, H && H !== me ? nflMaxP(H) : 0) });
+  }
+  G.sort(function (a, b) { return (b.mine ? 1 : 0) - (a.mine ? 1 : 0) || b.close - a.close; });
+  G = G.slice(0, 8);
+  if (!G.length) return [];
+  var n = G.length, N = 1 << n, ok = [];
+  for (var m = 0; m < N; m++) {                       // bit set: the home team wins
+    for (i = 0; i < n; i++) { var x = G[i], hw = (m >> i) & 1; if (x.A) { if (hw) x.A.l++; else x.A.w++; } if (x.H) { if (hw) x.H.w++; else x.H.l++; } }
+    ok[m] = test(conf, me);
+    for (i = 0; i < n; i++) { var y = G[i], hw2 = (m >> i) & 1; if (y.A) { if (hw2) y.A.l--; else y.A.w--; } if (y.H) { if (hw2) y.H.w--; else y.H.l--; } }
+  }
+  function enough(mask, val) { for (var mm = 0; mm < N; mm++) if ((mm & mask) === val && !ok[mm]) return false; return true; }
+  var found = [];
+  for (var size = 1; size <= 3 && found.length < 2; size++) {
+    for (var mask = 1; mask < N && found.length < 2; mask++) {
+      var bits = 0; for (i = 0; i < n; i++) if ((mask >> i) & 1) bits++;
+      if (bits !== size) continue;
+      for (var val = 0; val < N && found.length < 2; val++) {
+        if ((val & ~mask) !== 0 || !enough(mask, val)) continue;
+        var sup = false;
+        for (k = 0; k < found.length; k++) if ((found[k].mask & mask) === found[k].mask && (val & found[k].mask) === found[k].val) sup = true;
+        if (!sup) found.push({ mask: mask, val: val });
+      }
+    }
+  }
+  for (k = 0; k < found.length; k++) {
+    var parts = [];
+    for (i = 0; i < n; i++) {
+      if (!((found[k].mask >> i) & 1)) continue;
+      var z = G[i], homeWins = (found[k].val >> i) & 1, win = homeWins ? z.H : z.A, lose = homeWins ? z.A : z.H, wab = homeWins ? z.g.h : z.g.a;
+      if (z.mine) parts.push(win === me ? 'a ' + me.nm + ' win' : 'a ' + me.nm + ' loss');
+      else if (lose && lose !== me) parts.push('a ' + lose.nm + ' loss');
+      else parts.push('a ' + (win ? win.nm : wab) + ' win');
+    }
+    all.push(parts);
+  }
+  return all;
+}
+function nflWeekLines(fav) {                           // "THIS WEEK" lines for one of your teams
+  var C = nflConfs(), out = [], i, j, k;
+  for (i = 0; i < C.length; i++) for (j = 0; j < C[i].length; j++) for (k = 0; k < C[i][j].rows.length; k++) {
+    var me = C[i][j].rows[k];
+    if (me.ab !== fav || NFL_G - me.w - me.l - me.t <= 0) continue;
+    var goals = [['the ' + C[i][j].title, nflDivClinched], ['a playoff spot', nflSpotClinched]];
+    for (var q = 0; q < goals.length; q++) {
+      var sc = nflScenarios(C[i], me, goals[q][1]);
+      if (!sc || !sc.length) continue;
+      var alt = [], also = false;
+      for (var a = 0; a < sc.length; a++) {
+        if (q === 1 && sc[a].length === 1 && sc[a][0] === 'a ' + me.nm + ' win') { also = true; continue; }   // "1 more win clinches" already says it
+        alt.push(sc[a].join(' + '));
+      }
+      if (!alt.length) continue;
+      out.push({ ab: me.ab, text: me.nm + (also ? ' also' : '') + ' clinch ' + goals[q][0] + ' this week with ' + alt.join(', or ') });
+      if (q === 0) break;                                 // the division's the bigger news; a spot comes with it
+    }
+  }
+  return out;
+}
 /* "Bears clinch with..." lines for your NFL teams, from the standings (before today's live games).
    Worst case, no tiebreakers counted: other teams are assumed to win every game they have left. */
 function nflClinchLines() {
-  var c = standCache.nfl, favs = favList('nfl'), out = [], G = 17, i, j, q;
+  var c = standCache.nfl, favs = favList('nfl'), out = [], G = 17, i, j, q, CF = nflConfs();
   if (!c || !c.screens || seasonPhase.nfl === 3) return out;
   function maxP(x) { return 2 * (G - x.l - x.t) + x.t; }
-  for (i = 0; i < c.screens.length; i++) {
-    var bxs = c.screens[i].boxes;
+  for (i = 0; i < CF.length; i++) {
+    var bxs = CF[i];                                                   // today's finals counted (Dec 14)
     for (j = 0; j < bxs.length; j++) for (q = 0; q < bxs[j].rows.length; q++) {
-      var r = bxs[j].rows[q], ab = String(r.team.abbreviation).toUpperCase();
+      var r = bxs[j].rows[q], ab = r.ab;
       if (!inList(favs, ab)) continue;
       var nm = r.team.name || ab, left = G - r.w - r.l - r.t, cl = String(r.clinch || '').toLowerCase(), dv = String(bxs[j].title || 'division');
       if (left <= 0) continue;
@@ -15183,6 +15555,7 @@ function nflClinchLines() {
       }
     }
   }
+  for (var fi = 0; fi < favs.length; fi++) { try { out = out.concat(nflWeekLines(String(favs[fi]).toUpperCase())); } catch (e) {} }   // this week's scenarios (Dec 14)
   return out;
 }
 function standHTML(lg, scr) {
@@ -15480,6 +15853,7 @@ function rankHTML(lg, rk) {
 
 function renderPage() {
   var pg = state.pages[state.pageIndex];
+  if (CONFIG.view === 'matchup' && !CONFIG.statsView && cfpMuRender(pg)) { wrapMuRender(null); return; }   // Playoff days: the bracket
   if (CONFIG.view === 'matchup' && !CONFIG.statsView && wrapMuRender(pg)) return;   // the Wrap: TONIGHT'S FINALS
   if (!pg && CONFIG.view === 'matchup') { $('msg').style.display = 'none'; $('cards').innerHTML = '<div class="mumsg">No game on right now</div>'; return; }
   if (!pg) {
@@ -15499,6 +15873,11 @@ function renderPage() {
   $('msg').style.display = 'none';
   $('heading').style.display = pg.pt ? 'none' : '';
   if (!pg.pt) { ptLastKey = ''; bzbRun = {}; }
+  if (pg.sbp) {                                       // Super Bowl night (Dec 14)
+    renderTabs('nfl'); $('heading').style.display = 'none';
+    try { $('cards').innerHTML = sbHTML(pg); } catch (err) { $('cards').innerHTML = ''; }
+    return;
+  }
   if (pg.wrap) {                                      // THE WIRE WRAP
     renderTabs('wrap');
     $('heading').innerHTML = wrapHeadHTML(pg);
@@ -16119,10 +16498,14 @@ function renderClock() {
   holidayCard();
 }
 
+var footErrs = 0;
 function renderFoot(errs) {
+  if (errs === undefined) errs = footErrs; else footErrs = errs;
   var t = state.lastOk ? 'Updated ' + timeStr(state.lastOk) : 'Connecting…';
   if (errs) t += '  ·  ' + errs + ' league(s) failed to load, retrying';
-  $('updated').innerHTML = esc(t) + (DEMO ? '  ·  DEMO DATA' : '');
+  var hw = '';
+  try { hw = hpWarn(); } catch (e) {}
+  $('updated').innerHTML = (hw ? '<b class="hpw">\u26A0 ' + esc(hw) + ' \u00B7 see the remote</b>' : esc(t)) + (DEMO ? '  ·  DEMO DATA' : '');
 }
 
 /* ---------- main loop ---------- */
@@ -16234,7 +16617,7 @@ function refreshAll() {
     // the close-game lists, the missing odds), injuries need the game details
     runAll([loadTeams, loadNews, loadBreaking, loadNflPower, loadCfpOdds, loadPerf, loadH2h, loadGolf, loadEplTable, loadFighters, loadMajorCfb, loadMajorCbb,
             loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadYear, loadTrackers, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadRecruits, loadSmall, loadWweCards, loadRecords, loadWrap], function () {
-    runAll([loadChampBackfill, loadCrawlFull, rmExtraFresh, loadPtDetails, loadStandings, loadCfpConf, loadConfChamps, loadBowls, loadBowlSched, loadHeisman, loadCfpGames], function () {
+    runAll([loadChampBackfill, loadCrawlFull, rmExtraFresh, loadPtDetails, loadStandings, loadCfpConf, loadConfChamps, loadBowls, loadBowlSched, loadHeisman, loadCfpGames, loadNflWeek], function () {
     loadInjuries(function () {
       panelPhotoCheck();            // upset / close-game score / Bears TD / your team won; new highlight photo
       for (var swId in spotWait) lateSpot(swId);

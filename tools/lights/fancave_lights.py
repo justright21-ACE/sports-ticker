@@ -258,6 +258,7 @@ class Bulbs:
     def __init__(self, cfg):
         self.cfg, self.devs, self.busy = cfg, {}, False
         self.failed = set()                                         # bulbs that dropped a command (a show puts them back after)
+        self.ok_at, self.err = {}, {}                               # the health check: each bulb's last answer, its last failure (Dec 14)
 
     def _creds(self):
         from kasa import Credentials
@@ -283,7 +284,10 @@ class Bulbs:
         async def one(ip):
             try:
                 await fn(await self._dev(ip))
+                self.ok_at[ip] = time.time()
+                self.err.pop(ip, None)
             except Exception as e:                                  # a bulb that's unplugged / off the Wi-Fi: skip it, reconnect next time
+                self.err[ip] = (time.time(), '%s: %s' % (type(e).__name__, str(e)[:80]))
                 d = self.devs.pop(ip, None)
                 if d is not None:
                     try:
@@ -629,6 +633,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self._stream(parts[0].split(','), parts[1], since)
             if parts == ['health']:
                 return self._send(200, b'ok', 'text/plain')
+            if len(parts) == 2 and parts[0] == 'report':                # the health check (Dec 14)
+                try:
+                    code = parts[1][len('fancave-remote-'):] if parts[1].startswith('fancave-remote-') else ''
+                    rep = HEALTH[0](code) if HEALTH[0] else {'level': 'yellow', 'game': {'soon': False}, 'items': [{'name': 'Tablet', 'level': 'yellow', 'why': 'starting'}]}
+                    return self._send(200, json.dumps(rep).encode(), 'application/json')
+                except Exception as e:
+                    return self._send(500, ('report failed: %s' % type(e).__name__).encode(), 'text/plain')
             if len(parts) == 2 and parts[0] == 'status':                # every screen's last check-in on a channel
                 return self._send(200, json.dumps(list(LINE.status.get(parts[1], {}).values())).encode(), 'application/json')
             return self._send(404, b'not found', 'text/plain')
@@ -686,6 +697,7 @@ def hub_serve(port=8080):
 
 
 NTFY = ['https://ntfy.sh/']                     # where the messages go: the tablet's own hub once it's running
+HEALTH = [None]                                 # the health check's report (the lights program fills it in)
 
 
 # ---------------------------------------------------------------- games
@@ -774,6 +786,8 @@ def big_game(lg, ev, comp, side, per, live, fin):
     except ValueError:
         return ''
     season = (ev.get('season') or {}).get('type')
+    if lg == 'nfl' and season == 3:                                 # the playoffs, whatever time they kick off (Dec 14)
+        return 'Super Bowl' if re_search(r'Super Bowl', nt) else 'NFL playoffs'
     if lg == 'nfl' and primetime(ev, CFG_TZ[0]):
         return 'prime time'
     if lg == 'ncaaf' and (season == 3 or re_search(r'\bBowl\b|CFP|College Football Playoff|National Championship', nt)):
@@ -808,7 +822,7 @@ def big_game(lg, ev, comp, side, per, live, fin):
     return ''
 
 
-PREMIER = ('your pick', 'prime time', 'bowl / CFP', 'conference title', 'title series', 'FCS playoffs')   # the game glow's premier games, most important first
+PREMIER = ('your pick', 'Super Bowl', 'NFL playoffs', 'prime time', 'bowl / CFP', 'conference title', 'title series', 'FCS playoffs')   # the game glow's premier games, most important first
 
 
 FCS_BIG = re.compile(r'SWAC Championship|MEAC Championship|Celebration Bowl|FCS Championship\W+(National )?Championship|FCS Championship Game', re.I)
@@ -1369,6 +1383,9 @@ class Watcher:
         self.home_bar = self.home_tv = ''                             # what the home colors last put on the bar / TV lights ('' = not applied)
         self.home_said = ''
         self.sound, self.names, self.edges = Sound(cfg), {}, {}       # sound (off unless "sound": true), team names for the calls, what's been called
+        self.started, self.espn_ok, self.espn_bad, self.upd = time.time(), {}, {}, {'at': 0, 'res': ''}   # the health check (Dec 14)
+        self.hc_at, self.pre_done = 0, set()
+        HEALTH[0] = self.report
         self.sc, self.tryspot = {}, {}                               # each glowing game's last score; a score's try / kickoff wait (no red zone glow)
         CFG_TZ[0] = cfg['timezone']
         CFG_TOP10[0] = bool(cfg.get('top10_matchups', True))
@@ -1507,7 +1524,7 @@ class Watcher:
             sides = ours if ours and not self.cfg['opponents'] else ['away', 'home']
             tag = (' (' + big + ')') if big and not ours else ''
             # kickoff / tip-off
-            if M.get('kickoff') and p['state'] == 'pre' and live and (ours or big in ('prime time', 'bowl / CFP', 'conference title', 'top-10 matchup', 'title series', 'your pick')):
+            if M.get('kickoff') and p['state'] == 'pre' and live and (ours or big in ('Super Bowl', 'NFL playoffs', 'prime time', 'bowl / CFP', 'conference title', 'top-10 matchup', 'title series', 'your pick')):
                 t1 = side[ours[0]]['team'] if ours else a['team']
                 t2 = (h if (not ours or ours[0] == 'away') else a)['team']
                 self.add(lg, gid + ':kick', t1, 'kickoff' + tag, 'kick', prio, cols2=team_colors(lg, t2))
@@ -2103,6 +2120,8 @@ class Watcher:
             self.add(lg, gid + ':win', side[w]['team'], 'WIN', 'win', 0)
         elif basket and w in sides:
             self.add(lg, gid + ':win', side[w]['team'], 'win' + tag, 'quick', prio)
+        elif 'Super Bowl' in tag and w in sides:                      # the Super Bowl champions: the victory show in their colors (Dec 14)
+            self.add(lg, gid + ':win', side[w]['team'], 'SUPER BOWL CHAMPIONS', 'win', prio)
 
     def add(self, lg, key, team, what, kind, prio, cols2=None, gap=75):
         now = time.time()
@@ -2365,10 +2384,12 @@ class Watcher:
                         fx = self.focused()
                         data.setdefault('events', []).extend(await asyncio.to_thread(fcs_big, fx['id'] if fx and fx['lg'] == 'ncaaf' else ''))   # the SWAC title game, the Celebration Bowl, the FCS title game
                     live = self.check(lg, data, first[lg])
+                    self.espn_ok[lg], self.espn_bad[lg] = time.time(), 0
                     first[lg] = False
                     self.next_at[lg] = now + (8 if live else 60)      # a game it's watching is on: every 8 seconds
                 except Exception as e:
                     log('ESPN', lg, 'failed:', type(e).__name__, e)
+                    self.espn_bad[lg] = self.espn_bad.get(lg, 0) + 1
                     self.next_at[lg] = now + 30
             await asyncio.sleep(2)
 
@@ -2579,8 +2600,102 @@ class Watcher:
                         f.write(new)
                     log('updated to the newest version: restarting')
                     os._exit(0)
+                self.upd = {'at': time.time(), 'res': 'up to date'}
             except Exception as e:
+                self.upd = {'at': time.time(), 'res': 'failed (%s)' % type(e).__name__}
                 log('update check failed:', type(e).__name__, e)
+
+    async def health(self):
+        """The health check (Dec 14): every 15 minutes, ask each light that hasn't been used lately if it's there (no change to
+        it), and again 30 minutes before each of your teams' games (the pre-game check, in the log too)."""
+        while True:
+            await asyncio.sleep(60)
+            now, pre = time.time(), None
+            for g in list(self.mygames.values()):
+                if g.get('state') == 'pre' and 0 < g['t'] - now < 35 * 60 and '%s:%s' % (g['ab'], int(g['t'])) not in self.pre_done:
+                    pre = g
+            if not pre and now - self.hc_at < 15 * 60:
+                continue
+            if self.bulbs.busy:
+                continue
+            self.hc_at = now
+            idle = [ip for ip in self.cfg.get('bulbs', []) if now - self.bulbs.ok_at.get(ip, 0) > 10 * 60]
+            if idle:
+                try:
+                    await self.bulbs._each(lambda d: asyncio.sleep(0), idle)
+                except Exception:
+                    pass
+            if pre:
+                self.pre_done.add('%s:%s' % (pre['ab'], int(pre['t'])))
+                r = self.report(str(self.cfg.get('remote_code') or ''))
+                bad = [i['name'] + ': ' + i['why'] for i in r['items'] if i['level'] in ('red', 'yellow')]
+                log('pre-game check (%s):' % pre['ab'], 'all good' if not bad else '; '.join(bad))
+
+    def report(self, code):
+        """Everything the health check knows, for the remote and the main TV (/hub/report/<channel>)."""
+        now, items = time.time(), []
+        soon = None
+        for g in list(self.mygames.values()):
+            if g.get('state') == 'in' or (g.get('state') == 'pre' and -600 < g['t'] - now < 30 * 60):
+                if not soon or g['t'] < soon['t']:
+                    soon = g
+        game = {'soon': bool(soon), 'what': ('%s %s' % (soon['ab'], 'playing now' if soon.get('state') == 'in' else 'kicks off in %d min' % max(0, round((soon['t'] - now) / 60)))) if soon else ''}
+
+        def mins(sec):
+            m = int(sec // 60)
+            return '%d min' % m if m < 90 else ('%d hr' % round(m / 60.0) if m < 2880 else '%d days' % round(m / 1440.0))
+        names = {'main': 'Main TV', 'matchup': 'Matchup screen', 'stats': 'Matchup Stats'}
+        st = LINE.status.get('fancave-remote-' + str(code).lower(), {}) if code else {}
+        for k, m in sorted(st.items()):
+            if m.get('screen') in ('lights', '') or m.get('from') == 'lights':
+                continue
+            ago = now - m.get('at', 0) / 1000.0
+            if ago > 2 * 86400:
+                continue
+            nm = names.get(m.get('screen'), m.get('screen') or 'Screen') + (' · ' + m['name'] if m.get('name') else '')
+            hp, lv, why = m.get('hp') or {}, 'green', 'OK'
+            if ago > 7 * 60:
+                lv, why = ('red' if soon else 'grey'), ('no check-in for %s (off, asleep, or not on the ticker?)' % mins(ago) if soon else 'last seen %s ago (off?)' % mins(ago))
+            elif hp.get('f', 0) >= 3:
+                lv, why = 'red', "can't reach the scores (%d tries in a row)" % hp['f']
+            elif hp.get('d', 0) > 20 * 60:
+                lv, why = 'red', 'scores not updated for %s' % mins(hp['d'])
+            elif hp.get('d', 0) > 6 * 60:
+                lv, why = 'yellow', 'scores %s old' % mins(hp['d'])
+            elif hp.get('ln', 0) > 180:
+                lv, why = 'yellow', "hasn't heard the tablet for %s (the remote may not reach it)" % mins(hp['ln'])
+            elif hp.get('e', 0):
+                lv, why = 'yellow', '%d page error%s in the last hour (%s)' % (hp['e'], '' if hp['e'] == 1 else 's', hp.get('em', ''))
+            elif hp:
+                why = 'scores %s' % ('just updated' if hp.get('d', 0) < 90 else 'updated %s ago' % mins(hp['d'])) + (' · %dx%d' % (hp['w'], hp['h']) if hp.get('w') else '')
+            items.append({'name': nm, 'level': lv, 'why': why, 'ago': int(ago)})
+        B = list(self.cfg.get('bulbs') or [])
+        bad = [ip for ip in B if ip in self.bulbs.err and self.bulbs.err[ip][0] >= self.bulbs.ok_at.get(ip, 0)]
+        unk = [ip for ip in B if ip not in self.bulbs.err and ip not in self.bulbs.ok_at]
+        if self.off:
+            items.append({'name': 'Lights', 'level': 'green', 'why': 'turned off with the remote'})
+        elif not B:
+            items.append({'name': 'Lights', 'level': 'yellow', 'why': 'no lights set up'})
+        elif bad:
+            items.append({'name': 'Lights', 'level': 'red' if len(bad) == len(B) else 'yellow', 'why': '%d of %d not answering: %s (unplugged, switched off at the wall, or off the Wi-Fi?)' % (len(bad), len(B), ', '.join(bad))})
+        else:
+            items.append({'name': 'Lights', 'level': 'green', 'why': 'all %d answering' % len(B) + (' (%d not checked yet)' % len(unk) if unk else '')})
+        fails = max(self.espn_bad.values()) if self.espn_bad else 0
+        last = max(self.espn_ok.values()) if self.espn_ok else 0
+        if fails >= 5:
+            items.append({'name': 'Scores feed', 'level': 'red', 'why': "the tablet can't reach ESPN (%d tries in a row): check its internet" % fails})
+        elif last and now - last > 15 * 60:
+            items.append({'name': 'Scores feed', 'level': 'yellow', 'why': 'last read %s ago' % mins(now - last)})
+        else:
+            items.append({'name': 'Scores feed', 'level': 'green', 'why': 'reading' if last else 'starting'})
+        up = 'running %s' % mins(now - self.started)
+        if self.upd['at'] and self.upd['res'] != 'up to date':
+            items.append({'name': 'Tablet', 'level': 'yellow', 'why': up + ' · last update check ' + self.upd['res']})
+        else:
+            items.append({'name': 'Tablet', 'level': 'green', 'why': up + (' · up to date (checked %s ago)' % mins(now - self.upd['at']) if self.upd['at'] else ' · checks for updates every 6 hours')})
+        order = {'red': 3, 'yellow': 2, 'green': 1, 'grey': 0}
+        level = max([i['level'] for i in items] or ['green'], key=lambda x: order[x])
+        return {'at': int(now * 1000), 'level': 'green' if level == 'grey' else level, 'game': game, 'items': items}
 
 
 import re as _re
@@ -2776,7 +2891,7 @@ async def cmd_run():
         log('remote: on (holding a game narrows the lights to it%s)' % (' + your teams' if cfg.get('focus_keep_my_teams', True) else ''))
     if cfg.get('sound'):
         log('sound: on (%s, volume %s)%s' % (cfg.get('sound_mode', 'all'), cfg.get('sound_volume', 9), '' if w.sound.tools() else ' but the Termux:API tools are missing: pkg install termux-api'))
-    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote(), w.cr7(), w.fights(), w.illinois(), w.glow_loop(), w.trackers(), w.milestones(), w.sound_loop())
+    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote(), w.cr7(), w.fights(), w.illinois(), w.glow_loop(), w.trackers(), w.milestones(), w.sound_loop(), w.health())
 
 
 def main():
