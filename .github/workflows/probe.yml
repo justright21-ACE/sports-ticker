@@ -1,5 +1,5 @@
 name: probe
-# run 1797304105
+# run 1797307847
 on: { push: { branches: [probe-espn], paths: ['.github/workflows/probe.yml'] } }
 permissions: { contents: write }
 jobs:
@@ -8,23 +8,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p out/raw3; cd out/raw3
-          S=https://site.api.espn.com/apis/site/v2/sports/football
-          V=https://site.api.espn.com/apis/v2/sports/football
-          C=https://sports.core.api.espn.com/v2/sports/football/leagues
-          g() { curl -s -m 60 -A "Mozilla/5.0" -H "Origin: https://justright21-ace.github.io" -o "$1" "$2"; echo "$1 $(wc -c < $1)"; }
-          g cfb-rankings.json "$S/college-football/rankings"
-          g cfb-standings.json "$V/college-football/standings?group=80"
-          g cfb-post.json "$S/college-football/scoreboard?seasontype=3&week=1&groups=80&limit=300"
-          g cfb-power.json "$C/college-football/seasons/2026/powerindex?limit=300"
-          g cfb-teams.json "$S/college-football/teams?limit=1000"
-          g nfl-standings.json "$V/nfl/standings?season=2026"
-          g nfl-standings-l3.json "$V/nfl/standings?level=3"
-          g nfl-sb.json "$S/nfl/scoreboard"
-          for w in 15 16 17 18; do g nfl-w$w.json "$S/nfl/scoreboard?seasontype=2&week=$w&dates=2026"; done
-          g nfl-power.json "$C/nfl/seasons/2026/powerindex?limit=50"
-          g nfl-post-2025.json "$S/nfl/scoreboard?seasontype=3&dates=2025&week=5"
-          g nfl-post-2025-all.json "$S/nfl/scoreboard?dates=20260110-20260209&limit=50"
+          mkdir -p out/raw4; cd out/raw4
+          C=https://sports.core.api.espn.com/v2/sports/football/leagues/college-football
+          g() { curl -s -m 60 -A "Mozilla/5.0" -H "Origin: https://justright21-ace.github.io" -D "$1.h" -o "$1" "$2"; echo "$1 $(wc -c < $1)"; grep -i "access-control" "$1.h"; }
+          g awards.json "$C/seasons/2026/awards?limit=100"
+          g awards-hd.json "$C/awards?limit=100"
+          for id in $(python3 -c "import json;d=json.load(open('awards.json'));print(' '.join(i['\$ref'].split('/awards/')[1].split('?')[0] for i in d.get('items',[])))" 2>/dev/null); do g a-$id.json "$C/seasons/2026/awards/$id"; done
+          ls | head -80
       - run: |
           git config user.name probe; git config user.email probe@users.noreply.github.com
-          git add out/raw3; git commit -qm "probe data" || true; git push -q
+          git add out/raw4; git commit -qm "probe data" || true; git push -q
