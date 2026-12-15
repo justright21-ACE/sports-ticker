@@ -857,6 +857,8 @@ SHOWS = {                             # name: what it looks like
     'bearsrec': 'a Bears franchise single-season record: gold, the colors trading, an orange sweep, gold and white',
     'cr7k': "Ronaldo's 1,000th goal: the once-ever 60-second show",
     'fight': "an NFL or college touchdown: the team's fight song (its opening line, its tempo and feel), about 12 seconds",
+    'fg': 'a field goal: a gold sweep across the bulbs (the kick going through), then 3 team-color flashes',
+    'safety': 'a safety: a hard white-and-red hit, then 2 team-color flashes',
     'dance': "a touchdown: the bulbs dance (a white pop, a chase, colors trading, big fades, a bounce), about 14 seconds",
 }
 
@@ -1329,6 +1331,13 @@ def pattern(kind, cols, cfg, cols2=None):
             base = c2 or 'ffffff'
         spin = [([r if (j - i) % 4 == 0 else base for j in range(4)], 0.32, 100, 0) for i in range(10)]
         return [(r, 0.22), ('', 0.14)] * 3 + spin + alt(6, 0.5)
+    if kind == 'fg':                                                  # field goal: a gold sweep across the bulbs, like the kick going
+        g, a, b = 'ffc000', c1 or 'ffffff', c2 or 'ffffff'           # through, a white-gold flash, then 3 team-color flashes (3 points)
+        sweep = [([g if j <= i else '' for j in range(4)], 0.14, 100, 0) for i in range(4)]
+        return sweep + [('fff2b0', 0.35), ('', 0.25), (a, 0.5), ('', 0.3), (b, 0.5), ('', 0.3), (a, 0.5), ('', 0.2), ([a, b, a, a], 1.6, 80, 600)]
+    if kind == 'safety':                                              # safety: a hard hit (white and red strobe), then 2 team-color
+        a, b = c1 or 'ffffff', c2 or 'ffffff'                         # flashes (2 points)
+        return [('ffffff', 0.12), ('ff0000', 0.12)] * 3 + [('', 0.3), (a, 0.6), ('', 0.3), (b, 0.6), ('', 0.2), ([a, b, a, a], 1.6, 80, 600)]
     if kind == 'dance':
         return dance(c1 or 'ffffff', c2 or 'ffffff')
     if kind == 'fight':                                               # cols2 here is the team's fight-song beat
@@ -1524,8 +1533,14 @@ class Watcher:
                         continue                                      # the extra point: part of the touchdown
                     if d >= 6:
                         kind, what = 'td', 'touchdown'
+                    elif d == 3:
+                        kind, what = 'fg', 'field goal'                # its own show: the kick through, then 3 flashes (Dec 14)
                     else:
-                        what = 'field goal' if d == 3 else 'two points'
+                        txt2 = (str(lp.get('text', '')) + ' ' + str((lp.get('type') or {}).get('text', ''))).lower()
+                        if 'safety' in txt2 and not any(k in txt2 for k in ('conversion', 'two-point', '2-point', '2pt')):
+                            kind, what = 'safety', 'safety'            # the hit, then 2 flashes (Dec 14)
+                        else:
+                            what = 'two points'
                 elif lg == 'mlb':
                     txt = str(lp.get('text', '')) + ' ' + str((lp.get('type') or {}).get('text', ''))
                     if not any(k in txt.lower() for k in ('home run', 'homer', 'grand slam')):

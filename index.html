@@ -2320,6 +2320,53 @@
   .tdchar.photo.glide { top: 14vh; -webkit-animation: tdGlide 0.9s ease-in-out infinite alternate; animation: tdGlide 0.9s ease-in-out infinite alternate; }
   .tdchar.photo.run, .tdchar.photo.leap { height: 40vh; top: 38vh; }
   .tfleap { text-align: center; } .tfleap .tdph { max-width: 100%; max-height: 100%; vertical-align: bottom; }
+  /* field goal (Dec 14): the posts, the ball tumbling through, IT'S GOOD!; safety: the helmets collide; +3 / +2 */
+  .tfgp { left: 50%; margin-left: -14vh; bottom: 20vh; width: 28vh; height: 36vh; -webkit-transform-origin: 50% 100%; transform-origin: 50% 100%; -webkit-transform: scaleY(0); transform: scaleY(0);
+          -webkit-animation: tfGrow 0.5s cubic-bezier(.2,1.2,.4,1) 0.2s 1 both, tfOut 0.4s ease-in 2.1s 1 forwards; animation: tfGrow 0.5s cubic-bezier(.2,1.2,.4,1) 0.2s 1 both, tfOut 0.4s ease-in 2.1s 1 forwards; }
+  .tfgp i { position: absolute; background: #ffd21f; border-radius: 0.5vh; box-shadow: 0 0 0 0.25vh #b38f00; -webkit-animation: tfPost 0.25s ease-out 1.55s 3 alternate both; animation: tfPost 0.25s ease-out 1.55s 3 alternate both; }
+  .tfgp .b { left: 13.2vh; bottom: 0; width: 1.6vh; height: 11vh; } .tfgp .x { left: 1.4vh; bottom: 11vh; width: 25.2vh; height: 1.6vh; }
+  .tfgp .u1 { left: 1.4vh; bottom: 11vh; width: 1.6vh; height: 25vh; } .tfgp .u2 { right: 1.4vh; bottom: 11vh; width: 1.6vh; height: 25vh; }
+  .tfbx { left: 25.8%; bottom: 5.5vh; width: 6vh; height: 4vh; -webkit-animation: tfBX 1.15s linear 0.45s 1 both; animation: tfBX 1.15s linear 0.45s 1 both; }
+  .tfby { width: 100%; height: 100%; -webkit-animation: tfBY 1.15s cubic-bezier(.15,.7,.45,1) 0.45s 1 both; animation: tfBY 1.15s cubic-bezier(.15,.7,.45,1) 0.45s 1 both; }
+  .tfball { width: 100%; height: 100%; -webkit-animation: tfSpin 0.28s linear infinite; animation: tfSpin 0.28s linear infinite; } .tfball svg { width: 100%; height: 100%; }
+  .tfgood { left: 50%; margin-left: -22vh; width: 44vh; bottom: 36vh; text-align: center; font-size: 6.2vh; font-weight: 900; font-style: italic; color: #ffe066; opacity: 0;
+            text-shadow: 0 0 2.4vh rgba(255,224,102,0.8), 0.4vh 0.4vh 0 #000; -webkit-animation: tfStamp 0.35s cubic-bezier(.2,1.7,.4,1) 1.55s 1 both, tfOut 0.4s ease-in 2.5s 1 forwards; animation: tfStamp 0.35s cubic-bezier(.2,1.7,.4,1) 1.55s 1 both, tfOut 0.4s ease-in 2.5s 1 forwards; }
+  .tfhit { bottom: 17vh; width: 26vh; height: 20.8vh; } .tfhit .tdhelm { width: 100%; height: 100%; } .tfhit .tdhimg { width: 100%; }
+  .tfhit.a { left: 50%; margin-left: -26.5vh; -webkit-animation: tfHitA 0.6s cubic-bezier(.5,0,.9,.6) 0.25s 1 both, tfKnockA 0.9s cubic-bezier(.3,.7,.3,1) 0.85s 1 forwards; animation: tfHitA 0.6s cubic-bezier(.5,0,.9,.6) 0.25s 1 both, tfKnockA 0.9s cubic-bezier(.3,.7,.3,1) 0.85s 1 forwards; }
+  .tfhit.b { left: 50%; margin-left: 0.5vh; -webkit-animation: tfHitB 0.6s cubic-bezier(.5,0,.9,.6) 0.25s 1 both, tfKnockB 0.8s cubic-bezier(.2,.6,.3,1) 0.85s 1 forwards; animation: tfHitB 0.6s cubic-bezier(.5,0,.9,.6) 0.25s 1 both, tfKnockB 0.8s cubic-bezier(.2,.6,.3,1) 0.85s 1 forwards; }
+  .tfhit.b .tdhelm svg { -webkit-transform: scaleX(-1); transform: scaleX(-1); }
+  .tfflash { left: -5vw; right: -5vw; top: -70vh; bottom: -2vh; background: #fff; opacity: 0; -webkit-animation: tfFlash 0.35s ease-out 0.85s 1 forwards; animation: tfFlash 0.35s ease-out 0.85s 1 forwards; }
+  .tfring { left: 50%; bottom: 25.5vh; width: 3vh; height: 3vh; margin-left: -1.5vh; border-radius: 50%; border: 0.8vh solid #ffc72c; opacity: 0; -webkit-animation: tfRing 0.7s ease-out 0.85s 1 forwards; animation: tfRing 0.7s ease-out 0.85s 1 forwards; }
+  .tfring.w { border-color: #fff; }
+  .tfspark { left: 50%; bottom: 27vh; width: 0; height: 0; } .tfspark i { position: absolute; left: 0; top: 0; width: 1.5vh; height: 0.5vh; opacity: 0; -webkit-transform-origin: 0 50%; transform-origin: 0 50%;
+            background: -webkit-linear-gradient(left, #fff, rgba(255,199,44,0)); background: linear-gradient(to right, #fff, rgba(255,199,44,0)); -webkit-animation: tfSpark 0.45s ease-out 0.85s 1 forwards; animation: tfSpark 0.45s ease-out 0.85s 1 forwards; }
+  .tfpts { left: 17.5%; bottom: 16vh; font-size: 6.4vh; font-weight: 900; line-height: 1; text-shadow: 0 0.5vh 1.6vh rgba(0,0,0,0.7); -webkit-animation: tfStamp 0.35s cubic-bezier(.2,1.7,.4,1) 1.1s 1 both; animation: tfStamp 0.35s cubic-bezier(.2,1.7,.4,1) 1.1s 1 both; }
+  .tfpts div { margin-top: 0.6vh; white-space: nowrap; } .tfpts i { display: inline-block; width: 2.2vh; height: 2.2vh; border-radius: 50%; margin-right: 0.9vh; -webkit-transform: scale(0); transform: scale(0);
+            -webkit-animation: tfPip 0.3s cubic-bezier(.2,1.6,.4,1) 1.25s 1 both; animation: tfPip 0.3s cubic-bezier(.2,1.6,.4,1) 1.25s 1 both; }
+  .tfname u { display: block; text-decoration: none; font-size: 3.4vh; letter-spacing: 0.2vw; margin-bottom: 0.8vh; color: #ffe08a; }
+  .ptv.tfshake { -webkit-animation: tfShake 0.45s linear 1 both; animation: tfShake 0.45s linear 1 both; }
+  @-webkit-keyframes tfGrow { to { -webkit-transform: scaleY(1); } } @keyframes tfGrow { to { transform: scaleY(1); } }
+  @-webkit-keyframes tfPost { to { background: #fff6c2; box-shadow: 0 0 0 0.25vh #fff, 0 0 3vh 1vh #ffe066; } } @keyframes tfPost { to { background: #fff6c2; box-shadow: 0 0 0 0.25vh #fff, 0 0 3vh 1vh #ffe066; } }
+  @-webkit-keyframes tfBX { 0% { -webkit-transform: translateX(0); opacity: 1; } 85% { opacity: 1; } 100% { -webkit-transform: translateX(24.6vw); opacity: 0; } }
+  @keyframes tfBX { 0% { transform: translateX(0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(24.6vw); opacity: 0; } }
+  @-webkit-keyframes tfBY { from { -webkit-transform: translateY(0) scale(1.4); } to { -webkit-transform: translateY(-41vh) scale(0.55); } }
+  @keyframes tfBY { from { transform: translateY(0) scale(1.4); } to { transform: translateY(-41vh) scale(0.55); } }
+  @-webkit-keyframes tfSpin { to { -webkit-transform: rotate(360deg); } } @keyframes tfSpin { to { transform: rotate(360deg); } }
+  @-webkit-keyframes tfStamp { 0% { opacity: 0; -webkit-transform: scale(2.4) rotate(-8deg); } 100% { opacity: 1; -webkit-transform: scale(1) rotate(-3deg); } }
+  @keyframes tfStamp { 0% { opacity: 0; transform: scale(2.4) rotate(-8deg); } 100% { opacity: 1; transform: scale(1) rotate(-3deg); } }
+  @-webkit-keyframes tfHitA { from { -webkit-transform: translateX(-60vw); } to { -webkit-transform: translateX(0); } } @keyframes tfHitA { from { transform: translateX(-60vw); } to { transform: translateX(0); } }
+  @-webkit-keyframes tfHitB { from { -webkit-transform: translateX(60vw); } to { -webkit-transform: translateX(0); } } @keyframes tfHitB { from { transform: translateX(60vw); } to { transform: translateX(0); } }
+  @-webkit-keyframes tfKnockA { 0% { -webkit-transform: translate(0,0) scale(1); opacity: 1; } 25% { -webkit-transform: translate(-2vh,0) scale(1); } 100% { -webkit-transform: translate(-30vh,15vh) scale(0.55); opacity: 0; } }
+  @keyframes tfKnockA { 0% { transform: translate(0,0) scale(1); opacity: 1; } 25% { transform: translate(-2vh,0) scale(1); } 100% { transform: translate(-30vh,15vh) scale(0.55); opacity: 0; } }
+  @-webkit-keyframes tfKnockB { from { -webkit-transform: translate(0,0) rotate(0); opacity: 1; } to { -webkit-transform: translate(36vh,-6vh) rotate(28deg); opacity: 0; } }
+  @keyframes tfKnockB { from { transform: translate(0,0) rotate(0); opacity: 1; } to { transform: translate(36vh,-6vh) rotate(28deg); opacity: 0; } }
+  @-webkit-keyframes tfFlash { 0% { opacity: 0.6; } 100% { opacity: 0; } } @keyframes tfFlash { 0% { opacity: 0.6; } 100% { opacity: 0; } }
+  @-webkit-keyframes tfRing { 0% { opacity: 1; -webkit-transform: scale(1); } 100% { opacity: 0; -webkit-transform: scale(30); } } @keyframes tfRing { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(30); } }
+  @-webkit-keyframes tfSpark { 0% { opacity: 1; width: 1.5vh; } 100% { opacity: 0; width: 20vh; } } @keyframes tfSpark { 0% { opacity: 1; width: 1.5vh; } 100% { opacity: 0; width: 20vh; } }
+  @-webkit-keyframes tfPip { to { -webkit-transform: scale(1); } } @keyframes tfPip { to { transform: scale(1); } }
+  @-webkit-keyframes tfShake { 0%, 100% { -webkit-transform: translate(0,0); } 15% { -webkit-transform: translate(-1.3vh,0.6vh); } 30% { -webkit-transform: translate(1.1vh,-0.7vh); } 45% { -webkit-transform: translate(-0.8vh,0.4vh); } 60% { -webkit-transform: translate(0.6vh,-0.3vh); } 80% { -webkit-transform: translate(-0.3vh,0.1vh); } }
+  @keyframes tfShake { 0%, 100% { transform: translate(0,0); } 15% { transform: translate(-1.3vh,0.6vh); } 30% { transform: translate(1.1vh,-0.7vh); } 45% { transform: translate(-0.8vh,0.4vh); } 60% { transform: translate(0.6vh,-0.3vh); } 80% { transform: translate(-0.3vh,0.1vh); } }
+
   .tdhelm { position: relative; width: 100%; height: 100%; }
   .tdhimg { position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: auto; max-width: 100%; max-height: 100%; } .tdhimg.fl { -webkit-transform: scaleX(-1); transform: scaleX(-1); } .tdhelm svg { width: 100%; height: 100%; }
   .tdhelm .tdlogo { position: absolute; left: 34%; top: 26%; } .tdhelm .tdlogo .logo { width: 11vh; height: 11vh; margin: 0; } .tdhelm .tdlogo .logo img { left: 1.2vh; top: 1.2vh; width: 8.6vh; height: 8.6vh; }
@@ -10538,7 +10585,9 @@ function tdJump(hit) {
    in the team's colors over a glow, then the scorer's photo rises behind the word with the team's logo on
    one side and his name on the other. */
 var FX_WORDS = { 'TOUCHDOWN': 1, 'FIELD GOAL': 1, 'SAFETY': 1 };   // the scores that get the full package (extra points and 2-point tries just flip the number)
-function tdFxHTML(g, side, lg, ts, dt, delay, lab, pk) {
+var TF_BALL = '<svg viewBox="0 0 46 28"><ellipse cx="23" cy="14" rx="22" ry="13" fill="#8a4a20" stroke="#5a2e10" stroke-width="2"/><path d="M14 14 H32" stroke="#fff" stroke-width="2.4"/><path d="M18 10.5 V17.5 M21 10.5 V17.5 M24 10.5 V17.5 M27 10.5 V17.5" stroke="#fff" stroke-width="1.8"/></svg>';
+function tdFxShift(lab) { return lab === 'FIELD GOAL' ? 1.2 : (lab === 'SAFETY' ? 0.9 : 0); }   // the kick / the hit play first, then the package
+function tdFxHTML(g, side, lg, ts, dt, delay, lab, pk, ex) {
   var t = g.teams[side], look = teamLook(t, lg) || {}, col = '#' + String(look.color || homeColor(t, lg) || 'e23d3d').replace('#', ''), alt = '#' + String(look.alt || t.alt || 'ffffff').replace('#', '');
   if (col.toLowerCase() === alt.toLowerCase() || /^#(000000|0b0b0b|101820)$/i.test(alt)) alt = '#ffffff';
   var lum = function (h) { h = h.replace('#', ''); return 0.3 * parseInt(h.substr(0, 2), 16) + 0.59 * parseInt(h.substr(2, 2), 16) + 0.11 * parseInt(h.substr(4, 2), 16); };
@@ -10557,20 +10606,41 @@ function tdFxHTML(g, side, lg, ts, dt, delay, lab, pk) {
   if (ar < 1.7) fxSize = Math.round(fxSize * ar / 1.95 * 10) / 10;   // squarer screens: the word shrinks to stay between the helmets
   for (var i = 0; i < W.length; i++) word += W.charAt(i) === ' ' ? '<span>&nbsp;</span>' : '<span style="-webkit-animation-delay:' + (0.8 + i * 0.055).toFixed(3) + 's;animation-delay:' + (0.8 + i * 0.055).toFixed(3) + 's">' + W.charAt(i) + '</span>';
   var sh = '0.4vh 0.4vh 0 ' + acc + ', -0.4vh 0.4vh 0 ' + acc + ', 0.4vh -0.4vh 0 ' + acc + ', -0.4vh -0.4vh 0 ' + acc + ', 0.9vh 0.9vh 0 ' + col + ', 0 1.4vh 3vh rgba(0,0,0,0.7)';
-  var st = delay ? ' style="-webkit-animation-delay:' + (delay + 6.4) + 's;animation-delay:' + (delay + 6.4) + 's"' : '';
-  var d = function (x) { return '-webkit-animation-delay:' + (x + (delay || 0)) + 's;animation-delay:' + (x + (delay || 0)) + 's;'; };
+  var sh0 = tdFxShift(W), d0 = delay || 0;
+  var st = delay || sh0 ? ' style="-webkit-animation-delay:' + (d0 + sh0 + 6.4) + 's;animation-delay:' + (d0 + sh0 + 6.4) + 's"' : '';
+  var d = function (x) { return '-webkit-animation-delay:' + (x + d0 + sh0) + 's;animation-delay:' + (x + d0 + sh0) + 's;'; };
+  var dd = function (x, y) { var v = (x + d0) + 's' + (y !== undefined ? ',' + (y + d0) + 's' : ''); return '-webkit-animation-delay:' + v + ';animation-delay:' + v + ';'; };   // (the kick / the hit: not shifted; y: a second animation's)
+  var extra = '', note = '';
+  if (W === 'FIELD GOAL') {                            // the posts rise, the ball tumbles through, IT'S GOOD!, then the package with the distance and +3
+    var yd = ex && ex.yd;
+    var pd = ' style="' + dd(1.55) + '"';
+    extra = '<div class="tfgp" style="' + dd(0.2, 2.1) + '"><i class="b"' + pd + '></i><i class="x"' + pd + '></i><i class="u1"' + pd + '></i><i class="u2"' + pd + '></i></div>' +
+            '<div class="tfbx" style="' + dd(0.45) + '"><div class="tfby" style="' + dd(0.45) + '"><div class="tfball">' + TF_BALL + '</div></div></div>' +
+            '<div class="tfgood" style="' + dd(1.55, 2.5) + '">IT\'S GOOD!</div>';
+    if (yd) note = yd + ' YARDS';
+  } else if (W === 'SAFETY') {                         // the two helmets collide (a flash, a ring, sparks), the other team's is knocked away
+    var o = g.teams[side === 'home' ? 'away' : 'home'], ol = teamLook(o, lg) || {}, ocol = '#' + String(ol.color || homeColor(o, lg) || '555555').replace('#', ''), oalt = '#' + String(ol.alt || o.alt || 'ffffff').replace('#', '');
+    var spk = ''; for (var k2 = 0; k2 < 10; k2++) spk += '<i style="-webkit-transform:rotate(' + (k2 * 36 + 8) + 'deg);transform:rotate(' + (k2 * 36 + 8) + 'deg);' + dd(0.85) + '"></i>';
+    extra = '<div class="tfhit a" style="' + dd(0.25, 0.85) + '">' + tdHelmetHTML(t, lg, col, acc, true) + '</div>' +
+            '<div class="tfhit b" style="' + dd(0.25, 0.85) + '">' + tdHelmetHTML(o, lg, ocol, oalt, true, true) + '</div>' +
+            '<div class="tfflash" style="' + dd(0.85) + '"></div><div class="tfring" style="' + dd(0.85) + 'border-color:' + acc + '"></div><div class="tfring w" style="' + dd(0.95) + '"></div><div class="tfspark">' + spk + '</div>';
+    note = '2 POINTS AND THE BALL';
+  }
+  var pts = W === 'FIELD GOAL' ? 3 : (W === 'SAFETY' ? 2 : 0), pip = '';
+  for (var k3 = 0; k3 < pts; k3++) pip += '<i style="' + d(1.25 + k3 * 0.18) + 'background:' + acc + ';box-shadow:0 0 1.4vh ' + acc + '"></i>';
+  if (pts) extra += '<div class="tfpts" style="' + d(1.1) + 'color:' + acc + '">+' + pts + '<div>' + pip + '</div></div>';
   var ah = acc.replace('#', '');
   return '<div class="tdfx ' + (side === 'home' ? 'sr' : 'sl') + '"' + st + '>' +
-    '<div class="tfshade" style="' + d(0.3) + '"></div>' +
+    '<div class="tfshade" style="' + dd(0.3) + '"></div>' +
     '<div class="tfglow" style="' + d(0.5) + 'background:-webkit-radial-gradient(50% 100%, ellipse, ' + rgba(ah, 0.85) + ' 0%, ' + rgba(ah, 0.35) + ' 40%, transparent 70%);background:radial-gradient(ellipse at 50% 100%, ' + rgba(ah, 0.85) + ' 0%, ' + rgba(ah, 0.35) + ' 40%, transparent 70%)"></div>' +
     (url || full ? '<div class="tfpic" style="' + d(1.35) + '">' + (url ? '<img src="' + esc(url) + '" alt="" onerror="this.style.display=\'none\'">' : '') + '</div>' : '') +
     '<div class="tftile" style="' + d(1.5) + 'background:' + col + ';border-color:' + acc + '">' + logoHTML(t, lg) + '</div>' +
-    (full ? '<div class="tfname" style="' + d(1.55) + '">' + (first ? '<i>' + esc(first.toUpperCase()) + '</i>' : '') + '<b>' + esc(last.toUpperCase()) + '</b></div>' : '') +
+    (full ? '<div class="tfname" style="' + d(1.55) + '">' + (note ? '<u>' + esc(note) + '</u>' : '') + (first ? '<i>' + esc(first.toUpperCase()) + '</i>' : '') + '<b>' + esc(last.toUpperCase()) + '</b></div>' : '') +
     '<div class="tfslab" style="' + d(0.7) + 'border-color:' + acc + ';background:-webkit-linear-gradient(top, ' + col + ', ' + rgba(ah, 0.9) + ');background:linear-gradient(to bottom, ' + col + ', ' + rgba(ah, 0.9) + ')"></div>' +
     '<div class="tfhel l" style="' + d(0.65) + '">' + tdHelmetHTML(t, lg, col, acc, true) + '</div>' +
     '<div class="tfhel r" style="' + d(0.65) + '">' + tdHelmetHTML(t, lg, col, acc, true, true) + '</div>' +
-    '<div class="tfword" style="color:#ffffff;' + 'font-size:' + fxSize + 'vh;' + (W.length > 9 ? 'letter-spacing:0.3vw;' : '') + 'text-shadow:' + sh + '">' + word.replace(/animation-delay:([\d.]+)s/g, function (m, x) { return 'animation-delay:' + (+x + (delay || 0)).toFixed(3) + 's'; }) + '</div>' +
-    '<div class="tfleap' + (kind && TD_BIRDS[kind] ? ' bird' : '') + '" style="-webkit-animation-delay:' + (delay || 0) + 's,' + ((delay || 0) + 1.1) + 's;animation-delay:' + (delay || 0) + 's,' + ((delay || 0) + 1.1) + 's">' + leap + '</div>' +
+    '<div class="tfword" style="color:#ffffff;' + 'font-size:' + fxSize + 'vh;' + (W.length > 9 ? 'letter-spacing:0.3vw;' : '') + 'text-shadow:' + sh + '">' + word.replace(/animation-delay:([\d.]+)s/g, function (m, x) { return 'animation-delay:' + (+x + sh0 + (delay || 0)).toFixed(3) + 's'; }) + '</div>' +
+    extra + (sh0 ? '' : '<div class="tfleap' + (kind && TD_BIRDS[kind] ? ' bird' : '') + '" style="-webkit-animation-delay:' + (delay || 0) + 's,' + ((delay || 0) + 1.1) + 's;animation-delay:' + (delay || 0) + 's,' + ((delay || 0) + 1.1) + 's">' + leap + '</div>') +
     '</div>';
 }
 /* =================== INJURIES ===================
@@ -11790,11 +11860,16 @@ function ptAnimate(pg) {
         pkx = (tsx && findPlayer(dtx, tsx.name, t.tid, g)) || kickerFor(pg.lg, t.tid, tsx && tsx.name) || (tsx ? null : kickerFor(pg.lg, t.tid, ''));
         if (pkx && !tsx) tsx = { name: pkx.name, line: 'field goal' };
       }
-      root.insertAdjacentHTML('beforeend', tdFxHTML(g, side, pg.lg, tsx, dtx, delay || 0, lab, pkx));
-      setTimeout(function () { var fxe = root.querySelector('.tdfx'); if (fxe && fxe.parentNode) fxe.parentNode.removeChild(fxe); }, ((delay || 0) + 7.2) * 1000);
-      tdFxEnd = (delay || 0) + 7.2;
+      var lpt = String((sitN.lastPlay || {}).text || '') + ' ' + String((tsx && tsx.line) || ''), ydm = lpt.match(/(\d{2})\s*-?\s*(?:yd|yard)/i), shf = tdFxShift(lab);
+      root.insertAdjacentHTML('beforeend', tdFxHTML(g, side, pg.lg, tsx, dtx, delay || 0, lab, pkx, { yd: lab === 'FIELD GOAL' && ydm ? +ydm[1] : 0 }));
+      setTimeout(function () { var fxe = root.querySelector('.tdfx'); if (fxe && fxe.parentNode) fxe.parentNode.removeChild(fxe); }, ((delay || 0) + shf + 7.2) * 1000);
+      tdFxEnd = (delay || 0) + shf + 7.2;
+      if (lab === 'SAFETY') {                                       // the hit shakes the screen
+        setTimeout(function () { root.className += ' tfshake'; }, ((delay || 0) + 0.85) * 1000);
+        setTimeout(function () { root.className = root.className.replace(/\s*tfshake/g, ''); }, ((delay || 0) + 1.4) * 1000);
+      }
       var numx = root.querySelector(side === 'away' ? '.bigsc .sa' : '.bigsc .sh');
-      if (numx) { numx.className += ' flip'; numx.style.webkitAnimationDelay = ((delay || 0) + 0.9) + 's'; numx.style.animationDelay = ((delay || 0) + 0.9) + 's'; }
+      if (numx) { numx.className += ' flip'; numx.style.webkitAnimationDelay = ((delay || 0) + shf + 0.9) + 's'; numx.style.animationDelay = ((delay || 0) + shf + 0.9) + 's'; }
     }
     if ((lab || lead) && !fx) {
       var col = homeColor(t, pg.lg) || 'e23d3d', band = root.querySelector('.band');
