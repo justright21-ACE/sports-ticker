@@ -81,6 +81,8 @@ DEFAULTS = {
     'timezone': 'America/Chicago',
     'screen_follow': True,                # tell the ticker's TVs which game a show is for, so they put it on screen
     'screen_channel': 'fancave-wire-lights-q7m2x9',   # the ntfy.sh channel the ticker listens on (the same name is in index.html)
+    'hub_scores': True,                   # one trigger (Dec 14): scores go to the TVs the moment the lights see them, and a TV's first look comes here
+    'screen_sync_sec': 0.8,               # ...the lights wait this long after telling the TVs, so the show lands with their touchdown package
     'remote_code': '',                    # your phone remote's code (remote.html shows it): while you hold a game with the remote,
                                           # the lights flash for that game (it's watched even if it normally isn't)
     'focus_keep_my_teams': True,          # ...and still for your own teams' games (False: only the game you picked)
@@ -573,6 +575,12 @@ SITE_COPY = Site()
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
+
+    def handle(self):                       # a TV that stops a download halfway (it moved on): nothing to report (Dec 14: these filled the log)
+        try:
+            BaseHTTPRequestHandler.handle(self)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, TimeoutError):
+            pass
 
     def log_message(self, *a):              # quiet: the lights log is for the lights
         pass
@@ -1385,6 +1393,7 @@ class Watcher:
         self.sound, self.names, self.edges = Sound(cfg), {}, {}       # sound (off unless "sound": true), team names for the calls, what's been called
         self.started, self.espn_ok, self.espn_bad, self.upd = time.time(), {}, {}, {'at': 0, 'res': ''}   # the health check (Dec 14)
         self.hc_at, self.pre_done = 0, set()
+        self.hints, self.hinted, self.posted = {}, {}, {}             # one trigger (Dec 14): scores a TV saw first; games they came for; scores sent
         HEALTH[0] = self.report
         self.sc, self.tryspot = {}, {}                               # each glowing game's last score; a score's try / kickoff wait (no red zone glow)
         CFG_TZ[0] = cfg['timezone']
@@ -1520,6 +1529,8 @@ class Watcher:
                 continue
             if ev.get('_fcs') and not self.is_focus(lg, gid, *self.games[gid]):
                 continue                                              # (glow only: its touchdowns don't get shows unless you hold the game)
+            if lg in ('nfl', 'ncaaf') and sa + sh > p['a'] + p['h'] and sa >= p['a'] and sh >= p['h'] and (live or fin):
+                self.post_score(lg, gid, a, h, sa, sh, lp)                # the TVs: right now (one trigger, Dec 14)
             prio = 0 if ours else 1
             sides = ours if ours and not self.cfg['opponents'] else ['away', 'home']
             tag = (' (' + big + ')') if big and not ours else ''
@@ -2146,7 +2157,9 @@ class Watcher:
         info = {'lg': lg, 'id': gid, 'away': aw, 'home': hm, 'team': team.get('abbreviation', ''), 'what': what, 'kind': 'dance' if kind == 'fight' else kind,
                 'call': self.call_for(lg, gid, team, what, said)}
         self.seq += 1
-        self.enqueue((prio, self.seq, now + float(self.cfg['delay_sec']), now, kind, team_colors(lg, team), cols2, label, info))
+        hd = self.hinted.get(gid)
+        sync = float(self.cfg.get('screen_sync_sec', 0.8)) if self.hub_on() and lg in ('nfl', 'ncaaf') and not (hd and now - hd[0] < 60) else 0   # with the TVs' package (a TV's own: they're already going)
+        self.enqueue((prio, self.seq, now + float(self.cfg['delay_sec']) + sync, now, kind, team_colors(lg, team), cols2, label, info))
         log('score:' if prio == 0 else 'big game:', label)
 
     # ---- the spoken calls
@@ -2243,8 +2256,71 @@ class Watcher:
                 log('remote: answer failed:', type(e).__name__, e)
         threading.Thread(target=go, daemon=True).start()
 
+    # ---------------- one trigger for the screens and the lights (Dec 14)
+    # Whoever sees a football score first tells the others through this tablet: the lights here send each score the moment
+    # they see it ({cmd:'score', src:'lights'} on the remote's channel, which every TV listens to) and wait screen_sync_sec
+    # so the show lands with the TVs' touchdown package; a TV that saw it first sends it here, and the lights put that score
+    # on the game at their next look (right away) instead of waiting for ESPN's copy to catch up.
+    def hub_on(self):
+        return bool(self.cfg.get('hub_scores', True)) and '/hub/' in NTFY[0] and bool(re.match(r'^[a-z0-9]{6,24}$', str(self.cfg.get('remote_code') or '').lower()))
+
+    def score_hint(self, m):
+        try:
+            a, h = int(m.get('a')), int(m.get('h'))
+        except (TypeError, ValueError):
+            return
+        key = (m['lg'], str(m.get('id') or ''), str(m.get('away') or ''), str(m.get('home') or ''))
+        self.hints[key] = {'a': a, 'h': h, 'play': str(m.get('play') or '')[:240], 'ptype': str(m.get('ptype') or ''), 'at': time.time(), 'screen': m.get('screen', '')}
+        self.next_at[m['lg']] = 0                                     # look now
+        for k in [k for k, v in self.hints.items() if time.time() - v['at'] > 240]:
+            self.hints.pop(k, None)
+
+    def apply_hints(self, lg, data):
+        now = time.time()
+        for key, hn in list(self.hints.items()):
+            if key[0] != lg or now - hn['at'] > 240:
+                continue
+            for ev in data.get('events', []):
+                try:
+                    comp = ev['competitions'][0]
+                    side = {c['homeAway']: c for c in comp['competitors']}
+                    gid = str(ev.get('id'))
+                    if not ((key[1] and key[1] == gid) or (key[2] and key[2] == str(side['away']['team'].get('abbreviation') or '') and key[3] == str(side['home']['team'].get('abbreviation') or ''))):
+                        continue
+                    sa, sh = int(side['away'].get('score') or 0), int(side['home'].get('score') or 0)
+                    if hn['a'] + hn['h'] > sa + sh and hn['a'] >= sa and hn['h'] >= sh:
+                        side['away']['score'], side['home']['score'] = str(hn['a']), str(hn['h'])
+                        if hn['play']:
+                            comp.setdefault('situation', {})['lastPlay'] = {'text': hn['play'], 'type': {'text': hn['ptype']}, 'id': 'hint%d' % int(hn['at'])}
+                        if self.hinted.get(gid, (0, 0))[1] != hn['a'] + hn['h']:
+                            log('score from the %s first: %s %d, %s %d' % (hn['screen'] or 'TV', key[2], hn['a'], key[3], hn['h']))
+                        self.hinted[gid] = (now, hn['a'] + hn['h'])
+                    else:
+                        self.hints.pop(key, None)                     # ESPN has it now
+                except (KeyError, IndexError, TypeError, ValueError):
+                    continue
+
+    def post_score(self, lg, gid, a, h, sa, sh, lp):
+        if not self.hub_on() or self.posted.get(gid) == (sa, sh):
+            return
+        self.posted[gid] = (sa, sh)
+        hd = self.hinted.get(gid)
+        if hd and hd[1] == sa + sh:
+            return                                                    # a TV sent this one: they have it
+        code = str(self.cfg.get('remote_code') or '').lower()
+        msg = {'cmd': 'score', 'src': 'lights', 'lg': lg, 'id': gid, 'away': str(a['team'].get('abbreviation') or ''), 'home': str(h['team'].get('abbreviation') or ''),
+               'a': sa, 'h': sh, 'play': str(lp.get('text') or '')[:240], 'ptype': str((lp.get('type') or {}).get('text') or ''), 't': int(time.time() * 1000)}
+        try:
+            LINE.post('fancave-remote-' + code, json.dumps(msg))       # (the hub is in this program: straight onto the line)
+        except Exception as e:
+            log('score not sent:', type(e).__name__, e)
+
     def remote_msg(self, m):
         cmd = m.get('cmd')
+        if cmd == 'score':                                            # one trigger: a TV saw a score first (the tablet's own go out as 'lights')
+            if m.get('src') == 'tv' and m.get('lg') in ('nfl', 'ncaaf'):
+                self.score_hint(m)
+            return
         if cmd == 'ping':
             return self.say()
         if cmd == 'game' and m.get('lg'):
@@ -2383,6 +2459,8 @@ class Watcher:
                     if lg == 'ncaaf' and self.cfg['big_games']:
                         fx = self.focused()
                         data.setdefault('events', []).extend(await asyncio.to_thread(fcs_big, fx['id'] if fx and fx['lg'] == 'ncaaf' else ''))   # the SWAC title game, the Celebration Bowl, the FCS title game
+                    if self.hints:
+                        self.apply_hints(lg, data)                    # a score a TV saw first
                     live = self.check(lg, data, first[lg])
                     self.espn_ok[lg], self.espn_bad[lg] = time.time(), 0
                     first[lg] = False
