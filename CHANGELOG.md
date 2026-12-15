@@ -3,6 +3,24 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 14 2026: health check
+- Every screen's check-in (now every 2 minutes, through the tablet) carries its health: how old its scores are, whether loads keep failing, page errors in the last hour, how long since it heard the tablet, its size.
+- The tablet puts that together with its own checks at `/hub/report/<channel>`: each light (lights that haven't been used in 10 minutes are asked if they're there every 15 minutes, without changing them), the scores feed (ESPN), how long it's been running and its last update check.
+- The remote has a new HEALTH card above Screens: "All good" or "N things to look at", then a green / yellow / red line for each TV, the lights, the scores feed and the tablet. A TV that's just off shows grey ("last seen 3 hr ago") unless one of your teams is playing or 30 minutes out.
+- Pre-game check: 30 minutes before each of your teams' games the tablet checks every light and writes the result to its log; the remote's card says "pre-game check". If something's red then (or during the game), the main TV's bottom line shows it in red ("⚠ Matchup screen: no check-in for 15 min · see the remote"). Nothing shows when everything's fine.
+- Needs the tablet update.
+
+## Dec 14 2026: Super Bowl night, and the NFL playoffs named
+- NFL playoff games are labeled WILD CARD, DIVISIONAL, AFC / NFC CHAMP and SUPER BOWL (the Super Bowl was "Sunday Night Football" before), and every playoff game is a premier game: the matchup screen holds it. The lights treat every playoff game as a big game (kickoff, scores, the leader's glow), whatever time it starts.
+- Super Bowl night (3 hours before kickoff to an hour after the final), the main TV stays on the Super Bowl: before kickoff a Super Bowl screen (both helmets, records, a live kickoff countdown, the stadium, the channel, the halftime show) in turn with the game screen; the game screen all game; at halftime a HALFTIME screen (score, the halftime show) in turn with it; after the final SUPER BOWL LXI CHAMPIONS in the winner's colors with confetti. Every score in the game gets the touchdown package with gold confetti and the Super Bowl's name stamped across. The lights: the victory show for the champions. The remote's pick still wins; the nightly Wrap waits until the hour is up. `?sbparty=0` turns it off. The halftime show is set by year in `CONFIG.sbHalftime` (2027: Jay-Z).
+
+## Dec 14 2026: NFL clinching updates as games end, and this week's scenarios
+- The standings are only re-read before a slate and after it ends, so on a Sunday the noon finals weren't counted until the night games were over. Now the week's games come from ESPN's scoreboard (every 3 minutes while games are on) and a final counts the moment it's over: in the clinching lines ("CLINCHING · TODAY'S FINALS COUNTED") and in the Playoff Picture.
+- New "this week" lines: the fewest results this week that clinch the division or a playoff spot, e.g. "Bears also clinch a playoff spot this week with a Packers loss + a Rams loss" (on top of "1 more win clinches a playoff spot"). Worst case for everything else and no tiebreakers counted, so they're always true; there can be more ways. They update as games end.
+
+## Dec 14 2026: the CFP bracket on the matchup screen
+- On a Playoff day, while no football is on, the matchup screen shows the CFP bracket between the Playoff games, with the next game's teams, time and channel. For 45 minutes after each Playoff game it comes up first with the winner sliding into its next game, glowing ("INDIANA MOVES ON · FINAL · INDIANA 31, BYU 24 · NEXT: VS #1 GEORGIA · PEACH BOWL · FRI JAN 1 3:00 PM"), the loser fading. Never while a game is live, never over the remote's pick. `?mucfp=0` turns it off.
+
 ## Dec 14 2026: field goals and safeties get their own scoring screens and light shows
 - Field goal (football, matchup screen and main ticker): the goal posts rise, the ball tumbles end over end through the uprights, the posts flash and IT'S GOOD! stamps between them; then the usual FIELD GOAL banner with the kicker and, when the play says it, the distance (42 YARDS). A +3 badge fills three pips.
 - Safety: the scoring team's helmet and the other team's charge in from the sides and collide at center: a white flash, a shockwave ring in the team's color, sparks, and the screen shakes for half a second; the other team's helmet flies off. Then the SAFETY banner with the team and 2 POINTS AND THE BALL, and a +2 badge.

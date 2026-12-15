@@ -27,6 +27,11 @@
   .scr { display: flex; align-items: center; padding: 11px 14px; border-top: 1px solid #1d2645; } .scr:first-child { border-top: 0; }
   .scr b { font-size: 15px; } .scr span { display: block; font-size: 13px; color: #9aa6c4; } .scr em { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 800; color: #0b1020; background: #f5b800; padding: 3px 7px; border-radius: 6px; }
   .none { padding: 14px; color: #9aa6c4; font-size: 14px; }
+  .hrow { display: flex; align-items: flex-start; padding: 10px 14px; border-top: 1px solid #1d2645; } .hrow:first-child { border-top: 0; }
+  .hrow i { flex: none; width: 10px; height: 10px; border-radius: 50%; margin: 5px 10px 0 0; background: #5d6888; }
+  .hrow i.green { background: #3ddc84; } .hrow i.yellow { background: #f5b800; } .hrow i.red { background: #e5484d; }
+  .hrow b { font-size: 14px; } .hrow span { display: block; font-size: 12.5px; color: #9aa6c4; } .hrow.red span { color: #ffb3b3; }
+  .hsum { padding: 11px 14px; font-size: 15px; font-weight: 800; } .hsum.red { background: #3a1418; color: #ff9b9b; } .hsum.yellow { color: #f5d36b; } .hsum.green { color: #7ff0b0; }
   .big { display: block; width: 100%; padding: 16px; border-radius: 14px; border: 0; background: #f5b800; color: #0b1020; font-size: 17px; font-weight: 900; letter-spacing: .5px; margin-top: 14px; }
   .big.alt { background: #1c2647; color: #fff; border: 1px solid #2f3a5e; margin-top: 10px; } .big.alt small { display: block; font-size: 12px; font-weight: 600; color: #9aa6c4; letter-spacing: 0; margin-top: 3px; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -82,6 +87,8 @@
     <div class="card yt" id="yt"></div>
     <p class="note" id="ytNote">Tap a game to put it on the screens you picked below. Tap the one that’s on to let go.</p>
   </div>
+  <div id="hwrap" style="display:none"><h2>Health <small id="hsub" style="margin-left:8px;color:#8a94b0;letter-spacing:0;text-transform:none;font-weight:600"></small></h2>
+  <div class="card" id="health"><div class="none">Checking…</div></div></div>
   <h2>Screens <button id="refresh">Refresh</button></h2>
   <div class="card" id="screens"><div class="none">Looking for screens…</div></div>
 
@@ -191,7 +198,25 @@ function loadStatus() {
   }).catch(function () {});
 }
 function ago(t) { var m = Math.round((Date.now() - t) / 60000); return m < 60 ? m + ' min ago' : (m < 1440 ? Math.round(m / 60) + ' hr ago' : Math.round(m / 1440) + ' days ago'); }
-function ping() { if (NTFY.indexOf('/hub/') < 0) screens = {}; pinged = Date.now(); loadStatus(); drawScreens('Asking the screens…'); fetch(NTFY + topic, { method: 'POST', body: JSON.stringify({ cmd: 'ping' }) }).then(function (r) { if (!r.ok) { pingErr = r.status; drawScreens(r.status === 429 ? 'The message service is limiting this Wi-Fi right now. Use the remote from the lights tablet\u2019s address instead (the gear shows it).' : 'The ask didn\u2019t go through (' + r.status + '). Tap Refresh.'); } else pingErr = 0; }, function () { pingErr = -1; drawScreens('Couldn\u2019t reach the message service. Check the phone\u2019s internet, then tap Refresh.'); }); setTimeout(function () { drawScreens(); if (!Object.keys(screens).length && !pingErr) drawScreens('No screens answered. Check that each TV\'s link has &remote=' + code + ' (tap the gear).'); }, 6000); }
+/* the health check (Dec 14): the tablet's report on every screen, the lights, the scores feed and itself */
+var health = null;
+function loadHealth() {
+  if (NTFY.indexOf('/hub/') < 0 || !topic) return;
+  fetch(NTFY + 'report/' + topic).then(function (r) { return r.json(); }).then(function (h) { health = h; drawHealth(); }).catch(function () {});
+}
+function drawHealth() {
+  var h = health;
+  if (!h || !h.items) return;
+  $('hwrap').style.display = '';
+  var bad = h.items.filter(function (x) { return x.level === 'red' || x.level === 'yellow'; });
+  $('hsub').textContent = h.game && h.game.soon ? 'pre-game check · ' + h.game.what : 'checked just now';
+  var sum = bad.length ? (bad.length === 1 ? '1 thing to look at' : bad.length + ' things to look at') : 'All good';
+  $('health').innerHTML = '<div class="hsum ' + (bad.length ? h.level : 'green') + '">' + esc(sum) + '</div>' + h.items.map(function (x) {
+    return '<div class="hrow ' + x.level + '"><i class="' + x.level + '"></i><div><b>' + esc(x.name) + '</b><span>' + esc(x.why) + '</span></div></div>';
+  }).join('');
+}
+setInterval(function () { if (!document.hidden) loadHealth(); }, 30000);
+function ping() { loadHealth(); if (NTFY.indexOf('/hub/') < 0) screens = {}; pinged = Date.now(); loadStatus(); drawScreens('Asking the screens…'); fetch(NTFY + topic, { method: 'POST', body: JSON.stringify({ cmd: 'ping' }) }).then(function (r) { if (!r.ok) { pingErr = r.status; drawScreens(r.status === 429 ? 'The message service is limiting this Wi-Fi right now. Use the remote from the lights tablet\u2019s address instead (the gear shows it).' : 'The ask didn\u2019t go through (' + r.status + '). Tap Refresh.'); } else pingErr = 0; }, function () { pingErr = -1; drawScreens('Couldn\u2019t reach the message service. Check the phone\u2019s internet, then tap Refresh.'); }); setTimeout(function () { drawScreens(); if (!Object.keys(screens).length && !pingErr) drawScreens('No screens answered. Check that each TV\'s link has &remote=' + code + ' (tap the gear).'); }, 6000); }
 function drawScreens(msg) {
   var L = Object.keys(screens).map(function (k) { return screens[k]; }), order = { main: 0, matchup: 1, stats: 2, lights: 3 };
   L.sort(function (a, b) { return (order[a.screen] - order[b.screen]) || String(a.name).localeCompare(b.name); });
