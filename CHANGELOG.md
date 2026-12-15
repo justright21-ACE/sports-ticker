@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 14 2026: field goals and safeties get their own scoring screens and light shows
+- Field goal (football, matchup screen and main ticker): the goal posts rise, the ball tumbles end over end through the uprights, the posts flash and IT'S GOOD! stamps between them; then the usual FIELD GOAL banner with the kicker and, when the play says it, the distance (42 YARDS). A +3 badge fills three pips.
+- Safety: the scoring team's helmet and the other team's charge in from the sides and collide at center: a white flash, a shockwave ring in the team's color, sparks, and the screen shakes for half a second; the other team's helmet flies off. Then the SAFETY banner with the team and 2 POINTS AND THE BALL, and a +2 badge.
+- The usual mascot leap is left out of these two so the play gets the stage. Touchdowns are unchanged. The banner comes in 1.2 s (field goal) / 0.9 s (safety) later than a touchdown's so the play runs first.
+- Lights: a field goal now runs a gold sweep across the lights (bar bulbs then strip), a bright flash as it goes through, then three flashes in the team's colors and a settle (about 5 s). A safety runs a white-red strobe (the hit), then the team's colors and a settle (about 4.3 s). A two-point conversion still gets the quick show. Test: `python fancave_lights.py test bears fg` / `test bears safety`.
+
 ## Dec 14 2026: premier games hold the matchup screen
 - During a premier football game the matchup screen stays on it: MNF, SNF, TNF and the other NFL showcase nights (Thanksgiving, Christmas, Saturday showcases, overseas games), the Saturday ABC night game, the College Football Playoff and title game, the big bowls, conference championship games, and USC / Wisconsin. No red zone hopping and no jumping to another game for a light show. The remote still wins: a game sent from it, or picking the red zone (or NBA / college hoops crunch time), turns the hopping back on until Auto or Back to normal. Your own team's game still goes to the big TV while other football is on, as before. Two premier games at once: the bigger one, and it stays put. `?premier=0` turns it off.
 
