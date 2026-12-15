@@ -1,4 +1,5 @@
 name: probe
+# run 1797304105
 on: { push: { branches: [probe-espn], paths: ['.github/workflows/probe.yml'] } }
 permissions: { contents: write }
 jobs:
@@ -7,15 +8,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p out
-          O="Origin: https://justright21-ace.github.io"
-          { D=$(TZ=America/Chicago date +%Y%m%d); for u in "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=$D&groups=50&limit=400" \
-                     "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=$D&groups=50&limit=400&_=7" \
-                     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=$D&groups=80&limit=300" \
-                     "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard" \
-                     "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401827000"; do
-              echo "== $u"; for t in 1 2 3; do curl -s -D - -o /dev/null -H "$O" -A "Mozilla/5.0" "$u" | grep -i -E "^HTTP|access-control-allow-origin|^age:|x-cache"; echo --; done; done; } > out/cors.txt 2>&1
-          cat out/cors.txt
+          mkdir -p out/raw3; cd out/raw3
+          S=https://site.api.espn.com/apis/site/v2/sports/football
+          V=https://site.api.espn.com/apis/v2/sports/football
+          C=https://sports.core.api.espn.com/v2/sports/football/leagues
+          g() { curl -s -m 60 -A "Mozilla/5.0" -H "Origin: https://justright21-ace.github.io" -o "$1" "$2"; echo "$1 $(wc -c < $1)"; }
+          g cfb-rankings.json "$S/college-football/rankings"
+          g cfb-standings.json "$V/college-football/standings?group=80"
+          g cfb-post.json "$S/college-football/scoreboard?seasontype=3&week=1&groups=80&limit=300"
+          g cfb-power.json "$C/college-football/seasons/2026/powerindex?limit=300"
+          g cfb-teams.json "$S/college-football/teams?limit=1000"
+          g nfl-standings.json "$V/nfl/standings?season=2026"
+          g nfl-standings-l3.json "$V/nfl/standings?level=3"
+          g nfl-sb.json "$S/nfl/scoreboard"
+          for w in 15 16 17 18; do g nfl-w$w.json "$S/nfl/scoreboard?seasontype=2&week=$w&dates=2026"; done
+          g nfl-power.json "$C/nfl/seasons/2026/powerindex?limit=50"
+          g nfl-post-2025.json "$S/nfl/scoreboard?seasontype=3&dates=2025&week=5"
+          g nfl-post-2025-all.json "$S/nfl/scoreboard?dates=20260110-20260209&limit=50"
       - run: |
           git config user.name probe; git config user.email probe@users.noreply.github.com
-          git add out/cors.txt; git commit -qm "probe cors" || true; git push -q
+          git add out/raw3; git commit -qm "probe data" || true; git push -q
