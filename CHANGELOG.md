@@ -3,6 +3,13 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 14 2026: one trigger for the screens and the lights
+- Each TV used to find out about a score on its own (every 30 seconds, each on its own clock) and the lights on theirs, so on MNF the two TVs went off far apart and the lights a minute later. Now whoever sees a football score first tells everyone through the tablet: the lights send each score the moment they see it (they look every 8 seconds during your games and big games), and a TV that sees one first sends it too.
+- Every TV puts the new score on the game right away and does what it always does with it (the touchdown / field goal / safety package, the jump to the game, the red zone switch). The score is held until that TV's own feed catches up (4 minutes at most), so an older copy of the feed can't take it back or set the package off twice.
+- The lights wait 0.8 s after telling the TVs (`screen_sync_sec` in lights.json) so the show lands with the package; when a TV saw it first, the lights put that score on the game at their next look (within ~2 s) instead of waiting for their copy of ESPN.
+- Only through the tablet, never ntfy.sh. `?hubscores=0` (TVs) / `"hub_scores": false` (lights.json) turn it off. Needs the tablet update.
+- The tablet's log no longer fills with "BrokenPipeError" reports (a TV stopping a download halfway, harmless).
+
 ## Dec 14 2026: health check
 - Every screen's check-in (now every 2 minutes, through the tablet) carries its health: how old its scores are, whether loads keep failing, page errors in the last hour, how long since it heard the tablet, its size.
 - The tablet puts that together with its own checks at `/hub/report/<channel>`: each light (lights that haven't been used in 10 minutes are asked if they're there every 15 minutes, without changing them), the scores feed (ESPN), how long it's been running and its last update check.

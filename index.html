@@ -3203,6 +3203,7 @@ var CONFIG = {
   playoffPictureFrom: { nba: '02-16', nhl: '02-09', mlb: '07-16', wnba: '07-21' },   // month-day each season, about when the All-Star break ends
   cfpOdds: true,         // college football: a "CFP chances" screen after the Top 25 (the 25 best chances to make the playoff, ESPN's Football Power Index) (?cfpodds=0 off)
   cfpBracket: true,      // once the CFP rankings are out: a 12-team CFP bracket screen before the Top 25 (?cfpbracket=0 off)
+  hubScores: true,       // one trigger (Dec 14): whoever sees a football score first (the tablet or a TV) tells the others through the tablet, so the screens and the lights go together (?hubscores=0 off)
   sbParty: true,         // Super Bowl night (3 hours before kickoff to an hour after the final): the main TV stays on the Super Bowl, with its own screens and bigger scoring moments (?sbparty=0 off)
   sbHalftime: { 2027: 'Jay-Z' },   // the halftime show by the Super Bowl's year (NFL.com, Dec 2026), on the Super Bowl screens
   muCfp: true,           // matchup screen, Playoff days: the bracket between Playoff games, and the winner moving on after each one (?mucfp=0 off)
@@ -3512,6 +3513,7 @@ function readParams() {
     if (k === 'cfpbracket') CONFIG.cfpBracket = v !== '0';
     if (k === 'mucfp') CONFIG.muCfp = v !== '0';
     if (k === 'sbparty') CONFIG.sbParty = v !== '0';
+    if (k === 'hubscores') CONFIG.hubScores = v !== '0';
     if (k === 'picture') CONFIG.playoffPicture = v !== '0';
     if (k === 'nbacup') CONFIG.nbaCupOn = v !== '0';
     if (k === 'lines') CONFIG.linesScreen = v !== '0';
@@ -5394,6 +5396,7 @@ function windowLabel(lg, games) {
 }
 
 function buildPages() {
+  try { hubFix(); } catch (e) {}
   var wm = CONFIG.view !== 'matchup' ? wrapMode() : '';
   var sbNow = null; try { sbNow = sbOn(); } catch (e) {}
   if (wm && wrap.built === wm && !sbNow) {           // THE WIRE WRAP: its screens instead of the normal rotation (after Super Bowl night's hour)
@@ -6691,8 +6694,96 @@ function rmSay() {                                  // this screen, to the remot
   }, 300 + Math.random() * 2200);
 }
 function rmRedraw() { buildPages(); if (CONFIG.view === 'matchup') state.pageIndex = 0; if (!rmMainHold()) { renderPage(); scheduleRotate(); } }
+/* =========== ONE TRIGGER FOR THE SCREENS AND THE LIGHTS (Dec 14) ===========
+   Each TV used to find out about a score on its own (every 30 s, each on its own clock) and the lights on theirs, so they
+   went off up to a minute apart. Now whoever sees a football score first, the tablet or any TV, sends it through the
+   tablet ({cmd:'score'} on the remote's channel); every TV puts the new score on the game right away and goes through
+   its usual steps (the touchdown package, the jump, the red zone), and the lights play (the tablet waits ~0.8 s so the
+   lights land with the package). The score is held until the TV's own feed catches up (4 minutes at most), so an older
+   copy of the feed can't take it back and set it off twice. Only through the tablet (never ntfy.sh). ?hubscores=0 off */
+var hubTot = {}, hubHold = {}, hubN = 0;
+function hubOn() { return !!(CONFIG.hubScores && rm.topic && NTFY.indexOf('/hub/') > 0 && !OUTER && !DEMO); }
+function hubId(g) { return String(g.eid || String(g.id || '').replace(/^espn/, '')); }
+function hubGames() {
+  var out = [], seen = [], i, add = function (L, lg) { for (var j = 0; j < (L || []).length; j++) if (L[j] && L[j].teams && seen.indexOf(L[j]) < 0) { seen.push(L[j]); out.push({ g: L[j], lg: lg }); } };
+  var F = ['nfl', 'ncaaf'];
+  for (i = 0; i < F.length; i++) { if (state.data[F[i]]) add(state.data[F[i]].games, F[i]); if (crawlFull[F[i]]) add(crawlFull[F[i]].games, F[i]); }
+  if (rm.extra && (rm.extra.lg === 'nfl' || rm.extra.lg === 'ncaaf')) add([rm.extra.g], rm.extra.lg);
+  if (CONFIG.view === 'matchup') { try { var A = muAll(); for (i = 0; i < A.length; i++) if (A[i].lg === 'nfl' || A[i].lg === 'ncaaf') add([A[i].g], A[i].lg); } catch (e) {} }
+  return out;
+}
+function hubSame(m, x) {
+  if (x.lg !== m.lg) return false;
+  if (m.id && hubId(x.g) === String(m.id)) return true;
+  return !!(m.away && m.home && x.g.teams.away.abbreviation === m.away && x.g.teams.home.abbreviation === m.home);
+}
+function hubSet(g, a, h) {                           // the new score on this copy of the game
+  var t = g.scores && g.scores.total;
+  if (!t) { g.scores = g.scores || {}; t = g.scores.total = {}; }
+  t.away = typeof t.away === 'number' ? a : String(a); t.home = typeof t.home === 'number' ? h : String(h);
+  var c = compOf(g);
+  if (c && c.competitors) for (var i = 0; i < c.competitors.length; i++) c.competitors[i].score = String(c.competitors[i].homeAway === 'home' ? h : a);
+}
+function hubFix() {                                  // held scores back on any copy of the feed that's behind
+  var k, any = false, now = new Date().getTime();
+  for (k in hubHold) if (hubHold.hasOwnProperty(k)) { if (now > hubHold[k].until) delete hubHold[k]; else any = true; }
+  if (!any) return;
+  var L = hubGames();
+  for (var i = 0; i < L.length; i++) {
+    var x = L[i], hk = x.lg + ':' + hubId(x.g), H = hubHold[hk];
+    if (!H) continue;
+    var a = num(scoreOf(x.g, 'away')), h = num(scoreOf(x.g, 'home'));
+    if (a < H.a || h < H.h) { hubSet(x.g, Math.max(a, H.a), Math.max(h, H.h)); x.g.hubAt = H.at; }   // (each copy: the bottom bar's, the matchup screen's...; scores only go up)
+  }
+}
+function hubScore(m) {                               // a score from the tablet or another TV
+  if (!hubOn() || !m || m.from === rm.id || (m.lg !== 'nfl' && m.lg !== 'ncaaf')) return;
+  var a = +m.a, h = +m.h, L = hubGames(), hit = false, now = new Date().getTime(), i;
+  if (isNaN(a) || isNaN(h)) return;
+  for (i = 0; i < L.length; i++) {
+    var x = L[i];
+    if (!hubSame(m, x)) continue;
+    var ca = num(scoreOf(x.g, 'away')), ch = num(scoreOf(x.g, 'home'));
+    hubTot[x.lg + ':' + hubId(x.g)] = { a: Math.max(a, ca), h: Math.max(h, ch) };
+    if (a <= ca && h <= ch) continue;                                // this screen has it already
+    a = Math.max(a, ca); h = Math.max(h, ch);
+    hubSet(x.g, a, h); x.g.hubAt = now;
+    if (m.play) { var c = compOf(x.g); if (c) { c.situation = c.situation || {}; if (!c.situation.lastPlay || c.situation.lastPlay.text !== m.play) c.situation.lastPlay = { text: String(m.play), type: { text: String(m.ptype || '') } }; } }
+    hubHold[x.lg + ':' + hubId(x.g)] = { a: a, h: h, at: now, until: now + 4 * 60000 };
+    hit = true;
+  }
+  if (hit) hubKick();
+}
+var hubLater = false;
+function hubKick() {                                 // the usual after-a-refresh steps, with the new score
+  if (state.refreshing && !state.pages.length) { hubLater = true; return; }
+  hubN++;
+  try {
+    var hit = detectJump();
+    buildPages(); tdPreload();
+    var jumped = koBusy() ? false : (tdJump(hit) ? false : jumpTo(hit));
+    refreshRender(jumped); if (jumped) scheduleRotate(); renderCrawl();
+  } catch (e) {}
+}
+function hubScan() {                                 // after this screen's own refresh: scores it saw before anyone told it
+  if (!hubOn()) return;
+  var L = hubGames(), now = new Date().getTime();
+  for (var i = 0; i < L.length; i++) {
+    var x = L[i], g = x.g, k = x.lg + ':' + hubId(g), a = num(scoreOf(g, 'away')), h = num(scoreOf(g, 'home')), was = hubTot[k];
+    hubTot[k] = { a: Math.max(a, was ? was.a : 0), h: Math.max(h, was ? was.h : 0) };
+    if (!was || !(a > was.a || h > was.h) || !(g.live || (isFinal(g) && now - parseDate(g.date).getTime() < 6 * 3600000))) continue;
+    var lp = ((compOf(g) || {}).situation || {}).lastPlay || {};
+    try {
+      var xr = new XMLHttpRequest();
+      xr.open('POST', NTFY + rm.topic, true);
+      xr.send(JSON.stringify({ cmd: 'score', src: 'tv', from: rm.id, screen: rmScreen(), lg: x.lg, id: hubId(g), away: g.teams.away.abbreviation, home: g.teams.home.abbreviation, a: a, h: h,
+                               play: String(lp.text || '').slice(0, 240), ptype: String((lp.type && lp.type.text) || ''), t: now }));
+    } catch (e) {}
+  }
+}
 function rmMsg(m) {
   if (!m || !m.cmd || m.cmd === 'here') return;
+  if (m.cmd === 'score') return hubScore(m);                           // one trigger (Dec 14)
   if (m.cmd === 'ping') return rmSay();
   if (!rmFor(m.to)) return;
   if (m.cmd === 'reload') {                                            // the remote's REFRESH SCREENS: start this page over (the newest version, a fresh line)
@@ -10429,6 +10520,7 @@ function winFresh(g, lg) {                      // first look at a game that's a
 }
 var favTrack = {}, FAV_JUMP_LEAGUES = ['nfl', 'ncaaf', 'mlb', 'nhl'];
 function detectJump() {
+  try { hubFix(); } catch (e) {}                                     // a score the tablet sent stays, whatever copy of the feed came in (Dec 14)
   if (CONFIG.view === 'matchup') return null;                         // one game only: nothing to jump to
   var ftg = featuredGames(), hit = null, now = new Date().getTime(), i, next = {};
   // a score in a game that was a CLOSE game at the last check
@@ -11422,6 +11514,7 @@ function fastRefresh() {
   }
   function done() {
     loadPtDetails(function () {
+      try { hubFix(); } catch (e) {}
       panelPhotoCheck();
       var hit = detectJump();
       buildPages();
@@ -16591,6 +16684,7 @@ function refreshAll() {
             if (res.games[k].live) anyLive = true;
           }
           state.data[lg] = res;
+          try { hubFix(); } catch (e) {}                               // a score the tablet already sent stays (one trigger)
           checkChampion(lg);
           done();
         });
@@ -16619,6 +16713,7 @@ function refreshAll() {
             loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadYear, loadTrackers, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadCup, loadCr7, loadHs, loadRecruits, loadSmall, loadWweCards, loadRecords, loadWrap], function () {
     runAll([loadChampBackfill, loadCrawlFull, rmExtraFresh, loadPtDetails, loadStandings, loadCfpConf, loadConfChamps, loadBowls, loadBowlSched, loadHeisman, loadCfpGames, loadNflWeek], function () {
     loadInjuries(function () {
+      try { hubFix(); } catch (e) {}
       panelPhotoCheck();            // upset / close-game score / Bears TD / your team won; new highlight photo
       for (var swId in spotWait) lateSpot(swId);
       try { bzbWatch(); } catch (e) {}              // basketball: a shot as time ran out?
@@ -16627,6 +16722,8 @@ function refreshAll() {
       var jumped = koBusy() ? false : (tdJump(hit) ? false : jumpTo(hit));   // a touchdown elsewhere: the team's animal runs across first
       if (!jumped && cr7Jump()) jumped = true;      // Ronaldo or Messi scored: his screen
       refreshRender(jumped); if (jumped) scheduleRotate(); crunchJump(); renderCrawl(); renderFoot(errs);
+      try { hubScan(); } catch (e) {}                                  // scores this screen saw first: to the others (Dec 14)
+      if (hubLater) { hubLater = false; hubKick(); }
       state.refreshing = false;
       if (errs < CONFIG.leagues.length) snapSave();
       setTimeout(refreshAll, wait * 1000);
