@@ -280,6 +280,88 @@
   .cfpb .cfptro { position: absolute; right: -1%; top: 0; width: 20%; height: 100%; opacity: 0.2; text-align: center; pointer-events: none; }
   .cfpb .cfptro img { height: 100%; }
   #updated .hpw { color: #fff; background: #c62828; padding: 0 0.8vw; border-radius: 0.4vh; font-weight: 800; letter-spacing: 0.05vw; }
+  /* bowl season, video-game style (Dec 15): Anton (SIL OFL, fonts/) */
+  @font-face { font-family: 'Anton'; src: url('fonts/Anton-Regular.ttf') format('truetype'); font-display: swap; }
+  .ptv.gs { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; background: #05070d; }
+  .ptv.gs .gsbg, .ptv.gs .gsfield, .ptv.gs .gstex { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+  .ptv.gs .gsfield { background: radial-gradient(ellipse at 50% 30%, #1c5a2c 0%, #0d2c16 55%, #05100a 100%); background: -webkit-radial-gradient(50% 30%, ellipse, #1c5a2c 0%, #0d2c16 55%, #05100a 100%); }
+  .ptv.gs .gstex { background: repeating-linear-gradient(115deg, rgba(255,255,255,0.035) 0, rgba(255,255,255,0.035) 0.2vh, transparent 0.2vh, transparent 1.3vh); background: -webkit-repeating-linear-gradient(-25deg, rgba(255,255,255,0.035) 0, rgba(255,255,255,0.035) 0.2vh, transparent 0.2vh, transparent 1.3vh); }
+  .gs .gsst { position: absolute; top: -10%; bottom: -10%; width: 0.8vw; -webkit-transform: skewX(-15deg); transform: skewX(-15deg); opacity: 0.9; }
+  .gs .gsctr { position: absolute; left: 50%; top: -5%; bottom: -5%; width: 16vw; margin-left: -8vw; -webkit-transform: skewX(-15deg); transform: skewX(-15deg); background: #0b1020; border-left: 0.6vh solid #f5b800; border-right: 0.6vh solid #f5b800; box-shadow: 0 0 6vh rgba(0,0,0,0.7); }
+  .gs .gsbn { position: absolute; left: 50%; top: 3.5vh; -webkit-transform: translateX(-50%) skewX(-12deg); transform: translateX(-50%) skewX(-12deg); background: #f5b800; color: #0b1020; padding: 0.6vh 2.6vw; font-family: 'Anton', 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 4.6vh; letter-spacing: 0.25vw; white-space: nowrap; z-index: 3; box-shadow: 0 1vh 3vh rgba(0,0,0,0.5); }
+  .gs .gssub { position: absolute; left: 0; right: 0; top: 11.6vh; text-align: center; font-size: 2.3vh; font-weight: 800; letter-spacing: 0.25vw; color: #e8edf8; z-index: 3; text-shadow: 0 0.2vh 0.8vh #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gs .gstm { position: absolute; top: 19vh; width: 37vw; z-index: 2; }
+  .gs .gstm.l { left: 3vw; } .gs .gstm.r { right: 3vw; text-align: right; }
+  .gs .gsnm { font-family: 'Anton', 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 9vh; line-height: 1.05; font-style: italic; color: #fff; text-shadow: 0 0.7vh 0 rgba(0,0,0,0.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1vw; }
+  .gs .gstm.r .gsnm { padding-right: 0; padding-left: 1vw; }
+  .gs .gsnk { font-size: 2.8vh; font-weight: 800; letter-spacing: 0.5vw; color: rgba(255,255,255,0.88); margin-top: 0.6vh; }
+  .gs .gsrt { margin-top: 3vh; } .gs .gsrt div { height: 4.4vh; line-height: 4.4vh; font-weight: 800; font-size: 2.3vh; letter-spacing: 0.15vw; white-space: nowrap; }
+  .gs .gsrt em { font-style: normal; display: inline-block; width: 4vw; color: rgba(255,255,255,0.85); vertical-align: middle; }
+  .gs .gsbar { display: inline-block; width: 20vw; height: 1.9vh; background: rgba(0,0,0,0.35); position: relative; vertical-align: middle; -webkit-transform: skewX(-20deg); transform: skewX(-20deg); }
+  .gs .gsbar i { position: absolute; left: 0; top: 0; bottom: 0; background: #fff; } .gs .gstm.r .gsbar i { left: auto; right: 0; }
+  .gs .gsrt strong { font-family: 'Anton', 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: normal; font-size: 3.6vh; display: inline-block; width: 4vw; text-align: center; vertical-align: middle; }
+  .gs .gstm.r .gsrt em, .gs .gstm.r .gsrt strong { text-align: center; }
+  .gs .gsvs { position: absolute; left: 50%; top: 31vh; width: 12vh; height: 12vh; margin-left: -6vh; line-height: 12vh; text-align: center; -webkit-transform: skewX(-12deg); transform: skewX(-12deg); background: #0b1020; border: 0.5vh solid #f5b800;
+              font-family: 'Anton', 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 7vh; color: #fff; z-index: 3; box-shadow: 0 0 5vh rgba(245,184,0,0.45); }
+  .gs .gsko { position: absolute; left: 0; right: 0; top: 48vh; text-align: center; z-index: 3; }
+  .gs .gsko i { display: block; font-style: normal; font-weight: 800; letter-spacing: 0.4vw; color: #9aa6c4; font-size: 2.1vh; }
+  .gs .gsko b { font-family: 'Anton', 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: normal; font-size: 7vh; color: #fff; }
+  .gs .gswp { position: absolute; left: 10vw; right: 10vw; bottom: 5vh; z-index: 4; }
+  .gs .gslab { text-align: center; font-weight: 800; letter-spacing: 0.5vw; font-size: 2.1vh; color: #f5d36b; margin-bottom: 0.9vh; text-shadow: 0 0.2vh 0.6vh #000; }
+  .gs .gslab span { font-size: 1.9vh; letter-spacing: 0.15vw; color: #fff; margin: 0 1.5vw; }
+  .gs .gsmeter { height: 3.2vh; -webkit-transform: skewX(-20deg); transform: skewX(-20deg); border: 0.3vh solid rgba(255,255,255,0.6); white-space: nowrap; overflow: hidden; }
+  .gs .gsmeter div { display: inline-block; height: 100%; line-height: 3.2vh; font-family: 'Anton', 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 2.3vh; padding: 0 1vw; -webkit-box-sizing: border-box; box-sizing: border-box; vertical-align: top; color: #fff; }
+  .gs .gshd { position: absolute; left: 3vw; right: 3vw; top: 2vh; font-size: 2.2vh; font-weight: 700; letter-spacing: 0.15vw; color: #c9d3ee; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 2; }
+  .gs .gshd b { color: #f5b800; margin-right: 1.2vw; font-weight: 900; }
+  .gs .gsbig { position: absolute; left: 0; right: 0; top: 8vh; text-align: center; white-space: nowrap; z-index: 2; }
+  .gs .gsp { display: inline-block; vertical-align: middle; position: relative; width: 36vw; height: 24vh; -webkit-transform: skewX(-10deg); transform: skewX(-10deg); text-align: left; box-shadow: 0 2vh 5vh rgba(0,0,0,0.6); -webkit-box-sizing: border-box; box-sizing: border-box; padding: 6vh 0 0 2.6vw; }
+  .gs .gsp.lost { opacity: 0.5; }
+  .gs .gspn { font-family: 'Anton', 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 6.4vh; line-height: 1; color: #fff; max-width: 21vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gs .gspk { font-weight: 800; font-size: 2.2vh; letter-spacing: 0.4vw; color: rgba(255,255,255,0.85); margin-top: 0.6vh; }
+  .gs .gss { position: absolute; right: 2.4vw; top: 50%; margin-top: -8.5vh; font-family: 'Anton', 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: normal; font-size: 15vh; line-height: 17vh; color: #fff; }
+  .gs .gsposs { position: absolute; left: 1.6vw; top: 2vh; width: 0; height: 0; border-left: 2vh solid #f5b800; border-top: 1.3vh solid transparent; border-bottom: 1.3vh solid transparent; }
+  .gs .gsmid { display: inline-block; vertical-align: middle; width: 16vw; }
+  .gs .gsq { font-family: 'Anton', 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 5.6vh; color: #f5b800; } .gs .gsc { font-family: 'Anton', 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 6.4vh; color: #fff; }
+  .gs .gsmom { position: absolute; left: 20vw; right: 20vw; top: 38vh; z-index: 2; }
+  .gs .gsm { position: relative; height: 2.8vh; -webkit-transform: skewX(-20deg); transform: skewX(-20deg); border: 0.3vh solid rgba(255,255,255,0.55); white-space: nowrap; }
+  .gs .gsseg { display: inline-block; width: 10%; height: 100%; vertical-align: top; -webkit-box-shadow: inset -0.2vh 0 0 rgba(0,0,0,0.4); box-shadow: inset -0.2vh 0 0 rgba(0,0,0,0.4); }
+  .gs .gsnd { position: absolute; top: -1.3vh; bottom: -1.3vh; width: 0.9vh; margin-left: -0.45vh; background: #fff; box-shadow: 0 0 1.6vh #fff; -webkit-transition: left 1.2s ease; transition: left 1.2s ease; }
+  .gs .gsbug { position: absolute; left: 7vw; right: 7vw; top: 48vh; height: 8vh; line-height: 8vh; white-space: nowrap; -webkit-transform: skewX(-14deg); transform: skewX(-14deg); box-shadow: 0 1.4vh 4vh rgba(0,0,0,0.6); z-index: 2; background: #0b1020; }
+  .gs .gsbt { display: inline-block; width: 21%; height: 100%; vertical-align: top; text-align: center; font-family: 'Anton', 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 3.8vh; color: #fff; }
+  .gs .gsbt b { font-weight: normal; font-size: 5vh; margin: 0 0.6vw; }
+  .gs .gsbm { display: inline-block; width: 58%; height: 100%; vertical-align: top; text-align: center; font-family: 'Anton', 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 3.8vh; color: #fff; overflow: hidden; }
+  .gs .gsbm em, .gs .gsdd { font-style: normal; color: #f5b800; } .gs .gsdd { margin-left: 2vw; }
+  .gs .gsto { display: inline-block; vertical-align: middle; margin-left: 0.4vw; line-height: 0; } .gs .gsto i { display: inline-block; width: 1.5vw; height: 0.8vh; margin-left: 0.3vw; background: #f5b800; } .gs .gsto i.u { background: rgba(255,255,255,0.25); }
+  .gs .gsdrv { position: absolute; left: 50%; top: 60vh; -webkit-transform: translateX(-50%) skewX(-12deg); transform: translateX(-50%) skewX(-12deg); background: rgba(11,16,32,0.92); border: 0.2vh solid rgba(245,184,0,0.6); padding: 0.9vh 2.4vw; font-weight: 800; font-size: 2.4vh; letter-spacing: 0.25vw; color: #fff; white-space: nowrap; z-index: 2; }
+  .gs .gsdrv b { color: #f5b800; }
+  .gs .gslp { position: absolute; left: 6vw; right: 6vw; top: 67.5vh; text-align: center; font-size: 2.3vh; font-weight: 600; color: #dfe5f3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 2; }
+  .gs .gslp b { color: #f5b800; font-weight: 900; letter-spacing: 0.2vw; margin-right: 0.8vw; }
+  .gs .gsdc { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 40; -webkit-animation: gsIn 0.5s ease-out both; animation: gsIn 0.5s ease-out both; }
+  .gs .gsdw { position: absolute; left: -10%; right: -10%; top: 17vh; height: 26vh; -webkit-transform: skewY(-5deg); transform: skewY(-5deg); box-shadow: 0 0 0 1.3vh #0b1020, 0 0 0 2vh #f5b800; }
+  .gs .gsdt { position: absolute; left: 50%; top: 22vh; -webkit-transform: translateX(-50%); transform: translateX(-50%); white-space: nowrap; box-shadow: 0 1.4vh 4vh rgba(0,0,0,0.6); }
+  .gs .gsdt div { display: inline-block; vertical-align: top; background: #0b1020; padding: 1.6vh 2.4vw; text-align: center; border-right: 0.2vh solid #1d2645; }
+  .gs .gsdt i { display: block; font-style: normal; font-weight: 800; font-size: 2vh; letter-spacing: 0.4vw; color: #9aa6c4; } .gs .gsdt b { font-family: 'Anton', 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: normal; font-size: 6vh; color: #fff; }
+  .gs .gsdt .hd { background: #f5b800; } .gs .gsdt .hd i, .gs .gsdt .hd b { color: #0b1020; }
+  .gs .gsdsc { position: absolute; left: 50%; top: 40vh; -webkit-transform: translateX(-50%) skewX(-12deg); transform: translateX(-50%) skewX(-12deg); white-space: nowrap; font-family: 'Anton', 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 4.6vh; }
+  .gs .gsdsc span { display: inline-block; padding: 0.4vh 2vw; color: #fff; }
+  .gs .gsstat { display: none; }
+  body.mview .gs .gsstat { display: block; position: absolute; left: 5vw; right: 5vw; top: 85vh; text-align: center; white-space: nowrap; z-index: 2; }
+  body.mview .gs .gsstat div { display: inline-block; margin: 0 0.6vw; padding: 0.8vh 1.4vw; background: rgba(11,16,32,0.88); -webkit-transform: skewX(-12deg); transform: skewX(-12deg); border-bottom: 0.4vh solid #f5b800; }
+  body.mview .gs .gsstat b { font-family: 'Anton', 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: normal; font-size: 4vh; color: #fff; }
+  body.mview .gs .gsstat i { font-style: normal; font-weight: 800; font-size: 1.8vh; letter-spacing: 0.25vw; color: #9aa6c4; margin: 0 1vw; vertical-align: 0.6vh; }
+  body.mview .gs .gsbig { top: 8vh; } body.mview .gs .gsp { height: 30vh; padding-top: 8vh; } body.mview .gs .gspn { font-size: 7.6vh; } body.mview .gs .gspk { font-size: 2.6vh; }
+  body.mview .gs .gss { font-size: 19vh; line-height: 21vh; margin-top: -10.5vh; } body.mview .gs .gsq { font-size: 6.6vh; } body.mview .gs .gsc { font-size: 7.6vh; }
+  body.mview .gs .gsmom { top: 44vh; } body.mview .gs .gsbug { top: 54vh; height: 10vh; line-height: 10vh; } body.mview .gs .gsbt, body.mview .gs .gsbm { font-size: 4.6vh; } body.mview .gs .gsbt b { font-size: 6vh; }
+  body.mview .gs .gsdrv { top: 68vh; font-size: 2.8vh; } body.mview .gs .gslp { top: 76.5vh; font-size: 2.8vh; } body.mview .gs .gshd { font-size: 2.4vh; }
+  body.mview .gs .gstm { top: 25vh; } body.mview .gs .gsnk { font-size: 3.2vh; } body.mview .gs .gsrt div { height: 5.4vh; line-height: 5.4vh; font-size: 2.8vh; }
+  body.mview .gs .gsrt strong { font-size: 4.4vh; } body.mview .gs .gsvs { top: 38vh; } body.mview .gs .gsko { top: 56vh; } body.mview .gs .gsko b { font-size: 9vh; } body.mview .gs .gsbn { top: 5vh; font-size: 5.6vh; } body.mview .gs .gssub { top: 14vh; font-size: 2.6vh; }
+  body.mview .gs .gsdw { top: 22vh; height: 30vh; } body.mview .gs .gsdt { top: 28vh; } body.mview .gs .gsdsc { top: 48vh; }
+  body.mview .gs .gspn { font-size: 7vh; max-width: 19vw; } body.mview .gs .gsnm { font-size: 9.6vh; }
+  body.mview.narrow .gs .gsstat { left: 1vw; right: 1vw; } body.mview.narrow .gs .gsstat b { font-size: 3.4vh; } body.mview.narrow .gs .gsstat div { margin: 0 0.25vw; padding: 0.8vh 0.7vw; } body.mview.narrow .gs .gsstat i { margin: 0 0.5vw; letter-spacing: 0.1vw; font-size: 1.5vh; }
+  .narrow .gs .gsrt em, .narrow .gs .gsrt strong { width: 5.5vw; } .narrow .gs .gsbar { width: 14vw !important; }
+  .narrow .gs .gspn { font-size: 4.6vh; max-width: 17vw; } .narrow .gs .gss { font-size: 11vh; line-height: 13vh; margin-top: -6.5vh; } .narrow .gs .gsnm { font-size: 7vh; } .narrow .gs .gsbar { width: 16vw; }
+  body.mview.narrow .gs .gspn { font-size: 5.4vh; } body.mview.narrow .gs .gss { font-size: 13vh; line-height: 15vh; margin-top: -7.5vh; } body.mview.narrow .gs .gsnm { font-size: 8vh; }
+  @-webkit-keyframes gsIn { from { opacity: 0; } to { opacity: 1; } } @keyframes gsIn { from { opacity: 0; } to { opacity: 1; } }
   /* the playoffs (Dec 14): NFL bracket, series */
   .cfpb.nflb { height: 66vh; } .cfpb.nflb .br2 { height: 3.8vh; line-height: 3.8vh; font-size: 2vh; } .cfpb.nflb .br2 + .br2 { margin-top: 0.3vh; } .cfpb.nflb .sd { width: 3vh; font-size: 2vh; } .cfpb.nflb .br2 .rc.scr { font-size: 2.5vh; }
   .cfpb.nflb .bx { height: 7.9vh; } .cfpb.nflb .bx.bye { height: 3.8vh; } .nflb .byet { position: absolute; right: 0; top: 0; height: 3.8vh; line-height: 3.8vh; font-size: 1.5vh; font-weight: 800; letter-spacing: 0.2vw; color: #0b1220; background: #9aa6c4; padding: 0 0.6vw; }
@@ -3263,6 +3345,7 @@ var CONFIG = {
   playoffPictureFrom: { nba: '02-16', nhl: '02-09', mlb: '07-16', wnba: '07-21' },   // month-day each season, about when the All-Star break ends
   cfpOdds: true,         // college football: a "CFP chances" screen after the Top 25 (the 25 best chances to make the playoff, ESPN's Football Power Index) (?cfpodds=0 off)
   cfpBracket: true,      // once the CFP rankings are out: a 12-team CFP bracket screen before the Top 25 (?cfpbracket=0 off)
+  gameSkin: true,        // bowl season (Dec 13 - the title game): college football game screens in a video-game style: GAME DAY before kickoff, big team panels, momentum, a score bar, the scoring drive (?gameskin=0 off)
   postOnly: true,        // once a league's playoffs start: its playoff screens instead of the regular season's standings, Top 25, power rankings and stat leaders (?postonly=0 off)
   cfbAwards: true,       // December and January: the season's college football award winners, with their pictures (?awards=0 off)
   hubScores: true,       // one trigger (Dec 14): whoever sees a football score first (the tablet or a TV) tells the others through the tablet, so the screens and the lights go together (?hubscores=0 off)
@@ -3578,6 +3661,7 @@ function readParams() {
     if (k === 'hubscores') CONFIG.hubScores = v !== '0';
     if (k === 'awards') CONFIG.cfbAwards = v !== '0';
     if (k === 'postonly') CONFIG.postOnly = v !== '0';
+    if (k === 'gameskin') CONFIG.gameSkin = v !== '0';
     if (k === 'tdrunmine') CONFIG.tdRunMine = v !== '0';
     if (k === 'picture') CONFIG.playoffPicture = v !== '0';
     if (k === 'nbacup') CONFIG.nbaCupOn = v !== '0';
@@ -8150,7 +8234,13 @@ function loadPtDetails(cb) {
         det.recent = recentPlays(data);
         var cd = data.drives && data.drives.current;
         det.driveInfo = cd ? { start: (cd.start && cd.start.text) || '', plays: cd.offensivePlays !== undefined ? cd.offensivePlays : ((cd.plays || []).length || ''),
-                               yards: cd.yards, team: cd.team && (cd.team.abbreviation || cd.team.id), tid: cd.team && cd.team.id ? String(cd.team.id) : '' } : null;
+                               yards: cd.yards, team: cd.team && (cd.team.abbreviation || cd.team.id), tid: cd.team && cd.team.id ? String(cd.team.id) : '',
+                               time: (cd.timeElapsed && cd.timeElapsed.displayValue) || '' } : null;
+        var tdd = null, dl = (data.drives && data.drives.previous) || [];          // the latest touchdown drive (the scoring drive card, Dec 15)
+        if (cd && /touchdown|^td$/i.test(String(cd.result || cd.displayResult || ''))) tdd = cd;
+        for (var di = dl.length - 1; di >= 0 && !tdd && di >= dl.length - 3; di--) if (/touchdown|^td$/i.test(String(dl[di].result || dl[di].displayResult || ''))) tdd = dl[di];
+        det.tdDrive = tdd ? { id: String(tdd.id || ''), tid: tdd.team && tdd.team.id ? String(tdd.team.id) : '', plays: tdd.offensivePlays !== undefined ? tdd.offensivePlays : ((tdd.plays || []).length || ''),
+                              yards: tdd.yards, time: (tdd.timeElapsed && tdd.timeElapsed.displayValue) || '' } : null;
         var lpp = cd && cd.plays && cd.plays.length ? cd.plays[cd.plays.length - 1] : null;
         det.lastSpots = lpp && lpp.start && lpp.end ? { id: lpp.id, s: lpp.start.yardsToEndzone, e: lpp.end.yardsToEndzone, tid: cd.team && cd.team.id ? String(cd.team.id) : '' } : null;
         var le = lpp && lpp.end;                                         // the down, distance and spot after the latest play: the field's backup
@@ -8841,6 +8931,114 @@ function awardsHTML(pg) {
       '<div class="awnm">' + esc(q.name) + '</div><div class="awps">' + awdWho(q) + '</div></div></div>';
   }
   return h + '</div>';
+}
+/* =========== BOWL SEASON IN A VIDEO-GAME STYLE (Dec 15) ===========
+   College football game screens (main TV and matchup screen) from Dec 13 through the national title game, in the style of
+   a football video game's broadcast (our own drawing: no game's graphics or logos; the font is Anton, free under the OFL,
+   in fonts/):
+   - before kickoff, GAME DAY: the screen split on a slant in the two teams' colors, each school's name with OFF / DEF / ST
+     ratings (ESPN's FPI efficiencies, 0-100, put on a 60-99 scale like a game's), a VS column with the kickoff countdown,
+     and ESPN's win chance along the bottom;
+   - during the game: big slanted team panels with the scores (an arrow for who has the ball), the quarter and clock, a
+     MOMENTUM meter (ESPN's win chance as it moves), a score bar (timeouts, down & distance, ball on), the current drive
+     and the last play;
+   - after a touchdown (once the package is done): the SCORING DRIVE card, plays, yards and time.
+   Everything else that plays on the game screen (the touchdown package, red zone, turnovers...) plays over it. ?gameskin=0 */
+var gsRate = { at: 0, t: {} }, GSR_KEY = 'fcw_gsrate';
+try { var gr0 = JSON.parse(window.localStorage.getItem(GSR_KEY)); if (gr0 && gr0.t) gsRate = gr0; } catch (e) {}
+function gsSeason() { var n = new Date(); return (n.getMonth() === 11 && n.getDate() >= 13) || (n.getMonth() === 0 && n.getDate() <= 31); }
+function gsOn(g, lg) { return !!(CONFIG.gameSkin && lg === 'ncaaf' && gsSeason() && g && g.teams && !CONFIG.statsView); }
+function loadGsRatings(cb) {
+  var now = new Date().getTime(), n = new Date(), season = n.getMonth() === 0 ? n.getFullYear() - 1 : n.getFullYear();
+  if (DEMO || !CONFIG.gameSkin || !gsSeason() || !inList(CONFIG.leagues, 'ncaaf') || now - gsRate.at < 12 * 3600000) return cb();
+  gsRate.at = now;
+  getJSON('https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/' + season + '/powerindex?limit=300', function (err, d) {
+    var items = (!err && d && d.items) || [], T = {}, n2 = 0;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i], m = String((it.team && it.team.$ref) || '').match(/teams\/(\d+)/), E = it.efficiencies || [], o = {};
+      if (!m) continue;
+      for (var k = 0; k < E.length; k++) { var nm = String(E[k].name || ''); if (nm === 'offefficiency') o.off = +E[k].value; if (nm === 'defefficiency') o.def = +E[k].value; if (nm === 'stefficiency') o.st = +E[k].value; }
+      if (o.off >= 0 || o.def >= 0) { T[m[1]] = o; n2++; }
+    }
+    if (n2 >= 50) { gsRate = { at: now, t: T }; try { window.localStorage.setItem(GSR_KEY, JSON.stringify(gsRate)); } catch (e) {} }
+    cb();
+  });
+}
+function gsRating(v) { return v >= 0 && !isNaN(v) ? Math.max(60, Math.min(99, Math.round(60 + v * 0.39))) : null; }
+function gsTeam(t, lg) {
+  var look = teamLook(t, lg) || {}, c = panelColor(t, lg), a = String(look.alt || '').replace('#', '');
+  if (!/^[0-9a-f]{6}$/i.test(a) || a.toLowerCase() === c.toLowerCase()) a = 'ffffff';
+  var sch = schoolName(t) || t.name || t.abbreviation, nk = String(t.name || '').replace(sch, '').replace(/^\s+/, '') || t.short || '';
+  return { c: c, a: a, school: String(sch).toUpperCase(), nick: String(nk).toUpperCase(), ab: t.abbreviation, r: gsRate.t[String(t.tid || t.id || '')] || null };
+}
+function gsShade(hex, f) { var o = ''; for (var i = 0; i < 3; i++) { var v = Math.max(0, Math.min(255, Math.round(parseInt(hex.substr(i * 2, 2), 16) * f))); o += (v < 16 ? '0' : '') + v.toString(16); } return o; }
+function gsHTML(g, kind, lg) {
+  var c = compOf(g) || {}, s = c.situation || {}, A = g.teams.away, H = g.teams.home, ta = gsTeam(A, lg), th = gsTeam(H, lg);
+  var ca = sideComp(c, 'away') || {}, ch = sideComp(c, 'home') || {}, det = ptDetail[g.eid] || {}, fin = isFinal(g), pre = !g.live && !fin;
+  var ev = String((g.tag || g.note || kind[1] || '')).toUpperCase(), bc = tvLine(g, c, lg);
+  var ven = c.venue ? (c.venue.fullName || '') + (c.venue.address && c.venue.address.city ? ' · ' + c.venue.address.city + (c.venue.address.state ? ', ' + c.venue.address.state : '') : '') : '';
+  var wp = winProbOf(g, det), k;
+  if (pre) {
+    var rt = function (T, right) {
+      if (!T.r) return '';
+      var L = [['OFF', gsRating(T.r.off)], ['DEF', gsRating(T.r.def)], ['ST', gsRating(T.r.st)]], h = '<div class="gsrt">';
+      for (var i = 0; i < 3; i++) if (L[i][1] !== null) h += '<div><em>' + L[i][0] + '</em><span class="gsbar"><i style="width:' + Math.round((L[i][1] - 50) * 2) + '%"></i></span><strong>' + L[i][1] + '</strong></div>';
+      return h + '</div>';
+    };
+    var tm = function (T, cp, side) { var rec = recOf(cp, 'total'); return '<div class="gstm ' + side + '"><div class="gsnm">' + esc(T.school) + '</div><div class="gsnk">' + esc(T.nick) + (rec ? ' · ' + esc(rec) : '') + '</div>' + rt(T) + '</div>'; };
+    var ko = parseDate(g.date), left = ko.getTime() - new Date().getTime();
+    var mid = left > 0 && left < 3 * 3600000 ? '<i>KICKOFF IN</i><b class="sbcd" data-t="' + ko.getTime() + '">' + sbLeft(ko.getTime()) + '</b>' : '<i>KICKOFF</i><b>' + esc(timeStr(ko)) + '</b>';
+    var bg = 'background:linear-gradient(105deg,#' + gsShade(ta.c, 1.15) + ' 0%,#' + ta.c + ' 30%,#' + gsShade(ta.c, 0.7) + ' 49.2%,#' + th.c + ' 50.8%,#' + th.c + ' 70%,#' + gsShade(th.c, 0.75) + ' 100%)';
+    var wph = '';
+    if (wp) { var pa = Math.round((1 - wp.home) * 100); wph = '<div class="gswp"><div class="gslab">WIN CHANCE</div><div class="gsmeter"><div style="width:' + pa + '%;background:#' + gsShade(ta.c, 1.3) + '">' + pa + '%</div><div style="width:' + (100 - pa) + '%;background:#' + gsShade(th.c, 1.3) + ';text-align:right">' + (100 - pa) + '%</div></div></div>'; }
+    return '<div class="ptv gs pre"><div class="gsbg" style="' + bg + '"></div><div class="gstex"></div>' +
+      '<div class="gsst" style="left:41%;background:#' + ta.a + '"></div><div class="gsst" style="left:57%;background:#' + th.a + '"></div>' +
+      '<div class="gsctr"></div><div class="gsbn">' + esc(ev || 'GAME DAY') + '</div><div class="gssub">GAME DAY' + (ven ? ' · ' + esc(ven.toUpperCase()) : '') + (bc ? ' · ' + esc(bc.toUpperCase()) : '') + '</div>' +
+      tm(ta, ca, 'l') + tm(th, ch, 'r') + '<div class="gsvs">VS</div><div class="gsko">' + mid + '</div>' + wph + '</div>';
+  }
+  var sa = scoreOf(g, 'away'), sh = scoreOf(g, 'home'), poss = g.live && s.possession ? String(s.possession) : '';
+  var pA = poss && poss === String((ca.team || {}).id), pH = poss && poss === String((ch.team || {}).id);
+  var winA = fin && num(sa) > num(sh), winH = fin && num(sh) > num(sa);
+  var panel = function (T, score, cls, has, won, lost) {
+    return '<div class="gsp ' + cls + (lost ? ' lost' : '') + '" style="background:linear-gradient(135deg,#' + gsShade(T.c, 1.25) + ',#' + T.c + ' 55%,#' + gsShade(T.c, 0.72) + ')">' +
+      (has ? '<div class="gsposs"></div>' : '') + '<div class="gspn">' + esc(T.school) + '</div><div class="gspk">' + esc(T.nick) + '</div><b class="gss ' + cls + '">' + esc(score) + '</b></div>';
+  };
+  var q = fin ? 'FINAL' : (isHalftime(g) ? 'HALF' : (quarterOf(g) > 4 ? 'OT' : ['1ST', '2ND', '3RD', '4TH'][Math.max(0, quarterOf(g) - 1)] || ''));
+  var clk = fin ? (/OT/i.test(g.detail) ? 'OT' : '') : (isHalftime(g) ? '' : String(((g.raw || {}).status || {}).displayClock || ''));
+  var html = '<div class="ptv gs live' + (fin ? ' done' : '') + (g.live ? ' is-live' : '') + '"><div class="gsfield"></div><div class="gstex"></div>' +
+    '<div class="gshd"><b>' + esc(ev) + '</b>' + esc([bc, ven].join(' · ').replace(/^ · | · $/g, '').toUpperCase()) + '</div>' +
+    '<div class="gsbig">' + panel(ta, sa, 'sa', pA, winA, winH) + '<div class="gsmid"><div class="gsq">' + esc(q) + '</div><div class="gsc">' + esc(clk) + '</div></div>' + panel(th, sh, 'sh', pH, winH, winA) + '</div>';
+  if (wp && g.live) {
+    var aw = (1 - wp.home) * 100, segs = '', at = Math.round(aw / 10);
+    for (k = 0; k < 10; k++) segs += '<div class="gsseg" style="background:#' + (k < at ? gsShade(ta.c, 1.3) : gsShade(th.c, 1.3)) + (Math.abs(k + 0.5 - aw / 10) < 1 ? ';opacity:0.6' : '') + '"></div>';
+    html += '<div class="gsmom"><div class="gslab"><span>' + esc(ta.ab) + ' ' + Math.round(aw) + '%</span>MOMENTUM<span>' + Math.round(100 - aw) + '% ' + esc(th.ab) + '</span></div><div class="gsm">' + segs + '<div class="gsnd" style="left:' + aw.toFixed(1) + '%"></div></div></div>';
+  }
+  var tos = function (which) {
+    var n = timeoutsLeft(g, det, s, which, lg);
+    if (n === undefined || n === null || isNaN(n) || !g.live || isHalftime(g)) return '';
+    var o = '<span class="gsto">'; for (var i = 0; i < 3; i++) o += '<i' + (i < n ? '' : ' class="u"') + '></i>'; return o + '</span>';
+  };
+  var dd = g.live && !isHalftime(g) ? String(s.downDistanceText || s.shortDownDistanceText || '') : '', mid2 = fin ? 'FINAL' + (/OT/i.test(g.detail) ? ' / OT' : '') : (esc(q) + (clk ? ' <em>' + esc(clk) + '</em>' : ''));
+  if (dd) mid2 += '<span class="gsdd">' + esc(dd.toUpperCase()) + '</span>';
+  html += '<div class="gsbug"><div class="gsbt" style="background:#' + ta.c + '">' + esc(ta.ab) + ' <b>' + esc(sa) + '</b>' + tos('away') + '</div><div class="gsbm">' + mid2 + '</div><div class="gsbt" style="background:#' + th.c + '">' + esc(th.ab) + ' <b>' + esc(sh) + '</b>' + tos('home') + '</div></div>';
+  var di = det.driveInfo, lp = s.lastPlay && s.lastPlay.text ? String(s.lastPlay.text) : '';
+  if (g.live && di && di.plays !== '' && di.plays !== undefined && !isHalftime(g)) html += '<div class="gsdrv">CURRENT DRIVE' + (di.team ? ' · ' + esc(String(di.team).toUpperCase()) : '') + ' · <b>' + esc(di.plays) + ' PLAYS</b> · <b>' + esc(di.yards || 0) + ' YDS</b>' + (di.time ? ' · <b>' + esc(di.time) + '</b>' : '') + '</div>';
+  if (g.live && lp) html += '<div class="gslp"><b>LAST PLAY</b> ' + esc(lp.length > 150 ? lp.slice(0, 147) + '...' : lp) + '</div>';
+  var stA = det.stats && det.stats[(ca.team || {}).id], stH = det.stats && det.stats[(ch.team || {}).id];
+  if (stA && stH) {                                  // the matchup screen (full height): the team stats across the bottom
+    var SC = [['TOTAL YARDS', 'totalYards'], ['PASSING', 'netPassingYards'], ['RUSHING', 'rushingYards'], ['1ST DOWNS', 'firstDowns'], ['TURNOVERS', 'turnovers']], sr = '';
+    for (k = 0; k < SC.length; k++) if (stA[SC[k][1]] !== undefined && stH[SC[k][1]] !== undefined) sr += '<div><b>' + esc(stA[SC[k][1]]) + '</b><i>' + SC[k][0] + '</i><b>' + esc(stH[SC[k][1]]) + '</b></div>';
+    if (sr) html += '<div class="gsstat">' + sr + '</div>';
+  }
+  return html + '</div>';
+}
+function gsDriveCard(g, lg, side) {                   // after a touchdown: the scoring drive (if ESPN has it yet)
+  var det = ptDetail[g.eid] || {}, d = det.tdDrive, t = g.teams[side], T = gsTeam(t, lg), c = compOf(g) || {}, cp = sideComp(c, side) || {};
+  if (!d || (d.tid && cp.team && String(cp.team.id) !== d.tid) || d.plays === '' || d.plays === undefined) return '';
+  var ta = gsTeam(g.teams.away, lg), th = gsTeam(g.teams.home, lg);
+  return '<div class="gsdc"><div class="gsdw" style="background:linear-gradient(90deg,#' + T.c + ',#' + gsShade(T.c, 1.3) + ' 50%,#' + T.c + ')"></div>' +
+    '<div class="gsdt"><div class="hd"><i>SCORING DRIVE</i><b>' + esc(T.school) + '</b></div><div><i>PLAYS</i><b>' + esc(d.plays) + '</b></div><div><i>YARDS</i><b>' + esc(d.yards || 0) + '</b></div>' + (d.time ? '<div><i>TIME</i><b>' + esc(d.time) + '</b></div>' : '') + '</div>' +
+    '<div class="gsdsc"><span style="background:#' + ta.c + '">' + esc(ta.ab) + ' ' + esc(scoreOf(g, 'away')) + '</span><span style="background:#' + th.c + '">' + esc(th.ab) + ' ' + esc(scoreOf(g, 'home')) + '</span></div></div>';
 }
 /* =========== THE PLAYOFFS INSTEAD OF THE REGULAR SEASON (Dec 14) ===========
    Once a league's postseason starts, its regular-season screens go (standings, the playoff picture, the Top 25, the CFP
@@ -10225,6 +10423,7 @@ function wxHTML(g, lg, cls) {                          // "[icon] 41° Cloudy ·
 var ptSitLast = {};
 function ptHTML(g, kind, lg) {
   lg = lg || 'nfl';
+  if (gsOn(g, lg)) { try { return gsHTML(g, kind, lg); } catch (e) {} }     // bowl season: the video-game look (Dec 15)
   var c = compOf(g) || {}, a = g.teams.away, h = g.teams.home, s = c.situation || {};
   var ca = sideComp(c, 'away') || {}, ch = sideComp(c, 'home') || {};
   var fin = isFinal(g), pre = !g.live && !fin;
@@ -12497,11 +12696,15 @@ function ptAnimate(pg) {
       root.insertAdjacentHTML('beforeend', tdFxHTML(g, side, pg.lg, tsx, dtx, delay || 0, lab, pkx, { yd: lab === 'FIELD GOAL' && ydm ? +ydm[1] : 0 }));
       setTimeout(function () { var fxe = root.querySelector('.tdfx'); if (fxe && fxe.parentNode) fxe.parentNode.removeChild(fxe); }, ((delay || 0) + shf + 7.2) * 1000);
       tdFxEnd = (delay || 0) + shf + 7.2;
+      if (lab === 'TOUCHDOWN' && gsOn(g, pg.lg)) {                    // bowl season: the scoring drive card once the package is done (Dec 15)
+        (function (gg, sd, lgx, at) { setTimeout(function () { var r = document.querySelector('#cards .ptv.gs'); if (!r) return; var h = gsDriveCard(gg, lgx, sd); if (!h) return;
+          r.insertAdjacentHTML('beforeend', h); setTimeout(function () { var e = r.querySelector('.gsdc'); if (e && e.parentNode) e.parentNode.removeChild(e); }, 6500); }, at * 1000); })(g, side, pg.lg, tdFxEnd);
+      }
       if (lab === 'SAFETY') {                                       // the hit shakes the screen
         setTimeout(function () { root.className += ' tfshake'; }, ((delay || 0) + 0.85) * 1000);
         setTimeout(function () { root.className = root.className.replace(/\s*tfshake/g, ''); }, ((delay || 0) + 1.4) * 1000);
       }
-      var numx = root.querySelector(side === 'away' ? '.bigsc .sa' : '.bigsc .sh');
+      var numx = root.querySelector(side === 'away' ? '.bigsc .sa, .gss.sa' : '.bigsc .sh, .gss.sh');
       if (numx) { numx.className += ' flip'; numx.style.webkitAnimationDelay = ((delay || 0) + shf + 0.9) + 's'; numx.style.animationDelay = ((delay || 0) + shf + 0.9) + 's'; }
     }
     if ((lab || lead) && !fx) {
@@ -17106,7 +17309,7 @@ function refreshAll() {
     // the close-game lists, the missing odds), injuries need the game details
     runAll([loadTeams, loadNews, loadBreaking, loadNflPower, loadCfpOdds, loadPerf, loadH2h, loadGolf, loadEplTable, loadFighters, loadMajorCfb, loadMajorCbb,
             loadMissingLines, loadRankings, loadSeasonCal, loadChiNext, loadYear, loadTrackers, loadBracket, loadNflLeaders, loadNbaLeaders, loadIdle, loadAwards, loadCup, loadCr7, loadHs, loadRecruits, loadSmall, loadWweCards, loadRecords, loadWrap], function () {
-    runAll([loadChampBackfill, loadCrawlFull, rmExtraFresh, loadPtDetails, loadStandings, loadCfpConf, loadConfChamps, loadBowls, loadBowlSched, loadHeisman, loadCfpGames, loadNflWeek, loadPostseason], function () {
+    runAll([loadChampBackfill, loadCrawlFull, rmExtraFresh, loadPtDetails, loadStandings, loadCfpConf, loadConfChamps, loadBowls, loadBowlSched, loadHeisman, loadCfpGames, loadNflWeek, loadPostseason, loadGsRatings], function () {
     loadInjuries(function () {
       try { hubFix(); } catch (e) {}
       panelPhotoCheck();            // upset / close-game score / Bears TD / your team won; new highlight photo

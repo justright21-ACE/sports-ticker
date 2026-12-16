@@ -3,6 +3,14 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 15 2026: bowl season, video-game style
+- From Dec 13 through Jan 31, college football game screens (main TV, matchup screen, Matchup Stats) take on a college football video game look:
+  - GAME DAY intro before kickoff: the bowl's name on a gold banner, the two schools on a diagonal split in their colors, records, OFF / DEF / ST ratings with bars, VS, and a kickoff countdown.
+  - Live skin: big slanted score panels with possession arrow, quarter and clock, a MOMENTUM bar (win probability, needle), a score bug with down and distance and timeouts, the current drive, the last play, and (on the matchup screen) a team stats strip: yards, passing, rushing, first downs, turnovers.
+  - SCORING DRIVE card after each touchdown package: plays, yards and time of the drive, for about 6 seconds.
+- Ratings are ESPN's FPI efficiencies (offense, defense, special teams) turned into a 60-99 game-style number; teams without one just show no bars.
+- Font: Anton (SIL Open Font License, in fonts/). Scores, turnovers, the touchdown run and the lights work exactly as before on top of it. `?gameskin=0` turns it off.
+
 ## Dec 15 2026: a pick-six is a touchdown
 - An interception or fumble returned for a touchdown now gets just the touchdown: the lights skip the turnover flash and play the touchdown show (the fight song), and the TVs skip the INTERCEPTION! banner (and the main TV's turnover jump) and play the touchdown run / package. A plain interception or fumble is unchanged. Needs the tablet update for the lights.
 
