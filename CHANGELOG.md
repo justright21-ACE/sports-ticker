@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 15 2026: your teams' touchdowns get the run every time
+- The touchdown run (the team's animal, or helmet, pulling a curtain in its colors across the screen, then sweeping it away; Tulsa's is a tornado) used to play only when a touchdown pulled the main TV over from another screen. Now every touchdown by one of your teams plays it first, even when the game's already on the screen, on the main TV, the matchup screen and Matchup Stats; the touchdown package follows as the curtain clears (about 3 seconds later). Other teams' touchdowns are as before. `?tdrunmine=0` turns it off.
+
 ## Dec 15 2026: awards: the coaches' photos
 - ESPN has no photos of coaches, so the Coach of the Year and Teevens cards were empty. Coaches now get the picture from their Wikipedia article (only an article about a football coach counts), filling the frame. Any winner whose photo won't load falls back to the next one, then to the school's logo, big, so no card is ever blank. The saved list refreshes itself on the next look.
 
