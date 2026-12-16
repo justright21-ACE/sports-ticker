@@ -1561,7 +1561,8 @@ class Watcher:
             if lg in ('nfl', 'ncaaf') and M.get('turnovers') and self.plays[gid] and self.plays[gid] != prev_play and \
                     not (str(prev_play or '').startswith('hint') and str(lp.get('text', '')) == self.hint_play.get(gid)):   # (the same play a TV sent first)
                 txt = (str(lp.get('text', '')) + ' ' + str((lp.get('type') or {}).get('text', ''))).lower()
-                if any(k in txt for k in ('intercept', 'fumble recovery', 'recovered by', 'fumble return', 'pick six', 'pick-six')) and 'no play' not in txt:
+                six = 'touchdown' in txt or sa - p['a'] >= 6 or sh - p['h'] >= 6   # a pick-six / fumble return TD: just the touchdown show (Dec 15)
+                if any(k in txt for k in ('intercept', 'fumble recovery', 'recovered by', 'fumble return', 'pick six', 'pick-six')) and 'no play' not in txt and not six:
                     took = str((sit.get('possession') or (lp.get('end') or {}).get('team', {}).get('id') or ''))
                     for x in ('away', 'home'):
                         if str(side[x]['team'].get('id')) == took and x in sides:

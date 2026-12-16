@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 15 2026: a pick-six is a touchdown
+- An interception or fumble returned for a touchdown now gets just the touchdown: the lights skip the turnover flash and play the touchdown show (the fight song), and the TVs skip the INTERCEPTION! banner (and the main TV's turnover jump) and play the touchdown run / package. A plain interception or fumble is unchanged. Needs the tablet update for the lights.
+
 ## Dec 15 2026: no more late light shows from a failing bulb
 - Tonight's flash was a North Texas turnover in their bowl game: seen at 8:09:39, played at 8:10:53, because the shows before it were held up by bulb 192.168.1.53, which kept answering with a web page instead of a bulb's reply (and every show ended with three tries to put it back). The NHL goals and the Buffalo kickoff behind it waited too long and were skipped.
 - A bulb that fails twice in a row now rests 10 minutes (the others carry on, and no put-back tries for it), with a note in the log to check its address.

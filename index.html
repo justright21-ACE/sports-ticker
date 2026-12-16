@@ -10917,7 +10917,8 @@ function detectJump() {
     var bp = bigPlayOf(g), was = evTrack[g.id];
     var tov = turnoverOf(g, was && was.poss);
     if (!was && tov) tovJumped[g.id] = tovShown[g.id] = tov.id;          // already there the first time we see the game
-    if (!hit && was && tov && tov.id !== was.play && tovShown[g.id] !== tov.id && tovJumped[g.id] !== tov.id && (g.live || isFinal(g))) {
+    var sixUp = was && (num(scoreOf(g, 'away')) - was.a >= 6 || num(scoreOf(g, 'home')) - was.h >= 6);   // a return TD: the touchdown, not the turnover
+    if (!hit && was && tov && !sixUp && tov.id !== was.play && tovShown[g.id] !== tov.id && tovJumped[g.id] !== tov.id && (g.live || isFinal(g))) {
       tovJumped[g.id] = tov.id; hit = { id: g.id, was: was, why: 'turnover' };   // jump once per turnover
     }
     if (!hit && was && bp && bp.id !== was.play && bp.yd >= CONFIG.bigPlayYds && bp.kind && g.live) hit = { id: g.id, was: was, why: 'bigplay' };
@@ -12378,6 +12379,7 @@ function ptAnimate(pg) {
   var to = foot ? turnoverOf(g, prev && prev.poss) : null;
   if (rvShownNow && to && rvw && to.id === rvw.id) to = null;          // the review banner covers that play
   if (to && !prev) tovShown[id] = to.id;                                // already there the first time we see the game
+  if (prev && to && to.id !== prev.play && tovShown[id] !== to.id && (a - prev.a >= 6 || h - prev.h >= 6)) { tovShown[id] = to.id; to = null; }   // a pick-six / return TD: just the touchdown (Dec 15)
   if (prev && to && to.id !== prev.play && tovShown[id] !== to.id) {    // a turnover since we last looked
     tovShown[id] = to.id;
     var cc0 = compOf(g) || {}, sit0 = cc0.situation || {}, pid = String(sit0.possession || ''), aw0 = sideComp(cc0, 'away') || {};
