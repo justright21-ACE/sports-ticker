@@ -261,6 +261,7 @@ class Bulbs:
         self.cfg, self.devs, self.busy = cfg, {}, False
         self.failed = set()                                         # bulbs that dropped a command (a show puts them back after)
         self.ok_at, self.err = {}, {}                               # the health check: each bulb's last answer, its last failure (Dec 14)
+        self.fails, self.cool = {}, {}                              # a bulb that keeps failing rests 10 minutes, so it can't hold up the shows (Dec 15)
 
     def _creds(self):
         from kasa import Credentials
@@ -284,12 +285,20 @@ class Bulbs:
 
     async def _each(self, fn, ips=None):
         async def one(ip):
+            if self.cool.get(ip, 0) > time.time():
+                return                                              # resting (it kept failing): not this time
             try:
                 await fn(await self._dev(ip))
                 self.ok_at[ip] = time.time()
                 self.err.pop(ip, None)
+                self.fails[ip] = 0
+                self.cool.pop(ip, None)
             except Exception as e:                                  # a bulb that's unplugged / off the Wi-Fi: skip it, reconnect next time
                 self.err[ip] = (time.time(), '%s: %s' % (type(e).__name__, str(e)[:80]))
+                self.fails[ip] = self.fails.get(ip, 0) + 1
+                if self.fails[ip] >= 2:
+                    self.cool[ip] = time.time() + 600
+                    log('bulb', ip, 'keeps failing: leaving it out for 10 minutes so the shows stay on time (is it still at that address? python fancave_lights.py find 192.168.1)')
                 d = self.devs.pop(ip, None)
                 if d is not None:
                     try:
@@ -424,14 +433,14 @@ class Bulbs:
             await asyncio.sleep(max(0.1, step - (time.time() - t0)))
         await self._each(lambda d: self._restore(d, saved.get(d.host)))
         for tries in range(3):                                      # a bulb that dropped out during the show: put it back too, or it stays
-            back = [ip for ip in self.failed if ip in saved]        # stuck on a show color (Bills blue, Dec 6)
+            back = [ip for ip in self.failed if ip in saved and self.cool.get(ip, 0) <= time.time()]   # stuck on a show color (Bills blue, Dec 6); not one that's resting
             if not back:
                 break
             self.failed = set()
             await asyncio.sleep(2 + 2 * tries)
             log('show over: putting back', ', '.join(back), '(it dropped out during the show)')
             await self._each(lambda d: self._restore(d, saved.get(d.host)), back)
-        if self.failed:
+        if [ip for ip in self.failed if self.cool.get(ip, 0) <= time.time()]:
             log('show over: could not put back', ', '.join(sorted(self.failed)), '- it may be stuck on a show color until the next show or glow change')
 
     async def _restore(self, d, s, ms=0):
@@ -2513,7 +2522,8 @@ class Watcher:
     async def shows(self):
         while True:
             prio, _, at, made, kind, cols, cols2, label, info = await self.queue.get()
-            if prio > 0 and time.time() - made > 90:                  # a big-game show that waited too long behind others: skip it
+            late = 30 if kind in ('turnover', 'kick', 'goal', 'quick', 'fg', 'safety') else 90   # a quick moment a minute late just confuses (Dec 15)
+            if prio > 0 and time.time() - made > late:                # a big-game show that waited too long behind others: skip it
                 log('skipped (too late):', label)
                 continue
             if at > time.time():
