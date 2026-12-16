@@ -3042,7 +3042,8 @@ def main():
         rest = [ip for ip in cfg['bulbs'] if ip not in pick]
         print('Game glow: %s. Shows only: %s. Restart with ./start.sh' % (', '.join(pick), ', '.join(rest) or 'none'))
     elif cmd == 'find' and len(sys.argv) > 2:
-        for f in asyncio.run(scan(sys.argv[2])):
+        cf = load_cfg()                                             # with the saved Kasa login, so each light gives its name (Dec 15)
+        for f in asyncio.run(scan(sys.argv[2], Bulbs(cf)._creds())):
             print('%-15s %-8s %s' % f)
     elif cmd == 'run':
         asyncio.run(cmd_run())
