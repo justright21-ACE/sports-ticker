@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 15 2026: no second light show minutes after a score
+- The lights flashed tonight minutes after the last score. Likely cause: the lights' copy of ESPN's scoreboard runs behind; when a TV sent a score first (one trigger), the lights used it for 4 minutes, and if their copy was still behind after that it went back down and then up again, so the same score set the lights off twice. Scores now never go back down in a live game (the lights keep the higher one), a TV's score is used for 15 minutes, the TVs hold a score the tablet sent for 15 minutes too, and the same play arriving again from ESPN isn't taken for a new turnover. Needs the tablet update.
+
 ## Dec 15 2026: your teams' touchdowns get the run every time
 - The touchdown run (the team's animal, or helmet, pulling a curtain in its colors across the screen, then sweeping it away; Tulsa's is a tornado) used to play only when a touchdown pulled the main TV over from another screen. Now every touchdown by one of your teams plays it first, even when the game's already on the screen, on the main TV, the matchup screen and Matchup Stats; the touchdown package follows as the curtain clears (about 3 seconds later). Other teams' touchdowns are as before. `?tdrunmine=0` turns it off.
 

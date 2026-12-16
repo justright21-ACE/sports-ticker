@@ -1393,7 +1393,7 @@ class Watcher:
         self.sound, self.names, self.edges = Sound(cfg), {}, {}       # sound (off unless "sound": true), team names for the calls, what's been called
         self.started, self.espn_ok, self.espn_bad, self.upd = time.time(), {}, {}, {'at': 0, 'res': ''}   # the health check (Dec 14)
         self.hc_at, self.pre_done = 0, set()
-        self.hints, self.hinted, self.posted = {}, {}, {}             # one trigger (Dec 14): scores a TV saw first; games they came for; scores sent
+        self.hints, self.hinted, self.posted, self.hint_play = {}, {}, {}, {}             # one trigger (Dec 14): scores a TV saw first; games they came for; scores sent
         HEALTH[0] = self.report
         self.sc, self.tryspot = {}, {}                               # each glowing game's last score; a score's try / kickoff wait (no red zone glow)
         CFG_TZ[0] = cfg['timezone']
@@ -1520,6 +1520,11 @@ class Watcher:
             else:
                 self.livegames.pop(gid, None)
             p = self.seen.get(gid)
+            if p and not first and state == 'in' and (sa < p['a'] or sh < p['h']):
+                # an older copy of ESPN's scoreboard than the last look (or than a TV's score): a score doesn't go back
+                # down, so keep the higher one; when the copy catches up it's nothing new (Dec 15: a show came
+                # minutes after the score, when a lagging copy went back down and then up again)
+                sa, sh = max(sa, p['a']), max(sh, p['h'])
             self.seen[gid] = {'a': sa, 'h': sh, 'fin': fin, 'state': state, 'per': per}
             sit = comp.get('situation') or {}
             lp = sit.get('lastPlay') or {}
@@ -1544,7 +1549,8 @@ class Watcher:
                 self.final(lg, gid, side, sa, sh, fin, p, ours, sides, basket, tag, prio)
                 continue
             # turnovers (football): an interception or fumble recovery, from the last play
-            if lg in ('nfl', 'ncaaf') and M.get('turnovers') and self.plays[gid] and self.plays[gid] != prev_play:
+            if lg in ('nfl', 'ncaaf') and M.get('turnovers') and self.plays[gid] and self.plays[gid] != prev_play and \
+                    not (str(prev_play or '').startswith('hint') and str(lp.get('text', '')) == self.hint_play.get(gid)):   # (the same play a TV sent first)
                 txt = (str(lp.get('text', '')) + ' ' + str((lp.get('type') or {}).get('text', ''))).lower()
                 if any(k in txt for k in ('intercept', 'fumble recovery', 'recovered by', 'fumble return', 'pick six', 'pick-six')) and 'no play' not in txt:
                     took = str((sit.get('possession') or (lp.get('end') or {}).get('team', {}).get('id') or ''))
@@ -2272,13 +2278,13 @@ class Watcher:
         key = (m['lg'], str(m.get('id') or ''), str(m.get('away') or ''), str(m.get('home') or ''))
         self.hints[key] = {'a': a, 'h': h, 'play': str(m.get('play') or '')[:240], 'ptype': str(m.get('ptype') or ''), 'at': time.time(), 'screen': m.get('screen', '')}
         self.next_at[m['lg']] = 0                                     # look now
-        for k in [k for k, v in self.hints.items() if time.time() - v['at'] > 240]:
+        for k in [k for k, v in self.hints.items() if time.time() - v['at'] > 900]:
             self.hints.pop(k, None)
 
     def apply_hints(self, lg, data):
         now = time.time()
         for key, hn in list(self.hints.items()):
-            if key[0] != lg or now - hn['at'] > 240:
+            if key[0] != lg or now - hn['at'] > 900:
                 continue
             for ev in data.get('events', []):
                 try:
@@ -2292,6 +2298,7 @@ class Watcher:
                         side['away']['score'], side['home']['score'] = str(hn['a']), str(hn['h'])
                         if hn['play']:
                             comp.setdefault('situation', {})['lastPlay'] = {'text': hn['play'], 'type': {'text': hn['ptype']}, 'id': 'hint%d' % int(hn['at'])}
+                            self.hint_play[gid] = hn['play']
                         if self.hinted.get(gid, (0, 0))[1] != hn['a'] + hn['h']:
                             log('score from the %s first: %s %d, %s %d' % (hn['screen'] or 'TV', key[2], hn['a'], key[3], hn['h']))
                         self.hinted[gid] = (now, hn['a'] + hn['h'])

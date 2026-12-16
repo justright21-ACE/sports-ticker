@@ -6816,7 +6816,7 @@ function hubScore(m) {                               // a score from the tablet 
     a = Math.max(a, ca); h = Math.max(h, ch);
     hubSet(x.g, a, h); x.g.hubAt = now;
     if (m.play) { var c = compOf(x.g); if (c) { c.situation = c.situation || {}; if (!c.situation.lastPlay || c.situation.lastPlay.text !== m.play) c.situation.lastPlay = { text: String(m.play), type: { text: String(m.ptype || '') } }; } }
-    hubHold[x.lg + ':' + hubId(x.g)] = { a: a, h: h, at: now, until: now + 4 * 60000 };
+    hubHold[x.lg + ':' + hubId(x.g)] = { a: a, h: h, at: now, until: now + 15 * 60000 };   // (15 minutes: a lagging copy of the feed can't take it back and set it off again)
     hit = true;
   }
   if (hit) hubKick();
