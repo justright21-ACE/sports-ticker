@@ -298,7 +298,7 @@ class Bulbs:
                 self.fails[ip] = self.fails.get(ip, 0) + 1
                 if self.fails[ip] >= 2:
                     self.cool[ip] = time.time() + 600
-                    log('bulb', ip, 'keeps failing: leaving it out for 10 minutes so the shows stay on time (is it still at that address? python fancave_lights.py find 192.168.1)')
+                    log('bulb', ip, 'keeps failing: leaving it out for 10 minutes so the shows stay on time (is it still at that address? python fancave_lights.py find 192.168.1.1)')
                 d = self.devs.pop(ip, None)
                 if d is not None:
                     try:
@@ -2822,6 +2822,8 @@ def record_of(art, lg):
 async def scan(base_ip, creds=None):
     """Every Kasa device on that network, asked one address at a time (twice, slowly) so a sleepy bulb isn't missed."""
     from kasa import Discover
+    if base_ip.count('.') == 2:
+        base_ip += '.0'                                             # "192.168.1" works too
     net = ipaddress.ip_network(base_ip + '/24', strict=False)
     sem, found = asyncio.Semaphore(16), {}
 
