@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 15 2026: no more late light shows from a failing bulb
+- Tonight's flash was a North Texas turnover in their bowl game: seen at 8:09:39, played at 8:10:53, because the shows before it were held up by bulb 192.168.1.53, which kept answering with a web page instead of a bulb's reply (and every show ended with three tries to put it back). The NHL goals and the Buffalo kickoff behind it waited too long and were skipped.
+- A bulb that fails twice in a row now rests 10 minutes (the others carry on, and no put-back tries for it), with a note in the log to check its address.
+- Other teams' quick moments (turnovers, kickoffs, goals, field goals, safeties, quick shows) are skipped if they'd play more than 30 seconds late (was 90); your teams' shows always play. Needs the tablet update.
+
 ## Dec 15 2026: no second light show minutes after a score
 - The lights flashed tonight minutes after the last score. Likely cause: the lights' copy of ESPN's scoreboard runs behind; when a TV sent a score first (one trigger), the lights used it for 4 minutes, and if their copy was still behind after that it went back down and then up again, so the same score set the lights off twice. Scores now never go back down in a live game (the lights keep the higher one), a TV's score is used for 15 minutes, the TVs hold a score the tablet sent for 15 minutes too, and the same play arriving again from ESPN isn't taken for a new turnover. Needs the tablet update.
 
