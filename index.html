@@ -2953,7 +2953,8 @@
   .narrow .wrteam h3, .narrow .wrlr h3 { font-size: 4.4vh; } .narrow .wrlr p { font-size: 2.8vh; } .narrow .wrnum b { font-size: 22vh; } .narrow .wropen h1 { font-size: 8vh; }
 
   /* ===== MATCHUP STATS (?view=stats) ===== */
-  body.sview > *:not(#statsv):not(#sthl):not(#shift) { display: none !important; }
+  body.sview > *:not(#statsv):not(#sthl):not(#shift):not(#tdrun) { display: none !important; }
+  body.sview #tdrun { z-index: 95; }
   body.sview #shift { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 90; pointer-events: none; background: transparent !important; }
   body.sview #shift > *:not(#board) { display: none !important; }
   /* Matchup Stats plays the matchup screen's moments over its stats (Dec 14): the touchdown / field goal / safety package,
@@ -3226,6 +3227,7 @@ var CONFIG = {
   primeWin: true,        // any NFL primetime / special-day game: the winner's logo pops out with "<TEAM> WIN!" at the final (?primewin=0 off)
   tdPhotos: true,        // the touchdown run / package use real cut-out animal photos instead of the drawn ones (?tdphotos=0: drawn)
   realHelmets: true,     // real helmet pictures (NFL) / the team logo (college, Washington) in place of the drawn helmets (?helmets=0)        // the touchdown run / package use real cut-out animal photos (img/td/), not the drawings (?tdphotos=0)
+  tdRunMine: true,       // your teams' touchdowns: the run first even when the game's already on the screen, then the package (?tdrunmine=0 off)
   tdRun: true,           // a touchdown in a game with its own big screen, while that screen isn't up: the team's animal (or helmet) runs across and sweeps onto the game (?tdrun=0 off; ?tdtest=CHI to preview one)
   fighterPics: true,     // COMBAT cards: each fighter's photo and country flag (?fighterpics=0 off)
   muRedZone: true,      // matchup screen: red zone style whenever football is on (NFL + college), every season from college's Week 0 to the Super Bowl (footballOff); a date ('2027-02-15') ends it early; a one-day switch in MU_ONCE still wins (?redzone=0 off)
@@ -3576,6 +3578,7 @@ function readParams() {
     if (k === 'hubscores') CONFIG.hubScores = v !== '0';
     if (k === 'awards') CONFIG.cfbAwards = v !== '0';
     if (k === 'postonly') CONFIG.postOnly = v !== '0';
+    if (k === 'tdrunmine') CONFIG.tdRunMine = v !== '0';
     if (k === 'picture') CONFIG.playoffPicture = v !== '0';
     if (k === 'nbacup') CONFIG.nbaCupOn = v !== '0';
     if (k === 'lines') CONFIG.linesScreen = v !== '0';
@@ -12339,6 +12342,7 @@ function scoreLabel(lg, d, lp, lpType) {
   }
   return '';
 }
+var tdRunHold = {}, tdRunDone = {};
 function ptAnimate(pg) {
   var root = document.querySelector && document.querySelector('#cards .ptv');
   if (!root || !CONFIG.motion) return;
@@ -12474,6 +12478,13 @@ function ptAnimate(pg) {
     var side = a - prev.a >= h - prev.h ? 'away' : 'home', d = side === 'away' ? a - prev.a : h - prev.h, t = g.teams[side];
     var lab = scoreLabel(pg.lg, d, ((sitN.lastPlay || {}).text || ''), (((sitN.lastPlay || {}).type || {}).text || '')), lead = (prev.a - prev.h) * (a - h) <= 0 && a !== h ? ' TAKE THE LEAD' : (a === h ? ' TIE IT' : '');   // (breaking a tie is taking the lead too)
     var fx = CONFIG.tdFx && FX_WORDS[lab] && (pg.lg === 'nfl' || pg.lg === 'ncaaf');
+    if (fx && lab === 'TOUCHDOWN' && tdRunHold[id]) return;           // the run is on: the package after it (this screen keeps the old score till then)
+    if (fx && lab === 'TOUCHDOWN' && CONFIG.tdRun && CONFIG.tdRunMine && !tdRunDone[id + ':' + a + '-' + h] && isFav({ teams: { away: t, home: t } }, pg.lg) && document.body.className.indexOf('nomotion') < 0) {
+      tdRunDone[id + ':' + a + '-' + h] = 1;                       // your team's touchdown, game already on: the run first (Dec 15)
+      tdRunHold[id] = 1;
+      if (tdRun(t, pg.lg, null, function () { delete tdRunHold[id]; refreshRender(false); })) return;
+      delete tdRunHold[id];
+    }
     if (fx) {                                                       // the touchdown package instead of the flat banner
       var dtx = ptDetail[g.eid], tsx = tdScorer(g, dtx, side, side === 'away' ? prev.a : prev.h) || scorerFromPlays(g, dtx, lab, prev.play), pkx = null;
       if (lab === 'FIELD GOAL') {                                    // the kicker: from the plays, else the team's kicker from its roster
