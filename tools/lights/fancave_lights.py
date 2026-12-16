@@ -1915,7 +1915,20 @@ class Watcher:
         """The remote's Lights off. On: how every light is now goes into lights-off.json, then every light goes off and stays off
         (no shows, glow or home colors, even after a restart or an update). Off: the lights come back (ones that were already off:
         soft warm white), and the usual rules take over again."""
+        if getattr(self, 'off_lock', None) is None:
+            self.off_lock = asyncio.Lock()
+        async with self.off_lock:                                     # one press at a time: Lights off then Lights on 2 s later mixed up
+            await self._lights_off(on)                                # (Dec 15: the off finished last, so the bulbs went dark while it said on)
+
+    async def _lights_off(self, on):
         path = os.path.join(HOME, 'lights-off.json')
+        if on and self.off:
+            return                                                    # (already off)
+        if not on and not self.off and not os.path.exists(path):
+            log('lights: already on (remote)')
+            await self.bulbs.restore_all({ip: (True, None, 2700, 40) for ip in self.cfg['bulbs']}, 2000)
+            self.home_bar = self.home_tv = ''
+            return
         if on:
             self.off = True
             save_key('lights_off', True)
