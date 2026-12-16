@@ -97,6 +97,12 @@
   },
   "v": 4
  },
+ "nfl:3052587": {
+  "at": "2026-12-16T19:41:13.194556+00:00",
+  "name": "Baker Mayfield",
+  "photo": null,
+  "v": 4
+ },
  "nfl:3117251": {
   "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Christian McCaffrey",
@@ -143,6 +149,20 @@
   "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Saquon Barkley",
   "photo": null,
+  "v": 4
+ },
+ "nfl:3943270": {
+  "at": "2026-12-16T19:41:13.194556+00:00",
+  "name": "Rasul Douglas",
+  "photo": {
+   "credit": "Douglas photo: All-Pro Reels, CC BY-SA 4.0 (Wikimedia Commons)",
+   "file": "File:Rasul Douglas - 2026 Commanders at Ravens (cropped).jpg",
+   "kind": "cut",
+   "page": "https://commons.wikimedia.org/wiki/File:Rasul_Douglas_-_2026_Commanders_at_Ravens_(cropped).jpg",
+   "score": 1.36,
+   "src": "data/stars/rasul-douglas-56c6d9b66f.png",
+   "year": 2026
+  },
   "v": 4
  },
  "nfl:4035369": {
