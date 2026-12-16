@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 15 2026: Lights off then Lights on, quickly
+- Tonight Lights off and Lights on were pressed 2 seconds apart; the "off" was still saving how the lights were (slowed by bulb .53 not answering) when the "on" ran, so the "off" finished last: the bulbs went dark while the tablet thought they were on. The presses now take turns (each finishes before the next starts), and a Lights on when they're already on just brings every light back to soft warm white. Needs the tablet update.
+
 ## Dec 15 2026: bowl season, video-game style
 - From Dec 13 through Jan 31, college football game screens (main TV, matchup screen, Matchup Stats) take on a college football video game look:
   - GAME DAY intro before kickoff: the bowl's name on a gold banner, the two schools on a diagonal split in their colors, records, OFF / DEF / ST ratings with bars, VS, and a kickoff countdown.
