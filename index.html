@@ -306,7 +306,9 @@
   .awd.big .awph { position: relative; height: 27vh; margin-top: 1.5vh; }
   .awd .awph img.awhs { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; height: 100%; max-width: 100%; }
   .awd.big .awph img.awhs.wide { height: 100%; width: 100%; max-width: none; -o-object-fit: cover; object-fit: cover; }
-  .awd .awph img.awlg { position: absolute; right: 4%; top: 2%; height: 30%; opacity: 0.9; }
+  .awd .awph img.awlg { position: absolute; right: 4%; top: 2%; height: 30%; opacity: 0.9; z-index: 1; }
+  .awd .awph img.awhs.wk { width: 100%; height: 100%; max-width: none; -o-object-fit: cover; object-fit: cover; -o-object-position: 50% 20%; object-position: 50% 20%; }
+  .awd .awph img.awhs.lgonly { height: 70%; bottom: 15%; opacity: 0.85; }
   .awd.big .awnm { font-size: 3.6vh; font-weight: 900; letter-spacing: 0.1vw; color: #fff; margin-top: 1.4vh; padding: 0 0.6vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .awd.big .awps { font-size: 2vh; font-weight: 800; letter-spacing: 0.12vw; color: #c9d3ee; margin-top: 0.4vh; }
   .awd.big .awpls { margin: 1.6vh 1vw 0; }
@@ -8713,12 +8715,33 @@ var AWD_ORDER = ['heisman', 'maxwell', 'walter camp', "davey o'brien", 'doak wal
                  'nagurski', 'butkus', 'thorpe', 'lott', 'unitas', 'hornung', 'groza', 'ray guy', 'burlsworth', 'campbell', 'wuerffel', 'home depot', 'teevens'];
 function awdSeason() { var n = new Date(); return n.getMonth() === 11 ? n.getFullYear() : (n.getMonth() === 0 ? n.getFullYear() - 1 : 0); }
 function awdRank(nm) { nm = String(nm).toLowerCase(); for (var i = 0; i < AWD_ORDER.length; i++) if (nm.indexOf(AWD_ORDER[i]) >= 0) return i; return 99; }
+function awdCoach(a) { return /coach|teevens|home depot/i.test(String(a.what || '') + ' ' + String(a.award || '')); }
+function awdWiki(name, cb) {                         // a coach's photo: his Wikipedia article's picture (a football coach's article only)
+  var tries = [name + ' (American football)', name];
+  (function next() {
+    if (!tries.length) return cb('');
+    var t = tries.shift();
+    getJSON('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(t.replace(/ /g, '_')), function (err, d) {
+      var th = d && d.thumbnail && d.thumbnail.source, ok = !err && d && d.type === 'standard' && /football|coach/i.test(String(d.description || '') + ' ' + String(d.extract || '').slice(0, 300));
+      if (ok && th && !/\.svg/i.test(th) && !/logo|wordmark/i.test(th)) return cb(String(th).replace(/\/(\d+)px-/, '/500px-'));
+      next();
+    });
+  })();
+}
+function awdImgNext(img) {                           // that picture didn't load: the next one (then the school's logo, big)
+  var L = String(img.getAttribute('data-next') || '').split('|'), n = L.shift();
+  img.setAttribute('data-next', L.join('|'));
+  if (n) { img.src = n; return; }
+  img.onerror = null; img.className += ' lgonly'; img.src = img.getAttribute('data-logo') || '';
+}
 function awdName(a) { var n = String(a.award || '').replace(/\s+Memorial\b/i, '').replace(/^The\s+/i, ''); return /home depot/i.test(n) ? 'Home Depot Coach of the Year' : n; }
 function awdHttps(u) { return String(u || '').replace(/^http:/, 'https:'); }
 function loadAwards(cb) {
   var yr = awdSeason(), now = new Date().getTime();
   if (DEMO || !CONFIG.cfbAwards || CONFIG.view === 'matchup' || !inList(CONFIG.leagues, 'ncaaf') || !yr) return cb();
-  if (awd.season === yr && now - awd.at < (awd.list.length >= 8 ? 12 : 2) * 3600000) return cb();
+  var noWk = false;
+  for (var aq = 0; aq < awd.list.length; aq++) if (awdCoach(awd.list[aq]) && awd.list[aq].wk === undefined) noWk = true;   // saved before coaches had photos
+  if (awd.season === yr && !noWk && now - awd.at < (awd.list.length >= 8 ? 12 : 2) * 3600000) return cb();
   awd.at = now;
   var C = 'https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/';
   getJSON(C + 'seasons/' + yr + '/awards?limit=100', function (err, d) {
@@ -8752,8 +8775,12 @@ function loadAwards(cb) {
           L.push({ award: o.award, what: o.what, r: awdRank(o.award), aid: o.aid, name: pp.name, pos: pp.pos, hs: pp.hs, team: { tid: tt.tid, name: tt.name, abbreviation: tt.abbreviation, color: tt.color, alt: tt.alt, logo: tt.logo } });
         }
         L.sort(function (a, b) { return a.r - b.r || (a.award < b.award ? -1 : 1); });
-        if (L.length) { awd = { at: now, season: yr, list: L }; try { window.localStorage.setItem(AWD_KEY, JSON.stringify(awd)); } catch (e) {} }
-        cb();
+        var co = [];                                   // the coaches: ESPN has no photo of them, so Wikipedia's (Dec 15)
+        for (q = 0; q < L.length; q++) if (awdCoach(L[q])) co.push(L[q]);
+        runEach(co.length, function (ci, d3) { awdWiki(co[ci].name, function (src) { co[ci].wk = src; d3(); }); }, function () {
+          if (L.length) { awd = { at: now, season: yr, list: L }; try { window.localStorage.setItem(AWD_KEY, JSON.stringify(awd)); } catch (e) {} }
+          cb();
+        });
       });
     });
   });
@@ -8762,7 +8789,7 @@ function awdPeople() {                             // one entry per person, thei
   var by = {}, P = [], i;
   for (i = 0; i < awd.list.length; i++) {
     var x = awd.list[i];
-    if (!by[x.aid]) { by[x.aid] = { aid: x.aid, name: x.name, pos: x.pos, hs: x.hs, team: x.team, aw: [], r: x.r }; P.push(by[x.aid]); }
+    if (!by[x.aid]) { by[x.aid] = { aid: x.aid, name: x.name, pos: x.pos, hs: x.hs, wk: x.wk || '', coach: awdCoach(x), team: x.team, aw: [], r: x.r }; P.push(by[x.aid]); }
     by[x.aid].aw.push(x);
     by[x.aid].r = Math.min(by[x.aid].r, x.r);
   }
@@ -8781,13 +8808,16 @@ function awardPages() {
 }
 var AWD_CUP = '<svg viewBox="0 0 24 24"><path d="M7 3h10v3h3v2c0 2.4-1.7 4.3-4 4.8-.6 1.6-1.9 2.8-3.5 3.1V19h3v2H8.5v-2h3v-3.1c-1.6-.3-2.9-1.5-3.5-3.1C5.7 12.3 4 10.4 4 8V6h3V3zm10 5v2.7c1.2-.4 2-1.5 2-2.7h-2zM5 8c0 1.2.8 2.3 2 2.7V8H5z" fill="currentColor"/></svg>';
 function awdShot(p, big) {
-  var u = p.hs || ('https://a.espncdn.com/i/headshots/college-football/players/full/' + p.aid + '.png');
-  if (big && heis.pic && p.aw[0] && /heisman/i.test(p.aw[0].award) && heis.ath && String(heis.ath) === String(p.aid)) u = heis.pic;   // the Heisman winner: the night's photo
-  var lg = p.team.logo || ('https://a.espncdn.com/i/teamlogos/ncaa/500/' + p.team.tid + '.png');
-  return '<div class="awph"><img class="awlg" src="' + esc(lg) + '" alt="" onerror="this.style.display=\'none\'"><img class="awhs' + (u === heis.pic ? ' wide' : '') + '" src="' + esc(u) + '" alt="" onerror="this.style.display=\'none\'"></div>';
+  var C = [];                                        // the pictures to try, in order
+  if (big && heis.pic && p.aw[0] && /heisman/i.test(p.aw[0].award) && heis.ath && String(heis.ath) === String(p.aid)) C.push(heis.pic);   // the Heisman winner: the night's photo
+  if (p.coach) { if (p.wk) C.push(p.wk); if (p.hs) C.push(p.hs); }
+  else { if (p.hs) C.push(p.hs); C.push('https://a.espncdn.com/i/headshots/college-football/players/full/' + p.aid + '.png'); if (p.wk) C.push(p.wk); }
+  var lg = p.team.logo || ('https://a.espncdn.com/i/teamlogos/ncaa/500/' + p.team.tid + '.png'), u = C.shift() || lg;
+  var cls = 'awhs' + (u === heis.pic ? ' wide' : '') + (p.coach && u === p.wk ? ' wk' : '') + (u === lg ? ' lgonly' : '');
+  return '<div class="awph"><img class="awlg" src="' + esc(lg) + '" alt="" onerror="this.style.display=\'none\'"><img class="' + cls + '" src="' + esc(u) + '" alt="" data-next="' + esc(C.join('|')) + '" data-logo="' + esc(lg) + '" onerror="awdImgNext(this)"></div>';
 }
 function awdCol(t) { var c = String(t.color || '33405c').replace('#', ''); return /^[0-9a-f]{6}$/i.test(c) ? c : '33405c'; }
-function awdWho(p) { var a0 = p.aw[0] || {}, pos = /coach|teevens|home depot/i.test(a0.what + ' ' + a0.award) ? 'COACH' : (p.pos && p.pos !== '-' ? p.pos : ''); return esc([pos, String(p.team.name || '').toUpperCase()].filter(Boolean).join(' · ')); }
+function awdWho(p) { var pos = p.coach ? 'COACH' : (p.pos && p.pos !== '-' ? p.pos : ''); return esc([pos, String(p.team.name || '').toUpperCase()].filter(Boolean).join(' · ')); }
 function awardsHTML(pg) {
   var h = '', i, k;
   if (pg.big) {

@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 15 2026: awards: the coaches' photos
+- ESPN has no photos of coaches, so the Coach of the Year and Teevens cards were empty. Coaches now get the picture from their Wikipedia article (only an article about a football coach counts), filling the frame. Any winner whose photo won't load falls back to the next one, then to the school's logo, big, so no card is ever blank. The saved list refreshes itself on the next look.
+
 ## Dec 14 2026: the playoffs instead of the regular season
 - Once a league's postseason starts, its regular-season screens go: standings, the Playoff Picture, the Top 25, the CFP chances, the NFL power rankings, the stat leaders, the NBA Cup. Its playoff screens stay or take their place:
   - College football (from Selection Day): the CFP bracket and the bowl schedule (the conference standings and the Top 25 are gone now). The awards and Heisman screens stay.
