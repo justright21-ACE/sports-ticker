@@ -3316,6 +3316,7 @@ var CONFIG = {
   primeWin: true,        // any NFL primetime / special-day game: the winner's logo pops out with "<TEAM> WIN!" at the final (?primewin=0 off)
   tdPhotos: true,        // the touchdown run / package use real cut-out animal photos instead of the drawn ones (?tdphotos=0: drawn)
   realHelmets: true,     // real helmet pictures (NFL) / the team logo (college, Washington) in place of the drawn helmets (?helmets=0)        // the touchdown run / package use real cut-out animal photos (img/td/), not the drawings (?tdphotos=0)
+  clipSound: null,       // the video's sound: on one TV only (two would echo). Default: the matchup screen (Samsung). ?clipsound=1 / 0 on a TV to choose
   clips: true,           // your celebration videos on the lights tablet (media/nfl-CHI-td.mp4): full screen in place of the run for that team (?clips=0 off)
   tdRunMine: true,       // your teams' touchdowns: the run first even when the game's already on the screen, then the package (?tdrunmine=0 off)
   tdRun: true,           // a touchdown in a game with its own big screen, while that screen isn't up: the team's animal (or helmet) runs across and sweeps onto the game (?tdrun=0 off; ?tdtest=CHI to preview one)
@@ -3672,6 +3673,7 @@ function readParams() {
     if (k === 'gameskin') CONFIG.gameSkin = v !== '0';
     if (k === 'tdrunmine') CONFIG.tdRunMine = v !== '0';
     if (k === 'clips') CONFIG.clips = v !== '0';
+    if (k === 'clipsound') CONFIG.clipSound = v !== '0';
     if (k === 'picture') CONFIG.playoffPicture = v !== '0';
     if (k === 'nbacup') CONFIG.nbaCupOn = v !== '0';
     if (k === 'lines') CONFIG.linesScreen = v !== '0';
@@ -11442,9 +11444,17 @@ function clipPlay(t, lg, swap, done) {
   };
   v.onended = function () { finish(true); };
   try { v.currentTime = 0; } catch (e) {}
-  var p = null;
-  try { p = v.play(); } catch (e) { finish(false); return true; }
-  if (p && p.then) p.then(null, function () { if (!started) finish(false); });
+  var loud = CONFIG.clipSound === null ? (CONFIG.view === 'matchup' && !CONFIG.statsView) : CONFIG.clipSound;   // (one TV plays the sound)
+  v.muted = !loud;
+  if (loud) v.removeAttribute('muted'); else v.setAttribute('muted', '');
+  var p = null, quiet = function () {                                 // the browser won't start sound by itself: play it muted instead
+    v.muted = true; v.setAttribute('muted', '');
+    var p2 = null;
+    try { p2 = v.play(); } catch (e) { finish(false); return; }
+    if (p2 && p2.then) p2.then(null, function () { if (!started) finish(false); });
+  };
+  try { p = v.play(); } catch (e) { if (loud) quiet(); else finish(false); return true; }
+  if (p && p.then) p.then(null, function () { if (started) return; if (loud && !v.muted) quiet(); else finish(false); });
   later(function () { if (!started) finish(false); }, 2500);          // not playing after 2.5 s (not loaded): the run instead
   return true;
 }
