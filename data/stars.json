@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T19:41:13.194556+00:00",
+ "updated": "2026-12-17T16:07:36.957884+00:00",
  "nfl": {
   "401873124": {
    "date": "2026-12-18T01:15Z",
@@ -1310,12 +1310,12 @@
       "first": "Rasul",
       "last": "Douglas",
       "photo": {
-       "src": "data/stars/rasul-douglas-56c6d9b66f.png",
-       "kind": "cut",
        "credit": "Douglas photo: All-Pro Reels, CC BY-SA 4.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Rasul_Douglas_-_2026_Commanders_at_Ravens_(cropped).jpg",
        "file": "File:Rasul Douglas - 2026 Commanders at Ravens (cropped).jpg",
+       "kind": "cut",
+       "page": "https://commons.wikimedia.org/wiki/File:Rasul_Douglas_-_2026_Commanders_at_Ravens_(cropped).jpg",
        "score": 1.36,
+       "src": "data/stars/rasul-douglas-56c6d9b66f.png",
        "year": 2026
       }
      },
@@ -1854,9 +1854,9 @@
        "totalTackles": 1
       },
       "season": {
-       "totalTackles": "149",
+       "totalTackles": "150",
        "soloTackles": "65",
-       "assistTackles": "84",
+       "assistTackles": "85",
        "sacks": "4",
        "fumblesForced": "0",
        "fumblesRecovered": "0",
@@ -1933,7 +1933,7 @@
        "k": "",
        "win": "",
        "ka": "TACKLES",
-       "a": "149",
+       "a": "150",
        "ra": "1ST IN NFL",
        "kb": "CATCHES",
        "b": "53",
@@ -1980,7 +1980,7 @@
        "rb": ""
       }
      ],
-     "note": "Singleton leads the NFL in tackles (149)."
+     "note": "Singleton leads the NFL in tackles (150)."
     }
    ]
   },
