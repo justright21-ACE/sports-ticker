@@ -11,6 +11,7 @@ so a score shows up in a few seconds. Your Kasa login stays in
                                            spurs, whitesox, blackhawks) or a show (td, win, gw, turnover,
                                            kick, record, dance), or both: test bears dance
   python3 fancave_lights.py find <ip>      list the Kasa devices on that network
+  python3 fancave_lights.py swap OLD NEW   a replaced bulb: swap 53 60 (it takes the old one's place)
   python3 fancave_lights.py run            watch the games (what the background service runs)
 
 What flashes:
@@ -3055,6 +3056,20 @@ def main():
         save_key('glow_lights', pick)
         rest = [ip for ip in cfg['bulbs'] if ip not in pick]
         print('Game glow: %s. Shows only: %s. Restart with ./start.sh' % (', '.join(pick), ', '.join(rest) or 'none'))
+    elif cmd == 'swap' and len(sys.argv) > 3:                       # a replaced bulb: swap 53 192.168.1.60 (its spot, glow or bar, carries over)
+        cfg = load_cfg()
+        old, new = sys.argv[2], sys.argv[3]
+        if new.count('.') != 3:
+            new = '.'.join(cfg['bulbs'][0].split('.')[:3] + [new.split('.')[-1]]) if cfg['bulbs'] else new
+        hit = [ip for ip in cfg['bulbs'] if ip == old or ip.split('.')[-1] == old.split('.')[-1]]
+        if not hit or new.count('.') != 3:
+            print('%s is not one of your lights (%s). Use: python fancave_lights.py swap OLD NEW' % (old, ', '.join(cfg['bulbs'])))
+            return
+        rep = lambda L: [new if ip == hit[0] else ip for ip in L]
+        save_key('bulbs', rep(cfg['bulbs']))
+        if cfg.get('glow_lights'):
+            save_key('glow_lights', rep(cfg['glow_lights']))
+        print('Swapped %s for %s. Your lights: %s. Restart with ./start.sh, then tap Test flash on the remote.' % (hit[0], new, ', '.join(rep(cfg['bulbs']))))
     elif cmd == 'find' and len(sys.argv) > 2:
         cf = load_cfg()                                             # with the saved Kasa login, so each light gives its name (Dec 15)
         for f in asyncio.run(scan(sys.argv[2], Bulbs(cf)._creds())):

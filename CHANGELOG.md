@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 16 2026: swapping a bulb
+- `python fancave_lights.py swap 53 60` puts a new bulb in an old one's place (same spot in the shows, glow or bar), without redoing setup. The Kasa app name doesn't matter; the lights go by address.
+
 ## Dec 15 2026: Lights off then Lights on, quickly
 - Tonight Lights off and Lights on were pressed 2 seconds apart; the "off" was still saving how the lights were (slowed by bulb .53 not answering) when the "on" ran, so the "off" finished last: the bulbs went dark while the tablet thought they were on. The presses now take turns (each finishes before the next starts), and a Lights on when they're already on just brings every light back to soft warm white. Needs the tablet update.
 
