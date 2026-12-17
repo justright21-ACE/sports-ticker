@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 16 2026: a song over the Bears video, the lights on its beat
+- The Bears touchdown video can carry a song (Jamie's, mixed into the same nfl-CHI-td.mp4, kept on the tablet only). One TV plays the sound, the matchup screen by default (two would echo); the others stay silent. `?clipsound=1` / `0` on a TV picks it. A browser that won't start sound by itself plays the video silent instead.
+- The lights now follow the song's sung beats (30 in 7.7 s): a color swap on each, a white blink on the 4 big ones, then the team colors. The timings are in CLIP_HITS; a media/nfl-CHI-td.json with "hits" overrides them for a new song.
+
 ## Dec 16 2026: your own Bears touchdown video
 - A video of yours plays full screen on every Bears touchdown, in place of the run (main TV, matchup screen, Matchup Stats), and the lights flash to its beat: the dark color on each TOUCHDOWN hold, a color swap on each flicker, every 1.45 s, then the team colors. The package plays after it as before.
 - The video lives only on the lights tablet (media/nfl-CHI-td.mp4), never in the public repo (it shows the team's logo). It's sent from the phone remote's new **Bears touchdown video** card (only when the remote is opened from the tablet's address; needs the remote code). **TEST IT** plays it on every screen with the lights.

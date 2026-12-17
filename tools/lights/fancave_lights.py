@@ -825,19 +825,49 @@ def clip_file(lg, ab):
     return nm if MEDIA_NAME.match(nm) and os.path.exists(pth) and os.path.getsize(pth) > 10000 else ''
 
 
+CLIP_HITS = {                                   # the lights on the song's sung beats (Dec 16: the song Jamie put over the Bears video), seconds from the start
+    'nfl-CHI-td': {'len': 7.7, 'accent': [3.15, 4.9, 5.36, 6.65],
+                   'hits': [0.32, 0.52, 0.7, 0.89, 1.22, 1.41, 1.69, 1.88, 2.16, 2.32, 2.72, 2.97, 3.15, 3.47, 3.63, 3.88, 4.05, 4.5, 4.71, 4.9,
+                            5.13, 5.36, 5.59, 5.78, 6.04, 6.22, 6.45, 6.65, 6.97, 7.3]},
+}
+
+
+def hits_show(h, dark, lite):
+    """A color swap on every sung beat (a white flash on the big ones), timed from the clip's start."""
+    T = sorted(float(x) for x in h.get('hits') or [] if 0 <= float(x) < float(h.get('len') or 60))
+    acc = [float(x) for x in h.get('accent') or []]
+    end = float(h.get('len') or (T[-1] + 0.4 if T else 1))
+    out = []
+    if T and T[0] > 0.05:
+        out.append(([dark], T[0], 100, 0))
+    for i, t in enumerate(T):
+        nxt = T[i + 1] if i + 1 < len(T) else end
+        if any(abs(t - a) < 0.05 for a in acc):
+            out.append((['ffffff'], min(0.12, nxt - t), 100, 0))   # a big beat: white for a blink, then the color
+            out.append(([lite if i % 2 == 0 else dark], max(0.02, nxt - t - 0.12), 100, 0))
+        else:
+            out.append(([lite if i % 2 == 0 else dark], nxt - t, 100, 0))
+    return out
+
+
 def clip_show(c1, c2, nm=''):
     """The lights to the video's beat. The Bears clip (Dec 16): TOUCHDOWN holds for about half a second, then flickers 5 times,
     every 1.453 s, 5 times over, then one last hold (7.7 s). The hold is the team's dark color, each flicker swaps colors.
     A media/<name>.json next to a video can give its own: {"period": 1.453, "cycles": 5, "hold": 0.53, "flicks": 5, "flick": 0.2, "end": 0.43}"""
     r = {'period': 1.4533, 'cycles': 5, 'hold': 0.533, 'flicks': 5, 'flick': 0.2, 'end': 0.43}
+    side = {}
     try:
         with open(os.path.join(MEDIA, nm.replace('.mp4', '.json'))) as f:
-            r.update({k: float(v) for k, v in json.load(f).items() if k in r})
+            side = json.load(f)
+        r.update({k: float(v) for k, v in side.items() if k in r})
     except Exception:
         pass
     a, b = c1 or 'ffffff', c2 or 'ffffff'
     hh, ss = hsv_of(a)
     dark, lite = (b, a) if (ss > 50 and 10 <= hh <= 45) else (a, b)    # an orange first color (the Bears): the hold in the blue
+    h = side if side.get('hits') else CLIP_HITS.get(nm.replace('.mp4', ''))
+    if h:                                                             # a song over it: its sung beats, not the video's flashes
+        return hits_show(h, dark, lite) + [([lite, dark, lite, dark], 1.2, 90, 400), ([dark, lite, dark, lite], 1.2, 90, 400)]
     out = []
     n = int(r['flicks'])
     for _ in range(int(r['cycles'])):                                 # each change lands on the video's: the hold, then a swap on every flicker
