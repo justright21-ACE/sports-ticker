@@ -766,6 +766,13 @@ def clock_secs(comp):
         return -1
 
 
+def at_break(comp):
+    """Halftime or between quarters: nobody is driving, whatever the last play left in ESPN's situation (Dec 16: South Alabama's
+    red zone at the end of the half kept the bar lights in its colors all through halftime)."""
+    st = (comp.get('status') or {}).get('type') or {}
+    return str(st.get('name') or '') in ('STATUS_HALFTIME', 'STATUS_END_PERIOD') or 'half' in str(st.get('description') or '').lower()
+
+
 def rank(c):
     r = (c.get('curatedRank') or {}).get('current') or 99
     return r if 0 < r <= 25 else 0
@@ -1770,7 +1777,7 @@ class Watcher:
             except (TypeError, ValueError):
                 yds = 99
             held = self.after_score(gid, sa, sh, pos, yds)          # (every update, so it sees each score)
-            if pos and (sit.get('isRedZone') or 0 < yds <= 20) and not held:
+            if pos and (sit.get('isRedZone') or 0 < yds <= 20) and not held and not at_break(comp):
                 rz = pos == str(side[me]['team'].get('id'))
                 opp = pos == str(side[op]['team'].get('id'))
         reg = {'nfl': 4, 'ncaaf': 4, 'nba': 4, 'wnba': 4, 'ncaab': 2, 'nhl': 3, 'mlb': 9}.get(lg, 2)
@@ -1802,7 +1809,7 @@ class Watcher:
             except (TypeError, ValueError):
                 yds = 99
             held = self.after_score(gid, sa, sh, pos, yds)          # (every update, so it sees each score)
-            if pos and (sit.get('isRedZone') or 0 < yds <= 20) and not held:
+            if pos and (sit.get('isRedZone') or 0 < yds <= 20) and not held and not at_break(comp):
                 rz = next((x for x in ('away', 'home') if str(side[x]['team'].get('id')) == pos), '')
         reg = {'nfl': 4, 'ncaaf': 4, 'nba': 4, 'wnba': 4, 'ncaab': 2, 'nhl': 3, 'mlb': 9}.get(lg, 2)
         close = {'nfl': 8, 'ncaaf': 8, 'nba': 6, 'wnba': 6, 'ncaab': 6, 'nhl': 1, 'mlb': 2}.get(lg, 1)

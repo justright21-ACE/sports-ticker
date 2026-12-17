@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 16 2026: no red zone at halftime
+- A team inside the 20 when the half ended kept the bar lights in its colors through halftime (San Juan Bowl: South Alabama, blue and white). At halftime and between quarters there's no red zone now, so the bars go back to the home colors until play starts again. Needs the tablet update.
+
 ## Dec 16 2026: swapping a bulb
 - `python fancave_lights.py swap 53 60` puts a new bulb in an old one's place (same spot in the shows, glow or bar), without redoing setup. The Kasa app name doesn't matter; the lights go by address.
 
