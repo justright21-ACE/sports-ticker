@@ -2205,6 +2205,27 @@ class Watcher:
         top = max(5, min(100, int(self.cfg.get('glow_brightness', 60))))
         return ((c1, c2), top)                                        # steady: the bar lights split between the two colors (2 and 1), no pulsing
 
+    def kept(self, name, snap=None, drop=False):
+        """How the lights were before the glow / red zone took them, kept in a file so a restart in the middle doesn't take the
+        game's colors for "how they were" (Dec 16: the TV lights went back to Fresno State red after the bowl). snap: keep it;
+        drop: done; neither: the kept one (12 hours at most), or None."""
+        path = os.path.join(HOME, 'before-%s.json' % name)
+        try:
+            if drop:
+                os.remove(path)
+            elif snap is not None:
+                with open(path, 'w') as f:
+                    json.dump({'at': time.time(), 'snap': {k: list(v) if isinstance(v, tuple) else v for k, v in snap.items()}}, f)
+            else:
+                with open(path) as f:
+                    j = json.load(f)
+                if time.time() - float(j.get('at') or 0) > 12 * 3600:
+                    return None
+                return {k: (v[0], tuple(v[1]) if v[1] else None, v[2], v[3]) for k, v in j['snap'].items()}
+        except Exception:
+            pass
+        return None
+
     async def glow_loop(self):
         """Game glow: every 2 seconds, the bulbs follow your live game (a show plays over it, then the glow comes back).
         When the game ends, or you turn it off, the bulbs go back to how they were."""
@@ -2245,6 +2266,7 @@ class Watcher:
                         await asyncio.sleep(4)
                         await self.bulbs.restore_all(base, 20000, G)
                     active, last = False, None
+                    self.kept('glow', drop=True)
                 except Exception as e:
                     log('postgame failed:', type(e).__name__, e)
                 continue
@@ -2280,7 +2302,8 @@ class Watcher:
                 bf = self.bar_frame(pick, tick)
                 if bf:
                     if bsaved is None:
-                        bsaved = await self.bulbs.snapshot(self.bulbs.bar_ips())
+                        bsaved = self.kept('bar') or await self.bulbs.snapshot(self.bulbs.bar_ips())   # (one from before a restart wins)
+                        self.kept('bar', bsaved)
                         log('red zone: the bar lights take the colors of the team inside the 20')
                         bar_last = None
                     if bf != bar_last:                                # set once (and again only if the team inside the 20 changes)
@@ -2289,6 +2312,7 @@ class Watcher:
                 elif bsaved is not None:
                     await self.bulbs.restore_all(bsaved, 2000, list(bsaved))
                     bsaved = None
+                    self.kept('bar', drop=True)
                     self.home_bar = ''                                # (the home colors go back on, even over a change made in the Kasa app)
                     log('red zone over: the bar lights are back to how they were')
             except Exception as e:
@@ -2298,11 +2322,13 @@ class Watcher:
                     if active and not self.post:                      # (a postgame coming: it does the easing back)
                         await self.bulbs.restore_all(saved, 0, list(saved or {}))
                         active, last = False, None
+                        self.kept('glow', drop=True)
                         self.home_tv = ''
                         log('game glow: off, the bulbs are back to how they were')
                     continue
                 if not active:
-                    saved, active = await self.bulbs.snapshot(self.bulbs.glow_ips()), True
+                    saved, active = self.kept('glow') or await self.bulbs.snapshot(self.bulbs.glow_ips()), True   # (one from before a restart wins)
+                    self.kept('glow', saved)
                     log('game glow: on for', pick['lg'].upper(), pick['ab'] + (' (leading, %s)' % pick['big'] if pick.get('neutral') else ''))
                 frame, pulse = self.glow_frame(pick, tick)
                 md = self.glow_mode(pick)
