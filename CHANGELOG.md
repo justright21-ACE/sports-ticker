@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 16 2026: your own Bears touchdown video
+- A video of yours plays full screen on every Bears touchdown, in place of the run (main TV, matchup screen, Matchup Stats), and the lights flash to its beat: the dark color on each TOUCHDOWN hold, a color swap on each flicker, every 1.45 s, then the team colors. The package plays after it as before.
+- The video lives only on the lights tablet (media/nfl-CHI-td.mp4), never in the public repo (it shows the team's logo). It's sent from the phone remote's new **Bears touchdown video** card (only when the remote is opened from the tablet's address; needs the remote code). **TEST IT** plays it on every screen with the lights.
+- No video on the tablet, or one a TV can't play: the usual run. `?clips=0` on a TV turns it off; `"clips": false` in lights.json turns off the lights' beat.
+- Also: the run now shows on Matchup Stats too (it was hidden there).
+
 ## Dec 16 2026: no red zone at halftime
 - A team inside the 20 when the half ended kept the bar lights in its colors through halftime (San Juan Bowl: South Alabama, blue and white). At halftime and between quarters there's no red zone now, so the bars go back to the home colors until play starts again. Needs the tablet update.
 
