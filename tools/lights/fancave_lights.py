@@ -387,15 +387,16 @@ class Bulbs:
 
         await self._each(paint, ips if ips is not None else self.glow_ips())
 
-    async def play(self, steps, label=''):
+    async def play(self, steps, label='', beat=False):
         self.busy = True
         try:
-            await self._play(steps, label)
+            await self._play(steps, label, beat)
         finally:
             self.busy = False
 
-    async def _play(self, steps, label=''):
+    async def _play(self, steps, label='', beat=False):
         from kasa import Module
+        start = time.time()                                         # beat: every step on its own clock from here, so it keeps time with a video
         self.failed = set()
         saved = await self.snapshot()
         if self.failed:                                             # one didn't answer: ask it again, or it can't be put back after
@@ -405,6 +406,7 @@ class Bulbs:
         log('show', label, '(%d changes)' % len(steps))
         order = list(self.cfg['bulbs'])
         top = int(self.cfg['brightness']) * soft(self.cfg)
+        due = start + float(self.cfg.get('clip_lights_ms', 0)) / 1000.0
         for st in steps:
             # a step: (color, seconds) for every bulb alike, or a dance step: ([a color per bulb...], seconds, brightness %, fade ms)
             c, step = st[0], st[1]
@@ -430,8 +432,15 @@ class Bulbs:
                 else:
                     await self._restore(d, saved.get(d.host))
 
+            if beat and due + step < time.time():                    # behind (the bulbs were slow): skip a step to catch up
+                due += step
+                continue
             await self._each(paint)
-            await asyncio.sleep(max(0.1, step - (time.time() - t0)))
+            if beat:
+                due += step
+                await asyncio.sleep(max(0.02, due - time.time()))
+            else:
+                await asyncio.sleep(max(0.1, step - (time.time() - t0)))
         await self._each(lambda d: self._restore(d, saved.get(d.host)))
         for tries in range(3):                                      # a bulb that dropped out during the show: put it back too, or it stays
             back = [ip for ip in self.failed if ip in saved and self.cool.get(ip, 0) <= time.time()]   # stuck on a show color (Bills blue, Dec 6); not one that's resting
@@ -474,7 +483,8 @@ class Bulbs:
 #    re-checked every minute, data every 20 seconds, pictures once a week)
 #  - the remote's messages: the phone remote, the TVs and the lights talk through the tablet instead of ntfy.sh,
 #    so no outside service can limit them. The same calls as ntfy.sh (POST /hub/<channel>, GET /hub/<channels>/sse,
-#    GET /hub/<channels>/json), so the pages only swap the address. It serves nothing but its copies of the public site.
+#    GET /hub/<channels>/json), so the pages only swap the address. It serves its copies of the public site, plus your own
+#    celebration videos from media/ on the tablet (Dec 16: uploaded from the phone remote, never put in the public repo).
 SITE = 'https://justright21-ace.github.io/sports-ticker/'
 CACHE = os.path.join(HOME, 'site')
 KEEP = 60                                   # recent messages kept (a screen that reconnects doesn't need older ones)
@@ -623,6 +633,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = self._path()
+        if path.startswith('/hub/upload/'):
+            return self._upload(path[len('/hub/upload/'):])
         if not path.startswith('/hub/'):
             return self._send(404, b'not found', 'text/plain')
         topic = path[5:].strip('/')
@@ -634,6 +646,81 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, json.dumps(m).encode(), 'application/json')
 
     do_PUT = do_POST
+
+    def _upload(self, name):
+        """A celebration video from the phone remote, into media/ on the tablet (the remote code has to match)."""
+        q = urllib.parse.parse_qs(self.path.split('?', 1)[1]) if '?' in self.path else {}
+        n = int(self.headers.get('Content-Length') or 0)
+        bad = (403, b'wrong remote code') if not HUB_CODE[0] or (q.get('code') or [''])[0].lower() != HUB_CODE[0] else \
+              ((400, b'not a team video (or too big)') if not MEDIA_NAME.match(name) or n < 10000 or n > MEDIA_MAX else None)
+        if bad:
+            if n <= MEDIA_MAX:                                       # (read it all first, so the phone gets the answer, not a dropped line)
+                left = n
+                while left > 0:
+                    got = self.rfile.read(min(1 << 20, left))
+                    if not got:
+                        break
+                    left -= len(got)
+            else:
+                self.close_connection = True
+            return self._send(bad[0], bad[1], 'text/plain')
+        os.makedirs(MEDIA, exist_ok=True)
+        tmp = os.path.join(MEDIA, '.' + name + '.part')
+        got = 0
+        with open(tmp, 'wb') as f:
+            while got < n:
+                b = self.rfile.read(min(1 << 20, n - got))
+                if not b:
+                    break
+                f.write(b)
+                got += len(b)
+        if got != n:
+            os.remove(tmp)
+            return self._send(400, b'upload cut off', 'text/plain')
+        os.replace(tmp, os.path.join(MEDIA, name))
+        log('media: %s saved (%.1f MB)' % (name, n / 1048576.0))
+        return self._send(200, json.dumps({'ok': True, 'name': name, 'size': n}).encode(), 'application/json')
+
+    def _media(self, name):
+        """A celebration video, with byte ranges (TV browsers ask for a video in pieces)."""
+        pth = os.path.join(MEDIA, name)
+        if not MEDIA_NAME.match(name) or not os.path.exists(pth):
+            return self._send(404, b'not found', 'text/plain')
+        size = os.path.getsize(pth)
+        a, b = 0, size - 1
+        rg = re.match(r'bytes=(\d*)-(\d*)', self.headers.get('Range') or '')
+        if rg and (rg.group(1) or rg.group(2)):
+            if rg.group(1):
+                a = int(rg.group(1))
+                b = min(int(rg.group(2)), size - 1) if rg.group(2) else size - 1
+            else:
+                a = max(0, size - int(rg.group(2)))
+            if a > b:
+                self.send_response(416)
+                self.send_header('Content-Range', 'bytes */%d' % size)
+                self.send_header('Content-Length', '0')
+                self.end_headers()
+                return
+        self.send_response(206 if rg and (rg.group(1) or rg.group(2)) else 200)
+        self.send_header('Content-Type', 'video/mp4')
+        self.send_header('Accept-Ranges', 'bytes')
+        self.send_header('Content-Length', str(b - a + 1))
+        if rg and (rg.group(1) or rg.group(2)):
+            self.send_header('Content-Range', 'bytes %d-%d/%d' % (a, b, size))
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.send_header('Cache-Control', 'max-age=600')
+        self.end_headers()
+        if self.command == 'HEAD':
+            return
+        with open(pth, 'rb') as f:
+            f.seek(a)
+            left = b - a + 1
+            while left > 0:
+                chunk = f.read(min(1 << 18, left))
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+                left -= len(chunk)
 
     def do_HEAD(self):
         self.do_GET()
@@ -651,6 +738,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self._stream(parts[0].split(','), parts[1], since)
             if parts == ['health']:
                 return self._send(200, b'ok', 'text/plain')
+            if parts == ['media']:                                      # the celebration videos on the tablet: {name: size}
+                L = {}
+                try:
+                    L = {f: os.path.getsize(os.path.join(MEDIA, f)) for f in os.listdir(MEDIA) if MEDIA_NAME.match(f)}
+                except OSError:
+                    pass
+                return self._send(200, json.dumps(L).encode(), 'application/json')
             if len(parts) == 2 and parts[0] == 'report':                # the health check (Dec 14)
                 try:
                     code = parts[1][len('fancave-remote-'):] if parts[1].startswith('fancave-remote-') else ''
@@ -661,6 +755,8 @@ class Handler(BaseHTTPRequestHandler):
             if len(parts) == 2 and parts[0] == 'status':                # every screen's last check-in on a channel
                 return self._send(200, json.dumps(list(LINE.status.get(parts[1], {}).values())).encode(), 'application/json')
             return self._send(404, b'not found', 'text/plain')
+        if path.startswith('/media/'):
+            return self._media(path[len('/media/'):])
         rel = path.lstrip('/')
         if rel == '' or rel.endswith('/'):
             rel += 'index.html'
@@ -716,6 +812,41 @@ def hub_serve(port=8080):
 
 NTFY = ['https://ntfy.sh/']                     # where the messages go: the tablet's own hub once it's running
 HEALTH = [None]                                 # the health check's report (the lights program fills it in)
+HUB_CODE = ['']                                 # the remote code: an upload to the tablet needs it
+MEDIA = os.path.join(HOME, 'media')             # your own celebration videos (Dec 16): kept on the tablet only, never in the public repo
+MEDIA_MAX = 120 * 1024 * 1024
+MEDIA_NAME = re.compile(r'^(nfl|ncaaf)-[A-Z0-9]{2,5}-td\.mp4$')
+
+
+def clip_file(lg, ab):
+    """Your celebration video for this team's touchdowns, if one is on the tablet (media/nfl-CHI-td.mp4), else ''."""
+    nm = '%s-%s-td.mp4' % (lg, str(ab).upper())
+    pth = os.path.join(MEDIA, nm)
+    return nm if MEDIA_NAME.match(nm) and os.path.exists(pth) and os.path.getsize(pth) > 10000 else ''
+
+
+def clip_show(c1, c2, nm=''):
+    """The lights to the video's beat. The Bears clip (Dec 16): TOUCHDOWN holds for about half a second, then flickers 5 times,
+    every 1.453 s, 5 times over, then one last hold (7.7 s). The hold is the team's dark color, each flicker swaps colors.
+    A media/<name>.json next to a video can give its own: {"period": 1.453, "cycles": 5, "hold": 0.53, "flicks": 5, "flick": 0.2, "end": 0.43}"""
+    r = {'period': 1.4533, 'cycles': 5, 'hold': 0.533, 'flicks': 5, 'flick': 0.2, 'end': 0.43}
+    try:
+        with open(os.path.join(MEDIA, nm.replace('.mp4', '.json'))) as f:
+            r.update({k: float(v) for k, v in json.load(f).items() if k in r})
+    except Exception:
+        pass
+    a, b = c1 or 'ffffff', c2 or 'ffffff'
+    hh, ss = hsv_of(a)
+    dark, lite = (b, a) if (ss > 50 and 10 <= hh <= 45) else (a, b)    # an orange first color (the Bears): the hold in the blue
+    out = []
+    n = int(r['flicks'])
+    for _ in range(int(r['cycles'])):                                 # each change lands on the video's: the hold, then a swap on every flicker
+        out.append(([dark], r['hold'], 100, 0))
+        for j in range(n):
+            last = r['period'] - r['hold'] - (n - 1) * r['flick']       # (the last flicker runs up to the next hold)
+            out.append(([lite if j % 2 == 0 else dark], r['flick'] if j < n - 1 else max(0.1, last), 100, 0))
+    out.append(([dark], r['end'], 100, 0))
+    return out + [([lite, dark, lite, dark], 1.2, 90, 400), ([dark, lite, dark, lite], 1.2, 90, 400)]
 
 
 # ---------------------------------------------------------------- games
@@ -1379,6 +1510,8 @@ def pattern(kind, cols, cfg, cols2=None):
         return [('ffffff', 0.12), ('ff0000', 0.12)] * 3 + [('', 0.3), (a, 0.6), ('', 0.3), (b, 0.6), ('', 0.2), ([a, b, a, a], 1.6, 80, 600)]
     if kind == 'dance':
         return dance(c1 or 'ffffff', c2 or 'ffffff')
+    if kind == 'clip':                                                # your celebration video's beat (cols2: its file name)
+        return clip_show(c1, c2, cols2 or '')
     if kind == 'fight':                                               # cols2 here is the team's fight-song beat
         return fight_show(cols2 or FIGHT_DEFAULT, c1 or 'ffffff', c2 or 'ffffff')
     if kind in ('wemby', 'bearsrec', 'cr7k'):
@@ -2182,6 +2315,8 @@ class Watcher:
             spec = fight_of(lg, team) if self.cfg.get('fight_songs', True) else None
             if spec:
                 kind, cols2 = 'fight', spec                           # NFL and college: to the team's fight song
+        if said == 'td' and self.cfg.get('clips', True) and clip_file(lg, team.get('abbreviation', '')):
+            kind, cols2 = 'clip', clip_file(lg, team.get('abbreviation', ''))   # your own video for this team: the lights to its beat (Dec 16)
         label = '%s %s %s' % (lg.upper(), team.get('abbreviation', ''), what)
         if self.movie and now < self.movie:
             log('skipped (movie night):', label)
@@ -2191,7 +2326,7 @@ class Watcher:
         if self.focused() and not self.is_focus(lg, gid, aw, hm) and not (prio == 0 and self.cfg.get('focus_keep_my_teams', True)):
             log('skipped (remote focus):', label)                    # you're holding another game with the remote
             return
-        info = {'lg': lg, 'id': gid, 'away': aw, 'home': hm, 'team': team.get('abbreviation', ''), 'what': what, 'kind': 'dance' if kind == 'fight' else kind,
+        info = {'lg': lg, 'id': gid, 'away': aw, 'home': hm, 'team': team.get('abbreviation', ''), 'what': what, 'kind': 'dance' if kind in ('fight', 'clip') else kind,
                 'call': self.call_for(lg, gid, team, what, said)}
         self.seq += 1
         hd = self.hinted.get(gid)
@@ -2430,6 +2565,13 @@ class Watcher:
                     pass
                 log('quiet hours:', 'on' if self.cfg['quiet_hours'] else 'off', '(remote)')
             self.say()
+        elif cmd == 'tdtest':                                        # the remote's Test video: the TVs play it, the lights to its beat
+            lg, ab = str(m.get('lg') or 'nfl'), str(m.get('team') or 'CHI').upper()
+            nm = clip_file(lg, ab)
+            cols = COLORS.get(lg + ':' + ab) or COLORS.get('nfl:CHI')
+            self.seq += 1
+            self.enqueue((0, self.seq, time.time(), time.time(), 'clip' if nm else 'dance', cols, nm, 'TEST %s touchdown (remote)' % ab, None))
+            log('remote: test touchdown,', ('video %s' % nm) if nm else 'no video on the tablet for it (the usual dance)')
         elif cmd == 'normal':
             if self.focus:
                 log('remote: back to everything')
@@ -2564,7 +2706,7 @@ class Watcher:
                             await asyncio.sleep(max(0, float(self.cfg.get('sound_sync_ms', 300))) / 1000.0)
                     except Exception as e:
                         log('sound failed:', type(e).__name__, e)
-                await self.bulbs.play(steps, label)
+                await self.bulbs.play(steps, label, beat=kind == 'clip')
                 self.home_bar = self.home_tv = ''                     # after a show: the home colors back (even over a change made in the Kasa app)
             except Exception as e:
                 log('show failed:', type(e).__name__, e)
@@ -3000,6 +3142,7 @@ async def cmd_run():
         try:
             hub_serve(int(cfg.get('hub_port', 8080)))
             NTFY[0] = 'http://127.0.0.1:%d/hub/' % int(cfg.get('hub_port', 8080))
+            HUB_CODE[0] = str(cfg.get('remote_code') or '').lower()
             ip = my_ip() or '<this tablet>'
             log('hub: on. TVs: http://%s:%d/index.html (matchup.html, stats.html) | remote: http://%s:%d/remote.html' % (ip, int(cfg.get('hub_port', 8080)), ip, int(cfg.get('hub_port', 8080))))
         except Exception as e:

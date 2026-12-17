@@ -2473,6 +2473,11 @@
   @keyframes hcUp { 0% { transform: translateY(4vh); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
   .nomotion #holfx { display: none; }
   #tdrun { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 70; overflow: hidden; pointer-events: none; }
+  /* your own celebration video (Dec 16), full screen in place of the run */
+  #tdclip { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 71; overflow: hidden; pointer-events: none; background: #000; opacity: 0; -webkit-transition: opacity 0.25s; transition: opacity 0.25s; }
+  #tdclip.on { opacity: 1; }
+  #tdclip video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+  #tdclip video.cur { display: block; }
   .tdcur { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; -webkit-transform: translateX(-112%); transform: translateX(-112%); }
   .tdedge { position: absolute; right: -2.4vh; top: 0; bottom: 0; width: 2.4vh; }
   .tdtxt { position: absolute; left: 0; right: 0; top: 30vh; text-align: center; }
@@ -3037,8 +3042,9 @@
   /* ===== MATCHUP STATS (?view=stats) ===== */
   body.sview > *:not(#statsv):not(#sthl):not(#shift):not(#tdrun) { display: none !important; }
   body.sview #tdrun { z-index: 95; }
+  body.sview #tdclip { z-index: 96; position: fixed; }
   body.sview #shift { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 90; pointer-events: none; background: transparent !important; }
-  body.sview #shift > *:not(#board) { display: none !important; }
+  body.sview #shift > *:not(#board):not(#tdrun):not(#tdclip) { display: none !important; }   /* (the run and your video show here too, Dec 16) */
   /* Matchup Stats plays the matchup screen's moments over its stats (Dec 14): the touchdown / field goal / safety package,
      the win, reviews, turnovers, big plays... the matchup screen's own picture stays hidden (marked .ptb), only what's added on top shows */
   body.sview #board { z-index: 90; pointer-events: none; background: transparent !important; }
@@ -3183,6 +3189,7 @@
   <div id="stale"></div>
   <div id="breaking"></div>
   <div id="tdrun"></div>
+  <div id="tdclip"></div>
   <div id="koframe"></div>
   <div id="kofx"></div>
   <div id="recfx"></div>
@@ -3309,6 +3316,7 @@ var CONFIG = {
   primeWin: true,        // any NFL primetime / special-day game: the winner's logo pops out with "<TEAM> WIN!" at the final (?primewin=0 off)
   tdPhotos: true,        // the touchdown run / package use real cut-out animal photos instead of the drawn ones (?tdphotos=0: drawn)
   realHelmets: true,     // real helmet pictures (NFL) / the team logo (college, Washington) in place of the drawn helmets (?helmets=0)        // the touchdown run / package use real cut-out animal photos (img/td/), not the drawings (?tdphotos=0)
+  clips: true,           // your celebration videos on the lights tablet (media/nfl-CHI-td.mp4): full screen in place of the run for that team (?clips=0 off)
   tdRunMine: true,       // your teams' touchdowns: the run first even when the game's already on the screen, then the package (?tdrunmine=0 off)
   tdRun: true,           // a touchdown in a game with its own big screen, while that screen isn't up: the team's animal (or helmet) runs across and sweeps onto the game (?tdrun=0 off; ?tdtest=CHI to preview one)
   fighterPics: true,     // COMBAT cards: each fighter's photo and country flag (?fighterpics=0 off)
@@ -3663,6 +3671,7 @@ function readParams() {
     if (k === 'postonly') CONFIG.postOnly = v !== '0';
     if (k === 'gameskin') CONFIG.gameSkin = v !== '0';
     if (k === 'tdrunmine') CONFIG.tdRunMine = v !== '0';
+    if (k === 'clips') CONFIG.clips = v !== '0';
     if (k === 'picture') CONFIG.playoffPicture = v !== '0';
     if (k === 'nbacup') CONFIG.nbaCupOn = v !== '0';
     if (k === 'lines') CONFIG.linesScreen = v !== '0';
@@ -6937,6 +6946,13 @@ function rmMsg(m) {
   if (m.cmd === 'score') return hubScore(m);                           // one trigger (Dec 14)
   if (m.cmd === 'ping') return rmSay();
   if (!rmFor(m.to)) return;
+  if (m.cmd === 'tdtest') {                                            // the remote's Test touchdown: this team's video (or its run) right now
+    if (m.time && m.time < new Date().getTime() - 60000) return;
+    var tt = String(m.team || 'CHI').toUpperCase(), tl = m.lg === 'ncaaf' ? 'ncaaf' : 'nfl', tm = null, GL = (state.data[tl] && state.data[tl].games) || [];
+    for (var gi = 0; gi < GL.length && !tm; gi++) { if (GL[gi].teams.away.abbreviation === tt) tm = GL[gi].teams.away; else if (GL[gi].teams.home.abbreviation === tt) tm = GL[gi].teams.home; }
+    tdRun(tm || { abbreviation: tt, name: tt, short: tt }, tl, null, null);
+    return;
+  }
   if (m.cmd === 'reload') {                                            // the remote's REFRESH SCREENS: start this page over (the newest version, a fresh line)
     if (m.time && m.time < new Date().getTime() - 3 * 60000) return;     // (an old one replayed: no)
     setTimeout(reloadNow, 300 + Math.floor(Math.random() * 2500));       // not every screen at the same instant
@@ -11368,8 +11384,76 @@ function tdSet(el, x, secs, ease) {
   el.style.transition = secs ? 'transform ' + secs + 's ' + (ease || 'linear') : 'none';
   el.style.webkitTransform = 'translateX(' + x + ')'; el.style.transform = 'translateX(' + x + ')';
 }
+/* =================== YOUR CELEBRATION VIDEOS (Dec 16) ===================
+   A video of yours kept on the lights tablet (media/nfl-CHI-td.mp4, sent from the phone remote; never in the public repo)
+   plays full screen in place of the run for that team's touchdowns, and the lights flash to its beat. Loaded ahead, muted. */
+var clips = { list: {}, v: {} };
+function clipsLoad() {
+  if (!CONFIG.clips || NTFY.indexOf('/hub/') < 0 || OUTER || DEMO) return;
+  var x = new XMLHttpRequest();
+  x.open('GET', NTFY + 'media?t=' + new Date().getTime(), true);
+  x.timeout = 8000;
+  x.onload = function () { try { if (x.status === 200) { clips.list = JSON.parse(x.responseText) || {}; clipsPrep(); } } catch (e) {} };
+  x.send();
+}
+function clipsPrep() {
+  var box = $('tdclip');
+  if (!box) return;
+  for (var nm in clips.list) {
+    if (!clips.list.hasOwnProperty(nm)) continue;
+    var v = clips.v[nm], src = '/media/' + nm + '?s=' + clips.list[nm];
+    if (v && v.getAttribute('data-src') === src) continue;            // (a new upload: a new size, so it loads again)
+    if (!v) { v = document.createElement('video'); box.appendChild(v); clips.v[nm] = v; }
+    v.muted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    v.preload = 'auto'; v.setAttribute('data-src', src); v.src = src;
+    try { v.load(); } catch (e) {}
+  }
+}
+function clipFor(t, lg) {
+  var nm = lg + '-' + String((t && t.abbreviation) || '').toUpperCase() + '-td.mp4';
+  return CONFIG.clips && clips.list[nm] && clips.v[nm] ? clips.v[nm] : null;
+}
+function clipPlay(t, lg, swap, done) {
+  var v = clipFor(t, lg), box = $('tdclip');
+  if (!v || !box || tdr.on) return false;
+  for (var i = 0; i < tdr.timers.length; i++) clearTimeout(tdr.timers[i]);
+  tdr.timers = []; tdr.on = true;
+  var later = function (fn, ms) { tdr.timers.push(setTimeout(fn, ms)); };
+  var vs = box.getElementsByTagName('video');
+  for (var j = 0; j < vs.length; j++) vs[j].className = vs[j] === v ? 'cur' : '';
+  box.style.display = 'block';
+  var over = false, started = false;
+  var finish = function (ok) {
+    if (over) return; over = true;
+    for (var k = 0; k < tdr.timers.length; k++) clearTimeout(tdr.timers[k]);
+    tdr.timers = [];
+    v.onended = v.onplaying = null;
+    box.className = '';
+    setTimeout(function () { try { v.pause(); } catch (e) {} box.style.display = 'none'; tdr.on = false;
+      if (ok) { if (swap && !started) swap(); if (done) done(); }
+      else tdRunAnim(t, lg, swap, done);                              // (it wouldn't play: the usual run instead)
+    }, ok ? 300 : 0);
+  };
+  v.onplaying = function () {
+    if (started) return; started = true;
+    box.className = 'on';
+    later(function () { if (swap) swap(); }, 1000);                  // covered: change screens underneath
+    later(function () { finish(true); }, Math.max(3, Math.min(20, (v.duration || 7.7))) * 1000 + 1500);   // (safety, if "ended" never comes)
+  };
+  v.onended = function () { finish(true); };
+  try { v.currentTime = 0; } catch (e) {}
+  var p = null;
+  try { p = v.play(); } catch (e) { finish(false); return true; }
+  if (p && p.then) p.then(null, function () { if (!started) finish(false); });
+  later(function () { if (!started) finish(false); }, 2500);          // not playing after 2.5 s (not loaded): the run instead
+  return true;
+}
 /* play it; midway (screen covered) call `swap`, at the end `done` */
 function tdRun(t, lg, swap, done) {
+  if (!tdr.on && clipPlay(t, lg, swap, done)) return true;
+  return tdRunAnim(t, lg, swap, done);
+}
+function tdRunAnim(t, lg, swap, done) {
   var box = $('tdrun');
   if (!box || tdr.on) { if (swap) swap(); if (done) done(); return false; }
   for (var i = 0; i < tdr.timers.length; i++) clearTimeout(tdr.timers[i]);
@@ -17152,7 +17236,7 @@ function holidayCard() {                         // every few minutes: the greet
   var h = HOLIDAYS[k];
   if (now - hol.cardAt < h.card * 60000) return;
   var pg = state.pages[state.pageIndex] || {};
-  if ((pg.pt && pg.game && pg.game.live) || document.querySelector('.bwin, .tdfx') || $('tdrun').style.display === 'block' || $('breaking').style.display === 'block') return;
+  if ((pg.pt && pg.game && pg.game.live) || document.querySelector('.bwin, .tdfx') || $('tdrun').style.display === 'block' || $('tdclip').style.display === 'block' || $('breaking').style.display === 'block') return;
   hol.cardAt = now;
   var tt = holTitle(k, new Date()), el = $('holcard');
   el.style.background = 'radial-gradient(ellipse at 50% 38%, ' + hexA(h.c[0], 0.42) + ', transparent 70%), #05070d';
@@ -18018,6 +18102,7 @@ scheduleRotate();
 statsStart();
 rmInit();
 lightsListen();
+clipsLoad(); setInterval(clipsLoad, 5 * 60000);
 setInterval(function () { try { rmTick(); } catch (e) {} }, 2000);
 if (CONFIG.view === 'matchup' && !CONFIG.statsView) setInterval(function () { try { htTick(); } catch (e) {} try { smTick(); } catch (e2) {} }, 1000);
 if (CONFIG.view === 'matchup' && !CONFIG.statsView) { loadStars(); setInterval(function () { loadStars(); }, 10 * 60000); }

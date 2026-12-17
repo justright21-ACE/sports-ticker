@@ -95,6 +95,13 @@
   <button class="big" id="normal">BACK TO NORMAL</button>
   <button class="big alt" id="reloadTv">REFRESH SCREENS<small>reloads every TV's page, like pressing refresh on each one</small></button>
 
+  <div id="clipwrap" style="display:none"><h2>Bears touchdown video <small style="margin-left:8px;color:#8a94b0;letter-spacing:0;text-transform:none;font-weight:600">kept on the tablet only</small></h2>
+  <div class="card"><div class="none" id="clipst">Checking the tablet…</div>
+    <input type="file" id="clipfile" accept="video/mp4,video/*" style="display:none">
+    <button class="big alt" id="clipsend">SEND A VIDEO TO THE TABLET<small>an .mp4 from this phone; it plays full screen on every Bears touchdown</small></button>
+    <button class="big alt" id="cliptest">TEST IT<small>the video on every screen, the lights to its beat</small></button>
+  </div></div>
+
   <h2>Send to</h2>
   <div class="chips" id="to"><button class="chip on" data-v="all">Every screen</button><button class="chip" data-v="main">Main TV</button><button class="chip" data-v="side">Side TVs</button></div>
   <h2>For</h2>
@@ -139,7 +146,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-13b';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-16a';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -482,6 +489,33 @@ $('reloadTv').onclick = function () {
 $('wrap').onclick = function () { send({ cmd: 'page', page: 'wrap', to: 'all', hold: hold }, 'The Wire Wrap on all three TVs' + holdLabel()); };
 $('rq').onclick = function () { send({ cmd: 'page', page: 'rq', to: 'main', hold: hold }, 'Recruiting on the main TV' + holdLabel()); };
 $('refresh').onclick = ping; $('reload').onclick = loadGames;
+/* your Bears touchdown video (Dec 16): sent from this phone to the lights tablet (never to GitHub), played on every Bears touchdown */
+var CLIP = 'nfl-CHI-td.mp4';
+function clipCheck() {
+  if (NTFY.indexOf('/hub/') < 0) return;                          // (only from the tablet's own address)
+  $('clipwrap').style.display = 'block';
+  fetch(NTFY + 'media?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (L) {
+    $('clipst').textContent = L[CLIP] ? 'On the tablet: ' + (L[CLIP] / 1048576).toFixed(1) + ' MB. Tap REFRESH SCREENS after sending a new one.' : 'No video on the tablet yet: Bears touchdowns get the usual run.';
+  }).catch(function () { $('clipst').textContent = 'Couldn\u2019t reach the tablet.'; });
+}
+$('clipsend').onclick = function () { $('clipfile').value = ''; $('clipfile').click(); };
+$('clipfile').onchange = function () {
+  var f = $('clipfile').files && $('clipfile').files[0];
+  if (!f) return;
+  if (f.size > 120 * 1048576) return toast('That one is too big (120 MB at most)');
+  var x = new XMLHttpRequest();
+  x.open('PUT', BASE + 'hub/upload/' + CLIP + '?code=' + encodeURIComponent(code));
+  x.upload.onprogress = function (e) { if (e.lengthComputable) $('clipst').textContent = 'Sending… ' + Math.round(e.loaded / e.total * 100) + '%'; };
+  x.onload = function () {
+    if (x.status === 200) { toast('Video saved on the tablet'); send({ cmd: 'reload', to: 'all', time: Date.now() }, 'Saved: refreshing the screens so they load it'); }
+    else toast(x.status === 403 ? 'The tablet has a different remote code' : 'Not saved: ' + x.responseText);
+    clipCheck();
+  };
+  x.onerror = function () { toast('No connection to the tablet'); clipCheck(); };
+  x.send(f);
+};
+$('cliptest').onclick = function () { send({ cmd: 'tdtest', lg: 'nfl', team: 'CHI', to: 'all', time: Date.now() }, 'Bears touchdown test: video + lights'); };
+clipCheck();
 $('gear').onclick = function () { $('setup').className = 'sheet on'; };
 $('setupClose').onclick = function () { $('setup').className = 'sheet'; };
 $('codeUse').onclick = function () { var c = $('codeIn').value.trim().toLowerCase(); if (!/^[a-z0-9]{6,24}$/.test(c)) return toast('Codes are 6 to 24 letters and numbers'); setCode(c); toast('Using ' + c); $('setup').className = 'sheet'; };
