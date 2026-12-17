@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 16 2026: a restart in the middle of a game glow
+- Restarting the lights while a game glowed made the new run take the glowing game's colors for "how the lights were", so when the game ended the TV lights went back to Fresno State red instead of the home colors. How the lights were before the glow (and before a red zone took the bar lights) is now kept in a file (before-glow.json, before-bar.json, 12 hours at most), so a restart picks up the real one. Needs the tablet update.
+
 ## Dec 16 2026: a song over the Bears video, the lights on its beat
 - The Bears touchdown video can carry a song (Jamie's, mixed into the same nfl-CHI-td.mp4, kept on the tablet only). One TV plays the sound, the matchup screen by default (two would echo); the others stay silent. `?clipsound=1` / `0` on a TV picks it. A browser that won't start sound by itself plays the video silent instead.
 - The lights now follow the song's sung beats (30 in 7.7 s): a color swap on each, a white blink on the 4 big ones, then the team colors. The timings are in CLIP_HITS; a media/nfl-CHI-td.json with "hits" overrides them for a new song.
