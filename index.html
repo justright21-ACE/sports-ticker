@@ -6943,9 +6943,25 @@ function hubScan() {                                 // after this screen's own 
     } catch (e) {}
   }
 }
+/* one trigger for turnovers (Dec 17): this screen's play-by-play is often a minute ahead of the scoreboard the lights read,
+   so the screen that shows a turnover tells the tablet, and the lights go with it. (The tablet takes the first and skips the rest.) */
+var hubTovSent = {};
+function hubTov(lg, g, team, to) {
+  if (!hubOn() || (lg !== 'nfl' && lg !== 'ncaaf') || !g || !g.live || !team || !to) return;
+  var k = lg + ':' + hubId(g) + ':' + to.id, now = new Date().getTime();
+  if (hubTovSent[k]) return;
+  hubTovSent[k] = now;
+  try {
+    var xr = new XMLHttpRequest();
+    xr.open('POST', NTFY + rm.topic, true);
+    xr.send(JSON.stringify({ cmd: 'turnover', src: 'tv', from: rm.id, screen: rmScreen(), lg: lg, id: hubId(g), away: g.teams.away.abbreviation, home: g.teams.home.abbreviation,
+                             team: team.abbreviation, kind: to.kind, play: String(to.id || '').slice(0, 240), t: now }));
+  } catch (e) {}
+}
 function rmMsg(m) {
   if (!m || !m.cmd || m.cmd === 'here') return;
   if (m.cmd === 'score') return hubScore(m);                           // one trigger (Dec 14)
+  if (m.cmd === 'turnover') return;                                    // (for the tablet's lights)
   if (m.cmd === 'ping') return rmSay();
   if (!rmFor(m.to)) return;
   if (m.cmd === 'tdtest') {                                            // the remote's Test touchdown: this team's video (or its run) right now
@@ -12677,6 +12693,7 @@ function ptAnimate(pg) {
     tovShown[id] = to.id;
     var cc0 = compOf(g) || {}, sit0 = cc0.situation || {}, pid = String(sit0.possession || ''), aw0 = sideComp(cc0, 'away') || {};
     var gain = a > prev.a ? 'away' : (h > prev.h ? 'home' : (String((aw0.team || {}).id) === pid ? 'away' : 'home'));   // who has it now
+    hubTov(pg.lg, g, g.teams[gain], to);                               // the lights: right now (one trigger for turnovers, Dec 17)
     var toHtml = turnoverHTML(to, g.teams[gain], pg.lg, muFieldBox(root, g), gain === 'home'), w0 = entering ? 1.0 : 0;
     if (CONFIG.spotlight && to.who) {
       var tp = findPlayer(ptDetail[g.eid], to.who, g.teams[gain].tid, g);

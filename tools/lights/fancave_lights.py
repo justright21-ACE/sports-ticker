@@ -1574,6 +1574,7 @@ class Watcher:
         self.started, self.espn_ok, self.espn_bad, self.upd = time.time(), {}, {}, {'at': 0, 'res': ''}   # the health check (Dec 14)
         self.hc_at, self.pre_done = 0, set()
         self.hints, self.hinted, self.posted, self.hint_play = {}, {}, {}, {}             # one trigger (Dec 14): scores a TV saw first; games they came for; scores sent
+        self.to_hints, self.to_done = {}, {}                          # turnovers a TV saw first (Dec 17); a turnover just shown per game
         HEALTH[0] = self.report
         self.sc, self.tryspot = {}, {}                               # each glowing game's last score; a score's try / kickoff wait (no red zone glow)
         CFG_TZ[0] = cfg['timezone']
@@ -1728,8 +1729,17 @@ class Watcher:
             if basket or not (live or fin):
                 self.final(lg, gid, side, sa, sh, fin, p, ours, sides, basket, tag, prio)
                 continue
+            # turnovers a TV saw first (its play-by-play is ahead of the scoreboard): the show now, not when the scoreboard catches up
+            th = self.take_to_hint(lg, gid, side) if lg in ('nfl', 'ncaaf') and M.get('turnovers') and live else None
+            if th:
+                for x in ('away', 'home'):
+                    if str(side[x]['team'].get('abbreviation') or '') == th['team'] and x in sides:
+                        log('turnover from the %s first: %s' % (th['screen'] or 'TV', th['team']))
+                        self.add(lg, gid + ':to:hint%d' % int(th['at']), side[x]['team'], 'turnover' + tag, 'turnover', prio, gap=0)
+                        self.to_done[gid] = time.time()
             # turnovers (football): an interception or fumble recovery, from the last play
             if lg in ('nfl', 'ncaaf') and M.get('turnovers') and self.plays[gid] and self.plays[gid] != prev_play and \
+                    time.time() - self.to_done.get(gid, 0) > 180 and \
                     not (str(prev_play or '').startswith('hint') and str(lp.get('text', '')) == self.hint_play.get(gid)):   # (the same play a TV sent first)
                 txt = (str(lp.get('text', '')) + ' ' + str((lp.get('type') or {}).get('text', ''))).lower()
                 six = 'touchdown' in txt or sa - p['a'] >= 6 or sh - p['h'] >= 6   # a pick-six / fumble return TD: just the touchdown show (Dec 15)
@@ -1738,6 +1748,7 @@ class Watcher:
                     for x in ('away', 'home'):
                         if str(side[x]['team'].get('id')) == took and x in sides:
                             self.add(lg, gid + ':to:' + self.plays[gid], side[x]['team'], 'turnover' + tag, 'turnover', prio, gap=0)
+                            self.to_done[gid] = time.time()
             # scores
             for x, d in (('away', sa - p['a']), ('home', sh - p['h'])):
                 if d <= 0 or x not in sides:
@@ -2503,6 +2514,30 @@ class Watcher:
         for k in [k for k, v in self.hints.items() if time.time() - v['at'] > 900]:
             self.hints.pop(k, None)
 
+    def to_hint(self, m):
+        """A TV saw a turnover in its play-by-play (Dec 17: the scoreboard's last play can lag a minute or more behind)."""
+        key = (m['lg'], str(m.get('id') or ''), str(m.get('away') or ''), str(m.get('home') or ''))
+        tm = str(m.get('team') or '')
+        if not tm or any(k[:4] == key and time.time() - v['at'] < 180 for k, v in self.to_hints.items()):
+            return                                                    # (every TV sends it: the first one counts)
+        self.to_hints[key + (tm,)] = {'team': tm, 'play': str(m.get('play') or '')[:240], 'at': time.time(), 'screen': m.get('screen', '')}
+        self.next_at[m['lg']] = 0                                     # look now
+
+    def take_to_hint(self, lg, gid, side):
+        now = time.time()
+        for key, v in list(self.to_hints.items()):
+            if now - v['at'] > 300:
+                self.to_hints.pop(key, None)
+                continue
+            if key[0] != lg or v.get('used'):
+                continue
+            if (key[1] and key[1] == gid) or (key[2] == str(side['away']['team'].get('abbreviation') or '') and key[3] == str(side['home']['team'].get('abbreviation') or '')):
+                v['used'] = True
+                if now - self.to_done.get(gid, 0) < 180:
+                    return None                                       # the scoreboard got there first: already shown
+                return v
+        return None
+
     def apply_hints(self, lg, data):
         now = time.time()
         for key, hn in list(self.hints.items()):
@@ -2549,6 +2584,10 @@ class Watcher:
         if cmd == 'score':                                            # one trigger: a TV saw a score first (the tablet's own go out as 'lights')
             if m.get('src') == 'tv' and m.get('lg') in ('nfl', 'ncaaf'):
                 self.score_hint(m)
+            return
+        if cmd == 'turnover':                                         # one trigger for turnovers too (Dec 17): a TV saw it first
+            if m.get('src') == 'tv' and m.get('lg') in ('nfl', 'ncaaf') and self.cfg.get('hub_scores', True):
+                self.to_hint(m)
             return
         if cmd == 'ping':
             return self.say()
