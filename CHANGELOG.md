@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 18 2026: the usual football screens again
+- The bowl-season video-game look is off at Jamie's request: college games use the normal football screens on all three TVs. It's all still there: `?gameskin=1` on a TV turns it back on.
+
 ## Dec 17 2026: quicker looks during a live game
 - The matchup screen and Matchup Stats (the game itself on screen) check ESPN every 5 seconds instead of 10 (`?fastside=10` for the old pace); the lights check every 5 instead of 8 (`"live_poll_sec"` in lights.json). Both ask for a fresh copy, not a cached one. ESPN's own feed still trails the broadcast; this only stops us adding to it.
 
