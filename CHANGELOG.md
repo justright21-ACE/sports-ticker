@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 17 2026: one trigger for turnovers too
+- The lights found turnovers only in ESPN's scoreboard (its "last play"), which can trail the play-by-play by a minute or more; the TVs read the play-by-play, so the interception banner came well before the lights (Thursday night, 49ers at Chargers). Now the screen that shows a turnover tells the tablet right away and the lights go with it, like scores since Dec 14. The tablet takes the first TV's word, skips the others, and doesn't play it again when the scoreboard catches up; with no TV on that game, the scoreboard still does it. Needs the tablet update and REFRESH SCREENS.
+
 ## Dec 16 2026: a restart in the middle of a game glow
 - Restarting the lights while a game glowed made the new run take the glowing game's colors for "how the lights were", so when the game ended the TV lights went back to Fresno State red instead of the home colors. How the lights were before the glow (and before a red zone took the bar lights) is now kept in a file (before-glow.json, before-bar.json, 12 hours at most), so a restart picks up the real one. Needs the tablet update.
 
