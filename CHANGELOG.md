@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 17 2026: quicker looks during a live game
+- The matchup screen and Matchup Stats (the game itself on screen) check ESPN every 5 seconds instead of 10 (`?fastside=10` for the old pace); the lights check every 5 instead of 8 (`"live_poll_sec"` in lights.json). Both ask for a fresh copy, not a cached one. ESPN's own feed still trails the broadcast; this only stops us adding to it.
+
 ## Dec 17 2026: one trigger for turnovers too
 - The lights found turnovers only in ESPN's scoreboard (its "last play"), which can trail the play-by-play by a minute or more; the TVs read the play-by-play, so the interception banner came well before the lights (Thursday night, 49ers at Chargers). Now the screen that shows a turnover tells the tablet right away and the lights go with it, like scores since Dec 14. The tablet takes the first TV's word, skips the others, and doesn't play it again when the scoreboard catches up; with no TV on that game, the scoreboard still does it. Needs the tablet update and REFRESH SCREENS.
 

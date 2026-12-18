@@ -3396,6 +3396,7 @@ var CONFIG = {
   alwaysScreen: { nfl: ['PHI'] },   // also keep their big screen on primetime nights (without taking over like the Bears)
   mustWatchHoldSec: 300,
   fastRefreshSec: 10,    // seconds between score checks while a game you care about is live (?fast=0: the normal pace)
+  fastSideSec: 5,        // the matchup screen and Matchup Stats (the game itself on screen): a look every 5 s (?fastside=10 slower)
   fastScreen: true,      // the big screen of a live game you care about refreshes at that pace too (?fastscreen=0 off)
   view: '',              // '' the main ticker; 'matchup' one game at a time (?view=matchup, or matchup.html); ?view=stats the Matchup Stats screen
   gotd: true,            // matchup view: with no featured football on, the game of the day (?gotd=0: the next football game instead)
@@ -3587,6 +3588,7 @@ function readParams() {
     if (k === 'inactives') CONFIG.inactives = v !== '0';
     if (k === 'fast' && v === '0') CONFIG.fastRefreshSec = 0;
     if (k === 'fastscreen') CONFIG.fastScreen = v !== '0';
+    if (k === 'fastside') CONFIG.fastSideSec = Math.max(3, +v || 0) || 0;
     if (k === 'badges') CONFIG.ptBadges = v !== '0';
     if (k === 'pbar') CONFIG.pageBar = v !== '0';
     if (k === 'weather') CONFIG.weather = v !== '0';
@@ -12148,7 +12150,7 @@ function onScreenLive() {                       // the live game on the big scre
   return { g: pg.game, lg: pg.lg };
 }
 function fastOne(it, cb) {                      // just that game's league + day, straight from ESPN, merged in wherever the game lives
-  var lg = it.lg, url = ESPN_API + ESPN_PATHS[lg] + '/scoreboard?dates=' + ymd(parseDate(it.g.date)).replace(/-/g, '');
+  var lg = it.lg, url = ESPN_API + ESPN_PATHS[lg] + '/scoreboard?dates=' + ymd(parseDate(it.g.date)).replace(/-/g, '') + '&_=' + Math.floor(new Date().getTime() / 5000);   // (a fresh copy, not a cached one)
   if (lg === 'ncaaf') url += '&groups=80&limit=200';
   if (lg === 'ncaab') url += '&groups=50&limit=400';
   getJSON(url, function (err, data) {
@@ -18148,7 +18150,7 @@ if (CONFIG.recTest) setTimeout(function () {                    // ?rectest=<hea
   recNext();
 }, 7000);
 verCheck(); setInterval(verCheck, 5 * 60000);
-if (CONFIG.fastRefreshSec) setInterval(fastRefresh, CONFIG.fastRefreshSec * 1000);   // Bears / USC live: every 10 s
+if (CONFIG.fastRefreshSec) setInterval(fastRefresh, (CONFIG.view === 'matchup' && CONFIG.fastSideSec ? CONFIG.fastSideSec : CONFIG.fastRefreshSec) * 1000);   // Bears / USC live: every 10 s (the side screens, showing the game: every 5 s, Dec 17)
 setTimeout(function () { window.location.reload(); }, 6 * 3600000); // fresh start every 6 hours
 }
 </script>
