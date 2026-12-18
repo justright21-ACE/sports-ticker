@@ -3354,7 +3354,7 @@ var CONFIG = {
   playoffPictureFrom: { nba: '02-16', nhl: '02-09', mlb: '07-16', wnba: '07-21' },   // month-day each season, about when the All-Star break ends
   cfpOdds: true,         // college football: a "CFP chances" screen after the Top 25 (the 25 best chances to make the playoff, ESPN's Football Power Index) (?cfpodds=0 off)
   cfpBracket: true,      // once the CFP rankings are out: a 12-team CFP bracket screen before the Top 25 (?cfpbracket=0 off)
-  gameSkin: true,        // bowl season (Dec 13 - the title game): college football game screens in a video-game style: GAME DAY before kickoff, big team panels, momentum, a score bar, the scoring drive (?gameskin=0 off)
+  gameSkin: false,       // bowl season (Dec 13 - the title game): college football game screens in a video-game style: GAME DAY before kickoff, big team panels, momentum, a score bar, the scoring drive. Off since Dec 18 at Jamie's request: the usual football screens (?gameskin=1 on)
   postOnly: true,        // once a league's playoffs start: its playoff screens instead of the regular season's standings, Top 25, power rankings and stat leaders (?postonly=0 off)
   cfbAwards: true,       // December and January: the season's college football award winners, with their pictures (?awards=0 off)
   hubScores: true,       // one trigger (Dec 14): whoever sees a football score first (the tablet or a TV) tells the others through the tablet, so the screens and the lights go together (?hubscores=0 off)
@@ -3672,7 +3672,7 @@ function readParams() {
     if (k === 'hubscores') CONFIG.hubScores = v !== '0';
     if (k === 'awards') CONFIG.cfbAwards = v !== '0';
     if (k === 'postonly') CONFIG.postOnly = v !== '0';
-    if (k === 'gameskin') CONFIG.gameSkin = v !== '0';
+    if (k === 'gameskin') CONFIG.gameSkin = v === '1';
     if (k === 'tdrunmine') CONFIG.tdRunMine = v !== '0';
     if (k === 'clips') CONFIG.clips = v !== '0';
     if (k === 'clipsound') CONFIG.clipSound = v !== '0';
