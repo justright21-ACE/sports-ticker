@@ -2730,7 +2730,7 @@ class Watcher:
                     continue
                 q = {'ncaaf': '?groups=80&limit=300', 'ncaab': '?groups=50&limit=400'}.get(lg, '?limit=200')
                 try:
-                    data = await asyncio.to_thread(get_json, ESPN + path + '/scoreboard' + q)
+                    data = await asyncio.to_thread(get_json, ESPN + path + '/scoreboard' + q + '&_=%d' % int(now // 5))   # (a fresh copy, not a cached one)
                     if lg == 'ncaaf' and self.cfg['big_games']:
                         fx = self.focused()
                         data.setdefault('events', []).extend(await asyncio.to_thread(fcs_big, fx['id'] if fx and fx['lg'] == 'ncaaf' else ''))   # the SWAC title game, the Celebration Bowl, the FCS title game
@@ -2739,7 +2739,7 @@ class Watcher:
                     live = self.check(lg, data, first[lg])
                     self.espn_ok[lg], self.espn_bad[lg] = time.time(), 0
                     first[lg] = False
-                    self.next_at[lg] = now + (8 if live else 60)      # a game it's watching is on: every 8 seconds
+                    self.next_at[lg] = now + (float(self.cfg.get('live_poll_sec', 5)) if live else 60)   # a game it's watching is on: every 5 seconds (was 8, Dec 17)
                 except Exception as e:
                     log('ESPN', lg, 'failed:', type(e).__name__, e)
                     self.espn_bad[lg] = self.espn_bad.get(lg, 0) + 1
