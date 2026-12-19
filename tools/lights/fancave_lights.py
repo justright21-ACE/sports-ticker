@@ -964,6 +964,12 @@ def nfl_fav(comp):
     return None, 0
 
 
+def football_season(d=None):
+    """Aug 20 to Feb 15: the screens hold hockey and basketball back for football then, and so do the lights for college hoops."""
+    d = d or datetime.date.today()
+    return (d.month, d.day) >= (8, 20) or (d.month, d.day) <= (2, 15)
+
+
 def big_game(lg, ev, comp, side, per, live, fin):
     """The ticker's big screens: NFL prime time, bowls / CFP, title series, March Madness, and close or upset finishes."""
     nt, a, h = notes(ev, comp), side['away'], side['home']
@@ -1666,6 +1672,8 @@ class Watcher:
                 continue
             gid = str(ev.get('id'))
             self.games[gid] = (str(a['team'].get('abbreviation') or ''), str(h['team'].get('abbreviation') or ''))
+            if lg == 'ncaab' and football_season() and self.cfg.get('cbb_wait_for_football', True) and not self.is_focus(lg, gid, *self.games[gid]):
+                continue                                              # college hoops during football season (Dec 19, Jamie): only a game you hold
             self.names[gid] = (team_word(a['team']), team_word(h['team']))
             if fin and self.focus and self.focus.get('end') == 'final' and self.is_focus(lg, gid, *self.games[gid]):
                 self.focus['until'] = min(self.focus['until'], time.time() + 900)   # held until the final: done 15 minutes after it
@@ -2722,6 +2730,8 @@ class Watcher:
                 picked = bool(fx) and fx['lg'] == lg                  # the remote's game is in this league: always look
                 if lg == 'ncaab' and not picked and not mine and not (self.cfg['big_games'] and datetime.date.today().month in (3, 4)):
                     continue                                          # college basketball: your teams, March Madness, a pick
+                if lg == 'ncaab' and not picked and football_season() and self.cfg.get('cbb_wait_for_football', True):
+                    continue                                          # ... and in football season only a game you hold (Dec 19)
                 if lg in PICK_ONLY and not picked and not mine:
                     continue
                 if not mine and not picked and not self.cfg['big_games'] and not (lg == 'nfl' and self.cfg['primetime_nfl']):

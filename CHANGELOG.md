@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 19 2026: college basketball waits for football season to end (the lights)
+- From Aug 20 to Feb 15 the lights leave college basketball alone, Wisconsin included, unless you're holding the game with the remote; then it gets the usual glow and shows. After Feb 15 it's back to Wisconsin, a held game and March Madness. Same football-season dates the screens use to hold hockey and basketball back. `"cbb_wait_for_football": false` in lights.json for the old way. Needs the tablet update.
+
 ## Dec 19 2026: fighters' records, and AEW
 - Fight cards on the COMBAT tab show each fighter's record (W-L, or W-L-D) at the right of their row. UFC and PFL records come from ESPN (they were already in the data but the fight cards hid that spot); boxers' records come from the Infobox boxer on their Wikipedia page, kept a day. Wrestling cards never show one. `?fightrec=0` off.
 - AEW pay-per-views (Worlds End, Revolution, Double or Nothing, All In, Full Gear...) join WWE's premium live events on the COMBAT tab, with the match card from Wikipedia like WWE's. The weekly shows (Dynamite, Collision, Rampage) are left out. `?aew=0` off.
