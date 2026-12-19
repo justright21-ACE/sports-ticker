@@ -614,6 +614,12 @@
   .rkrow .mvt.up { color: #7bd88f; } .rkrow .mvt.dn { color: #ff6b6b; } .rkrow .mvt.eq { color: #4c5872; } .rkrow .mvt.nw { color: #f5b800; font-size: 1.9vh; }
   .rkrow .cp { display: inline-block; width: 6.4vw; text-align: right; font-size: 2.6vh; font-weight: 600; color: #c9d0e0; }
   .rkh .rr, .rkh .mvt, .rkh .cp { font-size: 1.9vh; color: #9FA9BD; }
+  /* NFL power rankings (Dec 18): the playoff line and each playoff team's seed */
+  .rkline { height: 2.2vh; margin: 0.1vh 0; border-bottom: 0.35vh solid #f5b800; text-align: center; }
+  .rank.pr.wl .rkrow { height: 3.65vh; line-height: 3.65vh; } .rank.pr.wl .rkrow.rkh { height: 3vh; line-height: 3vh; }   /* (room for the line) */
+  .rkline b { display: block; line-height: 2.4vh; color: #f5b800; font-size: 1.7vh; letter-spacing: 0.3vw; font-weight: 800; }
+  .rkrow .sdt { display: inline-block; vertical-align: middle; margin-left: 0.6vw; padding: 0 0.5vw; border-radius: 0.4vh; background: rgba(245,184,0,0.16); color: #f5b800; font-size: 1.6vh; line-height: 2.4vh; font-weight: 700; letter-spacing: 0.08vw; }
+  .narrow .rkrow .sdt { font-size: 1.3vh; }
   .t-bears .rkrow { border-color: #1b2c4c; } .t-bears .rkrow.fav { background: rgba(200,56,3,0.22); }
   .t-usc .rkrow { border-color: #451519; } .t-usc .rkrow.fav { background: rgba(255,199,44,0.16); }
   .narrow .rkrow .rt { max-width: 14vw; font-size: 2.5vh; } .narrow .rkrow .rn { font-size: 2.6vh; }
@@ -14160,13 +14166,15 @@ function loadRankings(cb) {
   }
   step();
 }
-/* =================== NFL POWER RANKINGS (ESPN's Football Power Index) ===================
+/* =================== NFL POWER RANKINGS (the playoff picture first, then ESPN's Football Power Index) ===================
+   Dec 18: FPI alone put a 7-6 Rams team in the top five, so now: the 14 teams in playoff position (7 per conference)
+   on top by record, a PLAYOFF LINE, then everyone else by their chance to get in. Ties: playoff chance, then FPI.
    ESPN's weekly written power rankings aren't in a data feed, so this uses its Football Power Index:
    all 32 teams ranked by how good they are (rating = points better than an average team on a neutral
    field), with each team's record and its chance to make the playoffs. Refreshed every 3 hours.
    The +/- column compares with the ranking from about a week earlier (kept on the TV), so it fills
    in after the first week. */
-var nflPower = { at: 0, list: [] }, PR_KEY = 'fcw_nflpr';
+var nflPower = { at: 0, list: [] }, PR_KEY = 'fcw_nflpr2';   // (a new key with the new order: last week's FPI ranks don't compare)
 function prSnaps() { try { var o = JSON.parse(window.localStorage.getItem(PR_KEY)); return o && o.length ? o : []; } catch (e) { return []; } }
 function prStat(stats, re) {
   for (var i = 0; i < stats.length; i++) {
@@ -14182,20 +14190,24 @@ function loadNflPower(cb) {
   var y = new Date().getFullYear(), season = new Date().getMonth() < 6 ? y - 1 : y, bust = '&_=' + Math.floor(now / 3600000);
   getJSON('https://site.api.espn.com/apis/v2/sports/football/nfl/standings?season=' + season + bust, function (e1, sd) {
     var teams = {};
-    (function walk(n) {                                           // every team's name, logo, colors and record
+    (function walk(n, cf) {                                       // every team's name, logo, colors, record, conference and seed
       if (!n || typeof n !== 'object') return;
+      var nm = String(n.abbreviation || n.name || '');
+      cf = /^AFC$|American/i.test(nm) ? 'AFC' : (/^NFC$|National/i.test(nm) ? 'NFC' : cf);
       var en = (n.standings && n.standings.entries) || [];
       for (var i = 0; i < en.length; i++) {
         var t = en[i].team || {}, st = en[i].stats || [], rec = '';
+        var sd = prStat(st, /^playoffSeed\|/i), wp = prStat(st, /^winPercent\|/i);
         for (var j = 0; j < st.length; j++) if ((st[j].name === 'overall' || st[j].type === 'total' || st[j].name === 'record') && st[j].summary) rec = st[j].summary;
         if (!rec) { var w = prStat(st, /^wins\|/), l = prStat(st, /^losses\|/), tt = prStat(st, /^ties\|/);
           if (w && l) rec = w.value + '-' + l.value + (tt && +tt.value ? '-' + tt.value : ''); }
         if (t.id) teams[String(t.id)] = { abbreviation: t.abbreviation || '', name: t.shortDisplayName || t.name || t.displayName || '', tid: String(t.id),
-          logo: (t.logos && t.logos[0] && t.logos[0].href) || t.logo || '', color: t.color || '', alt: t.alternateColor || '', rec: rec };
+          logo: (t.logos && t.logos[0] && t.logos[0].href) || t.logo || '', color: t.color || '', alt: t.alternateColor || '', rec: rec,
+          conf: cf || '', seed: sd ? +sd.value || 0 : 0, wp: wp ? +wp.value || 0 : 0 };
       }
       var ch = n.children || [];
-      for (var c = 0; c < ch.length; c++) walk(ch[c]);
-    })(e1 ? null : sd);
+      for (var c = 0; c < ch.length; c++) walk(ch[c], cf);
+    })(e1 ? null : sd, '');
     getJSON('https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/' + season + '/powerindex?limit=50' + bust, function (e2, pd) {
       var items = (!e2 && pd && pd.items) || [], list = [], i;
       for (i = 0; i < items.length; i++) {
@@ -14209,8 +14221,18 @@ function loadNflPower(cb) {
         list.push({ tid: tid, fpi: +fpi.value, rk: rk ? +rk.value : 0, po: isNaN(pc) ? null : pc, team: teams[tid] });
       }
       if (list.length >= 20) {
-        list.sort(function (a, b) { return (a.rk && b.rk && a.rk !== b.rk) ? a.rk - b.rk : b.fpi - a.fpi; });
+        var inPos = 0;
+        for (i = 0; i < list.length; i++) { var tm2 = list[i].team; list[i].inn = tm2.seed >= 1 && tm2.seed <= 7 && !!tm2.conf; if (list[i].inn) inPos++; }
+        var picture = inPos >= 12 && inPos <= 14;                  // (the seeds are in the standings: the playoff picture first)
+        list.sort(function (a, b) {
+          if (!picture) return (a.rk && b.rk && a.rk !== b.rk) ? a.rk - b.rk : b.fpi - a.fpi;
+          var pa = a.po === null ? -1 : a.po, pb = b.po === null ? -1 : b.po;
+          if (a.inn !== b.inn) return a.inn ? -1 : 1;                // in playoff position now: on top
+          if (a.inn) return (b.team.wp - a.team.wp) || (pb - pa) || (b.fpi - a.fpi);    // by record
+          return (pb - pa) || (b.team.wp - a.team.wp) || (b.fpi - a.fpi);              // the rest: by their chance to get in
+        });
         for (i = 0; i < list.length; i++) list[i].rank = i + 1;
+        var line = picture ? inPos : 0;
         // last week's ranking, for the +/- column: keep a copy about once a week
         var snaps = prSnaps(), prev = null, cur = {};
         for (i = 0; i < list.length; i++) cur[list[i].tid] = list[i].rank;
@@ -14218,7 +14240,7 @@ function loadNflPower(cb) {
         if (!snaps.length || now - snaps[snaps.length - 1].at >= 6 * 86400000) { snaps.push({ at: now, r: cur }); snaps = snaps.slice(-4); }
         try { window.localStorage.setItem(PR_KEY, JSON.stringify(snaps)); } catch (e3) {}
         for (i = 0; i < list.length; i++) list[i].prev = prev ? (prev[list[i].tid] || 0) : 0;
-        nflPower = { at: now, list: list, first: !prev, hasPo: list[0].po !== null };
+        nflPower = { at: now, list: list, first: !prev, hasPo: list[0].po !== null, line: line };
       }
       cb();
     });
@@ -14234,12 +14256,14 @@ function nflPowerHTML() {
   for (var i = 0; i < L.length; i++) {
     var r = L[i], fav = inList(favs, String(r.team.abbreviation).toUpperCase()), po = r.po;
     var pos = po === null ? '' : (po >= 99.95 ? 'IN' : po < 0.05 ? 'OUT' : (po < 1 ? '&lt;1' : po >= 99.5 ? '&gt;99' : Math.round(po)) + '<i>%</i>');
+    if (nflPower.line && i === nflPower.line) cols[i < half ? 0 : 1] += '<div class="rkline"><b>PLAYOFF LINE</b></div>';
     cols[i < half ? 0 : 1] += '<div class="rkrow' + (fav ? ' fav' : '') + '"><span class="rn">' + r.rank + '</span>' + logoHTML(r.team, 'nfl') +
-      '<span class="rt">' + esc(r.team.name) + '</span><span class="rkr"><span class="rr">' + esc(r.team.rec) + '</span>' +
+      '<span class="rt">' + esc(r.team.name) + '</span>' + (nflPower.line && r.inn ? '<span class="sdt">' + esc(r.team.conf) + ' ' + r.team.seed + '</span>' : '') +
+      '<span class="rkr"><span class="rr">' + esc(r.team.rec) + '</span>' +
       '<span class="fp' + (r.fpi < 0 ? ' neg' : '') + '">' + (r.fpi > 0 ? '+' : '') + r.fpi.toFixed(1) + '</span>' + moveHTML(r, nflPower.first) +
       (nflPower.hasPo ? '<span class="cp">' + pos + '</span>' : '') + '</span></div>';
   }
-  return '<div class="rank pr"><div class="rkcol">' + head + cols[0] + '</div><div class="rkcol">' + head + cols[1] + '</div></div>';
+  return '<div class="rank pr' + (nflPower.line ? ' wl' : '') + '"><div class="rkcol">' + head + cols[0] + '</div><div class="rkcol">' + head + cols[1] + '</div></div>';
 }
 /* =========== COLLEGE FOOTBALL: CFP CHANCES ===========
    The 25 teams with the best chance to make the College Football Playoff, from ESPN's Football Power Index
@@ -16818,7 +16842,7 @@ function renderPage() {
   }
   if (pg.power) {
     renderTabs(pg.lg);
-    $('heading').innerHTML = '<span class="lg">NFL</span><span class="sub">Power Rankings · ESPN Football Power Index · as of ' + esc(timeStr(new Date(nflPower.at))) + '</span>';
+    $('heading').innerHTML = '<span class="lg">NFL</span><span class="sub">Power Rankings · ' + (nflPower.line ? 'the playoff picture, then ESPN\u2019s Football Power Index' : 'ESPN Football Power Index') + ' · as of ' + esc(timeStr(new Date(nflPower.at))) + '</span>';
     try { $('cards').innerHTML = nflPowerHTML(); } catch (err) { $('cards').innerHTML = ''; }
     return;
   }
