@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 19 2026: fighters' records, and AEW
+- Fight cards on the COMBAT tab show each fighter's record (W-L, or W-L-D) at the right of their row. UFC and PFL records come from ESPN (they were already in the data but the fight cards hid that spot); boxers' records come from the Infobox boxer on their Wikipedia page, kept a day. Wrestling cards never show one. `?fightrec=0` off.
+- AEW pay-per-views (Worlds End, Revolution, Double or Nothing, All In, Full Gear...) join WWE's premium live events on the COMBAT tab, with the match card from Wikipedia like WWE's. The weekly shows (Dynamite, Collision, Rampage) are left out. `?aew=0` off.
+
 ## Dec 19 2026: Matchup Stats sticks to the game while it's being played
 - While the ball is in play, Matchup Stats shows the game itself: TEAM STATS, BOX SCORE and SCORING every time through, and IN PICTURES every third time. THE TAPE and AROUND COLLEGE FOOTBALL / AROUND THE NFL wait for halftime (hockey: the intermissions), when everything comes back. The end of the 1st and 3rd quarters still counts as play. Before the game and after the final: unchanged, everything. The NEW HIGHLIGHT corner still pops up the moment ESPN posts a clip. `?statplay=0` for the old way, `?statpicsevery=4` to change how often the pictures come up.
 
