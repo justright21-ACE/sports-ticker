@@ -3290,6 +3290,8 @@ var CONFIG = {
   statsView: false,      // ?view=stats: the Matchup Stats screen (the side TVs): the game the matchup screen is on, in detail
   statsPanelSec: 20,     // seconds per Matchup Stats panel (?statsec=) (was 15; 20 since the pictures and league news, Dec 6)
   statsPics: true,       // Matchup Stats: an IN PICTURES panel (ESPN's game photos and clip stills) and a picture by each scoring play (?statpics=0 off)
+  statsPlayOnly: true,   // Matchup Stats while the ball is in play: only the game (team stats, box score, scoring), the pictures every 3rd time, the rest at halftime (?statplay=0: everything, always)
+  statsPicsEvery: 3,     // ... IN PICTURES every this many times through (?statpicsevery=)
   statsLeague: true,     // Matchup Stats: AROUND THE NFL (or that league), the league's other news with pictures, its own clearly labeled panel (?statleague=0 off)
   statsHl: true,         // Matchup Stats: a highlight ESPN just posted slides into the corner for 20 seconds (?stathl=0 off)
   statsMaxGrow: 1.5,     // how much a short Matchup Stats panel may grow to fill the screen (?statsgrow=1 keeps them as drawn)
@@ -3539,6 +3541,8 @@ function readParams() {
     if (k === 'remote') CONFIG.remoteCode = v;
     if (k === 'hockey') CONFIG.hockeyPanel = v !== '0';
     if (k === 'statpics') CONFIG.statsPics = v !== '0';
+    if (k === 'statplay') CONFIG.statsPlayOnly = v !== '0';
+    if (k === 'statpicsevery') CONFIG.statsPicsEvery = Math.max(1, parseInt(v, 10) || 3);
     if (k === 'stathl') CONFIG.statsHl = v !== '0';
     if (k === 'statleague') CONFIG.statsLeague = v !== '0';
     if (k === 'hkgoal') CONFIG.hkGoal = v !== '0';
@@ -6258,10 +6262,26 @@ function stPics(s) {                                   // IN PICTURES: the newes
   for (i = 0; i < (s.photos || []).length; i++) if (!seen[s.photos[i].thumb]) { seen[s.photos[i].thumb] = 1; out.push({ src: s.photos[i].thumb, cap: s.photos[i].cap || s.photos[i].title, clip: false }); }
   return out.slice(0, 8);
 }
-function stPanels(ph, s) {                             // the panels, with IN PICTURES after SCORING (before kickoff: last) once there's something to show
-  var L = ST_PANELS[ph === 'pre' ? 'pre' : 'live'].slice(0);
-  if (CONFIG.statsPics && s && stPics(s).length) { var at = 0; for (var i = 0; i < L.length; i++) if (L[i][0] === 'scoring') at = i + 1; L.splice(at || L.length, 0, ['pics', 'IN PICTURES']); }
-  if (CONFIG.statsLeague && s && s.league && s.league.length) L.push(['league', stLeagueName(s.lg)]);
+/* While the ball is in play (Dec 19, Jamie): the game itself, TEAM STATS -> BOX SCORE -> SCORING every time, IN PICTURES
+   every third time through, and THE TAPE and AROUND THE LEAGUE wait for a break. Halftime (hockey: the intermissions),
+   before the game and after it: everything. The end of the 1st and 3rd quarters is still play (a couple of minutes). */
+function stBreak(g, lg) {
+  if (!g || !g.live) return true;
+  var d = String(g.detail || '') + ' ' + String(g.status || '');
+  return isHalftime(g) || /intermission/i.test(d) || (lg === 'nhl' && /end of (the )?(1st|2nd)/i.test(d));
+}
+function stPanels(ph, s, g, lg) {                          // the panels, with IN PICTURES after SCORING (before kickoff: last) once there's something to show
+  var L = ST_PANELS[ph === 'pre' ? 'pre' : 'live'].slice(0), i, play = ph === 'live' && CONFIG.statsPlayOnly && !stBreak(g, lg);
+  if (play) { var K = []; for (i = 0; i < L.length; i++) if (L[i][0] !== 'tape') K.push(L[i]); L = K; }
+  if (CONFIG.statsPics && s && stPics(s).length) { var at = 0; for (i = 0; i < L.length; i++) if (L[i][0] === 'scoring') at = i + 1; L.splice(at || L.length, 0, ['pics', 'IN PICTURES']); }
+  if (CONFIG.statsLeague && s && s.league && s.league.length && !play) L.push(['league', stLeagueName(s.lg)]);
+  if (play) {                                          // the order it goes in: the game panels every pass, the pictures every Nth
+    var sch = [], base = [], pic = -1, n = Math.max(1, CONFIG.statsPicsEvery || 1);
+    for (i = 0; i < L.length; i++) if (L[i][0] === 'pics') pic = i; else base.push(i);
+    for (var r = 0; r < n; r++) sch = sch.concat(base);
+    if (pic >= 0) sch.push(pic);
+    L.sched = sch;
+  }
   return L;
 }
 var ST_LEAGUE = { nfl: 'AROUND THE NFL', ncaaf: 'AROUND COLLEGE FOOTBALL', nba: 'AROUND THE NBA', nhl: 'AROUND THE NHL', mlb: 'AROUND MLB', ncaab: 'AROUND COLLEGE HOOPS', wnba: 'AROUND THE WNBA' };
@@ -6627,7 +6647,8 @@ function statsPanelHTML(kind, pg, s) {
 }
 function statsPi(list) {                            // which panel: on the clock (?statpanel=box pins one)
   for (var i = 0; i < list.length; i++) if (CONFIG.statsPanel && list[i][0] === CONFIG.statsPanel) return i;
-  return Math.floor(new Date().getTime() / (CONFIG.statsPanelSec * 1000)) % list.length;
+  var k = Math.floor(new Date().getTime() / (CONFIG.statsPanelSec * 1000));
+  return list.sched && list.sched.length ? list.sched[k % list.sched.length] : k % list.length;
 }
 function statsFit() {                                // grow (or shrink) a panel to fill the screen below the header: short ones (a box score, a line score) get bigger type
   var m = document.querySelector('#statsv .stmain'), f = m && m.firstChild;
@@ -6663,7 +6684,7 @@ function statsRender() {
   if (wrapSideOn()) { try { el.innerHTML = wrapStatsHTML(); } catch (e) { el.innerHTML = '<div class="stempty">The night\u2019s numbers are on their way\u2026</div>'; } return; }
   var pg = statsCur();
   if (!pg) { el.innerHTML = '<div class="stnone"><b>MATCHUP STATS</b><span>No game on the matchup screen right now</span></div>'; stv.key = 'none'; return; }
-  var g = pg.game, ph = statsPhase(g), s = stv.gid === g.id ? stv.sum : null, list = stPanels(ph, s);
+  var g = pg.game, ph = statsPhase(g), s = stv.gid === g.id ? stv.sum : null, list = stPanels(ph, s, g, pg.lg);
   var pi = statsPi(list), segs = '';
   for (var i = 0; i < list.length; i++) segs += i === pi ? '<b>' + list[i][1] + '</b>' : '<span>' + list[i][1] + '</span>';
   var body = '';
@@ -6681,7 +6702,7 @@ function statsTick() {
   }
   var pg = statsCur();
   if (pg) statsLoad(pg.game, pg.lg);
-  var g = pg && pg.game, ph = g ? statsPhase(g) : '', s0 = g && stv.gid === g.id ? stv.sum : null, list = stPanels(ph, s0);
+  var g = pg && pg.game, ph = g ? statsPhase(g) : '', s0 = g && stv.gid === g.id ? stv.sum : null, list = stPanels(ph, s0, g, pg && pg.lg);
   var pi = statsPi(list);
   if (s0) { try { stHighlight(pg, s0); } catch (e) {} }
   var key = g ? [g.id, pi, stv.ver, ph, list[pi] && (list[pi][0] === 'pics' || list[pi][0] === 'league') ? Math.floor(new Date().getTime() / 10000) : '', g.detail, g.scores && g.scores.total ? g.scores.total.away + '-' + g.scores.total.home : ''].join('|') : 'none';

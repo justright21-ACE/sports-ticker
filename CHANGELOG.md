@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 19 2026: Matchup Stats sticks to the game while it's being played
+- While the ball is in play, Matchup Stats shows the game itself: TEAM STATS, BOX SCORE and SCORING every time through, and IN PICTURES every third time. THE TAPE and AROUND COLLEGE FOOTBALL / AROUND THE NFL wait for halftime (hockey: the intermissions), when everything comes back. The end of the 1st and 3rd quarters still counts as play. Before the game and after the final: unchanged, everything. The NEW HIGHLIGHT corner still pops up the moment ESPN posts a clip. `?statplay=0` for the old way, `?statpicsevery=4` to change how often the pictures come up.
+
 ## Dec 18 2026: NFL power rankings, the playoff picture first
 - ESPN's FPI alone ranks teams by how good they are going forward, not by record, so a 7-6 Rams team sat in the top five. Now the 14 teams in playoff position (7 per conference, from ESPN's standings) are on top by record, each with its seed (NFC 1, AFC 2...), then a PLAYOFF LINE, then everyone else by their chance to get in. Ties go to playoff chance, then FPI; the REC, FPI and PLAYOFF columns stay. With the line, the rows are a bit shorter so all 32 still fit. The +/- column starts over (it compared with last week's FPI order). If ESPN's standings have no seeds, it falls back to FPI order.
 
