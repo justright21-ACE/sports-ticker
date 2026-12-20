@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 19 2026: the W and the record, side by side
+- On a finished fight the winner's W sat right on top of the records. Now both records move left of the W, lined up with each other; on the 4:3 screens the fighters' name tags are a little smaller so a long name doesn't run into the record.
+
 ## Dec 19 2026: Worlds End is AEW's
 - The fight listings filed AEW Worlds End under WWE, so the COMBAT tab called it a WWE event. AEW's own pay-per-view names (Revolution, Dynasty, Double or Nothing, Forbidden Door, All In, All Out, WrestleDream, Full Gear, Worlds End...) now count as AEW whatever the listing says, without the "WWE" in front, and AEW shows list HBO Max / Prime Video.
 

@@ -195,6 +195,8 @@
   .fight .name { display: none; }
   .fight .frec { position: absolute; right: 1.5vw; top: 0; line-height: inherit; font-size: 3.2vh; font-weight: 700; color: #dfe4ee; letter-spacing: 0.08vw; white-space: nowrap; }   /* the fighter's record (W-L-D) */
   .fight .row.lose .frec { color: #8a93a8; }
+  .fight .frec.fin { right: 1.2vw; right: calc(2.4vw + 7vh); }   /* a finished fight: the record moves left of the W (Dec 19) */
+  .narrow .fight .frec { font-size: 2.6vh; } .narrow .fight .abbr { font-size: 2.9vh; max-width: 14.5vw; overflow: hidden; text-overflow: ellipsis; }
   .fight .abbr { max-width: 24vw; }
   .fight .row { white-space: nowrap; }
   .fight .fwrap + .abbr { max-width: 19vw; }
@@ -5520,7 +5522,7 @@ function cardHTML(e, lg) {
   function row(t, s, lose, tint, which) {
     return '<div class="row' + (lose ? ' lose' : '') + '"' + (tint ? ' style="background:' + tint + '"' : '') + '>' +
       (e.ufc ? fighterPicHTML(t, e) : logoHTML(t, lg)) + '<span class="abbr">' + esc(t.abbreviation) +
-      '</span>' + (e.ufc && !e.wwe && CONFIG.fightRecords && /^\d+-\d+/.test(t.short || '') ? '<span class="frec">' + esc(t.short) + '</span>' : '') +   // a fighter's record (Dec 19)
+      '</span>' + (e.ufc && !e.wwe && CONFIG.fightRecords && /^\d+-\d+/.test(t.short || '') ? '<span class="frec' + (e.scores ? ' fin' : '') + '">' + esc(t.short) + '</span>' : '') +   // a fighter's record (Dec 19)
       (inj && inj.side === which ? '<span class="injr">' + INJ_X + '</span>' : '') + (ctos && ctos[which] !== null ? ctosHTML(ctos[which], ctos.max) : '') + '<span class="name"><span class="nn">' + (apRank(t, lg) ? '<b class="rk">' + apRank(t, lg) + '</b>' : '') +
       esc(t.short || nickname(t.name)) + '</span>' + recHTML(t, apRank(t, lg)) + '</span><span class="score">' + esc(s) + '</span></div>';
   }
