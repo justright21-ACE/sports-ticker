@@ -16811,7 +16811,7 @@ function renderPage() {
     renderTabs('ufc');
     var wg0 = pg.game, wc0 = wweCardOf(wg0), wd0 = parseDate(wg0.date), wdone = 0;
     for (var wi = 0; wi < wc0.matches.length; wi++) if (wc0.matches[wi].done) wdone++;
-    $('heading').innerHTML = '<span class="lg">WWE ' + esc(String(wg0.show).toUpperCase()) + '</span><span class="sub">' +
+    $('heading').innerHTML = '<span class="lg">' + esc(wg0.promo || 'WWE') + ' ' + esc(String(wg0.show).toUpperCase()) + '</span><span class="sub">' +   // (AEW's too, Dec 19)
       esc((wdone ? wdone + ' of ' + wc0.matches.length + ' matches done' : 'The card · ' + (ymd(wd0) === ymd(new Date()) ? 'Tonight ' : DAYS[wd0.getDay()].charAt(0) + DAYS[wd0.getDay()].substr(1).toLowerCase() + ' ') + timeStr(wd0)) +
           (wg0.teams.home.name ? ' · ' + wg0.teams.home.name : '')) + '</span>';
     try { $('cards').innerHTML = wweCardHTML(wg0); } catch (err) { $('cards').innerHTML = ''; }
