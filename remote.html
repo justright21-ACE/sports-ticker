@@ -101,6 +101,14 @@
   .sporthd:first-child { border-top: 0; } .sporthd span { color: #9aa6c4; font-weight: 700; font-size: 12px; letter-spacing: 0; } .sporthd span.lv { color: #ff8a8a; }
   .sheet h2 { margin-top: 16px; } .sheet .card + .big { margin-top: 10px; }
   .sheet .sect { margin-top: 26px; }
+  .bbody { padding: 4px 14px 16px; border-top: 1px solid #1d2645; }
+  .bbody label { display: block; font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #f5b800; text-transform: uppercase; margin: 14px 0 6px; } .bbody label small { color: #8a94b0; text-transform: none; letter-spacing: 0; font-weight: 600; }
+  .bbody input, .bbody select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #3a4566; background: #0b1020; color: #fff; font-size: 15px; }
+  .brow { display: flex; } .brow > * + * { margin-left: 8px; } .brow input { flex: 1; min-width: 0; } .brow select { width: 40%; }
+  .bbody button.glow { margin: 0; background: #26304f; color: #c9d3ee; border: 0; border-radius: 8px; padding: 9px 12px; font-weight: 800; font-size: 13px; white-space: nowrap; }
+  .bsh { font-size: 12px; font-weight: 800; color: #9aa6c4; margin: 10px 0 4px; letter-spacing: 1px; }
+  .bit { display: inline-block; margin: 0 6px 6px 0; padding: 7px 11px; border-radius: 16px; border: 1px solid #2f3a5e; background: #172042; color: #fff; font-size: 13px; font-weight: 700; }
+  .bit.out { background: #3a1418; border-color: #6b2328; color: #ff9b9b; text-decoration: line-through; } .bit.rm { border-color: #e5484d; color: #ffb3b3; } .bit.sure { background: #e5484d; color: #fff; }
 </style>
 </head>
 <body>
@@ -131,6 +139,23 @@
   <div class="card lights" id="lightsBox" hidden>
     <div class="lhd"><button class="ltog" id="ltog" aria-expanded="false"><b id="larr">&#9656;</b> Lights<span id="lnow"></span></button><button class="glow lo" id="loff">Lights off</button><button class="glow" id="lmovie">Movie night</button></div>
     <div class="lbody" id="lbody" hidden></div>
+  </div>
+
+  <div class="card lights" id="barBox" hidden>
+    <div class="lhd"><button class="ltog" id="btog" aria-expanded="false"><b id="barr">&#9656;</b> Bar menu<span id="bnow"></span></button></div>
+    <div class="bbody" id="bbody" hidden>
+      <label>Game day special <small>(the bar board; blank: the drink of the day)</small></label>
+      <div class="brow"><input id="bspec" maxlength="80" placeholder="e.g. Bear Down Old Fashioned"><button class="glow" id="bspecSave">Save</button><button class="glow" id="bspecClr">Clear</button></div>
+      <label>Drink of the day</label>
+      <select id="bdotd"></select>
+      <label id="blistLab">Tap a drink when it runs out (tap again when it's back)</label>
+      <div id="blist"></div>
+      <label>Add a drink, bottle, wine or can</label>
+      <div class="brow"><select id="baddSec"></select><input id="baddName" maxlength="48" placeholder="name"><button class="glow" id="baddGo">Add</button></div>
+      <input id="baddNew" maxlength="32" placeholder="name of the new section" hidden>
+      <div class="brow" style="margin-top:14px"><button class="glow" id="bedit">Remove drinks</button><button class="glow" id="bload">Load a menu file</button></div>
+      <input type="file" id="bfile" accept=".json,application/json" style="display:none">
+    </div>
   </div>
 
   <h2>Today's games <button id="reload">Reload</button></h2>
@@ -190,7 +215,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-20b';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-20c';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -209,7 +234,7 @@ function setCode(c) {
   code = c; topic = 'fancave-remote-' + c;
   try { localStorage.setItem('fcr_code', c); } catch (e) {}
   $('codeShow').textContent = c; document.querySelectorAll('.cc').forEach(function (x) { x.textContent = c; });
-  var L = [['Main TV', 'index.html'], ['Matchup screen', 'matchup.html'], ['Matchup Stats', 'stats.html']];
+  var L = [['Main TV', 'index.html'], ['Matchup screen', 'matchup.html'], ['Matchup Stats', 'stats.html'], ['Bar screen', 'bar.html']];
   $('links').innerHTML = L.map(function (l) { var u = BASE + l[1] + '?remote=' + c; return '<div class="lnk"><b>' + l[0] + '</b><code>' + esc(u) + '</code><button data-u="' + esc(u) + '">Copy</button></div>'; }).join('') +
     '<p class="note">A TV that already has options in its link (like <b>?team=chi</b>): add <b>&amp;remote=' + c + '</b> at the end instead.</p>';
   $('links').querySelectorAll('button').forEach(function (b) { b.onclick = function () { copy(b.getAttribute('data-u')); }; });
@@ -231,7 +256,7 @@ function listen() {
   };
   es.onmessage = function (e) {
     listen.heard = Date.now();
-    try { var d = JSON.parse(e.data); if (d.event === 'keepalive') { listen.ka = 1; return; } var m = JSON.parse(d.message); if (m.cmd !== 'here') return; m.at = Date.now(); screens[skey(m)] = m; drawScreens(); } catch (x) {}
+    try { var d = JSON.parse(e.data); if (d.event === 'keepalive') { listen.ka = 1; return; } var m = JSON.parse(d.message); if (m.cmd === 'bar') return loadBar(); if (m.cmd !== 'here') return; m.at = Date.now(); screens[skey(m)] = m; drawScreens(); } catch (x) {}
   };
 }
 setInterval(function () {                          // a line that quietly died (nothing heard, not even the keepalive): open it again
@@ -305,9 +330,9 @@ function drawLights(s) {                            // the lights' own section: 
 }
 var lastLights = null;
 function drawScreens(msg) {
-  var L = Object.keys(screens).map(function (k) { return screens[k]; }), order = { main: 0, matchup: 1, stats: 2, lights: 3 };
+  var L = Object.keys(screens).map(function (k) { return screens[k]; }), order = { main: 0, matchup: 1, stats: 2, bar: 3, lights: 4 };
   L.sort(function (a, b) { return (order[a.screen] - order[b.screen]) || String(a.name).localeCompare(b.name); });
-  var nm = { main: 'Main TV', matchup: 'Matchup', stats: 'Stats', lights: 'Lights' };
+  var nm = { main: 'Main TV', matchup: 'Matchup', stats: 'Stats', bar: 'Bar', lights: 'Lights' };
   var mu = L.filter(function (s) { return s.screen === 'matchup' && s.rz; })[0];   // the Red zone chips show what the matchup screen is doing
   if (mu && /^(on|off|auto|nba|ncaab)$/.test(mu.rz)) { rzMode = mu.rz; $('rz').querySelectorAll('.chip').forEach(function (c) { c.className = 'chip' + (c.getAttribute('data-v') === mu.rz ? ' on' : ''); }); rzChips(); }
   var lt = L.filter(function (s) { return s.screen === 'lights'; })[0];
@@ -656,6 +681,70 @@ $('clipfile').onchange = function () {
 };
 $('cliptest').onclick = function () { send({ cmd: 'tdtest', lg: 'nfl', team: 'CHI', to: 'all', time: Date.now() }, 'Bears touchdown test: video + lights'); };
 clipCheck();
+/* the bar screen's drink menu (Dec 20): kept on the tablet (bar.json), changed here */
+var bar = null, barOpen = false, barEdit = false, barSure = '';
+function loadBar() {
+  if (NTFY.indexOf('/hub/') < 0) return;
+  $('barBox').hidden = false;
+  fetch(NTFY + 'bar?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { bar = d; drawBar(); }).catch(function () {});
+}
+function barSend(o, label) {
+  return fetch(NTFY + 'bar?code=' + encodeURIComponent(code), { method: 'POST', body: JSON.stringify(o) }).then(function (r) {
+    if (!r.ok) { toast(r.status === 403 ? 'The tablet has a different remote code' : 'Not saved (the tablet needs the update?)'); return null; }
+    return r.json().then(function (d) { bar = d; drawBar(); if (label) toast(label); return d; });
+  }).catch(function () { toast('No connection to the tablet'); });
+}
+function drawBar() {
+  var b = bar || {}, secs = b.sections || [], out = b.out || [], n = 0;
+  secs.forEach(function (s) { n += s.items.length; });
+  $('bnow').textContent = n ? n + ' on the menu' + (out.length ? ' \u00b7 ' + out.length + ' out' : '') + (b.special ? ' \u00b7 special: ' + b.special : '') : 'No menu yet: open, then Load a menu file';
+  $('bbody').hidden = !barOpen; $('barr').innerHTML = barOpen ? '&#9662;' : '&#9656;'; $('btog').setAttribute('aria-expanded', barOpen ? 'true' : 'false');
+  if (document.activeElement !== $('bspec')) $('bspec').value = b.special || '';
+  var dd = '<option value="">Automatic (from today\u2019s game)</option>';
+  secs.forEach(function (s) { if (s.strip) return; dd += '<optgroup label="' + esc(s.name) + '">' + s.items.filter(function (it) { return out.indexOf(it.n) < 0; }).map(function (it) { return '<option' + (b.dotd === it.n ? ' selected' : '') + '>' + esc(it.n) + '</option>'; }).join('') + '</optgroup>'; });
+  $('bdotd').innerHTML = dd;
+  $('blistLab').textContent = barEdit ? 'Tap a drink twice to take it off the menu' : 'Tap a drink when it runs out (tap again when it\u2019s back)';
+  $('blist').innerHTML = secs.map(function (s) {
+    return '<div class="bsh">' + esc(s.name.toUpperCase()) + '</div>' + s.items.map(function (it) {
+      var cls = barEdit ? (barSure === it.n ? ' sure' : ' rm') : (out.indexOf(it.n) >= 0 ? ' out' : '');
+      return '<button class="bit' + cls + '" data-n="' + esc(it.n) + '">' + (barEdit ? (barSure === it.n ? 'Remove ' : '\u00d7 ') : '') + esc(it.n) + '</button>';
+    }).join('');
+  }).join('') || '<p class="note">Nothing on the menu yet.</p>';
+  $('blist').querySelectorAll('.bit').forEach(function (x) { x.onclick = function () {
+    var nm = x.getAttribute('data-n');
+    if (barEdit) {
+      if (barSure !== nm) { barSure = nm; drawBar(); setTimeout(function () { if (barSure === nm) { barSure = ''; drawBar(); } }, 3000); return; }
+      barSure = ''; barSend({ act: 'remove', name: nm }, nm + ' taken off the menu');
+    } else { var isOut = (bar.out || []).indexOf(nm) >= 0; barSend({ act: 'out', name: nm, on: !isOut }, isOut ? nm + ' is back on the menu' : nm + ' marked out'); }
+  }; });
+  $('baddSec').innerHTML = secs.map(function (s) { return '<option>' + esc(s.name) + '</option>'; }).join('') + '<option value="__new">New section\u2026</option>';
+  $('bedit').textContent = barEdit ? 'Done removing' : 'Remove drinks';
+}
+$('btog').onclick = function () { barOpen = !barOpen; drawBar(); };
+$('bspecSave').onclick = function () { barSend({ act: 'special', text: $('bspec').value }, $('bspec').value ? 'Special on the bar screen' : 'Special cleared'); };
+$('bspecClr').onclick = function () { $('bspec').value = ''; barSend({ act: 'special', text: '' }, 'Special cleared: the drink of the day shows instead'); };
+$('bdotd').onchange = function () { barSend({ act: 'dotd', name: $('bdotd').value }, $('bdotd').value ? 'Drink of the day: ' + $('bdotd').value : 'Drink of the day: automatic'); };
+$('baddSec').onchange = function () { $('baddNew').hidden = $('baddSec').value !== '__new'; };
+$('baddGo').onclick = function () {
+  var sec = $('baddSec').value === '__new' ? $('baddNew').value.trim() : $('baddSec').value, nm = $('baddName').value.trim();
+  if (!nm || !sec) return toast(!nm ? 'Type the name first' : 'Name the new section');
+  var strip = $('baddSec').value === '__new' && /wine|can|beer|seltzer|shelf|bottle|refresher/i.test(sec);
+  barSend({ act: 'add', section: sec, name: nm, strip: strip }, nm + ' added').then(function (d) { if (d) { $('baddName').value = ''; $('baddNew').value = ''; $('baddNew').hidden = true; } });
+};
+$('bedit').onclick = function () { barEdit = !barEdit; barSure = ''; drawBar(); };
+$('bload').onclick = function () { $('bfile').value = ''; $('bfile').click(); };
+$('bfile').onchange = function () {
+  var f = $('bfile').files && $('bfile').files[0];
+  if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function () {
+    var m = null; try { m = JSON.parse(rd.result); } catch (e) {}
+    if (!m || !m.sections) return toast('That file isn\u2019t a menu');
+    barSend({ act: 'load', menu: m }, 'Menu loaded: ' + m.sections.length + ' sections');
+  };
+  rd.readAsText(f);
+};
+loadBar();
 $('gear').onclick = function () { $('setup').className = 'sheet on'; };
 $('setupClose').onclick = closeSheets;
 $('codeUse').onclick = function () { var c = $('codeIn').value.trim().toLowerCase(); if (!/^[a-z0-9]{6,24}$/.test(c)) return toast('Codes are 6 to 24 letters and numbers'); setCode(c); toast('Using ' + c); $('setup').className = 'sheet'; };

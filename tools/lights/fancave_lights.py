@@ -649,6 +649,22 @@ class Handler(BaseHTTPRequestHandler):
         path = self._path()
         if path.startswith('/hub/upload/'):
             return self._upload(path[len('/hub/upload/'):])
+        if path == '/hub/bar':                                          # the bar menu (Dec 20): the remote's changes
+            q = urllib.parse.parse_qs(self.path.split('?', 1)[1]) if '?' in self.path else {}
+            n = int(self.headers.get('Content-Length') or 0)
+            body = self.rfile.read(min(n, 65536)) if n else b''
+            if n > 65536:
+                self.close_connection = True
+            if not HUB_CODE[0] or (q.get('code') or [''])[0].lower() != HUB_CODE[0]:
+                return self._send(403, b'wrong remote code', 'text/plain')
+            try:
+                d = bar_change(json.loads(body.decode('utf-8', 'replace')))
+            except (ValueError, TypeError, AttributeError, OSError) as e:
+                return self._send(400, ('bad change: %s' % type(e).__name__).encode(), 'text/plain')
+            if d is None:
+                return self._send(400, b'unknown change', 'text/plain')
+            LINE.post('fancave-remote-' + HUB_CODE[0], json.dumps({'cmd': 'bar', 'at': d['at']}))   # the bar screen (and other remotes): look again
+            return self._send(200, json.dumps(d).encode(), 'application/json')
         if not path.startswith('/hub/'):
             return self._send(404, b'not found', 'text/plain')
         topic = path[5:].strip('/')
@@ -759,6 +775,8 @@ class Handler(BaseHTTPRequestHandler):
                 except OSError:
                     pass
                 return self._send(200, json.dumps(L).encode(), 'application/json')
+            if parts == ['bar']:                                        # the bar menu (Dec 20)
+                return self._send(200, json.dumps(bar_read()).encode(), 'application/json')
             if len(parts) == 2 and parts[0] == 'report':                # the health check (Dec 14)
                 try:
                     code = parts[1][len('fancave-remote-'):] if parts[1].startswith('fancave-remote-') else ''
@@ -830,6 +848,80 @@ HUB_CODE = ['']                                 # the remote code: an upload to 
 MEDIA = os.path.join(HOME, 'media')             # your own celebration videos (Dec 16): kept on the tablet only, never in the public repo
 MEDIA_MAX = 120 * 1024 * 1024
 MEDIA_NAME = re.compile(r'^(nfl|ncaaf)-[A-Z0-9]{2,5}-td\.mp4$')
+BAR = os.path.join(HOME, 'bar.json')             # the bar screen's drink menu (Dec 20): kept on the tablet only, changed from the remote
+BAR_LOCK = threading.Lock()
+
+
+def bar_read():
+    try:
+        with open(BAR) as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def bar_clean(menu):
+    """A menu from the phone: sections of drink names (a name, or {n, note}), checked and trimmed."""
+    out = []
+    for sec in (menu.get('sections') or [])[:16]:
+        if not isinstance(sec, dict) or not str(sec.get('name') or '').strip():
+            continue
+        items = []
+        for it in (sec.get('items') or [])[:40]:
+            if isinstance(it, dict):
+                n, note = str(it.get('n') or '').strip()[:48], str(it.get('note') or '').strip()[:48]
+            else:
+                n, note = str(it or '').strip()[:48], ''
+            if n and n not in [x['n'] for x in items]:
+                items.append({'n': n, 'note': note} if note else {'n': n})
+        out.append({'name': str(sec['name']).strip()[:32], 'items': items, 'strip': bool(sec.get('strip')), 'note': str(sec.get('note') or '').strip()[:48]})
+    return out
+
+
+def bar_change(m):
+    """One change from the remote: load a whole menu, the special, the drink of the day, a drink out / back, add or remove one."""
+    with BAR_LOCK:
+        d = bar_read()
+        d.setdefault('sections', [])
+        d.setdefault('out', [])
+        act = m.get('act')
+        names = lambda: [it['n'] for sec in d['sections'] for it in sec['items']]
+        if act == 'load' and isinstance(m.get('menu'), dict):
+            d['sections'] = bar_clean(m['menu'])
+            d['zero'] = bool(m['menu'].get('zero'))
+            d['out'] = [n for n in d['out'] if n in names()]
+        elif act == 'special':
+            d['special'] = str(m.get('text') or '').strip()[:80]
+        elif act == 'dotd':
+            d['dotd'] = str(m.get('name') or '').strip()[:48]
+        elif act == 'out':
+            n = str(m.get('name') or '')
+            d['out'] = [x for x in d['out'] if x != n] + ([n] if m.get('on') and n in names() else [])
+        elif act == 'add':
+            n, sn = str(m.get('name') or '').strip()[:48], str(m.get('section') or '').strip()[:32]
+            if n and sn and n not in names():
+                sec = next((x for x in d['sections'] if x['name'].lower() == sn.lower()), None)
+                if not sec:
+                    sec = {'name': sn, 'items': [], 'strip': bool(m.get('strip')), 'note': ''}
+                    d['sections'].append(sec)
+                sec['items'].append({'n': n})
+        elif act == 'remove':
+            n = str(m.get('name') or '')
+            for sec in d['sections']:
+                sec['items'] = [it for it in sec['items'] if it['n'] != n]
+            d['sections'] = [sec for sec in d['sections'] if sec['items']]
+            d['out'] = [x for x in d['out'] if x != n]
+            if d.get('dotd') == n:
+                d['dotd'] = ''
+        else:
+            return None
+        d['at'] = int(time.time() * 1000)
+        tmp = BAR + '.part'
+        with open(tmp, 'w') as f:
+            json.dump(d, f, indent=1)
+        os.replace(tmp, BAR)
+        return d
 
 
 def clip_file(lg, ab):
@@ -3199,7 +3291,7 @@ class Watcher:
         def mins(sec):
             m = int(sec // 60)
             return '%d min' % m if m < 90 else ('%d hr' % round(m / 60.0) if m < 2880 else '%d days' % round(m / 1440.0))
-        names = {'main': 'Main TV', 'matchup': 'Matchup screen', 'stats': 'Matchup Stats'}
+        names = {'main': 'Main TV', 'matchup': 'Matchup screen', 'stats': 'Matchup Stats', 'bar': 'Bar screen'}
         st = LINE.status.get('fancave-remote-' + str(code).lower(), {}) if code else {}
         for k, m in sorted(st.items()):
             if m.get('screen') in ('lights', '') or m.get('from') == 'lights':

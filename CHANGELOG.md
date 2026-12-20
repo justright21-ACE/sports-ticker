@@ -3,6 +3,17 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 20 2026: the bar screen
+- New page for the 20-inch monitor behind the bar: `bar.html?remote=<code>` (from the tablet: `http://<tablet>:8080/bar.html?remote=<code>`; `&city=` for the weather, Chicago if not given; `&name=` like the TVs). Everything is sized to read from 2 to 5 feet away and fits any screen.
+- Four kinds of page, taking turns. While games are on: the scoreboard most of the time, with the drink specials, a fun fact and the menu between. Otherwise: the bar board, the drinks, a fact, then today's scores.
+  - **Ballpark scoreboard**: a classic green board, quarter-by-quarter (inning-by-inning with R/H/E for baseball) tiles, 6 football games a page (4 baseball), live first, your teams in gold, the next game of yours along the bottom. NFL, college football (yours, the Top 25, bowls), MLB, NBA and NHL when in season.
+  - **Bar board**: a big countdown to the Bears' or Eagles' next game (ON NOW with the score while it's on), the weather, the game day special (typed on the remote) or the drink of the day, and countdowns to your next two other games (bowls included).
+  - **Fun facts**, one per visit: Bears record chases, Wembanyama's and Bedard's next milestones, Ronaldo's count to 1,000, the Bears' and Eagles' record and playoff seed.
+  - **The drinks**: TONIGHT AT THE BAR with three featured drinks (the drink of the day with your team's slogan on game day, e.g. BEAR DOWN BROWN BUTTER OLD FASHIONED; one for the other team, picked by its colors; a Chicago classic), then the full menu by section, with what's out crossed off, and bottom sections (Refreshers, the shelf; wine and cans can be added).
+- The menu lives on the tablet only (`~/fancave-lights/bar.json`, never in the public repo) and is changed from the remote's new **Bar menu** section: the special, the drink of the day (automatic or your pick), tap a drink when it runs out, add drinks/bottles/wine/cans (new sections too), remove drinks, and load a whole menu file.
+- Your team's touchdown on the bar screen too: your video from the tablet if there is one, else a TOUCHDOWN card in the team's colors. It checks in with the remote (Now showing: "Bar") and the health check, and REFRESH TVs reloads it.
+- Tablet: `GET /hub/bar` (the menu), `POST /hub/bar?code=` (a change; tells the bar screen and the remote to look again). Needs the tablet update.
+
 ## Dec 20 2026: softer white
 - White and silver in a team's colors (the Jets, Cowboys, Lions, Colts, Raiders...) now play at a third of the brightness the colors get, everywhere the lights use team colors: the bar lights' red zone, home colors, the game glow and the light shows (white strobes included). On a bulb, white is far brighter than a color at the same setting, so a Jets glow flooded the room. The colors themselves are unchanged. Tune with `"white_dim": 33` in lights.json (percent; higher = brighter white). Your lights' own normal setting, put back after a show, is never dimmed. Needs the tablet update.
 

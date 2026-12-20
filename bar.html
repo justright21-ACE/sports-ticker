@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edwards' Sports Wire · Bar</title>
+<style>
+  /* the bar screen (Dec 20): the 20-inch monitor behind the bar. Read from 2 to 5 feet away, so everything is big.
+     Sizes are in rem, and 1rem is 1/108 of the screen's height (10px on a 1080p screen): the layout fits any screen. */
+  @font-face { font-family: Anton; src: url('fonts/Anton-Regular.ttf'); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; color: #fff; font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  #pg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 1; -webkit-transition: opacity .6s; transition: opacity .6s; }
+  #pg.out { opacity: 0; }
+  .A { font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: normal; }
+  /* scoreboard */
+  .sb { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #17402a; padding: 4rem 5.6rem; }
+  .sb .hd { display: flex; align-items: baseline; font-size: 6.4rem; letter-spacing: .6rem; color: #f3ead2; border-bottom: .6rem solid #f3ead2; padding-bottom: 1rem; }
+  .sb .hd small { margin-left: auto; font-size: 3.6rem; letter-spacing: .3rem; color: #e9c46a; }
+ .sb .cols { display: flex; margin-top: 1.8rem; } .sb .col { flex: 1; min-width: 0; }
+  .sb .cols > * + * { margin-left: 6rem; }
+  .sb .gm { padding: 1.2rem 0 1.1rem; border-bottom: .3rem solid rgba(243,234,210,.3); }
+ .sb .row { display: flex; align-items: center; }
+  .sb .row > * + * { margin-left: .8rem; }
+  .sb .row + .row { margin-top: .8rem; }
+ .sb .lab { display: flex; height: 3.4rem; align-items: center; font-size: 2.6rem; letter-spacing: .2rem; color: #e9c46a; }
+  .sb .lab > * + * { margin-left: .8rem; }
+  .sb .tm { width: 15rem; font-size: 6.2rem; letter-spacing: .3rem; color: #f3ead2; white-space: nowrap; overflow: hidden; }
+  .sb .tm.fav { color: #ffd166; }
+  .sb .t { width: 7.2rem; height: 7rem; background: #0c2416; border: .3rem solid #2b6141; display: flex; align-items: center; justify-content: center; font-size: 5rem; color: #fff; }
+  .sb .lab span { width: 7.2rem; text-align: center; } .sb .lab .tm { height: 3.4rem; width: 15rem; } .sb .lab .gap { width: 1.8rem; } .sb .lab .st { width: auto; }
+  .sb .gap { width: 1.8rem; }
+  .sb .t.tot { width: 9.6rem; background: #f3ead2; color: #17402a; border-color: #f3ead2; font-size: 5.8rem; }
+  .sb .lab .totl, .sb .lab .tot { width: 9.6rem; }
+  .sb .st { flex: 1; min-width: 0; font-size: 2.9rem; color: #e9c46a; letter-spacing: .2rem; padding-left: 1.4rem; white-space: nowrap; overflow: hidden; }
+  .sb .st.live { color: #ff6a5a; }
+  .sb.mlb .t { width: 6.4rem; font-size: 4.4rem; } .sb.mlb .lab span { width: 6.4rem; } .sb.mlb .lab .gap { width: 1.8rem; } .sb.mlb .lab .st { width: auto; }
+  .sb.mlb .t.rhe { background: #10301e; } .sb.mlb .tm, .sb.mlb .lab .tm { width: 13rem; }
+  .sb .ft { position: absolute; left: 5.6rem; right: 5.6rem; bottom: 4rem; font-size: 3.6rem; letter-spacing: .3rem; color: #f3ead2; white-space: nowrap; overflow: hidden; }
+  .sb .ft b { color: #e9c46a; font-weight: normal; margin-right: 1.4rem; }
+  /* bar board */
+  .bd { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; background: #10131c; }
+  .bd .top { flex: 1; display: flex; min-height: 0; }
+  .bd .next { flex: 1.25; padding: 5.6rem 6.6rem; background: #0b1630; border-right: 1rem solid #e64100; min-width: 0; }
+  .bd .k { font-size: 3.2rem; font-weight: 600; letter-spacing: .6rem; color: #e9a36a; }
+  .bd .mu { font-size: 12rem; line-height: 1.05; letter-spacing: .3rem; margin-top: 1.6rem; }
+  .bd .mu em { font-style: normal; color: #ff7a2e; }
+  .bd .when { font-size: 4.2rem; font-weight: 600; color: #c8d2ea; margin-top: 1.6rem; }
+ .bd .cd { display: flex; margin-top: 4rem; }
+  .bd .cd > * + * { margin-left: 2.6rem; }
+  .bd .cd div { background: #16244a; border-radius: 1.8rem; padding: 1.8rem 3rem 1.4rem; text-align: center; min-width: 19rem; }
+  .bd .cd b { display: block; font-size: 11rem; line-height: 1; } .bd .cd span { font-size: 2.6rem; font-weight: 600; letter-spacing: .4rem; color: #9fb0d6; }
+ .bd .side { flex: 1; padding: 5rem 5.6rem; display: flex; flex-direction: column; min-width: 0; }
+  .bd .side > * + * { margin-top: 3.6rem; }
+ .bd .wx { display: flex; align-items: center; } .bd .wx b { font-size: 14rem; line-height: 1; } .bd .wx div { font-size: 3.8rem; font-weight: 600; line-height: 1.3; color: #c8d2ea; }
+  .bd .wx > * + * { margin-left: 3rem; }
+  .bd .sp { flex: 1; background: #1d2a22; border: .6rem solid #6b4f2a; border-radius: 1.4rem; padding: 3.2rem 3.8rem; min-height: 0; overflow: hidden; }
+  .bd .sp .k { color: #e9c46a; } .bd .sp p { font-size: 7.2rem; line-height: 1.08; color: #fff7e0; margin-top: 1.4rem; } .bd .sp i { display: block; font-size: 3.2rem; font-style: italic; color: #d8cfb5; margin-top: 1.6rem; }
+  .bd .more { height: 26rem; display: flex; background: #0a0d14; border-top: .4rem solid #232a3a; }
+ .bd .bw { flex: 1; padding: 3.4rem 5.6rem; display: flex; align-items: center; min-width: 0; } .bd .bw + .bw { border-left: .4rem solid #232a3a; }
+  .bd .bw > * + * { margin-left: 3.2rem; }
+  .bd .bw .bar { width: 1.6rem; align-self: stretch; border-radius: .8rem; }
+  .bd .bw .tx { flex: 1; min-width: 0; } .bd .bw .tx b { display: block; font-size: 5.4rem; letter-spacing: .2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .bd .bw .tx span { display: block; font-size: 2.8rem; font-weight: 600; color: #aab6d2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bd .bw .n { text-align: right; } .bd .bw .n b { display: block; font-size: 9.6rem; line-height: 1; color: #ffd166; } .bd .bw .n span { font-size: 2.6rem; font-weight: 600; color: #aab6d2; letter-spacing: .3rem; }
+  /* fun facts */
+  .ff { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #0c1222; padding: 7rem 9rem; display: flex; flex-direction: column; justify-content: center; }
+  .ff .k { font-size: 3.6rem; font-weight: 600; letter-spacing: .8rem; color: #ff8a3d; }
+  .ff h1 { font-size: 10rem; line-height: 1.05; letter-spacing: .2rem; margin-top: 2rem; }
+  .ff h1 em { font-style: normal; color: #ff8a3d; }
+  .ff .meter { margin-top: 6rem; } .ff .lbl { display: flex; justify-content: space-between; font-size: 4rem; font-weight: 600; color: #c8d2ea; }
+  .ff .trk { position: relative; height: 7rem; background: #1b2540; border-radius: 3.5rem; margin-top: 1.8rem; overflow: hidden; }
+  .ff .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3.5rem; background: #e64100; }
+ .ff .row { display: flex; margin-top: 5.4rem; }
+  .ff .row > * + * { margin-left: 4rem; }
+  .ff .row div { flex: 1; background: #141d36; border-radius: 2.2rem; padding: 3rem 3.6rem; } .ff .row b { display: block; font-size: 8.8rem; line-height: 1; } .ff .row span { font-size: 3.2rem; font-weight: 600; color: #9fb0d6; }
+  /* menu */
+  .mn { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #14100c; color: #f6ecd8; }
+  .mn .top { display: flex; align-items: baseline; padding: 4.4rem 7rem 0; }
+  .mn .top h1 { font-size: 8.4rem; letter-spacing: .6rem; color: #f3d9a4; }
+  .mn .top span { margin-left: auto; font-size: 3.4rem; font-weight: 600; color: #c9a878; letter-spacing: .3rem; }
+  .mn .rule { height: .4rem; background: #c9a878; margin: 1.6rem 7rem 0; opacity: .7; }
+  .mn .zero { padding: 1.4rem 7rem 0; font-size: 3rem; font-style: italic; color: #c9b597; }
+ .mn .feat { display: flex; padding: 3.2rem 7rem 0; }
+  .mn .feat > * + * { margin-left: 3.4rem; }
+  .mn .card { flex: 1; min-width: 0; background: #1f1913; border: .3rem solid #3b2f22; border-radius: 2.6rem; padding: 3.4rem 3.6rem; height: 54rem; display: flex; flex-direction: column; }
+  .mn .card .k { font-size: 2.6rem; font-weight: 600; letter-spacing: .5rem; color: #e5803a; }
+  .mn .card .gd { font-size: 8.4rem; line-height: 1.02; color: #fff; margin-top: 1.6rem; letter-spacing: .1rem; }
+  .mn .card .real { font-size: 3.6rem; font-weight: 600; color: #f3d9a4; margin-top: 2rem; }
+  .mn .card .sp { font-size: 3rem; color: #b8a487; margin-top: .8rem; }
+  .mn .card .why { margin-top: auto; font-size: 3rem; line-height: 1.35; font-style: italic; color: #d9c9ad; border-top: .2rem solid #3b2f22; padding-top: 2.2rem; }
+  .mn .bot { position: absolute; left: 7rem; right: 7rem; bottom: 4.6rem; font-size: 3.4rem; font-weight: 600; color: #c9b597; }
+  .mn .bot b { font-size: 3.8rem; letter-spacing: .3rem; color: #e5803a; font-weight: normal; margin-right: 1.4rem; }
+ .mn .cols { display: flex; padding: 3rem 7rem 0; }
+  .mn .cols > * + * { margin-left: 3rem; }
+  .mn .col { flex: 1; min-width: 0; }
+  .mn .col h2 { font-size: 4.4rem; letter-spacing: .4rem; color: #e5803a; border-bottom: .3rem solid #3b2f22; padding-bottom: .6rem; margin-bottom: .8rem; white-space: nowrap; overflow: hidden; }
+  .mn .col div { font-size: 3.1rem; line-height: 1.18; font-weight: 600; padding: .7rem 0; }
+  .mn .col div.out { color: #6d5d48; text-decoration: line-through; }
+  .mn .col div small { display: block; font-size: 2.2rem; font-weight: 500; color: #a8957a; }
+ .mn .strip { position: absolute; left: 7rem; right: 7rem; bottom: 4.8rem; display: flex; }
+  .mn .strip > * + * { margin-left: 3rem; }
+  .mn .strip > div { flex: 1; min-width: 0; background: #1f1913; border-radius: 2rem; padding: 2.2rem 3rem; }
+  .mn .strip h3 { font-size: 3.6rem; letter-spacing: .3rem; color: #f3d9a4; } .mn .strip h3 i { font-family: Inter, sans-serif; font-style: italic; font-size: 2.4rem; color: #b8a487; letter-spacing: 0; margin-left: 1rem; }
+  .mn .strip p { font-size: 2.9rem; line-height: 1.35; font-weight: 600; margin-top: .6rem; }
+  /* a touchdown for one of your teams */
+  #cele { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: none; z-index: 5; background: #000; }
+  #cele video { width: 100%; height: 100%; object-fit: cover; }
+  #cele .w { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #cele .w b { font-size: 22rem; letter-spacing: 1rem; line-height: 1; -webkit-animation: pop .5s ease-out; animation: pop .5s ease-out; }
+  #cele .w span { font-size: 8rem; letter-spacing: .6rem; margin-top: 2rem; }
+  @-webkit-keyframes pop { from { -webkit-transform: scale(.6); opacity: 0; } } @keyframes pop { from { transform: scale(.6); opacity: 0; } }
+  #msg { position: absolute; left: 0; right: 0; bottom: 0; padding: 1rem 2rem; font-size: 2.4rem; color: rgba(255,255,255,.45); text-align: right; }
+</style>
+</head>
+<body>
+<div id="pg"><div class="ff"><div class="k">EDWARDS' SPORTS WIRE</div><h1 class="A">Getting the bar ready…</h1></div></div>
+<div id="cele"></div>
+<div id="msg"></div>
+<script>
+/* =================== THE BAR SCREEN (Dec 20) ===================
+   Four kinds of page, taking turns: the ballpark scoreboard (while games are on), the bar board (the next game's countdown,
+   the weather, the special), a fun fact (record chases, milestones, the standings), and the drink menu (from the tablet:
+   bar.json, changed from the phone remote, never in the public repo). Link: bar.html?remote=<code> (remembered after the
+   first time), &name=, &city= (the weather; Chicago if not given). Plays your team's touchdown video (or a TOUCHDOWN card)
+   with the other screens. */
+var Q = {};
+window.location.search.replace(/[?&]([^=&]+)=?([^&]*)/g, function (x, k, v) { Q[k] = decodeURIComponent(v.replace(/\+/g, ' ')); });
+var NTFY = (function () {
+  var h = String(window.location.hostname || '');
+  return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
+})();
+var HUB = NTFY.indexOf('/hub/') > 0, BASE = window.location.href.replace(/[?#].*$/, '').replace(/[^\/]*$/, '');
+var CODE = String(Q.remote || '');
+try { if (CODE) window.localStorage.setItem('fcw_remote', CODE); else CODE = window.localStorage.getItem('fcw_remote') || ''; } catch (e) {}
+CODE = CODE.toLowerCase();
+var TOPIC = /^[a-z0-9]{6,24}$/.test(CODE) ? 'fancave-remote-' + CODE : '';
+var NAME = Q.name || '', CITY = Q.city || 'Chicago', ID = 'bar' + Math.floor(Math.random() * 1e9).toString(36);
+var ESPN = 'https://site.api.espn.com/apis/site/v2/sports/';
+var LG = { nfl: ['football/nfl', 'NFL', [9, 10, 11, 12, 1, 2]], ncaaf: ['football/college-football', 'COLLEGE FOOTBALL', [8, 9, 10, 11, 12, 1]],
+           mlb: ['baseball/mlb', 'MLB', [3, 4, 5, 6, 7, 8, 9, 10, 11]], nba: ['basketball/nba', 'NBA', [10, 11, 12, 1, 2, 3, 4, 5, 6]], nhl: ['hockey/nhl', 'NHL', [10, 11, 12, 1, 2, 3, 4, 5, 6]] };
+var ORDER = ['nfl', 'ncaaf', 'mlb', 'nba', 'nhl'];
+var FAV = [['nfl', 'CHI', 'Bears', 'Bear Down'], ['nfl', 'PHI', 'Eagles', 'Fly Eagles'], ['ncaaf', 'USC', 'USC', 'Fight On'], ['ncaaf', 'WIS', 'Badgers', 'On Wisconsin'],
+           ['mlb', 'CHW', 'White Sox', 'South Side'], ['mlb', 'CWS', 'White Sox', 'South Side'], ['nba', 'CHI', 'Bulls', 'Windy City'], ['nba', 'SA', 'Spurs', 'Go Spurs Go'], ['nhl', 'CHI', 'Blackhawks', 'One Goal']];
+var SIG = { 'nfl:CHI': ['Brown Butter Old Fashioned', 'Old Fashioned', 'Manhattan'], 'nfl:PHI': ['Southside', 'Mint Julep', 'The Grinch Appletini'],
+            'ncaaf:USC': ['Raspberry Ginger Gimlet', 'Peach Cobbler', 'Golden Ace'], 'ncaaf:WIS': ['Berry & Bright', 'Raspberry Ginger Gimlet', 'Manhattan'],
+            'mlb:CHW': ['Manhattan', 'Espresso Martini'], 'mlb:CWS': ['Manhattan', 'Espresso Martini'] };
+var BY_COLOR = { orange: ['Old Fashioned', 'Peach Cobbler', 'Golden Ace', 'Frosty Navel', 'Ginger Peach Iced Tea', 'Whiskey Smash'],
+                 red: ['Raspberry Ginger Gimlet', 'Berry & Bright', 'Mistletoe Margarita', 'Jollypeño Margarita', 'Manhattan'],
+                 yellow: ["Bee's Knees", 'Lemon Drop', 'Golden Ace', 'Whiskey Sour', 'Apple Pie'],
+                 green: ['Southside', 'The Grinch Appletini', 'Mint Julep', 'Jalapeño Lime Shrub', 'Spicy Margarita', 'Winter Pear-adise'],
+                 blue: ['Blueberry Lemon Drop', 'Aviation', 'Lychee Martini', 'Frosted Orchard'],
+                 purple: ['Aviation', 'Blackberry Margarita', 'Blueberry Lemon Drop'],
+                 white: ['Lychee Martini', 'Frosted Ambrosia', 'Espresso Martini'] };
+var CLASSIC = ['Southside', 'Manhattan', 'Old Fashioned', 'Whiskey Sour'];
+var S = { games: [], next: [], wx: null, trk: null, stand: {}, bar: null, media: {}, fail: 0, dataAt: 0, heard: 0, errs: [], fact: 0, seen: {} };
+
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function now() { return new Date().getTime(); }
+function ymd(d) { return d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2); }
+function dayOf(ms) { return ymd(new Date(ms - 4 * 3600000)); }                         // (the day turns over at 4 AM, like the TVs)
+function plusDays(n) { var d = new Date(now() - 4 * 3600000); d.setDate(d.getDate() + n); return ymd(d); }
+function clock(t) { var d = new Date(t), h = d.getHours(), m = d.getMinutes(); return (h % 12 || 12) + ':' + ('0' + m).slice(-2) + ' ' + (h < 12 ? 'AM' : 'PM'); }
+var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], DAYL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function when(t) { var d = new Date(t); return DAYL[d.getDay()] + ', ' + MON[d.getMonth()] + ' ' + d.getDate() + ' · ' + clock(t); }
+function getJSON(url, cb) {
+  var x = new XMLHttpRequest(), done = false;
+  x.open('GET', url, true); x.timeout = 20000;
+  x.onload = function () { if (done) return; done = true; var j = null; try { j = JSON.parse(x.responseText); } catch (e) {} if (x.status >= 200 && x.status < 300 && j) cb(null, j); else cb(new Error('http ' + x.status)); };
+  x.onerror = x.ontimeout = function () { if (done) return; done = true; cb(new Error('net')); };
+  x.send();
+}
+function fit() { var fs = Math.min(window.innerHeight / 108, window.innerWidth / 192); document.documentElement.style.fontSize = fs + 'px'; }
+window.onresize = fit; fit();
+window.onerror = function (m) { S.errs.push({ t: now(), m: String(m).slice(0, 60) }); };
+function isFav(lg, ab) { for (var i = 0; i < FAV.length; i++) if (FAV[i][0] === lg && FAV[i][1] === ab) return FAV[i]; return null; }
+function inSeason(lg) { return LG[lg][2].indexOf(new Date().getMonth() + 1) >= 0; }
+
+/* ---------- the scores: today's games in each league in season ---------- */
+function parseEv(lg, ev) {
+  var c = ev.competitions && ev.competitions[0], cs = (c && c.competitors) || [], st = (ev.status && ev.status.type) || {}, out = null;
+  var side = function (ha) {
+    var x = null; for (var i = 0; i < cs.length; i++) if (cs[i].homeAway === ha) x = cs[i];
+    if (!x) return null;
+    var t = x.team || {}, ls = [];
+    for (var j = 0; j < (x.linescores || []).length; j++) ls.push(x.linescores[j].displayValue != null ? x.linescores[j].displayValue : x.linescores[j].value);
+    return { ab: t.abbreviation || '', nm: t.shortDisplayName || t.displayName || '', nick: (lg === 'ncaaf' ? t.shortDisplayName || t.location : t.name) || t.shortDisplayName || '', color: t.color || '', alt: t.alternateColor || '', sc: x.score, ls: ls, hits: x.hits, err: x.errors,
+             rank: (x.curatedRank && x.curatedRank.current <= 25) ? x.curatedRank.current : 0 };
+  };
+  var A = side('away'), H = side('home');
+  if (!A || !H) return null;
+  var tv = ''; (c.broadcasts || []).forEach(function (b) { if (!tv && b.names && b.names[0]) tv = b.names[0]; });
+  var note = ((c.notes || [])[0] || {}).headline || '';
+  out = { lg: lg, id: String(ev.id), a: A, h: H, state: st.state || 'pre', per: (ev.status && ev.status.period) || 0, clk: (ev.status && ev.status.displayClock) || '',
+          detail: st.shortDetail || '', t: Date.parse(ev.date), tv: tv, note: note, fav: !!(isFav(lg, A.ab) || isFav(lg, H.ab)) };
+  return out;
+}
+function loadGames(cb) {
+  var day = dayOf(now()), out = [], left = 0, bad = 0;
+  ORDER.forEach(function (lg) {
+    if (!inSeason(lg)) return;
+    left++;
+    getJSON(ESPN + LG[lg][0] + '/scoreboard?dates=' + day + (lg === 'ncaaf' ? '&groups=80&limit=300' : '&limit=200') + '&_=' + Math.floor(now() / 15000), function (err, d) {
+      if (err) bad++;
+      ((d && d.events) || []).forEach(function (ev) {
+        var g = parseEv(lg, ev);
+        if (!g) return;
+        if (g.state !== 'in' && dayOf(g.t) !== day) return;                         // (a bowl week comes back whole: today's only)
+        if (lg === 'ncaaf' && !g.fav && !g.a.rank && !g.h.rank && !/bowl|playoff|cfp|championship/i.test(g.note)) return;   // college: yours, the Top 25, bowls
+        out.push(g);
+      });
+      if (--left === 0) {
+        S.fail = bad && !out.length ? S.fail + 1 : 0;
+        if (out.length || !bad) { S.games = out; S.dataAt = now(); }
+        if (cb) cb();
+      }
+    });
+  });
+  if (!left && cb) cb();
+}
+/* your teams' next games (three weeks out: bowls too) */
+function loadNext() {
+  var from = plusDays(0), to = plusDays(21), out = [], left = 0;
+  ORDER.forEach(function (lg) {
+    if (!inSeason(lg)) return;
+    left++;
+    getJSON(ESPN + LG[lg][0] + '/scoreboard?dates=' + from + '-' + to + (lg === 'ncaaf' ? '&groups=80&limit=400' : '&limit=600'), function (err, d) {
+      ((d && d.events) || []).forEach(function (ev) {
+        var g = parseEv(lg, ev);
+        if (!g || g.state === 'post') return;
+        [['a', 'h'], ['h', 'a']].forEach(function (p) {
+          var f = isFav(lg, g[p[0]].ab);
+          if (!f) return;
+          for (var i = 0; i < out.length; i++) if (out[i].f === f) { if (out[i].g.t <= g.t) return; out.splice(i, 1); break; }
+          out.push({ f: f, g: g, me: p[0], op: p[1] });
+        });
+      });
+      if (--left === 0) { out.sort(function (x, y) { return x.g.t - y.g.t; }); S.next = out; }
+    });
+  });
+}
+/* the weather where you are (Open-Meteo, no key): ?city= */
+var WXW = { 0: 'Clear', 1: 'Mostly clear', 2: 'Partly cloudy', 3: 'Cloudy', 45: 'Fog', 48: 'Fog', 51: 'Drizzle', 53: 'Drizzle', 55: 'Drizzle', 56: 'Freezing drizzle', 57: 'Freezing drizzle',
+            61: 'Light rain', 63: 'Rain', 65: 'Heavy rain', 66: 'Freezing rain', 67: 'Freezing rain', 71: 'Light snow', 73: 'Snow', 75: 'Heavy snow', 77: 'Snow', 80: 'Showers', 81: 'Showers', 82: 'Heavy showers',
+            85: 'Snow showers', 86: 'Snow showers', 95: 'Thunderstorms', 96: 'Thunderstorms', 99: 'Thunderstorms' };
+function loadWx() {
+  var go = function (geo) {
+    getJSON('https://api.open-meteo.com/v1/forecast?latitude=' + geo[0] + '&longitude=' + geo[1] + '&current=temperature_2m,apparent_temperature,weather_code&temperature_unit=fahrenheit&timezone=auto', function (err, d) {
+      var c = d && d.current; if (c) S.wx = { t: Math.round(c.temperature_2m), f: Math.round(c.apparent_temperature), w: WXW[c.weather_code] || '' };
+    });
+  };
+  var g = null; try { g = JSON.parse(window.localStorage.getItem('fcw_bargeo_' + CITY) || 'null'); } catch (e) {}
+  if (g) return go(g);
+  getJSON('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name=' + encodeURIComponent(CITY), function (err, d) {
+    var r = d && d.results && d.results[0]; if (!r) return;
+    g = [+r.latitude.toFixed(3), +r.longitude.toFixed(3)];
+    try { window.localStorage.setItem('fcw_bargeo_' + CITY, JSON.stringify(g)); } catch (e) {}
+    go(g);
+  });
+}
+function loadTrk() { getJSON(BASE + 'data/trackers.json?t=' + Math.floor(now() / 600000), function (err, d) { if (d) S.trk = d; }); }
+function loadStand() {
+  var y = new Date().getFullYear(), season = new Date().getMonth() < 6 ? y - 1 : y;
+  getJSON('https://site.api.espn.com/apis/v2/sports/football/nfl/standings?season=' + season + '&_=' + Math.floor(now() / 3600000), function (err, d) {
+    if (!d) return;
+    var T = {};
+    (function walk(n, conf) {
+      if (!n || typeof n !== 'object') return;
+      if (n.abbreviation === 'AFC' || n.abbreviation === 'NFC') conf = n.abbreviation;
+      ((n.standings && n.standings.entries) || []).forEach(function (e) {
+        var st = {}; (e.stats || []).forEach(function (x) { st[x.name] = x; });
+        var ab = e.team && e.team.abbreviation;
+        if (ab) T[ab] = { conf: conf, rec: (st.overall && st.overall.displayValue) || '', seed: st.playoffSeed ? st.playoffSeed.value : 0, cl: (st.clincher && st.clincher.displayValue) || '', nm: e.team.shortDisplayName || e.team.name || ab };
+      });
+      (n.children || []).forEach(function (k) { walk(k, conf); });
+    })(d, '');
+    S.stand = T;
+  });
+}
+function loadBar() {
+  if (!HUB) return;
+  getJSON(NTFY + 'bar?t=' + now(), function (err, d) { if (d) S.bar = d; });
+  getJSON(NTFY + 'media?t=' + now(), function (err, d) { if (d) S.media = d; });
+}
+
+/* ---------- the drinks ---------- */
+function drinks(all) {                                // every cocktail in stock (the sections that aren't along the bottom), in menu order
+  var b = S.bar, out = [], o = (b && b.out) || [];
+  ((b && b.sections) || []).forEach(function (sec) {
+    if (sec.strip) return;
+    sec.items.forEach(function (it) { if (all || o.indexOf(it.n) < 0) out.push({ n: it.n, sec: sec.name, note: it.note || '' }); });
+  });
+  return out;
+}
+function findDrink(L, names, skip) {
+  for (var i = 0; i < names.length; i++) for (var j = 0; j < L.length; j++) if (L[j].n.toLowerCase() === names[i].toLowerCase() && skip.indexOf(L[j].n) < 0) return L[j];
+  return null;
+}
+function family(hex) {
+  hex = String(hex || '').replace('#', '');
+  if (!/^[0-9a-f]{6}$/i.test(hex)) return '';
+  var r = parseInt(hex.slice(0, 2), 16) / 255, g = parseInt(hex.slice(2, 4), 16) / 255, b = parseInt(hex.slice(4, 6), 16) / 255;
+  var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, h = 0;
+  if (mx < 0.12) return '';                                   // black: no help
+  if (!mx || d / mx < 0.25) return mx > 0.8 ? 'white' : '';
+  if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4;
+  h = (h * 60 + 360) % 360;
+  return h < 15 || h >= 345 ? 'red' : h < 45 ? 'orange' : h < 70 ? 'yellow' : h < 170 ? 'green' : h < 255 ? 'blue' : 'purple';
+}
+function teamDrink(L, lg, t, skip) {                  // a team's drink: its signature (your teams), else one in its colors
+  var d = SIG[lg + ':' + t.ab] ? findDrink(L, SIG[lg + ':' + t.ab], skip) : null;
+  var f1 = family(t.color), f2 = family(t.alt);
+  if (!d && f1) d = findDrink(L, BY_COLOR[f1], skip);
+  if (!d && f2) d = findDrink(L, BY_COLOR[f2], skip);
+  return d;
+}
+function seeded(L, salt, skip) {                      // the same pick all day
+  var s = dayOf(now()) + salt, h = 0, i;
+  for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003;
+  var M = L.filter(function (x) { return skip.indexOf(x.n) < 0; });
+  return M.length ? M[h % M.length] : null;
+}
+function today() {                                    // your team's game today (yours first, in your order), or null
+  for (var i = 0; i < FAV.length; i++) for (var j = 0; j < S.games.length; j++) {
+    var g = S.games[j];
+    if (g.lg !== FAV[i][0] || (g.a.ab !== FAV[i][1] && g.h.ab !== FAV[i][1])) continue;
+    if (g.state === 'post' && now() - g.t > 8 * 3600000) continue;
+    return { f: FAV[i], g: g, me: g.a.ab === FAV[i][1] ? g.a : g.h, op: g.a.ab === FAV[i][1] ? g.h : g.a };
+  }
+  return null;
+}
+function featured() {                                 // the three drinks up front: the drink of the day, the other team's, a Chicago classic
+  var L = drinks(), td = today(), used = [], out = [];
+  if (!L.length) return out;
+  var pick = S.bar && S.bar.dotd ? findDrink(L, [S.bar.dotd], []) : null;
+  var d1 = pick || (td ? teamDrink(L, td.g.lg, td.me, used) : null) || seeded(L, 'a', used);
+  if (d1) { used.push(d1.n); out.push({ k: 'DRINK OF THE DAY', big: td ? td.f[3] + ' ' + d1.n : d1.n, d: d1, why: td ? 'For ' + td.f[2] + ' ' + (td.g.state === 'in' ? 'game time' : td.g.state === 'post' ? 'after the game' : 'game day') + '.' : (pick ? 'Tonight\u2019s pick.' : 'Picked for today.') }); }
+  var d2 = td ? teamDrink(L, td.g.lg, td.op, used) : null;
+  if (d2) { used.push(d2.n); out.push({ k: 'THE OPPONENT', big: String(td.op.nick || td.op.nm).toUpperCase() + ' ' + d2.n, d: d2, why: 'For anyone rooting the other way. It changes with whoever ' + (td.f[2] === 'USC' ? 'USC plays' : 'the ' + td.f[2] + ' play') + '.' }); }
+  else { d2 = seeded(L, 'b', used); if (d2) { used.push(d2.n); out.push({ k: 'HOUSE PICK', big: d2.n, d: d2, why: 'A different one every day.' }); } }
+  var d3 = findDrink(L, CLASSIC, used) || seeded(L, 'c', used);
+  if (d3) out.push({ k: 'CHICAGO CLASSIC', big: d3.n, d: d3, why: d3.n === 'Southside' ? 'Born on the South Side, the story goes.' : 'A classic, Chicago style.' });
+  return out;
+}
+
+/* ---------- the pages ---------- */
+function liveAny() { for (var i = 0; i < S.games.length; i++) if (S.games[i].state === 'in') return true; return false; }
+function sortGames(L) {
+  var r = { 'in': 0, pre: 1, post: 2 };
+  return L.slice().sort(function (x, y) { return (r[x.state] - r[y.state]) || ((y.fav ? 1 : 0) - (x.fav ? 1 : 0)) || (x.state === 'post' ? y.t - x.t : x.t - y.t); });
+}
+function sbPages() {                                  // a page per league with games today (football 6 a page, baseball 4), at most 2 each
+  var P = [];
+  ORDER.forEach(function (lg) {
+    var L = sortGames(S.games.filter(function (g) { return g.lg === lg; }));
+    if (!L.length) return;
+    var per = lg === 'mlb' ? 4 : 6;
+    for (var i = 0; i < L.length && i < per * 2; i += per) (function (chunk, part, parts) { P.push({ key: 'sb-' + lg + part, dur: 20, html: function () { return sbHTML(lg, chunk, part, parts); } }); })(L.slice(i, i + per), i / per, Math.min(2, Math.ceil(L.length / per)));
+  });
+  return P;
+}
+function stText(g) {
+  if (g.state === 'pre') return clock(g.t);
+  if (g.state === 'post') return 'FINAL' + (g.detail && /OT|\/\d+/.test(g.detail) ? ' · ' + (g.detail.split('/')[1] || 'OT') : '');
+  return String(g.detail || '').toUpperCase().replace(' - ', ' · ');
+}
+function sbHTML(lg, L, part, parts) {
+  var mlb = lg === 'mlb', reg = mlb ? 9 : (lg === 'nhl' ? 3 : 4), n = reg, i;
+  L.forEach(function (g) { n = Math.max(n, g.a.ls.length, g.h.ls.length); });
+  var show = mlb ? 9 : Math.min(n, reg + 1), first = mlb ? Math.max(0, n - 9) : 0;
+  var lab = '<div class="lab A"><span class="tm"></span>';
+  for (i = 0; i < show; i++) lab += '<span>' + (first + i + 1 > reg && !mlb ? 'OT' : first + i + 1) + '</span>';
+  lab += '<span class="gap"></span>' + (mlb ? '<span>R</span><span>H</span><span>E</span>' : '<span class="totl">T</span>') + '<span class="st"></span></div>';
+  var row = function (g, t, top) {
+    var h = '<div class="row A"><span class="tm' + (isFav(lg, t.ab) ? ' fav' : '') + '">' + esc(t.ab) + '</span>';
+    for (var k = 0; k < show; k++) { var v = t.ls[first + k]; h += '<span class="t">' + (v == null ? '' : esc(v)) + '</span>'; }
+    h += '<span class="gap"></span>';
+    var pre = g.state === 'pre';
+    if (mlb) h += '<span class="t tot">' + (pre ? '' : esc(t.sc)) + '</span><span class="t rhe">' + (pre || t.hits == null ? '' : esc(t.hits)) + '</span><span class="t rhe">' + (pre || t.err == null ? '' : esc(t.err)) + '</span>';
+    else h += '<span class="t tot">' + (pre ? '' : esc(t.sc)) + '</span>';
+    h += '<span class="st' + (top && g.state === 'in' ? ' live' : '') + '">' + (top ? esc(stText(g)) : esc(g.state === 'post' ? '' : (g.tv || '').toUpperCase())) + '</span></div>';
+    return h;
+  };
+  var gm = function (g, withLab) { return '<div class="gm">' + (withLab ? lab : '') + row(g, g.a, true) + row(g, g.h, false) + '</div>'; };
+  var lv = 0, fin = 0, pre = 0; S.games.forEach(function (g) { if (g.lg === lg) { if (g.state === 'in') lv++; else if (g.state === 'post') fin++; else pre++; } });
+  var right = [lv ? lv + ' LIVE' : '', fin ? fin + ' FINAL' : '', pre ? pre + ' LATER' : ''].filter(function (x) { return x; }).join(' · ');
+  var body;
+  if (mlb) body = '<div class="cols"><div class="col">' + L.map(function (g, k) { return gm(g, k === 0); }).join('') + '</div></div>';
+  else { var c1 = L.slice(0, 3), c2 = L.slice(3, 6); body = '<div class="cols"><div class="col">' + c1.map(function (g, k) { return gm(g, k === 0); }).join('') + '</div><div class="col">' + c2.map(function (g, k) { return gm(g, k === 0); }).join('') + '</div></div>'; }
+  var nx = S.next.filter(function (x) { return x.g.state === 'pre'; })[0], ft = '';
+  if (nx) ft = '<div class="ft A"><b>NEXT</b>' + esc((nx.f[2] + ' ' + (nx.me === 'h' ? 'vs ' : 'at ') + (nx.g[nx.op].nick || nx.g[nx.op].nm)).toUpperCase()) + ' · ' + esc((DAYS[new Date(nx.g.t).getDay()] + ' ' + clock(nx.g.t)).toUpperCase()) + (nx.g.tv ? ' · ' + esc(nx.g.tv.toUpperCase()) : '') + '</div>';
+  return '<div class="sb' + (mlb ? ' mlb' : '') + '"><div class="hd A">' + esc(LG[lg][1]) + ' · ' + DAYL[new Date().getDay()].toUpperCase() + (parts > 1 ? ' ' + (part + 1) + '/' + parts : '') + '<small>' + right + '</small></div>' + body + ft + '</div>';
+}
+function boardHTML() {
+  var N = S.next.filter(function (x) { return x.g.state !== 'post'; }), big = null, i;
+  for (i = 0; i < N.length && !big; i++) if ((N[i].f[1] === 'CHI' && N[i].f[0] === 'nfl') || N[i].f[1] === 'PHI') if (N[i].g.t - now() < 8 * 86400000) big = N[i];
+  if (!big) big = N[0];
+  var rest = N.filter(function (x) { return x !== big; }).slice(0, 2);
+  var h = '<div class="bd"><div class="top"><div class="next">';
+  if (big) {
+    var g = big.g, op = g[big.op], live = g.state === 'in';
+    h += '<div class="k">' + (live ? 'ON NOW' : 'NEXT UP') + '</div><div class="mu A">' + esc(big.f[2].toUpperCase()) + ' <em>' + (big.me === 'h' ? 'vs' : 'at') + '</em><br>' + esc(String(op.nick || op.nm).toUpperCase()) + '</div>';
+    h += '<div class="when">' + esc(live ? (g.detail + (g.tv ? ' · ' + g.tv : '')) : when(g.t) + (g.tv ? ' · ' + g.tv : '')) + '</div>';
+    if (live) h += '<div class="cd"><div><b class="A">' + esc(g[big.me].sc) + '</b><span>' + esc(big.f[2].toUpperCase()) + '</span></div><div><b class="A">' + esc(op.sc) + '</b><span>' + esc(String(op.nick || op.ab).toUpperCase()) + '</span></div></div>';
+    else { var ms = Math.max(0, g.t - now()), dd = Math.floor(ms / 86400000), hh = Math.floor(ms % 86400000 / 3600000), mm = Math.floor(ms % 3600000 / 60000);
+      h += '<div class="cd">' + (dd ? '<div><b class="A">' + dd + '</b><span>DAY' + (dd === 1 ? '' : 'S') + '</span></div>' : '') + '<div><b class="A">' + hh + '</b><span>HR' + (hh === 1 ? '' : 'S') + '</span></div><div><b class="A">' + mm + '</b><span>MIN</span></div></div>'; }
+  } else h += '<div class="k">EDWARDS\u2019 SPORTS WIRE</div><div class="mu A">NO GAMES<br>ON DECK</div><div class="when">None of your teams play in the next three weeks.</div>';
+  h += '</div><div class="side">';
+  if (S.wx) h += '<div class="wx"><b class="A">' + S.wx.t + '°</b><div>' + esc(S.wx.w) + '<br>Feels like ' + S.wx.f + '°</div></div>';
+  var F = featured(), sp = S.bar && S.bar.special;
+  if (sp) h += '<div class="sp"><div class="k">GAME DAY SPECIAL</div><p class="A">' + esc(sp.toUpperCase()) + '</p></div>';
+  else if (F.length) h += '<div class="sp"><div class="k">DRINK OF THE DAY</div><p class="A">' + esc(F[0].big.toUpperCase()) + '</p><i>' + esc((F[0].big !== F[0].d.n ? F[0].d.n + ' · ' : '') + (F[0].d.note || F[0].d.sec || '').toLowerCase()) + '</i></div>';
+  h += '</div></div>';
+  if (rest.length) {
+    h += '<div class="more">' + rest.map(function (x) {
+      var g = x.g, op = g[x.op], d = Math.max(0, Math.round((new Date(g.t).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 86400000));
+      var col = '#' + String(g[x.me].color || '8a94b0').replace('#', '');
+      return '<div class="bw"><i class="bar" style="background:' + esc(col) + '"></i><div class="tx"><b class="A">' + esc((x.f[2] + (x.me === 'h' ? ' vs ' : ' at ') + (op.nick || op.nm)).toUpperCase()) + '</b><span>' + esc((g.note ? g.note.replace(/^.*?(\w[\w .'&-]*Bowl|CFP[\w -]*)$/i, '$1') + ' · ' : '') + DAYS[new Date(g.t).getDay()] + ' ' + MON[new Date(g.t).getMonth()] + ' ' + new Date(g.t).getDate() + ' · ' + clock(g.t) + (g.tv ? ' · ' + g.tv : '')) + '</span></div>' +
+             '<div class="n"><b class="A">' + (g.state === 'in' ? 'LIVE' : d === 0 ? 'TODAY' : d) + '</b><span>' + (g.state === 'in' || d === 0 ? '' : 'DAY' + (d === 1 ? '' : 'S')) + '</span></div></div>';
+    }).join('') + '</div>';
+  }
+  return h + '</div>';
+}
+function facts() {                                    // every fact there's data for: record chases, milestones, Ronaldo, the standings
+  var F = [], T = S.trk || {}, fmt = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+  ((T.bears && T.bears.records) || []).forEach(function (r) {
+    if (!r.record || !r.now || r.now / r.record < 0.6 || (r.pace || 0) < r.record * 0.85) return;
+    var left = r.record - r.now;
+    F.push({ k: 'BEARS RECORD WATCH', h: esc(r.player) + (left > 0 ? ' is <em>' + fmt(left) + ' ' + esc(r.label) + '</em> from ' + (r.holder === r.player ? 'breaking his own Bears record' : 'the Bears\u2019 single-season record') : ' <em>owns</em> the Bears\u2019 single-season ' + esc(r.label) + ' record'),
+             bar: [r.now, r.record, 'This season: ' + fmt(r.now), 'Record: ' + fmt(r.record) + ' (' + esc(r.holder) + ', ' + r.year + ')'],
+             row: [[fmt(r.pace || 0), 'on pace for'], [fmt(r.record), 'the record'], [String(r.year), 'set by ' + esc(r.holder)]] });
+  });
+  [['wemby', 'Wembanyama', 'nba'], ['bedard', 'Bedard', 'nhl']].forEach(function (p) {
+    var d = T[p[0]]; if (!d || !d.next || !d.next.length || !inSeason(p[2])) return;
+    var m = d.next[0], left = m.at - m.now;
+    if (left <= 0) return;
+    F.push({ k: p[1].toUpperCase() + ' WATCH', h: p[1] + ' is <em>' + fmt(left) + '</em> from ' + fmt(m.at) + ' ' + esc(m.label), bar: [m.now, m.at, 'Now: ' + fmt(m.now), 'Next: ' + fmt(m.at)],
+             row: p[0] === 'wemby' && d.season ? [[String(d.season.PTS), 'points a game'], [String(d.season.REB), 'rebounds'], [String(d.season.BLK), 'blocks']] : (d.season ? [[String(d.season.G), 'goals this season'], [String(d.season.A), 'assists'], [String(d.season.P), 'points']] : null) });
+  });
+  if (T.cr7 && T.cr7.total && T.cr7.total < 1000) F.push({ k: 'RONALDO\u2019S 1,000', h: 'Cristiano Ronaldo has <em>' + fmt(T.cr7.total) + '</em> career goals: ' + (1000 - T.cr7.total) + ' to go', bar: [T.cr7.total, 1000, fmt(T.cr7.total) + ' goals', '1,000'], row: null });
+  [['CHI', 'Bears'], ['PHI', 'Eagles']].forEach(function (p) {
+    var s = S.stand[p[0]]; if (!s || !s.rec || !inSeason('nfl')) return;
+    var cl = { x: 'have clinched a playoff spot', y: 'have clinched the division', z: 'have clinched a first-round bye', '*': 'have clinched home field', e: 'are out of the playoff race' }[s.cl];
+    F.push({ k: 'THE ' + p[1].toUpperCase(), h: 'The ' + p[1] + ' are <em>' + esc(s.rec) + '</em>' + (cl ? ' and ' + cl : (s.seed && s.seed <= 7 ? ', the ' + s.conf + '\u2019s No. ' + s.seed + ' seed right now' : (s.seed ? ', ' + (s.seed - 7) + ' spot' + (s.seed - 7 === 1 ? '' : 's') + ' out of the playoffs' : ''))), bar: null,
+             row: s.seed ? [[esc(s.rec), 'record'], [String(s.seed), s.conf + ' seed'], [s.seed <= 7 ? 'IN' : 'OUT', 'if it ended today']] : null });
+  });
+  return F;
+}
+function factHTML(f) {
+  var h = '<div class="ff"><div class="k">' + f.k + '</div><h1 class="A">' + f.h + '</h1>';
+  if (f.bar) h += '<div class="meter"><div class="lbl"><span>' + f.bar[2] + '</span><span>' + f.bar[3] + '</span></div><div class="trk"><div class="fill" style="width:' + Math.min(100, Math.round(f.bar[0] / f.bar[1] * 1000) / 10) + '%"></div></div></div>';
+  if (f.row) h += '<div class="row">' + f.row.map(function (r) { return '<div><b class="A">' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join('') + '</div>';
+  return h + '</div>';
+}
+function featHTML() {
+  var F = featured(), td = today();
+  if (!F.length) return '';
+  var right = td ? (td.f[2] + (td.g.state === 'in' ? ' · LIVE' : td.g.state === 'post' ? ' · FINAL' : ' GAME DAY')).toUpperCase() : DAYL[new Date().getDay()].toUpperCase();
+  var n = drinks().length - F.length, strip = ((S.bar && S.bar.sections) || []).filter(function (s) { return s.strip; }).map(function (s) { return s.name; });
+  return '<div class="mn"><div class="top"><h1 class="A">TONIGHT AT THE BAR</h1><span>' + esc(right) + '</span></div><div class="rule"></div>' +
+    (S.bar && S.bar.zero ? '<div class="zero">Every cocktail can be made with or without alcohol.</div>' : '') +
+    '<div class="feat">' + F.map(function (c) {
+      var big = c.big.toUpperCase(), sz = big.length > 30 ? ' style="font-size:6.2rem"' : (big.length > 22 ? ' style="font-size:7.2rem"' : '');
+      return '<div class="card"><div class="k">' + c.k + '</div><div class="gd A"' + sz + '>' + esc(big) + '</div>' + (c.big !== c.d.n ? '<div class="real">' + esc(c.d.n) + '</div>' : '') + '<div class="sp">' + esc((c.d.note || c.d.sec || '').toLowerCase()) + '</div><div class="why">' + esc(c.why) + '</div></div>';
+    }).join('') + '</div><div class="bot"><b class="A">ALSO POURING</b>' + (n > 0 ? n + ' more cocktail' + (n === 1 ? '' : 's') : '') + (strip.length ? (n > 0 ? ', ' : '') + strip.join(', ').toLowerCase() : '') + ': the full menu is next</div></div>';
+}
+function menuPages() {                                // the full menu: up to 5 columns a page, the bottom sections on the last page
+  var b = S.bar; if (!b || !b.sections) return [];
+  var cols = b.sections.filter(function (s) { return !s.strip && s.items.length; }), strips = b.sections.filter(function (s) { return s.strip && s.items.length; }), P = [], o = b.out || [];
+  var pages = []; for (var i = 0; i < cols.length; i += 5) pages.push(cols.slice(i, i + 5));
+  if (!pages.length && strips.length) pages.push([]);
+  pages.forEach(function (C, k) {
+    var last = k === pages.length - 1;
+    P.push({ key: 'menu' + k, dur: 25, html: function () {
+      var h = '<div class="mn"><div class="top"><h1 class="A">THE MENU' + (pages.length > 1 ? ' ' + (k + 1) + '/' + pages.length : '') + '</h1><span>MADE TO ORDER</span></div><div class="rule"></div>';
+      h += '<div class="cols">' + C.map(function (s) {
+        return '<div class="col"><h2 class="A">' + esc(s.name.toUpperCase()) + '</h2>' + s.items.map(function (it) { return '<div' + (o.indexOf(it.n) >= 0 ? ' class="out"' : '') + '>' + esc(it.n) + (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '</div>'; }).join('') + '</div>';
+      }).join('') + '</div>';
+      if (last && strips.length) h += '<div class="strip">' + strips.slice(0, 3).map(function (s) { return '<div><h3 class="A">' + esc(s.name.toUpperCase()) + (s.note ? '<i>' + esc(s.note) + '</i>' : '') + '</h3><p>' + s.items.filter(function (it) { return o.indexOf(it.n) < 0; }).map(function (it) { return esc(it.n); }).join(' · ') + '</p></div>'; }).join('') + '</div>';
+      return h + '</div>';
+    } });
+  });
+  return P;
+}
+/* the order: while games are on, the scoreboard most of the time with the menu and a fact between; otherwise the bar board,
+   the drinks and a fact (and today's finals, if any) */
+var cyc = [], ci = 0, pageT = null, curKey = '';
+function plan() {
+  var sb = sbPages(), feat = featHTML() ? [{ key: 'feat', dur: 20, html: featHTML }] : [], menu = menuPages(), F = facts(), fact = [];
+  if (F.length) fact.push({ key: 'fact', dur: 16, html: function () { var L = facts(); if (!L.length) return ''; return factHTML(L[S.fact++ % L.length]); } });
+  var board = [{ key: 'board', dur: 25, html: boardHTML }];
+  if (liveAny()) return [].concat(sb, feat, sb, fact, sb, menu);
+  return [].concat(board, feat, fact, menu, sb);
+}
+function next() {
+  clearTimeout(pageT);
+  if (ci >= cyc.length) { cyc = plan(); ci = 0; }
+  var p = cyc[ci++], html = p ? p.html() : '';
+  if (!html && cyc.length > 1) { pageT = setTimeout(next, 50); return; }
+  curKey = p ? p.key : '';
+  var el = $('pg');
+  el.className = 'out';
+  setTimeout(function () { el.innerHTML = html || el.innerHTML; el.className = ''; }, 600);
+  pageT = setTimeout(next, ((p && p.dur) || 20) * 1000);
+}
+function redraw() {                                   // new data while a page is up (the scoreboard's scores, the board's countdown)
+  if (/^sb-|^board$/.test(curKey) && cyc[ci - 1]) { var h = cyc[ci - 1].html(); if (h) $('pg').innerHTML = h; }
+}
+
+/* ---------- a touchdown for one of your teams: your video (on the tablet), else a TOUCHDOWN card in its colors ---------- */
+var celeT = null;
+function celebrate(lg, ab, color, alt) {
+  var box = $('cele'), f = isFav(lg, ab), name = lg + '-' + ab + '-td.mp4';
+  clearTimeout(celeT);
+  var done = function () { box.style.display = 'none'; box.innerHTML = ''; };
+  if (HUB && S.media[name]) {
+    box.innerHTML = '<video muted playsinline autoplay src="' + BASE + 'media/' + name + '"></video>';
+    box.style.display = 'block';
+    var v = box.firstChild; v.onended = done; v.onerror = function () { cardCele(box, f, ab, color, alt); };
+    try { var pr = v.play(); if (pr && pr.then) pr.then(null, function () { cardCele(box, f, ab, color, alt); }); } catch (e) {}
+    celeT = setTimeout(done, 15000);
+  } else { cardCele(box, f, ab, color, alt); celeT = setTimeout(done, 7000); }
+}
+function cardCele(box, f, ab, color, alt) {
+  var c1 = '#' + String(color || '0b162a').replace('#', ''), c2 = '#' + String(alt || 'c83803').replace('#', '');
+  box.innerHTML = '<div class="w" style="background:' + esc(c1) + '"><b class="A" style="color:' + esc(c2) + '">TOUCHDOWN</b><span class="A">' + esc((f ? f[2] : ab).toUpperCase()) + '</span></div>';
+  box.style.display = 'block';
+}
+function teamOf(lg, ab) { for (var i = 0; i < S.games.length; i++) { var g = S.games[i]; if (g.lg === lg && (g.a.ab === ab || g.h.ab === ab)) return g.a.ab === ab ? g.a : g.h; } return null; }
+function onScore(m) {                                 // a score through the tablet (one trigger): your team's touchdown?
+  if (m.lg !== 'nfl' && m.lg !== 'ncaaf') return;
+  var g = null; for (var i = 0; i < S.games.length; i++) if (S.games[i].lg === m.lg && (S.games[i].id === String(m.id) || (S.games[i].a.ab === m.away && S.games[i].h.ab === m.home))) g = S.games[i];
+  if (!g) return;
+  var a = +m.a, h = +m.h, pa = +g.a.sc || 0, ph = +g.h.sc || 0, k = m.lg + ':' + g.id + ':' + a + '-' + h;
+  if (S.seen[k]) return;
+  S.seen[k] = 1;
+  g.a.sc = String(Math.max(a, pa)); g.h.sc = String(Math.max(h, ph));
+  if (a - pa >= 6 && isFav(m.lg, g.a.ab)) celebrate(m.lg, g.a.ab, g.a.color, g.a.alt);
+  else if (h - ph >= 6 && isFav(m.lg, g.h.ab)) celebrate(m.lg, g.h.ab, g.h.color, g.h.alt);
+  redraw();
+}
+
+/* ---------- the remote's line: check in, reload, the menu changed, scores ---------- */
+var es = null;
+function say() {
+  if (!TOPIC) return;
+  var err = S.errs.filter(function (e) { return now() - e.t < 3600000; });
+  var hp = { f: S.fail, d: S.dataAt ? Math.round((now() - S.dataAt) / 1000) : 0, ln: S.heard ? Math.round((now() - S.heard) / 1000) : 0, e: err.length, em: err.length ? err[err.length - 1].m : '', w: window.innerWidth, h: window.innerHeight };
+  var show = { feat: 'Drink specials', board: 'Bar board · next game', fact: 'Fun facts' }[curKey] || (/^sb-/.test(curKey) ? 'Scoreboard · ' + curKey.slice(3).replace(/\d+$/, '').toUpperCase() : (/^menu/.test(curKey) ? 'Drink menu' : 'Bar screen'));
+  try { var x = new XMLHttpRequest(); x.open('POST', NTFY + TOPIC, true); x.send(JSON.stringify({ cmd: 'here', from: ID, hp: hp, screen: 'bar', name: NAME, showing: show, held: 0 })); } catch (e) {}
+}
+function onMsg(m) {
+  if (!m || !m.cmd || m.cmd === 'here') return;
+  if (m.cmd === 'ping') return setTimeout(say, 300 + Math.random() * 2000);
+  if (m.cmd === 'reload' && (!m.to || m.to === 'all' || m.to === 'bar') && (!m.time || m.time > now() - 60000)) return window.location.reload();
+  if (m.cmd === 'bar') return loadBar();
+  if (m.cmd === 'score') return onScore(m);
+  if (m.cmd === 'tdtest' && (!m.time || m.time > now() - 60000)) { var t = teamOf(m.lg || 'nfl', m.team || 'CHI') || {}; return celebrate(m.lg || 'nfl', m.team || 'CHI', t.color || '0b162a', t.alt || 'c83803'); }
+}
+function listen() {
+  if (!TOPIC || !window.EventSource) return;
+  try { if (es) es.close(); } catch (e) {}
+  es = new EventSource(NTFY + TOPIC + '/sse');
+  es.onopen = function () { S.heard = now(); say(); };
+  es.onmessage = function (e) {
+    S.heard = now();
+    try { var d = JSON.parse(e.data); if (!d || d.event !== 'message') return; if (d.time && d.time < now() / 1000 - 300) return; onMsg(JSON.parse(d.message)); } catch (x) {}
+  };
+  es.onerror = function () { if (es && es.readyState === 2) setTimeout(listen, 15000); };
+}
+setInterval(function () { if (TOPIC && S.heard && now() - S.heard > (HUB ? 70000 : 150000)) listen(); }, 20000);
+
+/* ---------- go ---------- */
+function refresh() { loadGames(redraw); }
+loadBar(); loadWx(); loadTrk(); loadStand(); loadNext(); listen();
+loadGames(function () { next(); });
+setInterval(refresh, 60000);
+setInterval(function () { if (liveAny()) refresh(); }, 20000);
+setInterval(loadNext, 30 * 60000); setInterval(loadWx, 15 * 60000); setInterval(loadTrk, 60 * 60000); setInterval(loadStand, 3 * 3600000); setInterval(loadBar, 10 * 60000);
+setInterval(say, 4 * 60000);
+setInterval(function () { if (curKey === 'board') redraw(); }, 30000);
+</script>
+</body>
+</html>
