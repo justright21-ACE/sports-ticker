@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 20 2026: the matchup screen's touchdowns reach the lights
+- When the matchup screen shows a touchdown (its red zone breaking away to it, or the game it's on), it tells the tablet. If the lights aren't already following that game, they give a short, softer flash in the scoring team's colors (about 2.5 seconds at 70%), then go straight back to what they were doing. The lights stay on your main game (your team, a game sent with Lights only, a big game); a game they already follow gets its usual full show instead. Skipped in movie night, lights off and on hold; dropped if it would come more than 15 seconds late. Off: `"matchup_flash": false` in lights.json. Needs the tablet update.
+
 ## Dec 20 2026: lights only
 - The game panel's Send to has **Lights only**: the lights follow that game (its scores, its glow, plus your teams) while every TV stays as it is, so the matchup screen can keep its red zone. The Lights section shows "Following KC @ DEN: let go" to put the lights back on your teams and big games without touching the TVs. Remote-only change; the lights already took any game the remote sent.
 

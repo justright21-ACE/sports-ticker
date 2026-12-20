@@ -83,6 +83,7 @@ DEFAULTS = {
     'screen_follow': True,                # tell the ticker's TVs which game a show is for, so they put it on screen
     'screen_channel': 'fancave-wire-lights-q7m2x9',   # the ntfy.sh channel the ticker listens on (the same name is in index.html)
     'hub_scores': True,                   # one trigger (Dec 14): scores go to the TVs the moment the lights see them, and a TV's first look comes here
+    'matchup_flash': True,                # (Dec 20) a touchdown on the matchup screen in a game the lights aren't on: a short, softer flash
     'screen_sync_sec': 0.8,               # ...the lights wait this long after telling the TVs, so the show lands with their touchdown package
     'remote_code': '',                    # your phone remote's code (remote.html shows it): while you hold a game with the remote,
                                           # the lights flash for that game (it's watched even if it normally isn't)
@@ -1524,6 +1525,9 @@ def pattern(kind, cols, cfg, cols2=None):
         return strobe(6, 0.25) + alt(14, st * 0.8)
     if kind == 'turnover':
         return alt(6, 0.6)
+    if kind == 'mutd':                                                # a touchdown on the matchup screen in a game the lights aren't on (Dec 20):
+        a, b = c1 or 'ffffff', c2 or 'ffffff'                         # a short, softer flash in the scoring team's colors, then back
+        return [([a], 0.45, 70, 0), ('', 0.3), ([b], 0.45, 70, 0), ('', 0.3), ([a], 0.6, 70, 0)]
     if kind == 'kick':
         o = cols2 or [c2, c1]
         return [(c1, 2.0), ('', 1.0), (o[0], 2.0), ('', 1.0), (c1, 2.0), (o[0], 2.0)]
@@ -2522,6 +2526,32 @@ class Watcher:
         for k in [k for k, v in self.hints.items() if time.time() - v['at'] > 900]:
             self.hints.pop(k, None)
 
+    def mu_td(self, m):
+        """A touchdown the matchup screen is showing (its red zone, or its rotation), in a game the lights aren't following:
+        a short, softer flash in the scoring team's colors. The game the lights are on keeps its glow; a game the lights
+        already show touchdowns for (your teams, big games, the game you're holding) gets its usual show instead."""
+        lg, gid, ab = m.get('lg'), str(m.get('id') or ''), str(m.get('team') or '').upper()
+        if not self.cfg.get('matchup_flash', True) or lg not in ('nfl', 'ncaaf') or not ab:
+            return
+        now = time.time()
+        done = self.__dict__.setdefault('mu_done', {})
+        for k in [k for k, t in done.items() if now - t > 3600]:
+            done.pop(k, None)
+        key = '%s:%s:%s' % (lg, gid, m.get('score', ''))
+        if key in done:
+            return
+        done[key] = now
+        aw, hm = str(m.get('away') or ''), str(m.get('home') or '')
+        if gid in self.games and not (self.focused() and not self.is_focus(lg, gid, aw, hm)):
+            return                                                    # the lights show this game's touchdowns already
+        if (self.movie and now < self.movie) or self.held():
+            return
+        team = {'abbreviation': ab, 'color': m.get('color') or '', 'alternateColor': m.get('alt') or ''}
+        label = '%s %s touchdown (matchup screen)' % (lg.upper(), ab)
+        self.seq += 1
+        self.enqueue((1, self.seq, now, now, 'mutd', team_colors(lg, team), None, label, None))
+        log('matchup flash:', label)
+
     def to_hint(self, m):
         """A TV saw a turnover in its play-by-play (Dec 17: the scoreboard's last play can lag a minute or more behind)."""
         key = (m['lg'], str(m.get('id') or ''), str(m.get('away') or ''), str(m.get('home') or ''))
@@ -2596,6 +2626,10 @@ class Watcher:
         if cmd == 'turnover':                                         # one trigger for turnovers too (Dec 17): a TV saw it first
             if m.get('src') == 'tv' and m.get('lg') in ('nfl', 'ncaaf') and self.cfg.get('hub_scores', True):
                 self.to_hint(m)
+            return
+        if cmd == 'mutd':                                             # the matchup screen showed a touchdown (Dec 20)
+            if m.get('src') == 'tv':
+                self.mu_td(m)
             return
         if cmd == 'ping':
             return self.say()
@@ -2791,7 +2825,7 @@ class Watcher:
     async def shows(self):
         while True:
             prio, _, at, made, kind, cols, cols2, label, info = await self.queue.get()
-            late = 30 if kind in ('turnover', 'kick', 'goal', 'quick', 'fg', 'safety') else 90   # a quick moment a minute late just confuses (Dec 15)
+            late = 15 if kind == 'mutd' else (30 if kind in ('turnover', 'kick', 'goal', 'quick', 'fg', 'safety') else 90)   # a quick moment a minute late just confuses (Dec 15)
             if prio > 0 and time.time() - made > late:                # a big-game show that waited too long behind others: skip it
                 log('skipped (too late):', label)
                 continue

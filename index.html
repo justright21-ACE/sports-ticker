@@ -7028,6 +7028,21 @@ function hubScan() {                                 // after this screen's own 
 /* one trigger for turnovers (Dec 17): this screen's play-by-play is often a minute ahead of the scoreboard the lights read,
    so the screen that shows a turnover tells the tablet, and the lights go with it. (The tablet takes the first and skips the rest.) */
 var hubTovSent = {};
+/* the matchup screen tells the tablet about each touchdown it shows (Dec 20): a game the lights aren't on gets a short, softer
+   flash, so the red zone's touchdowns reach the room while the lights stay on the main game. (The tablet takes the first.) */
+var hubMuSent = {};
+function hubMuTd(lg, g, t) {
+  if (!hubOn() || rmScreen() !== 'matchup' || (lg !== 'nfl' && lg !== 'ncaaf') || !g || !t || !t.abbreviation) return;
+  var sc = num(scoreOf(g, 'away')) + '-' + num(scoreOf(g, 'home')), k = lg + ':' + hubId(g) + ':' + sc;
+  if (hubMuSent[k]) return;
+  hubMuSent[k] = 1;
+  try {
+    var xr = new XMLHttpRequest();
+    xr.open('POST', NTFY + rm.topic, true);
+    xr.send(JSON.stringify({ cmd: 'mutd', src: 'tv', from: rm.id, screen: 'matchup', lg: lg, id: hubId(g), away: g.teams.away.abbreviation, home: g.teams.home.abbreviation,
+                             team: t.abbreviation, color: String(t.color || '').replace('#', ''), alt: String(t.alt || '').replace('#', ''), score: sc, t: new Date().getTime() }));
+  } catch (e) {}
+}
 function hubTov(lg, g, team, to) {
   if (!hubOn() || (lg !== 'nfl' && lg !== 'ncaaf') || !g || !g.live || !team || !to) return;
   var k = lg + ':' + hubId(g) + ':' + to.id, now = new Date().getTime();
@@ -7043,7 +7058,7 @@ function hubTov(lg, g, team, to) {
 function rmMsg(m) {
   if (!m || !m.cmd || m.cmd === 'here') return;
   if (m.cmd === 'score') return hubScore(m);                           // one trigger (Dec 14)
-  if (m.cmd === 'turnover') return;                                    // (for the tablet's lights)
+  if (m.cmd === 'turnover' || m.cmd === 'mutd') return;               // (for the tablet's lights)
   if (m.cmd === 'ping') return rmSay();
   if (!rmFor(m.to)) return;
   if (m.cmd === 'tdtest') {                                            // the remote's Test touchdown: this team's video (or its run) right now
@@ -11588,6 +11603,7 @@ function tdJump(hit) {
   var g = null;
   for (var i = 0; i < state.pages.length && !g; i++) if (state.pages[i].pt && state.pages[i].game && state.pages[i].game.id === hit.id) g = state.pages[i].game;
   if (!g) return false;
+  hubMuTd(hit.lg, g, g.teams[hit.side]);
   return tdRun(g.teams[hit.side], hit.lg, function () {
     if (jumpTo(hit)) { refreshRender(true); scheduleRotate(); }
   }, null);
@@ -12872,6 +12888,7 @@ function ptAnimate(pg) {
     var side = a - prev.a >= h - prev.h ? 'away' : 'home', d = side === 'away' ? a - prev.a : h - prev.h, t = g.teams[side];
     var lab = scoreLabel(pg.lg, d, ((sitN.lastPlay || {}).text || ''), (((sitN.lastPlay || {}).type || {}).text || '')), lead = (prev.a - prev.h) * (a - h) <= 0 && a !== h ? ' TAKE THE LEAD' : (a === h ? ' TIE IT' : '');   // (breaking a tie is taking the lead too)
     var fx = CONFIG.tdFx && FX_WORDS[lab] && (pg.lg === 'nfl' || pg.lg === 'ncaaf');
+    if (fx && lab === 'TOUCHDOWN') hubMuTd(pg.lg, g, t);
     if (fx && lab === 'TOUCHDOWN' && tdRunHold[id]) return;           // the run is on: the package after it (this screen keeps the old score till then)
     if (fx && lab === 'TOUCHDOWN' && CONFIG.tdRun && CONFIG.tdRunMine && !tdRunDone[id + ':' + a + '-' + h] && isFav({ teams: { away: t, home: t } }, pg.lg) && document.body.className.indexOf('nomotion') < 0) {
       tdRunDone[id + ':' + a + '-' + h] = 1;                       // your team's touchdown, game already on: the run first (Dec 15)
