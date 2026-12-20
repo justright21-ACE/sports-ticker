@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 20 2026: softer white
+- White and silver in a team's colors (the Jets, Cowboys, Lions, Colts, Raiders...) now play at a third of the brightness the colors get, everywhere the lights use team colors: the bar lights' red zone, home colors, the game glow and the light shows (white strobes included). On a bulb, white is far brighter than a color at the same setting, so a Jets glow flooded the room. The colors themselves are unchanged. Tune with `"white_dim": 33` in lights.json (percent; higher = brighter white). Your lights' own normal setting, put back after a show, is never dimmed. Needs the tablet update.
+
 ## Dec 20 2026: Sunday picks (the lights on a Sunday without the Bears or Eagles)
 - On a Sunday the Bears and Eagles don't play, the lights pick one afternoon game at a time (kickoffs before 6 PM; Sunday night keeps its prime-time glow):
   - **Rooting game first**: a game with a division rival (Packers, Lions, Vikings; Cowboys, Giants, Commanders) or an NFC team in the playoff race (within .150 of the Bears or Eagles, or in the top 10 seeds). The lights take the side your teams need to win: its colors, brighter ahead and faint behind like one of your teams, its touchdowns' shows, its kickoff, and a win show if it wins. Your teams that are eliminated don't count. Standings from ESPN every 3 hours.

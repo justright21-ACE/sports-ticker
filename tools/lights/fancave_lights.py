@@ -100,6 +100,7 @@ DEFAULTS = {
     'home_colors': True,                  # the season's team colors as the room's resting light (bar lights; the TV lights too while no game glows)
     'home_start': 8, 'home_end': 23,      # ...from 8 AM to 11 PM; at night the lights go back to how they were (no team colors)
     'home_brightness': 40,                # soft and steady
+    'white_dim': 33,                      # (Dec 20) white and silver in team colors play at this % of the colors' brightness (glow, red zone, home colors, shows)
     'rz_split': True,                     # red zone, with glow_lights set: the bar lights trade the colors of the team inside the 20 (either team); the glow lights pulse red only on your drive
     'rz_pulse': 0.35,                     # how bright that red pulse gets, as a share of glow_brightness (faint by default)
                                           # (touchdowns, scores, wins, milestones). Set it with:  python fancave_lights.py glowlights 192.168.1.101
@@ -258,6 +259,17 @@ def hsv_of(h):
     return round(hh * 360) % 360, round(s * 100)
 
 
+def white_bri(c, bri, cfg):
+    """White (and silver, any near-white) at white_dim % of the brightness the colors get (Dec 20, Jamie: the Jets' and the
+    Cowboys' white flooded the room): on a bulb white is far brighter than a color at the same setting."""
+    try:
+        if c and hsv_of(c)[1] < 25:
+            return max(1, int(bri * max(5, min(100, float(cfg.get('white_dim', 33)))) / 100))
+    except Exception:
+        pass
+    return bri
+
+
 # ---------------------------------------------------------------- bulbs
 class Bulbs:
     def __init__(self, cfg):
@@ -371,7 +383,7 @@ class Bulbs:
             hh, s = hsv_of(c)
             if not d.is_on:
                 await d.turn_on()
-            await d.modules[Module.Light].set_hsv(hh, s, max(1, min(100, int(bri * soft(self.cfg)))), transition=int(ms))
+            await d.modules[Module.Light].set_hsv(hh, s, white_bri(c, max(1, min(100, int(bri * soft(self.cfg)))), self.cfg), transition=int(ms))
 
         await self._each(paint, order)
 
@@ -385,7 +397,7 @@ class Bulbs:
                 return
             if not d.is_on:
                 await d.turn_on()
-            await d.modules[Module.Light].set_hsv(hh, s, max(1, min(100, int(bri * soft(self.cfg)))), transition=int(ms))
+            await d.modules[Module.Light].set_hsv(hh, s, white_bri(c, max(1, min(100, int(bri * soft(self.cfg)))), self.cfg), transition=int(ms))
 
         await self._each(paint, ips if ips is not None else self.glow_ips())
 
@@ -430,7 +442,7 @@ class Bulbs:
                     hh, s = hsv_of(cc)
                     if not d.is_on:
                         await d.turn_on()
-                    await L.set_hsv(hh, s, max(1, int(top * bri / 100)), transition=int(ms))
+                    await L.set_hsv(hh, s, white_bri(cc, max(1, int(top * bri / 100)), self.cfg), transition=int(ms))
                 else:
                     await self._restore(d, saved.get(d.host))
 
