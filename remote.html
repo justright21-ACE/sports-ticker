@@ -77,57 +77,99 @@
   .yt .ysc { flex: none; text-align: right; font-weight: 800; font-size: 19px; font-variant-numeric: tabular-nums; } .yt .ysc small { display: block; font-size: 11px; font-weight: 700; color: #9aa6c4; white-space: nowrap; }
   .yt .yr.win .ysc { color: #3ddc84; } .yt .yr.loss .ysc { color: #ff8a8a; }
   .yt .off { padding: 9px 14px; font-size: 12.5px; color: #9aa6c4; border-top: 1px solid #1d2645; background: #0f1630; }
+  /* the Dec 20 layout: what's on first, the rest folded away */
+  [hidden] { display: none !important; }
+  .h2s { margin-left: 8px; color: #8a94b0; letter-spacing: 0; text-transform: none; font-weight: 600; font-size: 12px; }
+  h2 button.ask { margin-left: 8px; font-size: 17px; color: #9aa6c4; padding: 0 4px; }
+  .alert { display: block; width: 100%; margin-top: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid #6b2328; background: #3a1418; color: #ffb3b3; font: inherit; font-size: 14px; text-align: left; }
+  .alert.yellow { background: #33290a; border-color: #6b5714; color: #f5d36b; } .alert b { color: #fff; }
+  .now .scr { flex-wrap: nowrap; align-items: baseline; padding: 10px 14px; }
+  .now .scr b { flex: none; width: 104px; font-size: 13px; color: #9aa6c4; font-weight: 700; }
+  .now .scr span { flex: 1; min-width: 0; font-size: 14px; color: #fff; }
+  .now .scr.off span { color: #ffb3b3; } .now .scr em { flex: none; margin-left: 8px; }
+  .now .big { margin-top: 0; border-radius: 0; padding: 13px; font-size: 16px; }
+  .teamq { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; } .teamq .btn { text-align: left; padding: 12px 14px; }
+  .grid .wide { grid-column: 1 / -1; }
+  .btn .tag, .chip .tag { display: inline-block; font-size: 10px; font-weight: 900; padding: 2px 6px; border-radius: 5px; background: #f5b800; color: #0b1020; vertical-align: 2px; margin-left: 4px; }
+  .lights { margin-top: 18px; } .lhd { display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 4px; }
+  .ltog { flex: 1; min-width: 0; text-align: left; background: none; border: 0; color: #fff; font: inherit; font-size: 15px; font-weight: 800; padding: 4px 10px; }
+  .ltog span { display: block; font-size: 12px; font-weight: 600; color: #9aa6c4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lhd button.glow, .lbody button.glow { margin: 0; background: #26304f; color: #c9d3ee; border: 0; border-radius: 8px; padding: 8px 10px; font-weight: 800; font-size: 12px; white-space: nowrap; }
+  .lhd button.glow.on, .lbody button.glow.on { background: #f5b800; color: #0b1020; } .lhd button.glow.lo.on { background: #e0383e; color: #fff; }
+  .lbody { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px 14px; border-top: 1px solid #1d2645; }
+  .sporthd { display: flex; justify-content: space-between; align-items: baseline; width: 100%; padding: 11px 14px; border: 0; border-top: 1px solid #26304f; background: #0f1630; color: #fff; font: inherit; font-size: 14px; font-weight: 900; letter-spacing: .5px; text-align: left; }
+  .sporthd:first-child { border-top: 0; } .sporthd span { color: #9aa6c4; font-weight: 700; font-size: 12px; letter-spacing: 0; } .sporthd span.lv { color: #ff8a8a; }
+  .sheet h2 { margin-top: 16px; } .sheet .card + .big { margin-top: 10px; }
+  .sheet .sect { margin-top: 26px; }
 </style>
 </head>
 <body>
 <header><h1>SPORTS WIRE <span>REMOTE</span></h1><span id="conn"><i class="dot"></i>connecting</span><button class="gear" id="gear" aria-label="Setup">&#9881;</button></header>
 <main>
+  <button class="alert" id="alert" hidden></button>
+  <h2>Now showing <button class="ask" id="refresh" aria-label="Ask the screens again">&#8635;</button><button id="reloadTv">Refresh TVs</button></h2>
+  <div class="card now"><div id="screens"><div class="none">Looking for screens…</div></div><button class="big" id="normal">BACK TO NORMAL</button></div>
+
   <div id="ytBox" hidden>
-    <h2>Your teams <small style="margin-left:8px;color:#8a94b0;letter-spacing:0;text-transform:none;font-weight:600">today · live first</small></h2>
+    <h2>Your teams <small class="h2s">today · live first</small></h2>
+    <div class="teamq" id="teamq"></div>
     <div class="card yt" id="yt"></div>
-    <p class="note" id="ytNote">Tap a game to put it on the screens you picked below. Tap the one that’s on to let go.</p>
+    <p class="note" id="ytNote">Tap a game to choose where it goes. Tap the one that’s on to let go.</p>
   </div>
-  <div id="hwrap" style="display:none"><h2>Health <small id="hsub" style="margin-left:8px;color:#8a94b0;letter-spacing:0;text-transform:none;font-weight:600"></small></h2>
-  <div class="card" id="health"><div class="none">Checking…</div></div></div>
-  <h2>Screens <button id="refresh">Refresh</button></h2>
-  <div class="card" id="screens"><div class="none">Looking for screens…</div></div>
 
-  <button class="big" id="normal">BACK TO NORMAL</button>
-  <button class="big alt" id="reloadTv">REFRESH SCREENS<small>reloads every TV's page, like pressing refresh on each one</small></button>
-
-  <div id="clipwrap" style="display:none"><h2>Bears touchdown video <small style="margin-left:8px;color:#8a94b0;letter-spacing:0;text-transform:none;font-weight:600">kept on the tablet only</small></h2>
-  <div class="card"><div class="none" id="clipst">Checking the tablet…</div>
-    <input type="file" id="clipfile" accept="video/mp4,video/*" style="display:none">
-    <button class="big alt" id="clipsend">SEND A VIDEO TO THE TABLET<small>an .mp4 from this phone; it plays full screen on every Bears touchdown</small></button>
-    <button class="big alt" id="cliptest">TEST IT<small>the video on every screen, the lights to its beat</small></button>
-  </div></div>
-
-  <h2>Send to</h2>
-  <div class="chips" id="to"><button class="chip on" data-v="all">Every screen</button><button class="chip" data-v="main">Main TV</button><button class="chip" data-v="side">Side TVs</button></div>
-  <h2>For</h2>
-  <div class="chips" id="hold"><button class="chip" data-v="60">1 min</button><button class="chip on" data-v="300">5 min</button><button class="chip" data-v="900">15 min</button><button class="chip" data-v="0">Until I say</button></div>
-
-  <h2>Quick <small style="margin-left:8px;color:#8a94b0;letter-spacing:0;text-transform:none;font-weight:600">a team's game: every screen until the final</small></h2>
+  <h2>Quick</h2>
   <div class="grid">
-    <button class="btn" id="bears" disabled>BEARS GAME<small id="bearsSub">not today</small></button>
-    <button class="btn" id="usc" disabled>USC GAME<small id="uscSub">not today</small></button>
-    <button class="btn" id="wis" disabled>BADGERS GAME<small id="wisSub">not today</small></button>
-    <button class="btn" id="csat">COLLEGE SATURDAY<small id="csatSub">main TV: everything</small></button>
     <button class="btn" id="wrap">WIRE WRAP<small>all 3 TVs</small></button>
-    <button class="btn" id="rq">RECRUITING<small>main TV</small></button>
+    <button class="btn" id="rq">RECRUITING<span class="tag" id="rqTag" hidden></span><small>main TV</small></button>
+    <button class="btn wide" id="csat" hidden>COLLEGE SATURDAY<small id="csatSub">main TV: everything</small></button>
   </div>
-  <h2>Red zone <small style="margin-left:8px;color:#8a94b0;letter-spacing:0;text-transform:none;font-weight:600">matchup screen</small></h2>
-  <div class="chips" id="rz"><button class="chip" data-v="on">Football</button><button class="chip" data-v="nba">NBA</button><button class="chip" data-v="ncaab">College hoops</button><button class="chip" data-v="off">Off</button><button class="chip on" data-v="auto">Auto</button></div>
-  <p class="note" id="rzNow">NBA and College hoops: crunch time, a red zone for basketball. The matchup screen jumps between the close games late (last 5 minutes, within 8, and overtime).</p>
+
+  <h2>Red zone <small class="h2s">matchup screen</small></h2>
+  <div class="chips" id="rz"><button class="chip" data-v="on">Football</button><button class="chip" data-v="nba">NBA</button><button class="chip" data-v="ncaab">College hoops</button><button class="chip on" data-v="auto">Auto</button><button class="chip" data-v="off">Off</button></div>
+  <p class="note" id="rzNow">A sport shows up here while its games are on (or about to start).</p>
+
+  <div class="card lights" id="lightsBox" hidden>
+    <div class="lhd"><button class="ltog" id="ltog" aria-expanded="false"><b id="larr">&#9656;</b> Lights<span id="lnow"></span></button><button class="glow lo" id="loff">Lights off</button><button class="glow" id="lmovie">Movie night</button></div>
+    <div class="lbody" id="lbody" hidden></div>
+  </div>
 
   <h2>Today's games <button id="reload">Reload</button></h2>
   <div class="card" id="games"><div class="none">Loading games…</div></div>
-  <p class="note">Tap a game to put it on the screens you picked above. Your teams are in gold.</p>
+  <p class="note">Tap a game to choose where it goes and for how long. Your teams are in gold.</p>
 </main>
 <div id="toast"></div>
 
+<div class="sheet" id="gsheet"><div class="in">
+  <button class="close" id="gClose" aria-label="Close">&times;</button>
+  <h3 id="gTitle"></h3>
+  <p id="gSub"></p>
+  <h2>Send to</h2>
+  <div class="chips" id="to"><button class="chip on" data-v="all">Every screen</button><button class="chip" data-v="main">Main TV</button><button class="chip" data-v="side">Both side TVs</button><button class="chip" data-v="matchup">Matchup</button><button class="chip" data-v="stats">Stats</button></div>
+  <h2>For</h2>
+  <div class="chips" id="hold"><button class="chip" data-v="60">1 min</button><button class="chip on" data-v="300">5 min</button><button class="chip" data-v="900">15 min</button><button class="chip" data-v="final">Until the final</button><button class="chip" data-v="0">Until I say</button></div>
+  <button class="big" id="gSend">SEND</button>
+</div></div>
+
 <div class="sheet" id="setup"><div class="in">
-  <button class="close" id="setupClose">&times;</button>
+  <button class="close" id="setupClose" aria-label="Close">&times;</button>
+  <div id="hwrap" hidden>
+    <h3>Health</h3>
+    <p class="note" id="hsub" style="margin:0 0 8px"></p>
+    <div class="card" id="health"><div class="none">Checking…</div></div>
+  </div>
+  <div id="ltest" class="sect" hidden>
+    <h3>Lights</h3>
+    <button class="big alt" id="testFlash">TEST FLASH<small>every bulb flashes once, then back to how they were</small></button>
+  </div>
+  <div id="clipwrap" class="sect" hidden>
+    <h3>Bears touchdown video</h3>
+    <p class="note" style="margin:0">Kept on the tablet only.</p>
+    <div class="card"><div class="none" id="clipst">Checking the tablet…</div></div>
+    <input type="file" id="clipfile" accept="video/mp4,video/*" style="display:none">
+    <button class="big alt" id="clipsend">SEND A VIDEO TO THE TABLET<small>an .mp4 from this phone; it plays full screen on every Bears touchdown</small></button>
+    <button class="big alt" id="cliptest">TEST IT<small>the video on every screen, the lights to its beat</small></button>
+  </div>
+  <div class="sect">
   <h3>Set up your screens</h3>
   <p>This remote talks to the TVs on a private channel. Your code:</p>
   <div class="code" id="codeShow"></div>
@@ -137,6 +179,7 @@
   <p>Using a second phone? Type the code from the first one here:</p>
   <div class="row"><input id="codeIn" placeholder="code" autocapitalize="off" autocomplete="off"><button id="codeUse">Use</button></div>
   <p class="note">Install it: in Safari, Share &rarr; Add to Home Screen. In Chrome, &#8942; &rarr; Add to Home screen. It opens like an app.</p>
+  </div>
 </div></div>
 
 <script>
@@ -146,7 +189,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-16a';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-20a';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -211,48 +254,75 @@ function loadHealth() {
   if (NTFY.indexOf('/hub/') < 0 || !topic) return;
   fetch(NTFY + 'report/' + topic).then(function (r) { return r.json(); }).then(function (h) { health = h; drawHealth(); }).catch(function () {});
 }
-function drawHealth() {
+function drawHealth() {                             // the full list behind the gear; a bar at the top only when something needs a look
   var h = health;
   if (!h || !h.items) return;
-  $('hwrap').style.display = '';
+  $('hwrap').hidden = false;
   var bad = h.items.filter(function (x) { return x.level === 'red' || x.level === 'yellow'; });
-  $('hsub').textContent = h.game && h.game.soon ? 'pre-game check · ' + h.game.what : 'checked just now';
+  $('hsub').textContent = h.game && h.game.soon ? 'Pre-game check · ' + h.game.what : 'Checked just now';
   var sum = bad.length ? (bad.length === 1 ? '1 thing to look at' : bad.length + ' things to look at') : 'All good';
   $('health').innerHTML = '<div class="hsum ' + (bad.length ? h.level : 'green') + '">' + esc(sum) + '</div>' + h.items.map(function (x) {
     return '<div class="hrow ' + x.level + '"><i class="' + x.level + '"></i><div><b>' + esc(x.name) + '</b><span>' + esc(x.why) + '</span></div></div>';
   }).join('');
+  var top = bad.filter(function (x) { return x.level === 'red'; })[0] || bad[0];
+  $('alert').hidden = !top;
+  if (top) {
+    $('alert').className = 'alert' + (top.level === 'yellow' && !bad.some(function (x) { return x.level === 'red'; }) ? ' yellow' : '');
+    $('alert').innerHTML = '<b>' + esc(top.name) + ':</b> ' + esc(top.why) + (bad.length > 1 ? ' (+' + (bad.length - 1) + ' more)' : '') + ' &#9656;';
+  }
 }
 setInterval(function () { if (!document.hidden) loadHealth(); }, 30000);
-function ping() { loadHealth(); if (NTFY.indexOf('/hub/') < 0) screens = {}; pinged = Date.now(); loadStatus(); drawScreens('Asking the screens…'); fetch(NTFY + topic, { method: 'POST', body: JSON.stringify({ cmd: 'ping' }) }).then(function (r) { if (!r.ok) { pingErr = r.status; drawScreens(r.status === 429 ? 'The message service is limiting this Wi-Fi right now. Use the remote from the lights tablet\u2019s address instead (the gear shows it).' : 'The ask didn\u2019t go through (' + r.status + '). Tap Refresh.'); } else pingErr = 0; }, function () { pingErr = -1; drawScreens('Couldn\u2019t reach the message service. Check the phone\u2019s internet, then tap Refresh.'); }); setTimeout(function () { drawScreens(); if (!Object.keys(screens).length && !pingErr) drawScreens('No screens answered. Check that each TV\'s link has &remote=' + code + ' (tap the gear).'); }, 6000); }
+function ping() { loadHealth(); if (NTFY.indexOf('/hub/') < 0) screens = {}; pinged = Date.now(); loadStatus(); drawScreens('Asking the screens…'); fetch(NTFY + topic, { method: 'POST', body: JSON.stringify({ cmd: 'ping' }) }).then(function (r) { if (!r.ok) { pingErr = r.status; drawScreens(r.status === 429 ? 'The message service is limiting this Wi-Fi right now. Use the remote from the lights tablet\u2019s address instead (the gear shows it).' : 'The ask didn\u2019t go through (' + r.status + '). Tap \u21bb to ask again.'); } else pingErr = 0; }, function () { pingErr = -1; drawScreens('Couldn\u2019t reach the message service. Check the phone\u2019s internet, then tap \u21bb.'); }); setTimeout(function () { drawScreens(); if (!Object.keys(screens).length && !pingErr) drawScreens('No screens answered. Check that each TV\'s link has &remote=' + code + ' (tap the gear).'); }, 6000); }
+function lightsNow(s) {                            // the lights in a few words
+  if (s.off) return 'Off: tap Lights on below';
+  if (s.hold) return 'On hold: nothing changes them';
+  if (s.movie) return 'Movie night: off for now';
+  var bits = [];
+  if (s.home && s.home.on && s.home.now && s.home.team) bits.push('Home colors \u00b7 ' + s.home.team);
+  if (s.glow) bits.push('game glow on');
+  return (bits.length ? bits.join(', ') + ' \u00b7 ' : '') + (s.showing || '');
+}
+var lightsOpen = false; try { lightsOpen = localStorage.getItem('fcr_lopen') === '1'; } catch (e) {}
+function drawLights(s) {                            // the lights' own section: Lights off and Movie night up top, the rest folded
+  $('lightsBox').hidden = !s; $('ltest').hidden = !s;
+  if (!s) return;
+  $('lnow').textContent = lightsNow(s);
+  $('loff').className = 'glow lo' + (s.off ? ' on' : ''); $('loff').textContent = s.off ? 'Lights on' : 'Lights off';
+  $('lmovie').className = 'glow' + (s.movie ? ' on' : ''); $('lmovie').textContent = s.movie ? 'Movie night ON' : 'Movie night';
+  $('loff').onclick = function () { lightsAct('off', !s.off); };
+  $('lmovie').onclick = function () { lightsAct('movie', !s.movie); };
+  $('lbody').hidden = !lightsOpen; $('larr').innerHTML = lightsOpen ? '&#9662;' : '&#9656;'; $('ltog').setAttribute('aria-expanded', lightsOpen ? 'true' : 'false');
+  $('lbody').innerHTML = '<button class="glow' + (s.glow ? ' on' : '') + '" onclick="glowSet(' + (s.glow ? 'false' : 'true') + ')">Game glow ' + (s.glow ? 'ON' : 'OFF') + '</button>' +
+    (s.home ? '<button class="glow' + (s.home.on ? ' on' : '') + '" onclick="lightsAct(\'home\',' + (s.home.on ? 'false' : 'true') + ')">Home colors ' + (s.home.on ? (s.home.now ? esc(s.home.team).toUpperCase() : 'ON (night: off)') : 'OFF') + '</button>' +
+      '<button class="glow' + (s.hold ? ' on' : '') + '" onclick="lightsAct(\'hold\',' + (s.hold ? 'false' : 'true') + ')">' + (s.hold ? 'On hold: tap to let go' : 'Hold lights') + '</button>' : '') +
+    (s.quiet !== undefined ? '<button class="glow' + (s.quiet ? ' on' : '') + '" onclick="lightsAct(\'quiet\',' + (s.quiet ? 'false' : 'true') + ')">Quiet 11PM\u20137AM ' + (s.quiet ? 'ON' : 'OFF') + '</button>' : '') +
+    (s.sound ? '<span class="sndl" style="width:100%;margin-top:4px">SOUND' + (s.sound.tools ? '' : ' (Termux:API missing)') + '</span>' +   // only once sound is turned on at the tablet
+      ['all', 'calls', 'off'].map(function (k) { return '<button class="glow' + (s.sound.mode === k ? ' on' : '') + '" onclick="soundSet({mode:\'' + k + '\'})">' + { all: 'On', calls: 'Calls only', off: 'Off' }[k] + '</button>'; }).join('') +
+      '<button class="glow" onclick="soundSet({vol:-1})">Vol \u2212</button><button class="glow" onclick="soundSet({vol:1})">Vol + (' + s.sound.vol + ')</button>' +
+      '<button class="glow" onclick="soundSet({act:\'test\'})">Test</button>' : '');
+}
+var lastLights = null;
 function drawScreens(msg) {
   var L = Object.keys(screens).map(function (k) { return screens[k]; }), order = { main: 0, matchup: 1, stats: 2, lights: 3 };
   L.sort(function (a, b) { return (order[a.screen] - order[b.screen]) || String(a.name).localeCompare(b.name); });
-  var nm = { main: 'Main TV', matchup: 'Matchup screen', stats: 'Matchup Stats', lights: 'Lights' };
+  var nm = { main: 'Main TV', matchup: 'Matchup', stats: 'Stats', lights: 'Lights' };
   var mu = L.filter(function (s) { return s.screen === 'matchup' && s.rz; })[0];   // the Red zone chips show what the matchup screen is doing
-  if (mu && /^(on|off|auto|nba|ncaab)$/.test(mu.rz)) $('rz').querySelectorAll('.chip').forEach(function (c) { c.className = 'chip' + (c.getAttribute('data-v') === mu.rz ? ' on' : ''); });
+  if (mu && /^(on|off|auto|nba|ncaab)$/.test(mu.rz)) { rzMode = mu.rz; $('rz').querySelectorAll('.chip').forEach(function (c) { c.className = 'chip' + (c.getAttribute('data-v') === mu.rz ? ' on' : ''); }); rzChips(); }
+  var lt = L.filter(function (s) { return s.screen === 'lights'; })[0];
+  lastLights = lt && !(lt.at && Date.now() - lt.at > 12 * 60000) ? lt : null;
+  drawLights(lastLights);
   $('screens').innerHTML = L.length ? L.map(function (s) {
     var left = s.held ? Math.max(0, Math.round((s.held - Date.now()) / 60000)) : 0;
-    var quiet = s.at && Date.now() - s.at > 12 * 60000;
-    if (quiet) return '<div class="scr off"><div><b>' + esc(nm[s.screen] || s.screen) + (s.name ? ' · ' + esc(s.name) : '') + '</b><span>Last heard from ' + esc(ago(s.at)) + '. Check that it\u2019s on and showing the ticker' + (s.screen === 'lights' ? ' (the lights: run ~/fancave-lights/start.sh on the tablet)' : '') + '.</span></div></div>';
-    return '<div class="scr"><div><b>' + esc(nm[s.screen] || s.screen) + (s.name ? ' · ' + esc(s.name) : '') + '</b><span>' + esc(s.showing) + (s.rz && s.rz !== 'auto' ? ' · ' + esc(RZ_NAME[s.rz] || 'red zone ' + s.rz) : '') + '</span></div>' +
-           (s.held ? '<em>HELD' + (left > 120 ? '' : ' ' + left + 'm') + '</em>' : '') +
-           (s.screen === 'lights' && s.glow !== undefined ? '<div class="lbtns">' +
-             (s.off !== undefined ? '<button class="glow lo' + (s.off ? ' on' : '') + '" onclick="lightsAct(\'off\',' + (s.off ? 'false' : 'true') + ')">' + (s.off ? 'LIGHTS OFF: tap to turn on' : 'Lights off') + '</button>' : '') +
-             '<button class="glow' + (s.glow ? ' on' : '') + '" onclick="glowSet(' + (s.glow ? 'false' : 'true') + ')">Game glow ' + (s.glow ? 'ON' : 'OFF') + '</button>' +
-             (s.quiet !== undefined ? '<button class="glow' + (s.movie ? ' on' : '') + '" onclick="lightsAct(\'movie\',' + (s.movie ? 'false' : 'true') + ')">Movie night ' + (s.movie ? 'ON' : 'OFF') + '</button>' +
-               '<button class="glow' + (s.quiet ? ' on' : '') + '" onclick="lightsAct(\'quiet\',' + (s.quiet ? 'false' : 'true') + ')">Quiet 11PM\u20137AM ' + (s.quiet ? 'ON' : 'OFF') + '</button>' +
-               '<button class="glow" onclick="lightsAct(\'test\')">Test flash</button>' : '') +
-             (s.home ? '<button class="glow' + (s.home.on ? ' on' : '') + '" onclick="lightsAct(\'home\',' + (s.home.on ? 'false' : 'true') + ')">Home colors ' + (s.home.on ? (s.home.now ? esc(s.home.team).toUpperCase() : 'ON (night: off)') : 'OFF') + '</button>' +
-               '<button class="glow' + (s.hold ? ' on' : '') + '" onclick="lightsAct(\'hold\',' + (s.hold ? 'false' : 'true') + ')">' + (s.hold ? 'On hold: tap to let go' : 'Hold lights') + '</button>' : '') + '</div>' : '') +
-           (s.screen === 'lights' && s.sound ? '<div class="lbtns"><span class="sndl">SOUND' + (s.sound.tools ? '' : ' (Termux:API missing)') + '</span>' +   // only once sound is turned on at the tablet
-             ['all', 'calls', 'off'].map(function (k) { return '<button class="glow' + (s.sound.mode === k ? ' on' : '') + '" onclick="soundSet({mode:\'' + k + '\'})">' + { all: 'On', calls: 'Calls only', off: 'Off' }[k] + '</button>'; }).join('') +
-             '<button class="glow" onclick="soundSet({vol:-1})">Vol \u2212</button><button class="glow" onclick="soundSet({vol:1})">Vol + (' + s.sound.vol + ')</button>' +
-             '<button class="glow" onclick="soundSet({act:\'test\'})">Test</button></div>' : '') + '</div>';
+    var quiet = s.at && Date.now() - s.at > 12 * 60000, who = esc(nm[s.screen] || s.screen) + (s.name ? ' \u00b7 ' + esc(s.name) : '');
+    if (quiet) return '<div class="scr off"><b>' + who + '</b><span>Last heard from ' + esc(ago(s.at)) + '. Check that it\u2019s on and showing the ticker' + (s.screen === 'lights' ? ' (the lights: run ~/fancave-lights/start.sh on the tablet)' : '') + '.</span></div>';
+    var what = s.screen === 'lights' ? lightsNow(s) : (s.showing || '') + (s.rz && s.rz !== 'auto' ? ' \u00b7 ' + (RZ_NAME[s.rz] || 'red zone ' + s.rz) : '');
+    return '<div class="scr"><b>' + who + '</b><span>' + esc(what) + '</span>' + (s.held && s.screen !== 'lights' ? '<em>HELD' + (left > 120 ? '' : ' ' + left + 'm') + '</em>' : '') + '</div>';
   }).join('') : '<div class="none">' + esc(msg || 'Looking for screens…') + '</div>';
   if (typeof drawMine === 'function' && $('yt')) try { drawMine(); } catch (e) {}
-  if (L.length && !L.some(function (x) { return x.screen === 'lights'; }) && pinged && Date.now() - pinged > 5500)          // the lights didn't answer: they can't follow your pick
-    $('screens').innerHTML += '<div class="scr off"><div><b>Lights</b><span>Not connected: your pick won\u2019t flash. Open this remote from the lights tablet\u2019s address (http://&lt;tablet&gt;:8080/remote.html) with the same code.</span></div></div>';
+  if (L.length && !lt && pinged && Date.now() - pinged > 5500)          // the lights didn't answer: they can't follow your pick
+    $('screens').innerHTML += '<div class="scr off"><b>Lights</b><span>Not connected: your pick won\u2019t flash. Open this remote from the lights tablet\u2019s address (http://&lt;tablet&gt;:8080/remote.html) with the same code.</span></div>';
 }
+$('ltog').onclick = function () { lightsOpen = !lightsOpen; try { localStorage.setItem('fcr_lopen', lightsOpen ? '1' : '0'); } catch (e) {} drawLights(lastLights); };
 /* game glow: the lights glow in your team's colors while it plays (brighter ahead, red zone pulse, amber when the other team is close) */
 /* the lights: movie night (no shows or glow for 4 hours, or until you turn it off), quiet hours (softer 11 PM-7 AM), a test flash */
 function lightsAct(act, on) {
@@ -394,7 +464,7 @@ function drawMine() {
   $('yt').querySelectorAll('.yr[data-y]').forEach(function (b) { b.onclick = function () {
     var g = today[+b.getAttribute('data-y')];
     if (onScreens(g.a, g.h)) { send({ cmd: 'normal', to: 'all' }, 'Every screen back to normal'); setTimeout(ping, 1500); }
-    else { sendGame(g); setTimeout(ping, 1500); }
+    else openGame(g);
   }; });
 }
 /* where to watch: the national channels / streaming (up to 2), your team's local channel first */
@@ -407,41 +477,59 @@ function tvOf(c, lg, A, H) {
   return out.slice(0, 2).join(' / ');
 }
 var showMore = { ncaaf: null, ncaab: null };                                     // null: decide by how busy the day is
+var openSport = {}, showFinals = false;                                           // a sport's section: open while it has live games (or yours), unless you tapped it
+var SPORT = { nfl: 'NFL', ncaaf: 'COLLEGE FOOTBALL', nba: 'NBA', ncaab: 'COLLEGE HOOPS', nhl: 'NHL', mlb: 'MLB' };
 function drawGames() {
   var rank = { 'in': 0, pre: 1, post: 2 };
   games.sort(function (x, y) { return (rank[x.state] - rank[y.state]) || (y.fav - x.fav) || (x.state === 'post' ? y.t - x.t : x.t - y.t); });
   var tm = function (n, ab, r, sc, show) { return '<div><span>' + (r ? '<span class="rk">' + r + '</span>' : '') + esc(n) + '</span>' + (show ? '<i>' + esc(sc) + '</i>' : '') + '</div>'; };
-  games.sort(function (x, y) { return (x.more ? 1 : 0) - (y.more ? 1 : 0); });       // the Top 25 and yours first, the rest after
-  var main = games.filter(function (g) { return !g.more; });
-  var light = main.filter(function (g) { return g.state !== 'post'; }).length < 4;  // a light day: open them
-  var row = function (g, i) {
-    var live = g.state === 'in', st = g.state === 'pre' ? new Date(g.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : g.detail;
-    return '<button class="gm' + (g.fav ? ' fav' : '') + '" data-i="' + i + '"><span class="lg">' + g.tag + '</span><span class="tm">' + tm(g.an, g.a, g.ar, g.as, g.state !== 'pre') + tm(g.hn, g.h, g.hr, g.hs, g.state !== 'pre') + '</span><span class="st' + (live ? ' live' : '') + '">' + esc(st) + (crunchOf(g) ? '<small class="cr">CRUNCH</small>' : '') + (g.state !== 'post' && g.tv ? '<small class="tv">' + esc(g.tv) + '</small>' : '') + '</span></button>';
+  var row = function (g, i, tag) {
+    var live = g.state === 'in', st = g.state === 'pre' ? clock(g.t) : g.detail;
+    return '<button class="gm' + (g.fav ? ' fav' : '') + '" data-i="' + i + '">' + (tag ? '<span class="lg">' + g.tag + '</span>' : '') + '<span class="tm">' + tm(g.an, g.a, g.ar, g.as, g.state !== 'pre') + tm(g.hn, g.h, g.hr, g.hs, g.state !== 'pre') + '</span><span class="st' + (live ? ' live' : '') + '">' + esc(st) + (crunchOf(g) ? '<small class="cr">CRUNCH</small>' : '') + (g.state !== 'post' && g.tv ? '<small class="tv">' + esc(g.tv) + '</small>' : '') + '</span></button>';
   };
-  var html = main.map(function (g) { return row(g, games.indexOf(g)); }).join('');
-  [['ncaaf', 'football'], ['ncaab', 'basketball']].forEach(function (L) {           // every other D-I / FBS game, a section per sport
-    var more = games.filter(function (g) { return g.more === L[0] && g.state !== 'post'; });
-    if (!more.length) return;
-    if (showMore[L[0]] === null) showMore[L[0]] = light;
-    var live = more.filter(function (g) { return g.state === 'in'; }).length, open = showMore[L[0]];
-    html += '<button class="morebtn" data-more="' + L[0] + '">' + (open ? '▾' : '▸') + ' More college ' + L[1] + ' <span>' + (live ? live + ' live · ' : '') + more.length + ' game' + (more.length === 1 ? '' : 's') + '</span></button>' +
-            (open ? more.map(function (g) { return row(g, games.indexOf(g)); }).join('') : '');
-  });
+  var act = games.filter(function (g) { return g.state !== 'post'; }), fin = games.filter(function (g) { return g.state === 'post' && !g.more; });
+  var light = act.filter(function (g) { return !g.more; }).length < 4;          // a light day: open everything
+  var groups = LGS.map(function (l, k) { var L = act.filter(function (g) { return g.lg === l[0]; }); return { lg: l[0], k: k, L: L, live: L.filter(function (g) { return g.state === 'in'; }).length }; })
+    .filter(function (x) { return x.L.length; });
+  groups.sort(function (a, b) { return ((b.live ? 1 : 0) - (a.live ? 1 : 0)) || (a.k - b.k); });  // sports with live games first
+  var html = groups.map(function (G) {
+    var auto = G.live > 0 || G.L.some(function (g) { return g.fav; }) || light || groups.length === 1;
+    var open = openSport[G.lg] !== undefined ? openSport[G.lg] : auto, pre = G.L.filter(function (g) { return g.state === 'pre'; });
+    var sum = (G.live ? '<span class="lv">' + G.live + ' live</span>' : '') + (G.live && pre.length ? '<span> \u00b7 </span>' : '') + (pre.length ? '<span>' + (G.live ? pre.length + ' later' : pre.length + ' game' + (pre.length === 1 ? '' : 's') + ' \u00b7 first ' + clock(pre[0].t)) + '</span>' : '');
+    var out = '<button class="sporthd" data-sp="' + G.lg + '"><b>' + (open ? '\u25be ' : '\u25b8 ') + SPORT[G.lg] + '</b><div>' + sum + '</div></button>';
+    if (!open) return out;
+    out += G.L.filter(function (g) { return !g.more; }).map(function (g) { return row(g, games.indexOf(g), g.tag !== 'CFB' && g.tag !== 'CBB' && g.lg !== g.tag.toLowerCase()); }).join('');
+    var more = G.L.filter(function (g) { return g.more; });                       // every other D-I / FBS game
+    if (more.length) {
+      if (showMore[G.lg] === null) showMore[G.lg] = light;
+      var ml = more.filter(function (g) { return g.state === 'in'; }).length;
+      out += '<button class="morebtn" data-more="' + G.lg + '">' + (showMore[G.lg] ? '\u25be' : '\u25b8') + ' More ' + (G.lg === 'ncaab' ? 'college hoops' : 'college football') + ' <span>' + (ml ? ml + ' live \u00b7 ' : '') + more.length + ' game' + (more.length === 1 ? '' : 's') + '</span></button>' +
+             (showMore[G.lg] ? more.map(function (g) { return row(g, games.indexOf(g)); }).join('') : '');
+    }
+    return out;
+  }).join('');
+  if (fin.length) html += '<button class="sporthd" data-fin="1"><b>' + (showFinals ? '\u25be ' : '\u25b8 ') + 'FINALS (' + fin.length + ')</b><div></div></button>' + (showFinals ? fin.map(function (g) { return row(g, games.indexOf(g), true); }).join('') : '');
   $('games').innerHTML = html || '<div class="none">No games today</div>';
-  var cn = { nba: 0, ncaab: 0 }, lv = { nba: 0, ncaab: 0 };
-  games.forEach(function (g) { if (lv[g.lg] !== undefined && g.state === 'in') { lv[g.lg]++; if (crunchOf(g)) cn[g.lg]++; } });
-  $('rzNow').textContent = 'NBA and College hoops: crunch time, a red zone for basketball (last 5 minutes, within 8, and overtime). Right now: ' +
-    'NBA ' + (cn.nba ? cn.nba + ' in crunch time' : lv.nba ? lv.nba + ' live' : 'none live') + ' \u00b7 college ' + (cn.ncaab ? cn.ncaab + ' in crunch time' : lv.ncaab ? lv.ncaab + ' live' : 'none live') + '.';
+  rzChips();
   $('games').querySelectorAll('.morebtn').forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-more'); showMore[k] = !showMore[k]; drawGames(); }; });
-  $('games').querySelectorAll('.gm').forEach(function (b) { b.onclick = function () { var g = games[+b.getAttribute('data-i')]; sendGame(g); }; });
-  var find = function (lg, ab) { return games.filter(function (g) { return g.lg === lg && (g.a === ab || g.h === ab) && g.state !== 'post'; })[0] || games.filter(function (g) { return g.lg === lg && (g.a === ab || g.h === ab); })[0]; };
-  [['bears', 'nfl', 'CHI'], ['usc', 'ncaaf', 'USC'], ['wis', 'ncaaf', 'WIS']].forEach(function (q) {
-    var g = find(q[1], q[2]);
-    $(q[0]).disabled = !g; $(q[0] + 'Sub').textContent = g ? g.a + ' @ ' + g.h + ' · ' + (g.state === 'in' ? 'live' + (g.tv ? ' · ' + g.tv : '') : (g.state === 'pre' ? new Date(g.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + (g.tv ? ' · ' + g.tv : '') : 'final')) : 'not today';
-    $(q[0]).onclick = function () { if (g) sceneTeam(g); };
-  });
-  // College Saturday: the main TV on its usual rotation; the side TVs on USC / Wisconsin while one plays, else the red zone
+  $('games').querySelectorAll('.sporthd').forEach(function (b) { b.onclick = function () {
+    if (b.getAttribute('data-fin')) showFinals = !showFinals;
+    else { var k = b.getAttribute('data-sp'); openSport[k] = !(b.textContent.charAt(0) === '\u25be'); }
+    drawGames();
+  }; });
+  $('games').querySelectorAll('.gm').forEach(function (b) { b.onclick = function () { openGame(games[+b.getAttribute('data-i')]); }; });
+  var find = function (lg, ab) { return games.filter(function (g) { return g.lg === lg && (g.a === ab || g.h === ab) && g.state !== 'post'; })[0]; };
+  // your team's game today: one tap puts it on every screen until the final (only on its game day)
+  var TQ = [['nfl', 'CHI', 'BEARS'], ['ncaaf', 'USC', 'USC'], ['ncaaf', 'WIS', 'BADGERS']], tq = [];
+  TQ.forEach(function (q) { var g = find(q[0], q[1]); if (g) tq.push([q, g]); });
+  $('teamq').innerHTML = tq.map(function (x, i) { var g = x[1];
+    return '<button class="btn" data-tq="' + i + '">' + x[0][2] + ' GAME: EVERY SCREEN<small>' + esc(g.a + ' @ ' + g.h) + ' \u00b7 ' + (g.state === 'in' ? 'live' : clock(g.t)) + (g.tv ? ' \u00b7 ' + esc(g.tv) : '') + ' \u00b7 held until the final</small></button>'; }).join('');
+  $('teamq').hidden = !tq.length;
+  $('teamq').querySelectorAll('.btn').forEach(function (b) { b.onclick = function () { sceneTeam(tq[+b.getAttribute('data-tq')][1]); }; });
+  if (tq.length) $('ytBox').hidden = false;
+  // College Saturday (only while college football is on today): the main TV on its usual rotation; the side TVs on USC / Wisconsin while one plays, else the red zone
   var cg = find('ncaaf', 'USC'), wg = find('ncaaf', 'WIS'), mine = [cg, wg].filter(function (g) { return g && g.state === 'in'; })[0];
+  $('csat').hidden = !act.some(function (g) { return g.lg === 'ncaaf'; });
   $('csatSub').textContent = 'main TV: everything · side TVs: ' + (mine ? mine.a + ' @ ' + mine.h : 'red zone');
   $('csat').onclick = function () {
     var L = [{ cmd: 'normal', to: 'main' }];
@@ -449,6 +537,31 @@ function drawGames() {
     else L.push({ cmd: 'redzone', on: true, to: 'side' });
     sendAll(L, 'College Saturday: main TV on everything, side TVs on ' + (mine ? mine.a + ' @ ' + mine.h : 'the red zone'));
   };
+  var sd = signingDay(); $('rqTag').hidden = !sd; $('rqTag').textContent = sd;
+}
+/* Red zone chips: a sport shows while its games are live or start within the hour (or while the matchup screen is on it) */
+var rzMode = 'auto';
+function rzChips() {
+  var soon = Date.now() + 3600000, S = { on: ['nfl', 'ncaaf'], nba: ['nba'], ncaab: ['ncaab'] }, NAME = { on: 'Football', nba: 'NBA', ncaab: 'College hoops' }, any = false;
+  var cn = { nba: 0, ncaab: 0 };
+  games.forEach(function (g) { if (cn[g.lg] !== undefined && crunchOf(g)) cn[g.lg]++; });
+  Object.keys(S).forEach(function (k) {
+    var L = games.filter(function (g) { return S[k].indexOf(g.lg) >= 0; }), lv = L.filter(function (g) { return g.state === 'in'; }).length;
+    var nx = L.filter(function (g) { return g.state === 'pre' && g.t < soon; }).sort(function (a, b) { return a.t - b.t; })[0];
+    var c = $('rz').querySelector('[data-v="' + k + '"]'), show = lv > 0 || !!nx || rzMode === k;
+    if (show) any = true;
+    c.hidden = !show;
+    c.innerHTML = esc(NAME[k]) + (cn[k] ? ' \u00b7 ' + cn[k] + ' crunch' : lv ? ' \u00b7 ' + lv + ' live' : nx ? ' \u00b7 ' + esc(clock(nx.t)) : '');
+  });
+  $('rzNow').textContent = any ? 'Football: the red zone. NBA and college hoops: crunch time (last 5 minutes, within 8, and overtime). Auto picks for you.'
+                               : 'Nothing live right now. A sport shows up here while its games are on (or within the hour).';
+}
+/* recruiting runs all year; signing days get a tag: the early period (first Wednesday of December, 3 days) and National Signing Day (first Wednesday of February) */
+function signingDay() {
+  var d = new Date(), t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  var firstWed = function (m) { var x = new Date(d.getFullYear(), m, 1); while (x.getDay() !== 3) x.setDate(x.getDate() + 1); return x; };
+  var within = function (s, n) { var e = new Date(s); e.setDate(e.getDate() + n); return t >= s && t < e; };
+  return within(firstWed(11), 3) ? 'SIGNING PERIOD' : (within(firstWed(1), 1) ? 'SIGNING DAY' : '');
 }
 /* a scene: several notes in a row, one message at the end */
 function sendAll(L, label) {
@@ -462,14 +575,36 @@ function sendAll(L, label) {
 function sceneTeam(g) {                              // your team's game: every screen, held until the final (then back to normal by itself)
   sendAll([{ cmd: 'game', lg: g.lg, id: g.id, away: g.a, home: g.h, to: 'all', hold: 4 * 3600, end: 'final' }], g.a + ' @ ' + g.h + ' on every screen until the final');
 }
-function whereLabel(t) { return t === 'main' ? 'the main TV' : (t === 'side' ? 'the side TVs' : 'every screen'); }
-function holdLabel() { return hold ? (hold < 3600 ? ' for ' + Math.round(hold / 60) + ' min' : '') : ' until you say'; }
-function sendGame(g, t) { t = t || to; send({ cmd: 'game', lg: g.lg, id: g.id, away: g.a, home: g.h, to: t, hold: hold }, g.a + ' @ ' + g.h + ' on ' + whereLabel(t) + holdLabel()); }
+function whereLabel(t) { return { main: 'the main TV', side: 'both side TVs', matchup: 'the matchup screen', stats: 'Matchup Stats' }[t] || 'every screen'; }
+function holdLabel(h) { h = h === undefined ? hold : h; return h === 'final' ? ' until the final' : (h ? (h < 3600 ? ' for ' + Math.round(h / 60) + ' min' : '') : ' until you say'); }
+function sendGame(g, t) {
+  t = t || to;
+  var m = { cmd: 'game', lg: g.lg, id: g.id, away: g.a, home: g.h, to: t, hold: hold === 'final' ? 4 * 3600 : hold };
+  if (hold === 'final') m.end = 'final';
+  send(m, g.a + ' @ ' + g.h + ' on ' + whereLabel(t) + holdLabel());
+}
 function chips(id, cb) { $(id).querySelectorAll('.chip').forEach(function (c) { c.onclick = function () { $(id).querySelectorAll('.chip').forEach(function (x) { x.className = 'chip'; }); c.className = 'chip on'; cb(c.getAttribute('data-v')); }; }); }
-chips('to', function (v) { to = v; });
-chips('hold', function (v) { hold = +v; });
+function chipSet(id, v) { $(id).querySelectorAll('.chip').forEach(function (c) { c.className = 'chip' + (c.getAttribute('data-v') === String(v) ? ' on' : ''); }); }
+try { to = localStorage.getItem('fcr_to') || to; var hv = localStorage.getItem('fcr_hold'); if (hv) hold = hv === 'final' ? 'final' : +hv; } catch (e) {}   // your last picks
+chipSet('to', to); chipSet('hold', hold);
+chips('to', function (v) { to = v; try { localStorage.setItem('fcr_to', v); } catch (e) {} });
+chips('hold', function (v) { hold = v === 'final' ? 'final' : +v; try { localStorage.setItem('fcr_hold', v); } catch (e) {} });
+/* tap a game: a small panel with where it goes and for how long */
+var gPick = null;
+function openGame(g) {
+  if (!g) return;
+  gPick = g;
+  $('gTitle').textContent = g.an + ' at ' + g.hn;
+  $('gSub').textContent = (g.state === 'in' ? 'Live \u00b7 ' + g.detail : g.state === 'pre' ? 'Starts ' + clock(g.t) : 'Final') + (g.tv ? ' \u00b7 ' + g.tv : '');
+  $('gsheet').className = 'sheet on';
+}
+function closeSheets() { $('gsheet').className = 'sheet'; $('setup').className = 'sheet'; }
+$('gSend').onclick = function () { if (gPick) sendGame(gPick); $('gsheet').className = 'sheet'; setTimeout(ping, 1500); };
+$('gClose').onclick = closeSheets;
+['gsheet', 'setup'].forEach(function (id) { $(id).onclick = function (e) { if (e.target === $(id)) closeSheets(); }; });   // a tap outside the panel closes it
 chips('rz', function (v) {
   var hoop = v === 'nba' || v === 'ncaab';
+  rzMode = v;
   send({ cmd: 'redzone', on: v === 'auto' ? 'auto' : (v === 'on' || hoop), sport: hoop ? v : 'football', to: 'side' },
        hoop ? (v === 'nba' ? 'NBA' : 'College hoops') + ' crunch time on the matchup screen' : 'Red zone ' + (v === 'auto' ? 'back to automatic' : v === 'on' ? 'on (football)' : v));
 });
@@ -486,14 +621,17 @@ $('reloadTv').onclick = function () {
   send({ cmd: 'reload', to: 'all', time: Date.now() }, 'Refreshing every screen: back in about 10 seconds');
   setTimeout(function () { screens = {}; drawScreens(); ping(); }, 12000);     // then ask who's back
 };
-$('wrap').onclick = function () { send({ cmd: 'page', page: 'wrap', to: 'all', hold: hold }, 'The Wire Wrap on all three TVs' + holdLabel()); };
-$('rq').onclick = function () { send({ cmd: 'page', page: 'rq', to: 'main', hold: hold }, 'Recruiting on the main TV' + holdLabel()); };
+function pageHold() { return hold === 'final' ? 900 : hold; }                  // (a page has no final: 15 minutes)
+$('wrap').onclick = function () { send({ cmd: 'page', page: 'wrap', to: 'all', hold: pageHold() }, 'The Wire Wrap on all three TVs' + holdLabel(pageHold())); };
+$('rq').onclick = function () { send({ cmd: 'page', page: 'rq', to: 'main', hold: pageHold() }, 'Recruiting on the main TV' + holdLabel(pageHold())); };
+$('testFlash').onclick = function () { lightsAct('test'); };
+$('alert').onclick = function () { $('setup').className = 'sheet on'; };
 $('refresh').onclick = ping; $('reload').onclick = loadGames;
 /* your Bears touchdown video (Dec 16): sent from this phone to the lights tablet (never to GitHub), played on every Bears touchdown */
 var CLIP = 'nfl-CHI-td.mp4';
 function clipCheck() {
   if (NTFY.indexOf('/hub/') < 0) return;                          // (only from the tablet's own address)
-  $('clipwrap').style.display = 'block';
+  $('clipwrap').hidden = false;
   fetch(NTFY + 'media?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (L) {
     $('clipst').textContent = L[CLIP] ? 'On the tablet: ' + (L[CLIP] / 1048576).toFixed(1) + ' MB. Tap REFRESH SCREENS after sending a new one.' : 'No video on the tablet yet: Bears touchdowns get the usual run.';
   }).catch(function () { $('clipst').textContent = 'Couldn\u2019t reach the tablet.'; });
@@ -517,7 +655,7 @@ $('clipfile').onchange = function () {
 $('cliptest').onclick = function () { send({ cmd: 'tdtest', lg: 'nfl', team: 'CHI', to: 'all', time: Date.now() }, 'Bears touchdown test: video + lights'); };
 clipCheck();
 $('gear').onclick = function () { $('setup').className = 'sheet on'; };
-$('setupClose').onclick = function () { $('setup').className = 'sheet'; };
+$('setupClose').onclick = closeSheets;
 $('codeUse').onclick = function () { var c = $('codeIn').value.trim().toLowerCase(); if (!/^[a-z0-9]{6,24}$/.test(c)) return toast('Codes are 6 to 24 letters and numbers'); setCode(c); toast('Using ' + c); $('setup').className = 'sheet'; };
 document.addEventListener('visibilitychange', function () { if (!document.hidden) selfUpdate(); if (!document.hidden && topic) { loadGames(); if (!es || es.readyState === 2) listen(); else ping(); } });   // (a line that closed while the phone slept: open it again)
 setInterval(selfUpdate, 10 * 60000); setTimeout(selfUpdate, 3000);

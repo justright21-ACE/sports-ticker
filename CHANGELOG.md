@@ -3,6 +3,17 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 20 2026: a cleaner remote
+- **Now showing** is at the top: one line per TV and one for the lights, with BACK TO NORMAL right under it. Refresh TVs is the small link beside the heading; the round arrow asks the screens again.
+- **Health** stays out of the way: a red (or yellow) bar shows up at the top only when something needs a look. Tap it, or the gear, for the full list.
+- **Tapping a game** opens a small panel: where it goes (every screen, main TV, both side TVs, the matchup screen, or Stats) and for how long (1, 5 or 15 minutes, until the final, or until you say). Your last picks are remembered.
+- **Your teams**: the Bears, USC and Badgers buttons show up only on their game days, inside Your teams.
+- **Quick**: Wire Wrap and Recruiting are always there (recruiting runs all year; it gets a SIGNING PERIOD or SIGNING DAY tag in early December and early February). College Saturday shows only while college football is on.
+- **Red zone**: a sport's chip shows while its games are live or start within the hour, with the count (or CRUNCH for close basketball late), so you never have to wait for crunch time for the button to appear. Auto and Off are always there.
+- **Lights** have their own folded section: Lights off and Movie night on its header, the rest (game glow, home colors, hold, quiet hours, sound) one tap away.
+- **Behind the gear**: the health list, Test flash, the Bears touchdown video, and the screen links.
+- **Today's games** are grouped by sport, sports with live games first; a sport with nothing live folds to one line (tap to open), and finished games fold into Finals (N) at the bottom.
+
 ## Dec 19 2026: the W and the record, side by side
 - On a finished fight the winner's W sat right on top of the records. Now both records move left of the W, lined up with each other; on the 4:3 screens the fighters' name tags are a little smaller so a long name doesn't run into the record.
 
