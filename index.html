@@ -4679,7 +4679,7 @@ function loadBoxing(cb) {
       var evs = (boxCache[keys[q]] && boxCache[keys[q]].events) || [];
       for (var r = 0; r < evs.length; r++) {
         var ev = evs[r], lgn = (ev.strLeague || '') + ' ' + (ev.strSport || '');
-        var aew = CONFIG.aew && /\baew\b|all elite wrestling/i.test(lgn + ' ' + (ev.strEvent || ''));
+        var aew = CONFIG.aew && (/\baew\b|all elite wrestling/i.test(lgn + ' ' + (ev.strEvent || '')) || (!/box/i.test(lgn) && AEW_PPV.test(aewShow(wweShow(ev.strEvent)))));   // (the listing can say WWE for an AEW show: Worlds End, Dec 19)
         var wwe = !aew && /\bwwe\b/i.test(lgn + ' ' + (ev.strEvent || ''));
         if ((!wwe && !aew && !/box|wbc|wba|ibf|wbo|ring magazine|matchroom|top rank/i.test(lgn)) || seen[ev.idEvent]) continue;
         if (wwe && !isPLE(ev.strEvent)) continue;             // WWE: premium live events only, no weekly TV
@@ -4735,6 +4735,7 @@ function wweShow(title) {
   return String(title || '').replace(/\s+/g, ' ').replace(/^\s*wwe\s*[:\-]?\s*/i, '')
     .replace(/\s*[\-:#]?\s*(\d{1,2}[\/.\-]\d{1,2}([\/.\-]\d{2,4})?|\d{4}-\d{2}-\d{2}|episode \d+|#\d+)\s*$/i, '').replace(/^\s+|\s+$/g, '');
 }
+var AEW_PPV = /^(revolution|dynasty|double or nothing|forbidden door|all in|all out|wrestledream|full gear|worlds end|fyter fest|fight for the fallen|grand slam)\b/i;   // AEW's own pay-per-view names
 var AEW_WEEKLY = /\b(dynamite|collision|rampage|dark|elevation|battle of the belts)\b/i;
 function aewShow(title) { return String(title || '').replace(/\s+/g, ' ').replace(/^\s*(aew|all elite wrestling)\s*[:\-]?\s*/i, '').replace(/\s*[\-:#]?\s*(\d{1,2}[\/.\-]\d{1,2}([\/.\-]\d{2,4})?|\d{4}-\d{2}-\d{2}|episode \d+|#\d+)\s*$/i, '').replace(/^\s+|\s+$/g, ''); }
 function isAewPPV(title) { var show = aewShow(title); return !!show && !AEW_WEEKLY.test(show); }
@@ -4745,7 +4746,7 @@ function isPLE(title) {
 /* a WWE premium live event: the event name, start time and venue */
 function fromWrestling(ev, idx, promo) {
   promo = promo || 'WWE';
-  var show = (promo === 'AEW' ? aewShow(ev.strEvent) : wweShow(ev.strEvent)) || promo;
+  var show = (promo === 'AEW' ? aewShow(wweShow(ev.strEvent)) : wweShow(ev.strEvent)) || promo;
   var ts = ev.strTimestamp || (ev.dateEvent && ev.strTime ? ev.dateEvent + 'T' + ev.strTime : '');
   var d = ts ? parseDate(/Z|[+-]\d\d:?\d\d$/.test(ts) ? ts : ts + 'Z') : null;
   if (!d || isNaN(d.getTime())) { var p = String(ev.dateEvent || '').split('-'); d = new Date(+p[0], +p[1] - 1, +p[2], 19, 0); }
@@ -4753,7 +4754,7 @@ function fromWrestling(ev, idx, promo) {
   var day = ymd(d) === ymd(new Date()) ? 'Tonight' : DAYS[d.getDay()].charAt(0) + DAYS[d.getDay()].substr(1).toLowerCase();
   var place = ev.strVenue || ev.strCity || '';
   return {
-    id: (promo === 'AEW' ? 'aew' : 'wwe') + ev.idEvent, ufc: true, box: true, wwe: true, promo: promo, show: show, tv: promo === 'AEW' ? (fightTv(ev) || 'PPV') : wweTv(show),
+    id: (promo === 'AEW' ? 'aew' : 'wwe') + ev.idEvent, ufc: true, box: true, wwe: true, promo: promo, show: show, tv: promo === 'AEW' ? (fightTv(ev) || 'HBO Max / Prime Video') : wweTv(show),
     teams: { away: { abbreviation: promo, name: show, short: show, rank: 0 }, home: { abbreviation: '', name: place, short: place, rank: 0 } },
     date: d.toISOString(), live: false, status: fin ? 'Final' : 'Scheduled', detail: fin ? 'ENDED' : '',
     wclass: promo === 'AEW' ? 'PAY-PER-VIEW' : 'PREMIUM LIVE EVENT', order: idx + 1, mainEvent: true, winner: '', scores: null,

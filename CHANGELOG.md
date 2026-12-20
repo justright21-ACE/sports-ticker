@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 19 2026: Worlds End is AEW's
+- The fight listings filed AEW Worlds End under WWE, so the COMBAT tab called it a WWE event. AEW's own pay-per-view names (Revolution, Dynasty, Double or Nothing, Forbidden Door, All In, All Out, WrestleDream, Full Gear, Worlds End...) now count as AEW whatever the listing says, without the "WWE" in front, and AEW shows list HBO Max / Prime Video.
+
 ## Dec 19 2026: college basketball waits for football season to end (the lights)
 - From Aug 20 to Feb 15 the lights leave college basketball alone, Wisconsin included, unless you're holding the game with the remote; then it gets the usual glow and shows. After Feb 15 it's back to Wisconsin, a held game and March Madness. Same football-season dates the screens use to hold hockey and basketball back. `"cbb_wait_for_football": false` in lights.json for the old way. Needs the tablet update.
 
