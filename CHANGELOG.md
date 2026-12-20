@@ -3,6 +3,15 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 20 2026: Sunday picks (the lights on a Sunday without the Bears or Eagles)
+- On a Sunday the Bears and Eagles don't play, the lights pick one afternoon game at a time (kickoffs before 6 PM; Sunday night keeps its prime-time glow):
+  - **Rooting game first**: a game with a division rival (Packers, Lions, Vikings; Cowboys, Giants, Commanders) or an NFC team in the playoff race (within .150 of the Bears or Eagles, or in the top 10 seeds). The lights take the side your teams need to win: its colors, brighter ahead and faint behind like one of your teams, its touchdowns' shows, its kickoff, and a win show if it wins. Your teams that are eliminated don't count. Standings from ESPN every 3 hours.
+  - **Else the game of the day**: the best matchup on the field (both teams' records), in the leader's colors.
+  - The pick stays until its game ends; a rooting game that kicks off takes over from a game of the day right away.
+  - **Closest finish**: in the last 5:00 of the 4th or overtime, within 8, if the pick isn't that close, the glow jumps to the tightest such game (and its scores get shows) until it ends.
+- Every other game's touchdowns: the matchup screen's soft flash. The old rule that gave every 3 PM game full shows on those days is off when Sunday picks are on.
+- The remote's lights line says the pick ("Rooting: NYG vs GB (for the Bears)", "Game of the day: KC @ BUF", "· closest finish now"). A game held with the remote (Lights only too) still wins. Off: `"sunday_picks": false` in lights.json. Needs the tablet update.
+
 ## Dec 20 2026: the matchup screen's touchdowns reach the lights
 - When the matchup screen shows a touchdown (its red zone breaking away to it, or the game it's on), it tells the tablet. If the lights aren't already following that game, they give a short, softer flash in the scoring team's colors (about 2.5 seconds at 70%), then go straight back to what they were doing. The lights stay on your main game (your team, a game sent with Lights only, a big game); a game they already follow gets its usual full show instead. Skipped in movie night, lights off and on hold; dropped if it would come more than 15 seconds late. Off: `"matchup_flash": false` in lights.json. Needs the tablet update.
 

@@ -84,6 +84,7 @@ DEFAULTS = {
     'screen_channel': 'fancave-wire-lights-q7m2x9',   # the ntfy.sh channel the ticker listens on (the same name is in index.html)
     'hub_scores': True,                   # one trigger (Dec 14): scores go to the TVs the moment the lights see them, and a TV's first look comes here
     'matchup_flash': True,                # (Dec 20) a touchdown on the matchup screen in a game the lights aren't on: a short, softer flash
+    'sunday_picks': True,                 # (Dec 20) a Sunday the Bears / Eagles don't play: the lights pick a game (rivals first, else the best matchup) and jump to the closest finish late
     'screen_sync_sec': 0.8,               # ...the lights wait this long after telling the TVs, so the show lands with their touchdown package
     'remote_code': '',                    # your phone remote's code (remote.html shows it): while you hold a game with the remote,
                                           # the lights flash for that game (it's watched even if it normally isn't)
@@ -1015,7 +1016,12 @@ def big_game(lg, ev, comp, side, per, live, fin):
     return ''
 
 
-PREMIER = ('your pick', 'Super Bowl', 'NFL playoffs', 'prime time', 'bowl / CFP', 'conference title', 'title series', 'FCS playoffs')   # the game glow's premier games, most important first
+PREMIER = ('your pick', 'closest finish', 'Super Bowl', 'NFL playoffs', 'prime time', 'bowl / CFP', 'conference title', 'title series', 'game of the day', 'FCS playoffs')   # the game glow's premier games, most important first
+NFL_DIVS = {'NFC North': ('CHI', 'GB', 'DET', 'MIN'), 'NFC East': ('PHI', 'DAL', 'NYG', 'WSH'), 'NFC South': ('ATL', 'CAR', 'NO', 'TB'),
+            'NFC West': ('ARI', 'LAR', 'SF', 'SEA'), 'AFC North': ('BAL', 'CIN', 'CLE', 'PIT'), 'AFC East': ('BUF', 'MIA', 'NE', 'NYJ'),
+            'AFC South': ('HOU', 'IND', 'JAX', 'TEN'), 'AFC West': ('DEN', 'KC', 'LAC', 'LV')}
+NFL_DIV_OF = {ab: d for d, L in NFL_DIVS.items() for ab in L}
+NFL_NICK = {'CHI': 'Bears', 'PHI': 'Eagles'}
 
 
 FCS_BIG = re.compile(r'SWAC Championship|MEAC Championship|Celebration Bowl|FCS Championship\W+(National )?Championship|FCS Championship Game', re.I)
@@ -1585,6 +1591,7 @@ class Watcher:
         self.hc_at, self.pre_done = 0, set()
         self.hints, self.hinted, self.posted, self.hint_play = {}, {}, {}, {}             # one trigger (Dec 14): scores a TV saw first; games they came for; scores sent
         self.to_hints, self.to_done = {}, {}                          # turnovers a TV saw first (Dec 17); a turnover just shown per game
+        self.sun, self.sun_pick, self.sun_root, self.sun_said, self.nfl_tab = None, {}, {}, '', {}   # Sunday picks (Dec 20)
         HEALTH[0] = self.report
         self.sc, self.tryspot = {}, {}                               # each glowing game's last score; a score's try / kickoff wait (no red zone glow)
         CFG_TZ[0] = cfg['timezone']
@@ -1592,6 +1599,130 @@ class Watcher:
 
     def mine(self, lg, ab):
         return str(ab).upper() in [x.upper() for x in self.cfg['teams'].get(lg, [])] or str(ab).upper() in self.il.get(lg, ())
+
+    async def nfl_table(self):
+        """The NFL standings every 3 hours (each team's conference, win percentage, seed, eliminated), for the Sunday picks."""
+        while True:
+            if self.cfg.get('sunday_picks', True):
+                try:
+                    data = await asyncio.to_thread(get_json, 'https://site.api.espn.com/apis/v2/sports/football/nfl/standings?_=%d' % int(time.time() // 3600))
+                    tab = {}
+                    for ch in data.get('children') or []:
+                        conf = 'NFC' if 'NFC' in str(ch.get('abbreviation') or ch.get('name') or '') or 'National' in str(ch.get('name') or '') else 'AFC'
+                        for e in (ch.get('standings') or {}).get('entries') or []:
+                            st = {x.get('name'): x for x in e.get('stats') or []}
+                            val = lambda k: (st.get(k) or {}).get('value')
+                            ab = str((e.get('team') or {}).get('abbreviation') or '').upper()
+                            if ab:
+                                tab[ab] = {'conf': conf, 'wp': float(val('winPercent') or 0), 'seed': int(val('playoffSeed') or 99),
+                                           'elim': str((st.get('clincher') or {}).get('displayValue') or '') == 'e'}
+                    if tab:
+                        self.nfl_tab = tab
+                except Exception as e:
+                    log('NFL standings not read:', type(e).__name__, e)
+            await asyncio.sleep(3 * 3600)
+
+    def threat(self, ab):
+        """How much a team's losing helps your NFL teams: 3 a division rival, 2 a team in your conference's playoff race (within
+        .150 of you, or in the top 10), 0 none. Your teams that are out of it don't count."""
+        best, why = 0, ''
+        t = self.nfl_tab.get(ab) or {}
+        for me in [x.upper() for x in self.cfg['teams'].get('nfl', [])]:
+            m = self.nfl_tab.get(me) or {}
+            if m.get('elim'):
+                continue
+            if NFL_DIV_OF.get(ab) and NFL_DIV_OF.get(ab) == NFL_DIV_OF.get(me):
+                if best < 3:
+                    best, why = 3, me
+            elif t and m and t.get('conf') == m.get('conf') and not t.get('elim') and (abs(t['wp'] - m['wp']) <= 0.15 or t['seed'] <= 10):
+                if best < 2:
+                    best, why = 2, me
+        return best, why
+
+    def sunday(self, data, my_days):
+        """A Sunday the Bears and Eagles don't play (Dec 20, Jamie): the lights pick one afternoon game at a time.
+        1. A rooting game: a division rival, or a team in the playoff race, against someone: the lights take the side your
+           teams need to win (its colors, brighter ahead, its scores' shows, a win show if it wins).
+        2. Else the game of the day: the best matchup on the field (both teams' records).
+        The pick holds until its game ends (a rooting game takes over from a game of the day right away).
+        3. Late (the last 5:00 of the 4th or overtime, within 8): the glow goes to the closest of those finishes if the pick isn't one."""
+        self.sun = None
+        if not self.cfg.get('sunday_picks', True):
+            return
+        now = local_time(datetime.datetime.now(datetime.timezone.utc).isoformat(), self.cfg['timezone'])
+        if now.weekday() != 6 or now.date() in my_days:
+            return
+        G = []
+        for ev in data.get('events', []):
+            try:
+                comp = ev['competitions'][0]
+                side = {c['homeAway']: c for c in comp['competitors']}
+                kt = local_time(ev['date'], self.cfg['timezone'])
+                stt = comp.get('status') or ev.get('status') or {}
+                state = stt['type']['state']
+                if kt.date() != now.date() or kt.hour >= 18:
+                    continue                                          # (Sunday night is prime time: its own glow)
+                ab = {x: str(side[x]['team'].get('abbreviation') or '').upper() for x in ('away', 'home')}
+                sc = {x: int(side[x].get('score') or 0) for x in ('away', 'home')}
+                G.append({'id': str(ev.get('id')), 'ab': ab, 'state': state, 'per': int(stt.get('period') or 0), 'secs': clock_secs({'status': stt}),
+                          'margin': abs(sc['away'] - sc['home']), 't': kt.timestamp()})
+            except (KeyError, IndexError, TypeError, ValueError):
+                continue
+        if not G:
+            return
+        day = now.date().isoformat()
+        if self.sun_pick.get('day') != day:
+            self.sun_pick, self.sun_root = {'day': day}, {}
+        live = [g for g in G if g['state'] == 'in']
+        def root_of(g):
+            ta, wa = self.threat(g['ab']['away'])
+            th, wh = self.threat(g['ab']['home'])
+            if not ta and not th:
+                return None
+            against = 'away' if (ta, (self.nfl_tab.get(g['ab']['away']) or {}).get('wp', 0)) >= (th, (self.nfl_tab.get(g['ab']['home']) or {}).get('wp', 0)) else 'home'
+            return {'side': 'home' if against == 'away' else 'away', 'against': g['ab'][against], 'level': max(ta, th), 'for': wa if against == 'away' else wh}
+        def worth(g):
+            wp = lambda x: (self.nfl_tab.get(g['ab'][x]) or {}).get('wp', 0.5)
+            return wp('away') + wp('home') - abs(wp('away') - wp('home')) * 0.5
+        cur = next((g for g in G if g['id'] == self.sun_pick.get('id')), None)
+        roots = [(g, root_of(g)) for g in live]
+        roots = [x for x in roots if x[1]]
+        if cur is None or cur['state'] == 'post' or (not self.sun_pick.get('root') and roots):
+            pick = None
+            if roots:
+                g, r = max(roots, key=lambda x: (x[1]['level'], -x[0]['margin']))
+                pick = {'day': day, 'id': g['id'], 'root': r['side'], 'why': '%s for the %s: against %s' % (g['ab'][r['side']], NFL_NICK.get(r['for'], r['for']), r['against']),
+                        'label': 'Rooting: %s vs %s (for the %s)' % (g['ab'][r['side']], r['against'], NFL_NICK.get(r['for'], r['for']))}
+                self.sun_root[g['id']] = r['side']
+            elif live:
+                g = max(live, key=worth)
+                pick = {'day': day, 'id': g['id'], 'root': '', 'why': 'game of the day: %s @ %s' % (g['ab']['away'], g['ab']['home']),
+                        'label': 'Game of the day: %s @ %s' % (g['ab']['away'], g['ab']['home'])}
+            if pick and pick['id'] != self.sun_pick.get('id'):
+                if self.sun_pick.get('id'):
+                    self.amb.pop(self.sun_pick['id'], None)
+                log('Sunday pick:', pick['why'])
+            if pick:
+                self.sun_pick = pick
+            elif cur is not None and cur['state'] == 'post':
+                self.sun_pick = {'day': day}
+        cur = next((g for g in G if g['id'] == self.sun_pick.get('id')), None)
+        crunch = lambda g: g['state'] == 'in' and g['margin'] <= 8 and (g['per'] > 4 or (g['per'] == 4 and 0 <= g['secs'] <= 300))
+        close = ''
+        if not (cur and crunch(cur)):
+            cl = [g for g in live if crunch(g)]
+            if cl:
+                g = min(cl, key=lambda g: (g['margin'], -g['per'], g['secs']))
+                close = g['id']
+        old = getattr(self, 'sun_close', '')
+        if close != old:
+            if old and old != self.sun_pick.get('id'):
+                self.amb.pop(old, None)
+            if close:
+                g = next(g for g in G if g['id'] == close)
+                log('Sunday pick: closest finish, %s @ %s (%d points)' % (g['ab']['away'], g['ab']['home'], g['margin']))
+            self.sun_close = close
+        self.sun = {'pick': self.sun_pick.get('id', ''), 'root': self.sun_pick.get('root', ''), 'close': close, 'label': self.sun_pick.get('label', '')}
 
     async def illinois(self):
         """Illinois schools in the college football / basketball Top 25 (any poll) count as your teams while ranked."""
@@ -1626,6 +1757,8 @@ class Watcher:
                         my_days.add(local_time(ev['date'], self.cfg['timezone']).date())
                 except (KeyError, IndexError, TypeError, ValueError):
                     pass
+            self.sunday(data, my_days)
+        sun = self.sun if lg == 'nfl' else None
         for ev in data.get('events', []):
             try:
                 comp = ev['competitions'][0]
@@ -1652,14 +1785,22 @@ class Watcher:
                     pass
             if lg == 'ncaaf' and ((ev.get('season') or {}).get('type') == 3 or re_search(r'\bBowl\b|CFP|College Football Playoff', notes(ev, comp))):
                 ours += [x for x in ('away', 'home') if x not in ours and str(side[x]['team'].get('id')) in BOWL_TEAMS]   # Illinois / Northwestern in a bowl: yours
+            gid0, rooting = str(ev.get('id')), ''
+            if sun and not ours and gid0 in self.sun_root and (live or fin) and (gid0 == sun['pick'] or fin):
+                rooting = self.sun_root[gid0]                         # a Sunday rooting game (Dec 20): the side your teams need, like one of yours
+                ours = [rooting]
             big = big_game(lg, ev, comp, side, per, live, fin) if self.cfg['big_games'] else ''
+            if sun and not ours and gid0 == sun['close']:
+                big = 'closest finish'
+            elif sun and not ours and gid0 == sun['pick'] and live:
+                big = 'game of the day'
             if big == 'hockey national' and any(v['lg'] in ('nfl', 'ncaaf') for v in self.amb.values()):
                 big = ''                                              # football's on: a national-TV hockey game waits (football first)
             if ev.get('_fcs'):
                 big = 'FCS playoffs'                                  # an earlier FCS playoff round: the glow when nothing bigger is on, no shows
             if lg == 'nfl' and not self.cfg['primetime_nfl'] and big == 'prime time':
                 big = ''
-            if lg == 'nfl' and not big and not ours and self.cfg.get('nfl_late_window'):
+            if lg == 'nfl' and not big and not ours and self.cfg.get('nfl_late_window') and not sun:   # (a Sunday pick day: one game, not all of them)
                 try:
                     kt = local_time(ev['date'], self.cfg['timezone'])
                     if kt.hour >= 15 and kt.date() not in my_days:
@@ -1683,10 +1824,12 @@ class Watcher:
                 self.focus['until'] = min(self.focus['until'], time.time() + 900)   # held until the final: done 15 minutes after it
             if ours and live:
                 self.glow_note(lg, gid, comp, side, ours, sa, sh, per)
+                if rooting:
+                    self.amb[gid]['rooting'] = True
             elif not ours and live and self.cfg.get('glow_big_games', True) and \
                     (big in PREMIER or self.is_focus(lg, gid, *self.games[gid])):   # (the game you hold, whatever else it is: a close one, an upset)
                 self.glow_lead(lg, gid, comp, side, sa, sh, per, big if big in PREMIER else 'your pick')    # the leader's colors
-            elif ours and state == 'pre' and self.cfg.get('pregame', True):
+            elif ours and state == 'pre' and self.cfg.get('pregame', True) and not rooting:
                 try:
                     t0 = datetime.datetime.fromisoformat(str(ev.get('date')).replace('Z', '+00:00')).timestamp()
                 except (ValueError, TypeError):
@@ -1708,7 +1851,7 @@ class Watcher:
                 self.amb.pop(gid, None)
             if live:
                 live_any = True
-                if ours:
+                if ours and not rooting:
                     self.livegames[gid] = (lg, self.games[gid][0], self.games[gid][1], time.time())
             else:
                 self.livegames.pop(gid, None)
@@ -1729,9 +1872,9 @@ class Watcher:
                 continue                                              # (glow only: its touchdowns don't get shows unless you hold the game)
             if lg in ('nfl', 'ncaaf') and sa + sh > p['a'] + p['h'] and sa >= p['a'] and sh >= p['h'] and (live or fin):
                 self.post_score(lg, gid, a, h, sa, sh, lp)                # the TVs: right now (one trigger, Dec 14)
-            prio = 0 if ours else 1
+            prio = 0 if ours and not rooting else 1
             sides = ours if ours and not self.cfg['opponents'] else ['away', 'home']
-            tag = (' (' + big + ')') if big and not ours else ''
+            tag = (' (' + big + ')') if big and not ours else (' (rooting)' if rooting else '')
             # kickoff / tip-off
             if M.get('kickoff') and p['state'] == 'pre' and live and (ours or big in ('Super Bowl', 'NFL playoffs', 'prime time', 'bowl / CFP', 'conference title', 'top-10 matchup', 'title series', 'your pick')):
                 t1 = side[ours[0]]['team'] if ours else a['team']
@@ -2016,7 +2159,7 @@ class Watcher:
                          'cols': cols(rz) if rz else (cols(lead) if lead else cols('away')),
                          'tie2': '' if lead else (cols('home')[0] or 'ffffff'), 'lead': 1 if lead else 0,
                          'rz': bool(rz), 'opp': False, 'tense': tense, 'at': time.time(),
-                         'focus': self.is_focus(lg, gid, ab('away'), ab('home')), 'pre': False}
+                         'focus': self.is_focus(lg, gid, ab('away'), ab('home')), 'pre': False, 'close': big == 'closest finish'}
 
     def glow_pick_pre(self, lg, gid, side):
         """A game picked with the remote before kickoff: the two teams' colors trading slowly, soft, so you can see the pick took.
@@ -2295,6 +2438,7 @@ class Watcher:
                 continue
             if self.amb_on and self.amb and not self.movie:
                 pick = sorted(self.amb.values(), key=lambda v: (not v['focus'],                                # the game you hold, then football
+                                                               not v.get('close'),                                            # (a Sunday pick day's closest finish, late)
                                                                v['lg'] not in ('nfl', 'ncaaf'),                               # (yours or a premier game) over every
                                                                bool(v.get('neutral')),                                        # other sport (the Blackhawks wait), your teams, then
                                                                PREMIER.index(v['big']) if v.get('big') in PREMIER else 0,   # the biggest premier game,
@@ -2377,7 +2521,7 @@ class Watcher:
             nm = team_word(side[ours[0]]['team'])
             self.call_later('Final. %s %s, %d to %d.' % (nm, verb_s(nm, 'fall'), max(sa, sh), min(sa, sh)), 'finals')
         if ours and w in ours and self.cfg['moments'].get('wins'):
-            self.add(lg, gid + ':win', side[w]['team'], 'WIN', 'win', 0)
+            self.add(lg, gid + ':win', side[w]['team'], 'WIN', 'win', prio)   # (prio: 0 your teams, 1 a Sunday rooting game)
         elif basket and w in sides:
             self.add(lg, gid + ':win', side[w]['team'], 'win' + tag, 'quick', prio)
         elif 'Super Bowl' in tag and w in sides:                      # the Super Bowl champions: the victory show in their colors (Dec 14)
@@ -2495,7 +2639,8 @@ class Watcher:
                'movie': int(mv * 1000), 'quiet': bool(self.cfg.get('quiet_hours', True)), 'quietNow': quiet_now(self.cfg),
                'home': {'on': self.home_on, 'team': self.HOME_NAME.get(self.home_team()[0], ''), 'why': self.home_team()[1], 'now': bool(self.home_target())},
                'hold': int(self.hold * 1000) if self.hold and time.time() < self.hold else 0, 'off': self.off,
-               'showing': 'Lights OFF: nothing turns them on until you tap Lights on' if self.off else 'On hold: nothing changes the lights' if self.held() else 'Movie night: lights off' if mv else (('Only %s @ %s%s' % (f['away'], f['home'], ' + your teams' if self.cfg.get('focus_keep_my_teams', True) else '')) if f else 'Your teams + big games')}
+               'showing': 'Lights OFF: nothing turns them on until you tap Lights on' if self.off else 'On hold: nothing changes the lights' if self.held() else 'Movie night: lights off' if mv else (('Only %s @ %s%s' % (f['away'], f['home'], ' + your teams' if self.cfg.get('focus_keep_my_teams', True) else '')) if f else
+                           ((self.sun['label'] + (' · closest finish now' if self.sun.get('close') else '')) if self.sun and self.sun.get('label') else 'Your teams + big games'))}
         if self.cfg.get('sound'):                                    # the remote shows its Sound row only once sound is turned on here
             msg['sound'] = {'mode': self.cfg.get('sound_mode', 'all'), 'vol': int(self.cfg.get('sound_volume', 9)), 'tools': self.sound.tools()}
 
@@ -3292,7 +3437,7 @@ async def cmd_run():
         log('remote: on (holding a game narrows the lights to it%s)' % (' + your teams' if cfg.get('focus_keep_my_teams', True) else ''))
     if cfg.get('sound'):
         log('sound: on (%s, volume %s)%s' % (cfg.get('sound_mode', 'all'), cfg.get('sound_volume', 9), '' if w.sound.tools() else ' but the Termux:API tools are missing: pkg install termux-api'))
-    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote(), w.cr7(), w.fights(), w.illinois(), w.glow_loop(), w.trackers(), w.milestones(), w.sound_loop(), w.health())
+    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote(), w.cr7(), w.fights(), w.illinois(), w.nfl_table(), w.glow_loop(), w.trackers(), w.milestones(), w.sound_loop(), w.health())
 
 
 def main():
