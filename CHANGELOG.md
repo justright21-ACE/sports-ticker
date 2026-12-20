@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 20 2026: lights only
+- The game panel's Send to has **Lights only**: the lights follow that game (its scores, its glow, plus your teams) while every TV stays as it is, so the matchup screen can keep its red zone. The Lights section shows "Following KC @ DEN: let go" to put the lights back on your teams and big games without touching the TVs. Remote-only change; the lights already took any game the remote sent.
+
 ## Dec 20 2026: a cleaner remote
 - **Now showing** is at the top: one line per TV and one for the lights, with BACK TO NORMAL right under it. Refresh TVs is the small link beside the heading; the round arrow asks the screens again.
 - **Health** stays out of the way: a red (or yellow) bar shows up at the top only when something needs a look. Tap it, or the gear, for the full list.

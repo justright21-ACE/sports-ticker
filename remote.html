@@ -144,7 +144,8 @@
   <h3 id="gTitle"></h3>
   <p id="gSub"></p>
   <h2>Send to</h2>
-  <div class="chips" id="to"><button class="chip on" data-v="all">Every screen</button><button class="chip" data-v="main">Main TV</button><button class="chip" data-v="side">Both side TVs</button><button class="chip" data-v="matchup">Matchup</button><button class="chip" data-v="stats">Stats</button></div>
+  <div class="chips" id="to"><button class="chip on" data-v="all">Every screen</button><button class="chip" data-v="main">Main TV</button><button class="chip" data-v="side">Both side TVs</button><button class="chip" data-v="matchup">Matchup</button><button class="chip" data-v="stats">Stats</button><button class="chip" data-v="lights">Lights only</button></div>
+  <p class="note" id="toNote">Every TV choice moves the lights to this game too. Lights only leaves the TVs alone.</p>
   <h2>For</h2>
   <div class="chips" id="hold"><button class="chip" data-v="60">1 min</button><button class="chip on" data-v="300">5 min</button><button class="chip" data-v="900">15 min</button><button class="chip" data-v="final">Until the final</button><button class="chip" data-v="0">Until I say</button></div>
   <button class="big" id="gSend">SEND</button>
@@ -189,7 +190,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-20a';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-20b';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -282,6 +283,7 @@ function lightsNow(s) {                            // the lights in a few words
   if (s.glow) bits.push('game glow on');
   return (bits.length ? bits.join(', ') + ' \u00b7 ' : '') + (s.showing || '');
 }
+function lightsLetGo() { send({ cmd: 'normal', to: 'lights' }, 'The lights are back on your teams + big games (the TVs stay as they are)'); setTimeout(ping, 1500); }   // (the TVs ignore a note for the lights)
 var lightsOpen = false; try { lightsOpen = localStorage.getItem('fcr_lopen') === '1'; } catch (e) {}
 function drawLights(s) {                            // the lights' own section: Lights off and Movie night up top, the rest folded
   $('lightsBox').hidden = !s; $('ltest').hidden = !s;
@@ -292,7 +294,7 @@ function drawLights(s) {                            // the lights' own section: 
   $('loff').onclick = function () { lightsAct('off', !s.off); };
   $('lmovie').onclick = function () { lightsAct('movie', !s.movie); };
   $('lbody').hidden = !lightsOpen; $('larr').innerHTML = lightsOpen ? '&#9662;' : '&#9656;'; $('ltog').setAttribute('aria-expanded', lightsOpen ? 'true' : 'false');
-  $('lbody').innerHTML = '<button class="glow' + (s.glow ? ' on' : '') + '" onclick="glowSet(' + (s.glow ? 'false' : 'true') + ')">Game glow ' + (s.glow ? 'ON' : 'OFF') + '</button>' +
+  $('lbody').innerHTML = (s.held ? '<button class="glow on" onclick="lightsLetGo()">' + esc(String(s.showing || '').replace(/^Only /, 'Following ').replace(/ \+ your teams$/, '')) + ': let go</button>' : '') + '<button class="glow' + (s.glow ? ' on' : '') + '" onclick="glowSet(' + (s.glow ? 'false' : 'true') + ')">Game glow ' + (s.glow ? 'ON' : 'OFF') + '</button>' +
     (s.home ? '<button class="glow' + (s.home.on ? ' on' : '') + '" onclick="lightsAct(\'home\',' + (s.home.on ? 'false' : 'true') + ')">Home colors ' + (s.home.on ? (s.home.now ? esc(s.home.team).toUpperCase() : 'ON (night: off)') : 'OFF') + '</button>' +
       '<button class="glow' + (s.hold ? ' on' : '') + '" onclick="lightsAct(\'hold\',' + (s.hold ? 'false' : 'true') + ')">' + (s.hold ? 'On hold: tap to let go' : 'Hold lights') + '</button>' : '') +
     (s.quiet !== undefined ? '<button class="glow' + (s.quiet ? ' on' : '') + '" onclick="lightsAct(\'quiet\',' + (s.quiet ? 'false' : 'true') + ')">Quiet 11PM\u20137AM ' + (s.quiet ? 'ON' : 'OFF') + '</button>' : '') +
@@ -316,7 +318,7 @@ function drawScreens(msg) {
     var quiet = s.at && Date.now() - s.at > 12 * 60000, who = esc(nm[s.screen] || s.screen) + (s.name ? ' \u00b7 ' + esc(s.name) : '');
     if (quiet) return '<div class="scr off"><b>' + who + '</b><span>Last heard from ' + esc(ago(s.at)) + '. Check that it\u2019s on and showing the ticker' + (s.screen === 'lights' ? ' (the lights: run ~/fancave-lights/start.sh on the tablet)' : '') + '.</span></div>';
     var what = s.screen === 'lights' ? lightsNow(s) : (s.showing || '') + (s.rz && s.rz !== 'auto' ? ' \u00b7 ' + (RZ_NAME[s.rz] || 'red zone ' + s.rz) : '');
-    return '<div class="scr"><b>' + who + '</b><span>' + esc(what) + '</span>' + (s.held && s.screen !== 'lights' ? '<em>HELD' + (left > 120 ? '' : ' ' + left + 'm') + '</em>' : '') + '</div>';
+    return '<div class="scr"><b>' + who + '</b><span>' + esc(what) + '</span>' + (s.held ? '<em>HELD' + (left > 120 ? '' : ' ' + left + 'm') + '</em>' : '') + '</div>';
   }).join('') : '<div class="none">' + esc(msg || 'Looking for screens…') + '</div>';
   if (typeof drawMine === 'function' && $('yt')) try { drawMine(); } catch (e) {}
   if (L.length && !lt && pinged && Date.now() - pinged > 5500)          // the lights didn't answer: they can't follow your pick
@@ -575,7 +577,7 @@ function sendAll(L, label) {
 function sceneTeam(g) {                              // your team's game: every screen, held until the final (then back to normal by itself)
   sendAll([{ cmd: 'game', lg: g.lg, id: g.id, away: g.a, home: g.h, to: 'all', hold: 4 * 3600, end: 'final' }], g.a + ' @ ' + g.h + ' on every screen until the final');
 }
-function whereLabel(t) { return { main: 'the main TV', side: 'both side TVs', matchup: 'the matchup screen', stats: 'Matchup Stats' }[t] || 'every screen'; }
+function whereLabel(t) { return { main: 'the main TV', side: 'both side TVs', matchup: 'the matchup screen', stats: 'Matchup Stats', lights: 'the lights only (the TVs stay as they are)' }[t] || 'every screen'; }
 function holdLabel(h) { h = h === undefined ? hold : h; return h === 'final' ? ' until the final' : (h ? (h < 3600 ? ' for ' + Math.round(h / 60) + ' min' : '') : ' until you say'); }
 function sendGame(g, t) {
   t = t || to;
