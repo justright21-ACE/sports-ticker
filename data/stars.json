@@ -1,312 +1,6 @@
 {
- "updated": "2026-12-19T19:59:03.507974+00:00",
+ "updated": "2026-12-20T15:28:09.733544+00:00",
  "nfl": {
-  "401873125": {
-   "date": "2026-12-19T22:00Z",
-   "name": "SEA @ PHI",
-   "marquee": false,
-   "matchups": [
-    {
-     "kind": "RECEIVER VS RUNNING BACK",
-     "a": {
-      "id": "4430878",
-      "name": "Jaxon Smith-Njigba",
-      "pos": "WR",
-      "jersey": "11",
-      "team": "SEA",
-      "teamName": "Seattle Seahawks",
-      "teamNick": "Seahawks",
-      "color": "002a5c",
-      "alt": "69be28",
-      "years": 3,
-      "age": 24,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4430878.png",
-      "score": 1.87,
-      "star": 1.41,
-      "known": 0.46,
-      "ranks": {
-       "receivingYards": 1,
-       "receptions": 3,
-       "receivingTouchdowns": 1
-      },
-      "season": {
-       "receptions": "95",
-       "receivingTargets": "129",
-       "receivingYards": "1,548",
-       "yardsPerReception": "16.3",
-       "receivingTouchdowns": "14",
-       "longReception": "89",
-       "receivingFirstDowns": "70",
-       "rushingAttempts": "3",
-       "rushingYards": "29",
-       "yardsPerRushAttempt": "9.7",
-       "rushingTouchdowns": "0",
-       "longRushing": "16",
-       "fumbles": "0",
-       "fumblesLost": "0"
-      },
-      "first": "Jaxon",
-      "last": "Smith-Njigba",
-      "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4430878.png",
-       "kind": "head",
-       "credit": ""
-      }
-     },
-     "b": {
-      "id": "3929630",
-      "name": "Saquon Barkley",
-      "pos": "RB",
-      "jersey": "26",
-      "team": "PHI",
-      "teamName": "Philadelphia Eagles",
-      "teamNick": "Eagles",
-      "color": "06424d",
-      "alt": "000000",
-      "years": 8,
-      "age": 29,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3929630.png",
-      "score": 1.45,
-      "star": 0.74,
-      "known": 0.71,
-      "ranks": {
-       "rushingYards": 28,
-       "rushingTouchdowns": 17
-      },
-      "season": {
-       "rushingAttempts": "114",
-       "rushingYards": "521",
-       "yardsPerRushAttempt": "4.6",
-       "rushingTouchdowns": "6",
-       "longRushing": "42",
-       "receptions": "9",
-       "receivingYards": "57",
-       "yardsPerReception": "6.3",
-       "receivingTouchdowns": "0",
-       "longReception": "24",
-       "fumbles": "1",
-       "fumblesLost": "0"
-      },
-      "first": "Saquon",
-      "last": "Barkley",
-      "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3929630.png",
-       "kind": "head",
-       "credit": ""
-      }
-     },
-     "rows": [
-      {
-       "k": "",
-       "win": "",
-       "ka": "CATCHES",
-       "a": "95",
-       "ra": "3RD IN NFL",
-       "kb": "RUSH YARDS",
-       "b": "521",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "REC YARDS",
-       "a": "1,548",
-       "ra": "1ST IN NFL",
-       "kb": "RUSH TD",
-       "b": "6",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "TOUCHDOWNS",
-       "a": "14",
-       "ra": "1ST IN NFL",
-       "kb": "YARDS / CARRY",
-       "b": "4.6",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "YARDS / CATCH",
-       "a": "16.3",
-       "ra": "",
-       "kb": "CATCHES",
-       "b": "9",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "LONGEST",
-       "a": "89",
-       "ra": "",
-       "kb": "REC YARDS",
-       "b": "57",
-       "rb": ""
-      }
-     ],
-     "note": "Smith-Njigba leads the NFL in receiving yards (1,548)."
-    }
-   ]
-  },
-  "401873126": {
-   "date": "2026-12-20T01:20Z",
-   "name": "CHI @ BUF",
-   "marquee": true,
-   "matchups": [
-    {
-     "kind": "PASS RUSHER VS QB",
-     "a": {
-      "id": "4035369",
-      "name": "Jeffery Simmons",
-      "pos": "DT",
-      "jersey": "99",
-      "team": "CHI",
-      "teamName": "Chicago Bears",
-      "teamNick": "Bears",
-      "color": "0b1c3a",
-      "alt": "e64100",
-      "years": 7,
-      "age": 29,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4035369.png",
-      "score": 1.61,
-      "star": 0.92,
-      "known": 0.69,
-      "ranks": {
-       "sacks": 7,
-       "passesDefended": 53
-      },
-      "season": {
-       "totalTackles": "61",
-       "soloTackles": "35",
-       "assistTackles": "26",
-       "sacks": "10",
-       "fumblesForced": "2",
-       "fumblesRecovered": "1",
-       "fumblesRecoveredYards": "0",
-       "interceptions": "0",
-       "interceptionYards": "0",
-       "avgInterceptionYards": "0.0",
-       "interceptionTouchdowns": "0",
-       "longInterception": "0",
-       "passesDefended": "8",
-       "stuffs": "8",
-       "stuffYards": "6",
-       "kicksBlocked": "0"
-      },
-      "first": "Jeffery",
-      "last": "Simmons",
-      "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4035369.png",
-       "kind": "head",
-       "credit": ""
-      }
-     },
-     "b": {
-      "id": "3918298",
-      "name": "Josh Allen",
-      "pos": "QB",
-      "jersey": "17",
-      "team": "BUF",
-      "teamName": "Buffalo Bills",
-      "teamNick": "Bills",
-      "color": "00338d",
-      "alt": "d50a0a",
-      "years": 8,
-      "age": 30,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3918298.png",
-      "score": 2.0,
-      "star": 1.29,
-      "known": 0.71,
-      "ranks": {
-       "passingYards": 12,
-       "rushingYards": 34,
-       "passingTouchdowns": 12,
-       "rushingTouchdowns": 5
-      },
-      "season": {
-       "completions": "250",
-       "passingAttempts": "388",
-       "completionPct": "64.4",
-       "passingYards": "3,081",
-       "yardsPerPassAttempt": "7.9",
-       "passingTouchdowns": "20",
-       "interceptions": "13",
-       "longPassing": "61",
-       "sacks": "23",
-       "QBRating": "92.1",
-       "rushingAttempts": "91",
-       "rushingYards": "452",
-       "yardsPerRushAttempt": "5.0",
-       "rushingTouchdowns": "12",
-       "longRushing": "22"
-      },
-      "first": "Josh",
-      "last": "Allen",
-      "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3918298.png",
-       "kind": "head",
-       "credit": ""
-      }
-     },
-     "rows": [
-      {
-       "k": "",
-       "win": "",
-       "ka": "TACKLES",
-       "a": "61",
-       "ra": "",
-       "kb": "PASS YARDS",
-       "b": "3,081",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "SACKS",
-       "a": "10",
-       "ra": "7TH IN NFL",
-       "kb": "TOUCHDOWNS",
-       "b": "20",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "INTERCEPTIONS",
-       "a": "0",
-       "ra": "",
-       "kb": "INTERCEPTIONS",
-       "b": "13",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "FORCED FUMBLES",
-       "a": "2",
-       "ra": "",
-       "kb": "COMPLETION %",
-       "b": "64.4",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "PASSES DEFENDED",
-       "a": "8",
-       "ra": "",
-       "kb": "PASSER RATING",
-       "b": "92.1",
-       "rb": ""
-      }
-     ],
-     "note": "Simmons is 7th in the NFL in sacks (10). Allen is 5th in the NFL in rushing touchdowns (12)."
-    }
-   ]
-  },
   "401873133": {
    "date": "2026-12-20T18:00Z",
    "name": "MIA @ GB",
@@ -672,11 +366,11 @@
       "years": 11,
       "age": 32,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/2969939.png",
-      "score": 1.55,
+      "score": 1.54,
       "star": 0.87,
       "known": 0.67,
       "ranks": {
-       "passingYards": 30,
+       "passingYards": 31,
        "passingTouchdowns": 26,
        "rushingTouchdowns": 27
       },
@@ -823,11 +517,11 @@
       "years": 9,
       "age": 32,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3045282.png",
-      "score": 1.4,
-      "star": 0.78,
+      "score": 1.38,
+      "star": 0.77,
       "known": 0.61,
       "ranks": {
-       "sacks": 14
+       "sacks": 15
       },
       "season": {
        "totalTackles": "35",
@@ -981,7 +675,7 @@
       "ranks": {
        "passingYards": 26,
        "passingTouchdowns": 23,
-       "rushingTouchdowns": 50
+       "rushingTouchdowns": 51
       },
       "season": {
        "completions": "191",
@@ -1084,13 +778,13 @@
       "years": 3,
       "age": 24,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4430807.png",
-      "score": 1.57,
-      "star": 1.11,
+      "score": 1.56,
+      "star": 1.1,
       "known": 0.46,
       "ranks": {
        "rushingYards": 5,
        "rushingTouchdowns": 16,
-       "receptions": 50
+       "receptions": 51
       },
       "season": {
        "rushingAttempts": "235",
@@ -1127,12 +821,12 @@
       "years": 8,
       "age": 31,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3943270.png",
-      "score": 1.6,
-      "star": 0.89,
+      "score": 1.59,
+      "star": 0.88,
       "known": 0.71,
       "ranks": {
        "interceptions": 7,
-       "passesDefended": 17
+       "passesDefended": 18
       },
       "season": {
        "totalTackles": "43",
@@ -1391,13 +1085,13 @@
       "years": 7,
       "age": 30,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3916433.png",
-      "score": 1.27,
-      "star": 0.65,
+      "score": 1.25,
+      "star": 0.62,
       "known": 0.62,
       "ranks": {
-       "receivingYards": 29,
-       "receptions": 26,
-       "receivingTouchdowns": 58
+       "receivingYards": 30,
+       "receptions": 27,
+       "receivingTouchdowns": 60
       },
       "season": {
        "receptions": "57",
@@ -1544,12 +1238,12 @@
       "years": 13,
       "age": 36,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/15864.png",
-      "score": 1.68,
-      "star": 1.02,
+      "score": 1.65,
+      "star": 0.99,
       "known": 0.66,
       "ranks": {
-       "passingYards": 14,
-       "passingTouchdowns": 14
+       "passingYards": 15,
+       "passingTouchdowns": 16
       },
       "season": {
        "completions": "247",
@@ -1589,13 +1283,13 @@
       "years": 4,
       "age": 27,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4361307.png",
-      "score": 1.7,
-      "star": 1.15,
+      "score": 1.68,
+      "star": 1.12,
       "known": 0.55,
       "ranks": {
-       "receivingYards": 18,
-       "receptions": 2,
-       "receivingTouchdowns": 9
+       "receivingYards": 20,
+       "receptions": 3,
+       "receivingTouchdowns": 10
       },
       "season": {
        "receptions": "96",
@@ -1630,7 +1324,7 @@
        "ra": "",
        "kb": "CATCHES",
        "b": "96",
-       "rb": "2ND IN NFL"
+       "rb": "3RD IN NFL"
       },
       {
        "k": "",
@@ -1650,7 +1344,7 @@
        "ra": "",
        "kb": "TOUCHDOWNS",
        "b": "7",
-       "rb": "9TH IN NFL"
+       "rb": "10TH IN NFL"
       },
       {
        "k": "",
@@ -1673,7 +1367,7 @@
        "rb": ""
       }
      ],
-     "note": "McBride is 2nd in the NFL in catches (96)."
+     "note": "McBride is 3rd in the NFL in catches (96)."
     }
    ]
   },
@@ -1746,13 +1440,13 @@
       "years": 2,
       "age": 24,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4432665.png",
-      "score": 1.15,
-      "star": 0.82,
+      "score": 1.1,
+      "star": 0.77,
       "known": 0.33,
       "ranks": {
-       "receivingYards": 27,
-       "receptions": 35,
-       "receivingTouchdowns": 19
+       "receivingYards": 28,
+       "receptions": 37,
+       "receivingTouchdowns": 22
       },
       "season": {
        "receptions": "53",
@@ -1900,12 +1594,12 @@
       "years": 17,
       "age": 38,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/12483.png",
-      "score": 1.83,
-      "star": 1.08,
+      "score": 1.81,
+      "star": 1.06,
       "known": 0.75,
       "ranks": {
-       "passingYards": 11,
-       "passingTouchdowns": 11
+       "passingYards": 12,
+       "passingTouchdowns": 12
       },
       "season": {
        "completions": "298",
@@ -2008,7 +1702,7 @@
       "ranks": {
        "passingYards": 4,
        "passingTouchdowns": 8,
-       "rushingTouchdowns": 49
+       "rushingTouchdowns": 50
       },
       "season": {
        "completions": "293",
@@ -2052,13 +1746,13 @@
       "years": 14,
       "age": 38,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/14880.png",
-      "score": 2.04,
-      "star": 1.29,
+      "score": 2.03,
+      "star": 1.28,
       "known": 0.75,
       "ranks": {
        "passingYards": 3,
        "passingTouchdowns": 7,
-       "rushingTouchdowns": 48
+       "rushingTouchdowns": 49
       },
       "season": {
        "completions": "320",
