@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 20 2026: hold the bar screen on the drinks
+- The remote's Bar menu section has **Hold the bar screen on the drinks**: 15 min, 1 hour, Until I say, Let go. While held, the bar screen only takes turns between TONIGHT AT THE BAR and the full menu (a touchdown celebration still plays). It lasts through a refresh; BACK TO NORMAL lets go too. Now showing says "Drink menu (held)" with HELD. No tablet update needed.
+
 ## Dec 20 2026: the bar screen
 - New page for the 20-inch monitor behind the bar: `bar.html?remote=<code>` (from the tablet: `http://<tablet>:8080/bar.html?remote=<code>`; `&city=` for the weather, Chicago if not given; `&name=` like the TVs). Everything is sized to read from 2 to 5 feet away and fits any screen.
 - Four kinds of page, taking turns. While games are on: the scoreboard most of the time, with the drink specials, a fun fact and the menu between. Otherwise: the bar board, the drinks, a fact, then today's scores.

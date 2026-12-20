@@ -144,6 +144,8 @@
   <div class="card lights" id="barBox" hidden>
     <div class="lhd"><button class="ltog" id="btog" aria-expanded="false"><b id="barr">&#9656;</b> Bar menu<span id="bnow"></span></button></div>
     <div class="bbody" id="bbody" hidden>
+      <label>Hold the bar screen on the drinks <small>(the specials and the full menu)</small></label>
+      <div class="brow" id="bhold"><button class="glow" data-s="900">15 min</button><button class="glow" data-s="3600">1 hour</button><button class="glow" data-s="0">Until I say</button><button class="glow" data-s="off">Let go</button></div>
       <label>Game day special <small>(the bar board; blank: the drink of the day)</small></label>
       <div class="brow"><input id="bspec" maxlength="80" placeholder="e.g. Bear Down Old Fashioned"><button class="glow" id="bspecSave">Save</button><button class="glow" id="bspecClr">Clear</button></div>
       <label>Drink of the day</label>
@@ -215,7 +217,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-20c';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-20d';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -721,6 +723,11 @@ function drawBar() {
   $('bedit').textContent = barEdit ? 'Done removing' : 'Remove drinks';
 }
 $('btog').onclick = function () { barOpen = !barOpen; drawBar(); };
+$('bhold').querySelectorAll('button').forEach(function (x) { x.onclick = function () {
+  var v = x.getAttribute('data-s');
+  send(v === 'off' ? { cmd: 'barhold', on: false, to: 'bar' } : { cmd: 'barhold', on: true, sec: +v, to: 'bar' }, v === 'off' ? 'The bar screen is back to its usual turns' : 'The bar screen holds on the drinks' + (+v ? ' for ' + (+v < 3600 ? (+v / 60) + ' min' : '1 hour') : ' until you let go'));
+  setTimeout(ping, 2500);
+}; });
 $('bspecSave').onclick = function () { barSend({ act: 'special', text: $('bspec').value }, $('bspec').value ? 'Special on the bar screen' : 'Special cleared'); };
 $('bspecClr').onclick = function () { $('bspec').value = ''; barSend({ act: 'special', text: '' }, 'Special cleared: the drink of the day shows instead'); };
 $('bdotd').onchange = function () { barSend({ act: 'dotd', name: $('bdotd').value }, $('bdotd').value ? 'Drink of the day: ' + $('bdotd').value : 'Drink of the day: automatic'); };

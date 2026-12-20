@@ -485,8 +485,18 @@ function menuPages() {                                // the full menu: up to 5 
 /* the order: while games are on, the scoreboard most of the time with the menu and a fact between; otherwise the bar board,
    the drinks and a fact (and today's finals, if any) */
 var cyc = [], ci = 0, pageT = null, curKey = '';
+/* the remote can hold the bar screen on the drinks (Dec 20): the specials and the full menu, taking turns, for a while or until let go */
+var HOLD = { until: 0, ever: false };
+try { HOLD = JSON.parse(window.localStorage.getItem('fcw_barhold') || 'null') || HOLD; } catch (e) {}
+function held() { return HOLD.ever || now() < HOLD.until; }
+function setHold(on, sec) {
+  HOLD = on ? { until: sec ? now() + sec * 1000 : 0, ever: !sec } : { until: 0, ever: false };
+  try { window.localStorage.setItem('fcw_barhold', JSON.stringify(HOLD)); } catch (e) {}
+  cyc = []; ci = 0; next(); setTimeout(say, 1500);
+}
 function plan() {
   var sb = sbPages(), feat = featHTML() ? [{ key: 'feat', dur: 20, html: featHTML }] : [], menu = menuPages(), F = facts(), fact = [];
+  if (held() && (feat.length || menu.length)) return [].concat(feat, menu);
   if (F.length) fact.push({ key: 'fact', dur: 16, html: function () { var L = facts(); if (!L.length) return ''; return factHTML(L[S.fact++ % L.length]); } });
   var board = [{ key: 'board', dur: 25, html: boardHTML }];
   if (liveAny()) return [].concat(sb, feat, sb, fact, sb, menu);
@@ -494,7 +504,7 @@ function plan() {
 }
 function next() {
   clearTimeout(pageT);
-  if (ci >= cyc.length) { cyc = plan(); ci = 0; }
+  if (ci >= cyc.length || (cyc.held && !held())) { cyc = plan(); cyc.held = held(); ci = 0; }
   var p = cyc[ci++], html = p ? p.html() : '';
   if (!html && cyc.length > 1) { pageT = setTimeout(next, 50); return; }
   curKey = p ? p.key : '';
@@ -547,13 +557,16 @@ function say() {
   var err = S.errs.filter(function (e) { return now() - e.t < 3600000; });
   var hp = { f: S.fail, d: S.dataAt ? Math.round((now() - S.dataAt) / 1000) : 0, ln: S.heard ? Math.round((now() - S.heard) / 1000) : 0, e: err.length, em: err.length ? err[err.length - 1].m : '', w: window.innerWidth, h: window.innerHeight };
   var show = { feat: 'Drink specials', board: 'Bar board · next game', fact: 'Fun facts' }[curKey] || (/^sb-/.test(curKey) ? 'Scoreboard · ' + curKey.slice(3).replace(/\d+$/, '').toUpperCase() : (/^menu/.test(curKey) ? 'Drink menu' : 'Bar screen'));
-  try { var x = new XMLHttpRequest(); x.open('POST', NTFY + TOPIC, true); x.send(JSON.stringify({ cmd: 'here', from: ID, hp: hp, screen: 'bar', name: NAME, showing: show, held: 0 })); } catch (e) {}
+  var hd = held() ? (HOLD.ever ? now() + 30 * 86400000 : HOLD.until) : 0;
+  try { var x = new XMLHttpRequest(); x.open('POST', NTFY + TOPIC, true); x.send(JSON.stringify({ cmd: 'here', from: ID, hp: hp, screen: 'bar', name: NAME, showing: held() ? 'Drink menu (held)' : show, held: hd })); } catch (e) {}
 }
 function onMsg(m) {
   if (!m || !m.cmd || m.cmd === 'here') return;
   if (m.cmd === 'ping') return setTimeout(say, 300 + Math.random() * 2000);
   if (m.cmd === 'reload' && (!m.to || m.to === 'all' || m.to === 'bar') && (!m.time || m.time > now() - 60000)) return window.location.reload();
   if (m.cmd === 'bar') return loadBar();
+  if (m.cmd === 'barhold') return setHold(!!m.on, +m.sec || 0);
+  if (m.cmd === 'normal' && (!m.to || m.to === 'all' || m.to === 'bar') && held()) return setHold(false);
   if (m.cmd === 'score') return onScore(m);
   if (m.cmd === 'tdtest' && (!m.time || m.time > now() - 60000)) { var t = teamOf(m.lg || 'nfl', m.team || 'CHI') || {}; return celebrate(m.lg || 'nfl', m.team || 'CHI', t.color || '0b162a', t.alt || 'c83803'); }
 }
