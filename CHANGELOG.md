@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: the shh mark: bigger lips
+- The lips are bigger and fuller (taller upper lip with a deeper bow, a fuller lower lip, a little more color) and are the focus; the finger is slimmer and sits just over them. The mark is also a bit larger on the bar sign, the bar's background and the movie-night marquee. TV-only: REFRESH TVs.
+
 ## Dec 21 2026: the shh mark redrawn
 - Jamie: the lips wider and the finger lower. The lips are now wide, with the upper lip's bow showing and a fuller lower lip. The finger is side-on, tipped a little, rising just above the upper lip and ending at the bottom of the lower lip (no long shaft below). Same mark on the bar screen (sign and background) and the movie-night marquee. TV-only: REFRESH TVs.
 
