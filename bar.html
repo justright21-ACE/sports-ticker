@@ -79,7 +79,8 @@
   .mn .top h1 { font-size: 8.4rem; letter-spacing: .6rem; color: #f3d9a4; }
   .mn .top h1 small { display: block; font-family: Inter, sans-serif; font-size: 2.6rem; font-weight: 600; letter-spacing: .8rem; margin-bottom: .4rem; opacity: .85; }
   /* the bar's name, faded into the back of every page (Dec 20): over the page, but so faint the page reads through it */
-  #wm { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; color: #fff; opacity: .045; z-index: 2; }
+  #wm { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; color: #fff; opacity: .08; z-index: 2; }
+  #wm.g { opacity: .13; color: #f3ead2; }   /* the green scoreboard needs more to show */
   #wm.off { display: none; }
   #wm .the { font-size: 7rem; letter-spacing: 3rem; } #wm b { font-size: 30rem; line-height: .95; letter-spacing: 1.2rem; font-weight: normal; } #wm .on { font-size: 8.4rem; letter-spacing: 2.4rem; }
   #wm .dm { font-size: 5rem; letter-spacing: 3rem; margin-bottom: 1rem; }
@@ -647,7 +648,7 @@ function setWm() {                                    // the watermark: on every
   if (!show) { el.className = 'off'; return; }
   var n = nameParts(), h = '<div class="dm A">&#9670; &#9670; &#9670;</div>' + (n.the ? '<div class="the A">THE</div>' : '') + '<b class="A"' + (n.mid.length > 9 ? ' style="font-size:' + Math.max(12, Math.round(30 * 9 / n.mid.length)) + 'rem"' : '') + '>' + esc(n.mid) + '</b>' + (n.on ? '<div class="on A">' + esc(n.on) + '</div>' : '');
   if (el.getAttribute('data-n') !== bn) { el.innerHTML = h; el.setAttribute('data-n', bn); }
-  el.className = '';
+  el.className = /^sb-/.test(curKey) ? 'g' : '';
 }
 function signHTML() {                                 // e.g. "The Den on Main": THE / big middle word / ON MAIN
   var bn = barName(); if (!bn) return '';

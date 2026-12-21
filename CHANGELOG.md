@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 20 2026: the bar's name a little stronger
+- The faded name behind the bar screen's pages is easier to see: about 8% on the dark pages (was 4.5%) and 13% in cream on the green scoreboard, where the lighter green swallowed it. TV-only: REFRESH TVs.
+
 ## Dec 20 2026: the bar's name in the background
 - Once the bar has a name, it's faded into the back of every bar screen page (scoreboard, bar board, fun facts, drink pages): the sign's layout (diamonds, THE, the big middle word, the "on ..." line) in white at about 5%, so the page reads right through it. Not on the sign page itself, and a touchdown celebration covers it. `?wm=0` on the bar screen's link turns it off. TV-only: REFRESH TVs.
 
