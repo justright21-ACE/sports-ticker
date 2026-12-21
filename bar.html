@@ -635,7 +635,7 @@ function factHTML(f) {
   return h + '</div>';
 }
 function barName() { return String((S.bar && S.bar.name) || '').trim(); }   // the bar's name (from the remote, kept on the tablet)
-function signHTML() {                                 // "The Den on Main": THE / big middle / ON MAIN
+function signHTML() {                                 // e.g. "The Den on Main": THE / big middle word / ON MAIN
   var bn = barName(); if (!bn) return '';
   var m = bn.match(/^(the\s+)?(.+?)(\s+(?:on|at|of|in)\s+.+)?$/i) || [], mid = (m[2] || bn).toUpperCase();
   var F = featured(), td = today();
