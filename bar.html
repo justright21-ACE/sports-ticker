@@ -142,9 +142,138 @@ var LG = { nfl: ['football/nfl', 'NFL', [9, 10, 11, 12, 1, 2]], ncaaf: ['footbal
 var ORDER = ['nfl', 'ncaaf', 'mlb', 'nba', 'nhl'];
 var FAV = [['nfl', 'CHI', 'Bears', 'Bear Down'], ['nfl', 'PHI', 'Eagles', 'Fly Eagles'], ['ncaaf', 'USC', 'USC', 'Fight On'], ['ncaaf', 'WIS', 'Badgers', 'On Wisconsin'],
            ['mlb', 'CHW', 'White Sox', 'South Side'], ['mlb', 'CWS', 'White Sox', 'South Side'], ['nba', 'CHI', 'Bulls', 'Windy City'], ['nba', 'SA', 'Spurs', 'Go Spurs Go'], ['nhl', 'CHI', 'Blackhawks', 'One Goal']];
-var SIG = { 'nfl:CHI': ['Brown Butter Old Fashioned', 'Old Fashioned', 'Manhattan'], 'nfl:PHI': ['Southside', 'Mint Julep', 'The Grinch Appletini'],
-            'ncaaf:USC': ['Raspberry Ginger Gimlet', 'Peach Cobbler', 'Golden Ace'], 'ncaaf:WIS': ['Berry & Bright', 'Raspberry Ginger Gimlet', 'Manhattan'],
-            'mlb:CHW': ['Manhattan', 'Espresso Martini'], 'mlb:CWS': ['Manhattan', 'Espresso Martini'] };
+/* the drink of the day fits the team's city and its fans (Dec 20, Jamie): Chicago drinks bourbon, Miami leans Cuban, New Orleans
+   invented half the menu. Every drink on the menu (bottles, beers and wine you add too) is read for what's in it, then each city
+   scores them; summer and the holidays tilt the scores. */
+var TAGS = [
+  [/mal[oö]rt|jeppson/, 'malort bitter'],
+  [/bourbon|blanton|e\.? ?h\.? taylor|four roses|buffalo trace|maker'?s mark|woodford|eagle rare|weller|knob creek|wild turkey|bulleit|old forester|elijah craig|jim beam|basil hayden|angel'?s envy|michter|\b1792\b|old fashioned|julep/, 'bourbon whiskey'],
+  [/\brye\b|manhattan|sazerac|vieux carr/, 'rye whiskey'],
+  [/whiske?y|jack daniel|crown royal|jameson|scotch|bourbon|\bsmash\b/, 'whiskey'],
+  [/tennessee|jack daniel|george dickel/, 'tennessee whiskey'],
+  [/crown royal|canadian club|caesar|maple/, 'canadian'],
+  [/tequila|margarita|paloma|ranch water|casamigos|patr[oó]n|don julio|espol[oó]n|jollype|mezcal|peary christmas|jalape/, 'tequila'],
+  [/spicy|jalape|jollype|chili|habanero/, 'spicy'],
+  [/\brum\b|mojito|daiquiri|cuba libre|pi[nñ]a colada|mai tai|hurricane|bacardi|havana club|captain morgan|diplom[aá]tico|plantation|dark .?n.? stormy/, 'rum'],
+  [/mojito|daiquiri|cuba libre|cuban|cafecito/, 'cuban'],
+  [/\bgin\b|aviation|bee'?s knees|gimlet|southside|uptown rocks|negroni|collins|rickey|last word|empress|hendrick|tanqueray|bombay|french 75/, 'gin'],
+  [/vodka|martini|lemon drop|appletini|cosmo|\bmule\b|caesar|golden ace|frosted orchard|tito|grey goose|absolut|ketel/, 'vodka'],
+  [/espresso|coffee|caramel|cafecito/, 'coffee'],
+  [/brandy|cognac|sidecar|hennessy|r[eé]my|courvoisier|martell|korbel|e&j|christian brothers|fish house/, 'brandy'],
+  [/absinthe|sazerac/, 'absinthe'],
+  [/\bbeers?\b|lager|\bipa\b|\bales?\b|stout|pilsner|porter|goose island|old style|miller|coors|budweiser|bud light|modelo|corona|pacifico|lone star|shiner|yuengling|sam adams|guinness|high life|\bpbr\b|hamm|spotted cow|iron city|half acre|revolution|three floyds/, 'beer'],
+  [/\bwines?\b|cabernet|pinot|chardonnay|ros[eé]\b|prosecco|champagne|sauvignon|merlot|malbec|riesling|zinfandel|sparkling|\bcava\b/, 'wine'],
+  [/champagne|prosecco|sparkling|\bcava\b|mimosa|french 75|spritz/, 'bubbly'],
+  [/seltzer|white claw|truly|high noon|canned|\bcans?\b/, 'seltzer'],
+  [/\bmint\b|julep|mojito|southside|\bsmash\b/, 'mint'],
+  [/\blime\b|margarita|gimlet|daiquiri|mojito|southside|shrub|rickey|ranch water|paloma/, 'lime'],
+  [/lemon|\bsour\b|bee'?s knees|sidecar|lemon drop|collins|lemonade/, 'lemon'],
+  [/orange|navel|mimosa|screwdriver|spritz/, 'orange'],
+  [/peach/, 'peach'],
+  [/pineapple|passion|mango|tropical|coconut|pi[nñ]a|guava|lychee/, 'tropical'],
+  [/apple|orchard|cider/, 'apple'],
+  [/\bpear\b|peary|pear-/, 'pear'],
+  [/berry|berr(y|ies)|cranberr|raspberr|blackberr|blueberr|strawberr|acai/, 'berry'],
+  [/cranberr|cape cod/, 'cranberry'],
+  [/\btea\b/, 'tea'],
+  [/ginger|\bmule\b|vernor/, 'ginger'],
+  [/honey|bee'?s knees/, 'honey'],
+  [/christmas|mistletoe|grinch|frost|winter|holiday|festive|eggnog|apple pie|cobbler|ambrosia/, 'cozy'],
+  [/christmas|mistletoe|grinch|holiday|festive|eggnog/, 'holiday'],
+  [/refresher|caffeine|mocktail|zero.?proof|non.?alcoholic/, 'zero']
+];
+var CITY = {   // w: what the city drinks; b: drinks it's known for (name contains); why: the card line; nm: for "the closest thing to a ___ drink"
+  chi: { nm: 'Chicago', w: { malort: 8, bourbon: 6, whiskey: 4, rye: 4, beer: 4 }, b: { 'old fashioned': 3, southside: 2 }, why: 'Chicago drinks bourbon.', by: { malort: 'Chicago\u2019s own. If you dare.', southside: 'Born on the South Side, the story goes.' } },
+  wis: { nm: 'Wisconsin', w: { brandy: 7, beer: 6, bourbon: 3, whiskey: 3, cranberry: 3 }, b: { 'old fashioned': 5, 'spotted cow': 5, 'high life': 3 }, why: 'Wisconsin supper club rules: an Old Fashioned or a cold one.', by: { 'old fashioned': 'Wisconsin\u2019s supper club drink.' } },
+  ky: { nm: 'Kentucky', w: { bourbon: 8, whiskey: 4, mint: 3 }, b: { julep: 6 }, why: 'Kentucky means bourbon.', by: { julep: 'The Derby\u2019s drink.' } },
+  miami: { nm: 'Miami', w: { rum: 7, cuban: 6, mint: 3, lime: 3, tropical: 4, orange: 2, coffee: 1 }, b: { mojito: 6, daiquiri: 5, 'cuba libre': 6 }, why: 'A nod to Little Havana.' },
+  fla: { nm: 'Florida', w: { rum: 5, tropical: 5, orange: 5, lime: 2, beer: 2 }, b: { navel: 3 }, why: 'Florida sunshine in a glass.' },
+  nola: { nm: 'New Orleans', w: { rye: 5, brandy: 5, absinthe: 6, rum: 3, whiskey: 2 }, b: { sazerac: 8, hurricane: 7, 'vieux carr': 7, sidecar: 3, 'french 75': 5 }, why: 'New Orleans invented half the cocktail menu.', by: { sazerac: 'Born in New Orleans.', hurricane: 'A French Quarter classic.' } },
+  tex: { nm: 'Texas', w: { tequila: 6, spicy: 5, lime: 3, beer: 4, whiskey: 2 }, b: { 'ranch water': 8, paloma: 4, margarita: 2, 'lone star': 5, shiner: 5 }, why: 'Texas: tequila, lime and a little heat.', by: { 'ranch water': 'West Texas\u2019 own.' } },
+  sw: { nm: 'the desert Southwest', w: { tequila: 6, spicy: 5, lime: 3, beer: 2 }, b: { margarita: 3, paloma: 4 }, why: 'Desert heat calls for tequila.' },
+  socal: { nm: 'Southern California', w: { tequila: 5, lime: 3, tropical: 3, wine: 3, gin: 2, lemon: 2, ginger: 2 }, b: { margarita: 3, paloma: 3, mule: 4 }, why: 'Southern California: margaritas and sunshine.', by: { mule: 'The Moscow Mule started in Hollywood.' } },
+  sf: { nm: 'the Bay Area', w: { wine: 6, gin: 4, lemon: 4, coffee: 3, bubbly: 3 }, b: { 'lemon drop': 7, 'irish coffee': 7 }, why: 'The Bay Area: gin, wine and citrus.', by: { 'lemon drop': 'Born in San Francisco in the 1970s.', 'irish coffee': 'A San Francisco favorite.' } },
+  pnw: { nm: 'the Pacific Northwest', w: { coffee: 6, gin: 4, pear: 4, apple: 4, berry: 3, beer: 4, wine: 2 }, b: { espresso: 3 }, why: 'The Northwest: coffee, orchards and craft gin.' },
+  den: { nm: 'the Rockies', w: { beer: 7, whiskey: 4, bourbon: 2, ginger: 2 }, b: { coors: 5 }, why: 'Rocky Mountain beer country.' },
+  nyc: { nm: 'New York', w: { rye: 4, whiskey: 3, vodka: 3, gin: 3, apple: 3, bubbly: 2, coffee: 2 }, b: { manhattan: 8, martini: 3 }, why: 'A New York classic.', by: { manhattan: 'New York\u2019s own.' } },
+  bos: { nm: 'Boston', w: { beer: 5, cranberry: 5, rum: 3, whiskey: 2, apple: 2 }, b: { 'cape cod': 7, 'sam adams': 5 }, why: 'New England: cranberry, rum and a cold one.' },
+  phi: { nm: 'Philadelphia', w: { beer: 5, rye: 4, whiskey: 3, peach: 3, rum: 2, brandy: 2 }, b: { 'fish house': 8, yuengling: 5 }, why: 'Philly: a cold one, or a rye.', by: { 'fish house': 'Philadelphia\u2019s punch since 1732.' } },
+  pit: { nm: 'Pittsburgh', w: { beer: 5, rye: 5, whiskey: 4 }, b: { 'iron city': 5 }, why: 'Pittsburgh: rye whiskey and a beer back.' },
+  rust: { nm: 'the Rust Belt', w: { beer: 5, whiskey: 4, rye: 2, spicy: 2 }, b: {}, why: 'A shot-and-a-beer kind of town.' },
+  cin: { nm: 'Cincinnati', w: { bourbon: 5, beer: 5, whiskey: 4 }, b: {}, why: 'Cincinnati: right across the river from bourbon country.' },
+  det: { nm: 'Detroit', w: { gin: 4, ginger: 4, beer: 4, whiskey: 3, lime: 2 }, b: { 'last word': 8, vernor: 5 }, why: 'Detroit: gin, ginger and a cold one.', by: { 'last word': 'Born at the Detroit Athletic Club.' } },
+  kc: { nm: 'Kansas City', w: { whiskey: 5, bourbon: 4, beer: 4, rye: 2 }, b: {}, why: 'Kansas City: whiskey and barbecue.' },
+  stl: { nm: 'St. Louis', w: { beer: 7, whiskey: 3 }, b: { budweiser: 5, 'bud light': 4 }, why: 'St. Louis is a beer town.' },
+  minn: { nm: 'Minnesota', w: { beer: 5, vodka: 3, apple: 3, berry: 3, brandy: 2 }, b: {}, why: 'Minnesota: a cold one, up-north style.' },
+  mw: { nm: 'the Midwest', w: { beer: 5, bourbon: 4, whiskey: 3, apple: 2 }, b: {}, why: 'The Midwest: beer and bourbon.' },
+  plains: { nm: 'the Plains', w: { beer: 4, whiskey: 4, bourbon: 3 }, b: {}, why: 'Out on the Plains: whiskey and beer.' },
+  atl: { nm: 'Atlanta', w: { peach: 6, tea: 5, bourbon: 4, whiskey: 3, lemon: 2 }, b: {}, why: 'Atlanta: peaches, sweet tea and bourbon.' },
+  south: { nm: 'the South', w: { bourbon: 4, whiskey: 4, tea: 4, peach: 4, lemon: 2, mint: 2 }, b: {}, why: 'Southern hospitality: sweet tea and bourbon.' },
+  tenn: { nm: 'Tennessee', w: { tennessee: 6, whiskey: 6, bourbon: 4, tea: 3, peach: 2 }, b: {}, why: 'Tennessee whiskey country.' },
+  bal: { nm: 'Baltimore', w: { rye: 5, whiskey: 4, beer: 4 }, b: {}, why: 'Baltimore: Maryland rye and a cold one.' },
+  dc: { nm: 'Washington', w: { gin: 5, lime: 5, rye: 2, whiskey: 2 }, b: { rickey: 8 }, why: 'Washington: gin and lime.', by: { rickey: 'The Gin Rickey was born in Washington.' } },
+  can: { nm: 'Canada', w: { canadian: 6, whiskey: 5, beer: 4, vodka: 2 }, b: { caesar: 8 }, why: 'Canada: rye whisky and maple.', by: { caesar: 'Canada\u2019s drink, born in Calgary.' } },
+  vegas: { nm: 'Las Vegas', w: { bubbly: 5, vodka: 3, tropical: 3, tequila: 3, wine: 2 }, b: {}, why: 'Vegas: something with a little sparkle.' }
+};
+var TEAMCITY = (function () {
+  var T = {}, add = function (lg, list) { list.split(' ').forEach(function (x) { var p = x.split(':'); T[lg + ':' + p[0]] = p[1]; }); };
+  add('nfl', 'ARI:sw ATL:atl BAL:bal BUF:rust CAR:south CHI:chi CIN:cin CLE:rust DAL:tex DEN:den DET:det GB:wis HOU:tex IND:mw JAX:fla KC:kc LV:vegas LAC:socal LAR:socal MIA:miami MIN:minn NE:bos NO:nola NYG:nyc NYJ:nyc PHI:phi PIT:pit SF:sf SEA:pnw TB:fla TEN:tenn WSH:dc');
+  add('nba', 'ATL:atl BOS:bos BKN:nyc CHA:south CHI:chi CLE:rust DAL:tex DEN:den DET:det GS:sf HOU:tex IND:mw LAC:socal LAL:socal MEM:tenn MIA:miami MIL:wis MIN:minn NO:nola NY:nyc OKC:plains ORL:fla PHI:phi PHX:sw POR:pnw SAC:sf SA:tex TOR:can UTAH:den WSH:dc');
+  add('nhl', 'ANA:socal BOS:bos BUF:rust CGY:can CAR:south CHI:chi COL:den CBJ:mw DAL:tex DET:det EDM:can FLA:fla LA:socal MIN:minn MTL:can NSH:tenn NJ:nyc NYI:nyc NYR:nyc OTT:can PHI:phi PIT:pit SJ:sf SEA:pnw STL:stl TB:fla TOR:can UTAH:den VAN:can VGK:vegas WSH:dc WPG:can');
+  add('mlb', 'ARI:sw ATL:atl BAL:bal BOS:bos CHC:chi CHW:chi CWS:chi CIN:cin CLE:rust COL:den DET:det HOU:tex KC:kc LAA:socal LAD:socal MIA:miami MIL:wis MIN:minn NYM:nyc NYY:nyc ATH:sf OAK:sf PHI:phi PIT:pit SD:socal SF:sf SEA:pnw STL:stl TB:fla TEX:tex TOR:can WSH:dc');
+  add('ncaaf', 'USC:socal UCLA:socal WIS:wis UK:ky LOU:ky LSU:nola TULN:nola MIA:miami FSU:fla FLA:fla UCF:fla UGA:atl GT:atl TEX:tex TA&M:tex TAMU:tex TCU:tex BAY:tex TTU:tex SMU:tex OSU:mw ND:mw PUR:mw IU:mw MICH:det MSU:det ALA:south AUB:south CLEM:south SC:south UNC:south TENN:tenn VAN:tenn OU:plains OKST:plains NEB:plains KU:kc KSU:plains MIZ:stl ORE:pnw WASH:pnw ORST:pnw STAN:sf CAL:sf ASU:sw ARIZ:sw COLO:den UTAH:den BYU:den PSU:pit PITT:pit ILL:chi NU:chi IOWA:mw MINN:minn MISS:south MSST:south ARK:south SYR:nyc RUTG:nyc BC:bos UVA:south VT:south MD:bal UNLV:vegas');
+  return T;
+})();
+var SEC_OK = /^(whiskey|bourbon|rye|tequila|rum|gin|vodka|brandy|beer|wine|bubbly|seltzer|zero)$/;   // what a section's name can say about its drinks
+function itemTags(it, sec) {
+  var s = (it.n + ' ' + (it.note || '')).toLowerCase(), z = ((sec.name || '') + ' ' + (sec.note || '')).toLowerCase(), t = {};
+  TAGS.forEach(function (x) {
+    if (x[0].test(s)) x[1].split(' ').forEach(function (k) { t[k] = 1; });
+    else if (x[0].test(z)) x[1].split(' ').forEach(function (k) { if (SEC_OK.test(k)) t[k] = 1; });
+  });
+  return t;
+}
+function seasonW() {                                  // summer: bright, cold and citrusy; the holidays: cozy; other months nothing extra
+  var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+  var summer = (m === 5 && day >= 20) || m === 6 || m === 7 || m === 8 || (m === 9 && day <= 10);
+  var holidays = (m === 11 && day >= 20) || m === 12 || (m === 1 && day <= 6);
+  var cold = m <= 2 || m >= 11;
+  if (summer) return { w: { lime: 3, lemon: 3, mint: 3, tropical: 3, berry: 2, peach: 2, tea: 3, beer: 2, seltzer: 3, bubbly: 2, tequila: 2, rum: 2, gin: 2, orange: 1, coffee: -3, cozy: -5, holiday: -9, brandy: -2 }, why: 'summer' };
+  if (holidays) return { w: { holiday: 1, cozy: 1, coffee: 1, tropical: -1, seltzer: -1 }, why: 'holidays' };
+  return { w: cold ? { cozy: 2, coffee: 1, tropical: -1, holiday: -6 } : { holiday: -6, cozy: -2 }, why: '' };
+}
+function pool() {                                     // every drink in stock, bottles and beers too, with what's in it
+  var b = S.bar, out = [], o = (b && b.out) || [];
+  ((b && b.sections) || []).forEach(function (sec) {
+    sec.items.forEach(function (it) { if (o.indexOf(it.n) < 0) out.push({ n: it.n, sec: sec.name, note: it.note || sec.note || '', tags: itemTags(it, sec) }); });
+  });
+  return out;
+}
+function cityPick(L, lg, ab, skip, salt) {            // the city's best drink on the menu: { d, why, close } or null
+  var key = TEAMCITY[lg + ':' + ab], C = key && CITY[key];
+  if (!C) return null;
+  var S2 = seasonW(), best = -99, scored = [];
+  L.forEach(function (d) {
+    if (skip.indexOf(d.n) >= 0) return;
+    var sc = 0, nm = d.n.toLowerCase(), hit = '';
+    for (var t in d.tags) { sc += (C.w[t] || 0) + (S2.w[t] || 0); }
+    for (var k in C.b) if (nm.indexOf(k) >= 0) { sc += C.b[k]; if (!hit) hit = k; }
+    if (d.tags.malort && C.by && C.by.malort) hit = 'malort';
+    if (d.tags.zero) sc -= 3;
+    scored.push({ d: d, sc: sc, hit: hit });
+    if (sc > best) best = sc;
+  });
+  var top = scored.filter(function (x) { return x.sc === best; });     // a tie: a different one of them each day
+  if (!top.length) return null;
+  var x = seeded(top.map(function (y) { return y.d; }), salt || ab, []);
+  var X = top.filter(function (y) { return y.d === x; })[0];
+  var mx = 0, k2; for (k2 in C.w) mx = Math.max(mx, C.w[k2]);
+  var fits = !!X.hit; for (k2 in x.tags) if ((C.w[k2] || 0) >= mx * 0.6) fits = true;   // it has what the city drinks most (or it's a drink the city's known for)
+  var by = X.hit && C.by && C.by[X.hit];
+  var why = by || (fits ? C.why : (best >= 4 ? 'The best match on the menu for ' + C.nm + '.' : 'The closest thing on the menu to a ' + C.nm + ' drink.'));
+  if (S2.why === 'summer' && !by) why += ' Summer edition.';
+  return { d: x, why: why };
+}
 var BY_COLOR = { orange: ['Old Fashioned', 'Peach Cobbler', 'Golden Ace', 'Frosty Navel', 'Ginger Peach Iced Tea', 'Whiskey Smash'],
                  red: ['Raspberry Ginger Gimlet', 'Berry & Bright', 'Mistletoe Margarita', 'Jollypeño Margarita', 'Manhattan'],
                  yellow: ["Bee's Knees", 'Lemon Drop', 'Golden Ace', 'Whiskey Sour', 'Apple Pie'],
@@ -313,9 +442,8 @@ function family(hex) {
   h = (h * 60 + 360) % 360;
   return h < 15 || h >= 345 ? 'red' : h < 45 ? 'orange' : h < 70 ? 'yellow' : h < 170 ? 'green' : h < 255 ? 'blue' : 'purple';
 }
-function teamDrink(L, lg, t, skip) {                  // a team's drink: its signature (your teams), else one in its colors
-  var d = SIG[lg + ':' + t.ab] ? findDrink(L, SIG[lg + ':' + t.ab], skip) : null;
-  var f1 = family(t.color), f2 = family(t.alt);
+function teamDrink(L, lg, t, skip) {                  // a team's drink from its colors (a team with no city profile)
+  var d = null, f1 = family(t.color), f2 = family(t.alt);
   if (!d && f1) d = findDrink(L, BY_COLOR[f1], skip);
   if (!d && f2) d = findDrink(L, BY_COLOR[f2], skip);
   return d;
@@ -369,13 +497,16 @@ function themeCSS(td) {
 }
 function applyTheme() { var el = $('thm'), css = themeCSS(today()); if (el && el.textContent !== css) el.textContent = css; }
 function featured() {                                 // the three drinks up front: the drink of the day, the other team's, a Chicago classic
-  var L = drinks(), td = today(), used = [], out = [];
+  var L = drinks(), P = pool(), td = today(), used = [], out = [];
   if (!L.length) return out;
-  var pick = S.bar && S.bar.dotd ? findDrink(L, [S.bar.dotd], []) : null;
-  var d1 = pick || (td ? teamDrink(L, td.g.lg, td.me, used) : null) || seeded(L, 'a', used);
-  if (d1) { used.push(d1.n); out.push({ k: 'DRINK OF THE DAY', big: td ? td.f[3] + ' ' + d1.n : d1.n, d: d1, why: td ? 'For ' + td.f[2] + ' ' + (td.g.state === 'in' ? 'game time' : td.g.state === 'post' ? 'after the game' : 'game day') + '.' : (pick ? 'Tonight\u2019s pick.' : 'Picked for today.') }); }
-  var d2 = td ? teamDrink(L, td.g.lg, td.op, used) : null;
-  if (d2) { used.push(d2.n); out.push({ k: 'THE OPPONENT', big: String(td.op.nick || td.op.nm).toUpperCase() + ' ' + d2.n, d: d2, why: 'For anyone rooting the other way. It changes with whoever ' + (td.f[2] === 'USC' ? 'USC plays' : 'the ' + td.f[2] + ' play') + '.' }); }
+  var pick = S.bar && S.bar.dotd ? findDrink(P, [S.bar.dotd], []) : null;
+  var c1 = !pick && td ? cityPick(P, td.g.lg, td.me.ab, used, 'me') : null;
+  var d1 = pick || (c1 && c1.d) || (td ? teamDrink(L, td.g.lg, td.me, used) : null) || (cityPick(P, 'nfl', 'CHI', used, 'home') || {}).d || seeded(L, 'a', used);
+  var when = td ? 'For ' + td.f[2] + ' ' + (td.g.state === 'in' ? 'game time' : td.g.state === 'post' ? 'after the game' : 'game day') + '.' : (pick ? 'Tonight\u2019s pick.' : 'Picked for today.');
+  if (d1) { used.push(d1.n); out.push({ k: 'DRINK OF THE DAY', big: td ? td.f[3] + ' ' + d1.n : d1.n, d: d1, why: c1 ? c1.why + ' ' + when : when }); }
+  var c2 = td ? cityPick(P, td.g.lg, td.op.ab, used, 'op') : null;
+  var d2 = (c2 && c2.d) || (td ? teamDrink(L, td.g.lg, td.op, used) : null);
+  if (d2) { used.push(d2.n); out.push({ k: 'THE OPPONENT', big: String(td.op.nick || td.op.nm).toUpperCase() + ' ' + d2.n, d: d2, why: c2 ? c2.why + ' For anyone rooting the other way.' : 'For anyone rooting the other way. It changes with whoever ' + (td.f[2] === 'USC' ? 'USC plays' : 'the ' + td.f[2] + ' play') + '.' }); }
   else { d2 = seeded(L, 'b', used); if (d2) { used.push(d2.n); out.push({ k: 'HOUSE PICK', big: d2.n, d: d2, why: 'A different one every day.' }); } }
   var d3 = findDrink(L, CLASSIC, used) || seeded(L, 'c', used);
   if (d3) out.push({ k: 'CHICAGO CLASSIC', big: d3.n, d: d3, why: d3.n === 'Southside' ? 'Born on the South Side, the story goes.' : 'A classic, Chicago style.' });
