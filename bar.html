@@ -102,6 +102,14 @@
  .mn .feat { display: flex; padding: 3.2rem 7rem 0; }
   .mn .feat > * + * { margin-left: 3.4rem; }
   .mn .card { flex: 1; min-width: 0; background: rgba(255,255,255,.055); border: .3rem solid #3b2f22; border-radius: 2.6rem; padding: 3.4rem 3.6rem; height: 54rem; display: flex; flex-direction: column; }
+  .mn .smk { color: #d98c4a; font-style: italic; }
+  .mn em.dot { display: inline-block; width: 2rem; height: 2rem; border-radius: 50%; margin-left: .5rem; vertical-align: .2rem; border: .25rem solid rgba(255,255,255,.45); }
+  .mn em.cherry { background: #c2413a; } .mn em.apple { background: #8cbf4f; } .mn em.pecan { background: #9a6236; } .mn em.oak { background: #d6ad68; }
+  .mn .top .lg { margin-left: 5rem; font-size: 2.3rem; font-weight: 600; letter-spacing: .2rem; color: #d98c4a; white-space: nowrap; }
+  .mn .top .lg b { letter-spacing: .4rem; margin-right: 1.2rem; }
+  .mn .top .lg em.dot { margin: 0 .6rem 0 1.4rem; vertical-align: .1rem; }
+  .mn .strip i.smk { margin-left: 1.6rem; }
+  .mn .card .smk { font-size: 2.6rem; font-weight: 600; margin-top: 1.4rem; }
   .mn .card .k { font-size: 2.6rem; font-weight: 600; letter-spacing: .5rem; color: #e5803a; }
   .mn .card .gd { font-size: 8.4rem; line-height: 1.02; color: #fff; margin-top: 1.6rem; letter-spacing: .1rem; }
   .mn .card .real { font-size: 3.6rem; font-weight: 600; color: #f3d9a4; margin-top: 2rem; }
@@ -254,6 +262,21 @@ function itemTags(it, sec) {
     else if (x[0].test(z)) x[1].split(' ').forEach(function (k) { if (SEC_OK.test(k)) t[k] = 1; });
   });
   return t;
+}
+/* smoke (Dec 21, Jamie): the bar has a smoker and cherry, apple, pecan and oak chips. A drink that suits smoke gets a wood:
+   pecan for the coffee, caramel and dessert ones, apple for cider, pear, honey and the whiskey sour, cherry for the Old Fashioned
+   and Manhattan family, oak for the rest of the brown spirits (rye, scotch, cognac, mezcal, a neat pour). Bright, fizzy, minty,
+   fruity and frozen drinks, beer and wine stay as they are. */
+var SMOKE_NO = /mojito|julep|smash|margarita|lemon drop|daiquiri|colada|spritz|mimosa|iced tea|acai|lychee|shrub|appletini|gimlet|southside|aviation|bee'?s knees|lemonade|seltzer|beer|\bipa\b|lager|\bwine\b|prosecco|champagne|cosmo|frozen|slush|mule|highball|collins|refresher|spicy|jalape|jollyp/;
+function smokeWood(n, note, sec) {
+  var s = (n + ' ' + (note || '')).toLowerCase(), z = String((sec && sec.name) || sec || '').toLowerCase();
+  if (/beer|wine|seltzer|refresh|canned|\bcans?\b|draft|on tap|zero|mocktail/.test(z) || SMOKE_NO.test(s)) return '';
+  if (/espresso|coffee|caramel|brown butter|maple|pecan|cobbler|nog\b|chocolate|mocha|toffee|praline|butterscotch|cinnamon/.test(s)) return 'pecan';
+  if (/cider|pear|orchard|apple|whiske?y sour|honey/.test(s)) return 'apple';
+  if (/old fashioned|manhattan|boulevardier|cherry|amaretto|vieux/.test(s)) return 'cherry';
+  if (/rye|sazerac|scotch|negroni|mezcal|cognac|sidecar|hennessy|brandy|a[n\u00f1]ejo|reposado|dark rum|whiske?y|bourbon/.test(s)) return 'oak';
+  var t = itemTags({ n: n, note: note }, typeof sec === 'object' && sec ? sec : { name: z });
+  return t.bourbon || t.rye || t.whiskey || t.tennessee || t.canadian ? 'oak' : '';
 }
 function seasonW() {                                  // summer: bright, cold and citrusy; the holidays: cozy; other months nothing extra
   var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
@@ -746,7 +769,7 @@ function featHTML() {
     (S.bar && S.bar.zero ? '<div class="zero">Every cocktail can be made with or without alcohol.</div>' : '') +
     '<div class="feat">' + F.map(function (c) {
       var big = c.big.toUpperCase(), sz = big.length > 30 ? ' style="font-size:6.2rem"' : (big.length > 22 ? ' style="font-size:7.2rem"' : '');
-      return '<div class="card"><div class="k">' + c.k + '</div><div class="gd A"' + sz + '>' + esc(big) + '</div>' + (c.big !== c.d.n ? '<div class="real">' + esc(c.d.n) + '</div>' : '') + '<div class="sp">' + esc((c.d.note || c.d.sec || '').toLowerCase()) + '</div><div class="why">' + esc(c.why) + '</div></div>';
+      return '<div class="card"><div class="k">' + c.k + '</div><div class="gd A"' + sz + '>' + esc(big) + '</div>' + (c.big !== c.d.n ? '<div class="real">' + esc(c.d.n) + '</div>' : '') + '<div class="sp">' + esc((c.d.note || c.d.sec || '').toLowerCase()) + '</div>' + (smokeWood(c.d.n, c.d.note, c.d.sec) ? '<div class="smk">Try it smoked &middot; ' + smokeWood(c.d.n, c.d.note, c.d.sec) + ' wood</div>' : '') + '<div class="why">' + esc(c.why) + '</div></div>';
     }).join('') + '</div><div class="bot"><b class="A">ALSO POURING</b>' + (n > 0 ? n + ' more cocktail' + (n === 1 ? '' : 's') : '') + (strip.length ? (n > 0 ? ', ' : '') + strip.join(', ').toLowerCase() : '') + ': the full menu is next</div></div>';
 }
 function menuPages() {                                // the full menu: up to 5 columns a page, the bottom sections on the last page
@@ -757,11 +780,13 @@ function menuPages() {                                // the full menu: up to 5 
   pages.forEach(function (C, k) {
     var last = k === pages.length - 1;
     P.push({ key: 'menu' + k, dur: 25, html: function () {
-      var h = '<div class="mn"><div class="top"><h1 class="A">THE MENU' + (pages.length > 1 ? ' ' + (k + 1) + '/' + pages.length : '') + '</h1><span>' + esc(barName() ? barName().toUpperCase() : 'MADE TO ORDER') + '</span></div><div class="rule"></div>';
+      var used = []; C.forEach(function (s) { s.items.forEach(function (it) { var w = smokeWood(it.n, it.note, s); if (w && used.indexOf(w) < 0) used.push(w); }); });
+      var lg = used.length ? '<div class="lg"><b>SMOKED TO ORDER</b>' + ['cherry', 'apple', 'pecan', 'oak'].filter(function (w) { return used.indexOf(w) >= 0; }).map(function (w) { return '<em class="dot ' + w + '"></em>' + w; }).join('') + '</div>' : '';
+      var h = '<div class="mn"><div class="top"><h1 class="A">THE MENU' + (pages.length > 1 ? ' ' + (k + 1) + '/' + pages.length : '') + '</h1>' + lg + '<span>' + esc(barName() ? barName().toUpperCase() : 'MADE TO ORDER') + '</span></div><div class="rule"></div>';
       h += '<div class="cols">' + C.map(function (s) {
-        return '<div class="col"><h2 class="A">' + esc(s.name.toUpperCase()) + '</h2>' + s.items.map(function (it) { return '<div' + (o.indexOf(it.n) >= 0 ? ' class="out"' : '') + '>' + esc(it.n) + (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '</div>'; }).join('') + '</div>';
+        return '<div class="col"><h2 class="A">' + esc(s.name.toUpperCase()) + '</h2>' + s.items.map(function (it) { var w = smokeWood(it.n, it.note, s); return '<div' + (o.indexOf(it.n) >= 0 ? ' class="out"' : '') + '>' + esc(it.n) + (w ? '&nbsp;<em class="dot ' + w + '"></em>' : '') + (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '</div>'; }).join('') + '</div>';
       }).join('') + '</div>';
-      if (last && strips.length) h += '<div class="strip">' + strips.slice(0, 3).map(function (s) { return '<div><h3 class="A">' + esc(s.name.toUpperCase()) + (s.note ? '<i>' + esc(s.note) + '</i>' : '') + '</h3><p>' + s.items.filter(function (it) { return o.indexOf(it.n) < 0; }).map(function (it) { return esc(it.n); }).join(' · ') + '</p></div>'; }).join('') + '</div>';
+      if (last && strips.length) h += '<div class="strip">' + strips.slice(0, 3).map(function (s) { var W = []; s.items.forEach(function (it) { var w = smokeWood(it.n, it.note, s); if (w && W.indexOf(w) < 0) W.push(w); }); return '<div><h3 class="A">' + esc(s.name.toUpperCase()) + (s.note ? '<i>' + esc(s.note) + '</i>' : '') + (W.length ? '<i class="smk">ask for it smoked &middot; ' + W.join(' or ') + '</i>' : '') + '</h3><p>' + s.items.filter(function (it) { return o.indexOf(it.n) < 0; }).map(function (it) { return esc(it.n); }).join(' · ') + '</p></div>'; }).join('') + '</div>';
       return h + '</div>';
     } });
   });

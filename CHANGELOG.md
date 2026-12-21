@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: smoked cocktails on the bar screen
+- You have a smoker with cherry, apple, pecan and oak chips, so every drink that suits smoke gets a wood. Pecan goes with coffee, caramel and dessert drinks (Espresso Martini, Brown Butter Old Fashioned, Peach Cobbler). Apple goes with cider, pear, honey and the Whiskey Sour. Cherry goes with the Old Fashioned and Manhattan family. Oak goes with the rest of the brown spirits (rye, scotch, cognac, mezcal, a neat pour). Bright, fizzy, minty, fruity and frozen drinks, beer and wine stay unsmoked.
+- The menu marks those drinks with a colored dot, with the key (SMOKED TO ORDER · cherry · apple · pecan · oak) up top. The bottle strip says "ask for it smoked · oak". The drink cards say "Try it smoked · cherry wood". New drinks you add get a wood the same way.
+- TV-only: REFRESH TVs.
+
 ## Dec 21 2026: fix: the bar screen said none of your teams play in the next three weeks
 - With the Bears playing this week and the Bulls tonight. It loaded the next games from each league's whole three-week scoreboard, big enough to time out on the Chromecast, and one bad load wiped the list. Now it reads each of your teams' own schedules (small; regular season and postseason). A team whose schedule doesn't load keeps the game it had, and an empty list looks again in 5 minutes instead of 30. This is the same list behind the scoreboard's NEXT footer, which went missing in a photo before.
 - TV-only: REFRESH TVs.
