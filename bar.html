@@ -75,6 +75,25 @@
   .ff .row > * + * { margin-left: 4rem; }
   .ff .row div { flex: 1; background: #141d36; border-radius: 2.2rem; padding: 3rem 3.6rem; } .ff .row b { display: block; font-size: 8.8rem; line-height: 1; } .ff .row span { font-size: 3.2rem; font-weight: 600; color: #9fb0d6; }
   /* menu */
+  /* THE RACE (Dec 21): Bears colors, whatever the day's theme */
+  .rc { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #0b162a; color: #f6ecd8; }
+  .rc .top { padding: 4.4rem 7rem 0; position: relative; }
+  .rc .top h1 { font-size: 8.4rem; letter-spacing: .6rem; color: #e5803a; }
+  .rc .top h1 small { display: block; font-family: Inter, sans-serif; font-size: 2.6rem; font-weight: 600; letter-spacing: .8rem; margin-bottom: .4rem; opacity: .85; }
+  .rc .top span { position: absolute; right: 7rem; top: 8.4rem; font-size: 3.4rem; font-weight: 600; color: #c9a878; letter-spacing: .3rem; }
+  .rc .rule { height: .4rem; background: #c83803; margin: 1.6rem 7rem 0; opacity: .8; }
+  .rc .l { position: absolute; left: 7rem; top: 25rem; width: 76rem; }
+  .rc .seed { font-size: 23rem; line-height: .9; color: #fff; } .rc .seed small { font-size: 6.4rem; color: #e5803a; margin-left: 1.2rem; } .rc .seed.out { font-size: 11rem; }
+  .rc .cl { font-size: 3.8rem; font-weight: 700; line-height: 5.2rem; margin-top: 2.2rem; }
+  .rc .ifend { margin-top: 3.6rem; background: rgba(255,255,255,.07); border-radius: 2.4rem; padding: 2.6rem 3.2rem; font-size: 3.4rem; font-weight: 600; }
+  .rc .ifend b { display: block; font-size: 2.4rem; letter-spacing: .5rem; color: #e5803a; margin-bottom: .8rem; }
+  .rc .r { position: absolute; left: 90rem; right: 7rem; top: 25rem; }
+  .rc .r h2 { font-size: 3rem; letter-spacing: .6rem; color: #e5803a; font-weight: 700; margin-bottom: 1.8rem; }
+  .rc .bc { background: rgba(255,255,255,.07); border-radius: 2.4rem; padding: 2.2rem 3rem; margin-bottom: 2.4rem; position: relative; border-left: 1.4rem solid #556; }
+  .rc .bc.good { border-left-color: #2fbf6a; } .rc .bc.bad { border-left-color: #e0464f; }
+  .rc .bc .g { font-size: 4.6rem; letter-spacing: .2rem; padding-right: 16rem; } .rc .bc .g i { font-style: normal; color: #ffb070; } .rc .bc .g em { font-style: normal; font-size: 3rem; color: #9aa3b5; }
+  .rc .bc .w { font-size: 2.6rem; color: #e8dcc4; margin-top: .4rem; }
+  .rc .bc .s { position: absolute; right: 3rem; top: 2.8rem; font-size: 2.8rem; font-weight: 700; color: #c9b597; }
   .mn { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #14100c; color: #f6ecd8; }
   .mn .top { display: flex; align-items: baseline; padding: 4.4rem 7rem 0; }
   .mn .top h1 { font-size: 8.4rem; letter-spacing: .6rem; color: #f3d9a4; }
@@ -457,6 +476,34 @@ function loadWx() {
   });
 }
 function loadTrk() { getJSON(BASE + 'data/trackers.json?t=' + Math.floor(now() / 600000), function (err, d) { if (d) S.trk = d; }); }
+/* THE RACE (Dec 21, Jamie; Bears only): the main ticker works out the rooting guide and puts it in its check-in with the
+   tablet; this page reads it there and adds the live scores it already has. NFL weeks 12-18. */
+function loadRace() {
+  if (!HUB || !TOPIC) return;
+  getJSON(NTFY + 'status/' + TOPIC + '?t=' + now(), function (err, L) {
+    var best = null;
+    for (var i = 0; i < (L || []).length; i++) if (L[i] && L[i].race && (!best || L[i].at > best.at)) best = L[i];
+    S.race = best && now() - best.at < 6 * 3600000 ? best.race : null;
+  });
+}
+function raceLive(a, h) { for (var i = 0; i < S.games.length; i++) { var g = S.games[i]; if (g.lg === 'nfl' && g.a.ab === a && g.h.ab === h) return g; } return null; }
+function raceHTML() {
+  var R = S.race; if (!R || !R.seed && !R.root.length) return '';
+  var h = '<div class="rc"><div class="top"><h1 class="A"><small>THE BEARS</small>THE RACE</h1><span>' + esc(R.rec) + ' \u00b7 ' + esc(String(R.div || '').toUpperCase()) + '</span></div><div class="rule"></div><div class="l">';
+  h += R.seed ? '<div class="seed A">NO. ' + R.seed + '<small>SEED</small></div>' : '<div class="seed A out">IN THE HUNT</div>';
+  if (R.line) h += '<div class="cl">' + esc(R.line.charAt(0).toUpperCase() + R.line.slice(1)) + '.</div>';
+  if (R.first) h += '<div class="ifend"><b>IF IT ENDED TODAY</b>' + esc(R.first) + '</div>';
+  h += '</div><div class="r">' + (R.root.length ? '<h2>ROOT FOR</h2>' : '');
+  R.root.forEach(function (x) {
+    var g = raceLive(x.a, x.h), st = g ? g.state : 'pre', c = '', A = x.an, H = x.hn, rn = x.root === x.a ? A : H;
+    var as = g ? +g.a.sc : NaN, hs = g ? +g.h.sc : NaN;
+    if (st !== 'pre' && !isNaN(as) && !isNaN(hs) && as !== hs) c = (x.root === x.a ? as > hs : hs > as) ? 'good' : 'bad';
+    var nm = function (n, sc, me) { return me ? '<i>' + esc(n.toUpperCase()) + (st === 'pre' ? '' : ' ' + esc(String(sc))) + '</i>' : esc(n.toUpperCase()) + (st === 'pre' ? '' : ' ' + esc(String(sc))); };
+    var clk = st === 'pre' ? clock(x.t) : (st === 'post' ? 'FINAL' : String((g && g.detail) || 'LIVE').toUpperCase().replace(' - ', ' \u00b7 '));
+    h += '<div class="bc ' + c + '"><div class="g A">' + nm(A, as, x.root === x.a) + ' <em>at</em> ' + nm(H, hs, x.root === x.h) + '</div><div class="w">Root for the ' + esc(rn) + ': ' + esc(x.why) + '</div><span class="s">' + esc(clk) + '</span></div>';
+  });
+  return h + '</div></div>';
+}
 function loadStand() {
   var y = new Date().getFullYear(), season = new Date().getMonth() < 6 ? y - 1 : y;
   getJSON('https://site.api.espn.com/apis/v2/sports/football/nfl/standings?season=' + season + '&_=' + Math.floor(now() / 3600000), function (err, d) {
@@ -809,8 +856,9 @@ function plan() {
   if (held() && (feat.length || menu.length)) return [].concat(feat, menu);
   if (F.length) fact.push({ key: 'fact', dur: 16, html: function () { var L = facts(); if (!L.length) return ''; return factHTML(L[S.fact++ % L.length]); } });
   var board = [{ key: 'board', dur: 25, html: boardHTML }], sign = barName() ? [{ key: 'sign', dur: 10, html: signHTML }] : [];
-  if (liveAny()) return [].concat(sb, menu, feat, sb.slice(0, 1), sign, fact);   // a game on: a quick look at the score between the menu and the drinks
-  return [].concat(sign, board, feat, menu, fact, sb);
+  var race = raceHTML() ? [{ key: 'race', dur: 18, html: raceHTML }] : [];
+  if (liveAny()) return [].concat(sb, menu, feat, sb.slice(0, 1), race, sign, fact);   // a game on: a quick look at the score between the menu and the drinks
+  return [].concat(sign, board, feat, race, menu, fact, sb);
 }
 function next() {
   clearTimeout(pageT);
@@ -824,7 +872,7 @@ function next() {
   pageT = setTimeout(next, ((p && p.dur) || 20) * 1000);
 }
 function redraw() {                                   // new data while a page is up (the scoreboard's scores, the board's countdown)
-  if (/^sb-|^board$/.test(curKey) && cyc[ci - 1]) { var h = cyc[ci - 1].html(); if (h) { $('pg').innerHTML = h; setWm(); } }
+  if (/^sb-|^board$|^race$/.test(curKey) && cyc[ci - 1]) { var h = cyc[ci - 1].html(); if (h) { $('pg').innerHTML = h; setWm(); } }
 }
 
 /* ---------- a touchdown for one of your teams: your video (on the tablet), else a TOUCHDOWN card in its colors ---------- */
@@ -896,12 +944,12 @@ setInterval(function () { if (TOPIC && S.heard && now() - S.heard > (HUB ? 70000
 
 /* ---------- go ---------- */
 function refresh() { loadGames(redraw); }
-loadBar(); loadWx(); loadTrk(); loadStand(); loadNext(); listen();
+loadBar(); loadWx(); loadTrk(); loadStand(); loadNext(); loadRace(); listen();
 loadGames(function () { next(); });
 setInterval(refresh, 60000);
 setInterval(function () { if (liveAll()) refresh(); }, 20000);
 setInterval(loadNext, 30 * 60000); setInterval(loadWx, 15 * 60000); setInterval(loadTrk, 60 * 60000); setInterval(loadStand, 3 * 3600000); setInterval(loadBar, 10 * 60000);
-setInterval(say, 4 * 60000);
+setInterval(say, 4 * 60000); setInterval(loadRace, 3 * 60000);
 setInterval(function () { if (curKey === 'board') redraw(); }, 30000);
 </script>
 </body>

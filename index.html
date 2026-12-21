@@ -862,6 +862,28 @@
   .narrow .rank.pr .rkrow .rt { max-width: 10vw; font-size: 2.2vh; } .narrow .rank.pr .rkrow .fp { width: 5.4vw; font-size: 1.9vh; }
   .narrow .rank.pr .rkrow .cp { width: 7vw; font-size: 1.9vh; } .narrow .rank.pr .rkh .fp { font-size: 1.5vh; }
 
+  /* the rooting guide (Dec 21) */
+  .rgd { padding: 0 1vw; }
+  .rgr { position: relative; -webkit-box-sizing: border-box; box-sizing: border-box; height: 11.6vh; border-bottom: 0.3vh solid #1b2338; padding: 1.2vh 1vw 0 1.8vw; }
+  .rgr:before { content: ""; position: absolute; left: 0; top: 1vh; bottom: 1vh; width: 0.55vw; border-radius: 0.5vh; background: #3a4254; }
+  .rgr.good:before { background: #2fbf6a; } .rgr.bad:before { background: #e0464f; }
+  .rgg { font-size: 3.4vh; font-weight: 800; white-space: nowrap; height: 5.2vh; line-height: 5.2vh; }
+  .rgg .logo { width: 4.4vh; height: 4.4vh; vertical-align: middle; margin: 0 0.5vw; }
+  .rgg .logo img { left: 0.3vh; top: 0.3vh; width: 3.8vh; height: 3.8vh; }
+  .rgg .rgs { display: inline-block; min-width: 3.4vw; text-align: center; margin: 0 0.3vw; } .rgg .rga { display: inline-block; min-width: 3.6vw; } .rgg .rgat { color: #6f7a94; font-size: 2.4vh; margin: 0 0.4vw; }
+  .rgg .rgc { font-size: 2.4vh; color: #9FA9BD; margin-left: 1.2vw; letter-spacing: 0.08vw; } .rgg .rgc.lv { color: #ff5a5a; }
+  .rgw { font-size: 2.45vh; color: #c9d0e0; margin-top: 0.6vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 76vw; } .rgw b { color: #ffd36b; }
+  .rgt { position: absolute; right: 1vw; top: 2.4vh; font-size: 2.1vh; font-weight: 800; letter-spacing: 0.12vw; padding: 0.8vh 0.9vw; border-radius: 0.9vh; background: #26324a; color: #c9d0e0; }
+  .rgr.good .rgt { background: #1f7a43; color: #fff; } .rgr.bad .rgt { background: #8a2430; color: #fff; }
+  .rgn { padding: 2vh 0.4vw; font-size: 2.2vh; color: #9FA9BD; }
+  .oot { overflow: hidden; } .ootc { -webkit-box-sizing: border-box; box-sizing: border-box; float: left; width: 48.6%; margin: 0 2.8% 2.2vh 0; background: #111829; border: 0.4vh solid #26324a; border-radius: 1.6vh; padding: 1.6vh 1.6vw; position: relative; }
+  .ootc:nth-child(2n) { margin-right: 0; } .ootc.good { border-color: #2fbf6a; } .ootc.bad { border-color: #e0464f; }
+  .ootl { position: relative; height: 5.6vh; line-height: 5.6vh; font-size: 3.6vh; font-weight: 800; } .ootl.dim { color: #8d97ad; }
+  .ootl .logo { width: 4.6vh; height: 4.6vh; vertical-align: middle; margin-right: 0.8vw; } .ootl .logo img { left: 0.3vh; top: 0.3vh; width: 4vh; height: 4vh; }
+  .ootl b { position: absolute; right: 0; top: 0; font-size: 4.4vh; }
+  .ootw { font-size: 2.1vh; color: #c9d0e0; margin-top: 0.4vh; line-height: 1.35; } .ootw b { color: #ffd36b; }
+  .ootk { margin-top: 0.8vh; font-size: 2.1vh; font-weight: 800; color: #9FA9BD; letter-spacing: 0.08vw; } .ootk.lv { color: #ff5a5a; }
+  .mustk .msp.fr b { color: #f5b800; }
   /* =========== STANDINGS SCREENS (Mon-Fri) =========== */
   .stand { padding: 0 0.6vw; }
   .stcol { float: left; }
@@ -3379,6 +3401,7 @@ var CONFIG = {
     groups: { 'East A': ['DET', 'TOR', 'ORL', 'MIL', 'BKN'], 'East B': ['NY', 'CLE', 'PHI', 'MIA', 'IND'], 'East C': ['BOS', 'ATL', 'CHA', 'CHI', 'WSH'],
               'West A': ['DEN', 'HOU', 'PHX', 'DAL', 'UTAH'], 'West B': ['OKC', 'MIN', 'LAC', 'NO', 'MEM'], 'West C': ['SA', 'LAL', 'POR', 'GS', 'SAC'] }
   },
+  rootGuide: true,       // NFL weeks 12-18: a ROOTING GUIDE screen (this week's games the Bears and Eagles need), OUT-OF-TOWN on Matchup Stats on Sundays, THE RACE on the bar screen (?root=0 off)
   playoffPicture: true,  // a PLAYOFF PICTURE screen after the standings: NFL from week 9, others after the All-Star break (?picture=0 off)
   playoffPictureFrom: { nba: '02-16', nhl: '02-09', mlb: '07-16', wnba: '07-21' },   // month-day each season, about when the All-Star break ends
   cfpOdds: true,         // college football: a "CFP chances" screen after the Top 25 (the 25 best chances to make the playoff, ESPN's Football Power Index) (?cfpodds=0 off)
@@ -3710,6 +3733,7 @@ function readParams() {
     if (k === 'clips') CONFIG.clips = v !== '0';
     if (k === 'clipsound') CONFIG.clipSound = v !== '0';
     if (k === 'picture') CONFIG.playoffPicture = v !== '0';
+    if (k === 'root') CONFIG.rootGuide = v !== '0';
     if (k === 'nbacup') CONFIG.nbaCupOn = v !== '0';
     if (k === 'lines') CONFIG.linesScreen = v !== '0';
     if (k === 'headshots') CONFIG.headshots = v !== '0';
@@ -5654,7 +5678,7 @@ function buildPages() {
     var lg = order[i], wg = windowGames(lg);
     if (hiddenLeague(lg)) continue;                    // WNBA regular season: close games only (they have their own screen)
     if (lg === 'nfl' && singleNflNight()) {          // one primetime game: it has its own screen; this tab = standings + leaders
-      pages = pages.concat(perfPage()).concat(nflPowerPage()).concat(standingsPages(lg)).concat(postPages(lg));
+      pages = pages.concat(perfPage()).concat(nflPowerPage()).concat(standingsPages(lg)).concat(rootPage()).concat(postPages(lg));
       var lgrp = ['off', 'def'];
       for (var lq = 0; lq < lgrp.length; lq++) {
         var anyC = false;
@@ -5671,7 +5695,9 @@ function buildPages() {
       if (lg === 'ncaaf') pages = pages.concat(cfpOddsPage());
       if (lg === 'nfl') pages = pages.concat(perfPage()).concat(nflPowerPage());
       if (lg === 'epl') pages = pages.concat(eplTablePage());
-      pages = pages.concat(standingsPages(lg)).concat(postPages(lg));
+      pages = pages.concat(standingsPages(lg));
+      if (lg === 'nfl') pages = pages.concat(rootPage());
+      pages = pages.concat(postPages(lg));
       continue;
     }
     if (lg === 'ufc') {                               // COMBAT: a screen (or more) per event
@@ -5719,7 +5745,9 @@ function buildPages() {
     if (lg === 'nfl') pages = pages.concat(perfPage()).concat(nflPowerPage());
     if (lg === 'epl') pages = pages.concat(eplTablePage());
     if (lg === 'nba') pages = pages.concat(nbaLeadersPage());
-    pages = pages.concat(standingsPages(lg)).concat(postPages(lg));
+    pages = pages.concat(standingsPages(lg));
+    if (lg === 'nfl') pages = pages.concat(rootPage());
+    pages = pages.concat(postPages(lg));
   }
   try { pages = postFilter(pages); } catch (e) {}                   // the playoffs: no regular-season standings and stats (Dec 14)
   var gmaj = golfFeatured() ? golfPages() : [];                  // golf: a major while play is on comes back like a primetime game
@@ -6343,10 +6371,13 @@ function stPanels(ph, s, g, lg) {                          // the panels, with I
   if (play) { var K = []; for (i = 0; i < L.length; i++) if (L[i][0] !== 'tape') K.push(L[i]); L = K; }
   if (CONFIG.statsPics && s && stPics(s).length) { var at = 0; for (i = 0; i < L.length; i++) if (L[i][0] === 'scoring') at = i + 1; L.splice(at || L.length, 0, ['pics', 'IN PICTURES']); }
   if (CONFIG.statsLeague && s && s.league && s.league.length && !play) L.push(['league', stLeagueName(s.lg)]);
+  var oot = false; try { oot = rootOotOn(); } catch (e) {}
+  if (oot) L.push(['oot', 'OUT-OF-TOWN']);                                    // Sundays: the games your teams need (Dec 21)
   if (play) {                                          // the order it goes in: the game panels every pass, the pictures every Nth
     var sch = [], base = [], pic = -1, n = Math.max(1, CONFIG.statsPicsEvery || 1);
-    for (i = 0; i < L.length; i++) if (L[i][0] === 'pics') pic = i; else base.push(i);
-    for (var r = 0; r < n; r++) sch = sch.concat(base);
+    var oi = -1;
+    for (i = 0; i < L.length; i++) if (L[i][0] === 'pics') pic = i; else if (L[i][0] === 'oot') oi = i; else base.push(i);
+    for (var r = 0; r < n; r++) { sch = sch.concat(base); if (oi >= 0 && r % 2 === 0) sch.push(oi); }   // the out-of-town board every other pass
     if (pic >= 0) sch.push(pic);
     L.sched = sch;
   }
@@ -6638,6 +6669,7 @@ function statsPanelHTML(kind, pg, s) {
     };
     return '<div class="stk">BOX SCORE · TOP PERFORMERS</div><div class="sttwo">' + bx('away') + bx('home') + '</div>';
   }
+  if (kind === 'oot') return rootOotHTML() || '<div class="stempty">No games that matter right now</div>';
   if (kind === 'league') {
     var LN = s.league || [];
     if (!LN.length) return '<div class="stempty">No league news right now</div>';
@@ -6751,7 +6783,9 @@ function statsRender() {
   if (!el) { el = document.createElement('div'); el.id = 'statsv'; document.body.appendChild(el); }
   if (wrapSideOn()) { try { el.innerHTML = wrapStatsHTML(); } catch (e) { el.innerHTML = '<div class="stempty">The night\u2019s numbers are on their way\u2026</div>'; } return; }
   var pg = statsCur();
-  if (!pg) { el.innerHTML = '<div class="stnone"><b>MATCHUP STATS</b><span>No game on the matchup screen right now</span></div>'; stv.key = 'none'; return; }
+  if (!pg) { var oo = ''; try { oo = rootOotOn() ? rootOotHTML() : ''; } catch (e) {}
+    el.innerHTML = oo ? '<div class="stbar"><span class="stpill">MATCHUP STATS</span><span class="stsegs"><b>OUT-OF-TOWN</b></span></div><div class="stmain"><div class="stfit">' + oo + '</div></div>' : '<div class="stnone"><b>MATCHUP STATS</b><span>No game on the matchup screen right now</span></div>';
+    stv.key = 'none'; if (oo) statsFit(); return; }
   var g = pg.game, ph = statsPhase(g), s = stv.gid === g.id ? stv.sum : null, list = stPanels(ph, s, g, pg.lg);
   var pi = statsPi(list), segs = '';
   for (var i = 0; i < list.length; i++) segs += i === pi ? '<b>' + list[i][1] + '</b>' : '<span>' + list[i][1] + '</span>';
@@ -6773,7 +6807,8 @@ function statsTick() {
   var g = pg && pg.game, ph = g ? statsPhase(g) : '', s0 = g && stv.gid === g.id ? stv.sum : null, list = stPanels(ph, s0, g, pg && pg.lg);
   var pi = statsPi(list);
   if (s0) { try { stHighlight(pg, s0); } catch (e) {} }
-  var key = g ? [g.id, pi, stv.ver, ph, list[pi] && (list[pi][0] === 'pics' || list[pi][0] === 'league') ? Math.floor(new Date().getTime() / 10000) : '', g.detail, g.scores && g.scores.total ? g.scores.total.away + '-' + g.scores.total.home : ''].join('|') : 'none';
+  if (!g) { var ok = 'none|' + Math.floor(new Date().getTime() / 30000); if (ok !== stv.key) { try { statsRender(); } catch (e) {} stv.key = ok; } return; }   // no game: the out-of-town board can still update
+  var key = g ? [g.id, pi, stv.ver, ph, list[pi] && (list[pi][0] === 'pics' || list[pi][0] === 'league' || list[pi][0] === 'oot') ? Math.floor(new Date().getTime() / 10000) : '', g.detail, g.scores && g.scores.total ? g.scores.total.away + '-' + g.scores.total.home : ''].join('|') : 'none';
   if (key !== stv.key) { stv.key = key; try { statsRender(); } catch (e) {} }
 }
 /* ---- the lights: when the FanCave lights put on a show for a game, the screens put that game up ----
@@ -6949,7 +6984,7 @@ function rmSay() {                                  // this screen, to the remot
       var held = rm.pin && rmNow() < rm.pin.until ? rm.pin.until : (rm.page && rmNow() < rm.page.until ? rm.page.until : 0);
       var x = new XMLHttpRequest();
       x.open('POST', NTFY + rm.topic, true);
-      x.send(JSON.stringify({ cmd: 'here', from: rm.id, hp: hpNow(), screen: rmScreen(), name: CONFIG.screenName || '', showing: rmShowing(), held: held, rz: CONFIG.view === 'matchup' ? (rm.rzs ? rm.rzs : (rm.rz === null ? 'auto' : (rm.rz ? 'on' : 'off'))) : '' }));
+      x.send(JSON.stringify({ cmd: 'here', from: rm.id, hp: hpNow(), screen: rmScreen(), name: CONFIG.screenName || '', showing: rmShowing(), held: held, rz: CONFIG.view === 'matchup' ? (rm.rzs ? rm.rzs : (rm.rz === null ? 'auto' : (rm.rz ? 'on' : 'off'))) : '', race: (function () { try { return raceNote(); } catch (e) { return null; } })() }));
     } catch (e) {}
   }, 300 + Math.random() * 2200);
 }
@@ -7646,6 +7681,7 @@ function stakesFor(g, lg) {
     out.parts.push({ k: g.live ? 'AS IT STANDS' : 'NOW', v: now.t, cls: now.cls });
     if (w.t === l.t) out.parts.push({ k: 'WIN OR LOSE', v: w.t, cls: w.cls });
     else { out.parts.push({ k: 'WITH A WIN', v: w.t, cls: w.cls }); out.parts.push({ k: 'WITH A LOSS', v: l.t, cls: l.cls }); }
+    if (lg === 'nfl' && CONFIG.rootGuide) { try { var fr = firstRoundOf(me, win); if (fr) out.parts.push({ k: 'FIRST ROUND', v: fr.bye ? 'BYE' : (fr.home ? 'HOST ' : 'AT ') + String(fr.op.abbreviation).toUpperCase(), cls: 'fr', src: 'WITH A WIN' }); } catch (e) {} }   // Dec 21
   }
   var po = null;
   if (lg === 'nfl') for (i = 0; i < nflPower.list.length; i++) if (String(nflPower.list[i].team.abbreviation).toUpperCase() === me && nflPower.list[i].po !== null) po = nflPower.list[i].po;
@@ -9264,7 +9300,7 @@ function inPost(lg) {
 }
 function postFilter(pages) {
   var out = [];
-  for (var i = 0; i < pages.length; i++) { var p = pages[i]; if (p.lg && (p.stand || p.pic || p.rank || p.cfpodds || p.power || p.leaders || p.cup) && inPost(p.lg)) continue; out.push(p); }
+  for (var i = 0; i < pages.length; i++) { var p = pages[i]; if (p.lg && (p.stand || p.pic || p.root || p.rank || p.cfpodds || p.power || p.leaders || p.cup) && inPost(p.lg)) continue; out.push(p); }
   return out;
 }
 function postTeam(c, lg) {
@@ -16317,6 +16353,7 @@ function picHTML(lg) {
     for (i = 0; i < base.length; i++) for (k = 0; k < base[i].list.length; k++) was[String(base[i].list[k].r.team.abbreviation).toUpperCase()] = { k: k, kind: base[i].list[k].kind };
   }
   var notes = lg === 'nfl' ? nflClinchLines() : [];
+  if (lg === 'nfl') { try { notes = notes.concat(firstRoundLines(lv)); } catch (e) {} }   // if it ended today: the Wild Card game (Dec 21)
   if (pics.length === 1 && pics[0].list.length > 8) {                // one league-wide race: split it in two columns
     var L = pics[0].list, h = 8;
     pics = [{ title: pics[0].title, list: L.slice(0, h) }, { title: pics[0].title + ' (cont.)', list: L.slice(h) }];
@@ -16498,6 +16535,165 @@ function nflWeekLines(fav) {                           // "THIS WEEK" lines for 
     }
   }
   return out;
+}
+/* =========== THE ROOTING GUIDE (Dec 21, Jamie) ===========
+   This week's games that matter to the Bears and Eagles, who to root for and why, going your way or not. A team matters
+   when it can still swap places with yours (worst case: it wins out and yours loses out, or the other way) in a race
+   that counts: your division (until you clinch it), the top seeds (the No. 1 seed's bye first) when you lead your
+   division, a wild card when you don't. Root against the closer threat; the division first. Both of your teams in one
+   list: the same pick once, opposite picks as a split. No tiebreakers counted. Main ticker: a ROOTING GUIDE screen.
+   Matchup Stats: OUT-OF-TOWN on Sundays. The bar screen: THE RACE (Bears only), from the main ticker's check-in. ?root=0 off */
+function rootGap(d) { var a = Math.abs(d); return a === 0.5 ? 'half a game' : a === 1 ? 'a game' : a === 1.5 ? 'a game and a half' : a === 2 ? 'two games' : a === 2.5 ? 'two and a half games' : a === 3 ? 'three games' : a + ' games'; }
+function rootWhy(fav, x, nm) {
+  var T = nm[x.ab] || x.ab, F = nm[fav] || fav, gap = rootGap(x.d), goal;
+  if (x.race === 'div') { var dv = String(x.div || '').replace(/^(AFC|NFC)\s+/, ''); return x.d === 0 ? 'the ' + T + ' are tied with the ' + F + ' in the ' + dv : (x.d > 0 ? 'the ' + T + ' are ' + gap + ' back of the ' + F + ' in the ' + dv : 'the ' + T + ' lead the ' + F + ' by ' + gap + ' in the ' + dv); }
+  if (x.race === 'seed') { var tg = Math.min(x.mS, x.tS); goal = tg === 1 ? 'the No. 1 seed and the bye' : 'the No. ' + tg + ' seed'; }
+  else goal = x.mS <= 7 ? 'a wild card' : 'the last wild card';
+  return x.d === 0 ? 'the ' + T + ' are tied with the ' + F + ' for ' + goal : 'the ' + T + ' are ' + gap + (x.d > 0 ? ' behind' : ' ahead of') + ' the ' + F + ' for ' + goal;
+}
+function rootLive(a, h) {                              // the ticker's own copy of a game (fresher than the week's list): {as, hs, st, clk}
+  var L = (state.data.nfl && state.data.nfl.games) || [];
+  for (var i = 0; i < L.length; i++) { var g = L[i], t = g.scores && g.scores.total;
+    if (!g.teams || String(g.teams.away.abbreviation).toUpperCase() !== a || String(g.teams.home.abbreviation).toUpperCase() !== h) continue;
+    return { as: t ? num(t.away) : NaN, hs: t ? num(t.home) : NaN, st: isFinal(g) ? 'post' : (g.live ? 'in' : 'pre'), clk: String(g.detail || '') };
+  }
+  return null;
+}
+var ROOTC = { at: 0, v: null };
+function rootGuide() {                                 // (worked out at most every 15 seconds: the stats screen asks often)
+  var now = new Date().getTime();
+  if (now - ROOTC.at < 15000) return ROOTC.v;
+  ROOTC.at = now; ROOTC.v = null;
+  try { ROOTC.v = rootGuideNow(); } catch (e) {}
+  return ROOTC.v;
+}
+function rootGuideNow() {
+  if (!CONFIG.rootGuide || seasonPhase.nfl === 3 || seasonPhase.nfl === 4 || nflWeek() < 12 || !nflWk.games.length) return null;
+  var C = nflConfs(), favs = favList('nfl'), info = {}, nm = {}, seed = {}, k, i;
+  if (!C.length) return null;
+  var fin = nflFinalsSince(), hasF = false; for (k in fin) if (fin.hasOwnProperty(k)) hasF = true;
+  var P = playoffPicture('nfl', hasF ? fin : null);
+  for (i = 0; i < P.length; i++) for (k = 0; k < P[i].list.length; k++) seed[String(P[i].list[k].r.team.abbreviation).toUpperCase()] = +P[i].list[k].lab || 99;
+  for (i = 0; i < C.length; i++) for (var j = 0; j < C[i].length; j++) for (k = 0; k < C[i][j].rows.length; k++) { var r0 = C[i][j].rows[k]; info[r0.ab] = { r: r0, ci: i, dj: j, div: C[i][j].title }; nm[r0.ab] = r0.nm; }
+  var gp = function (x) { return x.w + x.t / 2; }, wants = {}, G = {}, FAV = {};
+  for (f = 0; f < favs.length; f++) FAV[String(favs[f]).toUpperCase()] = 1;
+  var canLead = function (T, ci, dj) {                 // a team that leads its division, or can still catch the leader
+    var L = C[ci][dj].rows, top = L[0]; for (var q = 1; q < L.length; q++) if (gp(L[q]) > gp(top)) top = L[q];
+    return T === top || gp(T) + (NFL_G - T.w - T.l - T.t) >= gp(top);
+  };
+  for (f = 0; f < favs.length; f++) {
+    var F = String(favs[f]).toUpperCase(), me = info[F];
+    if (!me) continue;
+    var cl = String(me.r.clinch || '').toLowerCase(), left = NFL_G - me.r.w - me.r.l - me.r.t, mS = seed[F] || 99, rel = {};
+    if (cl === 'e' || cl === '*' || left <= 0) continue;                // out, or home field locked: nothing to root for
+    for (j = 0; j < C[me.ci].length; j++) for (k = 0; k < C[me.ci][j].rows.length; k++) {
+      var T = C[me.ci][j].rows[k]; if (FAV[T.ab]) continue;                 // never root against one of your own
+      var tLeft = NFL_G - T.w - T.l - T.t, d = gp(me.r) - gp(T);
+      if (!(d >= 0 ? gp(T) + tLeft >= gp(me.r) : gp(me.r) + left >= gp(T))) continue;   // can't swap places any more
+      var tS = seed[T.ab] || 99, same = j === me.dj, race = '';
+      if (same && !/^[yz*]$/.test(cl)) race = 'div';
+      else if (!same && mS <= 4 && (tS <= 4 || canLead(T, me.ci, j))) race = 'seed';   // the top seeds: division leaders (and teams that can still become one)
+      else if (!same && mS > 4 && tS > 4) race = 'wc';
+      if (!race) continue;
+      var imp = (race === 'div' ? 3 : 2) - Math.abs(d) * 0.8 - (race === 'wc' && cl === 'x' ? 1 : 0) - (race === 'seed' && Math.min(mS, tS) > 1 ? 0.5 : 0);
+      if (imp <= 0) continue;
+      rel[T.ab] = { ab: T.ab, race: race, d: d, imp: imp, mS: mS, tS: tS, div: me.div };
+    }
+    for (i = 0; i < nflWk.games.length; i++) {
+      var g = nflWk.games[i];
+      if (FAV[g.a] || FAV[g.h]) continue;                                 // your own games are on the scores pages
+      var ra = rel[g.a], rh = rel[g.h];
+      if (!ra && !rh) continue;
+      var ag = !rh || (ra && ra.imp >= rh.imp) ? g.a : g.h, x = rel[ag];
+      G[g.id] = g; (wants[g.id] = wants[g.id] || []).push({ fav: F, root: ag === g.a ? g.h : g.a, why: rootWhy(F, x, nm), imp: x.imp });
+    }
+  }
+  var rows = [];
+  for (k in wants) if (wants.hasOwnProperty(k)) {
+    var W = wants[k].sort(function (p, q) { return q.imp - p.imp; }), g2 = G[k], split = false;
+    for (i = 1; i < W.length; i++) if (W[i].root !== W[0].root) split = true;
+    var why = split ? W.map(function (w) { return 'the ' + (nm[w.fav] || w.fav) + ' want the ' + (nm[w.root] || w.root) + ' (' + w.why + ')'; }).join('; ')
+                    : W[0].why + (W.length > 1 ? '; helps the ' + (nm[W[1].fav] || W[1].fav) + ' too' : '');
+    var lv = rootLive(g2.a, g2.h) || { as: g2.as, hs: g2.hs, st: g2.st, clk: '' };
+    rows.push({ id: k, a: g2.a, h: g2.h, t: g2.t, root: split ? '' : W[0].root, split: split, why: why, imp: W[0].imp, want: W, as: lv.as, hs: lv.hs, st: lv.st, clk: lv.clk });
+  }
+  rows.sort(function (p, q) { return (q.imp - p.imp) || (p.t - q.t); });
+  return { rows: rows, nm: nm, week: nflWeek() };
+}
+function rootState(x, root) {                          // good / bad / '' and the tag
+  root = root || x.root;
+  if (x.split || !root) return { c: '', tag: 'SPLIT' };
+  if (x.st === 'pre' || isNaN(x.as) || isNaN(x.hs)) return { c: '', tag: 'LATER' };
+  var me = root === x.a ? x.as : x.hs, op = root === x.a ? x.hs : x.as, post = x.st === 'post';
+  if (me === op) return { c: '', tag: post ? 'TIE' : 'TIED' };
+  return me > op ? { c: 'good', tag: post ? 'WENT YOUR WAY' : 'GOING YOUR WAY' } : { c: 'bad', tag: post ? 'DIDN\u2019T GO YOUR WAY' : 'NOT GOING YOUR WAY' };
+}
+function rootClock(x) { return x.st === 'post' ? 'FINAL' : x.st === 'in' ? String(x.clk || 'LIVE').toUpperCase() : timeStr(new Date(x.t)); }
+function rootPage() { var R = null; try { R = rootGuide(); } catch (e) {} return R && R.rows.length ? [{ lg: 'nfl', root: true, hold: CONFIG.standingsHoldSec + 8, num: 'root', of: 1, games: [] }] : []; }
+function rootHTML() {
+  var R = rootGuide(); if (!R || !R.rows.length) return '';
+  var L = R.rows.slice(0, 6), h = '<div class="rgd">';
+  for (var i = 0; i < L.length; i++) {
+    var x = L[i], S = rootState(x), pre = x.st === 'pre';
+    var why = x.split ? x.why.charAt(0).toUpperCase() + x.why.slice(1) : 'Root for the <b>' + esc(R.nm[x.root] || x.root) + '</b>: ' + esc(x.why);
+    if (x.split) why = esc(why);
+    h += '<div class="rgr ' + S.c + '"><div class="rgg">' + logoHTML({ abbreviation: x.a }, 'nfl') + '<span class="rga">' + esc(x.a) + '</span><span class="rgs">' + (pre ? '' : esc(String(x.as))) + '</span><span class="rgat">at</span><span class="rgs">' + (pre ? '' : esc(String(x.hs))) + '</span><span class="rga">' + esc(x.h) + '</span>' + logoHTML({ abbreviation: x.h }, 'nfl') +
+      '<span class="rgc' + (x.st === 'in' ? ' lv' : '') + '">' + esc(rootClock(x)) + '</span></div><div class="rgw">' + why + '.</div><span class="rgt">' + S.tag + '</span></div>';
+  }
+  return h + '<div class="rgn">Your own games are on the scores pages. Most important first. Worst-case math, no tiebreakers counted.</div></div>';
+}
+function rootOotHTML() {                               // Matchup Stats: OUT-OF-TOWN SCOREBOARD (Sundays)
+  var R = rootGuide(); if (!R || !R.rows.length) return '';
+  var L = R.rows.slice(0, 6), h = '<div class="stk">OUT-OF-TOWN SCOREBOARD<span class="stlnw">THE GAMES THE ' + esc(favList('nfl').map(function (f) { return String(R.nm[String(f).toUpperCase()] || f).toUpperCase(); }).join(' AND ')) + ' NEED</span></div><div class="oot">';
+  for (var i = 0; i < L.length; i++) {
+    var x = L[i], S = rootState(x), pre = x.st === 'pre';
+    var ln = function (ab, sc, lose) { return '<div class="ootl' + (lose ? ' dim' : '') + '">' + logoHTML({ abbreviation: ab }, 'nfl') + '<span>' + esc(ab) + '</span><b>' + (pre ? '' : esc(String(sc))) + '</b></div>'; };
+    h += '<div class="ootc ' + S.c + '">' + ln(x.a, x.as, !pre && x.as < x.hs) + ln(x.h, x.hs, !pre && x.hs < x.as) +
+      '<div class="ootk' + (x.st === 'in' ? ' lv' : '') + '">' + esc(rootClock(x)) + '</div><div class="ootw">' + (x.split ? 'Split: ' + esc(x.want.map(function (w) { return (R.nm[w.fav] || w.fav) + ' want ' + w.root; }).join(', ')) : 'Root for <b>' + esc(x.root) + '</b> \u00b7 ' + esc(x.why)) + '</div></div>';
+  }
+  return h + '</div>';
+}
+function rootOotOn() { return CONFIG.rootGuide && new Date().getDay() === 0 && !!rootOotHTML(); }   // any Sunday with games that matter
+/* "If it ended today": your teams' first playoff game, from a picture (lv: the results counted) */
+function firstRoundOf(ab, lv) {
+  var P = playoffPicture('nfl', lv), i, k;
+  for (i = 0; i < P.length; i++) for (k = 0; k < P[i].list.length; k++) {
+    var it = P[i].list[k]; if (String(it.r.team.abbreviation).toUpperCase() !== ab) continue;
+    if (it.kind === 'hunt') return null;
+    var s0 = +it.lab; if (s0 === 1) return { bye: true, s: 1 };
+    for (var q = 0; q < P[i].list.length; q++) if (+P[i].list[q].lab === 9 - s0) return { s: s0, home: s0 < 9 - s0, op: P[i].list[q].r.team };
+  }
+  return null;
+}
+function firstRoundLines(lv) {
+  var favs = favList('nfl'), out = [];
+  if (seasonPhase.nfl === 3) return out;
+  for (var i = 0; i < favs.length; i++) {
+    var ab = String(favs[i]).toUpperCase(), fr = firstRoundOf(ab, lv), nmF = ab;
+    if (!fr) continue;
+    var C = nflConfs(); for (var a = 0; a < C.length; a++) for (var b = 0; b < C[a].length; b++) for (var c = 0; c < C[a][b].rows.length; c++) if (C[a][b].rows[c].ab === ab) nmF = C[a][b].rows[c].nm;
+    out.push({ ab: ab, text: 'If it ended today: ' + nmF + (fr.bye ? ' get the No. 1 seed and the first-round bye' : (fr.home ? ' (' + fr.s + ') host the ' : ' (' + fr.s + ') at the ') + (fr.op.name || fr.op.abbreviation) + ' (' + (9 - fr.s) + ') in the Wild Card') });
+  }
+  return out;
+}
+/* the bar screen's THE RACE page (Bears only): the main ticker puts it in its check-in */
+function raceNote() {
+  if (!CONFIG.rootGuide || CONFIG.view === 'matchup' || CONFIG.statsView) return null;
+  var R = null; try { R = rootGuide(); } catch (e) {}
+  var F = 'CHI', C = nflConfs(), me = null, dv = '', i, j, k;
+  for (i = 0; i < C.length; i++) for (j = 0; j < C[i].length; j++) for (k = 0; k < C[i][j].rows.length; k++) if (C[i][j].rows[k].ab === F) { me = C[i][j].rows[k]; dv = C[i][j].title; }
+  if (!me || !R || seasonPhase.nfl === 3) return null;
+  var fr = null, cl = '', fin = nflFinalsSince(), hasF = false; for (k in fin) if (fin.hasOwnProperty(k)) hasF = true;
+  try { fr = firstRoundOf(F, hasF ? fin : null); } catch (e) {}
+  try { var CL = nflClinchLines(); for (i = 0; i < CL.length; i++) if (CL[i].ab === F) { cl = String(CL[i].text).replace(/^[^·]*·\s*/, '').replace(/^Bears\s+/, ''); break; } } catch (e) {}
+  try { var CL2 = nflClinchLines(), wk2 = ''; for (i = 0; i < CL2.length; i++) if (CL2[i].ab === F && /this week/.test(CL2[i].text)) { wk2 = String(CL2[i].text).replace(/^Bears\s+(also\s+)?/, ''); break; } if (wk2) cl = wk2; } catch (e) {}   // this week's scenario first
+  var sd = 0; try { var P = playoffPicture('nfl', hasF ? fin : null); for (i = 0; i < P.length; i++) for (k = 0; k < P[i].list.length; k++) if (String(P[i].list[k].r.team.abbreviation).toUpperCase() === F && P[i].list[k].kind !== 'hunt') sd = +P[i].list[k].lab; } catch (e) {}
+  var root = [];
+  for (i = 0; i < R.rows.length && root.length < 3; i++) for (k = 0; k < R.rows[i].want.length; k++) if (R.rows[i].want[k].fav === F) {
+    var x = R.rows[i]; root.push({ a: x.a, h: x.h, t: x.t, root: x.want[k].root, why: x.want[k].why, an: R.nm[x.a] || x.a, hn: R.nm[x.h] || x.h }); break;
+  }
+  return { seed: sd, rec: me.w + '-' + me.l + (me.t ? '-' + me.t : ''), div: dv, clinch: String(me.clinch || '').toLowerCase(), line: cl,
+           first: fr ? (fr.bye ? 'Bears get the No. 1 seed and the bye' : 'Bears ' + (fr.home ? 'host the ' : 'at the ') + (fr.op.name || fr.op.abbreviation) + ' in the Wild Card') : '', root: root, wk: R.week };
 }
 /* "Bears clinch with..." lines for your NFL teams, from the standings (before today's live games).
    Worst case, no tiebreakers counted: other teams are assumed to win every game they have left. */
@@ -17044,6 +17240,12 @@ function renderPage() {
     renderTabs(pg.lg);
     $('heading').innerHTML = '<span class="lg">NBA CUP</span><span class="sub">' + (cupStage() === 'groups' ? 'Group stage · ' + esc(CONFIG.nbaCup.groupLabel) : 'Knockout rounds') + '</span>';
     try { $('cards').innerHTML = cupHTML(); } catch (err) { $('cards').innerHTML = ''; }
+    return;
+  }
+  if (pg.root) {
+    renderTabs(pg.lg);
+    $('heading').innerHTML = '<span class="lg">NFL</span><span class="sub">Rooting Guide · Week ' + nflWeek() + ' · who the ' + esc(favList('nfl').map(function (f) { var R = rootGuide(); return (R && R.nm[String(f).toUpperCase()]) || f; }).join(' and ')) + ' need</span>';
+    try { $('cards').innerHTML = rootHTML(); } catch (err) { $('cards').innerHTML = ''; }
     return;
   }
   if (pg.pic) {
