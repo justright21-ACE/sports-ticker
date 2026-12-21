@@ -85,14 +85,14 @@
   #wm.mn { opacity: .1; }
   #wm.off { display: none; }
   #wm .the { font-size: 7rem; letter-spacing: 3rem; } #wm b { font-size: 30rem; line-height: .95; letter-spacing: 1.2rem; font-weight: normal; } #wm .on { font-size: 8.4rem; letter-spacing: 2.4rem; }
-  #wm .dm { font-size: 5rem; letter-spacing: 3rem; margin-bottom: 1rem; }
+  #wm .dm { line-height: 0; margin-bottom: -1rem; }
   /* the bar's sign (Dec 20): the name, speakeasy style, between pages */
   .sg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #0b0a08; color: #e8c77a; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
   .sg .fr { position: absolute; top: 4rem; left: 4rem; right: 4rem; bottom: 4rem; border: .4rem solid #8a6d32; }
   .sg .fr:after { content: ''; position: absolute; top: 1.4rem; left: 1.4rem; right: 1.4rem; bottom: 1.4rem; border: .15rem solid #5e4a22; }
-  .sg .dm { font-size: 4rem; letter-spacing: 2rem; color: #8a6d32; }
-  .sg .the { font-size: 4.4rem; letter-spacing: 1.6rem; margin: 2.4rem 0 0; color: #c9a75e; }
-  .sg h1 { font-size: 19rem; line-height: 1; letter-spacing: .8rem; color: #f0d48c; margin: .6rem 0; }
+  .sg .dm { color: #c9a75e; line-height: 0; }
+  .sg .the { font-size: 4.4rem; letter-spacing: 1.6rem; margin: .6rem 0 0; color: #c9a75e; }
+  .sg h1 { font-size: 17rem; line-height: 1; letter-spacing: .8rem; color: #f0d48c; margin: .6rem 0; }
   .sg .on { font-size: 5.6rem; letter-spacing: 1.4rem; color: #c9a75e; }
   .sg .rl { width: 60rem; height: .3rem; background: #8a6d32; margin: 3.4rem auto; }
   .sg p { font-size: 3.4rem; font-weight: 600; letter-spacing: .3rem; color: #d9c48f; } .sg p em { font-style: normal; color: #fff3cf; }
@@ -645,6 +645,17 @@ function factHTML(f) {
   return h + '</div>';
 }
 function barName() { return String((S.bar && S.bar.name) || '').trim(); }   // the bar's name (from the remote, kept on the tablet)
+/* the bar's mark (Dec 20, Jamie): a finger over the lips, "shh", in line art (drawn here, nobody's logo) */
+var SHH_N = 0;
+function shhSVG(rem) {
+  var id = 'shh' + (++SHH_N);
+  return '<svg class="shh" style="width:' + rem + 'rem;height:' + rem + 'rem" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">' +
+    '<defs><mask id="' + id + '"><rect width="200" height="200" fill="#fff"/><path d="M78 176 L78 46 A22 22 0 0 1 122 46 L122 176 Z" fill="#000"/></mask></defs>' +
+    '<g mask="url(#' + id + ')"><path d="M20 114 C32 96 44 80 58 76 C70 73 84 82 100 92 C116 82 130 73 142 76 C156 80 168 96 180 114 C150 164 50 164 20 114 Z" fill="currentColor" fill-opacity=".3"/>' +
+    '<path d="M28 114 C70 123 130 123 172 114" stroke-width="6"/></g>' +
+    '<path d="M83 170 L83 48 A17 17 0 0 1 117 48 L117 170"/><path d="M90 52 Q100 40 110 52 L110 64 Q100 70 90 64 Z" stroke-width="5"/>' +
+    '<path d="M90 104 Q100 108 110 104" stroke-width="4"/><path d="M90 140 Q100 144 110 140" stroke-width="4"/></svg>';
+}
 function nameParts() { var bn = barName(), m = bn.match(/^(the\s+)?(.+?)(\s+(?:on|at|of|in)\s+.+)?$/i) || []; return { the: !!m[1], mid: (m[2] || bn).toUpperCase(), on: m[3] ? m[3].trim().toUpperCase() : '' }; }
 function setWm() {                                    // the watermark: on every page but the sign itself (?wm=0 turns it off)
   var el = $('wm'), bn = barName(), show = !!bn && Q.wm !== '0' && curKey !== 'sign', top = $('pg').firstChild;
@@ -653,7 +664,7 @@ function setWm() {                                    // the watermark: on every
     if (bg && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)') { $('bgl').style.background = bg; top.style.background = 'transparent'; }
   }
   if (!show) { el.className = 'off'; return; }
-  var n = nameParts(), h = '<div class="dm A">&#9670; &#9670; &#9670;</div>' + (n.the ? '<div class="the A">THE</div>' : '') + '<b class="A"' + (n.mid.length > 9 ? ' style="font-size:' + Math.max(12, Math.round(30 * 9 / n.mid.length)) + 'rem"' : '') + '>' + esc(n.mid) + '</b>' + (n.on ? '<div class="on A">' + esc(n.on) + '</div>' : '');
+  var n = nameParts(), h = '<div class="dm">' + shhSVG(20) + '</div>' + (n.the ? '<div class="the A">THE</div>' : '') + '<b class="A"' + (n.mid.length > 9 ? ' style="font-size:' + Math.max(12, Math.round(30 * 9 / n.mid.length)) + 'rem"' : '') + '>' + esc(n.mid) + '</b>' + (n.on ? '<div class="on A">' + esc(n.on) + '</div>' : '');
   if (el.getAttribute('data-n') !== bn) { el.innerHTML = h; el.setAttribute('data-n', bn); }
   el.className = /^sb-/.test(curKey) ? 'g' : (/^(feat|menu)/.test(curKey) ? 'mn' : '');
 }
@@ -662,7 +673,7 @@ function signHTML() {                                 // e.g. "The Den on Main":
   var m = bn.match(/^(the\s+)?(.+?)(\s+(?:on|at|of|in)\s+.+)?$/i) || [], mid = (m[2] || bn).toUpperCase();
   var F = featured(), td = today();
   var line = td ? (td.g.state === 'in' ? esc(td.f[2]) + ' game on now' : td.g.state === 'pre' ? esc(td.f[2]) + ' at ' + clock(td.g.t) : esc(td.f[2]) + ' final') : esc(DAYL[new Date().getDay()]) + ' night';
-  return '<div class="sg"><div class="fr"></div><div class="dm A">&#9670; &#9670; &#9670;</div>' + (m[1] ? '<div class="the A">THE</div>' : '') +
+  return '<div class="sg"><div class="fr"></div><div class="dm">' + shhSVG(24) + '</div>' + (m[1] ? '<div class="the A">THE</div>' : '') +
     '<h1 class="A"' + (mid.length > 12 ? ' style="font-size:' + Math.max(9, Math.round(19 * 12 / mid.length)) + 'rem"' : '') + '>' + esc(mid) + '</h1>' + (m[3] ? '<div class="on A">' + esc(m[3].trim().toUpperCase()) + '</div>' : '') +
     '<div class="rl"></div><p>' + line.toUpperCase() + (F.length ? ' &middot; NOW POURING <em>' + esc(F[0].big.toUpperCase()) + '</em>' : '') + '</p></div>';
 }
