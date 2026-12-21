@@ -3,6 +3,13 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 20 2026: the bar's name
+- The remote's Bar menu section has **The bar's name**. It's kept on the tablet with the menu (never in the public repo). Once set, the bar screen shows it:
+  - a sign between pages, speakeasy style: black and gold, a double frame, "THE" small above the big middle word and the "on ..." part below (split on its own), with today's game and what's pouring under it;
+  - the drink pages' headline ("TODAY AT" / "TONIGHT AT" over the name) and the full menu's corner;
+  - the scoreboard's bottom-right corner.
+- Needs the tablet update (it stores the name); then REFRESH TVs.
+
 ## Dec 20 2026: drinks that fit the city (and the season)
 - The bar screen's drink of the day and the other team's drink now come from what the team's city drinks, not the team's colors: Chicago drinks bourbon (Old Fashioned first), Wisconsin an Old Fashioned or a cold one, Kentucky bourbon, Miami Cuban (rum, mint, lime), New Orleans the classics, Texas and the Southwest tequila with heat, the Bay Area the Lemon Drop, New York the Manhattan, Detroit gin and ginger, Atlanta peaches and sweet tea, the Northwest coffee and orchards, Canada rye and maple, and so on: 31 city profiles covering every NFL, NBA, NHL and MLB team and about 60 colleges. Teams with no profile still go by their colors.
 - Every drink on the menu is read for what's in it (spirit, fruit, mint, coffee, heat...), including bottles, beers, wine and canned cocktails added from the remote: known brands are recognized (Blanton's is bourbon, Spotted Cow is beer, Jeppson's is Malort, Bacardi is rum). Add a Mojito or a bottle of rum and Miami picks it up; add Spotted Cow and Wisconsin does.

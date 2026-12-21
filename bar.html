@@ -77,6 +77,17 @@
   .mn { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #14100c; color: #f6ecd8; }
   .mn .top { display: flex; align-items: baseline; padding: 4.4rem 7rem 0; }
   .mn .top h1 { font-size: 8.4rem; letter-spacing: .6rem; color: #f3d9a4; }
+  .mn .top h1 small { display: block; font-family: Inter, sans-serif; font-size: 2.6rem; font-weight: 600; letter-spacing: .8rem; margin-bottom: .4rem; opacity: .85; }
+  /* the bar's sign (Dec 20): the name, speakeasy style, between pages */
+  .sg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #0b0a08; color: #e8c77a; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .sg .fr { position: absolute; top: 4rem; left: 4rem; right: 4rem; bottom: 4rem; border: .4rem solid #8a6d32; }
+  .sg .fr:after { content: ''; position: absolute; top: 1.4rem; left: 1.4rem; right: 1.4rem; bottom: 1.4rem; border: .15rem solid #5e4a22; }
+  .sg .dm { font-size: 4rem; letter-spacing: 2rem; color: #8a6d32; }
+  .sg .the { font-size: 4.4rem; letter-spacing: 1.6rem; margin: 2.4rem 0 0; color: #c9a75e; }
+  .sg h1 { font-size: 19rem; line-height: 1; letter-spacing: .8rem; color: #f0d48c; margin: .6rem 0; }
+  .sg .on { font-size: 5.6rem; letter-spacing: 1.4rem; color: #c9a75e; }
+  .sg .rl { width: 60rem; height: .3rem; background: #8a6d32; margin: 3.4rem auto; }
+  .sg p { font-size: 3.4rem; font-weight: 600; letter-spacing: .3rem; color: #d9c48f; } .sg p em { font-style: normal; color: #fff3cf; }
   .mn .top span { margin-left: auto; font-size: 3.4rem; font-weight: 600; color: #c9a878; letter-spacing: .3rem; }
   .mn .rule { height: .4rem; background: #c9a878; margin: 1.6rem 7rem 0; opacity: .7; }
   .mn .zero { padding: 1.4rem 7rem 0; font-size: 3rem; font-style: italic; color: #c9b597; }
@@ -558,7 +569,8 @@ function sbHTML(lg, L, part, parts) {
   if (mlb) body = '<div class="cols"><div class="col">' + L.map(function (g, k) { return gm(g, k === 0); }).join('') + '</div></div>';
   else { var c1 = L.slice(0, 3), c2 = L.slice(3, 6); body = '<div class="cols"><div class="col">' + c1.map(function (g, k) { return gm(g, k === 0); }).join('') + '</div><div class="col">' + c2.map(function (g, k) { return gm(g, k === 0); }).join('') + '</div></div>'; }
   var nx = S.next.filter(function (x) { return x.g.state === 'pre'; })[0], ft = '';
-  if (nx) ft = '<div class="ft A"><b>NEXT</b>' + esc((nx.f[2] + ' ' + (nx.me === 'h' ? 'vs ' : 'at ') + (nx.g[nx.op].nick || nx.g[nx.op].nm)).toUpperCase()) + ' · ' + esc((DAYS[new Date(nx.g.t).getDay()] + ' ' + clock(nx.g.t)).toUpperCase()) + (nx.g.tv ? ' · ' + esc(nx.g.tv.toUpperCase()) : '') + '</div>';
+  if (barName()) ft += '<div class="ft A" style="left:auto;color:#e9c46a">' + esc(barName().toUpperCase()) + '</div>';
+  if (nx) ft += '<div class="ft A" style="right:auto"><b>NEXT</b>' + esc((nx.f[2] + ' ' + (nx.me === 'h' ? 'vs ' : 'at ') + (nx.g[nx.op].nick || nx.g[nx.op].nm)).toUpperCase()) + ' · ' + esc((DAYS[new Date(nx.g.t).getDay()] + ' ' + clock(nx.g.t)).toUpperCase()) + (nx.g.tv ? ' · ' + esc(nx.g.tv.toUpperCase()) : '') + '</div>';
   return '<div class="sb' + (mlb ? ' mlb' : '') + '"><div class="hd A">' + esc(LG[lg][1]) + ' · ' + DAYL[new Date().getDay()].toUpperCase() + (parts > 1 ? ' ' + (part + 1) + '/' + parts : '') + '<small>' + right + '</small></div>' + body + ft + '</div>';
 }
 function boardHTML() {
@@ -622,12 +634,23 @@ function factHTML(f) {
   if (f.row) h += '<div class="row">' + f.row.map(function (r) { return '<div><b class="A">' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join('') + '</div>';
   return h + '</div>';
 }
+function barName() { return String((S.bar && S.bar.name) || '').trim(); }   // the bar's name (from the remote, kept on the tablet)
+function signHTML() {                                 // "The Den on Main": THE / big middle / ON MAIN
+  var bn = barName(); if (!bn) return '';
+  var m = bn.match(/^(the\s+)?(.+?)(\s+(?:on|at|of|in)\s+.+)?$/i) || [], mid = (m[2] || bn).toUpperCase();
+  var F = featured(), td = today();
+  var line = td ? (td.g.state === 'in' ? esc(td.f[2]) + ' game on now' : td.g.state === 'pre' ? esc(td.f[2]) + ' at ' + clock(td.g.t) : esc(td.f[2]) + ' final') : esc(DAYL[new Date().getDay()]) + ' night';
+  return '<div class="sg"><div class="fr"></div><div class="dm A">&#9670; &#9670; &#9670;</div>' + (m[1] ? '<div class="the A">THE</div>' : '') +
+    '<h1 class="A"' + (mid.length > 12 ? ' style="font-size:' + Math.max(9, Math.round(19 * 12 / mid.length)) + 'rem"' : '') + '>' + esc(mid) + '</h1>' + (m[3] ? '<div class="on A">' + esc(m[3].trim().toUpperCase()) + '</div>' : '') +
+    '<div class="rl"></div><p>' + line.toUpperCase() + (F.length ? ' &middot; NOW POURING <em>' + esc(F[0].big.toUpperCase()) + '</em>' : '') + '</p></div>';
+}
 function featHTML() {
   var F = featured(), td = today();
   if (!F.length) return '';
   var right = td ? (td.f[2] + (td.g.state === 'in' ? ' · LIVE' : td.g.state === 'post' ? ' · FINAL' : ' GAME DAY')).toUpperCase() : DAYL[new Date().getDay()].toUpperCase();
   var n = drinks().length - F.length, strip = ((S.bar && S.bar.sections) || []).filter(function (s) { return s.strip; }).map(function (s) { return s.name; });
-  return '<div class="mn"><div class="top"><h1 class="A">' + (new Date().getHours() < 16 ? 'TODAY' : 'TONIGHT') + ' AT THE BAR</h1><span>' + esc(right) + '</span></div><div class="rule"></div>' +
+  var bn = barName(), tw = new Date().getHours() < 16 ? 'TODAY' : 'TONIGHT';
+  return '<div class="mn"><div class="top"><h1 class="A"' + (bn.length > 20 ? ' style="font-size:7rem"' : '') + '>' + (bn ? '<small>' + tw + ' AT</small>' + esc(bn.toUpperCase()) : tw + ' AT THE BAR') + '</h1><span>' + esc(right) + '</span></div><div class="rule"></div>' +
     (S.bar && S.bar.zero ? '<div class="zero">Every cocktail can be made with or without alcohol.</div>' : '') +
     '<div class="feat">' + F.map(function (c) {
       var big = c.big.toUpperCase(), sz = big.length > 30 ? ' style="font-size:6.2rem"' : (big.length > 22 ? ' style="font-size:7.2rem"' : '');
@@ -642,7 +665,7 @@ function menuPages() {                                // the full menu: up to 5 
   pages.forEach(function (C, k) {
     var last = k === pages.length - 1;
     P.push({ key: 'menu' + k, dur: 25, html: function () {
-      var h = '<div class="mn"><div class="top"><h1 class="A">THE MENU' + (pages.length > 1 ? ' ' + (k + 1) + '/' + pages.length : '') + '</h1><span>MADE TO ORDER</span></div><div class="rule"></div>';
+      var h = '<div class="mn"><div class="top"><h1 class="A">THE MENU' + (pages.length > 1 ? ' ' + (k + 1) + '/' + pages.length : '') + '</h1><span>' + esc(barName() ? barName().toUpperCase() : 'MADE TO ORDER') + '</span></div><div class="rule"></div>';
       h += '<div class="cols">' + C.map(function (s) {
         return '<div class="col"><h2 class="A">' + esc(s.name.toUpperCase()) + '</h2>' + s.items.map(function (it) { return '<div' + (o.indexOf(it.n) >= 0 ? ' class="out"' : '') + '>' + esc(it.n) + (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '</div>'; }).join('') + '</div>';
       }).join('') + '</div>';
@@ -668,9 +691,9 @@ function plan() {
   var sb = sbPages(), feat = featHTML() ? [{ key: 'feat', dur: 20, html: featHTML }] : [], menu = menuPages(), F = facts(), fact = [];
   if (held() && (feat.length || menu.length)) return [].concat(feat, menu);
   if (F.length) fact.push({ key: 'fact', dur: 16, html: function () { var L = facts(); if (!L.length) return ''; return factHTML(L[S.fact++ % L.length]); } });
-  var board = [{ key: 'board', dur: 25, html: boardHTML }];
-  if (liveAny()) return [].concat(sb, feat, sb, fact, sb, menu);
-  return [].concat(board, feat, fact, menu, sb);
+  var board = [{ key: 'board', dur: 25, html: boardHTML }], sign = barName() ? [{ key: 'sign', dur: 10, html: signHTML }] : [];
+  if (liveAny()) return [].concat(sb, feat, sb, fact, sb, sign, menu);
+  return [].concat(sign, board, feat, fact, menu, sb);
 }
 function next() {
   clearTimeout(pageT);

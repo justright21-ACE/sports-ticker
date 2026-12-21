@@ -146,6 +146,8 @@
     <div class="bbody" id="bbody" hidden>
       <label>Hold the bar screen on the drinks <small>(the specials and the full menu)</small></label>
       <div class="brow" id="bhold"><button class="glow" data-s="900">15 min</button><button class="glow" data-s="3600">1 hour</button><button class="glow" data-s="0">Until I say</button><button class="glow" data-s="off">Let go</button></div>
+      <label>The bar's name <small>(on the bar screen; kept on the tablet)</small></label>
+      <div class="brow"><input id="bname" maxlength="40" placeholder="e.g. The Den"><button class="glow" id="bnameSave">Save</button></div>
       <label>Game day special <small>(the bar board; blank: the drink of the day)</small></label>
       <div class="brow"><input id="bspec" maxlength="80" placeholder="e.g. Bear Down Old Fashioned"><button class="glow" id="bspecSave">Save</button><button class="glow" id="bspecClr">Clear</button></div>
       <label>Drink of the day</label>
@@ -217,7 +219,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-20d';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-20e';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -702,6 +704,7 @@ function drawBar() {
   $('bnow').textContent = n ? n + ' on the menu' + (out.length ? ' \u00b7 ' + out.length + ' out' : '') + (b.special ? ' \u00b7 special: ' + b.special : '') : 'No menu yet: open, then Load a menu file';
   $('bbody').hidden = !barOpen; $('barr').innerHTML = barOpen ? '&#9662;' : '&#9656;'; $('btog').setAttribute('aria-expanded', barOpen ? 'true' : 'false');
   if (document.activeElement !== $('bspec')) $('bspec').value = b.special || '';
+  if (document.activeElement !== $('bname')) $('bname').value = b.name || '';
   var dd = '<option value="">Automatic (from today\u2019s game)</option>';
   secs.forEach(function (s) { if (s.strip) return; dd += '<optgroup label="' + esc(s.name) + '">' + s.items.filter(function (it) { return out.indexOf(it.n) < 0; }).map(function (it) { return '<option' + (b.dotd === it.n ? ' selected' : '') + '>' + esc(it.n) + '</option>'; }).join('') + '</optgroup>'; });
   $('bdotd').innerHTML = dd;
@@ -729,6 +732,7 @@ $('bhold').querySelectorAll('button').forEach(function (x) { x.onclick = functio
   setTimeout(ping, 2500);
 }; });
 $('bspecSave').onclick = function () { barSend({ act: 'special', text: $('bspec').value }, $('bspec').value ? 'Special on the bar screen' : 'Special cleared'); };
+$('bnameSave').onclick = function () { barSend({ act: 'name', text: $('bname').value }, $('bname').value.trim() ? 'The bar is now ' + $('bname').value.trim() : 'Bar name cleared'); };
 $('bspecClr').onclick = function () { $('bspec').value = ''; barSend({ act: 'special', text: '' }, 'Special cleared: the drink of the day shows instead'); };
 $('bdotd').onchange = function () { barSend({ act: 'dotd', name: $('bdotd').value }, $('bdotd').value ? 'Drink of the day: ' + $('bdotd').value : 'Drink of the day: automatic'); };
 $('baddSec').onchange = function () { $('baddNew').hidden = $('baddSec').value !== '__new'; };

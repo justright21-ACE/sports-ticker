@@ -891,6 +891,8 @@ def bar_change(m):
             d['sections'] = bar_clean(m['menu'])
             d['zero'] = bool(m['menu'].get('zero'))
             d['out'] = [n for n in d['out'] if n in names()]
+        elif act == 'name':                                           # the bar's name (Dec 20)
+            d['name'] = str(m.get('text') or '').strip()[:40]
         elif act == 'special':
             d['special'] = str(m.get('text') or '').strip()[:80]
         elif act == 'dotd':
