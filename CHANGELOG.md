@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: the bar screen's scoreboard, a quick look
+- The bar screen is about the bar now, with a quick look at what's on. Its scoreboard shows football while there's football that day: every NFL game, plus the major college games (your teams, the playoff and New Year's Six bowls, ranked vs ranked). Minor bowls don't count.
+- On a day without football: only the big basketball and hockey games, and baseball's in summer. That means your teams (Spurs, Bulls, Blackhawks, White Sox), the playoffs, the play-in and the NBA Cup knockouts, rivalries (Bulls-Pistons, Blackhawks-Blues, Celtics-Lakers…), two of the league's best (both winning 62%+), the late-season race (March-April, both .500+), and major college hoops (both ranked, the tournament, USC and Wisconsin).
+- One page per league (6 games; yours first, then live), two leagues at most. With a game on, the rotation is now scores, the menu, the featured drinks, one more look at the score, the sign, a fact. With no game on, the scoreboard comes last.
+- TV-only: REFRESH TVs.
+
 ## Dec 21 2026: movie night, theater style
 - Movie night now dims the house like a theater: every light eases down over 10 seconds to a faint warm gold (6%; the bar lights 14% so you can see to pour). Lights that were off come on to the gold. When it ends (4 hours, or tap it off) they ease back to exactly how they were. A restart in the middle puts them back too. Settings in lights.json: movie_gold (on), movie_brightness, movie_bar_brightness, movie_fade (seconds).
 - The main ticker, the matchup screen and Matchup Stats go to a dim gold marquee with the bar's shh mark: NOW SHOWING · Quiet please on the main ticker, the bar's name on the matchup screen, THE BAR IS OPEN · Now pouring (what the bar screen is pouring) on Matchup Stats. The mark drifts a little every 4 minutes so nothing sits in one spot. Scores keep updating underneath. No touchdown videos or sound on those screens during the movie. A screen that starts mid-movie picks it up from the tablet. Preview: add &movie=1 to a TV link.

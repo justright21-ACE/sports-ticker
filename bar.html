@@ -159,8 +159,9 @@ var TOPIC = /^[a-z0-9]{6,24}$/.test(CODE) ? 'fancave-remote-' + CODE : '';
 var NAME = Q.name || '', CITY = Q.city || 'Chicago', ID = 'bar' + Math.floor(Math.random() * 1e9).toString(36);
 var ESPN = 'https://site.api.espn.com/apis/site/v2/sports/';
 var LG = { nfl: ['football/nfl', 'NFL', [9, 10, 11, 12, 1, 2]], ncaaf: ['football/college-football', 'COLLEGE FOOTBALL', [8, 9, 10, 11, 12, 1]],
-           mlb: ['baseball/mlb', 'MLB', [3, 4, 5, 6, 7, 8, 9, 10, 11]], nba: ['basketball/nba', 'NBA', [10, 11, 12, 1, 2, 3, 4, 5, 6]], nhl: ['hockey/nhl', 'NHL', [10, 11, 12, 1, 2, 3, 4, 5, 6]] };
-var ORDER = ['nfl', 'ncaaf', 'mlb', 'nba', 'nhl'];
+           mlb: ['baseball/mlb', 'MLB', [3, 4, 5, 6, 7, 8, 9, 10, 11]], nba: ['basketball/nba', 'NBA', [10, 11, 12, 1, 2, 3, 4, 5, 6]], nhl: ['hockey/nhl', 'NHL', [10, 11, 12, 1, 2, 3, 4, 5, 6]],
+           ncaam: ['basketball/mens-college-basketball', 'COLLEGE HOOPS', [11, 12, 1, 2, 3, 4]] };
+var ORDER = ['nfl', 'ncaaf', 'mlb', 'nba', 'nhl', 'ncaam'];
 var FAV = [['nfl', 'CHI', 'Bears', 'Bear Down'], ['nfl', 'PHI', 'Eagles', 'Fly Eagles'], ['ncaaf', 'USC', 'USC', 'Fight On'], ['ncaaf', 'WIS', 'Badgers', 'On Wisconsin'],
            ['mlb', 'CHW', 'White Sox', 'South Side'], ['mlb', 'CWS', 'White Sox', 'South Side'], ['nba', 'CHI', 'Bulls', 'Windy City'], ['nba', 'SA', 'Spurs', 'Go Spurs Go'], ['nhl', 'CHI', 'Blackhawks', 'One Goal']];
 /* the drink of the day fits the team's city and its fans (Dec 20, Jamie): Chicago drinks bourbon, Miami leans Cuban, New Orleans
@@ -337,14 +338,14 @@ function parseEv(lg, ev) {
     var t = x.team || {}, ls = [];
     for (var j = 0; j < (x.linescores || []).length; j++) ls.push(x.linescores[j].displayValue != null ? x.linescores[j].displayValue : x.linescores[j].value);
     return { ab: t.abbreviation || '', nm: t.shortDisplayName || t.displayName || '', nick: (lg === 'ncaaf' ? t.shortDisplayName || t.location : t.name) || t.shortDisplayName || '', color: t.color || '', alt: t.alternateColor || '', sc: x.score, ls: ls, hits: x.hits, err: x.errors,
-             rank: (x.curatedRank && x.curatedRank.current <= 25) ? x.curatedRank.current : 0 };
+             rank: (x.curatedRank && x.curatedRank.current <= 25) ? x.curatedRank.current : 0, rec: ((x.records || [])[0] || {}).summary || '' };
   };
   var A = side('away'), H = side('home');
   if (!A || !H) return null;
   var tv = ''; (c.broadcasts || []).forEach(function (b) { if (!tv && b.names && b.names[0]) tv = b.names[0]; });
   var note = ((c.notes || [])[0] || {}).headline || '';
   out = { lg: lg, id: String(ev.id), a: A, h: H, state: st.state || 'pre', per: (ev.status && ev.status.period) || 0, clk: (ev.status && ev.status.displayClock) || '',
-          detail: st.shortDetail || '', t: Date.parse(ev.date), tv: tv, note: note, fav: !!(isFav(lg, A.ab) || isFav(lg, H.ab)) };
+          detail: st.shortDetail || '', t: Date.parse(ev.date), tv: tv, note: note, post: !!(ev.season && ev.season.type === 3), fav: !!(isFav(lg, A.ab) || isFav(lg, H.ab)) };
   return out;
 }
 function loadGames(cb) {
@@ -352,13 +353,14 @@ function loadGames(cb) {
   ORDER.forEach(function (lg) {
     if (!inSeason(lg)) return;
     left++;
-    getJSON(ESPN + LG[lg][0] + '/scoreboard?dates=' + day + (lg === 'ncaaf' ? '&groups=80&limit=300' : '&limit=200') + '&_=' + Math.floor(now() / 15000), function (err, d) {
+    getJSON(ESPN + LG[lg][0] + '/scoreboard?dates=' + day + (lg === 'ncaaf' ? '&groups=80&limit=300' : lg === 'ncaam' ? '&groups=50&limit=400' : '&limit=200') + '&_=' + Math.floor(now() / 15000), function (err, d) {
       if (err) bad++;
       ((d && d.events) || []).forEach(function (ev) {
         var g = parseEv(lg, ev);
         if (!g) return;
         if (g.state !== 'in' && dayOf(g.t) !== day) return;                         // (a bowl week comes back whole: today's only)
         if (lg === 'ncaaf' && !g.fav && !g.a.rank && !g.h.rank && !/bowl|playoff|cfp|championship/i.test(g.note)) return;   // college: yours, the Top 25, bowls
+        if (lg === 'ncaam' && !bigGame(g)) return;                                  // college hoops: the big ones only (the bar screen's scoreboard)
         out.push(g);
       });
       if (--left === 0) {
@@ -378,7 +380,7 @@ function loadGames(cb) {
 function loadNext() {
   var from = plusDays(0), to = plusDays(21), out = [], left = 0;
   ORDER.forEach(function (lg) {
-    if (!inSeason(lg)) return;
+    if (!inSeason(lg) || lg === 'ncaam') return;
     left++;
     getJSON(ESPN + LG[lg][0] + '/scoreboard?dates=' + from + '-' + to + (lg === 'ncaaf' ? '&groups=80&limit=400' : '&limit=600'), function (err, d) {
       ((d && d.events) || []).forEach(function (ev) {
@@ -535,20 +537,57 @@ function featured() {                                 // the three drinks up fro
 }
 
 /* ---------- the pages ---------- */
-function liveAny() { for (var i = 0; i < S.games.length; i++) if (S.games[i].state === 'in') return true; return false; }
+/* the bar screen's scoreboard is a quick look, not the ticker (Dec 21, Jamie): football while there's football today; on a day
+   without it, only the big basketball and hockey games (and baseball's in summer): your teams (Spurs, Bulls, Blackhawks, White
+   Sox), the playoffs, rivalries, two of the league's best, the late-season race, and major college games (both ranked, the
+   tournament, USC and Wisconsin). One page per league, two at most. */
+var RIVAL = { nba: 'CHI-DET CHI-NY CHI-MIA CHI-CLE CHI-MIL BOS-LAL BOS-PHI BOS-NY LAL-LAC GS-CLE SA-DAL SA-HOU SA-LAL NY-BKN NY-MIA',
+              nhl: 'CHI-DET CHI-STL CHI-MIN CHI-NSH BOS-MTL TOR-MTL NYR-NYI NYR-NJ PIT-PHI PIT-WSH EDM-CGY COL-DET',
+              mlb: 'CHW-CHC NYY-BOS LAD-SF STL-CHC' };
+var HOOPS_FAV = ['USC', 'WIS'];
+function pct(lg, rec) {                                // how good a team is from its record ("20-8", hockey "20-10-3"); null early on
+  var n = String(rec || '').split('-'), w = +n[0], l = +n[1], o = +(n[2] || 0);
+  if (!(w + l + o >= 15)) return null;
+  return lg === 'nhl' ? (2 * w + o) / (2 * (w + l + o)) : w / (w + l);
+}
+function bigGame(g) {
+  var lg = g.lg, a = g.a.ab, h = g.h.ab, m = new Date().getMonth() + 1;
+  if (lg === 'nfl') return true;
+  if (lg === 'ncaaf') return g.fav || !!(g.a.rank && g.h.rank) || /playoff|cfp|national championship|rose bowl|sugar bowl|orange bowl|cotton bowl|peach bowl|fiesta bowl/i.test(g.note);
+  if (lg === 'ncaam') return HOOPS_FAV.indexOf(a) >= 0 || HOOPS_FAV.indexOf(h) >= 0 || !!(g.a.rank && g.h.rank) || g.post || /men's basketball championship|ncaa tournament|final four|first four/i.test(g.note);
+  if (g.fav || g.post || /play-?in|cup.*(quarter|semi|final|champ)/i.test(g.note)) return true;
+  if ((' ' + (RIVAL[lg] || '') + ' ').indexOf(' ' + a + '-' + h + ' ') >= 0 || (' ' + (RIVAL[lg] || '') + ' ').indexOf(' ' + h + '-' + a + ' ') >= 0) return true;
+  var pa = pct(lg, g.a.rec), ph = pct(lg, g.h.rec);
+  if (pa == null || ph == null) return false;
+  if (lg !== 'mlb' && pa >= 0.62 && ph >= 0.62) return true;                      // two of the league's best
+  if (lg === 'mlb') return m === 9 && pa >= 0.53 && ph >= 0.53;                 // September's race
+  return (m === 3 || m === 4) && pa >= 0.5 && ph >= 0.5;                          // March-April: the playoff race
+}
+function barGames() {                                  // what the scoreboard shows: football if there's any today, else the big ones
+  var big = S.games.filter(bigGame), fb = big.filter(function (g) { return g.lg === 'nfl' || g.lg === 'ncaaf'; });
+  return fb.length ? fb : big;
+}
+function liveAny() { var L = barGames(); for (var i = 0; i < L.length; i++) if (L[i].state === 'in') return true; return false; }
+function liveAll() { for (var i = 0; i < S.games.length; i++) if (S.games[i].state === 'in') return true; return false; }
 function sortGames(L) {
   var r = { 'in': 0, pre: 1, post: 2 };
   return L.slice().sort(function (x, y) { return (r[x.state] - r[y.state]) || ((y.fav ? 1 : 0) - (x.fav ? 1 : 0)) || (x.state === 'post' ? y.t - x.t : x.t - y.t); });
 }
-function sbPages() {                                  // a page per league with games today (football 6 a page, baseball 4), at most 2 each
-  var P = [];
+function barSort(L) {                                // yours first, then live, later, final
+  var r = { 'in': 0, pre: 1, post: 2 };
+  return L.slice().sort(function (x, y) { return ((y.fav ? 1 : 0) - (x.fav ? 1 : 0)) || (r[x.state] - r[y.state]) || (x.state === 'post' ? y.t - x.t : x.t - y.t); });
+}
+function sbPages() {                                  // one page per league (football 6 games, the rest 6, baseball 4): yours first, then live; two leagues at most
+  var B = barGames(), P = [];
   ORDER.forEach(function (lg) {
-    var L = sortGames(S.games.filter(function (g) { return g.lg === lg; }));
+    var L = B.filter(function (g) { return g.lg === lg; });
     if (!L.length) return;
-    var per = lg === 'mlb' ? 4 : 6;
-    for (var i = 0; i < L.length && i < per * 2; i += per) (function (chunk, part, parts) { P.push({ key: 'sb-' + lg + part, dur: 20, html: function () { return sbHTML(lg, chunk, part, parts); } }); })(L.slice(i, i + per), i / per, Math.min(2, Math.ceil(L.length / per)));
+    L = barSort(L);
+    var per = lg === 'mlb' ? 4 : 6, live = L.filter(function (g) { return g.state === 'in'; }).length;
+    P.push({ key: 'sb-' + lg + '0', dur: 20, rank: (L[0].fav ? 2 : 0) + (live ? 1 : 0), html: (function (lg) { return function () { return sbHTML(lg, null, 0, 1); }; })(lg) });
   });
-  return P;
+  P.sort(function (x, y) { return y.rank - x.rank; });
+  return P.slice(0, 2);
 }
 function stText(g) {
   if (g.state === 'pre') return clock(g.t);
@@ -556,7 +595,9 @@ function stText(g) {
   return String(g.detail || '').toUpperCase().replace(' - ', ' · ');
 }
 function sbHTML(lg, L, part, parts) {
-  var mlb = lg === 'mlb', reg = mlb ? 9 : (lg === 'nhl' ? 3 : 4), n = reg, i;
+  var B = barGames().filter(function (g) { return g.lg === lg; });
+  if (!L) { L = barSort(B).slice(0, lg === 'mlb' ? 4 : 6); if (!L.length) return ''; }
+  var mlb = lg === 'mlb', reg = mlb ? 9 : (lg === 'nhl' ? 3 : lg === 'ncaam' ? 2 : 4), n = reg, i;
   L.forEach(function (g) { n = Math.max(n, g.a.ls.length, g.h.ls.length); });
   var show = mlb ? 9 : Math.min(n, reg + 1), first = mlb ? Math.max(0, n - 9) : 0;
   var lab = '<div class="lab A"><span class="tm"></span>';
@@ -573,7 +614,7 @@ function sbHTML(lg, L, part, parts) {
     return h;
   };
   var gm = function (g, withLab) { return '<div class="gm">' + (withLab ? lab : '') + row(g, g.a, true) + row(g, g.h, false) + '</div>'; };
-  var lv = 0, fin = 0, pre = 0; S.games.forEach(function (g) { if (g.lg === lg) { if (g.state === 'in') lv++; else if (g.state === 'post') fin++; else pre++; } });
+  var lv = 0, fin = 0, pre = 0; L.forEach(function (g) { if (g.state === 'in') lv++; else if (g.state === 'post') fin++; else pre++; });
   var right = [lv ? lv + ' LIVE' : '', fin ? fin + ' FINAL' : '', pre ? pre + ' LATER' : ''].filter(function (x) { return x; }).join(' · ');
   var body;
   if (mlb) body = '<div class="cols"><div class="col">' + L.map(function (g, k) { return gm(g, k === 0); }).join('') + '</div></div>';
@@ -726,8 +767,8 @@ function plan() {
   if (held() && (feat.length || menu.length)) return [].concat(feat, menu);
   if (F.length) fact.push({ key: 'fact', dur: 16, html: function () { var L = facts(); if (!L.length) return ''; return factHTML(L[S.fact++ % L.length]); } });
   var board = [{ key: 'board', dur: 25, html: boardHTML }], sign = barName() ? [{ key: 'sign', dur: 10, html: signHTML }] : [];
-  if (liveAny()) return [].concat(sb, feat, sb, fact, sb, sign, menu);
-  return [].concat(sign, board, feat, fact, menu, sb);
+  if (liveAny()) return [].concat(sb, menu, feat, sb.slice(0, 1), sign, fact);   // a game on: a quick look at the score between the menu and the drinks
+  return [].concat(sign, board, feat, menu, fact, sb);
 }
 function next() {
   clearTimeout(pageT);
@@ -816,7 +857,7 @@ function refresh() { loadGames(redraw); }
 loadBar(); loadWx(); loadTrk(); loadStand(); loadNext(); listen();
 loadGames(function () { next(); });
 setInterval(refresh, 60000);
-setInterval(function () { if (liveAny()) refresh(); }, 20000);
+setInterval(function () { if (liveAll()) refresh(); }, 20000);
 setInterval(loadNext, 30 * 60000); setInterval(loadWx, 15 * 60000); setInterval(loadTrk, 60 * 60000); setInterval(loadStand, 3 * 3600000); setInterval(loadBar, 10 * 60000);
 setInterval(say, 4 * 60000);
 setInterval(function () { if (curKey === 'board') redraw(); }, 30000);
