@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 20 2026: the bar's drink pages in your team's colors, through the day
+- The bar screen's drink pages (the specials and the full menu) now wear the colors of the game of yours the bar is on: that team's main color, darkened, as the background, its other color for the headings and labels (a lighter main color when the other one is white or silver). No game of yours today, or all done: the house browns.
+- Which game changes through the day: one of yours that's live (your order breaks a tie), then the one that just ended for 90 minutes (unless the next one starts within 90 minutes), then the next one today. So a Bears noon game and a Spurs 7 PM game give a navy-and-orange BEAR DOWN menu through the afternoon and a black-and-silver GO SPURS GO menu in the evening.
+- The heading says TODAY AT THE BAR before 4 PM, TONIGHT after. TV-only: REFRESH TVs.
+
 ## Dec 20 2026: hold the bar screen on the drinks
 - The remote's Bar menu section has **Hold the bar screen on the drinks**: 15 min, 1 hour, Until I say, Let go. While held, the bar screen only takes turns between TONIGHT AT THE BAR and the full menu (a touchdown celebration still plays). It lasts through a refresh; BACK TO NORMAL lets go too. Now showing says "Drink menu (held)" with HELD. No tablet update needed.
 

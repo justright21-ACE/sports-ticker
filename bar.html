@@ -111,6 +111,7 @@
   @-webkit-keyframes pop { from { -webkit-transform: scale(.6); opacity: 0; } } @keyframes pop { from { transform: scale(.6); opacity: 0; } }
   #msg { position: absolute; left: 0; right: 0; bottom: 0; padding: 1rem 2rem; font-size: 2.4rem; color: rgba(255,255,255,.45); text-align: right; }
 </style>
+<style id="thm"></style>
 </head>
 <body>
 <div id="pg"><div class="ff"><div class="k">EDWARDS' SPORTS WIRE</div><h1 class="A">Getting the bar ready…</h1></div></div>
@@ -152,7 +153,8 @@ var BY_COLOR = { orange: ['Old Fashioned', 'Peach Cobbler', 'Golden Ace', 'Frost
                  purple: ['Aviation', 'Blackberry Margarita', 'Blueberry Lemon Drop'],
                  white: ['Lychee Martini', 'Frosted Ambrosia', 'Espresso Martini'] };
 var CLASSIC = ['Southside', 'Manhattan', 'Old Fashioned', 'Whiskey Sour'];
-var S = { games: [], next: [], wx: null, trk: null, stand: {}, bar: null, media: {}, fail: 0, dataAt: 0, heard: 0, errs: [], fact: 0, seen: {} };
+var DUR = { nfl: 3.25, ncaaf: 3.5, nba: 2.4, nhl: 2.6, mlb: 3 };
+var S = { liveSeen: {}, endAt: {}, games: [], next: [], wx: null, trk: null, stand: {}, bar: null, media: {}, fail: 0, dataAt: 0, heard: 0, errs: [], fact: 0, seen: {} };
 
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -212,6 +214,10 @@ function loadGames(cb) {
       if (--left === 0) {
         S.fail = bad && !out.length ? S.fail + 1 : 0;
         if (out.length || !bad) { S.games = out; S.dataAt = now(); }
+        out.forEach(function (g) {                                   // when each game ended (seen live: when it went final; else a guess)
+          if (g.state === 'in') S.liveSeen[g.id] = 1;
+          if (g.state === 'post' && !S.endAt[g.id]) S.endAt[g.id] = S.liveSeen[g.id] ? now() : g.t + (DUR[g.lg] || 3) * 3600000;
+        });
         if (cb) cb();
       }
     });
@@ -320,15 +326,48 @@ function seeded(L, salt, skip) {                      // the same pick all day
   var M = L.filter(function (x) { return skip.indexOf(x.n) < 0; });
   return M.length ? M[h % M.length] : null;
 }
-function today() {                                    // your team's game today (yours first, in your order), or null
-  for (var i = 0; i < FAV.length; i++) for (var j = 0; j < S.games.length; j++) {
-    var g = S.games[j];
-    if (g.lg !== FAV[i][0] || (g.a.ab !== FAV[i][1] && g.h.ab !== FAV[i][1])) continue;
-    if (g.state === 'post' && now() - g.t > 8 * 3600000) continue;
-    return { f: FAV[i], g: g, me: g.a.ab === FAV[i][1] ? g.a : g.h, op: g.a.ab === FAV[i][1] ? g.h : g.a };
-  }
-  return null;
+function today() {                                    // the game of yours the bar is on right now, or null (Dec 20: it changes through the day)
+  var C = [];                                         // 1. one of yours live (your order breaks a tie); 2. the one that just ended, for 90 minutes,
+  S.games.forEach(function (g) {                      //    unless the next one starts within 90 minutes; 3. the next one today
+    for (var i = 0; i < FAV.length; i++) if (g.lg === FAV[i][0] && (g.a.ab === FAV[i][1] || g.h.ab === FAV[i][1])) {
+      C.push({ f: FAV[i], g: g, rank: i, me: g.a.ab === FAV[i][1] ? g.a : g.h, op: g.a.ab === FAV[i][1] ? g.h : g.a });
+      break;
+    }
+  });
+  var live = C.filter(function (x) { return x.g.state === 'in'; }).sort(function (x, y) { return x.rank - y.rank; })[0];
+  if (live) return live;
+  var pre = C.filter(function (x) { return x.g.state === 'pre'; }).sort(function (x, y) { return (x.g.t - y.g.t) || (x.rank - y.rank); })[0];
+  var post = C.filter(function (x) { return x.g.state === 'post' && now() - (S.endAt[x.g.id] || x.g.t) < 90 * 60000; }).sort(function (x, y) { return (S.endAt[y.g.id] || 0) - (S.endAt[x.g.id] || 0); })[0];
+  if (post && (!pre || pre.g.t - now() > 90 * 60000)) return post;
+  return pre || null;
 }
+/* the drink pages wear the colors of that game's team (Dec 20): its main color, darkened, for the background; its other color
+   (or a lighter main color) for the labels. No game of yours: the house browns. */
+function rgbOf(h) { h = String(h || '').replace('#', ''); return /^[0-9a-f]{6}$/i.test(h) ? [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)] : null; }
+function mixC(a, b, t) { return [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)]; }
+function lumC(c) { var f = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }
+function conC(a, b) { var x = lumC(a), y = lumC(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+function satC(c) { var mx = Math.max(c[0], c[1], c[2]), mn = Math.min(c[0], c[1], c[2]); return mx ? (mx - mn) / mx : 0; }
+function cssC(c) { return 'rgb(' + c.join(',') + ')'; }
+function themeCSS(td) {
+  var p = td && rgbOf(td.me.color), a = td && rgbOf(td.me.alt), W = [255, 255, 255], K = [0, 0, 0];
+  if (!p) return '';
+  var bg = p, k = 0;
+  while (lumC(bg) > 0.05 && k++ < 30) bg = mixC(bg, K, 0.1);
+  if (lumC(bg) < 0.004) bg = mixC(K, W, 0.06);
+  var light = mixC(p, W, 0.4), acc;
+  if (a && satC(a) > 0.2 && conC(a, bg) >= 3) acc = a;
+  else if (satC(p) > 0.2 && conC(light, bg) >= 3) acc = light;
+  else acc = a && conC(a, bg) >= 3 ? a : [210, 210, 210];
+  var card = mixC(bg, W, 0.07), line = mixC(bg, W, 0.16), head = mixC(acc, W, 0.15), soft = mixC(bg, W, 0.72), why = mixC(bg, W, 0.82), out = mixC(bg, W, 0.35);
+  var R = function (sel, css) { return 'body ' + sel + ' { ' + css + ' }\n'; };
+  return R('.mn', 'background:' + cssC(bg) + '; color: #f6f6f6;') + R('.mn .top h1', 'color:' + cssC(head)) + R('.mn .top span', 'color:' + cssC(acc)) + R('.mn .rule', 'background:' + cssC(acc)) +
+    R('.mn .zero', 'color:' + cssC(soft)) + R('.mn .card', 'background:' + cssC(card) + '; border-color:' + cssC(line)) + R('.mn .card .k', 'color:' + cssC(acc)) + R('.mn .card .real', 'color:' + cssC(head)) +
+    R('.mn .card .sp', 'color:' + cssC(soft)) + R('.mn .card .why', 'color:' + cssC(why) + '; border-top-color:' + cssC(line)) + R('.mn .bot', 'color:' + cssC(soft)) + R('.mn .bot b', 'color:' + cssC(acc)) +
+    R('.mn .col h2', 'color:' + cssC(acc) + '; border-bottom-color:' + cssC(line)) + R('.mn .col div.out', 'color:' + cssC(out)) + R('.mn .col div small', 'color:' + cssC(soft)) +
+    R('.mn .strip > div', 'background:' + cssC(card)) + R('.mn .strip h3', 'color:' + cssC(head)) + R('.mn .strip h3 i', 'color:' + cssC(soft));
+}
+function applyTheme() { var el = $('thm'), css = themeCSS(today()); if (el && el.textContent !== css) el.textContent = css; }
 function featured() {                                 // the three drinks up front: the drink of the day, the other team's, a Chicago classic
   var L = drinks(), td = today(), used = [], out = [];
   if (!L.length) return out;
@@ -457,7 +496,7 @@ function featHTML() {
   if (!F.length) return '';
   var right = td ? (td.f[2] + (td.g.state === 'in' ? ' · LIVE' : td.g.state === 'post' ? ' · FINAL' : ' GAME DAY')).toUpperCase() : DAYL[new Date().getDay()].toUpperCase();
   var n = drinks().length - F.length, strip = ((S.bar && S.bar.sections) || []).filter(function (s) { return s.strip; }).map(function (s) { return s.name; });
-  return '<div class="mn"><div class="top"><h1 class="A">TONIGHT AT THE BAR</h1><span>' + esc(right) + '</span></div><div class="rule"></div>' +
+  return '<div class="mn"><div class="top"><h1 class="A">' + (new Date().getHours() < 16 ? 'TODAY' : 'TONIGHT') + ' AT THE BAR</h1><span>' + esc(right) + '</span></div><div class="rule"></div>' +
     (S.bar && S.bar.zero ? '<div class="zero">Every cocktail can be made with or without alcohol.</div>' : '') +
     '<div class="feat">' + F.map(function (c) {
       var big = c.big.toUpperCase(), sz = big.length > 30 ? ' style="font-size:6.2rem"' : (big.length > 22 ? ' style="font-size:7.2rem"' : '');
@@ -510,7 +549,7 @@ function next() {
   curKey = p ? p.key : '';
   var el = $('pg');
   el.className = 'out';
-  setTimeout(function () { el.innerHTML = html || el.innerHTML; el.className = ''; }, 600);
+  setTimeout(function () { applyTheme(); el.innerHTML = html || el.innerHTML; el.className = ''; }, 600);
   pageT = setTimeout(next, ((p && p.dur) || 20) * 1000);
 }
 function redraw() {                                   // new data while a page is up (the scoreboard's scores, the board's countdown)
