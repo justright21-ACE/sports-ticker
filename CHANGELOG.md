@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: the shh mark redrawn
+- Jamie: the lips wider and the finger lower. The lips are now wide, with the upper lip's bow showing and a fuller lower lip. The finger is side-on, tipped a little, rising just above the upper lip and ending at the bottom of the lower lip (no long shaft below). Same mark on the bar screen (sign and background) and the movie-night marquee. TV-only: REFRESH TVs.
+
 ## Dec 21 2026: the playoff race: who to root for
 - **Rooting guide** (main ticker, NFL weeks 12-18, right after the standings): this week's games that matter to the Bears and Eagles, who to root for and why ("Root for the Vikings: the Packers are a game back of the Bears in the North"), green while it's going your way, red when it isn't, then WENT / DIDN'T GO YOUR WAY. How it decides: a team matters when it can still swap places with yours (worst case) in a race that counts: your division until you clinch it, the top seeds (the No. 1 seed's bye first) when you lead your division (division leaders and the teams that can still catch theirs), a wild card when you don't. Root against the closer threat, the division first. The Bears and Eagles share one list: the same pick shows once ("helps the Eagles too"), opposite picks show as a split. Never against one of your own teams; your own games stay on the scores pages. No tiebreakers counted.
 - **Out-of-town scoreboard** (Matchup Stats, any Sunday with games that matter): the same games as live tiles, outlined green or red; every other pass while a game is on, and in place of "No game on the matchup screen".

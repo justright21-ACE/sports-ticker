@@ -777,13 +777,12 @@ function barName() { return String((S.bar && S.bar.name) || '').trim(); }   // t
 var SHH_N = 0;
 function shhSVG(rem) {
   var id = 'shh' + (++SHH_N);
-  return '<svg class="shh" style="width:' + rem + 'rem;height:' + rem + 'rem" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">' +
-    '<defs><mask id="' + id + '"><rect width="200" height="200" fill="#fff"/><path d="M74 180 L75 80 C71 52 81 22 102 19 C121 16 127 34 126 56 L126 180 Z" fill="#000"/></mask></defs>' +
-    '<g mask="url(#' + id + ')"><path d="M20 114 C32 96 44 80 58 76 C70 73 84 82 100 92 C116 82 130 73 142 76 C156 80 168 96 180 114 C150 164 50 164 20 114 Z" fill="currentColor" fill-opacity=".3"/>' +
-    '<path d="M28 114 C70 123 130 123 172 114" stroke-width="6"/></g>' +
-    '<path d="M81 174 L81 84 C77 60 84 30 102 25 C116 22 120 38 119 56 L119 174"/>' +   // the finger side-on, the way someone saying shh holds it
-    '<path d="M118 40 C111 44 109 54 110 66 C113 68 116 69 119 69" stroke-width="5"/>' +  // nail along its back edge, not facing you
-    '<path d="M81 108 C86 110 89 110 92 108" stroke-width="4"/><path d="M81 146 C86 148 89 148 92 146" stroke-width="4"/></svg>';
+  return '<svg class="shh" style="width:' + rem + 'rem;height:' + (rem * 2 / 3).toFixed(2) + 'rem" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">' +
+    '<defs><mask id="' + id + '"><rect width="240" height="160" fill="#fff"/><path d="M83 168 L83 60 C83 42 94 34 105 34 C117 34 125 44 125 62 L125 168 Z" fill="#000" transform="rotate(-10 104 138)"/></mask></defs>' +
+    '<g mask="url(#' + id + ')"><path d="M14 88 C36 76 62 56 92 52 C104 51 112 60 120 64 C128 60 136 51 148 52 C178 56 204 76 226 88 C184 92 150 92 120 96 C90 92 56 92 14 88 Z" fill="currentColor" fill-opacity=".3"/>' +   // wide lips: the upper with its bow, the lower fuller
+    '<path d="M16 92 C56 96 92 98 120 100 C148 98 184 96 224 92 C204 116 164 132 120 132 C76 132 36 116 16 92 Z" fill="currentColor" fill-opacity=".3"/></g>' +
+    '<g transform="rotate(-10 104 138)"><path d="M89 138 L89 62 C89 48 96 40 105 40 C113 40 119 48 119 62 L119 138"/>' +   // the finger, side-on and tipped a little, from the lips up (Dec 21: lower, the lips wider)
+    '<path d="M118 48 C112 52 111 60 112 70 C114 72 117 72 119 72" stroke-width="4"/><path d="M89 112 C93 114 97 114 100 112" stroke-width="3.5"/></g></svg>';
 }
 function nameParts() { var bn = barName(), m = bn.match(/^(the\s+)?(.+?)(\s+(?:on|at|of|in)\s+.+)?$/i) || []; return { the: !!m[1], mid: (m[2] || bn).toUpperCase(), on: m[3] ? m[3].trim().toUpperCase() : '' }; }
 function setWm() {                                    // the watermark: on every page but the sign itself (?wm=0 turns it off)
@@ -793,7 +792,7 @@ function setWm() {                                    // the watermark: on every
     if (bg && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)') { $('bgl').style.background = bg; top.style.background = 'transparent'; }
   }
   if (!show) { el.className = 'off'; return; }
-  var n = nameParts(), h = '<div class="dm">' + shhSVG(20) + '</div>' + (n.the ? '<div class="the A">THE</div>' : '') + '<b class="A"' + (n.mid.length > 9 ? ' style="font-size:' + Math.max(12, Math.round(30 * 9 / n.mid.length)) + 'rem"' : '') + '>' + esc(n.mid) + '</b>' + (n.on ? '<div class="on A">' + esc(n.on) + '</div>' : '');
+  var n = nameParts(), h = '<div class="dm">' + shhSVG(27) + '</div>' + (n.the ? '<div class="the A">THE</div>' : '') + '<b class="A"' + (n.mid.length > 9 ? ' style="font-size:' + Math.max(12, Math.round(30 * 9 / n.mid.length)) + 'rem"' : '') + '>' + esc(n.mid) + '</b>' + (n.on ? '<div class="on A">' + esc(n.on) + '</div>' : '');
   if (el.getAttribute('data-n') !== bn) { el.innerHTML = h; el.setAttribute('data-n', bn); }
   el.className = /^sb-/.test(curKey) ? 'g' : (/^(feat|menu)/.test(curKey) ? 'mn' : '');
 }
@@ -802,7 +801,7 @@ function signHTML() {                                 // e.g. "The Den on Main":
   var m = bn.match(/^(the\s+)?(.+?)(\s+(?:on|at|of|in)\s+.+)?$/i) || [], mid = (m[2] || bn).toUpperCase();
   var F = featured(), td = today();
   var line = td ? (td.g.state === 'in' ? esc(td.f[2]) + ' game on now' : td.g.state === 'pre' ? esc(td.f[2]) + ' at ' + clock(td.g.t) : esc(td.f[2]) + ' final') : esc(DAYL[new Date().getDay()]) + ' night';
-  return '<div class="sg"><div class="fr"></div><div class="dm">' + shhSVG(24) + '</div>' + (m[1] ? '<div class="the A">THE</div>' : '') +
+  return '<div class="sg"><div class="fr"></div><div class="dm">' + shhSVG(31) + '</div>' + (m[1] ? '<div class="the A">THE</div>' : '') +
     '<h1 class="A"' + (mid.length > 12 ? ' style="font-size:' + Math.max(9, Math.round(19 * 12 / mid.length)) + 'rem"' : '') + '>' + esc(mid) + '</h1>' + (m[3] ? '<div class="on A">' + esc(m[3].trim().toUpperCase()) + '</div>' : '') +
     '<div class="rl"></div><p>' + line.toUpperCase() + (F.length ? ' &middot; NOW POURING <em>' + esc(F[0].big.toUpperCase()) + '</em>' : '') + '</p></div>';
 }
