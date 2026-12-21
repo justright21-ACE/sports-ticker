@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: the shh mark: a top hat and a monocle
+- The mark is now a gentleman saying shh: a top hat (gold band), one eye closed, a monocle with a dotted chain over the other, the nose, and the off-center finger over the lips. Drawn for this (no character or mascot). Same on the bar sign, the bar's background and the movie-night marquee. TV-only: REFRESH TVs.
+
 ## Dec 21 2026: the shh mark: back to the original, finger off center, a nose
 - Back to the original mark (the side-on finger over the lips), with the finger moved left of center and a little lower, and a simple nose above the lips so it reads as a face. Same on the bar sign, the bar's background and the movie-night marquee. TV-only: REFRESH TVs.
 
