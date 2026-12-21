@@ -435,7 +435,7 @@ function loadStand() {
 }
 function loadBar() {
   if (!HUB) return;
-  getJSON(NTFY + 'bar?t=' + now(), function (err, d) { if (d) S.bar = d; });
+  getJSON(NTFY + 'bar?t=' + now(), function (err, d) { if (d) { S.bar = d; setTimeout(say, 3000); } });   // (and check in: what's pouring may have changed)
   getJSON(NTFY + 'media?t=' + now(), function (err, d) { if (d) S.media = d; });
 }
 
@@ -784,8 +784,9 @@ function say() {
   var err = S.errs.filter(function (e) { return now() - e.t < 3600000; });
   var hp = { f: S.fail, d: S.dataAt ? Math.round((now() - S.dataAt) / 1000) : 0, ln: S.heard ? Math.round((now() - S.heard) / 1000) : 0, e: err.length, em: err.length ? err[err.length - 1].m : '', w: window.innerWidth, h: window.innerHeight };
   var show = { feat: 'Drink specials', board: 'Bar board · next game', fact: 'Fun facts' }[curKey] || (/^sb-/.test(curKey) ? 'Scoreboard · ' + curKey.slice(3).replace(/\d+$/, '').toUpperCase() : (/^menu/.test(curKey) ? 'Drink menu' : 'Bar screen'));
-  var hd = held() ? (HOLD.ever ? now() + 30 * 86400000 : HOLD.until) : 0;
-  try { var x = new XMLHttpRequest(); x.open('POST', NTFY + TOPIC, true); x.send(JSON.stringify({ cmd: 'here', from: ID, hp: hp, screen: 'bar', name: NAME, showing: held() ? 'Drink menu (held)' : show, held: hd })); } catch (e) {}
+  var hd = held() ? (HOLD.ever ? now() + 30 * 86400000 : HOLD.until) : 0, pour = '';
+  try { var F = featured(); pour = F.length ? F[0].big : ''; } catch (e) {}           // what's pouring (movie night's Matchup Stats shows it)
+  try { var x = new XMLHttpRequest(); x.open('POST', NTFY + TOPIC, true); x.send(JSON.stringify({ cmd: 'here', from: ID, hp: hp, screen: 'bar', name: NAME, showing: held() ? 'Drink menu (held)' : show, held: hd, pour: pour })); } catch (e) {}
 }
 function onMsg(m) {
   if (!m || !m.cmd || m.cmd === 'here') return;

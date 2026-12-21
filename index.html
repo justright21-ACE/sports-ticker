@@ -284,6 +284,21 @@
   .cfpb .cfptro { position: absolute; right: -1%; top: 0; width: 20%; height: 100%; opacity: 0.2; text-align: center; pointer-events: none; }
   .cfpb .cfptro img { height: 100%; }
   #updated .hpw { color: #fff; background: #c62828; padding: 0 0.8vw; border-radius: 0.4vh; font-weight: 800; letter-spacing: 0.05vw; }
+  /* movie night (Dec 21): the bar's mark, a dim gold marquee over everything (no inset/gap/vars: old TV browsers) */
+  #movie { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2147483000; overflow: hidden; color: #b8974f; text-align: center;
+           background: #040303; background: radial-gradient(ellipse at 50% 45%, #16110a 0%, #060504 60%, #030303 100%); font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; }
+  #movie .A { font-family: 'Anton', Impact, 'Arial Narrow', sans-serif; font-weight: normal; }
+  #movie .mvf { position: absolute; top: 4vh; left: 2.3vw; right: 2.3vw; bottom: 4vh; border: 0.28vh solid rgba(201,167,94,.35); }
+  #movie .mvc { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+                -webkit-box-align: center; -webkit-align-items: center; align-items: center; -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center; }
+  #movie svg { color: #c9a75e; }
+  #movie .mvk { font-size: 3.7vh; letter-spacing: 2vh; color: #8a6d32; margin: 0 0 2.4vh 2vh; }
+  #movie svg + .mvk { margin: 2.4vh 0 0.6vh 2vh; }
+  #movie .mvn { font-size: 14vh; letter-spacing: 0.5vh; color: #c9a75e; line-height: 1; }
+  #movie .mvo { font-size: 4.3vh; letter-spacing: 1.9vh; color: #8a6d32; margin: 1.7vh 0 0 1.9vh; }
+  #movie .mvr { width: 29vw; height: 0.2vh; background: rgba(201,167,94,.35); margin: 4vh 0 3.2vh; }
+  #movie .mvs { font-size: 3.1vh; letter-spacing: 0.75vh; color: #7d6638; font-weight: 600; }
+  #movie .mvs b { color: #b8974f; }
   /* bowl season, video-game style (Dec 15): Anton (SIL OFL, fonts/) */
   @font-face { font-family: 'Anton'; src: url('fonts/Anton-Regular.ttf') format('truetype'); font-display: swap; }
   .ptv.gs { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; background: #05070d; }
@@ -3050,7 +3065,7 @@
   .narrow .wrteam h3, .narrow .wrlr h3 { font-size: 4.4vh; } .narrow .wrlr p { font-size: 2.8vh; } .narrow .wrnum b { font-size: 22vh; } .narrow .wropen h1 { font-size: 8vh; }
 
   /* ===== MATCHUP STATS (?view=stats) ===== */
-  body.sview > *:not(#statsv):not(#sthl):not(#shift):not(#tdrun) { display: none !important; }
+  body.sview > *:not(#statsv):not(#sthl):not(#shift):not(#tdrun):not(#movie) { display: none !important; }
   body.sview #tdrun { z-index: 95; }
   body.sview #tdclip { z-index: 96; position: fixed; }
   body.sview #shift { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 90; pointer-events: none; background: transparent !important; }
@@ -6840,6 +6855,7 @@ function lightsListen(since) {                    // one line to ntfy.sh for bot
     lights.es.onopen = function () {                 // tell the remote this screen is here (through the tablet: again after every reconnect)
       lights.retry = 0; lights.heard = new Date().getTime();
       if (rm.topic && (!rm.said || NTFY.indexOf('/hub/') > 0)) { rm.said = 1; rmSay(); }
+      movieCheck();
     };
     lights.es.onerror = function () {                // the browser retries a dropped line by itself; one it gave up on (refused, or the service is busy):
       if (lights.es && lights.es.readyState === 2) { // start over later, waiting longer each time (1, 2, 4... up to 15 minutes) so the house's screens
@@ -7055,7 +7071,66 @@ function hubTov(lg, g, team, to) {
                              team: team.abbreviation, kind: to.kind, play: String(to.id || '').slice(0, 240), t: now }));
   } catch (e) {}
 }
+/* =================== MOVIE NIGHT (Dec 21, Jamie) ===================
+   The remote's Movie night: the main ticker, the matchup screen and Matchup Stats go dark behind the bar's mark, a theater
+   marquee in dim gold (the bar screen keeps its scores). The tablet says so in its check-in ({cmd:'here', from:'lights',
+   movie}); a screen that starts mid-movie asks the tablet's check-in list. The mark drifts a little every few minutes so
+   nothing sits in one spot for hours. ?movie=1 shows it for a look. The bar's name comes from the tablet, never this file. */
+var movie = { on: false, name: '', pour: '', t: null };
+function movieSVG(px) {              // the bar's mark: a finger over the lips, "shh" (drawn for this, nobody's logo; the same as bar.html)
+  return '<svg style="width:' + px + 'vh;height:' + px + 'vh" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">' +
+    '<defs><mask id="mvm"><rect width="200" height="200" fill="#fff"/><path d="M74 180 L75 80 C71 52 81 22 102 19 C121 16 127 34 126 56 L126 180 Z" fill="#000"/></mask></defs>' +
+    '<g mask="url(#mvm)"><path d="M20 114 C32 96 44 80 58 76 C70 73 84 82 100 92 C116 82 130 73 142 76 C156 80 168 96 180 114 C150 164 50 164 20 114 Z" fill="currentColor" fill-opacity=".3"/>' +
+    '<path d="M28 114 C70 123 130 123 172 114" stroke-width="6"/></g>' +
+    '<path d="M81 174 L81 84 C77 60 84 30 102 25 C116 22 120 38 119 56 L119 174"/><path d="M118 40 C111 44 109 54 110 66 C113 68 116 69 119 69" stroke-width="5"/>' +
+    '<path d="M81 108 C86 110 89 110 92 108" stroke-width="4"/><path d="M81 146 C86 148 89 148 92 146" stroke-width="4"/></svg>';
+}
+function movieHTML() {
+  var e = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  var h;
+  if (CONFIG.view === 'matchup' && !CONFIG.statsView) {             // the matchup screen: the sign
+    var m = String(movie.name || '').match(/^(the\s+)?(.+?)(\s+(?:on|at|of|in)\s+.+)?$/i);
+    h = movieSVG(24) + (m ? (m[1] ? '<div class="mvk A">THE</div>' : '') + '<div class="mvn A">' + e(m[2].toUpperCase()) + '</div>' + (m[3] ? '<div class="mvo A">' + e(m[3].replace(/^\s+/, '').toUpperCase()) + '</div>' : '')
+                         : '<div class="mvk A" style="margin-top:3vh">NOW SHOWING</div>');
+  } else if (CONFIG.statsView) {                                     // Matchup Stats: the bar's open
+    h = '<div class="mvk A">THE BAR IS OPEN</div>' + movieSVG(28) + '<div class="mvr"></div><div class="mvs">' + (movie.pour ? 'NOW POURING <b>' + e(movie.pour.toUpperCase()) + '</b>' : 'QUIET PLEASE') + '</div>';
+  } else {                                                           // the main ticker: now showing
+    h = '<div class="mvk A">NOW SHOWING</div>' + movieSVG(28) + '<div class="mvr"></div><div class="mvs">QUIET PLEASE &middot; FEATURE IN PROGRESS</div>';
+  }
+  return '<div class="mvf"></div><div class="mvc" id="mvc">' + h + '</div>';
+}
+function movieDrift() {
+  var c = $('mvc'); if (!c) return;
+  c.style.marginLeft = Math.round((Math.random() - 0.5) * 8) + 'vw'; c.style.marginTop = Math.round((Math.random() - 0.5) * 8) + 'vh';
+}
+function movieDraw() {
+  var el = $('movie'); if (!el) return;
+  if (!movie.on) { el.style.display = 'none'; el.innerHTML = ''; clearInterval(movie.t); movie.t = null; return; }
+  el.innerHTML = movieHTML(); el.style.display = 'block'; movieDrift();
+  if (!movie.t) movie.t = setInterval(movieDrift, 4 * 60000);
+}
+function movieGet(path, then) {
+  if (NTFY.indexOf('/hub/') < 0) return;
+  try { var x = new XMLHttpRequest(); x.open('GET', NTFY + path, true); x.onload = function () { try { then(JSON.parse(x.responseText)); } catch (e) {} }; x.send(); } catch (e) {}
+}
+function movieSet(on) {
+  on = !!on;
+  if (on === movie.on) return;
+  movie.on = on; movieDraw();
+  if (!on) return;
+  movieGet('bar', function (b) { movie.name = String((b && b.name) || ''); movieDraw(); });
+  if (rm.topic) movieGet('status/' + rm.topic, function (L) {        // what the bar screen is pouring (its last check-in)
+    for (var i = 0; i < (L || []).length; i++) if (L[i] && L[i].screen === 'bar' && L[i].pour) { movie.pour = String(L[i].pour); movieDraw(); }
+  });
+}
+function movieCheck() {              // on start and after a reconnect: is it movie night? (the tablet's last check-in)
+  if (!rm.topic) return;
+  movieGet('status/' + rm.topic, function (L) {
+    for (var i = 0; i < (L || []).length; i++) if (L[i] && L[i].from === 'lights') movieSet(+L[i].movie > +L[i].at);
+  });
+}
 function rmMsg(m) {
+  if (m && m.cmd === 'here' && m.from === 'lights' && m.movie !== undefined) movieSet(+m.movie > 0);   // movie night on / over
   if (!m || !m.cmd || m.cmd === 'here') return;
   if (m.cmd === 'score') return hubScore(m);                           // one trigger (Dec 14)
   if (m.cmd === 'turnover' || m.cmd === 'mutd') return;               // (for the tablet's lights)
@@ -11529,6 +11604,7 @@ function clipFor(t, lg) {
   return CONFIG.clips && clips.list[nm] && clips.v[nm] ? clips.v[nm] : null;
 }
 function clipPlay(t, lg, swap, done) {
+  if (movie.on) return false;                                        // movie night: no clip (and no sound); the run plays, silent, behind the marquee
   var v = clipFor(t, lg), box = $('tdclip');
   if (!v || !box || tdr.on) return false;
   for (var i = 0; i < tdr.timers.length; i++) clearTimeout(tdr.timers[i]);
@@ -18265,9 +18341,11 @@ if (CONFIG.recTest) setTimeout(function () {                    // ?rectest=<hea
   recNext();
 }, 7000);
 verCheck(); setInterval(verCheck, 5 * 60000);
+if (/[?&]movie=1/.test(window.location.search)) { movie.name = 'The Den on Main'; movie.pour = 'Old Fashioned'; movie.on = true; movieDraw(); }
 if (CONFIG.fastRefreshSec) setInterval(fastRefresh, (CONFIG.view === 'matchup' && CONFIG.fastSideSec ? CONFIG.fastSideSec : CONFIG.fastRefreshSec) * 1000);   // Bears / USC live: every 10 s (the side screens, showing the game: every 5 s, Dec 17)
 setTimeout(function () { window.location.reload(); }, 6 * 3600000); // fresh start every 6 hours
 }
 </script>
+<div id="movie"></div>
 </body>
 </html>

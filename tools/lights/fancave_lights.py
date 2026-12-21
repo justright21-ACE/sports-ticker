@@ -2477,6 +2477,24 @@ class Watcher:
         top = max(5, min(100, int(self.cfg.get('glow_brightness', 60))))
         return ((c1, c2), top)                                        # steady: the bar lights split between the two colors (2 and 1), no pulsing
 
+    async def movie_dim(self, ips):
+        """Movie night: every light eases (movie_fade, 10 s) to a faint warm gold, movie_brightness % (6); the bar lights a little
+        brighter, movie_bar_brightness % (14), so you can see to pour. Lights that were off come on to the gold too."""
+        from kasa import Module
+        bar = self.bulbs.bar_ips()
+        ms = int(float(self.cfg.get('movie_fade', 10)) * 1000)
+
+        async def paint(d):
+            if Module.Light not in d.modules:
+                return
+            bri = int(self.cfg.get('movie_bar_brightness', 14) if d.host in bar else self.cfg.get('movie_brightness', 6))
+            if not d.is_on:
+                await d.modules[Module.Light].set_hsv(36, 75, 1)
+                await d.turn_on()
+            await d.modules[Module.Light].set_hsv(36, 75, max(1, min(100, bri)), transition=ms)
+
+        await self.bulbs._each(paint, ips)
+
     def kept(self, name, snap=None, drop=False):
         """How the lights were before the glow / red zone took them, kept in a file so a restart in the middle doesn't take the
         game's colors for "how they were" (Dec 16: the TV lights went back to Fresno State red after the bowl). snap: keep it;
@@ -2504,6 +2522,7 @@ class Watcher:
         saved, active, last, tick, order = None, False, None, 0, list(LEAGUES)
         bsaved = None                                                 # the bar lights as they were, while the red zone has them
         bar_last = None
+        gold = self.kept('movie')                                     # movie night: every light as it was before the gold (one from before a restart: put back)
         while True:
             await asyncio.sleep(2)
             tick += 1
@@ -2590,6 +2609,23 @@ class Watcher:
                     log('red zone over: the bar lights are back to how they were')
             except Exception as e:
                 log('red zone bar lights failed:', type(e).__name__, e)
+            try:                                                      # movie night (Dec 21, Jamie): the house lights down to a faint gold, like a theater
+                mv = bool(self.movie and now < self.movie)
+                if mv and gold is None and not self.off and not active and bsaved is None and not self.home_bar and not self.home_tv and not self.bulbs.busy:
+                    if self.cfg.get('movie_gold', True):
+                        ips = list(self.cfg['bulbs'])
+                        gold = await self.bulbs.snapshot(ips)
+                        self.kept('movie', gold)
+                        await self.movie_dim(ips)
+                        log('movie night: the lights ease down to gold')
+                elif not mv and gold is not None and not self.off and not self.bulbs.busy:
+                    await self.bulbs.restore_all(gold, int(float(self.cfg.get('movie_fade', 10)) * 1000), list(gold))
+                    gold = None
+                    self.kept('movie', drop=True)
+                    self.home_bar = self.home_tv = ''
+                    log('movie night over: the lights ease back to how they were')
+            except Exception as e:
+                log('movie night lights failed:', type(e).__name__, e)
             try:
                 if not pick:
                     if active and not self.post:                      # (a postgame coming: it does the easing back)
@@ -2745,7 +2781,7 @@ class Watcher:
                'movie': int(mv * 1000), 'quiet': bool(self.cfg.get('quiet_hours', True)), 'quietNow': quiet_now(self.cfg),
                'home': {'on': self.home_on, 'team': self.HOME_NAME.get(self.home_team()[0], ''), 'why': self.home_team()[1], 'now': bool(self.home_target())},
                'hold': int(self.hold * 1000) if self.hold and time.time() < self.hold else 0, 'off': self.off,
-               'showing': 'Lights OFF: nothing turns them on until you tap Lights on' if self.off else 'On hold: nothing changes the lights' if self.held() else 'Movie night: lights off' if mv else (('Only %s @ %s%s' % (f['away'], f['home'], ' + your teams' if self.cfg.get('focus_keep_my_teams', True) else '')) if f else
+               'showing': 'Lights OFF: nothing turns them on until you tap Lights on' if self.off else 'On hold: nothing changes the lights' if self.held() else 'Movie night: lights down to gold, screens on the marquee' if mv else (('Only %s @ %s%s' % (f['away'], f['home'], ' + your teams' if self.cfg.get('focus_keep_my_teams', True) else '')) if f else
                            ((self.sun['label'] + (' · closest finish now' if self.sun.get('close') else '')) if self.sun and self.sun.get('label') else 'Your teams + big games'))}
         if self.cfg.get('sound'):                                    # the remote shows its Sound row only once sound is turned on here
             msg['sound'] = {'mode': self.cfg.get('sound_mode', 'all'), 'vol': int(self.cfg.get('sound_volume', 9)), 'tools': self.sound.tools()}

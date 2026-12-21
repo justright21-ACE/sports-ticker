@@ -3,6 +3,13 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: movie night, theater style
+- Movie night now dims the house like a theater: every light eases down over 10 seconds to a faint warm gold (6%; the bar lights 14% so you can see to pour). Lights that were off come on to the gold. When it ends (4 hours, or tap it off) they ease back to exactly how they were. A restart in the middle puts them back too. Settings in lights.json: movie_gold (on), movie_brightness, movie_bar_brightness, movie_fade (seconds).
+- The main ticker, the matchup screen and Matchup Stats go to a dim gold marquee with the bar's shh mark: NOW SHOWING · Quiet please on the main ticker, the bar's name on the matchup screen, THE BAR IS OPEN · Now pouring (what the bar screen is pouring) on Matchup Stats. The mark drifts a little every 4 minutes so nothing sits in one spot. Scores keep updating underneath. No touchdown videos or sound on those screens during the movie. A screen that starts mid-movie picks it up from the tablet. Preview: add &movie=1 to a TV link.
+- The bar screen is unchanged: scores still show. No light shows, glow, home colors or sounds during the movie (as before).
+- Remote: the Movie night messages say what it does now. The bar screen's check-in now includes what's pouring.
+- Tablet update needed for the gold lights; TVs: REFRESH TVs.
+
 ## Dec 20 2026: the shh finger turned sideways
 - The finger in the shh mark is now side-on, the way someone saying shh actually holds it: rounded pad toward the front, nail along the back edge near the tip. TV-only: REFRESH TVs.
 
