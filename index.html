@@ -7113,24 +7113,26 @@ function hubTov(lg, g, team, to) {
    nothing sits in one spot for hours. ?movie=1 shows it for a look. The bar's name comes from the tablet, never this file. */
 var movie = { on: false, name: '', pour: '', t: null };
 function movieSVG(px) {              // the bar's mark: a finger over the lips, "shh" (drawn for this, nobody's logo; the same as bar.html)
-  return '<svg style="width:' + px + 'vh;height:' + (px * 2 / 3).toFixed(2) + 'vh" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">' +
-    '<defs><mask id="' + 'mvm' + '"><rect width="240" height="160" fill="#fff"/><path d="M87 178 L87 38 C87 20 97 12 107 12 C118 12 127 21 127 40 L127 178 Z" fill="#000" transform="rotate(-10 107 150)"/></mask></defs>' +
-    '<g mask="url(#' + 'mvm' + ')"><path d="M8 92 C30 74 58 38 92 32 C106 30 113 42 120 48 C127 42 134 30 148 32 C182 38 210 74 232 92 C190 98 152 98 120 102 C88 98 50 98 8 92 Z" fill="currentColor" fill-opacity=".42"/>' +   // wide lips: the upper with its bow, the lower fuller
-    '<path d="M10 98 C52 104 90 106 120 108 C150 106 188 104 230 98 C210 132 168 154 120 154 C72 154 30 132 10 98 Z" fill="currentColor" fill-opacity=".42"/></g>' +
-    '<g transform="rotate(-10 107 150)" stroke-width="5"><path d="M93 150 L93 40 C93 27 99 19 107 19 C115 19 121 27 121 40 L121 150"/>' +   // the finger, side-on and tipped a little, just over the lips (Dec 21: the lips bigger, the finger slimmer and lower)
-    '<path d="M120 26 C115 30 114 37 115 46 C116 48 118 48 121 48" stroke-width="3.5"/><path d="M93 118 C96 120 100 120 103 118" stroke-width="3"/></g></svg>';
+  return '<svg style="width:' + px + 'vh;height:' + px + 'vh" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">' +
+    '<defs><mask id="' + 'mvm' + '"><rect width="200" height="200" fill="#fff"/><path d="M74 180 L75 80 C71 52 81 22 102 19 C121 16 127 34 126 56 L126 180 Z" fill="#000" transform="translate(-26 14)"/></mask></defs>' +
+    '<g mask="url(#' + 'mvm' + ')"><path d="M20 114 C32 96 44 80 58 76 C70 73 84 82 100 92 C116 82 130 73 142 76 C156 80 168 96 180 114 C150 164 50 164 20 114 Z" fill="currentColor" fill-opacity=".3"/>' +
+    '<path d="M28 114 C70 123 130 123 172 114" stroke-width="6"/></g>' +
+    '<path d="M112 18 C112 34 107 44 101 52 C105 58 113 58 117 55 C121 58 127 56 127 52" stroke-width="5"/>' +   // a nose, so it reads as a face (Dec 21)
+    '<g transform="translate(-26 14)"><path d="M81 174 L81 84 C77 60 84 30 102 25 C116 22 120 38 119 56 L119 174"/>' +   // the finger side-on, off center, the way someone saying shh holds it
+    '<path d="M118 40 C111 44 109 54 110 66 C113 68 116 69 119 69" stroke-width="5"/>' +  // nail along its back edge, not facing you
+    '<path d="M81 108 C86 110 89 110 92 108" stroke-width="4"/><path d="M81 146 C86 148 89 148 92 146" stroke-width="4"/></g></svg>';
 }
 function movieHTML() {
   var e = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
   var h;
   if (CONFIG.view === 'matchup' && !CONFIG.statsView) {             // the matchup screen: the sign
     var m = String(movie.name || '').match(/^(the\s+)?(.+?)(\s+(?:on|at|of|in)\s+.+)?$/i);
-    h = movieSVG(40) + (m ? (m[1] ? '<div class="mvk A">THE</div>' : '') + '<div class="mvn A">' + e(m[2].toUpperCase()) + '</div>' + (m[3] ? '<div class="mvo A">' + e(m[3].replace(/^\s+/, '').toUpperCase()) + '</div>' : '')
+    h = movieSVG(26) + (m ? (m[1] ? '<div class="mvk A">THE</div>' : '') + '<div class="mvn A">' + e(m[2].toUpperCase()) + '</div>' + (m[3] ? '<div class="mvo A">' + e(m[3].replace(/^\s+/, '').toUpperCase()) + '</div>' : '')
                          : '<div class="mvk A" style="margin-top:3vh">NOW SHOWING</div>');
   } else if (CONFIG.statsView) {                                     // Matchup Stats: the bar's open
-    h = '<div class="mvk A">THE BAR IS OPEN</div>' + movieSVG(44) + '<div class="mvr"></div><div class="mvs">' + (movie.pour ? 'NOW POURING <b>' + e(movie.pour.toUpperCase()) + '</b>' : 'QUIET PLEASE') + '</div>';
+    h = '<div class="mvk A">THE BAR IS OPEN</div>' + movieSVG(30) + '<div class="mvr"></div><div class="mvs">' + (movie.pour ? 'NOW POURING <b>' + e(movie.pour.toUpperCase()) + '</b>' : 'QUIET PLEASE') + '</div>';
   } else {                                                           // the main ticker: now showing
-    h = '<div class="mvk A">NOW SHOWING</div>' + movieSVG(44) + '<div class="mvr"></div><div class="mvs">QUIET PLEASE &middot; FEATURE IN PROGRESS</div>';
+    h = '<div class="mvk A">NOW SHOWING</div>' + movieSVG(30) + '<div class="mvr"></div><div class="mvs">QUIET PLEASE &middot; FEATURE IN PROGRESS</div>';
   }
   return '<div class="mvf"></div><div class="mvc" id="mvc">' + h + '</div>';
 }
