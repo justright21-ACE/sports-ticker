@@ -78,6 +78,11 @@
   .mn .top { display: flex; align-items: baseline; padding: 4.4rem 7rem 0; }
   .mn .top h1 { font-size: 8.4rem; letter-spacing: .6rem; color: #f3d9a4; }
   .mn .top h1 small { display: block; font-family: Inter, sans-serif; font-size: 2.6rem; font-weight: 600; letter-spacing: .8rem; margin-bottom: .4rem; opacity: .85; }
+  /* the bar's name, faded into the back of every page (Dec 20): over the page, but so faint the page reads through it */
+  #wm { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; color: #fff; opacity: .045; z-index: 2; }
+  #wm.off { display: none; }
+  #wm .the { font-size: 7rem; letter-spacing: 3rem; } #wm b { font-size: 30rem; line-height: .95; letter-spacing: 1.2rem; font-weight: normal; } #wm .on { font-size: 8.4rem; letter-spacing: 2.4rem; }
+  #wm .dm { font-size: 5rem; letter-spacing: 3rem; margin-bottom: 1rem; }
   /* the bar's sign (Dec 20): the name, speakeasy style, between pages */
   .sg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #0b0a08; color: #e8c77a; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
   .sg .fr { position: absolute; top: 4rem; left: 4rem; right: 4rem; bottom: 4rem; border: .4rem solid #8a6d32; }
@@ -126,6 +131,7 @@
 </head>
 <body>
 <div id="pg"><div class="ff"><div class="k">EDWARDS' SPORTS WIRE</div><h1 class="A">Getting the bar ready…</h1></div></div>
+<div id="wm" class="off"></div>
 <div id="cele"></div>
 <div id="msg"></div>
 <script>
@@ -635,6 +641,14 @@ function factHTML(f) {
   return h + '</div>';
 }
 function barName() { return String((S.bar && S.bar.name) || '').trim(); }   // the bar's name (from the remote, kept on the tablet)
+function nameParts() { var bn = barName(), m = bn.match(/^(the\s+)?(.+?)(\s+(?:on|at|of|in)\s+.+)?$/i) || []; return { the: !!m[1], mid: (m[2] || bn).toUpperCase(), on: m[3] ? m[3].trim().toUpperCase() : '' }; }
+function setWm() {                                    // the watermark: on every page but the sign itself (?wm=0 turns it off)
+  var el = $('wm'), bn = barName(), show = !!bn && Q.wm !== '0' && curKey !== 'sign';
+  if (!show) { el.className = 'off'; return; }
+  var n = nameParts(), h = '<div class="dm A">&#9670; &#9670; &#9670;</div>' + (n.the ? '<div class="the A">THE</div>' : '') + '<b class="A"' + (n.mid.length > 9 ? ' style="font-size:' + Math.max(12, Math.round(30 * 9 / n.mid.length)) + 'rem"' : '') + '>' + esc(n.mid) + '</b>' + (n.on ? '<div class="on A">' + esc(n.on) + '</div>' : '');
+  if (el.getAttribute('data-n') !== bn) { el.innerHTML = h; el.setAttribute('data-n', bn); }
+  el.className = '';
+}
 function signHTML() {                                 // e.g. "The Den on Main": THE / big middle word / ON MAIN
   var bn = barName(); if (!bn) return '';
   var m = bn.match(/^(the\s+)?(.+?)(\s+(?:on|at|of|in)\s+.+)?$/i) || [], mid = (m[2] || bn).toUpperCase();
@@ -703,7 +717,7 @@ function next() {
   curKey = p ? p.key : '';
   var el = $('pg');
   el.className = 'out';
-  setTimeout(function () { applyTheme(); el.innerHTML = html || el.innerHTML; el.className = ''; }, 600);
+  setTimeout(function () { applyTheme(); el.innerHTML = html || el.innerHTML; el.className = ''; setWm(); }, 600);
   pageT = setTimeout(next, ((p && p.dur) || 20) * 1000);
 }
 function redraw() {                                   // new data while a page is up (the scoreboard's scores, the board's countdown)
