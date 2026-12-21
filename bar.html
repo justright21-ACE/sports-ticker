@@ -10,7 +10,8 @@
   @font-face { font-family: Anton; src: url('fonts/Anton-Regular.ttf'); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; color: #fff; font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  #pg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 1; -webkit-transition: opacity .6s; transition: opacity .6s; }
+  #bgl { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 0; }
+  #pg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 2; opacity: 1; -webkit-transition: opacity .6s; transition: opacity .6s; }
   #pg.out { opacity: 0; }
   .A { font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: normal; }
   /* scoreboard */
@@ -79,8 +80,9 @@
   .mn .top h1 { font-size: 8.4rem; letter-spacing: .6rem; color: #f3d9a4; }
   .mn .top h1 small { display: block; font-family: Inter, sans-serif; font-size: 2.6rem; font-weight: 600; letter-spacing: .8rem; margin-bottom: .4rem; opacity: .85; }
   /* the bar's name, faded into the back of every page (Dec 20): over the page, but so faint the page reads through it */
-  #wm { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; color: #fff; opacity: .08; z-index: 2; }
-  #wm.g { opacity: .13; color: #f3ead2; }   /* the green scoreboard needs more to show */
+  #wm { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; color: #fff; opacity: .08; z-index: 1; }
+  #wm.g { opacity: .3; color: #000; }   /* the green scoreboard: pressed in darker (light letters wash out on the bar monitor) */
+  #wm.mn { opacity: .1; }
   #wm.off { display: none; }
   #wm .the { font-size: 7rem; letter-spacing: 3rem; } #wm b { font-size: 30rem; line-height: .95; letter-spacing: 1.2rem; font-weight: normal; } #wm .on { font-size: 8.4rem; letter-spacing: 2.4rem; }
   #wm .dm { font-size: 5rem; letter-spacing: 3rem; margin-bottom: 1rem; }
@@ -99,7 +101,7 @@
   .mn .zero { padding: 1.4rem 7rem 0; font-size: 3rem; font-style: italic; color: #c9b597; }
  .mn .feat { display: flex; padding: 3.2rem 7rem 0; }
   .mn .feat > * + * { margin-left: 3.4rem; }
-  .mn .card { flex: 1; min-width: 0; background: #1f1913; border: .3rem solid #3b2f22; border-radius: 2.6rem; padding: 3.4rem 3.6rem; height: 54rem; display: flex; flex-direction: column; }
+  .mn .card { flex: 1; min-width: 0; background: rgba(255,255,255,.055); border: .3rem solid #3b2f22; border-radius: 2.6rem; padding: 3.4rem 3.6rem; height: 54rem; display: flex; flex-direction: column; }
   .mn .card .k { font-size: 2.6rem; font-weight: 600; letter-spacing: .5rem; color: #e5803a; }
   .mn .card .gd { font-size: 8.4rem; line-height: 1.02; color: #fff; margin-top: 1.6rem; letter-spacing: .1rem; }
   .mn .card .real { font-size: 3.6rem; font-weight: 600; color: #f3d9a4; margin-top: 2rem; }
@@ -116,7 +118,7 @@
   .mn .col div small { display: block; font-size: 2.2rem; font-weight: 500; color: #a8957a; }
  .mn .strip { position: absolute; left: 7rem; right: 7rem; bottom: 4.8rem; display: flex; }
   .mn .strip > * + * { margin-left: 3rem; }
-  .mn .strip > div { flex: 1; min-width: 0; background: #1f1913; border-radius: 2rem; padding: 2.2rem 3rem; }
+  .mn .strip > div { flex: 1; min-width: 0; background: rgba(255,255,255,.055); border-radius: 2rem; padding: 2.2rem 3rem; }
   .mn .strip h3 { font-size: 3.6rem; letter-spacing: .3rem; color: #f3d9a4; } .mn .strip h3 i { font-family: Inter, sans-serif; font-style: italic; font-size: 2.4rem; color: #b8a487; letter-spacing: 0; margin-left: 1rem; }
   .mn .strip p { font-size: 2.9rem; line-height: 1.35; font-weight: 600; margin-top: .6rem; }
   /* a touchdown for one of your teams */
@@ -131,6 +133,7 @@
 <style id="thm"></style>
 </head>
 <body>
+<div id="bgl"></div>
 <div id="pg"><div class="ff"><div class="k">EDWARDS' SPORTS WIRE</div><h1 class="A">Getting the bar ready…</h1></div></div>
 <div id="wm" class="off"></div>
 <div id="cele"></div>
@@ -508,10 +511,10 @@ function themeCSS(td) {
   var card = mixC(bg, W, 0.07), line = mixC(bg, W, 0.16), head = mixC(acc, W, 0.15), soft = mixC(bg, W, 0.72), why = mixC(bg, W, 0.82), out = mixC(bg, W, 0.35);
   var R = function (sel, css) { return 'body ' + sel + ' { ' + css + ' }\n'; };
   return R('.mn', 'background:' + cssC(bg) + '; color: #f6f6f6;') + R('.mn .top h1', 'color:' + cssC(head)) + R('.mn .top span', 'color:' + cssC(acc)) + R('.mn .rule', 'background:' + cssC(acc)) +
-    R('.mn .zero', 'color:' + cssC(soft)) + R('.mn .card', 'background:' + cssC(card) + '; border-color:' + cssC(line)) + R('.mn .card .k', 'color:' + cssC(acc)) + R('.mn .card .real', 'color:' + cssC(head)) +
+    R('.mn .zero', 'color:' + cssC(soft)) + R('.mn .card', 'background: rgba(255,255,255,.07); border-color:' + cssC(line)) + R('.mn .card .k', 'color:' + cssC(acc)) + R('.mn .card .real', 'color:' + cssC(head)) +
     R('.mn .card .sp', 'color:' + cssC(soft)) + R('.mn .card .why', 'color:' + cssC(why) + '; border-top-color:' + cssC(line)) + R('.mn .bot', 'color:' + cssC(soft)) + R('.mn .bot b', 'color:' + cssC(acc)) +
     R('.mn .col h2', 'color:' + cssC(acc) + '; border-bottom-color:' + cssC(line)) + R('.mn .col div.out', 'color:' + cssC(out)) + R('.mn .col div small', 'color:' + cssC(soft)) +
-    R('.mn .strip > div', 'background:' + cssC(card)) + R('.mn .strip h3', 'color:' + cssC(head)) + R('.mn .strip h3 i', 'color:' + cssC(soft));
+    R('.mn .strip > div', 'background: rgba(255,255,255,.07)') + R('.mn .strip h3', 'color:' + cssC(head)) + R('.mn .strip h3 i', 'color:' + cssC(soft));
 }
 function applyTheme() { var el = $('thm'), css = themeCSS(today()); if (el && el.textContent !== css) el.textContent = css; }
 function featured() {                                 // the three drinks up front: the drink of the day, the other team's, a Chicago classic
@@ -644,11 +647,15 @@ function factHTML(f) {
 function barName() { return String((S.bar && S.bar.name) || '').trim(); }   // the bar's name (from the remote, kept on the tablet)
 function nameParts() { var bn = barName(), m = bn.match(/^(the\s+)?(.+?)(\s+(?:on|at|of|in)\s+.+)?$/i) || []; return { the: !!m[1], mid: (m[2] || bn).toUpperCase(), on: m[3] ? m[3].trim().toUpperCase() : '' }; }
 function setWm() {                                    // the watermark: on every page but the sign itself (?wm=0 turns it off)
-  var el = $('wm'), bn = barName(), show = !!bn && Q.wm !== '0' && curKey !== 'sign';
+  var el = $('wm'), bn = barName(), show = !!bn && Q.wm !== '0' && curKey !== 'sign', top = $('pg').firstChild;
+  if (show && top && top.nodeType === 1) {               // behind the page, not over it: its background moves to the layer under the name
+    var bg = window.getComputedStyle(top).backgroundColor;
+    if (bg && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)') { $('bgl').style.background = bg; top.style.background = 'transparent'; }
+  }
   if (!show) { el.className = 'off'; return; }
   var n = nameParts(), h = '<div class="dm A">&#9670; &#9670; &#9670;</div>' + (n.the ? '<div class="the A">THE</div>' : '') + '<b class="A"' + (n.mid.length > 9 ? ' style="font-size:' + Math.max(12, Math.round(30 * 9 / n.mid.length)) + 'rem"' : '') + '>' + esc(n.mid) + '</b>' + (n.on ? '<div class="on A">' + esc(n.on) + '</div>' : '');
   if (el.getAttribute('data-n') !== bn) { el.innerHTML = h; el.setAttribute('data-n', bn); }
-  el.className = /^sb-/.test(curKey) ? 'g' : '';
+  el.className = /^sb-/.test(curKey) ? 'g' : (/^(feat|menu)/.test(curKey) ? 'mn' : '');
 }
 function signHTML() {                                 // e.g. "The Den on Main": THE / big middle word / ON MAIN
   var bn = barName(); if (!bn) return '';
@@ -722,7 +729,7 @@ function next() {
   pageT = setTimeout(next, ((p && p.dur) || 20) * 1000);
 }
 function redraw() {                                   // new data while a page is up (the scoreboard's scores, the board's countdown)
-  if (/^sb-|^board$/.test(curKey) && cyc[ci - 1]) { var h = cyc[ci - 1].html(); if (h) $('pg').innerHTML = h; }
+  if (/^sb-|^board$/.test(curKey) && cyc[ci - 1]) { var h = cyc[ci - 1].html(); if (h) { $('pg').innerHTML = h; setWm(); } }
 }
 
 /* ---------- a touchdown for one of your teams: your video (on the tablet), else a TOUCHDOWN card in its colors ---------- */

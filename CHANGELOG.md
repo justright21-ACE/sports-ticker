@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 20 2026: the bar's name pressed into the background
+- The faded name now sits behind each page instead of over it, so it never dims the scores or the text and can be much stronger. On the green scoreboard it's pressed in dark (light letters washed out on the bar monitor's green); on the dark pages it's a soft white. The drink cards and the menu's bottom boxes are see-through so the name shows behind them too. TV-only: REFRESH TVs.
+
 ## Dec 20 2026: the bar's name a little stronger
 - The faded name behind the bar screen's pages is easier to see: about 8% on the dark pages (was 4.5%) and 13% in cream on the green scoreboard, where the lighter green swallowed it. TV-only: REFRESH TVs.
 
