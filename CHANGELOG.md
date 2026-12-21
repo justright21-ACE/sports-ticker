@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 20 2026: the shh finger turned sideways
+- The finger in the shh mark is now side-on, the way someone saying shh actually holds it: rounded pad toward the front, nail along the back edge near the tip. TV-only: REFRESH TVs.
+
 ## Dec 20 2026: the shh mark
 - The bar has a mark: a finger over the lips ("shh"), in line art drawn for this (nobody's logo). It's gold at the top of the sign, in place of the diamonds, and part of the faded name behind every page. TV-only: REFRESH TVs.
 

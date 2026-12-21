@@ -650,11 +650,12 @@ var SHH_N = 0;
 function shhSVG(rem) {
   var id = 'shh' + (++SHH_N);
   return '<svg class="shh" style="width:' + rem + 'rem;height:' + rem + 'rem" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">' +
-    '<defs><mask id="' + id + '"><rect width="200" height="200" fill="#fff"/><path d="M78 176 L78 46 A22 22 0 0 1 122 46 L122 176 Z" fill="#000"/></mask></defs>' +
+    '<defs><mask id="' + id + '"><rect width="200" height="200" fill="#fff"/><path d="M74 180 L75 80 C71 52 81 22 102 19 C121 16 127 34 126 56 L126 180 Z" fill="#000"/></mask></defs>' +
     '<g mask="url(#' + id + ')"><path d="M20 114 C32 96 44 80 58 76 C70 73 84 82 100 92 C116 82 130 73 142 76 C156 80 168 96 180 114 C150 164 50 164 20 114 Z" fill="currentColor" fill-opacity=".3"/>' +
     '<path d="M28 114 C70 123 130 123 172 114" stroke-width="6"/></g>' +
-    '<path d="M83 170 L83 48 A17 17 0 0 1 117 48 L117 170"/><path d="M90 52 Q100 40 110 52 L110 64 Q100 70 90 64 Z" stroke-width="5"/>' +
-    '<path d="M90 104 Q100 108 110 104" stroke-width="4"/><path d="M90 140 Q100 144 110 140" stroke-width="4"/></svg>';
+    '<path d="M81 174 L81 84 C77 60 84 30 102 25 C116 22 120 38 119 56 L119 174"/>' +   // the finger side-on, the way someone saying shh holds it
+    '<path d="M118 40 C111 44 109 54 110 66 C113 68 116 69 119 69" stroke-width="5"/>' +  // nail along its back edge, not facing you
+    '<path d="M81 108 C86 110 89 110 92 108" stroke-width="4"/><path d="M81 146 C86 148 89 148 92 146" stroke-width="4"/></svg>';
 }
 function nameParts() { var bn = barName(), m = bn.match(/^(the\s+)?(.+?)(\s+(?:on|at|of|in)\s+.+)?$/i) || []; return { the: !!m[1], mid: (m[2] || bn).toUpperCase(), on: m[3] ? m[3].trim().toUpperCase() : '' }; }
 function setWm() {                                    // the watermark: on every page but the sign itself (?wm=0 turns it off)
