@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: fix: the bar screen said none of your teams play in the next three weeks
+- With the Bears playing this week and the Bulls tonight. It loaded the next games from each league's whole three-week scoreboard, big enough to time out on the Chromecast, and one bad load wiped the list. Now it reads each of your teams' own schedules (small; regular season and postseason). A team whose schedule doesn't load keeps the game it had, and an empty list looks again in 5 minutes instead of 30. This is the same list behind the scoreboard's NEXT footer, which went missing in a photo before.
+- TV-only: REFRESH TVs.
+
 ## Dec 21 2026: the bar screen's scoreboard, a quick look
 - The bar screen is about the bar now, with a quick look at what's on. Its scoreboard shows football while there's football that day: every NFL game, plus the major college games (your teams, the playoff and New Year's Six bowls, ranked vs ranked). Minor bowls don't count.
 - On a day without football: only the big basketball and hockey games, and baseball's in summer. That means your teams (Spurs, Bulls, Blackhawks, White Sox), the playoffs, the play-in and the NBA Cup knockouts, rivalries (Bulls-Pistons, Blackhawks-Blues, Celtics-Lakers…), two of the league's best (both winning 62%+), the late-season race (March-April, both .500+), and major college hoops (both ranked, the tournament, USC and Wisconsin).

@@ -331,20 +331,20 @@ function inSeason(lg) { return LG[lg][2].indexOf(new Date().getMonth() + 1) >= 0
 
 /* ---------- the scores: today's games in each league in season ---------- */
 function parseEv(lg, ev) {
-  var c = ev.competitions && ev.competitions[0], cs = (c && c.competitors) || [], st = (ev.status && ev.status.type) || {}, out = null;
+  var c = ev.competitions && ev.competitions[0], cs = (c && c.competitors) || [], es = ev.status || (c && c.status) || {}, st = es.type || {}, out = null;   // (a team's schedule keeps the status on the game)
   var side = function (ha) {
     var x = null; for (var i = 0; i < cs.length; i++) if (cs[i].homeAway === ha) x = cs[i];
     if (!x) return null;
     var t = x.team || {}, ls = [];
     for (var j = 0; j < (x.linescores || []).length; j++) ls.push(x.linescores[j].displayValue != null ? x.linescores[j].displayValue : x.linescores[j].value);
-    return { ab: t.abbreviation || '', nm: t.shortDisplayName || t.displayName || '', nick: (lg === 'ncaaf' ? t.shortDisplayName || t.location : t.name) || t.shortDisplayName || '', color: t.color || '', alt: t.alternateColor || '', sc: x.score, ls: ls, hits: x.hits, err: x.errors,
+    return { ab: t.abbreviation || '', nm: t.shortDisplayName || t.displayName || '', nick: (lg === 'ncaaf' ? t.shortDisplayName || t.location : t.name) || t.shortDisplayName || '', color: t.color || '', alt: t.alternateColor || '', sc: (x.score && typeof x.score === 'object') ? x.score.displayValue : x.score, ls: ls, hits: x.hits, err: x.errors,
              rank: (x.curatedRank && x.curatedRank.current <= 25) ? x.curatedRank.current : 0, rec: ((x.records || [])[0] || {}).summary || '' };
   };
   var A = side('away'), H = side('home');
   if (!A || !H) return null;
-  var tv = ''; (c.broadcasts || []).forEach(function (b) { if (!tv && b.names && b.names[0]) tv = b.names[0]; });
+  var tv = ''; (c.broadcasts || []).forEach(function (b) { if (!tv && b.names && b.names[0]) tv = b.names[0]; if (!tv && b.media && b.media.shortName) tv = b.media.shortName; });
   var note = ((c.notes || [])[0] || {}).headline || '';
-  out = { lg: lg, id: String(ev.id), a: A, h: H, state: st.state || 'pre', per: (ev.status && ev.status.period) || 0, clk: (ev.status && ev.status.displayClock) || '',
+  out = { lg: lg, id: String(ev.id), a: A, h: H, state: st.state || 'pre', per: es.period || 0, clk: es.displayClock || '',
           detail: st.shortDetail || '', t: Date.parse(ev.date), tv: tv, note: note, post: !!(ev.season && ev.season.type === 3), fav: !!(isFav(lg, A.ab) || isFav(lg, H.ab)) };
   return out;
 }
@@ -376,24 +376,41 @@ function loadGames(cb) {
   });
   if (!left && cb) cb();
 }
-/* your teams' next games (three weeks out: bowls too) */
+/* your teams' next games, three weeks out (bowls and playoffs too). Each team's own schedule (Dec 21: the league-wide three-week
+   scoreboards were big enough to time out on the Chromecast, and one bad load wiped them all: "no games on deck" with the Bears
+   and Bulls both playing). A team whose schedule doesn't load keeps the game it had. */
+var TEAM_ID = { 'nfl:CHI': '3', 'nfl:PHI': '21', 'ncaaf:USC': '30', 'ncaaf:WIS': '275', 'mlb:CHW': '4', 'nba:CHI': '4', 'nba:SA': '24', 'nhl:CHI': '4' };
 function loadNext() {
-  var from = plusDays(0), to = plusDays(21), out = [], left = 0;
-  ORDER.forEach(function (lg) {
-    if (!inSeason(lg) || lg === 'ncaam') return;
-    left++;
-    getJSON(ESPN + LG[lg][0] + '/scoreboard?dates=' + from + '-' + to + (lg === 'ncaaf' ? '&groups=80&limit=400' : '&limit=600'), function (err, d) {
-      ((d && d.events) || []).forEach(function (ev) {
-        var g = parseEv(lg, ev);
-        if (!g || g.state === 'post') return;
-        [['a', 'h'], ['h', 'a']].forEach(function (p) {
-          var f = isFav(lg, g[p[0]].ab);
-          if (!f) return;
-          for (var i = 0; i < out.length; i++) if (out[i].f === f) { if (out[i].g.t <= g.t) return; out.splice(i, 1); break; }
-          out.push({ f: f, g: g, me: p[0], op: p[1] });
+  var to = now() + 21 * 86400000, left = 0, best = {}, ok = {}, teams = [];
+  FAV.forEach(function (f) { var id = TEAM_ID[f[0] + ':' + f[1]]; if (id && inSeason(f[0])) teams.push([f, id]); });
+  var fin = function () {
+    if (--left) return;
+    var out = [];
+    teams.forEach(function (x) {
+      var k = x[0][0] + ':' + x[0][1];
+      if (ok[k]) { if (best[k]) out.push(best[k]); return; }
+      for (var i = 0; i < S.next.length; i++) if (S.next[i].f === x[0] && S.next[i].g.t > now() - 6 * 3600000) out.push(S.next[i]);   // didn't load: keep what it had
+    });
+    out.sort(function (x, y) { return x.g.t - y.g.t; });
+    S.next = out;
+    if (!out.length) setTimeout(loadNext, 5 * 60000);           // nothing yet: look again in 5 minutes, not 30
+  };
+  teams.forEach(function (x) {
+    var f = x[0], lg = f[0], k = lg + ':' + f[1];
+    ['2', '3'].forEach(function (type) {                        // the regular season and the postseason (bowls, playoffs)
+      left++;
+      getJSON(ESPN + LG[lg][0] + '/teams/' + x[1] + '/schedule?seasontype=' + type + '&_=' + Math.floor(now() / 1800000), function (err, d) {
+        if (!err && d) ok[k] = 1;
+        ((d && d.events) || []).forEach(function (ev) {
+          var g = parseEv(lg, ev);
+          if (!g || g.state === 'post' || !(g.t > now() - 6 * 3600000) || g.t > to) return;
+          var me = isFav(lg, g.a.ab) === f ? 'a' : isFav(lg, g.h.ab) === f ? 'h' : '';
+          if (!me) return;
+          if (best[k] && best[k].g.t <= g.t) return;
+          best[k] = { f: f, g: g, me: me, op: me === 'a' ? 'h' : 'a' };
         });
+        fin();
       });
-      if (--left === 0) { out.sort(function (x, y) { return x.g.t - y.g.t; }); S.next = out; }
     });
   });
 }
