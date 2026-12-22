@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: fix: the remote said the mark was loaded when the tablet hadn't kept it
+- A tablet without today's update answers OK and ignores the mark, so the remote said "loaded" while the bar screen kept the top hat. Now it checks the tablet's answer and says to update the tablet first.
+
 ## Dec 21 2026: the bar lights follow the ball, the TV lights the score
 - Jamie's call during Monday Night Football: the bar lights now show the team with the ball for the whole drive, not just inside the 20 (steady, split between its two colors, a bit brighter in the red zone). The TV string lights keep the score: the leader's colors in a premier game (tied: both teams trading), your team's glow in your games. Before, a red zone in a premier game took both. At halftime and after the final, the bar lights go back to the home colors. Your teams' games: the bar lights show the Bears (or Eagles…) on their drives and the other team on theirs.
 - `"bar_possession": false` in lights.json goes back to the red zone only. Tablet update needed.

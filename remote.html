@@ -221,7 +221,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-21b';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-21c';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -755,7 +755,9 @@ $('bfile').onchange = function () {
   var rd = new FileReader();
   rd.onload = function () {
     var m = null; try { m = JSON.parse(rd.result); } catch (e) {}
-    if (m && m.fancave === 'bar-mark') return barSend({ act: 'mark', mark: m }, 'The bar\u2019s mark is loaded');   // (the same button takes a mark file)
+    if (m && m.fancave === 'bar-mark') return barSend({ act: 'mark', mark: m }).then(function (d) {   // (the same button takes a mark file)
+      if (d) toast(d.mark ? 'The bar\u2019s mark is loaded' : 'Not saved: the tablet needs today\u2019s update, then load it again');   // (an older tablet says OK and ignores it)
+    });
     if (!m || !m.sections) return toast('That file isn\u2019t a menu');
     barSend({ act: 'load', menu: m }, 'Menu loaded: ' + m.sections.length + ' sections');
   };
