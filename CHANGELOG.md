@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: fix: the bar screen's background kept the old mark until a refresh
+- The faded name and mark behind every bar page were only redrawn when the bar's name changed, so a newly loaded mark showed on the sign but not behind the other pages until REFRESH TVs. Now a new mark redraws it right away.
+
 ## Dec 21 2026: fix: the remote said the mark was loaded when the tablet hadn't kept it
 - A tablet without today's update answers OK and ignores the mark, so the remote said "loaded" while the bar screen kept the top hat. Now it checks the tablet's answer and says to update the tablet first.
 

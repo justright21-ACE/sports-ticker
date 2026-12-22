@@ -798,7 +798,8 @@ function setWm() {                                    // the watermark: on every
   }
   if (!show) { el.className = 'off'; return; }
   var n = nameParts(), h = '<div class="dm">' + shhSVG(18) + '</div>' + (n.the ? '<div class="the A">THE</div>' : '') + '<b class="A"' + (n.mid.length > 9 ? ' style="font-size:' + Math.max(12, Math.round(30 * 9 / n.mid.length)) + 'rem"' : '') + '>' + esc(n.mid) + '</b>' + (n.on ? '<div class="on A">' + esc(n.on) + '</div>' : '');
-  if (el.getAttribute('data-n') !== bn) { el.innerHTML = h; el.setAttribute('data-n', bn); }
+  var mk = S.bar && S.bar.mark, key = bn + '|' + (mk ? String(mk.vb) + ':' + (mk.paths || []).length + ':' + String(mk.name || '') : 'hat');   // (a new mark redraws it too, Dec 21)
+  if (el.getAttribute('data-n') !== key) { el.innerHTML = h; el.setAttribute('data-n', key); }
   el.className = /^sb-/.test(curKey) ? 'g' : (/^(feat|menu)/.test(curKey) ? 'mn' : '');
 }
 function signHTML() {                                 // e.g. "The Den on Main": THE / big middle word / ON MAIN
