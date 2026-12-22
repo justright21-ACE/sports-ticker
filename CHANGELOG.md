@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: THE RACE on the bar shows only games still to come
+
+- It was listing Sunday's finished games under ROOT FOR. Now ROOT FOR is only games still to come or on now. Once all of the week's games that matter are played, the page shows HOW IT WENT instead: each one with the final score, "Went your way" / "Didn't go your way" and why it mattered. A game that ends between the ticker's check-ins drops off ROOT FOR right away.
+
 ## Dec 21 2026: The Samsung opens its browser, not Netflix
 
 - My mistake: the list of browser app IDs had 3201907018807 in it, which is Netflix. That's why the Samsung kept opening Netflix (and why it came back 20 seconds later, when the tablet brought "the browser" back to the front). The list is now the built-in browser (org.tizen.browser) and Samsung Internet (3202010022079); Netflix is never kept as the browser, and a tablet that already kept it forgets it.

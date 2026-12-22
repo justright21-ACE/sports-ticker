@@ -16699,12 +16699,15 @@ function raceNote() {
   try { var CL = nflClinchLines(); for (i = 0; i < CL.length; i++) if (CL[i].ab === F) { cl = String(CL[i].text).replace(/^[^·]*·\s*/, '').replace(/^Bears\s+/, ''); break; } } catch (e) {}
   try { var CL2 = nflClinchLines(), wk2 = ''; for (i = 0; i < CL2.length; i++) if (CL2[i].ab === F && /this week/.test(CL2[i].text)) { wk2 = String(CL2[i].text).replace(/^Bears\s+(also\s+)?/, ''); break; } if (wk2) cl = wk2; } catch (e) {}   // this week's scenario first
   var sd = 0; try { var P = playoffPicture('nfl', hasF ? fin : null); for (i = 0; i < P.length; i++) for (k = 0; k < P[i].list.length; k++) if (String(P[i].list[k].r.team.abbreviation).toUpperCase() === F && P[i].list[k].kind !== 'hunt') sd = +P[i].list[k].lab; } catch (e) {}
-  var root = [];
-  for (i = 0; i < R.rows.length && root.length < 3; i++) for (k = 0; k < R.rows[i].want.length; k++) if (R.rows[i].want[k].fav === F) {
-    var x = R.rows[i]; root.push({ a: x.a, h: x.h, t: x.t, root: x.want[k].root, why: x.want[k].why, an: R.nm[x.a] || x.a, hn: R.nm[x.h] || x.h }); break;
+  var root = [], done = [];                           // games still to come or on now: ROOT FOR. Finished ones (Dec 21, Jamie: the bar
+  for (i = 0; i < R.rows.length; i++) for (k = 0; k < R.rows[i].want.length; k++) if (R.rows[i].want[k].fav === F) {   // showed Sunday's games as
+    var x = R.rows[i], it = { a: x.a, h: x.h, t: x.t, root: x.want[k].root, why: x.want[k].why, an: R.nm[x.a] || x.a, hn: R.nm[x.h] || x.h,   // still to root for)
+                              st: x.st, as: x.as, hs: x.hs };
+    (x.st === 'post' ? done : root).push(it); break;
   }
+  root = root.slice(0, 3); done = root.length ? [] : done.slice(0, 3);   // only once the week's are all played: how they went
   return { seed: sd, rec: me.w + '-' + me.l + (me.t ? '-' + me.t : ''), div: dv, clinch: String(me.clinch || '').toLowerCase(), line: cl,
-           first: fr ? (fr.bye ? 'Bears get the No. 1 seed and the bye' : 'Bears ' + (fr.home ? 'host the ' : 'at the ') + (fr.op.name || fr.op.abbreviation) + ' in the Wild Card') : '', root: root, wk: R.week };
+           first: fr ? (fr.bye ? 'Bears get the No. 1 seed and the bye' : 'Bears ' + (fr.home ? 'host the ' : 'at the ') + (fr.op.name || fr.op.abbreviation) + ' in the Wild Card') : '', root: root, done: done, wk: R.week };
 }
 /* "Bears clinch with..." lines for your NFL teams, from the standings (before today's live games).
    Worst case, no tiebreakers counted: other teams are assumed to win every game they have left. */

@@ -488,19 +488,21 @@ function loadRace() {
 }
 function raceLive(a, h) { for (var i = 0; i < S.games.length; i++) { var g = S.games[i]; if (g.lg === 'nfl' && g.a.ab === a && g.h.ab === h) return g; } return null; }
 function raceHTML() {
-  var R = S.race; if (!R || !R.seed && !R.root.length) return '';
+  var R = S.race; if (!R || !R.seed && !R.root.length && !(R.done || []).length) return '';
   var h = '<div class="rc"><div class="top"><h1 class="A"><small>THE BEARS</small>THE RACE</h1><span>' + esc(R.rec) + ' \u00b7 ' + esc(String(R.div || '').toUpperCase()) + '</span></div><div class="rule"></div><div class="l">';
   h += R.seed ? '<div class="seed A">NO. ' + R.seed + '<small>SEED</small></div>' : '<div class="seed A out">IN THE HUNT</div>';
   if (R.line) h += '<div class="cl">' + esc(R.line.charAt(0).toUpperCase() + R.line.slice(1)) + '.</div>';
   if (R.first) h += '<div class="ifend"><b>IF IT ENDED TODAY</b>' + esc(R.first) + '</div>';
-  h += '</div><div class="r">' + (R.root.length ? '<h2>ROOT FOR</h2>' : '');
-  R.root.forEach(function (x) {
-    var g = raceLive(x.a, x.h), st = g ? g.state : 'pre', c = '', A = x.an, H = x.hn, rn = x.root === x.a ? A : H;
-    var as = g ? +g.a.sc : NaN, hs = g ? +g.h.sc : NaN;
+  var done = R.done || [], list = R.root.length ? R.root : done, fin = !R.root.length;   // (Dec 21: finished games aren't "root for": once the
+  h += '</div><div class="r">' + (list.length ? '<h2>' + (fin ? 'HOW IT WENT' : 'ROOT FOR') + '</h2>' : '');   // week's are all played, how they went)
+  list.forEach(function (x) {
+    var g = raceLive(x.a, x.h), st = g ? g.state : (x.st || 'pre'), c = '', A = x.an, H = x.hn, rn = x.root === x.a ? A : H;
+    var as = g ? +g.a.sc : +x.as, hs = g ? +g.h.sc : +x.hs;
+    if (!fin && st === 'post') return;                                  // (finished since the ticker's last check-in)
     if (st !== 'pre' && !isNaN(as) && !isNaN(hs) && as !== hs) c = (x.root === x.a ? as > hs : hs > as) ? 'good' : 'bad';
     var nm = function (n, sc, me) { return me ? '<i>' + esc(n.toUpperCase()) + (st === 'pre' ? '' : ' ' + esc(String(sc))) + '</i>' : esc(n.toUpperCase()) + (st === 'pre' ? '' : ' ' + esc(String(sc))); };
     var clk = st === 'pre' ? clock(x.t) : (st === 'post' ? 'FINAL' : String((g && g.detail) || 'LIVE').toUpperCase().replace(' - ', ' \u00b7 '));
-    h += '<div class="bc ' + c + '"><div class="g A">' + nm(A, as, x.root === x.a) + ' <em>at</em> ' + nm(H, hs, x.root === x.h) + '</div><div class="w">Root for the ' + esc(rn) + ': ' + esc(x.why) + '</div><span class="s">' + esc(clk) + '</span></div>';
+    h += '<div class="bc ' + c + '"><div class="g A">' + nm(A, as, x.root === x.a) + ' <em>at</em> ' + nm(H, hs, x.root === x.h) + '</div><div class="w">' + (st === 'post' ? (c === 'good' ? 'Went your way' : c === 'bad' ? 'Didn\u2019t go your way' : 'A tie') + ' (wanted the ' + esc(rn) + ': ' + esc(x.why) + ')' : 'Root for the ' + esc(rn) + ': ' + esc(x.why)) + '</div><span class="s">' + esc(clk) + '</span></div>';
   });
   return h + '</div></div>';
 }
