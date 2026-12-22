@@ -785,7 +785,7 @@ function markSVG(mk, unit, size) {                   // the bar's own mark from 
   return '<svg class="shh" style="width:' + w.toFixed(1) + unit + ';height:' + (w * ar).toFixed(1) + unit + '" viewBox="' + String(mk.vb).replace(/[^0-9. \-]/g, '') + '" fill="none" stroke="currentColor" stroke-width="' + (+mk.sw || 3) + '" stroke-linecap="round" stroke-linejoin="round">' + h + '</svg>';
 }
 function shhSVG(rem) {                                // the bar's mark (Dec 21, Jamie): a top hat and a monocle, drawn for this (nobody's logo)
-  var mk = S.bar && S.bar.mark; if (mk && mk.paths) { var own = markSVG(mk, 'rem', rem); if (own) return own; }   // theirs, from the tablet, when it's there
+  var mk = S.bar && S.bar.mark; if (mk && mk.paths) { var own = markSVG(mk, 'rem', rem * 1.35); if (own) return own; }   // (Dec 21: theirs a little larger)   // theirs, from the tablet, when it's there
   return '<svg class="shh" style="width:' + rem + 'rem;height:' + (rem * 1.08).toFixed(1) + 'rem" viewBox="0 -6 200 216" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">' +
     '<g transform="rotate(-8 100 100)"><path d="M58 104 L64 22 C86 14 114 14 136 22 L142 104" fill="currentColor" fill-opacity=".3"/><path d="M60 80 L140 80 L141.5 98 L58.5 98 Z" fill="currentColor" stroke-width="4"/><path d="M22 110 C58 96 142 96 178 110" stroke-width="10"/></g><circle cx="128" cy="160" r="27" fill="currentColor" fill-opacity=".12" stroke-width="6"/><path d="M112 149 C116 140 124 136 133 136" stroke-width="4" stroke-opacity=".75"/><path d="M101 164 C82 172 66 188 70 206" stroke-width="3.5" stroke-dasharray="0.1 7"/></svg>';
 }

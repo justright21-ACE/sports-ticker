@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: the bar's own mark a little larger
+- Jamie's own mark (from the tablet) is drawn about a third larger on the bar sign, behind the bar pages and on the movie-night marquee. The top hat keeps its size. TV-only: REFRESH TVs.
+
 ## Dec 21 2026: fix: the bar screen's background kept the old mark until a refresh
 - The faded name and mark behind every bar page were only redrawn when the bar's name changed, so a newly loaded mark showed on the sign but not behind the other pages until REFRESH TVs. Now a new mark redraws it right away.
 
