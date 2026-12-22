@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: the bar's drink pages in black and gold
+- Jamie: the drink and menu pages no longer turn the team's color (the Bulls' red background). They're always the sign's black with gold lettering; on a team's day only the lettering takes the team's color (Bulls red, Bears orange; black-and-silver teams like the Spurs stay gold), lightened when needed so it reads on black. Drink names in light gold.
+- The bar's own mark a bit larger again (1.6x the top hat's size). TV-only: REFRESH TVs.
+
 ## Dec 21 2026: the bar's own mark a little larger
 - Jamie's own mark (from the tablet) is drawn about a third larger on the bar sign, behind the bar pages and on the movie-night marquee. The top hat keeps its size. TV-only: REFRESH TVs.
 

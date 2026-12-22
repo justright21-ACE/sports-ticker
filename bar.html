@@ -94,7 +94,7 @@
   .rc .bc .g { font-size: 4.6rem; letter-spacing: .2rem; padding-right: 16rem; } .rc .bc .g i { font-style: normal; color: #ffb070; } .rc .bc .g em { font-style: normal; font-size: 3rem; color: #9aa3b5; }
   .rc .bc .w { font-size: 2.6rem; color: #e8dcc4; margin-top: .4rem; }
   .rc .bc .s { position: absolute; right: 3rem; top: 2.8rem; font-size: 2.8rem; font-weight: 700; color: #c9b597; }
-  .mn { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #14100c; color: #f6ecd8; }
+  .mn { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #0b0a08; color: #f6e8c8; }
   .mn .top { display: flex; align-items: baseline; padding: 4.4rem 7rem 0; }
   .mn .top h1 { font-size: 8.4rem; letter-spacing: .6rem; color: #f3d9a4; }
   .mn .top h1 small { display: block; font-family: Inter, sans-serif; font-size: 2.6rem; font-weight: 600; letter-spacing: .8rem; margin-bottom: .4rem; opacity: .85; }
@@ -587,23 +587,20 @@ function lumC(c) { var f = function (v) { v /= 255; return v <= 0.03928 ? v / 12
 function conC(a, b) { var x = lumC(a), y = lumC(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
 function satC(c) { var mx = Math.max(c[0], c[1], c[2]), mn = Math.min(c[0], c[1], c[2]); return mx ? (mx - mn) / mx : 0; }
 function cssC(c) { return 'rgb(' + c.join(',') + ')'; }
-function themeCSS(td) {
-  var p = td && rgbOf(td.me.color), a = td && rgbOf(td.me.alt), W = [255, 255, 255], K = [0, 0, 0];
-  if (!p) return '';
-  var bg = p, k = 0;
-  while (lumC(bg) > 0.05 && k++ < 30) bg = mixC(bg, K, 0.1);
-  if (lumC(bg) < 0.004) bg = mixC(K, W, 0.06);
-  var light = mixC(p, W, 0.4), acc;
-  if (a && satC(a) > 0.2 && conC(a, bg) >= 3) acc = a;
-  else if (satC(p) > 0.2 && conC(light, bg) >= 3) acc = light;
-  else acc = a && conC(a, bg) >= 3 ? a : [210, 210, 210];
-  var card = mixC(bg, W, 0.07), line = mixC(bg, W, 0.16), head = mixC(acc, W, 0.15), soft = mixC(bg, W, 0.72), why = mixC(bg, W, 0.82), out = mixC(bg, W, 0.35);
+function themeCSS(td) {                                // (Dec 21, Jamie: always the sign's black and gold; a team's day only colors the lettering, e.g. Bulls red)
+  var K = [11, 10, 8], W = [255, 255, 255], G = [232, 199, 122], bg = K, acc = G;
+  var p = td && rgbOf(td.me.color), a = td && rgbOf(td.me.alt);
+  var ok = function (c) { return c && satC(c) > 0.25; };
+  var lift = function (c) { var k = 0; while (conC(c, bg) < 4.5 && k++ < 12) c = mixC(c, W, 0.12); return c; };
+  var c = ok(p) && ok(a) ? (conC(p, bg) >= conC(a, bg) ? p : a) : (ok(p) ? p : (ok(a) ? a : null));   // the team's brighter color (Bears: orange, not navy)
+  if (c) acc = lift(c);                                               // light enough to read on black (black/silver teams: gold)
+  var cream = [246, 232, 200], card = 'rgba(255,255,255,.06)', line = mixC(bg, G, 0.28), soft = mixC(bg, cream, 0.72), why = mixC(bg, cream, 0.85), out = mixC(bg, cream, 0.35);
   var R = function (sel, css) { return 'body ' + sel + ' { ' + css + ' }\n'; };
-  return R('.mn', 'background:' + cssC(bg) + '; color: #f6f6f6;') + R('.mn .top h1', 'color:' + cssC(head)) + R('.mn .top span', 'color:' + cssC(acc)) + R('.mn .rule', 'background:' + cssC(acc)) +
-    R('.mn .zero', 'color:' + cssC(soft)) + R('.mn .card', 'background: rgba(255,255,255,.07); border-color:' + cssC(line)) + R('.mn .card .k', 'color:' + cssC(acc)) + R('.mn .card .real', 'color:' + cssC(head)) +
+  return R('.mn', 'background:' + cssC(bg) + '; color:' + cssC(cream) + ';') + R('.mn .top h1', 'color:' + cssC(acc)) + R('.mn .top span', 'color:' + cssC(acc)) + R('.mn .rule', 'background:' + cssC(acc)) +
+    R('.mn .zero', 'color:' + cssC(soft)) + R('.mn .card', 'background:' + card + '; border-color:' + cssC(line)) + R('.mn .card .k', 'color:' + cssC(acc)) + R('.mn .card .real', 'color:' + cssC(acc)) +
     R('.mn .card .sp', 'color:' + cssC(soft)) + R('.mn .card .why', 'color:' + cssC(why) + '; border-top-color:' + cssC(line)) + R('.mn .bot', 'color:' + cssC(soft)) + R('.mn .bot b', 'color:' + cssC(acc)) +
     R('.mn .col h2', 'color:' + cssC(acc) + '; border-bottom-color:' + cssC(line)) + R('.mn .col div.out', 'color:' + cssC(out)) + R('.mn .col div small', 'color:' + cssC(soft)) +
-    R('.mn .strip > div', 'background: rgba(255,255,255,.07)') + R('.mn .strip h3', 'color:' + cssC(head)) + R('.mn .strip h3 i', 'color:' + cssC(soft));
+    R('.mn .strip > div', 'background:' + card) + R('.mn .strip h3', 'color:' + cssC(acc)) + R('.mn .strip h3 i', 'color:' + cssC(soft)) + R('.mn .lg', 'color:' + cssC(G)) + R('.mn .card .gd', 'color: #f3dca0');   // the drink names in light gold
 }
 function applyTheme() { var el = $('thm'), css = themeCSS(today()); if (el && el.textContent !== css) el.textContent = css; }
 function featured() {                                 // the three drinks up front: the drink of the day, the other team's, a Chicago classic
@@ -785,7 +782,7 @@ function markSVG(mk, unit, size) {                   // the bar's own mark from 
   return '<svg class="shh" style="width:' + w.toFixed(1) + unit + ';height:' + (w * ar).toFixed(1) + unit + '" viewBox="' + String(mk.vb).replace(/[^0-9. \-]/g, '') + '" fill="none" stroke="currentColor" stroke-width="' + (+mk.sw || 3) + '" stroke-linecap="round" stroke-linejoin="round">' + h + '</svg>';
 }
 function shhSVG(rem) {                                // the bar's mark (Dec 21, Jamie): a top hat and a monocle, drawn for this (nobody's logo)
-  var mk = S.bar && S.bar.mark; if (mk && mk.paths) { var own = markSVG(mk, 'rem', rem * 1.35); if (own) return own; }   // (Dec 21: theirs a little larger)   // theirs, from the tablet, when it's there
+  var mk = S.bar && S.bar.mark; if (mk && mk.paths) { var own = markSVG(mk, 'rem', rem * 1.6); if (own) return own; }   // (Dec 21: theirs a little larger)   // theirs, from the tablet, when it's there
   return '<svg class="shh" style="width:' + rem + 'rem;height:' + (rem * 1.08).toFixed(1) + 'rem" viewBox="0 -6 200 216" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">' +
     '<g transform="rotate(-8 100 100)"><path d="M58 104 L64 22 C86 14 114 14 136 22 L142 104" fill="currentColor" fill-opacity=".3"/><path d="M60 80 L140 80 L141.5 98 L58.5 98 Z" fill="currentColor" stroke-width="4"/><path d="M22 110 C58 96 142 96 178 110" stroke-width="10"/></g><circle cx="128" cy="160" r="27" fill="currentColor" fill-opacity=".12" stroke-width="6"/><path d="M112 149 C116 140 124 136 133 136" stroke-width="4" stroke-opacity=".75"/><path d="M101 164 C82 172 66 188 70 206" stroke-width="3.5" stroke-dasharray="0.1 7"/></svg>';
 }
