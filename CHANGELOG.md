@@ -6,6 +6,7 @@ The short guide is in [README.md](README.md); every option, always current, is o
 ## Dec 21 2026: The Samsung opens its browser on the matchup page
 
 - It woke up on Netflix: the old launch call isn't taken by the M5 monitor. Open the bar now finds the browser in the Samsung's own app list (kept as samsung_browser in lights.json), opens it over the paired connection and hands it the matchup link.
+- The warning about the Samsung's own certificate no longer prints when it opens.
 - New `screens apps matchup` (lists its apps) and `screens browser matchup <appId>` (picks the browser by hand) in case it finds the wrong one.
 
 ## Dec 21 2026: Team reds show as real red on the lights
