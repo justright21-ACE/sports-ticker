@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: The Samsung opens its browser, not Netflix
+
+- My mistake: the list of browser app IDs had 3201907018807 in it, which is Netflix. That's why the Samsung kept opening Netflix (and why it came back 20 seconds later, when the tablet brought "the browser" back to the front). The list is now the built-in browser (org.tizen.browser) and Samsung Internet (3202010022079); Netflix is never kept as the browser, and a tablet that already kept it forgets it.
+
 ## Dec 21 2026: The Samsung keeps the browser in front after waking
 
 - About 20 seconds after it wakes, the M5 monitor started Netflix over the matchup page. For the first minute after waking, the tablet now brings the browser back to the front at 25, 45 and 65 seconds (the same page, no reload).

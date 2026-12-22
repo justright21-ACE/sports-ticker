@@ -1014,6 +1014,12 @@ def samsung_apps(host):
         except Exception: pass
 
 
+# Its web browser: the built-in one (org.tizen.browser), and Samsung Internet on 2020-and-later models. Dec 21: the list had
+# 3201907018807 in it, which is NETFLIX, not the browser: that's what kept opening on the Samsung.
+SAMSUNG_BROWSERS = ('org.tizen.browser', '3202010022079')
+NOT_BROWSER = {'3201907018807', '11101200001'}                      # Netflix (newer, older)
+
+
 def samsung_browser(cfg, host, url):
     """Its web browser, on the matchup page (Dec 21: on Jamie's M5 monitor the old launch call did nothing, and it woke up
     on Netflix). Finds the browser in its own app list (kept as samsung_browser), opens it with the link; the plain
@@ -1033,11 +1039,15 @@ def samsung_browser(cfg, host, url):
         return False, 'its remote API didn\'t answer (%s): run screens pair matchup' % type(e).__name__
     try:
         bid = cfg.get('samsung_browser')
+        if bid in NOT_BROWSER:                                           # (a wrong one kept on Dec 21: Netflix)
+            bid = None
+            save_key('samsung_browser', '')
+            cfg['samsung_browser'] = ''
         if not bid:
             try:
                 for a in _app_list(tv):
                     nm = (a.get('name') or '').lower()
-                    if 'internet' in nm or 'browser' in nm or 'web' in nm:
+                    if ('internet' in nm or 'browser' in nm) and a.get('appId') not in NOT_BROWSER:
                         bid = a.get('appId')
                         break
             except Exception:
@@ -1046,7 +1056,7 @@ def samsung_browser(cfg, host, url):
                 save_key('samsung_browser', bid)
                 cfg['samsung_browser'] = bid
         tried = [bid] if bid else []
-        for app in tried + [x for x in ('3201907018807', 'org.tizen.browser') if x != bid]:
+        for app in tried + [x for x in SAMSUNG_BROWSERS if x != bid]:
             try:
                 tv.rest_app_run(app)                                     # opens it (an error if it isn't there)
                 time.sleep(2)
@@ -1095,7 +1105,7 @@ def samsung(cfg, host, act):
             return False, 'didn\'t wake: check Power On with Mobile in its settings'
         time.sleep(3)
     ok, words = samsung_browser(cfg, host, screen_url(cfg, 'matchup'))
-    if ok and not on and cfg.get('samsung_browser'):
+    if ok and not on and cfg.get('samsung_browser') and cfg['samsung_browser'] not in NOT_BROWSER:
         # Dec 21: just after waking, the M5 monitor starts its own app (Netflix) about 20 seconds in, over the browser.
         # So the browser is brought back to the front a few times in the first minute (no new page, just to the front).
         for wait in (25, 20, 20):
