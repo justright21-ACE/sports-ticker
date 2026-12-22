@@ -2673,7 +2673,7 @@ class Watcher:
         self.post_line({'cmd': 'closed', 'on': act == 'close', 't': int(time.time() * 1000)})
         self.closed = act == 'close'
         done = []
-        for key in ('main', 'stats', 'matchup', 'bar'):
+        for key in ('main', 'stats', 'bar', 'matchup'):                 # (the Samsung last: on opening it takes a minute)
             ok, words = power_screen(self.cfg, key, act)
             if ok is None:
                 continue

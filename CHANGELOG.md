@@ -6,6 +6,7 @@ The short guide is in [README.md](README.md); every option, always current, is o
 ## Dec 21 2026: The Samsung keeps the browser in front after waking
 
 - About 20 seconds after it wakes, the M5 monitor started Netflix over the matchup page. For the first minute after waking, the tablet now brings the browser back to the front at 25, 45 and 65 seconds (the same page, no reload).
+- Open the bar does the Samsung last, so that minute doesn't hold up the bar screen.
 
 ## Dec 21 2026: The Samsung opens its browser on the matchup page
 
