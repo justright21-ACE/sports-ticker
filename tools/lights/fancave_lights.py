@@ -1013,6 +1013,11 @@ def samsung_browser(cfg, host, url):
     except ImportError:
         return False, 'samsungtvws is missing on the tablet: pip install samsungtvws'
     try:
+        import urllib3
+        urllib3.disable_warnings()                                     # (its own certificate: the warning is just noise)
+    except Exception:
+        pass
+    try:
         tv = samsung_tv(host)
     except Exception as e:
         return False, 'its remote API didn\'t answer (%s): run screens pair matchup' % type(e).__name__
