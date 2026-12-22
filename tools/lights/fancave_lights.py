@@ -259,6 +259,18 @@ def hsv_of(h):
     return round(hh * 360) % 360, round(s * 100)
 
 
+def led_hsv(c):
+    """hsv_of for the lights themselves (Dec 21, Jamie: the Chiefs' red came out pinkish on the strip). An LED's blue is so
+    strong that the bit of blue in a team red (the Chiefs' E31837, the Bulls', Alabama's crimson) reads as pink, and a
+    color short of full strength lets white in. So reds go to pure red, and strong colors to full strength."""
+    hh, s = hsv_of(c)
+    if s >= 60 and (hh >= 335 or hh <= 6):
+        return 0, 100
+    if s >= 85:
+        s = 100
+    return hh, s
+
+
 def white_bri(c, bri, cfg):
     """White (and silver, any near-white) at white_dim % of the brightness the colors get (Dec 20, Jamie: the Jets' and the
     Cowboys' white flooded the room): on a bulb white is far brighter than a color at the same setting."""
@@ -380,7 +392,7 @@ class Bulbs:
             if Module.Light not in d.modules:
                 return
             c = (cols[order.index(d.host) % 2] if d.host in order else cols[0]) or 'ffffff'
-            hh, s = hsv_of(c)
+            hh, s = led_hsv(c)
             if not d.is_on:
                 await d.turn_on()
             await d.modules[Module.Light].set_hsv(hh, s, white_bri(c, max(1, min(100, int(bri * soft(self.cfg)))), self.cfg), transition=int(ms))
@@ -390,7 +402,7 @@ class Bulbs:
     async def glow(self, c, bri, ms=1500, ips=None):
         """The glow lights (or the lights in ips) to one color at a brightness, fading over ms milliseconds."""
         from kasa import Module
-        hh, s = hsv_of(c)
+        hh, s = led_hsv(c)
 
         async def paint(d):
             if Module.Light not in d.modules:
@@ -439,7 +451,7 @@ class Bulbs:
                 if cc == '000000':                                  # dark for a moment (as dark as a bulb that's on goes)
                     await L.set_hsv(0, 0, 1, transition=int(ms))
                 elif cc:
-                    hh, s = hsv_of(cc)
+                    hh, s = led_hsv(cc)
                     if not d.is_on:
                         await d.turn_on()
                     await L.set_hsv(hh, s, white_bri(cc, max(1, int(top * bri / 100)), self.cfg), transition=int(ms))

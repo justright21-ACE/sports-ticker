@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: Team reds show as real red on the lights
+
+- The Chiefs' red came out pinkish on the light strip: an LED's blue is so strong that the bit of blue in a team red reads as pink. Reds (the Chiefs, Bulls, Patriots' red, Alabama's crimson...) now go to pure red, and strong colors to full strength so less white gets in. Whites and softer colors are unchanged.
+
 ## Dec 21 2026: Samsung pairing that sticks
 
 - New `python fancave_lights.py screens pair matchup`: waits up to 60 seconds for Allow on the Samsung and keeps the key it hands back on the tablet (samsung-token.txt), so it stops asking.
