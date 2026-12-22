@@ -2245,6 +2245,7 @@ class Watcher:
         my, th = (sa, sh) if me == 'away' else (sh, sa)
         sit = comp.get('situation') or {}
         rz = opp = False
+        pcols = None
         if lg in ('nfl', 'ncaaf'):
             pos = str(sit.get('possession') or '')
             try:
@@ -2255,6 +2256,8 @@ class Watcher:
             if pos and (sit.get('isRedZone') or 0 < yds <= 20) and not held and not at_break(comp):
                 rz = pos == str(side[me]['team'].get('id'))
                 opp = pos == str(side[op]['team'].get('id'))
+            if pos and not at_break(comp):                            # the team with the ball (the bar lights, Dec 21)
+                pcols = team_colors(lg, side[me]['team']) if pos == str(side[me]['team'].get('id')) else (team_colors(lg, side[op]['team']) if pos == str(side[op]['team'].get('id')) else None)
         reg = {'nfl': 4, 'ncaaf': 4, 'nba': 4, 'wnba': 4, 'ncaab': 2, 'nhl': 3, 'mlb': 9}.get(lg, 2)
         close = {'nfl': 8, 'ncaaf': 8, 'nba': 6, 'wnba': 6, 'ncaab': 6, 'nhl': 1, 'mlb': 2}.get(lg, 1)
         secs = clock_secs(comp)
@@ -2267,7 +2270,7 @@ class Watcher:
             if self.edge(gid + ':tense', tense):
                 self.call_later('Close finish. ' + self.score_words(gid), 'close')
         self.amb[gid] = {'lg': lg, 'ab': ab(me), 'cols': team_colors(lg, side[me]['team']), 'ocols': team_colors(lg, side[op]['team']), 'oab': ab(op),
-                         'lead': (my > th) - (my < th),
+                         'lead': (my > th) - (my < th), 'pcols': pcols, 'prz': bool(rz or opp),
                          'rz': rz, 'opp': opp, 'tense': tense, 'at': time.time(), 'focus': self.is_focus(lg, gid, ab('away'), ab('home')), 'pre': False}
 
     def glow_lead(self, lg, gid, comp, side, sa, sh, per, big):
@@ -2277,6 +2280,7 @@ class Watcher:
         lead = 'away' if sa > sh else ('home' if sh > sa else '')
         sit = comp.get('situation') or {}
         rz = ''
+        pside = ''
         if lg in ('nfl', 'ncaaf'):
             pos = str(sit.get('possession') or '')
             try:
@@ -2286,6 +2290,8 @@ class Watcher:
             held = self.after_score(gid, sa, sh, pos, yds)          # (every update, so it sees each score)
             if pos and (sit.get('isRedZone') or 0 < yds <= 20) and not held and not at_break(comp):
                 rz = next((x for x in ('away', 'home') if str(side[x]['team'].get('id')) == pos), '')
+            if pos and not at_break(comp):                            # the team with the ball (the bar lights, Dec 21)
+                pside = next((x for x in ('away', 'home') if str(side[x]['team'].get('id')) == pos), '')
         reg = {'nfl': 4, 'ncaaf': 4, 'nba': 4, 'wnba': 4, 'ncaab': 2, 'nhl': 3, 'mlb': 9}.get(lg, 2)
         close = {'nfl': 8, 'ncaaf': 8, 'nba': 6, 'wnba': 6, 'ncaab': 6, 'nhl': 1, 'mlb': 2}.get(lg, 1)
         secs = clock_secs(comp)
@@ -2301,8 +2307,10 @@ class Watcher:
                 self.call_later('Tied up at %d.' % sa, 'leads')
         if self.sound.on(self.movie) and self.edge(gid + ':tense', tense):
             self.call_later('Close finish. ' + self.score_words(gid), 'close')
+        split = self.rz_split()                                       # split (Dec 21, Jamie): the TV lights follow the leader, the bar lights the ball
         self.amb[gid] = {'lg': lg, 'ab': who, 'neutral': True, 'big': big, 'margin': abs(sa - sh),
-                         'cols': cols(rz) if rz else (cols(lead) if lead else cols('away')),
+                         'pcols': cols(pside) if pside else None, 'prz': bool(rz),
+                         'cols': cols(rz) if (rz and not split) else (cols(lead) if lead else cols('away')),
                          'tie2': '' if lead else (cols('home')[0] or 'ffffff'), 'lead': 1 if lead else 0,
                          'rz': bool(rz), 'opp': False, 'tense': tense, 'at': time.time(),
                          'focus': self.is_focus(lg, gid, ab('away'), ab('home')), 'pre': False, 'close': big == 'closest finish'}
@@ -2327,10 +2335,8 @@ class Watcher:
             t2 = v.get('tie2') or c2
             if v.get('pick_pre'):                                     # your pick, before kickoff: the two teams, slowly, soft
                 return (c1 if tick % 6 < 3 else t2, max(3, int(top * 0.4)), 4000), True
-            if v['rz']:                                               # a team in the red zone: its colors, back and forth
-                if self.rz_split():                                   # (split: red on the glow lights, the colors on the bar lights)
-                    return ('ff0000', self.rz_faint(top, tick), 1900), True
-                return (c1 if tick % 2 else c2, top, 1500), True
+            if v['rz'] and not self.rz_split():                       # a team in the red zone, every light: its colors, back and forth
+                return (c1 if tick % 2 else c2, top, 1500), True        # (split, Dec 21: the TV lights stay on the leader; the bar lights have the ball)
             if not v['lead']:                                         # tied: both teams' colors trading (faster at a close finish)
                 if v['tense']:
                     return (c1 if tick % 2 else t2, top, 900), True
@@ -2507,15 +2513,20 @@ class Watcher:
         return bool(self.cfg.get('rz_split', True)) and bool(self.bulbs.bar_ips())
 
     def bar_frame(self, v, tick):
-        """Red zone, split: the bar lights in the colors of the team inside the 20 (yours, or the other team on its drive
-        toward your end zone; a premier game: the team with the ball), steady, split 2 and 1 between its two colors. Else None."""
-        if not v or v.get('pre') or v.get('pick_pre') or not (v.get('rz') or v.get('opp')) or not self.rz_split():
+        """Split (Dec 21, Jamie): the bar lights in the colors of the team with the ball, the whole drive (brighter inside the
+        20), steady, split 2 and 1 between its two colors; the TV lights keep the score (your team's glow, or the leader).
+        Back to the home colors at halftime and after the game. "bar_possession": false = the red zone only, as before."""
+        if not v or v.get('pre') or v.get('pick_pre') or not self.rz_split():
             return None
-        C = v['cols'] if v.get('rz') else (v.get('ocols') or ['ffb400', 'ffffff'])
+        if not self.cfg.get('bar_possession', True) and not v.get('prz'):
+            return None
+        C = v.get('pcols')
+        if not C:
+            return None
         c1 = C[0] or 'ffffff'
         c2 = C[1] or c1
         top = max(5, min(100, int(self.cfg.get('glow_brightness', 60))))
-        return ((c1, c2), top)                                        # steady: the bar lights split between the two colors (2 and 1), no pulsing
+        return ((c1, c2), top if v.get('prz') else max(5, int(top * 0.7)))
 
     async def movie_dim(self, ips):
         """Movie night: every light eases (movie_fade, 10 s) to a faint warm gold, movie_brightness % (6); the bar lights a little
@@ -2636,9 +2647,9 @@ class Watcher:
                     if bsaved is None:
                         bsaved = self.kept('bar') or await self.bulbs.snapshot(self.bulbs.bar_ips())   # (one from before a restart wins)
                         self.kept('bar', bsaved)
-                        log('red zone: the bar lights take the colors of the team inside the 20')
+                        log('the bar lights take the colors of the team with the ball')
                         bar_last = None
-                    if bf != bar_last:                                # set once (and again only if the team inside the 20 changes)
+                    if bf != bar_last:                                # set once (and again only when the ball changes hands, or a red zone starts or ends)
                         await self.bulbs.split(self.bulbs.bar_ips(), list(bf[0]), bf[1], 1500)
                         bar_last = bf
                 elif bsaved is not None:
@@ -2646,7 +2657,7 @@ class Watcher:
                     bsaved = None
                     self.kept('bar', drop=True)
                     self.home_bar = ''                                # (the home colors go back on, even over a change made in the Kasa app)
-                    log('red zone over: the bar lights are back to how they were')
+                    log('no team with the ball (halftime, the final): the bar lights are back to how they were')
             except Exception as e:
                 log('red zone bar lights failed:', type(e).__name__, e)
             try:                                                      # movie night (Dec 21, Jamie): the house lights down to a faint gold, like a theater

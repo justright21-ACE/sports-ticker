@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: the bar lights follow the ball, the TV lights the score
+- Jamie's call during Monday Night Football: the bar lights now show the team with the ball for the whole drive, not just inside the 20 (steady, split between its two colors, a bit brighter in the red zone). The TV string lights keep the score: the leader's colors in a premier game (tied: both teams trading), your team's glow in your games. Before, a red zone in a premier game took both. At halftime and after the final, the bar lights go back to the home colors. Your teams' games: the bar lights show the Bears (or Eagles…) on their drives and the other team on theirs.
+- `"bar_possession": false` in lights.json goes back to the red zone only. Tablet update needed.
+
 ## Dec 21 2026: the bar's own mark, kept on the tablet
 - The bar's mark can now be a drawing of Jamie's own (Dec 21: a personal outline drawing). It's personal, so it's never in this repo: the remote's Bar menu has "The bar's mark" with Load a mark file (a small .json drawing, sent in chat) and Use the top hat. The tablet keeps it in bar.json (only path drawing commands get through), and the bar screen (sign and background) and the movie-night marquee draw it from there. Without one, the top hat and monocle.
 - Tablet update needed (the tablet keeps the mark), then REFRESH TVs, then load the file from the remote.
