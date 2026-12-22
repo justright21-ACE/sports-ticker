@@ -879,6 +879,40 @@ def bar_clean(menu):
     return out
 
 
+def bar_mark(mk):
+    """The bar's mark from the remote ({vb, paths: [{d, fill, rule, stroke, w}]}): only path drawing commands get through."""
+    if not isinstance(mk, dict) or not isinstance(mk.get('paths'), list):
+        return None
+    vb = str(mk.get('vb') or '')
+    if not re.match(r'^-?[0-9.]+ -?[0-9.]+ [0-9.]+ [0-9.]+$', vb):
+        return None
+    out = []
+    for x in mk['paths'][:8]:
+        if not isinstance(x, dict):
+            continue
+        dd = str(x.get('d') or '')
+        if not dd or len(dd) > 20000 or not re.match(r'^[MCLQSZmclqsz0-9 .,\-]+$', dd):
+            return None
+        q = {'d': dd, 'stroke': x.get('stroke', True) is not False}
+        try:
+            if x.get('fill') is not None:
+                q['fill'] = max(0.0, min(1.0, float(x['fill'])))
+            if x.get('w') is not None:
+                q['w'] = max(0.5, min(12.0, float(x['w'])))
+        except (TypeError, ValueError):
+            return None
+        if x.get('rule') == 'evenodd':
+            q['rule'] = 'evenodd'
+        out.append(q)
+    if not out:
+        return None
+    try:
+        sw = max(0.5, min(12.0, float(mk.get('sw') or 3)))
+    except (TypeError, ValueError):
+        sw = 3.0
+    return {'vb': vb, 'paths': out, 'sw': sw, 'name': str(mk.get('name') or '')[:40]}
+
+
 def bar_change(m):
     """One change from the remote: load a whole menu, the special, the drink of the day, a drink out / back, add or remove one."""
     with BAR_LOCK:
@@ -891,6 +925,12 @@ def bar_change(m):
             d['sections'] = bar_clean(m['menu'])
             d['zero'] = bool(m['menu'].get('zero'))
             d['out'] = [n for n in d['out'] if n in names()]
+        elif act == 'mark':                                           # the bar's mark (Dec 21): a drawing kept on the tablet only (it can be personal)
+            mk = bar_mark(m.get('mark'))
+            if mk:
+                d['mark'] = mk
+            else:
+                d.pop('mark', None)                                   # back to the top hat
         elif act == 'name':                                           # the bar's name (Dec 20)
             d['name'] = str(m.get('text') or '').strip()[:40]
         elif act == 'special':

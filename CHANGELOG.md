@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: the bar's own mark, kept on the tablet
+- The bar's mark can now be a drawing of Jamie's own (Dec 21: a personal outline drawing). It's personal, so it's never in this repo: the remote's Bar menu has "The bar's mark" with Load a mark file (a small .json drawing, sent in chat) and Use the top hat. The tablet keeps it in bar.json (only path drawing commands get through), and the bar screen (sign and background) and the movie-night marquee draw it from there. Without one, the top hat and monocle.
+- Tablet update needed (the tablet keeps the mark), then REFRESH TVs, then load the file from the remote.
+
 ## Dec 21 2026: the bar's mark: just a top hat and a monocle
 - No lips or finger anymore: a tipped top hat (gold band) over a monocle with a dotted chain. Drawn for this (no character or mascot). Same on the bar sign, the bar's background and the movie-night marquee. TV-only: REFRESH TVs.
 

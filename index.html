@@ -7111,8 +7111,18 @@ function hubTov(lg, g, team, to) {
    marquee in dim gold (the bar screen keeps its scores). The tablet says so in its check-in ({cmd:'here', from:'lights',
    movie}); a screen that starts mid-movie asks the tablet's check-in list. The mark drifts a little every few minutes so
    nothing sits in one spot for hours. ?movie=1 shows it for a look. The bar's name comes from the tablet, never this file. */
-var movie = { on: false, name: '', pour: '', t: null };
+var movie = { on: false, name: '', pour: '', t: null, mark: null };
+function markSVG(mk, unit, size) {                   // the bar's own mark from the tablet (Dec 21; kept there, never in this file): {vb, paths, sw}
+  var v = String(mk.vb).split(' '), ar = +v[3] / +v[2], w = Math.min(size * 1.7, size * 1.08 / ar), h = '';
+  if (!(ar > 0)) return '';
+  for (var i = 0; i < mk.paths.length; i++) {
+    var p = mk.paths[i]; if (!p || !/^[MCLQSZmclqsz0-9 .,\-]+$/.test(String(p.d))) return '';
+    h += '<path d="' + p.d + '"' + (p.fill != null ? ' fill="currentColor" fill-opacity="' + (+p.fill) + '"' : '') + (p.rule === 'evenodd' ? ' fill-rule="evenodd"' : '') + (p.stroke === false ? ' stroke="none"' : '') + (p.w ? ' stroke-width="' + (+p.w) + '"' : '') + '/>';
+  }
+  return '<svg class="shh" style="width:' + w.toFixed(1) + unit + ';height:' + (w * ar).toFixed(1) + unit + '" viewBox="' + String(mk.vb).replace(/[^0-9. \-]/g, '') + '" fill="none" stroke="currentColor" stroke-width="' + (+mk.sw || 3) + '" stroke-linecap="round" stroke-linejoin="round">' + h + '</svg>';
+}
 function movieSVG(px) {              // the bar's mark: a top hat and a monocle (drawn for this, nobody's logo; the same as bar.html)
+  if (movie.mark && movie.mark.paths) { var own = markSVG(movie.mark, 'vh', px); if (own) return own; }   // the bar's own mark, from the tablet
   return '<svg style="width:' + px + 'vh;height:' + (px * 1.08).toFixed(1) + 'vh" viewBox="0 -6 200 216" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">' +
     '<g transform="rotate(-8 100 100)"><path d="M58 104 L64 22 C86 14 114 14 136 22 L142 104" fill="currentColor" fill-opacity=".3"/><path d="M60 80 L140 80 L141.5 98 L58.5 98 Z" fill="currentColor" stroke-width="4"/><path d="M22 110 C58 96 142 96 178 110" stroke-width="10"/></g><circle cx="128" cy="160" r="27" fill="currentColor" fill-opacity=".12" stroke-width="6"/><path d="M112 149 C116 140 124 136 133 136" stroke-width="4" stroke-opacity=".75"/><path d="M101 164 C82 172 66 188 70 206" stroke-width="3.5" stroke-dasharray="0.1 7"/></svg>';
 }
@@ -7149,7 +7159,7 @@ function movieSet(on) {
   if (on === movie.on) return;
   movie.on = on; movieDraw();
   if (!on) return;
-  movieGet('bar', function (b) { movie.name = String((b && b.name) || ''); movieDraw(); });
+  movieGet('bar', function (b) { movie.name = String((b && b.name) || ''); movie.mark = (b && b.mark) || null; movieDraw(); });
   if (rm.topic) movieGet('status/' + rm.topic, function (L) {        // what the bar screen is pouring (its last check-in)
     for (var i = 0; i < (L || []).length; i++) if (L[i] && L[i].screen === 'bar' && L[i].pour) { movie.pour = String(L[i].pour); movieDraw(); }
   });

@@ -148,6 +148,8 @@
       <div class="brow" id="bhold"><button class="glow" data-s="900">15 min</button><button class="glow" data-s="3600">1 hour</button><button class="glow" data-s="0">Until I say</button><button class="glow" data-s="off">Let go</button></div>
       <label>The bar's name <small>(on the bar screen; kept on the tablet)</small></label>
       <div class="brow"><input id="bname" maxlength="40" placeholder="e.g. The Den"><button class="glow" id="bnameSave">Save</button></div>
+      <label>The bar's mark <small id="bmarkNow"></small></label>
+      <div class="brow"><button class="glow" id="bmarkLoad">Load a mark file</button><button class="glow" id="bmarkHat">Use the top hat</button></div>
       <label>Game day special <small>(the bar board; blank: the drink of the day)</small></label>
       <div class="brow"><input id="bspec" maxlength="80" placeholder="e.g. Bear Down Old Fashioned"><button class="glow" id="bspecSave">Save</button><button class="glow" id="bspecClr">Clear</button></div>
       <label>Drink of the day</label>
@@ -219,7 +221,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-21a';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-21b';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -705,6 +707,7 @@ function drawBar() {
   $('bbody').hidden = !barOpen; $('barr').innerHTML = barOpen ? '&#9662;' : '&#9656;'; $('btog').setAttribute('aria-expanded', barOpen ? 'true' : 'false');
   if (document.activeElement !== $('bspec')) $('bspec').value = b.special || '';
   if (document.activeElement !== $('bname')) $('bname').value = b.name || '';
+  $('bmarkNow').textContent = b.mark ? '(yours' + (b.mark.name ? ': ' + b.mark.name : '') + ', kept on the tablet)' : '(the top hat and monocle)';
   var dd = '<option value="">Automatic (from today\u2019s game)</option>';
   secs.forEach(function (s) { if (s.strip) return; dd += '<optgroup label="' + esc(s.name) + '">' + s.items.filter(function (it) { return out.indexOf(it.n) < 0; }).map(function (it) { return '<option' + (b.dotd === it.n ? ' selected' : '') + '>' + esc(it.n) + '</option>'; }).join('') + '</optgroup>'; });
   $('bdotd').innerHTML = dd;
@@ -744,12 +747,15 @@ $('baddGo').onclick = function () {
 };
 $('bedit').onclick = function () { barEdit = !barEdit; barSure = ''; drawBar(); };
 $('bload').onclick = function () { $('bfile').value = ''; $('bfile').click(); };
+$('bmarkLoad').onclick = function () { $('bfile').value = ''; $('bfile').click(); };
+$('bmarkHat').onclick = function () { barSend({ act: 'mark', mark: null }, 'Back to the top hat and monocle'); };
 $('bfile').onchange = function () {
   var f = $('bfile').files && $('bfile').files[0];
   if (!f) return;
   var rd = new FileReader();
   rd.onload = function () {
     var m = null; try { m = JSON.parse(rd.result); } catch (e) {}
+    if (m && m.fancave === 'bar-mark') return barSend({ act: 'mark', mark: m }, 'The bar\u2019s mark is loaded');   // (the same button takes a mark file)
     if (!m || !m.sections) return toast('That file isn\u2019t a menu');
     barSend({ act: 'load', menu: m }, 'Menu loaded: ' + m.sections.length + ' sections');
   };
