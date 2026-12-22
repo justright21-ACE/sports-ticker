@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 22 2026: The fact pack (Bears and Eagles history) on the bar's FUN FACTS
+
+- data/facts.json: 24 Bears and Eagles history facts (titles, the 1985 run, franchise leaders, best seasons, the Eagles' Super Bowls, the 1979 Bears-Eagles playoff game...), researched by hand on Pro Football Reference and written up as facts. Nothing in the ticker or on the TVs ever contacts their site: their rules don't allow tools built on data scraped from it, and they block automated traffic. Facts themselves can be reused, so the pack is refreshed by hand on request.
+- The bar's FUN FACTS page now alternates: a live fact (record watch, Wemby, standings), then one from the pack, in order, with "Source: Pro Football Reference" at the bottom. Longer facts get a smaller headline.
+
 ## Dec 21 2026: THE RACE on the bar shows only games still to come
 
 - It was listing Sunday's finished games under ROOT FOR. Now ROOT FOR is only games still to come or on now. Once all of the week's games that matter are played, the page shows HOW IT WENT instead: each one with the final score, "Went your way" / "Didn't go your way" and why it mattered. A game that ends between the ticker's check-ins drops off ROOT FOR right away.

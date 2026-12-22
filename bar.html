@@ -68,6 +68,8 @@
   .ff .k { font-size: 3.6rem; font-weight: 600; letter-spacing: .8rem; color: #ff8a3d; }
   .ff h1 { font-size: 10rem; line-height: 1.05; letter-spacing: .2rem; margin-top: 2rem; }
   .ff h1 em { font-style: normal; color: #ff8a3d; }
+  .ff h1.lg { font-size: 7.6rem; line-height: 1.1; }
+  .ff .src { position: absolute; right: 9rem; bottom: 4.5rem; font-size: 2.6rem; font-weight: 600; letter-spacing: .3rem; color: #6f7fa6; }
   .ff .meter { margin-top: 6rem; } .ff .lbl { display: flex; justify-content: space-between; font-size: 4rem; font-weight: 600; color: #c8d2ea; }
   .ff .trk { position: relative; height: 7rem; background: #1b2540; border-radius: 3.5rem; margin-top: 1.8rem; overflow: hidden; }
   .ff .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3.5rem; background: #e64100; }
@@ -475,6 +477,21 @@ function loadWx() {
     go(g);
   });
 }
+/* THE FACT PACK (Dec 22, Jamie): Bears and Eagles history facts, researched by hand on Pro Football Reference and kept in
+   data/facts.json (facts can be reused; their site is never scraped or contacted from here). Every other FUN FACTS turn is
+   one of them, in order, credited at the bottom. {braces} in a fact = the highlighted words. */
+function loadPack() { getJSON(BASE + 'data/facts.json?t=' + Math.floor(now() / 3600000), function (err, d) { if (d && d.facts) S.pack = d; }); }
+function packFacts() {
+  var P = S.pack, out = [];
+  if (!P || !P.facts) return out;
+  P.facts.forEach(function (f) {
+    if (!f || !f.h) return;
+    var h = esc(f.h).replace(/\{([^{}]+)\}/g, '<em>$1</em>');
+    out.push({ k: esc(f.k || 'DID YOU KNOW'), h: h, bar: null, long: String(f.h).length > 62, src: P.source || '',
+               row: f.row && f.row.length ? f.row.slice(0, 3).map(function (r) { return [esc(r[0]), esc(r[1])]; }) : null });
+  });
+  return out;
+}
 function loadTrk() { getJSON(BASE + 'data/trackers.json?t=' + Math.floor(now() / 600000), function (err, d) { if (d) S.trk = d; }); }
 /* THE RACE (Dec 21, Jamie; Bears only): the main ticker works out the rooting guide and puts it in its check-in with the
    tablet; this page reads it there and adds the live scores it already has. NFL weeks 12-18. */
@@ -766,9 +783,10 @@ function facts() {                                    // every fact there's data
   return F;
 }
 function factHTML(f) {
-  var h = '<div class="ff"><div class="k">' + f.k + '</div><h1 class="A">' + f.h + '</h1>';
+  var h = '<div class="ff"><div class="k">' + f.k + '</div><h1 class="A' + (f.long ? ' lg' : '') + '">' + f.h + '</h1>';
   if (f.bar) h += '<div class="meter"><div class="lbl"><span>' + f.bar[2] + '</span><span>' + f.bar[3] + '</span></div><div class="trk"><div class="fill" style="width:' + Math.min(100, Math.round(f.bar[0] / f.bar[1] * 1000) / 10) + '%"></div></div></div>';
   if (f.row) h += '<div class="row">' + f.row.map(function (r) { return '<div><b class="A">' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join('') + '</div>';
+  if (f.src) h += '<div class="src">Source: ' + esc(f.src) + '</div>';
   return h + '</div>';
 }
 function barName() { return String((S.bar && S.bar.name) || '').trim(); }   // the bar's name (from the remote, kept on the tablet)
@@ -858,7 +876,12 @@ function setHold(on, sec) {
 function plan() {
   var sb = sbPages(), feat = featHTML() ? [{ key: 'feat', dur: 20, html: featHTML }] : [], menu = menuPages(), F = facts(), fact = [];
   if (held() && (feat.length || menu.length)) return [].concat(feat, menu);
-  if (F.length) fact.push({ key: 'fact', dur: 16, html: function () { var L = facts(); if (!L.length) return ''; return factHTML(L[S.fact++ % L.length]); } });
+  var PK = packFacts();
+  if (F.length || PK.length) fact.push({ key: 'fact', dur: 16, html: function () {        // (every other turn one from the fact pack, Dec 22)
+    var L = facts(), K = packFacts(), t = S.fact++;
+    if (K.length && (!L.length || t % 2)) { S.pk = (S.pk || 0) + 1; return factHTML(K[(S.pk - 1) % K.length]); }
+    return L.length ? factHTML(L[Math.floor(t / 2) % L.length]) : '';
+  } });
   var board = [{ key: 'board', dur: 25, html: boardHTML }], sign = barName() ? [{ key: 'sign', dur: 10, html: signHTML }] : [];
   var race = raceHTML() ? [{ key: 'race', dur: 18, html: raceHTML }] : [];
   if (liveAny()) return [].concat(sb, menu, feat, sb.slice(0, 1), race, sign, fact);   // a game on: a quick look at the score between the menu and the drinks
@@ -949,11 +972,11 @@ setInterval(function () { if (TOPIC && S.heard && now() - S.heard > (HUB ? 70000
 
 /* ---------- go ---------- */
 function refresh() { loadGames(redraw); }
-loadBar(); loadWx(); loadTrk(); loadStand(); loadNext(); loadRace(); listen();
+loadBar(); loadWx(); loadTrk(); loadPack(); loadStand(); loadNext(); loadRace(); listen();
 loadGames(function () { next(); });
 setInterval(refresh, 60000);
 setInterval(function () { if (liveAll()) refresh(); }, 20000);
-setInterval(loadNext, 30 * 60000); setInterval(loadWx, 15 * 60000); setInterval(loadTrk, 60 * 60000); setInterval(loadStand, 3 * 3600000); setInterval(loadBar, 10 * 60000);
+setInterval(loadNext, 30 * 60000); setInterval(loadWx, 15 * 60000); setInterval(loadTrk, 60 * 60000); setInterval(loadPack, 3 * 3600000); setInterval(loadStand, 3 * 3600000); setInterval(loadBar, 10 * 60000);
 setInterval(say, 4 * 60000); setInterval(loadRace, 3 * 60000);
 setInterval(function () { if (curKey === 'board') redraw(); }, 30000);
 </script>
