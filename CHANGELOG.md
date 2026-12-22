@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: Open the bar also asks each Chromecast's TV to turn on
+
+- After waking a Chromecast, the tablet sends it CEC "one touch play", so a TV that stayed off when the Chromecast woke turns on and switches to it.
+
 ## Dec 21 2026: Open the bar / Close the bar
 - Two buttons at the top of the remote. **Close the bar** (tap twice): each TV the tablet can reach turns off, every light goes off, and any screen not set up yet goes black on its own page. **Open the bar**: the TVs come back on with their pages already open, the lights come back as they were (if Close turned them off), and the black screens clear. A line under the buttons says what each TV did.
 - How: the three Chromecasts with Google TV (left Vizio, right Vizio, bar monitor) over the network with adb (wake + open the page in BrowseHere; sleep, which turns the TV off over HDMI-CEC). The Samsung: Wake-on-LAN + its browser (start page = matchup link); off over its remote-control connection (samsungtvws).

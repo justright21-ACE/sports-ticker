@@ -908,6 +908,7 @@ def gtv(host, act, url=''):
         _adb(['-s', dev, 'shell', 'input', 'keyevent', 'KEYCODE_SLEEP'])
         return True, 'asleep (its TV goes off)'
     _adb(['-s', dev, 'shell', 'input', 'keyevent', 'KEYCODE_WAKEUP'])
+    _adb(['-s', dev, 'shell', 'cmd', 'hdmi_control', 'onetouchplay'])   # tells its TV (over CEC) to turn on and switch to it
     time.sleep(4)
     o = _adb(['-s', dev, 'shell', 'am', 'start', '-a', 'android.intent.action.VIEW', '-d', url, BROWSER_PKG], 20)
     if 'Error' in o or 'not found' in o.lower():                      # (BrowseHere didn't take the link: just open it, it keeps its page)
