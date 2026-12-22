@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: Samsung pairing that sticks
+
+- New `python fancave_lights.py screens pair matchup`: waits up to 60 seconds for Allow on the Samsung and keeps the key it hands back on the tablet (samsung-token.txt), so it stops asking.
+- Turning the Samsung off now waits 30 seconds for Allow (was 10), and falls back to its plain port (8001) if the secure one won't connect. Errors print what went wrong.
+
 ## Dec 21 2026: Open the bar also asks each Chromecast's TV to turn on
 
 - After waking a Chromecast, the tablet sends it CEC "one touch play", so a TV that stayed off when the Chromecast woke turns on and switches to it.

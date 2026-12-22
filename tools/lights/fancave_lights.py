@@ -944,6 +944,31 @@ def wol(mac):
     return True
 
 
+SAMSUNG_TOKEN = os.path.join(HOME, 'samsung-token.txt')             # its pairing key: on the tablet only
+
+
+def samsung_key(host, key, timeout=30):
+    """Press a key on the Samsung over its remote API. The first time it asks "Allow" on the screen; the key it hands back
+    is kept in samsung-token.txt so it never asks again. Tries the secure port (8002) first, then the plain one (8001)."""
+    try:
+        from samsungtvws import SamsungTVWS
+    except ImportError:
+        return False, 'samsungtvws is missing on the tablet: pip install samsungtvws'
+    err = ''
+    for port in (8002, 8001):
+        try:
+            tv = SamsungTVWS(host=host, port=port, token_file=SAMSUNG_TOKEN, name='FanCave', timeout=timeout)
+            tv.open()
+            if key:
+                tv.send_key(key)
+            try: tv.close()
+            except Exception: pass
+            return True, 'ok (port %d%s)' % (port, ', paired' if os.path.exists(SAMSUNG_TOKEN) else '')
+        except Exception as e:
+            err += ' %d: %s %s' % (port, type(e).__name__, str(e)[:60])
+    return False, 'didn\'t answer:%s' % err
+
+
 def samsung(cfg, host, act):
     """The Samsung: 'open' (wake + browser) or 'close' (off). Returns (ok, words)."""
     info = samsung_info(host)
@@ -958,12 +983,8 @@ def samsung(cfg, host, act):
             from samsungtvws import SamsungTVWS
         except ImportError:
             return False, 'samsungtvws is missing on the tablet: pip install samsungtvws'
-        try:
-            tv = SamsungTVWS(host=host, port=8002, token_file=os.path.join(HOME, 'samsung-token.txt'), name='FanCave', timeout=10)
-            tv.send_key('KEY_POWER')
-            return True, 'off'
-        except Exception as e:
-            return False, 'didn\'t answer (%s): accept "Allow" on the TV the first time' % type(e).__name__
+        ok, words = samsung_key(host, 'KEY_POWER', 30)
+        return (True, 'off') if ok else (False, words)
     if not on:
         if not wol(cfg.get('samsung_mac')):
             return False, 'off, and its network address isn\'t known yet: turn it on once by hand while the tablet runs'
@@ -3891,6 +3912,10 @@ def main():
                     print('Samsung found: %s (%s)' % (info.get('modelName') or info.get('name') or 'TV', info['wifiMac']))
                 else:
                     print('The Samsung didn\'t answer at that address: is it on?')
+        elif a[:1] == ['pair'] and a[1:2] == ['matchup'] and sc.get('matchup'):
+            print('Look at the Samsung: choose Allow when it asks (you have 60 seconds)...')
+            ok, words = samsung_key(sc['matchup'], None, 60)
+            print('Paired: it won\'t ask again.' if ok and os.path.exists(SAMSUNG_TOKEN) else ('Connected (%s)' % words if ok else 'NOT DONE: ' + words))
         elif a[:1] == ['remove'] and len(a) > 1:
             sc.pop(a[1], None)
             save_key('screens', sc)
