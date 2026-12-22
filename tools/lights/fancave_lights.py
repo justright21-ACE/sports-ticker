@@ -1095,6 +1095,16 @@ def samsung(cfg, host, act):
             return False, 'didn\'t wake: check Power On with Mobile in its settings'
         time.sleep(3)
     ok, words = samsung_browser(cfg, host, screen_url(cfg, 'matchup'))
+    if ok and not on and cfg.get('samsung_browser'):
+        # Dec 21: just after waking, the M5 monitor starts its own app (Netflix) about 20 seconds in, over the browser.
+        # So the browser is brought back to the front a few times in the first minute (no new page, just to the front).
+        for wait in (25, 20, 20):
+            time.sleep(wait)
+            try:
+                samsung_tv(host).rest_app_run(cfg['samsung_browser'])
+            except Exception:
+                pass
+        words += ', kept in front'
     return True, ('on, ' + words) if ok else 'on, but ' + words
 
 

@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: The Samsung keeps the browser in front after waking
+
+- About 20 seconds after it wakes, the M5 monitor started Netflix over the matchup page. For the first minute after waking, the tablet now brings the browser back to the front at 25, 45 and 65 seconds (the same page, no reload).
+
 ## Dec 21 2026: The Samsung opens its browser on the matchup page
 
 - It woke up on Netflix: the old launch call isn't taken by the M5 monitor. Open the bar now finds the browser in the Samsung's own app list (kept as samsung_browser in lights.json), opens it over the paired connection and hands it the matchup link.
