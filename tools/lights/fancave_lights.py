@@ -995,10 +995,20 @@ def samsung_tv(host, timeout=15):
     raise last
 
 
+def _app_list(tv, secs=12):
+    """The Samsung's installed apps, or [] if it doesn't answer in secs (Dec 21: on the M5 monitor the request can hang)."""
+    import threading
+    box = []
+    t = threading.Thread(target=lambda: box.append(tv.app_list() or []), daemon=True)
+    t.start()
+    t.join(secs)
+    return box[0] if box else []
+
+
 def samsung_apps(host):
     tv = samsung_tv(host)
     try:
-        return [(a.get('name') or '', a.get('appId') or '') for a in (tv.app_list() or [])]
+        return [(a.get('name') or '', a.get('appId') or '') for a in _app_list(tv)]
     finally:
         try: tv.close()
         except Exception: pass
@@ -1025,7 +1035,7 @@ def samsung_browser(cfg, host, url):
         bid = cfg.get('samsung_browser')
         if not bid:
             try:
-                for a in tv.app_list() or []:
+                for a in _app_list(tv):
                     nm = (a.get('name') or '').lower()
                     if 'internet' in nm or 'browser' in nm or 'web' in nm:
                         bid = a.get('appId')
@@ -1041,6 +1051,9 @@ def samsung_browser(cfg, host, url):
                 tv.rest_app_run(app)                                     # opens it (an error if it isn't there)
                 time.sleep(2)
                 tv.run_app(app, 'NATIVE_LAUNCH' if app == 'org.tizen.browser' else 'DEEP_LINK', url)   # and the page
+                if cfg.get('samsung_browser') != app:
+                    save_key('samsung_browser', app)                     # (the one it took: no app list next time)
+                    cfg['samsung_browser'] = app
                 return True, 'browser open (%s)' % app
             except Exception:
                 continue
@@ -3998,8 +4011,11 @@ def main():
             print('Paired: it won\'t ask again.' if ok and os.path.exists(SAMSUNG_TOKEN) else ('Connected (%s)' % words if ok else 'NOT DONE: ' + words))
         elif a[:1] == ['apps'] and a[1:2] == ['matchup'] and sc.get('matchup'):     # the Samsung's apps (to find its browser)
             try:
-                for nm, aid in samsung_apps(sc['matchup']):
+                apps = samsung_apps(sc['matchup'])
+                for nm, aid in apps:
                     print('%-30s %s' % (nm, aid))
+                if not apps:
+                    print('The Samsung didn\'t send its app list (some models don\'t).')
             except Exception as e:
                 print('NOT DONE: %s %s' % (type(e).__name__, str(e)[:80]))
         elif a[:1] == ['browser'] and a[1:2] == ['matchup'] and len(a) > 2:         # use this app as its browser
