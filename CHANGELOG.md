@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 21 2026: Open the bar / Close the bar
+- Two buttons at the top of the remote. **Close the bar** (tap twice): each TV the tablet can reach turns off, every light goes off, and any screen not set up yet goes black on its own page. **Open the bar**: the TVs come back on with their pages already open, the lights come back as they were (if Close turned them off), and the black screens clear. A line under the buttons says what each TV did.
+- How: the three Chromecasts with Google TV (left Vizio, right Vizio, bar monitor) over the network with adb (wake + open the page in BrowseHere; sleep, which turns the TV off over HDMI-CEC). The Samsung: Wake-on-LAN + its browser (start page = matchup link); off over its remote-control connection (samsungtvws).
+- Setup on the tablet: `pkg install android-tools`, `pip install samsungtvws`, then `python fancave_lights.py screens add main|stats|bar|matchup <address>` and `screens test <name> open|close` (the first time, accept "Allow USB debugging" / "Allow" on each TV). Pairing keys stay on the tablet. Tablet update needed.
+
 ## Dec 21 2026: the bar's drink pages in black and gold
 - Jamie: the drink and menu pages no longer turn the team's color (the Bulls' red background). They're always the sign's black with gold lettering; on a team's day only the lettering takes the team's color (Bulls red, Bears orange; black-and-silver teams like the Spurs stay gold), lightened when needed so it reads on black. Drink names in light gold.
 - The bar's own mark a bit larger again (1.6x the top hat's size). TV-only: REFRESH TVs.

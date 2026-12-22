@@ -7164,14 +7164,19 @@ function movieSet(on) {
     for (var i = 0; i < (L || []).length; i++) if (L[i] && L[i].screen === 'bar' && L[i].pour) { movie.pour = String(L[i].pour); movieDraw(); }
   });
 }
+function closedSet(on) {            // the bar is closed: this screen goes black (a TV the tablet can switch off is off anyway)
+  var el = $('closedv'); if (!el) return;
+  el.style.display = on ? 'block' : 'none';
+}
 function movieCheck() {              // on start and after a reconnect: is it movie night? (the tablet's last check-in)
   if (!rm.topic) return;
   movieGet('status/' + rm.topic, function (L) {
-    for (var i = 0; i < (L || []).length; i++) if (L[i] && L[i].from === 'lights') movieSet(+L[i].movie > +L[i].at);
+    for (var i = 0; i < (L || []).length; i++) if (L[i] && L[i].from === 'lights') { movieSet(+L[i].movie > +L[i].at); closedSet(!!L[i].closed); }
   });
 }
 function rmMsg(m) {
-  if (m && m.cmd === 'here' && m.from === 'lights' && m.movie !== undefined) movieSet(+m.movie > 0);   // movie night on / over
+  if (m && m.cmd === 'here' && m.from === 'lights' && m.movie !== undefined) { movieSet(+m.movie > 0); if (m.closed !== undefined) closedSet(!!m.closed); }   // movie night on / over
+  if (m && m.cmd === 'closed') closedSet(!!m.on);                    // the remote's Close the bar / Open the bar (Dec 21)
   if (!m || !m.cmd || m.cmd === 'here') return;
   if (m.cmd === 'score') return hubScore(m);                           // one trigger (Dec 14)
   if (m.cmd === 'turnover' || m.cmd === 'mutd') return;               // (for the tablet's lights)
@@ -18555,5 +18560,6 @@ setTimeout(function () { window.location.reload(); }, 6 * 3600000); // fresh sta
 }
 </script>
 <div id="movie"></div>
+<div id="closedv" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:2147483600"></div>
 </body>
 </html>

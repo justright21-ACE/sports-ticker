@@ -482,7 +482,7 @@ function loadRace() {
   if (!HUB || !TOPIC) return;
   getJSON(NTFY + 'status/' + TOPIC + '?t=' + now(), function (err, L) {
     var best = null;
-    for (var i = 0; i < (L || []).length; i++) if (L[i] && L[i].race && (!best || L[i].at > best.at)) best = L[i];
+    for (var i = 0; i < (L || []).length; i++) { if (L[i] && L[i].race && (!best || L[i].at > best.at)) best = L[i]; if (L[i] && L[i].from === 'lights') $('closedv').style.display = L[i].closed ? 'block' : 'none'; }
     S.race = best && now() - best.at < 6 * 3600000 ? best.race : null;
   });
 }
@@ -926,6 +926,7 @@ function onMsg(m) {
   if (m.cmd === 'ping') return setTimeout(say, 300 + Math.random() * 2000);
   if (m.cmd === 'reload' && (!m.to || m.to === 'all' || m.to === 'bar') && (!m.time || m.time > now() - 60000)) return window.location.reload();
   if (m.cmd === 'bar') return loadBar();
+  if (m.cmd === 'closed') { $('closedv').style.display = m.on ? 'block' : 'none'; return; }   // Close the bar / Open the bar (Dec 21)
   if (m.cmd === 'barhold') return setHold(!!m.on, +m.sec || 0);
   if (m.cmd === 'normal' && (!m.to || m.to === 'all' || m.to === 'bar') && held()) return setHold(false);
   if (m.cmd === 'score') return onScore(m);
@@ -954,5 +955,6 @@ setInterval(loadNext, 30 * 60000); setInterval(loadWx, 15 * 60000); setInterval(
 setInterval(say, 4 * 60000); setInterval(loadRace, 3 * 60000);
 setInterval(function () { if (curKey === 'board') redraw(); }, 30000);
 </script>
+<div id="closedv" style="display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:#000;z-index:50"></div>
 </body>
 </html>

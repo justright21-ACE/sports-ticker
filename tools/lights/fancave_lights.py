@@ -852,6 +852,147 @@ BAR = os.path.join(HOME, 'bar.json')             # the bar screen's drink menu (
 BAR_LOCK = threading.Lock()
 
 
+# ======================= POWER: OPEN / CLOSE THE BAR (Dec 21, Jamie) =======================
+# The remote's Open the bar / Close the bar. Each screen in lights.json "screens" (python fancave_lights.py screens add ...):
+#   main, stats, bar: a Chromecast with Google TV (on the left Vizio, the right Vizio, the bar monitor), run over the network
+#     with adb (Termux: pkg install android-tools; on the Chromecast: Developer options > USB debugging, then "Always allow"
+#     this tablet the first time). Open: wake it (it turns its TV on over HDMI-CEC) and open the page in BrowseHere.
+#     Close: put it to sleep (it turns its TV off).
+#   matchup: the Samsung (pip install samsungtvws; "Power On with Mobile" on, accept "Allow" on the TV the first time).
+#     Open: wake it over the network (Wake-on-LAN) and start its browser (its start page is the matchup link). Close: power off.
+# Nothing here is secret: the pairing keys (adb's, Samsung's token) stay in this folder on the tablet.
+SCREEN_PAGE = {'main': 'index.html', 'stats': 'stats.html', 'bar': 'bar.html', 'matchup': 'matchup.html'}
+SCREEN_NAME = {'main': 'Main ticker (left Vizio)', 'stats': 'Matchup Stats (right Vizio)', 'bar': 'Bar screen', 'matchup': 'Matchup screen (Samsung)'}
+BROWSER_PKG = 'com.tcl.browser'                                       # BrowseHere
+
+
+def my_ip():
+    import socket
+    try:
+        s_ = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s_.connect(('8.8.8.8', 80))
+        ip = s_.getsockname()[0]
+        s_.close()
+        return ip
+    except Exception:
+        return '192.168.1.100'
+
+
+def screen_url(cfg, key):
+    return 'http://%s:%s/%s?remote=%s' % (cfg.get('hub_address') or my_ip(), int(cfg.get('hub_port', 8080)), SCREEN_PAGE[key], str(cfg.get('remote_code') or '').lower())
+
+
+def _adb(args, timeout=15):
+    import subprocess
+    try:
+        r = subprocess.run(['adb'] + args, capture_output=True, text=True, timeout=timeout)
+        return (r.stdout + r.stderr).strip()
+    except FileNotFoundError:
+        return 'NO_ADB'
+    except Exception as e:
+        return 'ERR %s' % e
+
+
+def gtv(host, act, url=''):
+    """A Chromecast with Google TV: 'open' (wake + the page in BrowseHere) or 'close' (sleep). Returns (ok, words)."""
+    dev = host if ':' in host else host + ':5555'
+    out = _adb(['connect', dev])
+    if out == 'NO_ADB':
+        return False, 'adb is missing on the tablet: pkg install android-tools'
+    if 'connected' not in out or 'unable' in out or 'failed' in out:
+        return False, 'not reachable (%s): is it on the network, with USB debugging on?' % out[:80]
+    st = _adb(['-s', dev, 'get-state'])
+    if 'unauthorized' in st:
+        return False, 'waiting for "Allow USB debugging" on the TV: pick Always allow, then try again'
+    if act == 'close':
+        _adb(['-s', dev, 'shell', 'input', 'keyevent', 'KEYCODE_SLEEP'])
+        return True, 'asleep (its TV goes off)'
+    _adb(['-s', dev, 'shell', 'input', 'keyevent', 'KEYCODE_WAKEUP'])
+    time.sleep(4)
+    o = _adb(['-s', dev, 'shell', 'am', 'start', '-a', 'android.intent.action.VIEW', '-d', url, BROWSER_PKG], 20)
+    if 'Error' in o or 'not found' in o.lower():                      # (BrowseHere didn't take the link: just open it, it keeps its page)
+        _adb(['-s', dev, 'shell', 'monkey', '-p', BROWSER_PKG, '-c', 'android.intent.category.LAUNCHER', '1'], 20)
+        return True, 'awake, BrowseHere opened (it didn\'t take the link: %s)' % o[:60]
+    return True, 'awake, page open'
+
+
+def samsung_info(host):
+    try:
+        with urllib.request.urlopen('http://%s:8001/api/v2/' % host, timeout=4) as r:
+            return (json.loads(r.read().decode()) or {}).get('device') or {}
+    except Exception:
+        return None
+
+
+def wol(mac):
+    import socket
+    m = re.sub(r'[^0-9a-fA-F]', '', mac or '')
+    if len(m) != 12:
+        return False
+    pkt = bytes.fromhex('ff' * 6 + m * 16)
+    s_ = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    s_.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+    for _ in range(3):
+        for dst in ('255.255.255.255', '.'.join(my_ip().split('.')[:3] + ['255'])):
+            try:
+                s_.sendto(pkt, (dst, 9))
+            except Exception:
+                pass
+        time.sleep(0.3)
+    s_.close()
+    return True
+
+
+def samsung(cfg, host, act):
+    """The Samsung: 'open' (wake + browser) or 'close' (off). Returns (ok, words)."""
+    info = samsung_info(host)
+    if info and info.get('wifiMac') and cfg.get('samsung_mac') != info.get('wifiMac'):
+        save_key('samsung_mac', info.get('wifiMac'))                  # (learned while it's on, for waking it later)
+        cfg['samsung_mac'] = info.get('wifiMac')
+    on = bool(info) and str(info.get('PowerState') or 'on').lower() == 'on'
+    if act == 'close':
+        if not on:
+            return True, 'already off'
+        try:
+            from samsungtvws import SamsungTVWS
+        except ImportError:
+            return False, 'samsungtvws is missing on the tablet: pip install samsungtvws'
+        try:
+            tv = SamsungTVWS(host=host, port=8002, token_file=os.path.join(HOME, 'samsung-token.txt'), name='FanCave', timeout=10)
+            tv.send_key('KEY_POWER')
+            return True, 'off'
+        except Exception as e:
+            return False, 'didn\'t answer (%s): accept "Allow" on the TV the first time' % type(e).__name__
+    if not on:
+        if not wol(cfg.get('samsung_mac')):
+            return False, 'off, and its network address isn\'t known yet: turn it on once by hand while the tablet runs'
+        for _ in range(20):
+            time.sleep(1.5)
+            info = samsung_info(host)
+            if info and str(info.get('PowerState') or 'on').lower() == 'on':
+                break
+        else:
+            return False, 'didn\'t wake: check Power On with Mobile in its settings'
+        time.sleep(3)
+    for app in ('org.tizen.browser', '3201907018807'):                 # its browser (older and newer models); its start page is the matchup link
+        try:
+            urllib.request.urlopen(urllib.request.Request('http://%s:8001/api/v2/applications/%s' % (host, app), data=b'', method='POST'), timeout=5).read()
+            return True, 'on, browser open'
+        except Exception:
+            continue
+    return True, 'on (open the browser if it didn\'t come up by itself)'
+
+
+def power_screen(cfg, key, act):
+    host = (cfg.get('screens') or {}).get(key)
+    if not host:
+        return None, 'not set up'
+    if key == 'matchup':
+        return samsung(cfg, host, act)
+    return gtv(host, act, screen_url(cfg, key))
+
+
+
 def bar_read():
     try:
         with open(BAR) as f:
@@ -2400,6 +2541,36 @@ class Watcher:
     def held(self):
         return self.off or bool(self.hold and time.time() < self.hold)
 
+    def power(self, act):
+        """Open / close the bar: every screen set up in "screens" on or off (one at a time), the lights with them, and the
+        screens' pages told (a screen that isn't set up goes dark on its own page). Runs in its own thread."""
+        log('the bar:', 'OPEN' if act == 'open' else 'CLOSE', '(remote)')
+        self.post_line({'cmd': 'closed', 'on': act == 'close', 't': int(time.time() * 1000)})
+        self.closed = act == 'close'
+        done = []
+        for key in ('main', 'stats', 'matchup', 'bar'):
+            ok, words = power_screen(self.cfg, key, act)
+            if ok is None:
+                continue
+            log('  %s: %s' % (SCREEN_NAME[key], words))
+            done.append('%s: %s' % (SCREEN_NAME[key].split(' (')[0], words if ok else 'NOT DONE, ' + words))
+        if act == 'close' and not self.off:
+            self.closed_lights = True
+            asyncio.run_coroutine_threadsafe(self.lights_off(True), self.loop)
+        elif act == 'open' and getattr(self, 'closed_lights', False):
+            self.closed_lights = False
+            asyncio.run_coroutine_threadsafe(self.lights_off(False), self.loop)
+        self.power_said = {'act': act, 'at': int(time.time() * 1000), 'done': done}
+        self.say()
+
+    def post_line(self, msg):
+        code = str(self.cfg.get('remote_code') or '').lower()
+        if code:
+            try:
+                LINE.post('fancave-remote-' + code, json.dumps(msg))
+            except Exception as e:
+                log('not sent:', type(e).__name__, e)
+
     async def lights_off(self, on):
         """The remote's Lights off. On: how every light is now goes into lights-off.json, then every light goes off and stays off
         (no shows, glow or home colors, even after a restart or an update). Off: the lights come back (ones that were already off:
@@ -2832,6 +3003,7 @@ class Watcher:
                'movie': int(mv * 1000), 'quiet': bool(self.cfg.get('quiet_hours', True)), 'quietNow': quiet_now(self.cfg),
                'home': {'on': self.home_on, 'team': self.HOME_NAME.get(self.home_team()[0], ''), 'why': self.home_team()[1], 'now': bool(self.home_target())},
                'hold': int(self.hold * 1000) if self.hold and time.time() < self.hold else 0, 'off': self.off,
+               'closed': bool(getattr(self, 'closed', False)), 'power': getattr(self, 'power_said', None),
                'showing': 'Lights OFF: nothing turns them on until you tap Lights on' if self.off else 'On hold: nothing changes the lights' if self.held() else 'Movie night: lights down to gold, screens on the marquee' if mv else (('Only %s @ %s%s' % (f['away'], f['home'], ' + your teams' if self.cfg.get('focus_keep_my_teams', True) else '')) if f else
                            ((self.sun['label'] + (' · closest finish now' if self.sun.get('close') else '')) if self.sun and self.sun.get('label') else 'Your teams + big games'))}
         if self.cfg.get('sound'):                                    # the remote shows its Sound row only once sound is turned on here
@@ -3040,6 +3212,9 @@ class Watcher:
                     pass
                 log('quiet hours:', 'on' if self.cfg['quiet_hours'] else 'off', '(remote)')
             self.say()
+        elif cmd == 'power' and m.get('act') in ('open', 'close'):   # the remote's Open the bar / Close the bar (Dec 21)
+            threading.Thread(target=self.power, args=(m.get('act'),), daemon=True).start()
+            return
         elif cmd == 'tdtest':                                        # the remote's Test video: the TVs play it, the lights to its beat
             lg, ab = str(m.get('lg') or 'nfl'), str(m.get('team') or 'CHI').upper()
             nm = clip_file(lg, ab)
@@ -3701,6 +3876,33 @@ def main():
         cf = load_cfg()                                             # with the saved Kasa login, so each light gives its name (Dec 15)
         for f in asyncio.run(scan(sys.argv[2], Bulbs(cf)._creds())):
             print('%-15s %-8s %s' % f)
+    elif cmd == 'screens':                                            # screens | screens add main 192.168.1.120 | screens test main open|close | screens remove main
+        cfg, a = load_cfg(), sys.argv[2:]
+        sc = dict(cfg.get('screens') or {})
+        if a[:1] == ['add'] and len(a) > 2 and a[1] in SCREEN_PAGE:
+            sc[a[1]] = a[2]
+            save_key('screens', sc)
+            print('%s: %s. Try it: python fancave_lights.py screens test %s open' % (SCREEN_NAME[a[1]], a[2], a[1]))
+            if a[1] == 'matchup':
+                info = samsung_info(a[2])
+                if info and info.get('wifiMac'):
+                    save_key('samsung_mac', info['wifiMac'])
+                    print('Samsung found: %s (%s)' % (info.get('modelName') or info.get('name') or 'TV', info['wifiMac']))
+                else:
+                    print('The Samsung didn\'t answer at that address: is it on?')
+        elif a[:1] == ['remove'] and len(a) > 1:
+            sc.pop(a[1], None)
+            save_key('screens', sc)
+            print('Removed', a[1])
+        elif a[:1] == ['test'] and len(a) > 2 and a[1] in SCREEN_PAGE and a[2] in ('open', 'close'):
+            ok, words = power_screen(cfg, a[1], a[2])
+            print('%s: %s' % (SCREEN_NAME[a[1]], words if ok else 'NOT DONE: ' + str(words)))
+        else:
+            for k in ('main', 'stats', 'matchup', 'bar'):
+                print('%-28s %s' % (SCREEN_NAME[k], sc.get(k) or '(not set up)'))
+            print('Add one: python fancave_lights.py screens add main|stats|bar|matchup <address>; then: screens test <name> open | close')
+        if a[:1] in (['add'], ['remove']):
+            print('Restart the lights so the remote uses it: ./start.sh')
     elif cmd == 'run':
         asyncio.run(cmd_run())
     else:

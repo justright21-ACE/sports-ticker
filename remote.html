@@ -87,6 +87,7 @@
   .now .scr b { flex: none; width: 104px; font-size: 13px; color: #9aa6c4; font-weight: 700; }
   .now .scr span { flex: 1; min-width: 0; font-size: 14px; color: #fff; }
   .now .scr.off span { color: #ffb3b3; } .now .scr em { flex: none; margin-left: 8px; }
+  .pwr { margin: 6px 0 2px; } .pwr button { flex: 1; padding: 13px 8px; font-size: 15px; font-weight: 800; }
   .now .big { margin-top: 0; border-radius: 0; padding: 13px; font-size: 16px; }
   .teamq { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; } .teamq .btn { text-align: left; padding: 12px 14px; }
   .grid .wide { grid-column: 1 / -1; }
@@ -115,6 +116,8 @@
 <header><h1>SPORTS WIRE <span>REMOTE</span></h1><span id="conn"><i class="dot"></i>connecting</span><button class="gear" id="gear" aria-label="Setup">&#9881;</button></header>
 <main>
   <button class="alert" id="alert" hidden></button>
+  <div class="brow pwr"><button class="glow" id="pOpen">Open the bar</button><button class="glow" id="pClose">Close the bar</button></div>
+  <div id="pNote" class="h2s" style="display:block;margin:2px 2px 0;font-size:12px;opacity:.8"></div>
   <h2>Now showing <button class="ask" id="refresh" aria-label="Ask the screens again">&#8635;</button><button id="reloadTv">Refresh TVs</button></h2>
   <div class="card now"><div id="screens"><div class="none">Looking for screens…</div></div><button class="big" id="normal">BACK TO NORMAL</button></div>
 
@@ -221,7 +224,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-21c';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-21d';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -343,6 +346,9 @@ function drawScreens(msg) {
   if (mu && /^(on|off|auto|nba|ncaab)$/.test(mu.rz)) { rzMode = mu.rz; $('rz').querySelectorAll('.chip').forEach(function (c) { c.className = 'chip' + (c.getAttribute('data-v') === mu.rz ? ' on' : ''); }); rzChips(); }
   var lt = L.filter(function (s) { return s.screen === 'lights'; })[0];
   lastLights = lt && !(lt.at && Date.now() - lt.at > 12 * 60000) ? lt : null;
+  if (lt && lt.power && lt.power.at > (drawScreens.pw || 0) && Date.now() - lt.power.at < 5 * 60000) {   // what Open / Close the bar did, screen by screen
+    drawScreens.pw = lt.power.at; $('pNote').textContent = (lt.power.act === 'open' ? 'Opened: ' : 'Closed: ') + (lt.power.done.length ? lt.power.done.join(' \u00b7 ') : 'no TVs set up yet (screens still go dark / come back)');
+  }
   drawLights(lastLights);
   $('screens').innerHTML = L.length ? L.map(function (s) {
     var left = s.held ? Math.max(0, Math.round((s.held - Date.now()) / 60000)) : 0;
@@ -650,6 +656,13 @@ function crunchOf(g) {
   return g.per > last || secs <= 300;
 }
 $('normal').onclick = function () { send({ cmd: 'normal', to: 'all' }, 'Every screen back to normal'); };
+$('pOpen').onclick = function () { send({ cmd: 'power', act: 'open', t: Date.now() }, 'Opening the bar: TVs on and pages up in about a minute'); };
+$('pClose').onclick = function () {                  // (two taps: a stray tap doesn't turn the TVs off)
+  var b = $('pClose');
+  if (!b.getAttribute('data-arm')) { b.setAttribute('data-arm', '1'); b.textContent = 'Tap again to close'; setTimeout(function () { b.removeAttribute('data-arm'); b.textContent = 'Close the bar'; }, 4000); return; }
+  b.removeAttribute('data-arm'); b.textContent = 'Close the bar';
+  send({ cmd: 'power', act: 'close', t: Date.now() }, 'Closing the bar: TVs off, lights off');
+};
 $('reloadTv').onclick = function () {
   send({ cmd: 'reload', to: 'all', time: Date.now() }, 'Refreshing every screen: back in about 10 seconds');
   setTimeout(function () { screens = {}; drawScreens(); ping(); }, 12000);     // then ask who's back
