@@ -981,6 +981,74 @@ def samsung_key(host, key, timeout=30):
     return False, 'didn\'t answer:%s' % err
 
 
+def samsung_tv(host, timeout=15):
+    """A connection to the Samsung's remote API with the kept pairing key (the secure port, then the plain one)."""
+    from samsungtvws import SamsungTVWS
+    last = None
+    for port in (8002, 8001):
+        try:
+            tv = SamsungTVWS(host=host, port=port, token_file=SAMSUNG_TOKEN, name='FanCave', timeout=timeout)
+            tv.open()
+            return tv
+        except Exception as e:
+            last = e
+    raise last
+
+
+def samsung_apps(host):
+    tv = samsung_tv(host)
+    try:
+        return [(a.get('name') or '', a.get('appId') or '') for a in (tv.app_list() or [])]
+    finally:
+        try: tv.close()
+        except Exception: pass
+
+
+def samsung_browser(cfg, host, url):
+    """Its web browser, on the matchup page (Dec 21: on Jamie's M5 monitor the old launch call did nothing, and it woke up
+    on Netflix). Finds the browser in its own app list (kept as samsung_browser), opens it with the link; the plain
+    launch calls after, in case that one isn't taken."""
+    try:
+        from samsungtvws import SamsungTVWS  # noqa
+    except ImportError:
+        return False, 'samsungtvws is missing on the tablet: pip install samsungtvws'
+    try:
+        tv = samsung_tv(host)
+    except Exception as e:
+        return False, 'its remote API didn\'t answer (%s): run screens pair matchup' % type(e).__name__
+    try:
+        bid = cfg.get('samsung_browser')
+        if not bid:
+            try:
+                for a in tv.app_list() or []:
+                    nm = (a.get('name') or '').lower()
+                    if 'internet' in nm or 'browser' in nm or 'web' in nm:
+                        bid = a.get('appId')
+                        break
+            except Exception:
+                pass
+            if bid:
+                save_key('samsung_browser', bid)
+                cfg['samsung_browser'] = bid
+        tried = [bid] if bid else []
+        for app in tried + [x for x in ('3201907018807', 'org.tizen.browser') if x != bid]:
+            try:
+                tv.rest_app_run(app)                                     # opens it (an error if it isn't there)
+                time.sleep(2)
+                tv.run_app(app, 'NATIVE_LAUNCH' if app == 'org.tizen.browser' else 'DEEP_LINK', url)   # and the page
+                return True, 'browser open (%s)' % app
+            except Exception:
+                continue
+        app = bid or 'org.tizen.browser'
+        tv.run_app(app, 'NATIVE_LAUNCH' if app == 'org.tizen.browser' else 'DEEP_LINK', url)
+        return True, 'browser asked to open (%s); if it didn\'t, run: python fancave_lights.py screens apps matchup' % app
+    except Exception as e:
+        return False, 'the browser didn\'t open (%s)' % type(e).__name__
+    finally:
+        try: tv.close()
+        except Exception: pass
+
+
 def samsung(cfg, host, act):
     """The Samsung: 'open' (wake + browser) or 'close' (off). Returns (ok, words)."""
     info = samsung_info(host)
@@ -1008,13 +1076,8 @@ def samsung(cfg, host, act):
         else:
             return False, 'didn\'t wake: check Power On with Mobile in its settings'
         time.sleep(3)
-    for app in ('org.tizen.browser', '3201907018807'):                 # its browser (older and newer models); its start page is the matchup link
-        try:
-            urllib.request.urlopen(urllib.request.Request('http://%s:8001/api/v2/applications/%s' % (host, app), data=b'', method='POST'), timeout=5).read()
-            return True, 'on, browser open'
-        except Exception:
-            continue
-    return True, 'on (open the browser if it didn\'t come up by itself)'
+    ok, words = samsung_browser(cfg, host, screen_url(cfg, 'matchup'))
+    return True, ('on, ' + words) if ok else 'on, but ' + words
 
 
 def power_screen(cfg, key, act):
@@ -3928,6 +3991,15 @@ def main():
             print('Look at the Samsung: choose Allow when it asks (you have 60 seconds)...')
             ok, words = samsung_key(sc['matchup'], None, 60)
             print('Paired: it won\'t ask again.' if ok and os.path.exists(SAMSUNG_TOKEN) else ('Connected (%s)' % words if ok else 'NOT DONE: ' + words))
+        elif a[:1] == ['apps'] and a[1:2] == ['matchup'] and sc.get('matchup'):     # the Samsung's apps (to find its browser)
+            try:
+                for nm, aid in samsung_apps(sc['matchup']):
+                    print('%-30s %s' % (nm, aid))
+            except Exception as e:
+                print('NOT DONE: %s %s' % (type(e).__name__, str(e)[:80]))
+        elif a[:1] == ['browser'] and a[1:2] == ['matchup'] and len(a) > 2:         # use this app as its browser
+            save_key('samsung_browser', a[2])
+            print('The Samsung\'s browser: %s' % a[2])
         elif a[:1] == ['remove'] and len(a) > 1:
             sc.pop(a[1], None)
             save_key('screens', sc)
