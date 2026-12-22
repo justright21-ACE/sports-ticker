@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 22 2026: A new fun fact every week
+
+- A weekly scheduled task researches one new history fact about a random one of Jamie's teams (Bears, Eagles, USC, Wisconsin football or basketball, Spurs, Bulls, White Sox, Blackhawks) by hand on the matching Sports Reference site and adds it to data/facts.json, with the date it was added and its source.
+- The bar shows the newest facts first, and each fact credits its own source (Basketball Reference for the Bulls, and so on).
+
 ## Dec 22 2026: The fact pack (Bears and Eagles history) on the bar's FUN FACTS
 
 - data/facts.json: 24 Bears and Eagles history facts (titles, the 1985 run, franchise leaders, best seasons, the Eagles' Super Bowls, the 1979 Bears-Eagles playoff game...), researched by hand on Pro Football Reference and written up as facts. Nothing in the ticker or on the TVs ever contacts their site: their rules don't allow tools built on data scraped from it, and they block automated traffic. Facts themselves can be reused, so the pack is refreshed by hand on request.

@@ -1,31 +1,261 @@
 {
-  "about": "Hand-picked team history facts, researched by hand on Pro Football Reference (facts, not data: nothing here or on the TVs ever contacts their site). Refreshed on request. {braces} = the highlighted words.",
-  "source": "Pro Football Reference",
-  "checked": "2026-12-22",
-  "facts": [
-    {"team": "CHI", "k": "BEARS HISTORY", "h": "The 1985 Bears went {15-1}, then won three playoff games by a combined {91-10}", "row": [["21-0", "Giants"], ["24-0", "Rams"], ["46-10", "Patriots, Super Bowl XX"]]},
-    {"team": "CHI", "k": "BEARS HISTORY", "h": "The Bears have won {9} NFL championships, the last in Super Bowl XX", "row": [["1963", "last title before the Super Bowl era"], ["1985", "Super Bowl XX"], ["2", "Super Bowl trips"]]},
-    {"team": "CHI", "k": "BEARS HISTORY", "h": "Walter Payton ran for {16,726} yards as a Bear, still the franchise record", "row": [["16,726", "rushing yards"], ["110", "rushing TDs"], ["1,852", "his 1977 season, still the Bears record"]]},
-    {"team": "CHI", "k": "BEARS HISTORY", "h": "Jay Cutler is the Bears\u2019 all-time passing leader with {23,443} yards", "row": [["23,443", "passing yards"], ["154", "passing TDs"]]},
-    {"team": "CHI", "k": "BEARS HISTORY", "h": "Robbie Gould scored {1,207} points for the Bears, more than anyone in team history"},
-    {"team": "CHI", "k": "BEARS HISTORY", "h": "George Halas won {324} games coaching the Bears, playoffs included", "row": [["324", "wins"], ["151", "losses"], ["31", "ties"]]},
-    {"team": "CHI", "k": "BEARS HISTORY", "h": "The 1934 Bears went {13-0} in the regular season"},
-    {"team": "CHI", "k": "BEARS HISTORY", "h": "The franchise started in 1920 as the {Decatur Staleys}"},
-    {"team": "CHI", "k": "BEARS HISTORY", "h": "The 1941 Bears beat the Packers {33-14} in the playoffs, then the Giants {37-9} for the title"},
-    {"team": "CHI", "k": "BEARS HISTORY", "h": "In 2006 the Bears beat Seattle and New Orleans to reach {Super Bowl XLI}", "row": [["27-24", "Seahawks"], ["39-14", "Saints"], ["17-29", "Colts, Super Bowl XLI"]]},
-    {"team": "CHI", "k": "BEARS HISTORY", "h": "The Bears\u2019 best regular seasons: {15-1} in 1985 and {14-2} in 1986"},
-    {"team": "CHI", "k": "BEARS HISTORY", "h": "In 1985 the Bears beat Dallas {44-0} on the road"},
-    {"team": "CHI", "k": "BEARS AND EAGLES", "h": "The Eagles knocked the Bears out of the 1979 playoffs, {27-17}"},
-    {"team": "PHI", "k": "EAGLES HISTORY", "h": "The Eagles have won {2} Super Bowls in {5} trips", "row": [["41-33", "Patriots, Super Bowl LII"], ["40-22", "Chiefs, Super Bowl LIX"]]},
-    {"team": "PHI", "k": "EAGLES HISTORY", "h": "The Eagles won back-to-back titles in 1948 and 1949, both by {shutout}", "row": [["7-0", "Cardinals, 1948"], ["14-0", "at the Rams, 1949"]]},
-    {"team": "PHI", "k": "EAGLES HISTORY", "h": "The 1960 Eagles beat the Packers {17-13} for the NFL title"},
-    {"team": "PHI", "k": "EAGLES HISTORY", "h": "Donovan McNabb is the Eagles\u2019 all-time passing leader with {32,873} yards", "row": [["32,873", "passing yards"], ["216", "passing TDs"]]},
-    {"team": "PHI", "k": "EAGLES HISTORY", "h": "LeSean McCoy ran for {6,792} yards as an Eagle, the franchise record"},
-    {"team": "PHI", "k": "EAGLES HISTORY", "h": "Harold Carmichael caught passes for {8,978} yards, still the Eagles record", "row": [["8,978", "receiving yards"], ["79", "receiving TDs"]]},
-    {"team": "PHI", "k": "EAGLES HISTORY", "h": "David Akers scored {1,323} points, the most in Eagles history"},
-    {"team": "PHI", "k": "EAGLES HISTORY", "h": "Andy Reid won {140} games coaching the Eagles, more than anyone"},
-    {"team": "PHI", "k": "EAGLES HISTORY", "h": "The Eagles\u2019 best regular seasons: {14-3}, in 2022 and 2024"},
-    {"team": "PHI", "k": "EAGLES HISTORY", "h": "In 1943 the Eagles and Steelers played as {one team}"},
-    {"team": "PHI", "k": "EAGLES HISTORY", "h": "In the playoffs the Eagles are {5-4} in conference title games", "row": [["9-12", "wild card"], ["10-7", "divisional"], ["2-3", "Super Bowls"]]}
-  ]
+ "about": "Hand-picked history facts about Jamie's teams, researched by hand on the Sports Reference sites (facts, not data: nothing here or on the TVs ever contacts their sites). A weekly scheduled task adds one new fact (with \"added\" and \"src\"). {braces} = the highlighted words.",
+ "source": "Pro Football Reference",
+ "checked": "2026-12-22",
+ "facts": [
+  {
+   "team": "CHI",
+   "k": "BEARS HISTORY",
+   "h": "The 1985 Bears went {15-1}, then won three playoff games by a combined {91-10}",
+   "row": [
+    [
+     "21-0",
+     "Giants"
+    ],
+    [
+     "24-0",
+     "Rams"
+    ],
+    [
+     "46-10",
+     "Patriots, Super Bowl XX"
+    ]
+   ]
+  },
+  {
+   "team": "CHI",
+   "k": "BEARS HISTORY",
+   "h": "The Bears have won {9} NFL championships, the last in Super Bowl XX",
+   "row": [
+    [
+     "1963",
+     "last title before the Super Bowl era"
+    ],
+    [
+     "1985",
+     "Super Bowl XX"
+    ],
+    [
+     "2",
+     "Super Bowl trips"
+    ]
+   ]
+  },
+  {
+   "team": "CHI",
+   "k": "BEARS HISTORY",
+   "h": "Walter Payton ran for {16,726} yards as a Bear, still the franchise record",
+   "row": [
+    [
+     "16,726",
+     "rushing yards"
+    ],
+    [
+     "110",
+     "rushing TDs"
+    ],
+    [
+     "1,852",
+     "his 1977 season, still the Bears record"
+    ]
+   ]
+  },
+  {
+   "team": "CHI",
+   "k": "BEARS HISTORY",
+   "h": "Jay Cutler is the Bears’ all-time passing leader with {23,443} yards",
+   "row": [
+    [
+     "23,443",
+     "passing yards"
+    ],
+    [
+     "154",
+     "passing TDs"
+    ]
+   ]
+  },
+  {
+   "team": "CHI",
+   "k": "BEARS HISTORY",
+   "h": "Robbie Gould scored {1,207} points for the Bears, more than anyone in team history"
+  },
+  {
+   "team": "CHI",
+   "k": "BEARS HISTORY",
+   "h": "George Halas won {324} games coaching the Bears, playoffs included",
+   "row": [
+    [
+     "324",
+     "wins"
+    ],
+    [
+     "151",
+     "losses"
+    ],
+    [
+     "31",
+     "ties"
+    ]
+   ]
+  },
+  {
+   "team": "CHI",
+   "k": "BEARS HISTORY",
+   "h": "The 1934 Bears went {13-0} in the regular season"
+  },
+  {
+   "team": "CHI",
+   "k": "BEARS HISTORY",
+   "h": "The franchise started in 1920 as the {Decatur Staleys}"
+  },
+  {
+   "team": "CHI",
+   "k": "BEARS HISTORY",
+   "h": "The 1941 Bears beat the Packers {33-14} in the playoffs, then the Giants {37-9} for the title"
+  },
+  {
+   "team": "CHI",
+   "k": "BEARS HISTORY",
+   "h": "In 2006 the Bears beat Seattle and New Orleans to reach {Super Bowl XLI}",
+   "row": [
+    [
+     "27-24",
+     "Seahawks"
+    ],
+    [
+     "39-14",
+     "Saints"
+    ],
+    [
+     "17-29",
+     "Colts, Super Bowl XLI"
+    ]
+   ]
+  },
+  {
+   "team": "CHI",
+   "k": "BEARS HISTORY",
+   "h": "The Bears’ best regular seasons: {15-1} in 1985 and {14-2} in 1986"
+  },
+  {
+   "team": "CHI",
+   "k": "BEARS HISTORY",
+   "h": "In 1985 the Bears beat Dallas {44-0} on the road"
+  },
+  {
+   "team": "CHI",
+   "k": "BEARS AND EAGLES",
+   "h": "The Eagles knocked the Bears out of the 1979 playoffs, {27-17}"
+  },
+  {
+   "team": "PHI",
+   "k": "EAGLES HISTORY",
+   "h": "The Eagles have won {2} Super Bowls in {5} trips",
+   "row": [
+    [
+     "41-33",
+     "Patriots, Super Bowl LII"
+    ],
+    [
+     "40-22",
+     "Chiefs, Super Bowl LIX"
+    ]
+   ]
+  },
+  {
+   "team": "PHI",
+   "k": "EAGLES HISTORY",
+   "h": "The Eagles won back-to-back titles in 1948 and 1949, both by {shutout}",
+   "row": [
+    [
+     "7-0",
+     "Cardinals, 1948"
+    ],
+    [
+     "14-0",
+     "at the Rams, 1949"
+    ]
+   ]
+  },
+  {
+   "team": "PHI",
+   "k": "EAGLES HISTORY",
+   "h": "The 1960 Eagles beat the Packers {17-13} for the NFL title"
+  },
+  {
+   "team": "PHI",
+   "k": "EAGLES HISTORY",
+   "h": "Donovan McNabb is the Eagles’ all-time passing leader with {32,873} yards",
+   "row": [
+    [
+     "32,873",
+     "passing yards"
+    ],
+    [
+     "216",
+     "passing TDs"
+    ]
+   ]
+  },
+  {
+   "team": "PHI",
+   "k": "EAGLES HISTORY",
+   "h": "LeSean McCoy ran for {6,792} yards as an Eagle, the franchise record"
+  },
+  {
+   "team": "PHI",
+   "k": "EAGLES HISTORY",
+   "h": "Harold Carmichael caught passes for {8,978} yards, still the Eagles record",
+   "row": [
+    [
+     "8,978",
+     "receiving yards"
+    ],
+    [
+     "79",
+     "receiving TDs"
+    ]
+   ]
+  },
+  {
+   "team": "PHI",
+   "k": "EAGLES HISTORY",
+   "h": "David Akers scored {1,323} points, the most in Eagles history"
+  },
+  {
+   "team": "PHI",
+   "k": "EAGLES HISTORY",
+   "h": "Andy Reid won {140} games coaching the Eagles, more than anyone"
+  },
+  {
+   "team": "PHI",
+   "k": "EAGLES HISTORY",
+   "h": "The Eagles’ best regular seasons: {14-3}, in 2022 and 2024"
+  },
+  {
+   "team": "PHI",
+   "k": "EAGLES HISTORY",
+   "h": "In 1943 the Eagles and Steelers played as {one team}"
+  },
+  {
+   "team": "PHI",
+   "k": "EAGLES HISTORY",
+   "h": "In the playoffs the Eagles are {5-4} in conference title games",
+   "row": [
+    [
+     "9-12",
+     "wild card"
+    ],
+    [
+     "10-7",
+     "divisional"
+    ],
+    [
+     "2-3",
+     "Super Bowls"
+    ]
+   ]
+  }
+ ]
 }

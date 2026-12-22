@@ -477,17 +477,19 @@ function loadWx() {
     go(g);
   });
 }
-/* THE FACT PACK (Dec 22, Jamie): Bears and Eagles history facts, researched by hand on Pro Football Reference and kept in
-   data/facts.json (facts can be reused; their site is never scraped or contacted from here). Every other FUN FACTS turn is
-   one of them, in order, credited at the bottom. {braces} in a fact = the highlighted words. */
+/* THE FACT PACK (Dec 22, Jamie): history facts about his teams, researched by hand on the Sports Reference sites and kept in
+   data/facts.json (facts can be reused; their sites are never scraped or contacted from here). Every other FUN FACTS turn is
+   one of them, the newest first (a weekly one gets added), credited at the bottom (its own src, or the pack's).
+   {braces} in a fact = the highlighted words. */
 function loadPack() { getJSON(BASE + 'data/facts.json?t=' + Math.floor(now() / 3600000), function (err, d) { if (d && d.facts) S.pack = d; }); }
 function packFacts() {
-  var P = S.pack, out = [];
+  var P = S.pack, out = [], L;
   if (!P || !P.facts) return out;
-  P.facts.forEach(function (f) {
+  L = P.facts.slice().sort(function (x, y) { return String(y.added || '') < String(x.added || '') ? -1 : String(y.added || '') > String(x.added || '') ? 1 : 0; });   // the newest first (the weekly one, Dec 22)
+  L.forEach(function (f) {
     if (!f || !f.h) return;
     var h = esc(f.h).replace(/\{([^{}]+)\}/g, '<em>$1</em>');
-    out.push({ k: esc(f.k || 'DID YOU KNOW'), h: h, bar: null, long: String(f.h).length > 62, src: P.source || '',
+    out.push({ k: esc(f.k || 'DID YOU KNOW'), h: h, bar: null, long: String(f.h).length > 62, src: f.src || P.source || '',
                row: f.row && f.row.length ? f.row.slice(0, 3).map(function (r) { return [esc(r[0]), esc(r[1])]; }) : null });
   });
   return out;
