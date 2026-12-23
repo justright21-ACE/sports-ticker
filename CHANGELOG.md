@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 23 2026: The bar switch always opens / closes
+
+- "Alexa, open the bar" switched the plug on but nothing opened: the tablet only opened the bar if it thought the bar was closed, and a restart had made it forget. Now Alexa or the Kasa app switching it on always opens the bar, off always closes it (the remote's own change to keep the plug in step is still ignored), and whether the bar is closed is kept across restarts.
+
 ## Dec 23 2026: Open and close the bar with Alexa (the bar switch)
 
 - A spare Kasa plug can stand for the bar: `python fancave_lights.py barswitch "The Bar"` finds it on the Wi-Fi by its Kasa name and keeps it. Alexa already controls Kasa plugs, so "Alexa, turn on the bar" / "turn off the bar" (or a routine with any phrase) switches it, and the tablet (checking it every 3 seconds) runs Open the bar / Close the bar.

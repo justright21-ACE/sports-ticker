@@ -2008,6 +2008,7 @@ class Watcher:
         self.home_on = bool(cfg.get('home_colors', True))             # the remote's Home colors switch
         self.hold = float(cfg.get('hold_until') or 0)                 # the remote's Hold lights: nothing changes the lights until this time (kept over a restart)
         self.off = bool(cfg.get('lights_off'))
+        self.closed = bool(cfg.get('bar_closed', False))                # the bar closed (Open / Close the bar), kept across restarts (Dec 23)
         self.loop = None                        # the remote's Lights off: every light off, and nothing turns them on until you tap it again
         self.home_bar = self.home_tv = ''                             # what the home colors last put on the bar / TV lights ('' = not applied)
         self.home_said = ''
@@ -2686,6 +2687,7 @@ class Watcher:
         log('the bar:', 'OPEN' if act == 'open' else 'CLOSE', '(%s)' % src)
         self.post_line({'cmd': 'closed', 'on': act == 'close', 't': int(time.time() * 1000)})
         self.closed = act == 'close'
+        save_key('bar_closed', self.closed)                             # (kept: a restart still knows whether the bar is closed)
         if src != 'switch' and (self.cfg.get('bar_switch') or {}).get('ip') and self.loop:
             asyncio.run_coroutine_threadsafe(self.switch_set(act == 'open'), self.loop)
         done = []
@@ -2706,9 +2708,9 @@ class Watcher:
 
     async def bar_switch(self):
         """THE BAR SWITCH (Dec 23, Jamie: "Alexa, open the bar"). A spare Kasa plug, named e.g. "The Bar", stands for the bar:
-        Alexa already controls Kasa plugs, and this watches it (every 3 s, on the home Wi-Fi). Switched on while the bar is
-        closed: Open the bar. Switched off while it's open: Close the bar. Only a change counts (a restart never opens or
-        closes anything), and a change that already matches the bar (the remote set it) does nothing."""
+        Alexa already controls Kasa plugs, and this watches it (every 3 s, on the home Wi-Fi). Switched on: Open the bar.
+        Switched off: Close the bar. Only a change counts (a restart never opens or closes anything), and the remote's own
+        change to it (to keep it in step) does nothing."""
         sw = self.cfg.get('bar_switch') or {}
         ip = sw.get('ip')
         if not ip:
@@ -2728,13 +2730,11 @@ class Watcher:
                     log('bar switch: answering again')
                 bad = 0
                 if last is not None and on != last:
-                    closed = bool(getattr(self, 'closed', False))
-                    if on and closed:
-                        log('bar switch: ON')
-                        threading.Thread(target=self.power, args=('open', 'switch'), daemon=True).start()
-                    elif not on and not closed:
-                        log('bar switch: OFF')
-                        threading.Thread(target=self.power, args=('close', 'switch'), daemon=True).start()
+                    if getattr(self, 'switch_expect', None) == on:
+                        self.switch_expect = None                     # (the remote's own change: already done)
+                    else:                                             # Alexa / the Kasa app: always does it (Dec 23: it only opened if it
+                        log('bar switch: %s' % ('ON' if on else 'OFF'))   # thought the bar was closed, and a restart had forgotten that)
+                        threading.Thread(target=self.power, args=('open' if on else 'close', 'switch'), daemon=True).start()
                 last = on
             except Exception as e:
                 bad += 1
@@ -2754,6 +2754,9 @@ class Watcher:
         if d is None:
             return
         try:
+            if bool(d.is_on) == on:
+                return
+            self.switch_expect = on
             await (d.turn_on() if on else d.turn_off())
         except Exception as e:
             log('bar switch: could not set it (%s)' % type(e).__name__)
