@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 23 2026: Open and close the bar with Alexa (the bar switch)
+
+- A spare Kasa plug can stand for the bar: `python fancave_lights.py barswitch "The Bar"` finds it on the Wi-Fi by its Kasa name and keeps it. Alexa already controls Kasa plugs, so "Alexa, turn on the bar" / "turn off the bar" (or a routine with any phrase) switches it, and the tablet (checking it every 3 seconds) runs Open the bar / Close the bar.
+- The remote's buttons set the plug to match, so Alexa, the Kasa app and the remote always agree. Only a change counts: restarting the tablet never opens or closes anything.
+- The switch is never treated as one of the lights (shows, glow, Lights off leave it alone). `barswitch` shows it, `barswitch off` removes it.
+
 ## Dec 22 2026: A new fun fact every week
 
 - A weekly scheduled task researches one new history fact about a random one of Jamie's teams (Bears, Eagles, USC, Wisconsin football or basketball, Spurs, Bulls, White Sox, Blackhawks) by hand on the matching Sports Reference site and adds it to data/facts.json, with the date it was added and its source.

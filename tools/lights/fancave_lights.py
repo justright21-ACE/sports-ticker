@@ -155,6 +155,9 @@ def load_cfg():
             cfg['teams'].update(tm)                                   # yours win; a league you never set keeps the default
     except FileNotFoundError:
         pass
+    sw = (cfg.get('bar_switch') or {}).get('ip')
+    if sw:                                                            # the bar switch (Alexa's plug) is never one of the lights
+        cfg['bulbs'] = [ip for ip in cfg.get('bulbs', []) if ip != sw]
     return cfg
 
 
@@ -2676,12 +2679,15 @@ class Watcher:
     def held(self):
         return self.off or bool(self.hold and time.time() < self.hold)
 
-    def power(self, act):
+    def power(self, act, src='remote'):
         """Open / close the bar: every screen set up in "screens" on or off (one at a time), the lights with them, and the
-        screens' pages told (a screen that isn't set up goes dark on its own page). Runs in its own thread."""
-        log('the bar:', 'OPEN' if act == 'open' else 'CLOSE', '(remote)')
+        screens' pages told (a screen that isn't set up goes dark on its own page). Runs in its own thread. From the remote or
+        the bar switch (Alexa's plug, Dec 23): the switch is set to match, so Alexa, the Kasa app and the remote agree."""
+        log('the bar:', 'OPEN' if act == 'open' else 'CLOSE', '(%s)' % src)
         self.post_line({'cmd': 'closed', 'on': act == 'close', 't': int(time.time() * 1000)})
         self.closed = act == 'close'
+        if src != 'switch' and (self.cfg.get('bar_switch') or {}).get('ip') and self.loop:
+            asyncio.run_coroutine_threadsafe(self.switch_set(act == 'open'), self.loop)
         done = []
         for key in ('main', 'stats', 'bar', 'matchup'):                 # (the Samsung last: on opening it takes a minute)
             ok, words = power_screen(self.cfg, key, act)
@@ -2697,6 +2703,60 @@ class Watcher:
             asyncio.run_coroutine_threadsafe(self.lights_off(False), self.loop)
         self.power_said = {'act': act, 'at': int(time.time() * 1000), 'done': done}
         self.say()
+
+    async def bar_switch(self):
+        """THE BAR SWITCH (Dec 23, Jamie: "Alexa, open the bar"). A spare Kasa plug, named e.g. "The Bar", stands for the bar:
+        Alexa already controls Kasa plugs, and this watches it (every 3 s, on the home Wi-Fi). Switched on while the bar is
+        closed: Open the bar. Switched off while it's open: Close the bar. Only a change counts (a restart never opens or
+        closes anything), and a change that already matches the bar (the remote set it) does nothing."""
+        sw = self.cfg.get('bar_switch') or {}
+        ip = sw.get('ip')
+        if not ip:
+            return
+        from kasa import Discover
+        log('bar switch: "%s" (%s): turning it on opens the bar, off closes it (Alexa, the Kasa app)' % (sw.get('name', ''), ip))
+        self.switch_dev, last, bad = None, None, 0
+        while True:
+            try:
+                if self.switch_dev is None:
+                    self.switch_dev = await Discover.discover_single(ip, credentials=self.bulbs._creds(), discovery_timeout=5)
+                    if self.switch_dev is None:
+                        raise RuntimeError('no answer')
+                await self.switch_dev.update()
+                on = bool(self.switch_dev.is_on)
+                if bad >= 3:
+                    log('bar switch: answering again')
+                bad = 0
+                if last is not None and on != last:
+                    closed = bool(getattr(self, 'closed', False))
+                    if on and closed:
+                        log('bar switch: ON')
+                        threading.Thread(target=self.power, args=('open', 'switch'), daemon=True).start()
+                    elif not on and not closed:
+                        log('bar switch: OFF')
+                        threading.Thread(target=self.power, args=('close', 'switch'), daemon=True).start()
+                last = on
+            except Exception as e:
+                bad += 1
+                if bad == 3:
+                    log('bar switch: not answering (%s: %s): is the plug in, and still at %s? python fancave_lights.py barswitch "%s"' % (type(e).__name__, str(e)[:60], ip, sw.get('name', 'The Bar')))
+                d, self.switch_dev = self.switch_dev, None
+                if d is not None:
+                    try:
+                        await d.disconnect()
+                    except Exception:
+                        pass
+            await asyncio.sleep(3)
+
+    async def switch_set(self, on):
+        """The bar switch to match the bar (after the remote's Open / Close)."""
+        d = getattr(self, 'switch_dev', None)
+        if d is None:
+            return
+        try:
+            await (d.turn_on() if on else d.turn_off())
+        except Exception as e:
+            log('bar switch: could not set it (%s)' % type(e).__name__)
 
     def post_line(self, msg):
         code = str(self.cfg.get('remote_code') or '').lower()
@@ -3940,7 +4000,7 @@ async def cmd_run():
         log('remote: on (holding a game narrows the lights to it%s)' % (' + your teams' if cfg.get('focus_keep_my_teams', True) else ''))
     if cfg.get('sound'):
         log('sound: on (%s, volume %s)%s' % (cfg.get('sound_mode', 'all'), cfg.get('sound_volume', 9), '' if w.sound.tools() else ' but the Termux:API tools are missing: pkg install termux-api'))
-    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote(), w.cr7(), w.fights(), w.illinois(), w.nfl_table(), w.glow_loop(), w.trackers(), w.milestones(), w.sound_loop(), w.health())
+    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote(), w.cr7(), w.fights(), w.illinois(), w.nfl_table(), w.glow_loop(), w.trackers(), w.milestones(), w.sound_loop(), w.health(), w.bar_switch())
 
 
 def main():
@@ -4011,6 +4071,32 @@ def main():
         cf = load_cfg()                                             # with the saved Kasa login, so each light gives its name (Dec 15)
         for f in asyncio.run(scan(sys.argv[2], Bulbs(cf)._creds())):
             print('%-15s %-8s %s' % f)
+    elif cmd == 'barswitch':                                          # barswitch "The Bar" | barswitch 192.168.1.60 | barswitch off | barswitch
+        cf, a = load_cfg(), sys.argv[2:]
+        cur = cf.get('bar_switch') or {}
+        if not a:
+            print('Bar switch: %s' % ('"%s" at %s' % (cur.get('name', ''), cur.get('ip')) if cur.get('ip') else 'none. Add one: python fancave_lights.py barswitch "The Bar"'))
+        elif a[0].lower() == 'off':
+            save_key('bar_switch', {})
+            print('Bar switch removed. Restart: ./start.sh')
+        else:
+            want = ' '.join(a).strip()
+            base = my_ip() or '192.168.1.1'
+            print('Looking for "%s" on the Wi-Fi (about a minute)...' % want)
+            found = asyncio.run(scan(base, Bulbs(cf)._creds()))
+            key = lambda t: re.sub(r'[^a-z0-9]', '', t.lower())
+            hit = [x for x in found if x[0] == want or key(x[2]) == key(want)]
+            if not hit:
+                print('Not found. The Kasa devices on the Wi-Fi:')
+                for x in found:
+                    print('  %-15s %-8s %s' % x)
+                print('Use the exact name (or the address): python fancave_lights.py barswitch "<name>"')
+            else:
+                ip, model, name = hit[0]
+                if ip in (cf.get('bulbs') or []) and not model.upper().startswith(('HS', 'KP', 'EP', 'P1', 'KS')):
+                    print('Note: %s (%s) looks like a light, not a plug.' % (name, model))
+                save_key('bar_switch', {'ip': ip, 'name': name})
+                print('Bar switch: "%s" (%s, %s). Turning it on opens the bar, off closes it. Restart: ./start.sh' % (name, ip, model))
     elif cmd == 'screens':                                            # screens | screens add main 192.168.1.120 | screens test main open|close | screens remove main
         cfg, a = load_cfg(), sys.argv[2:]
         sc = dict(cfg.get('screens') or {})
