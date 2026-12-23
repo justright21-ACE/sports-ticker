@@ -424,6 +424,13 @@ function loadGames(cb) {
    scoreboards were big enough to time out on the Chromecast, and one bad load wiped them all: "no games on deck" with the Bears
    and Bulls both playing). A team whose schedule doesn't load keeps the game it had. */
 var TEAM_ID = { 'nfl:CHI': '3', 'nfl:PHI': '21', 'ncaaf:USC': '30', 'ncaaf:WIS': '275', 'mlb:CHW': '4', 'nba:CHI': '4', 'nba:SA': '24', 'nhl:CHI': '4' };
+/* Dec 23 (Jamie): right after a refresh the board said NO GAMES ON DECK until the schedules finished loading. Now the last list
+   comes back from this browser's storage at once, and the board waits (is skipped) until it has something or the schedules
+   have loaded; only then can it say there are no games. */
+(function () {
+  try { var L = JSON.parse(window.localStorage.getItem('fcw_bar_next') || '[]');
+    S.next = (L || []).filter(function (x) { return x && x.g && x.g.t > now() - 6 * 3600000; }); } catch (e) {}
+})();
 function loadNext() {
   var to = now() + 21 * 86400000, left = 0, best = {}, ok = {}, teams = [];
   FAV.forEach(function (f) { var id = TEAM_ID[f[0] + ':' + f[1]]; if (id && inSeason(f[0])) teams.push([f, id]); });
@@ -436,7 +443,8 @@ function loadNext() {
       for (var i = 0; i < S.next.length; i++) if (S.next[i].f === x[0] && S.next[i].g.t > now() - 6 * 3600000) out.push(S.next[i]);   // didn't load: keep what it had
     });
     out.sort(function (x, y) { return x.g.t - y.g.t; });
-    S.next = out;
+    S.next = out; S.nextOk = true;
+    try { window.localStorage.setItem('fcw_bar_next', JSON.stringify(out)); } catch (e) {}   // (kept for the next refresh)
     if (!out.length) setTimeout(loadNext, 5 * 60000);           // nothing yet: look again in 5 minutes, not 30
   };
   teams.forEach(function (x) {
@@ -731,6 +739,7 @@ function sbHTML(lg, L, part, parts) {
 }
 function boardHTML() {
   var N = S.next.filter(function (x) { return x.g.state !== 'post'; }), big = null, i;
+  if (!N.length && !S.nextOk) return '';                          // (still loading: not "no games" yet)
   for (i = 0; i < N.length && !big; i++) if ((N[i].f[1] === 'CHI' && N[i].f[0] === 'nfl') || N[i].f[1] === 'PHI') if (N[i].g.t - now() < 8 * 86400000) big = N[i];
   if (!big) big = N[0];
   var rest = N.filter(function (x) { return x !== big; }).slice(0, 2);

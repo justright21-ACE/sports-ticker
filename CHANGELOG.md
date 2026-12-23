@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 23 2026: The bar's board no longer says NO GAMES right after a refresh
+
+- Right after a refresh, the board said "NO GAMES ON DECK, none of your teams play in the next three weeks" until your teams' schedules finished loading. Now the bar remembers the last list and shows it right away, and until it has something (or the schedules have loaded) the board page is skipped. It only says there are no games once it has actually checked.
+
 ## Dec 23 2026: Opening a Chromecast checks that BrowseHere is really in front
 
 - The bar's Chromecast reported "page open" but its screen stayed black, and afterwards Google TV's home screen was in front. Opening now checks what's actually on screen a few seconds later; if it isn't BrowseHere, it wakes it and opens the page once more, and the log says what it found ("page open (checked)", "on the second try: ... was in front", or what's in front instead).
