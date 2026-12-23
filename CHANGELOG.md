@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 23 2026: Opening a Chromecast checks that BrowseHere is really in front
+
+- The bar's Chromecast reported "page open" but its screen stayed black, and afterwards Google TV's home screen was in front. Opening now checks what's actually on screen a few seconds later; if it isn't BrowseHere, it wakes it and opens the page once more, and the log says what it found ("page open (checked)", "on the second try: ... was in front", or what's in front instead).
+
 ## Dec 23 2026: One Open / Close at a time
 
 - "Close the bar" then "Open the bar" while the close was still going (it takes a minute or two, screen by screen) ran both at once, so screens went on, then off, then on again, and some came up blank. Now one runs at a time: a command that comes in meanwhile waits, and only the last one asked for runs after it.

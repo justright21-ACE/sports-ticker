@@ -929,7 +929,24 @@ def gtv(host, act, url=''):
     if 'Error' in o or 'not found' in o.lower():                      # (BrowseHere didn't take the link: just open it, it keeps its page)
         _adb(['-s', dev, 'shell', 'monkey', '-p', BROWSER_PKG, '-c', 'android.intent.category.LAUNCHER', '1'], 20)
         return True, 'awake, BrowseHere opened (it didn\'t take the link: %s)' % o[:60]
-    return True, 'awake, page open'
+    # Dec 23: the bar's Chromecast said "page open" but its screen was black, and later Google TV's home screen was in front.
+    # So it checks what's actually in front a few seconds later, opens the page once more if BrowseHere isn't, and says
+    # what it found (so the log shows which it was).
+    def front():
+        t = _adb(['-s', dev, 'shell', 'dumpsys', 'activity', 'activities'], 20)
+        m = re.search(r'(?:topResumedActivity|mResumedActivity)[^\n]*? u0 ([\w.]+)/', t or '')
+        return m.group(1) if m else '?'
+    time.sleep(6)
+    f = front()
+    if f == BROWSER_PKG:
+        return True, 'awake, page open (checked)'
+    _adb(['-s', dev, 'shell', 'input', 'keyevent', 'KEYCODE_WAKEUP'])
+    _adb(['-s', dev, 'shell', 'am', 'start', '-a', 'android.intent.action.VIEW', '-d', url, BROWSER_PKG], 20)
+    time.sleep(5)
+    f2 = front()
+    if f2 == BROWSER_PKG:
+        return True, 'awake, page open (on the second try: %s was in front)' % f
+    return True, 'awake, but %s is in front, not BrowseHere' % f2
 
 
 def samsung_info(host):
