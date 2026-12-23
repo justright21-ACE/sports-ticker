@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 23 2026: One Open / Close at a time
+
+- "Close the bar" then "Open the bar" while the close was still going (it takes a minute or two, screen by screen) ran both at once, so screens went on, then off, then on again, and some came up blank. Now one runs at a time: a command that comes in meanwhile waits, and only the last one asked for runs after it.
+
 ## Dec 23 2026: The bar switch always opens / closes
 
 - "Alexa, open the bar" switched the plug on but nothing opened: the tablet only opened the bar if it thought the bar was closed, and a restart had made it forget. Now Alexa or the Kasa app switching it on always opens the bar, off always closes it (the remote's own change to keep the plug in step is still ignored), and whether the bar is closed is kept across restarts.

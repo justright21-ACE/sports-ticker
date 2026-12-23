@@ -2681,6 +2681,27 @@ class Watcher:
         return self.off or bool(self.hold and time.time() < self.hold)
 
     def power(self, act, src='remote'):
+        """One Open / Close at a time (Dec 23: "Alexa, close the bar" then "open the bar" while the close was still going ran both
+        at once, so screens went on, off and on again). One that comes in while another is running waits, and only the last one
+        asked for runs after it."""
+        if getattr(self, 'power_lock', None) is None:
+            self.power_lock = threading.Lock()
+        self.power_next = (act, src)
+        while True:
+            if not self.power_lock.acquire(blocking=False):
+                log('the bar: %s (%s) after the one that\'s running' % ('OPEN' if act == 'open' else 'CLOSE', src))
+                return
+            try:
+                while self.power_next:
+                    act, src = self.power_next
+                    self.power_next = None
+                    self._power(act, src)
+            finally:
+                self.power_lock.release()
+            if not self.power_next:                                     # (one that came in just as it finished)
+                return
+
+    def _power(self, act, src='remote'):
         """Open / close the bar: every screen set up in "screens" on or off (one at a time), the lights with them, and the
         screens' pages told (a screen that isn't set up goes dark on its own page). Runs in its own thread. From the remote or
         the bar switch (Alexa's plug, Dec 23): the switch is set to match, so Alexa, the Kasa app and the remote agree."""
