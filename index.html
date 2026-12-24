@@ -10947,7 +10947,25 @@ setInterval(function () {
     var n = +F[i].getAttribute('data-n'), ch = F[i].childNodes, k = state.flipFace % n;
     for (var j = 0; j < ch.length; j++) ch[j].className = 'ff' + (j === k ? ' on' : '');
   }
+  fitScoring();
 }, 8000);
+/* Dec 23 (Jamie): the card's scoring list showed a row cut in half at the bottom. A row that doesn't fit whole in its card is
+   hidden (checked each second and on every flip); with no row left, the SCORING heading goes too. */
+function fitScoring() {
+  var F = document.querySelectorAll ? document.querySelectorAll('#cards .flip .ff.on') : [];
+  for (var i = 0; i < F.length; i++) {
+    var rows = F[i].querySelectorAll('.sr'), fh = F[i].querySelector('.fh'); if (!rows.length) continue;
+    var box = F[i].parentNode;
+    while (box && box !== document.body) { var cs = window.getComputedStyle ? getComputedStyle(box) : null; if (cs && (cs.overflow === 'hidden' || cs.overflowY === 'hidden')) break; box = box.parentNode; }
+    if (!box || box === document.body) continue;
+    for (var j = 0; j < rows.length; j++) rows[j].style.display = '';
+    if (fh) fh.style.display = '';
+    var lim = box.getBoundingClientRect().bottom - 2, shown = 0;
+    for (j = 0; j < rows.length; j++) { if (rows[j].getBoundingClientRect().bottom > lim) rows[j].style.display = 'none'; else shown++; }
+    if (fh && !shown) fh.style.display = 'none';
+  }
+}
+setInterval(fitScoring, 1000);
 /* the latest scores, newest first: "Q2 4:12 · CHI · Odunze 34-yd pass from Williams · 10-14" */
 function scoringFace(g, det, abbrById) {
   if (!CONFIG.scoringSummary) return '';

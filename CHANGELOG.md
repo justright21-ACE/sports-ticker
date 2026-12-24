@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 23 2026: No half-cut rows in a game card's scoring list
+
+- The scoring list under LAST PLAY showed its last row cut in half at the bottom of the card. A row that doesn't fit whole is now hidden (checked every second and whenever the card flips faces), so the card shows only complete rows; if none fit, the SCORING heading is hidden too.
+
 ## Dec 23 2026: Game mode
 
 - New **Game mode** button on the remote, next to Movie night. Like movie night it's quiet: no light shows, glow or sounds for 4 hours (or until you turn it off), and the bar screen keeps doing its job.
