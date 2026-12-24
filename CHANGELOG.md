@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 23 2026: Highlight clips set aside (the touchdown video stays)
+
+- The highlight test failed on the TVs ("the video wouldn't load"), and Jamie decided to drop video beyond the touchdown celebration. The test button, the tablet's ESPN clip pass-through (/hub/clip) and the on-TV test note are removed. The Bears touchdown video is unchanged. Remote build back to its own new number (2026-12-23c).
+
 ## Dec 23 2026: A Wi-Fi drop no longer benches every light for 10 minutes
 
 - Twice that night the tablet's own Wi-Fi dropped for about a minute; every bulb failed at once, and each was left out of the shows for 10 minutes (only one light flashed for the touchdown test). Now when every light fails at the same moment, it's taken as the tablet's Wi-Fi, not the bulbs: they rest 30 seconds and come back as soon as the Wi-Fi does. A single bulb that keeps failing still rests 10 minutes.
@@ -11,7 +15,6 @@ The short guide is in [README.md](README.md); every option, always current, is o
 
 - ESPN's highlight clips were retired in November (BrowseHere popped every video into its own player), but the Bears touchdown video now plays on every TV. That video comes from the tablet, the page's own address, muted. To see if that's the difference, the tablet can now pass an ESPN clip through itself (/hub/clip: only ESPN's video files, byte ranges passed along, nothing kept).
 - New **TEST A HIGHLIGHT** button on the remote (next to the touchdown video's TEST IT): the main ticker and Matchup Stats each play the newest ESPN clip of a live or recent NFL / college football game that way, muted, full screen with a HIGHLIGHT bar, up to 30 seconds, then go back to normal. Each screen's line in the remote's list says what happened for 3 minutes (PLAYED, or FAILED and why).
-- Each TV also shows the test's progress and result in a small note in its top-left corner for 10 seconds.
 - Remote build 2026-12-23b.
 
 ## Dec 23 2026: No half-cut rows in a game card's scoring list

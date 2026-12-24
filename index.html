@@ -6925,72 +6925,7 @@ function rmFor(to) { var s = rmScreen(); return !to || to === 'all' || to === s 
 function rmNow() { return new Date().getTime(); }
 function rmHeld() { return !!((rm.pin && rmNow() < rm.pin.until) || (rm.page && rmNow() < rm.page.until)); }
 function rmPinned() { return rm.pin && rmNow() < rm.pin.until ? lightsGame(rm.pin.m) : null; }
-/* =================== HIGHLIGHT TEST (Dec 23, Jamie) ===================
-   ESPN's clips were retired (BrowseHere popped every video into its own player), but the Bears video now plays on every TV.
-   It comes from the tablet, the page's own address, loaded ahead and muted. This test plays the newest ESPN clip of a recent
-   NFL game the same way: through the tablet (/hub/clip), muted, full screen with a HIGHLIGHT bar, up to 30 seconds. The
-   remote's Test a highlight starts it on the main ticker and Matchup Stats; each says what happened in its check-in. */
-var hlt = { at: 0, said: '' };
-function hlSay(t) {                  // (also on the TV itself for 10 s, so you can see it got the test and what happened)
-  hlt.said = t; hlt.at = new Date().getTime(); try { rmSay(); } catch (e) {}
-  var n = $('hlnote');
-  if (!n) { n = document.createElement('div'); n.id = 'hlnote'; n.style.cssText = 'position:fixed;left:2vw;top:2vh;z-index:2147483100;background:#111;color:#e8c547;border:0.3vh solid #e8c547;padding:1vh 1.4vw;font:700 2.6vh Inter,Arial,sans-serif;max-width:60vw'; document.body.appendChild(n); }
-  n.textContent = t; n.style.display = 'block';
-  clearTimeout(hlSay.t); hlSay.t = setTimeout(function () { n.style.display = 'none'; }, 10000);
-}
-function hlTest(direct) {
-  hlSay('Highlight test: looking for a clip\u2026');
-  var box = $('tdclip'); if (!box || tdr.on) return hlSay('Highlight test: busy');
-  if (NTFY.indexOf('/hub/') < 0 && !direct) return hlSay('Highlight test: this screen isn\u2019t loaded from the tablet');
-  var G = [];                                                       // live or final NFL and college football games on the board (bowls too)
-  ['nfl', 'ncaaf'].forEach(function (lg) { ((state.data[lg] && state.data[lg].games) || []).forEach(function (g) { if (g.eid && (g.live || g.status === 'Final')) G.push({ eid: g.eid, lg: lg, live: g.live, t: Date.parse(g.date || '') || 0 }); }); });
-  G.sort(function (a, b) { return (b.live ? 1 : 0) - (a.live ? 1 : 0) || b.t - a.t; });
-  var go = function () {
-    if (!G.length) return hlSay('Highlight test: no recent game with clips found');
-    var tries = G.slice(0, 5), ti = 0;
-    var next = function () {
-      if (ti >= tries.length) return hlSay('Highlight test: no clip found in the last games');
-      var g = tries[ti++];
-      getJSON(ESPN_API + (g.lg === 'nfl' ? 'football/nfl' : 'football/college-football') + '/summary?event=' + g.eid, function (err, d) {
-      var V = (d && d.videos) || [], v = null, src = '';
-      for (var i = 0; i < V.length && !src; i++) { var L = V[i].links || {}, S = L.source || {}; src = (S.HD && S.HD.href) || S.href || (L.mobile && L.mobile.source && L.mobile.source.href) || ''; v = V[i]; }
-      if (!src) return next();
-      hlPlay(src, v.headline || v.description || 'Highlight', direct);
-      });
-    };
-    next();
-  };
-  if (G.length) return go();
-  var d0 = new Date(new Date().getTime() - 6 * 86400000), d1 = new Date(), ymd8 = function (d) { return '' + d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2); };
-  getJSON(ESPN_API + 'football/nfl/scoreboard?dates=' + ymd8(d0) + '-' + ymd8(d1), function (err, d) {   // (midweek: last week's games are off the board)
-    ((d && d.events) || []).forEach(function (ev) { if (ev && ev.id && ev.status && ev.status.type && ev.status.type.state === 'post') G.push({ eid: ev.id, lg: 'nfl', live: false, t: Date.parse(ev.date || '') || 0 }); });
-    G.sort(function (a, b) { return b.t - a.t; });
-    go();
-  });
-}
-function hlPlay(src, title, direct) {
-  var box = $('tdclip'), v = document.createElement('video'), bar = document.createElement('div'), over = false, started = false, t0 = new Date().getTime();
-  v.muted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.preload = 'auto'; v.className = 'cur';
-  v.src = direct ? src : NTFY + 'clip?u=' + encodeURIComponent(src);
-  bar.style.cssText = 'position:absolute;left:0;right:0;bottom:0;padding:1.6vh 2.4vw;background:rgba(0,0,0,.72);color:#fff;font:700 3vh Inter,Arial,sans-serif;z-index:2';
-  bar.innerHTML = '<span style="background:#e8c547;color:#111;padding:0.3vh 0.8vw;margin-right:1vw;letter-spacing:0.2vw">HIGHLIGHT</span>' + String(title).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  tdr.on = true; box.appendChild(v); box.appendChild(bar); box.style.display = 'block';
-  var done = function (msg) {
-    if (over) return; over = true;
-    try { v.pause(); } catch (e) {}
-    box.className = '';
-    setTimeout(function () { try { box.removeChild(v); box.removeChild(bar); } catch (e) {} box.style.display = 'none'; tdr.on = false; }, 300);
-    hlSay('Highlight test (' + (direct ? 'from ESPN' : 'through the tablet') + '): ' + msg);
-  };
-  v.onplaying = function () { if (started) return; started = true; box.className = 'on'; hlSay('Highlight test: playing on this screen'); setTimeout(function () { done('PLAYED on this screen (' + Math.round(v.currentTime) + ' s shown)'); }, 30000); };
-  v.onended = function () { done('PLAYED on this screen to the end'); };
-  v.onerror = function () { done('FAILED: the video wouldn\u2019t load (' + ((v.error && v.error.code) || '?') + ')'); };
-  var p = null; try { p = v.play(); } catch (e) { return done('FAILED: ' + e.name); }
-  if (p && p.then) p.then(null, function (e) { if (!started) done('FAILED: the browser wouldn\u2019t start it (' + ((e && e.name) || '?') + ')'); });
-  setTimeout(function () { if (!started) done('FAILED: not playing after 12 s'); }, 12000);
-}
 function rmShowing() {
-  if (hlt.said && new Date().getTime() - hlt.at < 3 * 60000) return hlt.said;   // (the highlight test's result, for 3 minutes)
   var pg = state.pages[state.pageIndex];
   if (!pg) return 'starting up';
   if (pg.game) return pg.game.teams.away.abbreviation + ' @ ' + pg.game.teams.home.abbreviation + (pg.game.live ? ' (live)' : '');
@@ -7285,12 +7220,6 @@ function rmMsg(m) {
     var tt = String(m.team || 'CHI').toUpperCase(), tl = m.lg === 'ncaaf' ? 'ncaaf' : 'nfl', tm = null, GL = (state.data[tl] && state.data[tl].games) || [];
     for (var gi = 0; gi < GL.length && !tm; gi++) { if (GL[gi].teams.away.abbreviation === tt) tm = GL[gi].teams.away; else if (GL[gi].teams.home.abbreviation === tt) tm = GL[gi].teams.home; }
     tdRun(tm || { abbreviation: tt, name: tt, short: tt }, tl, null, null);
-    return;
-  }
-  if (m.cmd === 'hltest') {                                            // the remote's Test a highlight (Dec 23): an ESPN clip, through the tablet
-    if (m.time && m.time < new Date().getTime() - 60000) return;
-    if (CONFIG.view === 'matchup' && !CONFIG.statsView) return;       // (the main ticker and Matchup Stats only)
-    hlTest(!!m.direct);
     return;
   }
   if (m.cmd === 'reload') {                                            // the remote's REFRESH SCREENS: start this page over (the newest version, a fresh line)
