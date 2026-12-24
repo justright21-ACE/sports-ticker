@@ -256,6 +256,27 @@
      "Super Bowls"
     ]
    ]
+  },
+  {
+   "team": "SAS",
+   "k": "SPURS HISTORY",
+   "h": "Gregg Popovich won {1,390} regular-season games coaching the Spurs",
+   "row": [
+    [
+     "170",
+     "playoff wins"
+    ],
+    [
+     "5",
+     "NBA titles"
+    ],
+    [
+     "29",
+     "seasons"
+    ]
+   ],
+   "src": "Basketball Reference",
+   "added": "2026-12-24"
   }
  ]
 }
