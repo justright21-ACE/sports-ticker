@@ -774,6 +774,43 @@ class Handler(BaseHTTPRequestHandler):
                 self.wfile.write(chunk)
                 left -= len(chunk)
 
+    def _clip(self):
+        """Dec 23 (Jamie): the Bears video plays on every TV, but ESPN's highlight clips never did (BrowseHere popped them into its
+        own player). The Bears video comes from the tablet, the same address as the page; so this passes an ESPN clip through
+        the tablet the same way, byte ranges and all, to see if that's the difference. Only ESPN's video files; nothing is kept."""
+        q = urllib.parse.parse_qs(self.path.split('?', 1)[1]) if '?' in self.path else {}
+        u = (q.get('u') or [''])[0]
+        if not re.match(r'^https://[a-z0-9.-]*\.(espn\.com|espncdn\.com|espn\.go\.com)/[^\s]*\.mp4(\?[^\s]*)?$', u, re.I):
+            return self._send(400, b'not an ESPN video', 'text/plain')
+        hdr = {'User-Agent': 'Mozilla/5.0'}
+        if self.headers.get('Range'):
+            hdr['Range'] = self.headers.get('Range')
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(u, headers=hdr), timeout=15)
+        except urllib.error.HTTPError as e:
+            return self._send(e.code, b'ESPN said no', 'text/plain')
+        except Exception as e:
+            return self._send(502, ('ESPN unreachable: %s' % type(e).__name__).encode(), 'text/plain')
+        try:
+            self.send_response(r.status)
+            self.send_header('Content-Type', 'video/mp4')
+            for k in ('Content-Length', 'Content-Range', 'Accept-Ranges'):
+                if r.headers.get(k):
+                    self.send_header(k, r.headers.get(k))
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.end_headers()
+            if self.command == 'HEAD':
+                return
+            while True:
+                chunk = r.read(1 << 16)
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+        except Exception:
+            pass
+        finally:
+            r.close()
+
     def do_HEAD(self):
         self.do_GET()
 
@@ -797,6 +834,8 @@ class Handler(BaseHTTPRequestHandler):
                 except OSError:
                     pass
                 return self._send(200, json.dumps(L).encode(), 'application/json')
+            if parts == ['clip']:                                       # an ESPN highlight, passed through (Dec 23 test, below)
+                return self._clip()
             if parts == ['bar']:                                        # the bar menu (Dec 20)
                 return self._send(200, json.dumps(bar_read()).encode(), 'application/json')
             if len(parts) == 2 and parts[0] == 'report':                # the health check (Dec 14)

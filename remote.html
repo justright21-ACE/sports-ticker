@@ -208,6 +208,7 @@
     <input type="file" id="clipfile" accept="video/mp4,video/*" style="display:none">
     <button class="big alt" id="clipsend">SEND A VIDEO TO THE TABLET<small>an .mp4 from this phone; it plays full screen on every Bears touchdown</small></button>
     <button class="big alt" id="cliptest">TEST IT<small>the video on every screen, the lights to its beat</small></button>
+    <button class="big alt" id="hltest" onclick="hlTestSend()">TEST A HIGHLIGHT<small>an ESPN clip on the main ticker and Matchup Stats</small></button>
   </div>
   <div class="sect">
   <h3>Set up your screens</h3>
@@ -229,7 +230,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-23a';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-23b';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -761,6 +762,7 @@ $('clipfile').onchange = function () {
   x.onerror = function () { toast('No connection to the tablet'); clipCheck(); };
   x.send(f);
 };
+function hlTestSend() { send({ cmd: 'hltest', to: 'all', time: Date.now() }, 'Highlight test: an ESPN clip on the main ticker and Matchup Stats (through the tablet). Each screen\u2019s line below says if it played.'); setTimeout(ping, 20000); setTimeout(ping, 45000); }
 $('cliptest').onclick = function () { send({ cmd: 'tdtest', lg: 'nfl', team: 'CHI', to: 'all', time: Date.now() }, 'Bears touchdown test: video + lights'); };
 clipCheck();
 /* the bar screen's drink menu (Dec 20): kept on the tablet (bar.json), changed here */
