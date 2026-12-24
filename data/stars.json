@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:54:48.246847+00:00",
+ "updated": "2026-12-24T16:54:11.557800+00:00",
  "nfl": {
   "401873140": {
    "date": "2026-12-25T01:15Z",
@@ -7,7 +7,7 @@
    "marquee": false,
    "matchups": [
     {
-     "kind": "QB VS RUNNING BACK",
+     "kind": "QB VS RECEIVER",
      "a": {
       "id": "4432577",
       "name": "C.J. Stroud",
@@ -54,45 +54,52 @@
       }
      },
      "b": {
-      "id": "3929630",
-      "name": "Saquon Barkley",
-      "pos": "RB",
-      "jersey": "26",
+      "id": "4241478",
+      "name": "DeVonta Smith",
+      "pos": "WR",
+      "jersey": "6",
       "team": "PHI",
       "teamName": "Philadelphia Eagles",
       "teamNick": "Eagles",
       "color": "06424d",
       "alt": "000000",
-      "years": 8,
-      "age": 29,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3929630.png",
-      "score": 1.41,
-      "star": 0.7,
-      "known": 0.71,
+      "years": 5,
+      "age": 28,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4241478.png",
+      "score": 1.29,
+      "star": 0.74,
+      "known": 0.55,
       "ranks": {
-       "rushingYards": 27,
-       "rushingTouchdowns": 21
+       "receivingYards": 35,
+       "receptions": 49,
+       "receivingTouchdowns": 18
       },
       "season": {
-       "rushingAttempts": "125",
-       "rushingYards": "558",
-       "yardsPerRushAttempt": "4.5",
-       "rushingTouchdowns": "6",
-       "longRushing": "42",
-       "receptions": "11",
-       "receivingYards": "76",
-       "yardsPerReception": "6.9",
-       "receivingTouchdowns": "0",
-       "longReception": "24",
-       "fumbles": "1",
+       "receptions": "50",
+       "receivingTargets": "86",
+       "receivingYards": "710",
+       "yardsPerReception": "14.2",
+       "receivingTouchdowns": "6",
+       "longReception": "73",
+       "receivingFirstDowns": "29",
+       "rushingAttempts": "0",
+       "rushingYards": "0",
+       "yardsPerRushAttempt": "0.0",
+       "rushingTouchdowns": "0",
+       "longRushing": "0",
+       "fumbles": "0",
        "fumblesLost": "0"
       },
-      "first": "Saquon",
-      "last": "Barkley",
+      "first": "DeVonta",
+      "last": "Smith",
       "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3929630.png",
-       "kind": "head",
-       "credit": ""
+       "src": "data/stars/devonta-smith-7163e30639.png",
+       "kind": "stand",
+       "credit": "Smith photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
+       "page": "https://commons.wikimedia.org/wiki/File:DeVonta_Smith_2022.jpg",
+       "file": "File:DeVonta Smith 2022.jpg",
+       "score": 1.25,
+       "year": 2022
       }
      },
      "rows": [
@@ -102,8 +109,8 @@
        "ka": "PASS YARDS",
        "a": "3,729",
        "ra": "6TH IN NFL",
-       "kb": "RUSH YARDS",
-       "b": "558",
+       "kb": "CATCHES",
+       "b": "50",
        "rb": ""
       },
       {
@@ -112,8 +119,8 @@
        "ka": "TOUCHDOWNS",
        "a": "27",
        "ra": "7TH IN NFL",
-       "kb": "RUSH TD",
-       "b": "6",
+       "kb": "REC YARDS",
+       "b": "710",
        "rb": ""
       },
       {
@@ -122,8 +129,8 @@
        "ka": "INTERCEPTIONS",
        "a": "8",
        "ra": "",
-       "kb": "YARDS / CARRY",
-       "b": "4.5",
+       "kb": "TOUCHDOWNS",
+       "b": "6",
        "rb": ""
       },
       {
@@ -132,8 +139,8 @@
        "ka": "COMPLETION %",
        "a": "63.5",
        "ra": "",
-       "kb": "CATCHES",
-       "b": "11",
+       "kb": "YARDS / CATCH",
+       "b": "14.2",
        "rb": ""
       },
       {
@@ -142,8 +149,8 @@
        "ka": "PASSER RATING",
        "a": "95.5",
        "ra": "",
-       "kb": "REC YARDS",
-       "b": "76",
+       "kb": "LONGEST",
+       "b": "73",
        "rb": ""
       }
      ],

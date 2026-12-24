@@ -209,6 +209,20 @@
   "photo": null,
   "v": 4
  },
+ "nfl:4241478": {
+  "at": "2026-12-24T16:54:11.557800+00:00",
+  "name": "DeVonta Smith",
+  "photo": {
+   "credit": "Smith photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
+   "file": "File:DeVonta Smith 2022.jpg",
+   "kind": "stand",
+   "page": "https://commons.wikimedia.org/wiki/File:DeVonta_Smith_2022.jpg",
+   "score": 1.25,
+   "src": "data/stars/devonta-smith-7163e30639.png",
+   "year": 2022
+  },
+  "v": 4
+ },
  "nfl:4242335": {
   "at": "2026-12-10T00:24:35.896442+00:00",
   "name": "Jonathan Taylor",
