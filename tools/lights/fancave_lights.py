@@ -1997,6 +1997,8 @@ def pattern(kind, cols, cfg, cols2=None):
     if kind == 'mutd':                                                # a touchdown on the matchup screen in a game the lights aren't on (Dec 20):
         a, b = c1 or 'ffffff', c2 or 'ffffff'                         # a short, softer flash in the scoring team's colors, then back
         return [([a], 0.45, 70, 0), ('', 0.3), ([b], 0.45, 70, 0), ('', 0.3), ([a], 0.6, 70, 0)]
+    if kind == 'soon':                                                # game mode: a game is 5 minutes out (Dec 24): one soft pulse in its team's color, then back
+        return [([c1 or 'ffffff'], 1.6, 55, 500)]
     if kind == 'kick':
         o = cols2 or [c2, c1]
         return [(c1, 2.0), ('', 1.0), (o[0], 2.0), ('', 1.0), (c1, 2.0), (o[0], 2.0)]
@@ -3360,6 +3362,25 @@ class Watcher:
         self.enqueue((1, self.seq, now, now, 'mutd', team_colors(lg, team), None, label, None))
         log('matchup flash:', label)
 
+    def kick_soon(self, m):
+        """Game mode only: a game about to start (the matchup screen's alert). One soft pulse in the team's color, once per kickoff."""
+        now = time.time()
+        if not (self.game and self.movie and now < self.movie) or self.held() or self.off:
+            return
+        done = self.__dict__.setdefault('soon_done', {})
+        for k in [k for k, t in done.items() if now - t > 3 * 3600]:
+            done.pop(k, None)
+        key = str(m.get('key') or '')
+        if not key or key in done:
+            return
+        done[key] = now
+        lg, ab = str(m.get('lg') or ''), str(m.get('team') or '').upper()
+        team = {'abbreviation': ab, 'color': m.get('color') or '', 'alternateColor': m.get('alt') or ''}
+        label = 'game starting soon: %s' % str(m.get('label') or ab)[:60]
+        self.seq += 1
+        self.enqueue((1, self.seq, now, now, 'soon', team_colors(lg, team), None, label, None))
+        log('game mode alert:', label)
+
     def to_hint(self, m):
         """A TV saw a turnover in its play-by-play (Dec 17: the scoreboard's last play can lag a minute or more behind)."""
         key = (m['lg'], str(m.get('id') or ''), str(m.get('away') or ''), str(m.get('home') or ''))
@@ -3434,6 +3455,10 @@ class Watcher:
         if cmd == 'turnover':                                         # one trigger for turnovers too (Dec 17): a TV saw it first
             if m.get('src') == 'tv' and m.get('lg') in ('nfl', 'ncaaf') and self.cfg.get('hub_scores', True):
                 self.to_hint(m)
+            return
+        if cmd == 'soon':                                             # game mode: the matchup screen's "kickoff in 5" alert (Dec 24)
+            if m.get('src') == 'tv':
+                self.kick_soon(m)
             return
         if cmd == 'mutd':                                             # the matchup screen showed a touchdown (Dec 20)
             if m.get('src') == 'tv':
@@ -3650,7 +3675,7 @@ class Watcher:
     async def shows(self):
         while True:
             prio, _, at, made, kind, cols, cols2, label, info = await self.queue.get()
-            late = 15 if kind == 'mutd' else (30 if kind in ('turnover', 'kick', 'goal', 'quick', 'fg', 'safety') else 90)   # a quick moment a minute late just confuses (Dec 15)
+            late = 15 if kind in ('mutd', 'soon') else (30 if kind in ('turnover', 'kick', 'goal', 'quick', 'fg', 'safety') else 90)   # a quick moment a minute late just confuses (Dec 15)
             if prio > 0 and time.time() - made > late:                # a big-game show that waited too long behind others: skip it
                 log('skipped (too late):', label)
                 continue

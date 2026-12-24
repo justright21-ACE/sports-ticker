@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 24 2026: Game mode: kickoff alert on the matchup screen
+- While Game mode is on, the matchup screen shows a banner over the marquee 5 minutes before a game starts: any of your teams in any sport, every NFL game, and every college football game.
+  - It counts down (KICKOFF / TIP-OFF / PUCK DROP / FIRST PITCH IN 4:59) with both teams and their colors. Games starting at the same time share one banner, yours first, with the others listed as "ALSO …".
+- When the banner first shows, the lights give one soft pulse in that team's color (tablet update), then go back to the Game mode vibe.
+- At kickoff, only the matchup screen leaves Game mode and switches to the game; the other screens stay on the marquee. A REFRESH TVs keeps it on the game.
+
 ## Dec 24 2026: Weekly fun fact
 - Spurs: Gregg Popovich won 1,390 regular-season games coaching the Spurs (170 playoff wins, 5 NBA titles, 29 seasons). Source: Basketball Reference.
 

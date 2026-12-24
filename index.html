@@ -288,6 +288,21 @@
   #movie { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2147483000; overflow: hidden; color: #b8974f; text-align: center;
            background: #040303; background: radial-gradient(ellipse at 50% 45%, #16110a 0%, #060504 60%, #030303 100%); font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; }
   #movie .A { font-family: 'Anton', Impact, 'Arial Narrow', sans-serif; font-weight: normal; }
+  /* game mode: a game about to start (Dec 24), over the marquee on the matchup screen */
+  #kso { display: none; position: fixed; top: 6.5vh; left: 5vw; right: 5vw; z-index: 2147483100; font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; color: #fff;
+         background: #0d0b16; border: 0.35vh solid #f5b800; border-radius: 2vh; box-shadow: 0 0 6vh rgba(245,184,0,.35); animation: ksp 1.6s ease-in-out infinite alternate; }
+  #kso .A { font-family: 'Anton', Impact, 'Arial Narrow', sans-serif; font-weight: normal; }
+  #kso .ksw { display: flex; align-items: center; padding: 2.4vh 2.6vw; }
+  #kso .ksl { text-align: center; padding-right: 2.4vw; margin-right: 2.4vw; border-right: 0.3vh solid rgba(255,255,255,.2); }
+  #kso .ksl i { display: block; font-style: normal; font-weight: 700; font-size: 2.4vh; letter-spacing: 0.3vw; color: #f5b800; }
+  #kso .ksl b { display: block; font-size: 11vh; line-height: 1; letter-spacing: 0.2vw; }
+  #kso .ksm { flex: 1; min-width: 0; }
+  #kso .ksg { font-size: 6.6vh; line-height: 1.1; letter-spacing: 0.15vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #kso .ksg em { font-style: normal; font-family: Inter, Arial, sans-serif; font-size: 3vh; color: #9aa3b8; margin: 0 0.6vw; vertical-align: 0.8vh; }
+  #kso .ksc { display: inline-block; width: 1.6vh; height: 5vh; border-radius: 0.4vh; margin: 0 1vw; vertical-align: -0.4vh; border: 0.25vh solid rgba(255,255,255,.55); }
+  #kso .kso3 { margin-top: 0.6vh; font-size: 2vh; color: #8f97ab; }
+  #kso .kso2 { margin-top: 1vh; font-weight: 700; font-size: 2.3vh; letter-spacing: 0.15vw; color: #c9cfdd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @keyframes ksp { from { box-shadow: 0 0 3vh rgba(245,184,0,.2); } to { box-shadow: 0 0 7vh rgba(245,184,0,.55); } }
   #movie .mvf { position: absolute; top: 4vh; left: 2.3vw; right: 2.3vw; bottom: 4vh; border: 0.28vh solid rgba(201,167,94,.35); }
   #movie .mvc { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
                 -webkit-box-align: center; -webkit-align-items: center; align-items: center; -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center; }
@@ -7177,7 +7192,7 @@ function movieDrift() {
 }
 function movieDraw() {
   var el = $('movie'); if (!el) return;
-  if (!movie.on) { el.style.display = 'none'; el.innerHTML = ''; clearInterval(movie.t); movie.t = null; return; }
+  if (!movie.on || movie.koOff) { el.style.display = 'none'; el.innerHTML = ''; clearInterval(movie.t); movie.t = null; soonDraw(); return; }
   el.innerHTML = movie.game ? gameHTML() : movieHTML(); el.style.background = movie.game ? '#07060d' : ''; el.style.display = 'block'; movieDrift();
   if (!movie.t) movie.t = setInterval(movieDrift, 4 * 60000);
 }
@@ -7189,14 +7204,70 @@ function movieSet(on, game) {
   on = !!on; game = on && game && typeof game === 'object' ? game : null;
   var gk = JSON.stringify(game), same = on === movie.on && gk === JSON.stringify(movie.game);
   if (same) return;
-  var was = movie.on; movie.on = on; movie.game = game; movieDraw();
+  var was = movie.on; movie.on = on; movie.game = game;
+  if (on && game && CONFIG.view === 'matchup') { try { var ko2 = JSON.parse(window.localStorage.getItem('fcw_kooff') || 'null'); if (ko2 && ko2.g === gk && new Date().getTime() < ko2.until) movie.koOff = true; } catch (e) {} }
+  movieDraw();
   if (was && on) return;                                             // (only the pick changed: the bar's name and pour are already here)
-  if (!on) return;
+  if (!on) { movie.koOff = false; return; }                           // (game mode over: the next one starts fresh)
   movieGet('bar', function (b) { movie.name = String((b && b.name) || ''); movie.mark = (b && b.mark) || null; movieDraw(); });
   if (rm.topic) movieGet('status/' + rm.topic, function (L) {        // what the bar screen is pouring (its last check-in)
     for (var i = 0; i < (L || []).length; i++) if (L[i] && L[i].screen === 'bar' && L[i].pour) { movie.pour = String(L[i].pour); movieDraw(); }
   });
 }
+/* GAME MODE, matchup screen only (Dec 24, Jamie): a game about to start. Any of your teams (any sport), every NFL game and
+   every college football game: 5 minutes out a banner over the marquee counts down (games with the same start time in one
+   banner, yours first), the lights pulse once softly in that team's color (the tablet), and at kickoff this screen alone
+   leaves game mode for the game. The other screens stay on the marquee. */
+var soon = { key: '', sent: {}, flipped: {}, t: null };
+function soonGames() {
+  var out = [], seen = {}, now = new Date().getTime(), i, lg;
+  var add = function (g, lg) {
+    if (!g || !g.teams || !g.teams.away || !g.teams.home || seen[lg + ':' + g.id] || g.live || isFinal(g)) return;
+    if (/postpon|cancel|delay|tbd/i.test((g.status || '') + ' ' + (g.detail || ''))) return;
+    var t = parseDate(g.date).getTime(), fav = isFav(g, lg);
+    if (!(t > now - 2 * 60000 && t - now <= 5 * 60000)) return;          // 5 minutes out, until a couple of minutes past (the feed can lag)
+    if (!fav && lg !== 'nfl' && lg !== 'ncaaf') return;
+    seen[lg + ':' + g.id] = 1; out.push({ g: g, lg: lg, t: Math.round(t / 60000) * 60000, at: t, fav: fav });   // (t: grouped by the minute; at: the real start)
+  };
+  try { var A = muAll(); for (i = 0; i < A.length; i++) if (A[i].lg === 'nfl' || A[i].lg === 'ncaaf') add(A[i].g, A[i].lg); } catch (e) {}
+  for (i = 0; i < CONFIG.leagues.length; i++) { lg = CONFIG.leagues[i]; var L = (state.data[lg] && state.data[lg].games) || []; for (var j = 0; j < L.length; j++) add(L[j], lg); }
+  var rank = function (x) { var a = x.g.teams.away.rank || 99, h = x.g.teams.home.rank || 99; return (x.fav ? 0 : 1000) + (x.lg === 'nfl' ? 0 : x.lg === 'ncaaf' ? 100 : 200) + Math.min(a, h); };
+  out.sort(function (a, b) { return (a.t - b.t) || (rank(a) - rank(b)); });
+  var grp = []; for (i = 0; i < out.length; i++) if (out[i].t === out[0].t) grp.push(out[i]);   // the soonest start time: one banner
+  return grp;
+}
+function soonOn() { return CONFIG.view === 'matchup' && !CONFIG.statsView && movie.on && !!movie.game && !movie.koOff && !OUTER && !DEMO; }
+function soonCol(t) { var c = String((t && t.color) || '').replace('#', ''); return /^[0-9a-f]{6}$/i.test(c) ? '#' + c : '#333a4d'; }
+function soonDraw() {
+  var el = $('kso');
+  if (!soonOn()) { if (el) el.style.display = 'none'; return; }
+  var G = soonGames();
+  if (!G.length) { if (el) el.style.display = 'none'; return; }
+  var x = G[0], g = x.g, A = g.teams.away, H = g.teams.home, now = new Date().getTime(), left = Math.max(0, Math.ceil((x.at - now) / 1000));
+  var key = x.lg + ':' + g.id + ':' + x.t;
+  if (left <= 0 && !soon.flipped[key]) {                                // kickoff: this screen goes to the game, the others stay put
+    soon.flipped[key] = 1; movie.koOff = true; movieDraw();
+    try { window.localStorage.setItem('fcw_kooff', JSON.stringify({ g: JSON.stringify(movie.game), until: now + 4 * 3600000 })); } catch (e) {}   // (a REFRESH keeps it)
+    try { rmMsg({ cmd: 'game', lg: x.lg, id: hubId(g), away: A.abbreviation, home: H.abbreviation, to: rmScreen(), hold: 4 * 3600, end: 'final', t: now }); } catch (e) {}
+    return;
+  }
+  if (!soon.sent[key] && rm.topic && NTFY.indexOf('/hub/') > 0) {       // the lights: one soft pulse, once (the tablet skips repeats)
+    soon.sent[key] = 1;
+    var me = x.fav ? (inList(favList(x.lg), A.abbreviation) ? A : H) : H;
+    try { var xr = new XMLHttpRequest(); xr.open('POST', NTFY + rm.topic, true);
+      xr.send(JSON.stringify({ cmd: 'soon', src: 'tv', from: rm.id, screen: 'matchup', key: key, lg: x.lg, team: me.abbreviation, color: String(me.color || '').replace('#', ''), alt: String(me.alt || '').replace('#', ''), label: (A.short || A.abbreviation) + ' at ' + (H.short || H.abbreviation), t: now })); } catch (e) {}
+  }
+  if (!el) { el = document.createElement('div'); el.id = 'kso'; document.body.appendChild(el); }
+  var nm = function (t) { return esc(String((t.rank ? '#' + t.rank + ' ' : '') + (t.short || t.name || t.abbreviation)).toUpperCase()); };
+  var mm = Math.floor(left / 60), ss = left % 60, more = G.length - 1, others = [];
+  for (var i = 1; i < G.length && i < 3; i++) others.push(esc(String(G[i].g.teams.away.short || G[i].g.teams.away.abbreviation).toUpperCase()) + ' at ' + esc(String(G[i].g.teams.home.short || G[i].g.teams.home.abbreviation).toUpperCase()));
+  var lgName = x.lg === 'nfl' ? 'NFL' : x.lg === 'ncaaf' ? 'COLLEGE' : String(LEAGUE_NAMES[x.lg] || x.lg).toUpperCase();
+  el.innerHTML = '<div class="ksw"><div class="ksl"><i>' + koWord(x.lg) + ' IN</i><b class="A">' + mm + ':' + (ss < 10 ? '0' : '') + ss + '</b></div>' +
+    '<div class="ksm"><div class="ksg A"><span class="ksc" style="background:' + soonCol(A) + '"></span>' + nm(A) + ' <em>at</em> ' + nm(H) + '<span class="ksc" style="background:' + soonCol(H) + '"></span></div>' +
+    '<div class="kso2">' + (x.fav ? 'YOUR TEAM · ' : '') + esc(lgName) + (more ? ' · ALSO ' + others.join(', ') + (more > 2 ? ' + ' + (more - 2) + ' MORE' : '') : '') + '</div><div class="kso3">This screen switches to the game at ' + koWord(x.lg).toLowerCase() + '</div></div></div>';
+  el.style.display = 'block';
+}
+setInterval(function () { try { soonDraw(); } catch (e) {} }, 1000);
 function closedSet(on) {            // the bar is closed: this screen goes black (a TV the tablet can switch off is off anyway)
   var el = $('closedv'); if (!el) return;
   el.style.display = on ? 'block' : 'none';
