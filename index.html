@@ -17681,8 +17681,15 @@ var HOLIDAYS = {
   veterans:    { tag: 'VETERANS DAY', title: 'VETERANS DAY', sub: 'THANK YOU FOR YOUR SERVICE', c: RWB, fx: ['tw'], card: 30, art: 'stars' },
   thanksgiving:{ tag: 'HAPPY THANKSGIVING', title: 'HAPPY THANKSGIVING', sub: '', c: ['#d2691e', '#e0a526', '#a0522d', '#c0392b'], fx: ['leaf'], card: 20, art: 'leaf' },
   xmaseve:     { tag: 'CHRISTMAS EVE', title: 'MERRY CHRISTMAS EVE', sub: '', c: ['#c8102e', '#0f8a3c', '#f5c542', '#ffffff'], fx: ['flake'], card: 15, art: 'flake' },
-  christmas:   { tag: 'MERRY CHRISTMAS', title: 'MERRY CHRISTMAS', sub: '', c: ['#c8102e', '#0f8a3c', '#f5c542', '#ffffff'], fx: ['flake'], card: 15, art: 'flake' }
+  christmas:   { tag: 'MERRY CHRISTMAS', title: 'MERRY CHRISTMAS', sub: 'KWANZAA BEGINS TOMORROW', c: ['#c8102e', '#0f8a3c', '#f5c542', '#ffffff'], fx: ['flake'], card: 15, art: 'flake' },
+  kwanzaa:     { tag: 'HAPPY KWANZAA', title: 'HAPPY KWANZAA', sub: '', c: ['#d21034', '#009b48', '#f5c542', '#111111'], strip: ['#d21034', '#111111', '#009b48'], fx: ['flame', 'tw'], card: 20, art: 'kinara' }
 };
+/* Kwanzaa (Dec 26 - Jan 1, Dec 24 2026 at Jamie's ask): the holiday look carries on past Christmas. One principle of the
+   Nguzo Saba each day, one more candle lit on the kinara (the official order: the black center first, then left to right, the reds, then the greens).
+   Dec 31 and Jan 1 stay New Year's, with the day's Kwanzaa principle under it on the card. */
+var KWANZAA = [['UMOJA', 'UNITY'], ['KUJICHAGULIA', 'SELF-DETERMINATION'], ['UJIMA', 'COLLECTIVE WORK AND RESPONSIBILITY'], ['UJAMAA', 'COOPERATIVE ECONOMICS'],
+               ['NIA', 'PURPOSE'], ['KUUMBA', 'CREATIVITY'], ['IMANI', 'FAITH']];
+function kwanzaaDay(d) { var m = d.getMonth(), dd = d.getDate(); return m === 11 && dd >= 26 ? dd - 25 : (m === 0 && dd === 1 ? 7 : 0); }   // 1-7, 0: not Kwanzaa
 function holidayKey(d) {
   if (!CONFIG.holidays) return '';
   if (CONFIG.holidayForce) return HOLIDAYS[CONFIG.holidayForce] ? CONFIG.holidayForce : '';
@@ -17703,13 +17710,16 @@ function holidayKey(d) {
   if (m === 10 && dd === thanksgivingOf(y)) return 'thanksgiving';
   if (m === 11 && dd === 24) return 'xmaseve';
   if (m === 11 && dd === 25) return 'christmas';
+  if (m === 11 && dd >= 26 && dd <= 30) return 'kwanzaa';           // (Dec 31 / Jan 1: New Year's, with Kwanzaa on the card)
   if (m === 1) return 'bhm';                                        // all of February
   return '';
 }
 function holTitle(k, d) {
   var h = HOLIDAYS[k], y = d.getFullYear();
-  if (k === 'newyear') return { t: h.title, s: String(y) };
-  if (k === 'nye') return { t: h.title, s: 'COUNTDOWN TO ' + (y + 1) };
+  var kd = kwanzaaDay(d), kp = kd ? KWANZAA[kd - 1] : null;
+  if (k === 'kwanzaa') { kd = kd || 1; kp = KWANZAA[kd - 1]; return { t: h.title, s: 'DAY ' + kd + ' \u00b7 ' + kp[0] + ' \u00b7 ' + kp[1] }; }
+  if (k === 'newyear') return { t: h.title, s: String(y) + (kp ? ' \u00b7 KWANZAA: ' + kp[0] + ' (' + kp[1] + ')' : '') };
+  if (k === 'nye') return { t: h.title, s: 'COUNTDOWN TO ' + (y + 1) + (kp ? ' \u00b7 KWANZAA: ' + kp[0] + ' (' + kp[1] + ')' : '') };
   return { t: h.title, s: h.sub };
 }
 /* the drawings: all simple shapes drawn here */
@@ -17726,6 +17736,7 @@ function holShape(s, col) {
   if (s === 'heart') return o + '<path fill="' + col + '" d="M50 88 C20 66 6 48 6 32 C6 18 17 8 30 8 C39 8 46 13 50 21 C54 13 61 8 70 8 C83 8 94 18 94 32 C94 48 80 66 50 88Z"/></svg>';
   if (s === 'petal') return o + '<ellipse cx="50" cy="50" rx="22" ry="40" fill="' + col + '"/></svg>';
   if (s === 'confetti') return o + '<rect x="30" y="10" width="40" height="80" rx="6" fill="' + col + '"/></svg>';
+  if (s === 'flame') return o + '<path fill="' + col + '" d="M50 6 C62 26 78 40 78 62 C78 80 66 94 50 94 C34 94 22 80 22 62 C22 46 34 38 38 22 C44 34 48 38 50 6Z"/><path fill="rgba(255,240,180,0.75)" d="M50 46 C56 58 64 64 64 74 C64 84 58 90 50 90 C42 90 36 84 36 74 C36 66 44 60 50 46Z"/></svg>';
   if (s === 'bat') return o + '<path fill="' + col + '" d="M50 40 C46 30 42 30 40 36 C30 24 14 22 4 34 C14 36 18 44 16 52 C24 46 34 48 38 56 C42 50 46 50 50 58 C54 50 58 50 62 56 C66 48 76 46 84 52 C82 44 86 36 96 34 C86 22 70 24 60 36 C58 30 54 30 50 40Z"/></svg>';
   return o + '</svg>';
 }
@@ -17740,6 +17751,17 @@ function holArt(k, h) {                          // the greeting card's picture
     return o + '<rect width="300" height="200" rx="14" fill="#13286b"/><path d="M0 128 Q150 70 300 128 V186 Q300 200 286 200 H14 Q0 200 0 186Z" fill="#bf0a30"/>' +
       '<polygon points="' + starPts(150, 104, 66, 46, 12) + '" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>' +
       '<polygon points="' + starPts(150, 106, 34, 14, 5) + '" fill="#ffffff"/></svg>';
+  }
+  if (h.art === 'kinara') {                     // the kinara: 3 red, the black center, 3 green; tonight's candles lit (officialkwanzaawebsite.org)
+    var kd2 = kwanzaaDay(new Date()) || 1, lit = {}, ord = [3, 0, 1, 2, 4, 5, 6], kn = '';
+    for (var li = 0; li < kd2; li++) lit[ord[li]] = 1;
+    for (var ci = 0; ci < 7; ci++) {
+      var cx2 = 60 + ci * 30, top = 70 + Math.abs(ci - 3) * 6, col2 = ci < 3 ? '#d21034' : ci > 3 ? '#009b48' : '#111111';
+      kn += '<rect x="' + (cx2 - 9) + '" y="' + top + '" width="18" height="' + (150 - top) + '" rx="3" fill="' + col2 + '"' + (ci === 3 ? ' stroke="#e8ecf4" stroke-width="2"' : '') + '/>';
+      kn += '<line x1="' + cx2 + '" y1="' + (top - 7) + '" x2="' + cx2 + '" y2="' + top + '" stroke="#e8ecf4" stroke-width="2"/>';
+      if (lit[ci]) kn += '<g transform="translate(' + (cx2 - 11) + ' ' + (top - 34) + ') scale(0.22)">' + holShape('flame', '#ffb02e').replace(/<\/?svg[^>]*>/g, '') + '</g>';
+    }
+    return o + '<path d="M40 150 H260 Q258 166 240 168 H60 Q42 166 40 150Z" fill="#b07a3a"/><rect x="138" y="168" width="24" height="16" fill="#8a5a28"/><rect x="104" y="184" width="92" height="10" rx="4" fill="#b07a3a"/>' + kn + '</svg>';
   }
   if (h.art === 'bhm') return o + '<circle cx="150" cy="100" r="86" fill="#111"/><clipPath id="hbc"><circle cx="150" cy="100" r="80"/></clipPath><g clip-path="url(#hbc)"><rect x="60" y="20" width="180" height="54" fill="#d21034"/><rect x="60" y="74" width="180" height="52" fill="#111"/><rect x="60" y="126" width="180" height="54" fill="#009b48"/></g>' +
       '<polygon points="' + starPts(150, 102, 30, 12, 5) + '" fill="#f5c542"/></svg>';
@@ -17817,7 +17839,7 @@ function holidayCard() {                         // every few minutes: the greet
   hol.cardAt = now;
   var tt = holTitle(k, new Date()), el = $('holcard');
   el.style.background = 'radial-gradient(ellipse at 50% 38%, ' + hexA(h.c[0], 0.42) + ', transparent 70%), #05070d';
-  el.innerHTML = '<div class="hca">' + holArt(k, h) + '</div><div class="hct" style="font-size:' + Math.min(11, 90 * ((window.innerWidth || 16) / (window.innerHeight || 9)) / (tt.t.length * 0.66)).toFixed(1) + 'vh">' + esc(tt.t) + '</div>' + (tt.s ? '<div class="hcs" style="color:' + (k === 'bhm' || k === 'juneteenth' ? '#f5c542' : holBright(h)) + '">' + esc(tt.s) + '</div>' : '');
+  el.innerHTML = '<div class="hca">' + holArt(k, h) + '</div><div class="hct" style="font-size:' + Math.min(11, 90 * ((window.innerWidth || 16) / (window.innerHeight || 9)) / (tt.t.length * 0.66)).toFixed(1) + 'vh">' + esc(tt.t) + '</div>' + (tt.s ? '<div class="hcs" style="' + (tt.s.length > 34 ? 'font-size:' + Math.max(2.2, 4.2 * 34 / tt.s.length).toFixed(1) + 'vh;letter-spacing:0.3vw;' : '') + 'color:' + (k === 'bhm' || k === 'juneteenth' || k === 'kwanzaa' ? '#f5c542' : holBright(h)) + '">' + esc(tt.s) + '</div>' : '');
   el.className = ''; void el.offsetWidth; el.className = 'on';
   setTimeout(function () { el.className = ''; }, 7200);
 }

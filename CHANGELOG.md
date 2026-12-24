@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 24 2026: Kwanzaa joins the holiday look
+- Dec 26-30: Kwanzaa in red, black and green (the header strip, drifting flames, HAPPY KWANZAA by the clock). The greeting card shows a kinara with that night's candles lit, in the official order (black first, then left to right), and the day's principle: Umoja, Kujichagulia, Ujima, Ujamaa, Nia.
+- Christmas Day's card adds "KWANZAA BEGINS TOMORROW". New Year's Eve and Day stay New Year's, with the Kwanzaa principle on the card (Kuumba, Imani).
+- Preview: ?holiday=kwanzaa. TV-only: REFRESH TVs.
+
 ## Dec 24 2026: Game mode: kickoff alert on the matchup screen
 - While Game mode is on, the matchup screen shows a banner over the marquee 5 minutes before a game starts: any of your teams in any sport, every NFL game, and every college football game.
   - It counts down (KICKOFF / TIP-OFF / PUCK DROP / FIRST PITCH IN 4:59) with both teams and their colors. Games starting at the same time share one banner, yours first, with the others listed as "ALSO …".
