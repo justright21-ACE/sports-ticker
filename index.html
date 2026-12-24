@@ -6931,8 +6931,15 @@ function rmPinned() { return rm.pin && rmNow() < rm.pin.until ? lightsGame(rm.pi
    NFL game the same way: through the tablet (/hub/clip), muted, full screen with a HIGHLIGHT bar, up to 30 seconds. The
    remote's Test a highlight starts it on the main ticker and Matchup Stats; each says what happened in its check-in. */
 var hlt = { at: 0, said: '' };
-function hlSay(t) { hlt.said = t; hlt.at = new Date().getTime(); try { rmSay(); } catch (e) {} }
+function hlSay(t) {                  // (also on the TV itself for 10 s, so you can see it got the test and what happened)
+  hlt.said = t; hlt.at = new Date().getTime(); try { rmSay(); } catch (e) {}
+  var n = $('hlnote');
+  if (!n) { n = document.createElement('div'); n.id = 'hlnote'; n.style.cssText = 'position:fixed;left:2vw;top:2vh;z-index:2147483100;background:#111;color:#e8c547;border:0.3vh solid #e8c547;padding:1vh 1.4vw;font:700 2.6vh Inter,Arial,sans-serif;max-width:60vw'; document.body.appendChild(n); }
+  n.textContent = t; n.style.display = 'block';
+  clearTimeout(hlSay.t); hlSay.t = setTimeout(function () { n.style.display = 'none'; }, 10000);
+}
 function hlTest(direct) {
+  hlSay('Highlight test: looking for a clip\u2026');
   var box = $('tdclip'); if (!box || tdr.on) return hlSay('Highlight test: busy');
   if (NTFY.indexOf('/hub/') < 0 && !direct) return hlSay('Highlight test: this screen isn\u2019t loaded from the tablet');
   var G = [];                                                       // live or final NFL and college football games on the board (bowls too)

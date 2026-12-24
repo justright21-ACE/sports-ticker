@@ -7,6 +7,7 @@ The short guide is in [README.md](README.md); every option, always current, is o
 
 - ESPN's highlight clips were retired in November (BrowseHere popped every video into its own player), but the Bears touchdown video now plays on every TV. That video comes from the tablet, the page's own address, muted. To see if that's the difference, the tablet can now pass an ESPN clip through itself (/hub/clip: only ESPN's video files, byte ranges passed along, nothing kept).
 - New **TEST A HIGHLIGHT** button on the remote (next to the touchdown video's TEST IT): the main ticker and Matchup Stats each play the newest ESPN clip of a live or recent NFL / college football game that way, muted, full screen with a HIGHLIGHT bar, up to 30 seconds, then go back to normal. Each screen's line in the remote's list says what happened for 3 minutes (PLAYED, or FAILED and why).
+- Each TV also shows the test's progress and result in a small note in its top-left corner for 10 seconds.
 - Remote build 2026-12-23b.
 
 ## Dec 23 2026: No half-cut rows in a game card's scoring list
