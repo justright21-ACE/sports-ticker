@@ -789,7 +789,7 @@ function facts() {                                    // every fact there's data
     var s = S.stand[p[0]]; if (!s || !s.rec || !inSeason('nfl')) return;
     var cl = { x: 'have clinched a playoff spot', y: 'have clinched the division', z: 'have clinched a first-round bye', '*': 'have clinched home field', e: 'are out of the playoff race' }[s.cl];
     F.push({ k: 'THE ' + p[1].toUpperCase(), h: 'The ' + p[1] + ' are <em>' + esc(s.rec) + '</em>' + (cl ? ' and ' + cl : (s.seed && s.seed <= 7 ? ', the ' + s.conf + '\u2019s No. ' + s.seed + ' seed right now' : (s.seed ? ', ' + (s.seed - 7) + ' spot' + (s.seed - 7 === 1 ? '' : 's') + ' out of the playoffs' : ''))), bar: null,
-             row: s.seed ? [[esc(s.rec), 'record'], [String(s.seed), s.conf + ' seed'], [s.seed <= 7 ? 'IN' : 'OUT', 'if it ended today']] : null });
+             row: s.seed && s.cl !== 'e' ? [[esc(s.rec), 'record'], [String(s.seed), s.conf + ' seed'], [s.seed <= 7 ? 'IN' : 'OUT', 'if it ended today']] : null });
   });
   return F;
 }

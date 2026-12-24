@@ -7697,6 +7697,22 @@ function bbMainDecorate(pg) {
    win and with a loss (every other game as it stands), and ESPN's playoff chances. NFL from week 9; NBA, MLB, WNBA
    once their playoff picture is up (after the All-Star break); college football: ESPN's Playoff chances in the
    regular season. ?stakes=0 off. */
+/* Out of the playoffs: ESPN's "e" (eliminated), or, NFL, seven teams in the conference already have more than this one
+   can reach by winning out. An eliminated team drops out of every race: WHAT'S AT STAKE, the playoff picture's hunt,
+   the Bears' race on the bar (Dec 24, Jamie: "if they win or lose, they're out" made no sense). */
+function teamOut(lg, ab) {
+  var c = standCache[lg], i, j, q, me = null, conf = null;
+  if (!c || !c.screens) return false;
+  ab = String(ab || '').toUpperCase();
+  for (i = 0; i < c.screens.length && !me; i++) for (j = 0; j < c.screens[i].boxes.length && !me; j++) for (q = 0; q < c.screens[i].boxes[j].rows.length; q++)
+    if (String(c.screens[i].boxes[j].rows[q].team.abbreviation).toUpperCase() === ab) { me = c.screens[i].boxes[j].rows[q]; conf = c.screens[i]; break; }
+  if (!me) return false;
+  if (String(me.clinch || '').toLowerCase() === 'e') return true;
+  if (lg !== 'nfl') return false;
+  var best = 2 * (NFL_G - me.l - me.t) + me.t, over = 0;          // points (2 a win, 1 a tie) if they win out
+  for (j = 0; j < conf.boxes.length; j++) for (q = 0; q < conf.boxes[j].rows.length; q++) { var r = conf.boxes[j].rows[q]; if (r !== me && 2 * r.w + r.t > best) over++; }
+  return over >= 7;
+}
 function stakesSeed(lg, ab, lv) {
   var P = playoffPicture(lg, lv), i, k;
   for (i = 0; i < P.length; i++) for (k = 0; k < P[i].list.length; k++) {
@@ -7710,8 +7726,8 @@ function stakesSeed(lg, ab, lv) {
 }
 function stakesFor(g, lg) {
   if (!CONFIG.stakes || !g || isFinal(g) || !g.teams) return null;
-  var favs = favList(lg), A = String(g.teams.away.abbreviation).toUpperCase(), H = String(g.teams.home.abbreviation).toUpperCase(), me = inList(favs, A) ? A : (inList(favs, H) ? H : '');
-  if (!me) return null;
+  var favs = favList(lg), A = String(g.teams.away.abbreviation).toUpperCase(), H = String(g.teams.home.abbreviation).toUpperCase(), me = inList(favs, A) && !teamOut(lg, A) ? A : (inList(favs, H) && !teamOut(lg, H) ? H : '');
+  if (!me) return null;                                               // (an eliminated team has nothing at stake: no card)
   var op = me === A ? H : A, out = { me: me, name: (me === A ? g.teams.away : g.teams.home).short || me, parts: [] }, i;
   if (PIC_LIVE[lg] && playoffPictureOpen(lg) && standCache[lg]) {
     var lv = picLiveGames(lg) || {}, base = {}, k;
@@ -16395,6 +16411,9 @@ function pictureFor(lg, grp) {
     var all2 = sorted || rows.slice(0).sort(keyCmp), nIn = lg === 'wnba' ? 8 : 6, nPi = lg === 'wnba' ? 0 : 4;
     for (k = 0; k < all2.length && k < nIn + nPi + 2; k++) list.push(tag(all2[k], String(k + 1), k < nIn ? 'in' : (k < nIn + nPi ? 'playin' : 'hunt')));
   }
+  var kept = [];                                              // eliminated teams aren't in the hunt (Dec 24)
+  for (k = 0; k < list.length; k++) if (list[k].kind !== 'hunt' || !teamOut(lg, list[k].r.team.abbreviation)) kept.push(list[k]);
+  list = kept;
   if (!list.length) return null;
   // games back of the last playoff spot, for the teams chasing it
   var lastIn = null;
@@ -16581,7 +16600,7 @@ function nflWeekLines(fav) {                           // "THIS WEEK" lines for 
   var C = nflConfs(), out = [], i, j, k;
   for (i = 0; i < C.length; i++) for (j = 0; j < C[i].length; j++) for (k = 0; k < C[i][j].rows.length; k++) {
     var me = C[i][j].rows[k];
-    if (me.ab !== fav || NFL_G - me.w - me.l - me.t <= 0) continue;
+    if (me.ab !== fav || NFL_G - me.w - me.l - me.t <= 0 || teamOut('nfl', fav)) continue;
     var goals = [['the ' + C[i][j].title, nflDivClinched], ['a playoff spot', nflSpotClinched]];
     for (var q = 0; q < goals.length; q++) {
       var sc = nflScenarios(C[i], me, goals[q][1]);
@@ -16647,7 +16666,7 @@ function rootGuideNow() {
     var F = String(favs[f]).toUpperCase(), me = info[F];
     if (!me) continue;
     var cl = String(me.r.clinch || '').toLowerCase(), left = NFL_G - me.r.w - me.r.l - me.r.t, mS = seed[F] || 99, rel = {};
-    if (cl === 'e' || cl === '*' || left <= 0) continue;                // out, or home field locked: nothing to root for
+    if (cl === 'e' || cl === '*' || left <= 0 || teamOut('nfl', F)) continue;   // out, or home field locked: nothing to root for
     for (j = 0; j < C[me.ci].length; j++) for (k = 0; k < C[me.ci][j].rows.length; k++) {
       var T = C[me.ci][j].rows[k]; if (FAV[T.ab]) continue;                 // never root against one of your own
       var tLeft = NFL_G - T.w - T.l - T.t, d = gp(me.r) - gp(T);
@@ -16744,7 +16763,7 @@ function raceNote() {
   var R = null; try { R = rootGuide(); } catch (e) {}
   var F = 'CHI', C = nflConfs(), me = null, dv = '', i, j, k;
   for (i = 0; i < C.length; i++) for (j = 0; j < C[i].length; j++) for (k = 0; k < C[i][j].rows.length; k++) if (C[i][j].rows[k].ab === F) { me = C[i][j].rows[k]; dv = C[i][j].title; }
-  if (!me || !R || seasonPhase.nfl === 3) return null;
+  if (!me || !R || seasonPhase.nfl === 3 || teamOut('nfl', F)) return null;   // out: no race on the bar
   var fr = null, cl = '', fin = nflFinalsSince(), hasF = false; for (k in fin) if (fin.hasOwnProperty(k)) hasF = true;
   try { fr = firstRoundOf(F, hasF ? fin : null); } catch (e) {}
   try { var CL = nflClinchLines(); for (i = 0; i < CL.length; i++) if (CL[i].ab === F) { cl = String(CL[i].text).replace(/^[^·]*·\s*/, '').replace(/^Bears\s+/, ''); break; } } catch (e) {}
@@ -16772,7 +16791,7 @@ function nflClinchLines() {
       var r = bxs[j].rows[q], ab = r.ab;
       if (!inList(favs, ab)) continue;
       var nm = r.team.name || ab, left = G - r.w - r.l - r.t, cl = String(r.clinch || '').toLowerCase(), dv = String(bxs[j].title || 'division');
-      if (left <= 0) continue;
+      if (left <= 0 || teamOut('nfl', ab)) continue;                 // eliminated: no clinch lines
       if (/^[yz*]$/.test(cl)) { out.push({ ab: ab, text: nm + ' · clinched the ' + dv + (cl === 'z' ? ' and a first-round bye' : cl === '*' ? ' and home field' : '') }); continue; }
       // division: magic number against each rival (our wins + their losses), the biggest one counts
       var M = -99, who = null, rv, k;

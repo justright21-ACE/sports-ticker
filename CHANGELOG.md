@@ -3,6 +3,13 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 24 2026: eliminated teams drop out of every race
+- Once a team is out of the playoffs (ESPN's eliminated flag, or for the NFL, seven conference teams already past what it can reach by winning out), it leaves every race:
+  - Matchup screen: no WHAT'S AT STAKE card for its game (no more "win or lose: out").
+  - Playoff picture: off the IN THE HUNT list.
+  - Bar: THE RACE goes away if the Bears are out; the Bears/Eagles record fact drops its "if it ended today" row.
+  - Main ticker: no clinch lines or this-week scenarios, and no rooting guide.
+
 ## Dec 23 2026: Two-color lights alternate in the order they hang
 
 - Stanford's red and white came out white-red-red across three ceiling lights, because the colors alternated in the order of the tablet's list, not the room. New `python fancave_lights.py order`: each light blinks green in turn and you type its place, left to right (Enter skips one); it's kept as light_order. Two-color splits (a team's colors, game mode) then alternate across the room, so with three lights the middle one is the odd one (red-white-red).
