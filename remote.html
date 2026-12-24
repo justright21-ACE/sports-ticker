@@ -98,6 +98,10 @@
   .lhd button.glow, .lbody button.glow { margin: 0; background: #26304f; color: #c9d3ee; border: 0; border-radius: 8px; padding: 8px 10px; font-weight: 800; font-size: 12px; white-space: nowrap; }
   .lhd button.glow.on, .lbody button.glow.on { background: #f5b800; color: #0b1020; } .lhd button.glow.lo.on { background: #e0383e; color: #fff; }
   .lbody { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px 14px; border-top: 1px solid #1d2645; }
+  .gbody { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px 14px; border-top: 1px solid #1d2645; }
+  .gbody button.glow { margin: 0; background: #26304f; color: #c9d3ee; border: 0; border-radius: 8px; padding: 8px 10px; font-weight: 800; font-size: 12px; white-space: nowrap; }
+  .gbody button.glow.on { background: #8a6cff; color: #0b1020; } .gbody .gl { width: 100%; font-size: 12px; color: #8f9bbd; margin-top: 4px; }
+  .gbody input { flex: 1; min-width: 0; } .gbody .gsw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 2px; vertical-align: -1px; }
   .sporthd { display: flex; justify-content: space-between; align-items: baseline; width: 100%; padding: 11px 14px; border: 0; border-top: 1px solid #26304f; background: #0f1630; color: #fff; font: inherit; font-size: 14px; font-weight: 900; letter-spacing: .5px; text-align: left; }
   .sporthd:first-child { border-top: 0; } .sporthd span { color: #9aa6c4; font-weight: 700; font-size: 12px; letter-spacing: 0; } .sporthd span.lv { color: #ff8a8a; }
   .sheet h2 { margin-top: 16px; } .sheet .card + .big { margin-top: 10px; }
@@ -140,7 +144,8 @@
   <p class="note" id="rzNow">A sport shows up here while its games are on (or about to start).</p>
 
   <div class="card lights" id="lightsBox" hidden>
-    <div class="lhd"><button class="ltog" id="ltog" aria-expanded="false"><b id="larr">&#9656;</b> Lights<span id="lnow"></span></button><button class="glow lo" id="loff">Lights off</button><button class="glow" id="lmovie">Movie night</button></div>
+    <div class="lhd"><button class="ltog" id="ltog" aria-expanded="false"><b id="larr">&#9656;</b> Lights<span id="lnow"></span></button><button class="glow lo" id="loff">Lights off</button><button class="glow" id="lmovie">Movie night</button><button class="glow" id="lgame">Game mode</button></div>
+    <div class="gbody" id="gbody" hidden></div>
     <div class="lbody" id="lbody" hidden></div>
   </div>
 
@@ -224,7 +229,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-21d';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-23a';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -311,6 +316,7 @@ function ping() { loadHealth(); if (NTFY.indexOf('/hub/') < 0) screens = {}; pin
 function lightsNow(s) {                            // the lights in a few words
   if (s.off) return 'Off: tap Lights on below';
   if (s.hold) return 'On hold: nothing changes them';
+  if (s.movie && s.game) return 'Game mode: ' + (s.game.vibe === 'sports' ? (s.game.name || 'your team') : s.game.vibe);
   if (s.movie) return 'Movie night: dimmed to gold';
   var bits = [];
   if (s.home && s.home.on && s.home.now && s.home.team) bits.push('Home colors \u00b7 ' + s.home.team);
@@ -324,9 +330,13 @@ function drawLights(s) {                            // the lights' own section: 
   if (!s) return;
   $('lnow').textContent = lightsNow(s);
   $('loff').className = 'glow lo' + (s.off ? ' on' : ''); $('loff').textContent = s.off ? 'Lights on' : 'Lights off';
-  $('lmovie').className = 'glow' + (s.movie ? ' on' : ''); $('lmovie').textContent = s.movie ? 'Movie night ON' : 'Movie night';
+  var mv = s.movie && !s.game, gm = !!(s.movie && s.game);
+  $('lmovie').className = 'glow' + (mv ? ' on' : ''); $('lmovie').textContent = mv ? 'Movie night ON' : 'Movie night';
+  $('lgame').className = 'glow' + (gm ? ' on' : ''); $('lgame').textContent = gm ? 'Game mode ON' : 'Game mode';
+  $('lgame').onclick = function () { gameOpen = !gameOpen; drawGame(s); };
+  drawGame(s);
   $('loff').onclick = function () { lightsAct('off', !s.off); };
-  $('lmovie').onclick = function () { lightsAct('movie', !s.movie); };
+  $('lmovie').onclick = function () { lightsAct('movie', !mv); };
   $('lbody').hidden = !lightsOpen; $('larr').innerHTML = lightsOpen ? '&#9662;' : '&#9656;'; $('ltog').setAttribute('aria-expanded', lightsOpen ? 'true' : 'false');
   $('lbody').innerHTML = (s.held ? '<button class="glow on" onclick="lightsLetGo()">' + esc(String(s.showing || '').replace(/^Only /, 'Following ').replace(/ \+ your teams$/, '')) + ': let go</button>' : '') + '<button class="glow' + (s.glow ? ' on' : '') + '" onclick="glowSet(' + (s.glow ? 'false' : 'true') + ')">Game glow ' + (s.glow ? 'ON' : 'OFF') + '</button>' +
     (s.home ? '<button class="glow' + (s.home.on ? ' on' : '') + '" onclick="lightsAct(\'home\',' + (s.home.on ? 'false' : 'true') + ')">Home colors ' + (s.home.on ? (s.home.now ? esc(s.home.team).toUpperCase() : 'ON (night: off)') : 'OFF') + '</button>' +
@@ -369,6 +379,59 @@ function lightsAct(act, on) {
     (act === 'home' ? (on ? 'Home colors on' : 'Home colors off: the lights back to how they were') : (act === 'hold' ? (on ? 'Lights on hold: nothing changes them until you let go' : 'Lights off hold') :
     (on ? 'Quiet hours on (11 PM\u20137 AM)' : 'Quiet hours off'))));
   send({ cmd: 'lights', act: act, on: on, hours: act === 'hold' ? 12 : 4 }, label); if (act !== 'test') setTimeout(ping, 1500);
+}
+/* GAME MODE (Dec 23): movie night's quiet (no shows, glow or sounds), the side TVs on GAME NIGHT, the lights a low glow in a
+   vibe: Sports (the team you're playing as: any NFL team or college school, from ESPN's team lists; recent picks kept on
+   this phone), Neon, Stealth or Battle. */
+var gameOpen = false, gameVibe = 'sports', gameTeams = { nfl: null, cfb: null }, gameRecent = [];
+try { gameRecent = JSON.parse(localStorage.getItem('fcr_gteams') || '[]') || []; } catch (e) {}
+if (!gameRecent.length) gameRecent = [{ name: 'Chicago Bears', short: 'Bears', c: ['0b162a', 'c83803'] }];
+function gameTeamList(lg, then) {
+  if (gameTeams[lg]) return then(gameTeams[lg]);
+  fetch('https://site.api.espn.com/apis/site/v2/sports/football/' + (lg === 'nfl' ? 'nfl/teams' : 'college-football/teams?limit=1000')).then(function (r) { return r.json(); }).then(function (d) {
+    var L = [];
+    (((d.sports || [])[0] || {}).leagues || []).forEach(function (l) { (l.teams || []).forEach(function (x) { var t = x.team || {};
+      if (t.color) L.push({ name: t.displayName, short: t.shortDisplayName || t.name, c: [t.color, t.alternateColor || t.color] }); }); });
+    L.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    gameTeams[lg] = L; then(L);
+  }, function () { then([]); });
+}
+function gameStart(team) {
+  var t = gameVibe === 'sports' ? (team || gameRecent[0]) : null;
+  if (t) { gameRecent = [t].concat(gameRecent.filter(function (x) { return x.name !== t.name; })).slice(0, 6); try { localStorage.setItem('fcr_gteams', JSON.stringify(gameRecent)); } catch (e) {} }
+  send({ cmd: 'lights', act: 'movie', on: true, hours: 4, kind: 'game', vibe: gameVibe, team: t }, 'Game mode: ' + (t ? t.name : gameVibe) + ' (the side TVs on GAME NIGHT, 4 hours)');
+  setTimeout(ping, 1500);
+}
+function gameFind(lg) {
+  var q = String($('gq').value || '').toLowerCase().trim(); if (!q) { $('gres').innerHTML = ''; return; }
+  $('gres').innerHTML = '<span class="gl">Looking…</span>';
+  gameTeamList(lg, function (L) {
+    var hit = L.filter(function (t) { return t.name.toLowerCase().indexOf(q) >= 0; }).slice(0, 8);
+    $('gres').innerHTML = hit.length ? hit.map(function (t, i) { return '<button class="glow" data-i="' + i + '">' + gameSw(t) + esc(t.name) + '</button>'; }).join('') : '<span class="gl">No team matches “' + esc(q) + '”.</span>';
+    $('gres').querySelectorAll('button').forEach(function (b) { b.onclick = function () { gameStart(hit[+b.getAttribute('data-i')]); }; });
+  });
+}
+function gameSw(t) { return '<span class="gsw" style="background:#' + esc(t.c[0]) + '"></span><span class="gsw" style="background:#' + esc(t.c[1]) + '"></span> '; }
+function drawGame(s) {
+  var gm = !!(s && s.movie && s.game), el = $('gbody');
+  el.hidden = !(gameOpen || gm); if (el.hidden) { drawGame.sig = ''; return; }
+  if (gm && !drawGame.seen) { gameVibe = s.game.vibe; drawGame.seen = true; }
+  var sig = [gm, gm && s.game.vibe, gm && s.game.name, gameVibe, gameRecent.length].join('|');
+  if (sig === drawGame.sig && el.innerHTML) return;                   // (nothing changed: don't wipe a search in progress)
+  drawGame.sig = sig;
+  var h = '<span class="gl">Light vibe</span>' + ['sports', 'neon', 'stealth', 'battle'].map(function (v) {
+    return '<button class="glow' + (gameVibe === v ? ' on' : '') + '" data-v="' + v + '">' + { sports: 'Sports', neon: 'Neon', stealth: 'Stealth', battle: 'Battle' }[v] + '</button>'; }).join('');
+  if (gameVibe === 'sports') {
+    h += '<span class="gl">Playing as</span>' + gameRecent.map(function (t, i) { var on = gm && s.game.name === t.name; return '<button class="glow' + (on ? ' on' : '') + '" data-r="' + i + '">' + gameSw(t) + esc(t.short || t.name) + '</button>'; }).join('') +
+      '<span class="gl">Another team</span><input id="gq" placeholder="e.g. Toledo or Packers"><button class="glow" id="gnfl">NFL</button><button class="glow" id="gcfb">College</button><div id="gres" style="display:flex;flex-wrap:wrap;gap:8px;width:100%"></div>';
+  } else h += '<button class="glow' + (gm && s.game.vibe === gameVibe ? ' on' : '') + '" id="ggo" style="width:100%">' + (gm && s.game.vibe === gameVibe ? 'On' : 'Start game mode') + '</button>';
+  if (gm) h += '<button class="glow" id="goff" style="width:100%;margin-top:4px">Game mode off</button>';
+  el.innerHTML = h;
+  el.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () { gameVibe = b.getAttribute('data-v'); drawGame(s); if (gm && gameVibe !== 'sports') gameStart(); }; });
+  el.querySelectorAll('[data-r]').forEach(function (b) { b.onclick = function () { gameStart(gameRecent[+b.getAttribute('data-r')]); }; });
+  if ($('ggo')) $('ggo').onclick = function () { gameStart(); };
+  if ($('gnfl')) { $('gnfl').onclick = function () { gameFind('nfl'); }; $('gcfb').onclick = function () { gameFind('cfb'); }; }
+  if ($('goff')) $('goff').onclick = function () { gameOpen = false; drawGame.seen = false; lightsAct('movie', false); };
 }
 function soundSet(o) { o.cmd = 'sound'; send(o, o.act ? 'Sound test: Bears touchdown' : (o.mode ? 'Sound: ' + { all: 'on', calls: 'calls only', off: 'off' }[o.mode] : 'Volume ' + (o.vol > 0 ? 'up' : 'down'))); setTimeout(ping, 1500); }
 function glowSet(on) { send({ cmd: 'glow', on: on }, on ? 'Game glow on' : 'Game glow off'); setTimeout(ping, 1500); }

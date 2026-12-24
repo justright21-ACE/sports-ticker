@@ -3,6 +3,13 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 23 2026: Game mode
+
+- New **Game mode** button on the remote, next to Movie night. Like movie night it's quiet: no light shows, glow or sounds for 4 hours (or until you turn it off), and the bar screen keeps doing its job.
+- The lights go to a low glow in two colors that slowly trade places. Pick a vibe: **Sports** (the team you're playing as: one-tap recent teams, Bears first, or search any NFL team or college school, colors from ESPN's team lists; recent picks are kept on the phone), **Neon** (purple and cyan), **Stealth** (dim teal and khaki) or **Battle** (low amber-red). Switching vibes or teams while it's on just changes the colors.
+- The main ticker, the matchup screen and Matchup Stats show a GAME NIGHT marquee led by the bar's own mark (from the tablet), in the vibe's or the team's colors (a dark team color is brightened so it reads, and the brighter one leads), with a small controller drawn for this (no console logos). Matchup Stats keeps THE BAR IS OPEN and what's pouring. `?game=neon|stealth|battle|sports` shows it for a look.
+- Remote build 2026-12-23a.
+
 ## Dec 23 2026: The bar's board no longer says NO GAMES right after a refresh
 
 - Right after a refresh, the board said "NO GAMES ON DECK, none of your teams play in the next three weeks" until your teams' schedules finished loading. Now the bar remembers the last list and shows it right away, and until it has something (or the schedules have loaded) the board page is skipped. It only says there are no games once it has actually checked.

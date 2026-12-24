@@ -262,6 +262,13 @@ def hsv_of(h):
     return round(hh * 360) % 360, round(s * 100)
 
 
+GAME_VIBES = {                                                       # game mode's vibes (Dec 23): two colors, brightness %
+    'neon': (['8a2be2', '00c8ff'], 45),                               # purple and cyan
+    'stealth': (['0f6e64', '8a7a55'], 14),                            # dim teal and khaki (Assassin's Creed)
+    'battle': (['c0390b', 'e8a33a'], 20),                             # low amber-red (Battlefield)
+}
+
+
 def led_hsv(c):
     """hsv_of for the lights themselves (Dec 21, Jamie: the Chiefs' red came out pinkish on the strip). An LED's blue is so
     strong that the bit of blue in a team red (the Chiefs' E31837, the Bulls', Alabama's crimson) reads as pink, and a
@@ -2020,6 +2027,8 @@ class Watcher:
         self.done = self._load_done()                                 # milestones already celebrated (kept in milestones-done.json)
         self.post = []                                                # postgame: your team's final, for the glow loop (win: ease back; loss: a slow fade)
         self.movie = 0                                                # movie night: no shows or glow until this time (0: off)
+        self.game = None                                              # game mode (Dec 23): movie night's quiet, the lights in a vibe {vibe, name, cols}
+        self.game_rev = 0
         self.glow_said = ''                                          # the glow's last logged state
         self.mygames = {}                                             # your teams' games seen on the scoreboards (the home colors)
         self.home_on = bool(cfg.get('home_colors', True))             # the remote's Home colors switch
@@ -2953,6 +2962,28 @@ class Watcher:
 
         await self.bulbs._each(paint, ips)
 
+    async def game_paint(self, ips, phase=0, ms=8000):
+        """Game mode (Dec 23, Jamie): a low glow in two colors, the lights taking turns (phase swaps them, so it drifts slowly).
+        sports: the team you're playing as (picked on the remote); or a vibe from GAME_VIBES."""
+        from kasa import Module
+        g = self.game or {}
+        if g.get('vibe') == 'sports' and g.get('cols'):
+            cols, bri = g['cols'], int(self.cfg.get('game_brightness', 40))
+        else:
+            cols, bri = GAME_VIBES.get(g.get('vibe'), GAME_VIBES['neon'])
+        order = {ip: i for i, ip in enumerate(sorted(ips))}
+
+        async def paint(d):
+            if Module.Light not in d.modules:
+                return
+            hh, sat = led_hsv(cols[(order.get(d.host, 0) + phase) % 2])
+            if not d.is_on:
+                await d.modules[Module.Light].set_hsv(hh, sat, 1)
+                await d.turn_on()
+            await d.modules[Module.Light].set_hsv(hh, sat, max(1, min(100, bri)), transition=ms)
+
+        await self.bulbs._each(paint, ips)
+
     def kept(self, name, snap=None, drop=False):
         """How the lights were before the glow / red zone took them, kept in a file so a restart in the middle doesn't take the
         game's colors for "how they were" (Dec 16: the TV lights went back to Fresno State red after the bowl). snap: keep it;
@@ -2981,6 +3012,7 @@ class Watcher:
         bsaved = None                                                 # the bar lights as they were, while the red zone has them
         bar_last = None
         gold = self.kept('movie')                                     # movie night: every light as it was before the gold (one from before a restart: put back)
+        painted, phase, drift_at = -1, 0, 0                           # game mode: which pick the lights show, and when they last drifted
         while True:
             await asyncio.sleep(2)
             tick += 1
@@ -3070,12 +3102,28 @@ class Watcher:
             try:                                                      # movie night (Dec 21, Jamie): the house lights down to a faint gold, like a theater
                 mv = bool(self.movie and now < self.movie)
                 if mv and gold is None and not self.off and not active and bsaved is None and not self.home_bar and not self.home_tv and not self.bulbs.busy:
-                    if self.cfg.get('movie_gold', True):
+                    if self.cfg.get('movie_gold', True) or self.game:
                         ips = list(self.cfg['bulbs'])
                         gold = await self.bulbs.snapshot(ips)
                         self.kept('movie', gold)
+                        if self.game:
+                            await self.game_paint(ips, phase)
+                            log('game mode: the lights to', self.game['vibe'], self.game.get('name') or '')
+                        else:
+                            await self.movie_dim(ips)
+                            log('movie night: the lights ease down to gold')
+                        painted, drift_at = self.game_rev, now
+                elif mv and gold is not None and not self.off and not self.bulbs.busy and (painted != self.game_rev or (self.game and now - drift_at > 30)):
+                    ips = list(self.cfg['bulbs'])                     # game mode: a new pick, or the slow drift (the colors trade places)
+                    if painted == self.game_rev:
+                        phase ^= 1
+                    if self.game:
+                        await self.game_paint(ips, phase, 8000 if painted == self.game_rev else 3000)
+                    else:
                         await self.movie_dim(ips)
-                        log('movie night: the lights ease down to gold')
+                    if painted != self.game_rev:
+                        log('game mode:' if self.game else 'movie night:', 'the lights to', (self.game or {}).get('vibe', 'gold'), (self.game or {}).get('name') or '')
+                    painted, drift_at = self.game_rev, now
                 elif not mv and gold is not None and not self.off and not self.bulbs.busy:
                     await self.bulbs.restore_all(gold, int(float(self.cfg.get('movie_fade', 10)) * 1000), list(gold))
                     gold = None
@@ -3236,7 +3284,7 @@ class Watcher:
         f = self.focus if self.focus and time.time() < self.focus['until'] else None
         mv = self.movie if self.movie and time.time() < self.movie else 0
         msg = {'cmd': 'here', 'from': 'lights', 'screen': 'lights', 'name': '', 'held': int(f['until'] * 1000) if f else 0, 'glow': self.amb_on,
-               'movie': int(mv * 1000), 'quiet': bool(self.cfg.get('quiet_hours', True)), 'quietNow': quiet_now(self.cfg),
+               'movie': int(mv * 1000), 'game': self.game if mv else None, 'quiet': bool(self.cfg.get('quiet_hours', True)), 'quietNow': quiet_now(self.cfg),
                'home': {'on': self.home_on, 'team': self.HOME_NAME.get(self.home_team()[0], ''), 'why': self.home_team()[1], 'now': bool(self.home_target())},
                'hold': int(self.hold * 1000) if self.hold and time.time() < self.hold else 0, 'off': self.off,
                'closed': bool(getattr(self, 'closed', False)), 'power': getattr(self, 'power_said', None),
@@ -3420,7 +3468,21 @@ class Watcher:
             elif act == 'movie':
                 hrs = min(float(m.get('hours') or 4), 12)
                 self.movie = time.time() + hrs * 3600 if m.get('on') else 0
-                log('movie night:', ('on for %g hours' % hrs) if self.movie else 'off', '(remote)')
+                g = None
+                if self.movie and m.get('kind') == 'game':                # game mode: the same quiet, its own lights and marquee
+                    vibe = str(m.get('vibe') or 'neon')
+                    if vibe not in GAME_VIBES and vibe != 'sports':
+                        vibe = 'neon'
+                    t = m.get('team') if isinstance(m.get('team'), dict) else {}
+                    cols = [c.lstrip('#').lower() for c in (t.get('c') or []) if re.match(r'^#?[0-9a-fA-F]{6}$', str(c))][:2]
+                    if vibe == 'sports' and not cols:
+                        vibe = 'neon'
+                    g = {'vibe': vibe, 'name': str(t.get('name') or '')[:40] if vibe == 'sports' else '',
+                         'short': str(t.get('short') or '')[:24] if vibe == 'sports' else '', 'cols': (cols * 2)[:2] if vibe == 'sports' else []}
+                if g != self.game:
+                    self.game = g
+                    self.game_rev += 1
+                log('movie night:' if not self.game else 'game mode:', ('on for %g hours' % hrs) + (' (%s%s)' % (self.game['vibe'], ', ' + self.game['name'] if self.game and self.game['name'] else '') if self.game else '') if self.movie else 'off', '(remote)')
             elif act == 'home':
                 self.home_on = bool(m.get('on'))
                 self.cfg['home_colors'] = self.home_on

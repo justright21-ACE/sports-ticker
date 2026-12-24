@@ -7111,7 +7111,38 @@ function hubTov(lg, g, team, to) {
    marquee in dim gold (the bar screen keeps its scores). The tablet says so in its check-in ({cmd:'here', from:'lights',
    movie}); a screen that starts mid-movie asks the tablet's check-in list. The mark drifts a little every few minutes so
    nothing sits in one spot for hours. ?movie=1 shows it for a look. The bar's name comes from the tablet, never this file. */
-var movie = { on: false, name: '', pour: '', t: null, mark: null };
+var movie = { on: false, name: '', pour: '', t: null, mark: null, game: null };
+/* GAME MODE (Dec 23, Jamie): the remote's Game mode is movie night's quiet with its own marquee, GAME NIGHT, in the vibe's
+   colors (or the team he's playing as). The tablet's check-in carries it ({movie, game: {vibe, name, short, cols}}).
+   ?game=neon|stealth|battle|sports shows it for a look. The controller is drawn for this, nobody's logo. */
+var GAME_LOOK = { neon: ['#a98bff', '#35d6ff', 'NEON MODE'], stealth: ['#4fb3a5', '#b9a77a', 'STEALTH MODE'], battle: ['#ff7a3d', '#f0b44a', 'BATTLE MODE'] };
+function gameLift(hex) {             // a team color bright enough to read on black (the Bears' navy, a school's maroon)
+  var c = String(hex || '').replace('#', ''); if (!/^[0-9a-fA-F]{6}$/.test(c)) return '#c9c9c9';
+  var r = parseInt(c.substr(0, 2), 16), g = parseInt(c.substr(2, 2), 16), b = parseInt(c.substr(4, 2), 16), L = (0.299 * r + 0.587 * g + 0.114 * b) / 255, k = L < 0.45 ? (0.45 - L) / 0.45 * 0.75 : 0;
+  var f = function (v) { var x = Math.round(v + (255 - v) * k).toString(16); return x.length < 2 ? '0' + x : x; };
+  return '#' + f(r) + f(g) + f(b);
+}
+function gamePad(px, c1, c2) {
+  return '<svg style="width:' + px + 'vh;height:' + (px * 0.62).toFixed(1) + 'vh" viewBox="0 0 200 124" fill="none" stroke="' + c1 + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M52 20 C30 20 18 34 12 60 C6 88 10 112 28 114 C42 116 50 100 62 90 L138 90 C150 100 158 116 172 114 C190 112 194 88 188 60 C182 34 170 20 148 20 Z" fill="' + c1 + '" fill-opacity=".12"/>' +
+    '<path d="M50 44 L50 72 M36 58 L64 58" stroke-width="9"/><circle cx="142" cy="48" r="7" fill="' + c2 + '" stroke="' + c2 + '"/><circle cx="158" cy="64" r="7" fill="' + c2 + '" stroke="' + c2 + '"/><circle cx="126" cy="64" r="7" stroke="' + c2 + '"/><circle cx="142" cy="80" r="7" stroke="' + c2 + '"/>' +
+    '<path d="M86 52 L96 52 M104 52 L114 52" stroke-width="5" stroke-opacity=".6"/></svg>';
+}
+function gameHTML() {
+  var e = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  var g = movie.game || {}, lk = GAME_LOOK[g.vibe] || GAME_LOOK.neon, c1 = lk[0], c2 = lk[1], sub = lk[2];
+  if (g.vibe === 'sports' && g.cols && g.cols.length) {
+    var lum = function (x) { x = String(x || '000000').replace('#', ''); return 0.299 * parseInt(x.substr(0, 2), 16) + 0.587 * parseInt(x.substr(2, 2), 16) + 0.114 * parseInt(x.substr(4, 2), 16); };
+    var A = g.cols[0], B = g.cols[1] || g.cols[0]; if (lum(B) > lum(A)) { var t = A; A = B; B = t; }   // the brighter team color leads (the Bears' orange, not the navy)
+    c1 = gameLift(A); c2 = gameLift(B); if (c1 === c2) c2 = '#e8e8e8'; sub = 'PLAYING AS ' + String(g.name || g.short || 'YOUR TEAM').toUpperCase(); }
+  var mk = function (px) { return '<div style="color:' + c1 + '">' + movieSVG(px) + '</div>'; };   // the bar's mark leads every screen (Dec 23, Jamie: it's the basement's theme)
+  var pad = '<div style="margin-top:3.2vh">' + gamePad(7, c2, c1) + '</div>';
+  var h, big = '<div class="mvn A" style="color:' + c1 + '">GAME NIGHT</div>', rule = '<div class="mvr" style="background:' + c2 + ';opacity:.45"></div>';
+  if (CONFIG.statsView) h = mk(26) + '<div class="mvk A" style="color:' + c2 + ';margin-top:3vh">THE BAR IS OPEN</div>' + rule + '<div class="mvs" style="color:' + c2 + '">' + (movie.pour ? 'NOW POURING <b style="color:' + c1 + '">' + e(movie.pour.toUpperCase()) + '</b>' : e(sub)) + '</div>';
+  else if (CONFIG.view === 'matchup') h = mk(24) + '<div style="height:2.4vh"></div>' + big + '<div class="mvo A" style="color:' + c2 + '">' + e(sub) + '</div>' + pad;
+  else h = mk(20) + '<div class="mvk A" style="color:' + c2 + ';margin-top:2.4vh">PRESS START</div>' + big + rule + '<div class="mvs" style="color:' + c2 + '">' + e(sub) + '</div>' + pad;
+  return '<div class="mvf" style="border-color:' + c2 + ';opacity:.5"></div><div class="mvc" id="mvc">' + h + '</div>';
+}
 function markSVG(mk, unit, size) {                   // the bar's own mark from the tablet (Dec 21; kept there, never in this file): {vb, paths, sw}
   var v = String(mk.vb).split(' '), ar = +v[3] / +v[2], w = Math.min(size * 1.7, size * 1.08 / ar), h = '';
   if (!(ar > 0)) return '';
@@ -7147,17 +7178,19 @@ function movieDrift() {
 function movieDraw() {
   var el = $('movie'); if (!el) return;
   if (!movie.on) { el.style.display = 'none'; el.innerHTML = ''; clearInterval(movie.t); movie.t = null; return; }
-  el.innerHTML = movieHTML(); el.style.display = 'block'; movieDrift();
+  el.innerHTML = movie.game ? gameHTML() : movieHTML(); el.style.background = movie.game ? '#07060d' : ''; el.style.display = 'block'; movieDrift();
   if (!movie.t) movie.t = setInterval(movieDrift, 4 * 60000);
 }
 function movieGet(path, then) {
   if (NTFY.indexOf('/hub/') < 0) return;
   try { var x = new XMLHttpRequest(); x.open('GET', NTFY + path, true); x.onload = function () { try { then(JSON.parse(x.responseText)); } catch (e) {} }; x.send(); } catch (e) {}
 }
-function movieSet(on) {
-  on = !!on;
-  if (on === movie.on) return;
-  movie.on = on; movieDraw();
+function movieSet(on, game) {
+  on = !!on; game = on && game && typeof game === 'object' ? game : null;
+  var gk = JSON.stringify(game), same = on === movie.on && gk === JSON.stringify(movie.game);
+  if (same) return;
+  var was = movie.on; movie.on = on; movie.game = game; movieDraw();
+  if (was && on) return;                                             // (only the pick changed: the bar's name and pour are already here)
   if (!on) return;
   movieGet('bar', function (b) { movie.name = String((b && b.name) || ''); movie.mark = (b && b.mark) || null; movieDraw(); });
   if (rm.topic) movieGet('status/' + rm.topic, function (L) {        // what the bar screen is pouring (its last check-in)
@@ -7171,11 +7204,11 @@ function closedSet(on) {            // the bar is closed: this screen goes black
 function movieCheck() {              // on start and after a reconnect: is it movie night? (the tablet's last check-in)
   if (!rm.topic) return;
   movieGet('status/' + rm.topic, function (L) {
-    for (var i = 0; i < (L || []).length; i++) if (L[i] && L[i].from === 'lights') { movieSet(+L[i].movie > +L[i].at); closedSet(!!L[i].closed); }
+    for (var i = 0; i < (L || []).length; i++) if (L[i] && L[i].from === 'lights') { movieSet(+L[i].movie > +L[i].at, L[i].game); closedSet(!!L[i].closed); }
   });
 }
 function rmMsg(m) {
-  if (m && m.cmd === 'here' && m.from === 'lights' && m.movie !== undefined) { movieSet(+m.movie > 0); if (m.closed !== undefined) closedSet(!!m.closed); }   // movie night on / over
+  if (m && m.cmd === 'here' && m.from === 'lights' && m.movie !== undefined) { movieSet(+m.movie > 0, m.game); if (m.closed !== undefined) closedSet(!!m.closed); }   // movie night on / over
   if (m && m.cmd === 'closed') closedSet(!!m.on);                    // the remote's Close the bar / Open the bar (Dec 21)
   if (!m || !m.cmd || m.cmd === 'here') return;
   if (m.cmd === 'score') return hubScore(m);                           // one trigger (Dec 14)
@@ -18557,6 +18590,7 @@ if (CONFIG.recTest) setTimeout(function () {                    // ?rectest=<hea
   recNext();
 }, 7000);
 verCheck(); setInterval(verCheck, 5 * 60000);
+if (/[?&]game=(neon|stealth|battle|sports)/.test(window.location.search)) { movie.pour = 'Old Fashioned'; movie.on = true; movie.game = { vibe: RegExp.$1, name: 'Chicago Bears', short: 'Bears', cols: ['0b162a', 'c83803'] }; movieDraw(); }
 if (/[?&]movie=1/.test(window.location.search)) { movie.name = 'The Den on Main'; movie.pour = 'Old Fashioned'; movie.on = true; movieDraw(); }
 if (CONFIG.fastRefreshSec) setInterval(fastRefresh, (CONFIG.view === 'matchup' && CONFIG.fastSideSec ? CONFIG.fastSideSec : CONFIG.fastRefreshSec) * 1000);   // Bears / USC live: every 10 s (the side screens, showing the game: every 5 s, Dec 17)
 setTimeout(function () { window.location.reload(); }, 6 * 3600000); // fresh start every 6 hours
