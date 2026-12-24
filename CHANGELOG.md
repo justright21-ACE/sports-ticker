@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 23 2026: Stanford's touchdown run is its own logo, not a cardinal bird
+
+- Stanford's "Cardinal" is the color, not the bird, and its mark is the S with the redwood. A Stanford touchdown now sends Stanford's own logo (the S and the tree, from ESPN) leaping across, like the Chiefs' arrowhead, instead of the red bird. Louisville and Ball State (real Cardinals) keep the bird.
+
 ## Dec 23 2026: Highlight clips set aside (the touchdown video stays)
 
 - The highlight test failed on the TVs ("the video wouldn't load"), and Jamie decided to drop video beyond the touchdown celebration. The test button, the tablet's ESPN clip pass-through (/hub/clip) and the on-TV test note are removed. The Bears touchdown video is unchanged. Remote build back to its own new number (2026-12-23c).
