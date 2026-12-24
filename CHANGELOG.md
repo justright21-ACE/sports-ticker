@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 23 2026: Two-color lights alternate in the order they hang
+
+- Stanford's red and white came out white-red-red across three ceiling lights, because the colors alternated in the order of the tablet's list, not the room. New `python fancave_lights.py order`: each light blinks green in turn and you type its place, left to right (Enter skips one); it's kept as light_order. Two-color splits (a team's colors, game mode) then alternate across the room, so with three lights the middle one is the odd one (red-white-red).
+
 ## Dec 23 2026: Stanford's touchdown run is its own logo, not a cardinal bird
 
 - Stanford's "Cardinal" is the color, not the bird, and its mark is the S with the redwood. A Stanford touchdown now sends Stanford's own logo (the S and the tree, from ESPN) leaping across, like the Chiefs' arrowhead, instead of the red bird. Louisville and Ball State (real Cardinals) keep the bird.

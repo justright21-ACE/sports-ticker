@@ -400,10 +400,17 @@ class Bulbs:
         g = self.glow_ips()
         return [ip for ip in self.cfg['bulbs'] if ip not in g]
 
+    def ordered(self, ips):
+        """The lights in the order they hang (light_order, set with `python fancave_lights.py order`), else the list's order.
+        Dec 23 (Jamie): Stanford's red and white came out white-red-red; across three lights the middle one should be the odd one."""
+        pos = self.cfg.get('light_order') or {}
+        base = list(self.cfg.get('bulbs') or [])
+        return sorted(ips, key=lambda ip: (pos.get(ip, 99), base.index(ip) if ip in base else 99))
+
     async def split(self, ips, cols, bri, ms=3000):
-        """The lights in ips split between two colors (one, the other, one...), steady."""
+        """The lights in ips split between two colors (one, the other, one...: left to right, as they hang), steady."""
         from kasa import Module
-        order = list(ips)
+        order = self.ordered(list(ips))
 
         async def paint(d):
             if Module.Light not in d.modules:
@@ -2978,7 +2985,7 @@ class Watcher:
             cols, bri = g['cols'], int(self.cfg.get('game_brightness', 40))
         else:
             cols, bri = GAME_VIBES.get(g.get('vibe'), GAME_VIBES['neon'])
-        order = {ip: i for i, ip in enumerate(sorted(ips))}
+        order = {ip: i for i, ip in enumerate(self.bulbs.ordered(list(ips)))}
 
         async def paint(d):
             if Module.Light not in d.modules:
@@ -4181,6 +4188,40 @@ def main():
         cf = load_cfg()                                             # with the saved Kasa login, so each light gives its name (Dec 15)
         for f in asyncio.run(scan(sys.argv[2], Bulbs(cf)._creds())):
             print('%-15s %-8s %s' % f)
+    elif cmd == 'order':                                              # order: each light blinks green; type where it hangs (1 = left)
+        cf = load_cfg()
+        bl = Bulbs(cf)
+        pos, ips = {}, list(cf.get('bulbs') or [])
+        print('Each light will blink green a few times. Type its place, left to right as you face the room (1, 2, 3...), or just Enter to skip it.')
+
+        async def blink(ip):
+            from kasa import Module
+            snap = await bl.snapshot([ip])
+            for k in range(3):
+                async def g(d, on=(k % 2 == 0)):
+                    if Module.Light in d.modules:
+                        if not d.is_on:
+                            await d.turn_on()
+                        await d.modules[Module.Light].set_hsv(120, 100, 100 if on else 5)
+                await bl._each(lambda d: g(d, True), [ip])
+                await asyncio.sleep(0.5)
+                await bl._each(lambda d: g(d, False), [ip])
+                await asyncio.sleep(0.4)
+            await bl._each(lambda d: g(d, True), [ip])
+            return snap
+
+        async def walk():                                           # (one run for all of them: the lights' connections stay on one loop)
+            for ip in ips:
+                snap = await blink(ip)
+                ans = (await asyncio.get_running_loop().run_in_executor(None, input, '  %s (blinking, now green): place? ' % ip)).strip()
+                await bl.restore_all(snap, 0, [ip])
+                if ans.isdigit():
+                    pos[ip] = int(ans)
+            await bl.close()
+
+        asyncio.run(walk())
+        save_key('light_order', pos)
+        print('Saved: ' + ', '.join('%s = %s' % (ip, pos[ip]) for ip in sorted(pos, key=pos.get)) + '. Restart: ./start.sh')
     elif cmd == 'barswitch':                                          # barswitch "The Bar" | barswitch 192.168.1.60 | barswitch off | barswitch
         cf, a = load_cfg(), sys.argv[2:]
         cur = cf.get('bar_switch') or {}
