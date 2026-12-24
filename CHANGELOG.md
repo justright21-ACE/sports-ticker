@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 23 2026: A Wi-Fi drop no longer benches every light for 10 minutes
+
+- Twice that night the tablet's own Wi-Fi dropped for about a minute; every bulb failed at once, and each was left out of the shows for 10 minutes (only one light flashed for the touchdown test). Now when every light fails at the same moment, it's taken as the tablet's Wi-Fi, not the bulbs: they rest 30 seconds and come back as soon as the Wi-Fi does. A single bulb that keeps failing still rests 10 minutes.
+
 ## Dec 23 2026: A highlight test, through the tablet
 
 - ESPN's highlight clips were retired in November (BrowseHere popped every video into its own player), but the Bears touchdown video now plays on every TV. That video comes from the tablet, the page's own address, muted. To see if that's the difference, the tablet can now pass an ESPN clip through itself (/hub/clip: only ESPN's video files, byte ranges passed along, nothing kept).

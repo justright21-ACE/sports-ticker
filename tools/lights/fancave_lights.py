@@ -344,7 +344,14 @@ class Bulbs:
                         pass
                 log('bulb', ip, 'skipped:', type(e).__name__, e)
                 self.failed.add(ip)
-        await asyncio.gather(*(one(ip) for ip in (ips if ips is not None else self.cfg['bulbs'])))
+                bad.append(ip)
+        bad, L = [], [ip for ip in (ips if ips is not None else self.cfg['bulbs']) if self.cool.get(ip, 0) <= time.time()]
+        await asyncio.gather(*(one(ip) for ip in L))
+        if len(L) > 1 and len(bad) == len(L):                         # Dec 23: every light failed at once: that's the tablet's own Wi-Fi
+            for ip in bad:                                            # dropping (twice that night), not the bulbs; so they rest 30 seconds,
+                if self.cool.get(ip, 0) > time.time() + 30:           # not 10 minutes, and come back as soon as the Wi-Fi does
+                    self.cool[ip] = time.time() + 30
+            log('every light failed at once: the tablet\'s Wi-Fi dropped? trying them again in 30 seconds')
 
     async def close(self):
         for ip, d in list(self.devs.items()):
