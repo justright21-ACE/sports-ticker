@@ -895,7 +895,10 @@ function plan() {
   } });
   var board = [{ key: 'board', dur: 25, html: boardHTML }], sign = barName() ? [{ key: 'sign', dur: 10, html: signHTML }] : [];
   var race = raceHTML() ? [{ key: 'race', dur: 18, html: raceHTML }] : [];
-  if (liveAny()) return [].concat(sb, menu, feat, sb.slice(0, 1), race, sign, fact);   // a game on: a quick look at the score between the menu and the drinks
+  if (liveAny()) {                                    // a game on: keep it quiet (Dec 24, Jamie): the drinks, a quick look at the
+    var quick = sb.map(function (p) { return { key: p.key, dur: 10, html: p.html }; });   // scores (same picks), then the logo page holds.
+    return [].concat(feat, menu, quick, sign.length ? [{ key: 'sign', dur: 30, html: signHTML }] : []);   // No race, facts or board.
+  }
   return [].concat(sign, board, feat, race, menu, fact, sb);
 }
 function next() {

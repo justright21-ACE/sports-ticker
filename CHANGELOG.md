@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 24 2026: the bar stays quiet while a game is on
+- While a game is on, the bar screen only shows the drinks (specials and menu), then a quick 10-second look at the scores (same picks as before), then the logo page for 30 seconds, and repeats.
+- No race, fun facts or bar board until the game ends. The touchdown celebration still plays.
+
 ## Dec 24 2026: eliminated teams drop out of every race
 - Once a team is out of the playoffs (ESPN's eliminated flag, or for the NFL, seven conference teams already past what it can reach by winning out), it leaves every race:
   - Matchup screen: no WHAT'S AT STAKE card for its game (no more "win or lose: out").
