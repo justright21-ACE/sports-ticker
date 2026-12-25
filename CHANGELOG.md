@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: the mischievous elf takes Christmas interceptions
+- On Christmas Eve and Christmas, an interception on the matchup field now brings out a mischievous elf (green elf outfit, pointy hat with a bell, striped stockings, curly shoes; an original drawing): he cartwheels in, catches the present, sticks his tongue out and hops off with it. Fumbles keep the sneaky snowman. TV-only: REFRESH TVs.
+
 ## Dec 25 2026: Matchup Stats in fewer pages
 - During and after a game the stats screen now has two pages instead of five:
   - GAME CENTER: team stats beside each team's top three performers, with a game photo (the next one every 45 seconds).

@@ -1547,6 +1547,22 @@
   .ptv .tov .tsm.f .tsmm { -webkit-animation: tsmMelt 0.9s 3.3s ease-in both; animation: tsmMelt 0.9s 3.3s ease-in both; }
   .ptv .tov.onfield .bx.xsn { -webkit-animation: tovGone 0.05s 2.3s both; animation: tovGone 0.05s 2.3s both; }
   .ptv .tov .tsm.rtl.i, .ptv .tov .tsm.rtl.f { -webkit-animation-name: tsmInR; animation-name: tsmInR; }
+  /* the elf: cartwheels in, catches it, sticks his tongue out, scampers off (no melting) */
+  .ptv .tov .tsm.elf .tsmf svg { -webkit-filter: drop-shadow(0 0 0.25vh #fff) drop-shadow(0 0 0.25vh #fff); filter: drop-shadow(0 0 0.25vh #fff) drop-shadow(0 0 0.25vh #fff); }   /* (green on the green field) */
+  .ptv .tov .tsm.elf .tsmf { -webkit-animation: elfCart 1s 0.25s ease-out both; animation: elfCart 1s 0.25s ease-out both; }
+  .ptv .tov .tsm.elf.rtl .tsmf { -webkit-animation-name: elfCartR; animation-name: elfCartR; }
+  .ptv .tov .tsm.elf .tg { visibility: hidden; -webkit-animation: tsmShow 0.05s 1.6s both; animation: tsmShow 0.05s 1.6s both; }
+  .ptv .tov .tsm.elf .tsmo { -webkit-animation: tsmOff 1.2s 2s ease-in both, elfHop 0.3s 2s ease-in-out 4 alternate; animation: tsmOff 1.2s 2s ease-in both, elfHop 0.3s 2s ease-in-out 4 alternate; }
+  .ptv .tov .tsm.elf.rtl .tsmo { -webkit-animation-name: tsmOffR, elfHop; animation-name: tsmOffR, elfHop; }
+  .ptv .tov .tsm.elf .tsmm { -webkit-animation: elfGone 0.4s 3.1s ease-in both; animation: elfGone 0.4s 3.1s ease-in both; }
+  @-webkit-keyframes elfCart { from { -webkit-transform: rotate(-360deg); } to { -webkit-transform: rotate(0); } }
+  @keyframes elfCart { from { transform: rotate(-360deg); } to { transform: rotate(0); } }
+  @-webkit-keyframes elfCartR { from { -webkit-transform: scaleX(-1) rotate(-360deg); } to { -webkit-transform: scaleX(-1) rotate(0); } }
+  @keyframes elfCartR { from { transform: scaleX(-1) rotate(-360deg); } to { transform: scaleX(-1) rotate(0); } }
+  @-webkit-keyframes elfHop { from { margin-top: 0; } to { margin-top: -0.06em; } }
+  @keyframes elfHop { from { margin-top: 0; } to { margin-top: -0.06em; } }
+  @-webkit-keyframes elfGone { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes elfGone { from { opacity: 1; } to { opacity: 0; } }
   .ptv .tov .tsm.rtl .tsmo { -webkit-animation-name: tsmOffR; animation-name: tsmOffR; }
   @-webkit-keyframes tsmIn { 0% { opacity: 0; -webkit-transform: translateX(-0.9em); } 15% { opacity: 1; } 80% { -webkit-transform: translateX(0.03em); } 100% { opacity: 1; -webkit-transform: translateX(0); } }
   @keyframes tsmIn { 0% { opacity: 0; transform: translateX(-0.9em); } 15% { opacity: 1; } 80% { transform: translateX(0.03em); } 100% { opacity: 1; transform: translateX(0); } }
@@ -11546,10 +11562,21 @@ var SNOWMAN = '<svg viewBox="0 0 60 84"><g stroke="#6b4a2b" stroke-width="2.6" s
   '<circle cx="27.5" cy="21.5" r="1.4" fill="#222"/><circle cx="33.5" cy="21.5" r="1.4" fill="#222"/><path d="M26 19 L29 20 M35 19 L32 20" stroke="#222" stroke-width="1.1" stroke-linecap="round"/>' +
   '<path d="M30 23.5 L39 25 L30 26 Z" fill="#f08a24"/><path d="M27 27 C29 28 31 28 33 27" stroke="#222" stroke-width="1" fill="none" stroke-linecap="round"/>' +
   '<circle cx="30" cy="40" r="1.4" fill="#222"/><circle cx="30" cy="45" r="1.4" fill="#222"/><circle cx="30" cy="62" r="1.6" fill="#222"/></svg>';
+var ELF = '<svg viewBox="0 0 60 84">' +
+  '<g stroke="#1f7a3a" stroke-width="4.2" stroke-linecap="round"><path d="M21 44 L12 28"/><path d="M39 44 L48 28"/></g><circle cx="12" cy="27" r="3" fill="#e9b48a"/><circle cx="48" cy="27" r="3" fill="#e9b48a"/>' +
+  '<path d="M25 62 L23 74" stroke="#c8102e" stroke-width="5" stroke-linecap="round"/><path d="M35 62 L37 74" stroke="#c8102e" stroke-width="5" stroke-linecap="round"/>' +
+  '<path d="M23 64 L26 65 M23 68 L26 69 M37 64 L34 65 M37 68 L34 69" stroke="#ffffff" stroke-width="1.6"/>' +
+  '<path d="M24 74 C18 74 14 78 13 74 C12 70 10 72 11 76 C13 80 22 79 26 76 Z" fill="#1f7a3a"/><path d="M36 74 C42 74 46 78 47 74 C48 70 50 72 49 76 C47 80 38 79 34 76 Z" fill="#1f7a3a"/>' +
+  '<path d="M20 42 C20 36 40 36 40 42 L42 64 L18 64 Z" fill="#1f9a4a"/><path d="M18 64 L21 60 L24 64 L27 60 L30 64 L33 60 L36 64 L39 60 L42 64 Z" fill="#1f9a4a"/><rect x="19" y="52" width="22" height="4" fill="#5a3418"/><rect x="27.5" y="51" width="5" height="6" rx="1" fill="#f5c542"/>' +
+  '<path d="M17 25 L10 21 L18 30 Z" fill="#e9b48a"/><path d="M43 25 L50 21 L42 30 Z" fill="#e9b48a"/><circle cx="30" cy="28" r="11" fill="#f0c49c"/>' +
+  '<path d="M18 22 C20 12 30 2 46 4 C38 8 38 14 42 22 Z" fill="#1f9a4a"/><rect x="17" y="20" width="26" height="4" rx="2" fill="#c8102e"/><circle cx="46" cy="4" r="3" fill="#f5c542" stroke="#b8860b" stroke-width="1"/>' +
+  '<path d="M24.5 27 L27.5 26 M35.5 27 L32.5 26" stroke="#222" stroke-width="1.2" stroke-linecap="round"/><circle cx="26" cy="28.5" r="1.4" fill="#222"/><circle cx="34" cy="28.5" r="1.4" fill="#222"/>' +
+  '<circle cx="22.5" cy="32" r="2" fill="#f09a8a" opacity="0.8"/><circle cx="37.5" cy="32" r="2" fill="#f09a8a" opacity="0.8"/>' +
+  '<path d="M25 33 C28 36.5 33 36.5 35.5 32.5" stroke="#222" stroke-width="1.3" fill="none" stroke-linecap="round"/><path class="tg" d="M29 34.8 C29 38.5 33 38.5 33 34.6 Z" fill="#e8607a"/></svg>';
 /* the sneaky snowman (Dec 25, Jamie): on a Christmas turnover he slides in under the play, catches (or scoops) the present,
    holds it up, glides off with it and melts away. k: 'i' (catch at 1.3 s) or 'f' (scoop at 2.1 s); rtl: the defense heads left */
-function snowmanHTML(k, x, rtl) {
-  return '<div class="tsm ' + k + (rtl ? ' rtl' : '') + '" style="left:' + x + '%"><div class="tsmo"><div class="tsmm"><div class="tsmf">' + SNOWMAN + '</div><div class="tsmp">' + PRESENT + '</div></div></div></div>';
+function snowmanHTML(k, x, rtl, elf) {                 // elf (Dec 25): the mischievous elf takes interceptions (cartwheels in, tongue out, scampers off)
+  return '<div class="tsm ' + k + (elf ? ' elf' : '') + (rtl ? ' rtl' : '') + '" style="left:' + x + '%"><div class="tsmo"><div class="tsmm"><div class="tsmf">' + (elf ? ELF : SNOWMAN) + '</div><div class="tsmp">' + PRESENT + '</div></div></div></div>';
 }
 function xmasGame() { return typeof hol !== 'undefined' && hol && (hol.key === 'christmas' || hol.key === 'xmaseve'); }
 function BALL() { return xmasGame() ? PRESENT : FOOTBALL; }
@@ -12314,7 +12341,7 @@ function turnoverHTML(to, t, lg, box, rtl) {         // box: on the field; the d
     var at = box.los !== null ? box.los : 50, d = rtl ? -1 : 1, fl = rtl ? ' fl' : '';
     if (xmasGame() && to.kind === 'INTERCEPTION!') {             // Christmas: the present is thrown, the snowman catches it and melts away with it
       var ct2 = clampY(at), qb2 = clampY(at + d * 16);
-      figs = '<div class="ipx" style="left:' + fieldX(qb2) + '%" data-to="' + fieldX(ct2) + '%"><div class="ipy">' + PRESENT + '</div></div>' + snowmanHTML('i', fieldX(ct2), rtl);
+      figs = '<div class="ipx" style="left:' + fieldX(qb2) + '%" data-to="' + fieldX(ct2) + '%"><div class="ipy">' + PRESENT + '</div></div>' + snowmanHTML('i', fieldX(ct2), rtl, true);
     } else if (xmasGame() && to.kind === 'FUMBLE!') {            // Christmas: the present bounces loose, the snowman scoops it up
       var st2 = clampY(at - d * 6), en2 = clampY(at + d * 10);
       mv = ' style="left:' + fieldX(st2) + '%" data-to="' + fieldX(en2) + '%"';
