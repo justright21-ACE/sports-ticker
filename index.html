@@ -9748,10 +9748,10 @@ function yrHTML(pg) {
 function calET(y, mo, d, h, mi) { return Date.UTC(y, mo - 1, d, h + 5, mi || 0); }     // Eastern Standard Time (Dec-Feb)
 var CAL = [
   { t: calET(2026, 12, 18, 20), end: calET(2026, 12, 20, 2), lg: 'ncaaf', name: 'CFP FIRST ROUND', sub: '4 games at campus sites · Fri Dec 18 & Sat Dec 19', tv: 'ESPN · ABC · TNT' },
-  { t: calET(2026, 12, 24, 20, 15), lg: 'nfl', name: 'CHRISTMAS EVE', sub: 'Texans at Eagles', tv: 'Prime Video', fav: ['nfl:PHI'], games: [['HOU', 'Texans', 'PHI', 'Eagles']] },
-  { t: calET(2026, 12, 25, 13), lg: 'nfl', name: 'NFL ON CHRISTMAS', sub: 'Packers at Bears · then Bills at Broncos, Rams at Seahawks', tv: 'Netflix · FOX at night', fav: ['nfl:CHI'],
+  { t: calET(2026, 12, 24, 20, 15), lg: 'nfl', name: 'CHRISTMAS EVE', sub: 'Texans at Eagles', tv: 'Prime Video', fav: ['nfl:PHI'], auto: true, games: [['HOU', 'Texans', 'PHI', 'Eagles']] },
+  { t: calET(2026, 12, 25, 13), lg: 'nfl', name: 'NFL ON CHRISTMAS', sub: 'Packers at Bears · then Bills at Broncos, Rams at Seahawks', tv: 'Netflix · FOX at night', fav: ['nfl:CHI'], auto: true,
     games: [['GB', 'Packers', 'CHI', 'Bears'], ['BUF', 'Bills', 'DEN', 'Broncos'], ['LAR', 'Rams', 'SEA', 'Seahawks']] },
-  { t: calET(2026, 12, 25, 12), lg: 'nba', name: 'NBA ON CHRISTMAS', sub: 'Spurs at Knicks to open 5 games (the Finals rematch)', tv: 'ABC · ESPN', fav: ['nba:SA'], games: [['SA', 'Spurs', 'NYK', 'Knicks']], more: 'The Finals rematch opens 5 games' },
+  { t: calET(2026, 12, 25, 12), lg: 'nba', name: 'NBA ON CHRISTMAS', sub: 'Spurs at Knicks to open 5 games (the Finals rematch)', tv: 'ABC · ESPN', fav: ['nba:SA'], auto: true, games: [['SA', 'Spurs', 'NYK', 'Knicks']], more: 'The Finals rematch opens the day' },
   { t: calET(2026, 12, 30, 19, 30), end: calET(2027, 1, 2, 2), lg: 'ncaaf', name: 'CFP QUARTERFINALS', sub: 'Fiesta Bowl Dec 30 · Peach, Rose, Cotton on New Year\u2019s Day', tv: 'TNT · ABC · ESPN' },
   { t: calET(2026, 12, 31, 12), day: true, lg: 'nhl', name: 'WINTER CLASSIC', sub: 'Avalanche at Mammoth · Rice-Eccles Stadium, Salt Lake City', tv: '', games: [['COL', 'Avalanche', 'UTAH', 'Mammoth']], more: 'Rice-Eccles Stadium, Salt Lake City' },
   { t: calET(2027, 1, 4, 12), day: true, lg: 'ncaaf', name: 'TRANSFER PORTAL OPENS', sub: 'College football\u2019s January transfer window', tv: '' },
@@ -9771,6 +9771,7 @@ function calUpcoming() {
   return out.slice(0, 6);
 }
 function calPages() {
+  try { if (CONFIG.calendar && !DEMO) calLoad(); } catch (e) {}
   if (!CONFIG.calendar || DEMO || calUpcoming().length < 2) return [];
   return [{ lg: 'cal', cal: true, hold: 18, num: 'cal', of: 1, games: [], key: 'calendar' }];
 }
@@ -9792,9 +9793,28 @@ function calLeft(e) {
 /* the games on a date (Dec 24, Jamie: "the information is lacking ... it's the opposite of the point"): the matchup is the
    headline. Set in CAL (games: [away ab, away name, home ab, home name]) or, for the Playoff rounds, the real games from
    ESPN's bowl schedule once the teams are set. Your team's game leads. */
+/* auto: the whole day's slate from ESPN's scoreboard for that date (Dec 24, Jamie: "don't you have all the NBA games?"),
+   every hour; the games typed in CAL are only the fallback until it loads. */
+var calAuto = {};
+function calDayKey(e) { var d = new Date(e.t - 5 * 3600000); return e.lg + ':' + d.getUTCFullYear() + (d.getUTCMonth() < 9 ? '0' : '') + (d.getUTCMonth() + 1) + (d.getUTCDate() < 10 ? '0' : '') + d.getUTCDate(); }
+function calLoad() {
+  var L = calUpcoming(), now = new Date().getTime();
+  for (var i = 0; i < L.length; i++) (function (e) {
+    if (!e.auto || !ESPN_PATHS[e.lg]) return;
+    var k = calDayKey(e), c = calAuto[k];
+    if (c && now - c.at < 3600000) return;
+    calAuto[k] = { at: now, list: c ? c.list : [] };
+    getJSON(ESPN_API + ESPN_PATHS[e.lg] + '/scoreboard?dates=' + k.split(':')[1], function (err, data) {
+      var evs = (!err && data && data.events) || [], out = [];
+      for (var j = 0; j < evs.length; j++) { var g = fromEspn(evs[j], e.lg); if (g && g.teams && g.teams.away && g.teams.home) out.push(g); }
+      if (out.length) calAuto[k].list = out;
+    });
+  })(L[i]);
+}
 function calGames(e) {
-  var out = [], i, F;
-  if (e.games) for (i = 0; i < e.games.length; i++) { var x = e.games[i];
+  var out = [], i, F, A2 = e.auto ? calAuto[calDayKey(e)] : null;
+  if (A2 && A2.list.length) for (i = 0; i < A2.list.length; i++) { var g2 = A2.list[i]; out.push({ lg: e.lg, a: g2.teams.away, h: g2.teams.home, t: parseDate(g2.date).getTime() }); }
+  else if (e.games) for (i = 0; i < e.games.length; i++) { var x = e.games[i];
     out.push({ lg: e.lg, a: { abbreviation: x[0], short: x[1] }, h: { abbreviation: x[2], short: x[3] } }); }
   else if (e.lg === 'ncaaf' && /^CFP|CHAMPIONSHIP/.test(e.name)) {
     var rd = /QUARTER/.test(e.name) ? /quarterfinal/i : /SEMI/.test(e.name) ? /semifinal/i : /CHAMPIONSHIP/.test(e.name) ? /title/i : null, end = e.end || e.t + 6 * 3600000;
@@ -9803,7 +9823,7 @@ function calGames(e) {
       out.push({ lg: 'ncaaf', a: A, h: H, bowl: b.nm[0], college: true, t: t }); }
   }
   F = function (g) { var L2 = favList(g.lg); return inList(L2, String(g.a.abbreviation).toUpperCase()) || inList(L2, String(g.h.abbreviation).toUpperCase()); };
-  out.sort(function (p, q) { return (F(q) ? 1 : 0) - (F(p) ? 1 : 0); });
+  out.sort(function (p, q) { return ((F(q) ? 1 : 0) - (F(p) ? 1 : 0)) || ((p.t || 0) - (q.t || 0)); });   // yours first, then by start
   return out;
 }
 function calBig(t, college) { var n = (t.rank && t.rank <= 25 ? 3 : 0) + String(college ? (t.location || t.short || t.abbreviation) : (t.short || t.name || t.abbreviation)).length;   // long names smaller, not cut off
@@ -9815,9 +9835,9 @@ function calHTML() {
     var e = L[i], d = new Date(e.t), lf = calLeft(e), fav = calFav(e), G = calGames(e);
     if (G.length) {                                        // a matchup card: the game big, the date small
       var g0 = G[0], rest = [], d0 = new Date(g0.t || e.t), lf0 = g0.t ? calLeft({ t: g0.t }) : lf, near = !lf0.n || lf0.u === 'HOURS' || lf0.u === 'HOUR';
-      for (var j = 1, used = 0; j < G.length; j++) {          // as many as fit on the line (~44 letters), the rest counted
+      for (var j = 1, used = 0; j < G.length; j++) {          // as many as fit on the line (~30 letters), the rest counted
         var one = calTeam(G[j].a, G[j].college) + ' <em>' + (G[j].college ? 'vs' : 'at') + '</em> ' + calTeam(G[j].h, G[j].college), len = one.replace(/<[^>]+>/g, '').length + 3;
-        if (rest.length && used + len > 44) break; rest.push(one); used += len; }
+        if (rest.length && used + len > (j === G.length - 1 ? 44 : 30)) break; /* the last one: no "+ MORE" needed */ rest.push(one); used += len; }
       h += '<div class="calc calgm' + (fav ? ' fav' : '') + '">' + (fav ? '<div class="calyt">YOUR TEAM</div>' : '') +
         '<div class="calhd">' + leagueMarkHTML(e.lg, LEAGUE_NAMES[e.lg] || e.lg.toUpperCase(), 'cll', true) + '<span>' + esc(e.name) + '</span></div>' +
         '<div class="calmu"><div class="calside">' + logoHTML(g0.a, g0.lg) + calBig(g0.a, g0.college) + '</div><div class="calat">' + (g0.college ? 'VS' : 'AT') + '</div>' +

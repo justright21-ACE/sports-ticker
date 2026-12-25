@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 24 2026: ON THE CALENDAR pulls the day's games from ESPN
+- Christmas Eve NFL, NFL on Christmas and NBA on Christmas now load that date's whole slate from ESPN's scoreboard (every hour), so all five NBA Christmas games are there, yours first, then by start time. The lead game's own time shows. The games typed in the calendar are only a fallback until ESPN answers.
+- The "then" line fits what it can and counts the rest ("THEN HEAT at CELTICS + 3 MORE"). TV-only: REFRESH TVs.
+
 ## Dec 24 2026: ON THE CALENDAR leads with the games
 - A date with games now shows the matchup as the headline: both team logos and names big ("PACKERS at BEARS"), the other games that day under it ("THEN BILLS at BRONCOS · RAMS at SEAHAWKS"), and the countdown, time and channel along the bottom. The event name moves to a small gold line at the top.
 - Playoff rounds use the real matchups from ESPN's bowl schedule once the teams are set, your team's game first, with that game's own date, time and bowl. Until then the card looks as before.
