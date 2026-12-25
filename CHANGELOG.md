@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: THE ICEMAN
+- A Bears touchdown in the 4th quarter or overtime that Caleb Williams threw or ran (his nickname: the Iceman, for his late comebacks) brings a big snowman in a navy Bears cap and orange scarf onto the matchup screen beside the touchdown package, "THE ICEMAN" under him: he slides up, takes a bow and melts. Any game, not just Christmas. TV-only: REFRESH TVs.
+
 ## Dec 25 2026: the elf takes every Christmas turnover
 - Fumbles now get the mischievous elf too (he cartwheels in, scoops up the loose present, tongue out, hops off), in place of the snowman. TV-only: REFRESH TVs.
 

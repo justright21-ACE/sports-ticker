@@ -1547,6 +1547,16 @@
   .ptv .tov .tsm.f .tsmm { -webkit-animation: tsmMelt 0.9s 3.3s ease-in both; animation: tsmMelt 0.9s 3.3s ease-in both; }
   .ptv .tov.onfield .bx.xsn { -webkit-animation: tovGone 0.05s 2.3s both; animation: tovGone 0.05s 2.3s both; }
   .ptv .tov .tsm.rtl.i, .ptv .tov .tsm.rtl.f { -webkit-animation-name: tsmInR; animation-name: tsmInR; }
+  /* THE ICEMAN: a big snowman slides in by the touchdown, bows, and melts (6.5 s) */
+  .iceman { position: absolute; bottom: 6vh; width: 26vh; height: 44vh; z-index: 40; pointer-events: none; opacity: 0; -webkit-animation: iceIn 0.8s ease-out both; animation: iceIn 0.8s ease-out both; }
+  .iceman.l { left: 4vw; } .iceman.r { right: 4vw; }
+  .iceman .icm { position: relative; width: 100%; height: 100%; -webkit-transform-origin: 50% 100%; transform-origin: 50% 100%; -webkit-animation: iceBow 6.5s ease-in-out both; animation: iceBow 6.5s ease-in-out both; }
+  .iceman .icf, .iceman .icf svg { display: block; width: 100%; height: 36vh; -webkit-filter: drop-shadow(0 0 2vh rgba(160,220,255,.8)); filter: drop-shadow(0 0 2vh rgba(160,220,255,.8)); }
+  .iceman b { display: block; text-align: center; font-family: 'Anton', Impact, sans-serif; font-weight: normal; font-size: 5.2vh; letter-spacing: .3vw; color: #dff4ff; text-shadow: 0 0 1.5vh #7fd0ff, 0 0.4vh 0 #0b162a; white-space: nowrap; }
+  @-webkit-keyframes iceIn { from { opacity: 0; -webkit-transform: translateY(8vh); } to { opacity: 1; -webkit-transform: translateY(0); } }
+  @keyframes iceIn { from { opacity: 0; transform: translateY(8vh); } to { opacity: 1; transform: translateY(0); } }
+  @-webkit-keyframes iceBow { 0%, 30% { -webkit-transform: none; opacity: 1; } 40% { -webkit-transform: rotate(-12deg); } 50%, 72% { -webkit-transform: none; opacity: 1; } 92% { -webkit-transform: scale(1.4, 0.15); opacity: 1; } 100% { -webkit-transform: scale(1.6, 0.05); opacity: 0; } }
+  @keyframes iceBow { 0%, 30% { transform: none; opacity: 1; } 40% { transform: rotate(-12deg); } 50%, 72% { transform: none; opacity: 1; } 92% { transform: scale(1.4, 0.15); opacity: 1; } 100% { transform: scale(1.6, 0.05); opacity: 0; } }
   /* the elf: cartwheels in, catches it, sticks his tongue out, scampers off (no melting) */
   .ptv .tov .tsm.elf .tsmf svg { -webkit-filter: drop-shadow(0 0 0.25vh #fff) drop-shadow(0 0 0.25vh #fff); filter: drop-shadow(0 0 0.25vh #fff) drop-shadow(0 0 0.25vh #fff); }   /* (green on the green field) */
   .ptv .tov .tsm.elf .tsmf { -webkit-animation: elfCart 1s 0.25s ease-out both; animation: elfCart 1s 0.25s ease-out both; }
@@ -11582,6 +11592,17 @@ var ELF = '<svg viewBox="0 0 60 84">' +
 function snowmanHTML(k, x, rtl, elf) {                 // elf (Dec 25): the mischievous elf takes interceptions (cartwheels in, tongue out, scampers off)
   return '<div class="tsm ' + k + (elf ? ' elf' : '') + (rtl ? ' rtl' : '') + '" style="left:' + x + '%"><div class="tsmo"><div class="tsmm"><div class="tsmf">' + (elf ? ELF : SNOWMAN) + '</div><div class="tsmp">' + PRESENT + '</div></div></div></div>';
 }
+/* THE ICEMAN (Dec 25, Jamie: Caleb Williams' nickname, for his 4th-quarter comebacks): a Bears touchdown in the 4th quarter
+   or overtime that Caleb Williams threw or ran brings out a snowman in a Bears cap and scarf, "THE ICEMAN", who bows and melts. */
+function icemanTD(g, lg, t, txt) {
+  if (lg !== 'nfl' || String(t && t.abbreviation).toUpperCase() !== 'CHI' || quarterOf(g) < 4) return false;
+  return /\b(C\.\s?Williams|Caleb Williams)\b/.test(String(txt || ''));
+}
+function icemanHTML(side, d) {
+  var sm = SNOWMAN.replace(/#c8102e/g, '#0b162a').replace(/#0f8a3c/g, '#c83803');       // the cap navy, the scarf orange
+  var st = '-webkit-animation-delay:' + d.toFixed(2) + 's;animation-delay:' + d.toFixed(2) + 's;';
+  return '<div class="iceman ' + (side === 'home' ? 'r' : 'l') + '" style="' + st + '"><div class="icm" style="' + st + '"><div class="icf">' + sm + '</div><b>THE ICEMAN</b></div></div>';
+}
 function xmasGame() { return typeof hol !== 'undefined' && hol && (hol.key === 'christmas' || hol.key === 'xmaseve'); }
 function BALL() { return xmasGame() ? PRESENT : FOOTBALL; }
 function GIFT2COAL() { return '<span class="g2c"><span class="g2p">' + PRESENT + '</span><span class="g2k">' + COAL + '</span></span>'; }   // (unwraps into coal)
@@ -13426,6 +13447,10 @@ function ptAnimate(pg) {
       }
       var lpt = String((sitN.lastPlay || {}).text || '') + ' ' + String((tsx && tsx.line) || ''), ydm = lpt.match(/(\d{2})\s*-?\s*(?:yd|yard)/i), shf = tdFxShift(lab);
       root.insertAdjacentHTML('beforeend', tdFxHTML(g, side, pg.lg, tsx, dtx, delay || 0, lab, pkx, { yd: lab === 'FIELD GOAL' && ydm ? +ydm[1] : 0 }));
+      if (lab === 'TOUCHDOWN' && icemanTD(g, pg.lg, t, lpt + ' ' + (tsx ? tsx.name : ''))) {      // Caleb Williams in the 4th quarter: the Iceman (Dec 25, Jamie)
+        root.insertAdjacentHTML('beforeend', icemanHTML(side, (delay || 0) + shf + 1.2));
+        setTimeout(function () { var ie = root.querySelector('.iceman'); if (ie && ie.parentNode) ie.parentNode.removeChild(ie); }, ((delay || 0) + shf + 9.5) * 1000);
+      }
       setTimeout(function () { var fxe = root.querySelector('.tdfx'); if (fxe && fxe.parentNode) fxe.parentNode.removeChild(fxe); }, ((delay || 0) + shf + 7.2) * 1000);
       tdFxEnd = (delay || 0) + shf + 7.2;
       if (lab === 'TOUCHDOWN' && gsOn(g, pg.lg)) {                    // bowl season: the scoring drive card once the package is done (Dec 15)
