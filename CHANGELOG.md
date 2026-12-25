@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: Christmas games: the ball is a present, a turnover turns it to coal
+- On Christmas Eve and Christmas, the football in the big-play and turnover animations is a wrapped present (red box, gold ribbon and bow), and the little possession and field ball icons are tiny presents.
+- On an interception or fumble, the present the defense takes turns into a lump of coal, and the banner says PRESENT STOLEN. All original drawings, no characters. TV-only: REFRESH TVs.
+
 ## Dec 25 2026: Open the bar always turns the lights on
 - Opening the bar (remote, Alexa, the bar switch) now turns the lights back on even if they were switched off with the remote's Lights off, not only when Close turned them off. They come back the way they were before Lights off. Tablet update.
 - Stars job: the extra QB is only added when the team's QB isn't already among its top six.
