@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: the bar lights wear your team's colors in non-football games
+- The bar lights follow "the team with the ball" in football. Basketball, hockey and baseball have none, so during the Spurs game they kept a leftover color (green) while the strip glowed Spurs. Now in those sports the bar lights wear your team's colors for the game (half the glow brightness), and go back to how they were at the final. Tablet update.
+
 ## Dec 25 2026: Christmas games: the ball is a present, a turnover turns it to coal
 - On Christmas Eve and Christmas, the football in the big-play and turnover animations is a wrapped present (red box, gold ribbon and bow), and the little possession and field ball icons are tiny presents.
 - On an interception or fumble, the present the defense takes turns into a lump of coal, and the banner says PRESENT STOLEN. All original drawings, no characters. TV-only: REFRESH TVs.

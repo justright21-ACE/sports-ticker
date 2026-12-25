@@ -2964,11 +2964,15 @@ class Watcher:
         if not self.cfg.get('bar_possession', True) and not v.get('prz'):
             return None
         C = v.get('pcols')
+        top = max(5, min(100, int(self.cfg.get('glow_brightness', 60))))
+        if not C and v.get('lg') not in ('nfl', 'ncaaf') and not v.get('neutral') and v.get('cols'):
+            C = v['cols']                                             # Dec 25 (Spurs game, the bar lights left green): no "team with the ball"
+            c1 = C[0] or 'ffffff'                                     # in basketball / hockey / baseball, so the bar lights wear your team's
+            return ((c1, C[1] or c1), max(5, int(top * 0.5)))         # colors for the game, a little dimmer than the TV lights
         if not C:
             return None
         c1 = C[0] or 'ffffff'
         c2 = C[1] or c1
-        top = max(5, min(100, int(self.cfg.get('glow_brightness', 60))))
         return ((c1, c2), top if v.get('prz') else max(5, int(top * 0.7)))
 
     async def movie_dim(self, ips):
@@ -3113,7 +3117,7 @@ class Watcher:
                     if bsaved is None:
                         bsaved = self.kept('bar') or await self.bulbs.snapshot(self.bulbs.bar_ips())   # (one from before a restart wins)
                         self.kept('bar', bsaved)
-                        log('the bar lights take the colors of the team with the ball')
+                        log('the bar lights take the colors of the team with the ball' if pick['lg'] in ('nfl', 'ncaaf') else 'the bar lights wear %s colors for the game' % pick.get('ab', ''))
                         bar_last = None
                     if bf != bar_last:                                # set once (and again only when the ball changes hands, or a red zone starts or ends)
                         await self.bulbs.split(self.bulbs.bar_ips(), list(bf[0]), bf[1], 1500)
