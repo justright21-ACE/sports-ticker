@@ -232,7 +232,8 @@ def pick_star(tid, ab, leaders, cache, season):
             elif OUT_STATUS.search(ro[aid]):
                 log('   %-3s %s: %s, skipped' % (ab, aid, ro[aid])); cands.pop(aid)
     allsc = sorted(((star_score(x['ranks']), aid) for aid, x in cands.items()), reverse=True)
-    scored = allsc[:6] + [x for x in allsc[6:] if any(c.startswith('passing') for c in cands[x[1]]['ranks'])][:1]   # (+ the QB, even after missed games)
+    isqb = lambda x: any(c.startswith('passing') for c in cands[x[1]]['ranks'])
+    scored = allsc[:6] + ([] if any(isqb(x) for x in allsc[:6]) else [x for x in allsc[6:] if isqb(x)][:1])   # (+ the QB, even after missed games)
     best, ranked = None, []
     for s, aid in scored:
         if aid not in cache:

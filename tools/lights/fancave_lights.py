@@ -2774,9 +2774,9 @@ class Watcher:
         if act == 'close' and not self.off:
             self.closed_lights = True
             asyncio.run_coroutine_threadsafe(self.lights_off(True), self.loop)
-        elif act == 'open' and getattr(self, 'closed_lights', False):
-            self.closed_lights = False
-            asyncio.run_coroutine_threadsafe(self.lights_off(False), self.loop)
+        elif act == 'open' and (self.off or getattr(self, 'closed_lights', False)):
+            self.closed_lights = False                              # Dec 25, Jamie: opening the bar turns everything on, even after the
+            asyncio.run_coroutine_threadsafe(self.lights_off(False), self.loop)   # remote's Lights off (they come back as they were)
         self.power_said = {'act': act, 'at': int(time.time() * 1000), 'done': done}
         self.say()
 

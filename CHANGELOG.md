@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: Open the bar always turns the lights on
+- Opening the bar (remote, Alexa, the bar switch) now turns the lights back on even if they were switched off with the remote's Lights off, not only when Close turned them off. They come back the way they were before Lights off. Tablet update.
+- Stars job: the extra QB is only added when the team's QB isn't already among its top six.
+
 ## Dec 25 2026: STAR MATCHUP: QB vs QB when both QBs are in their team's top three
 - If each team's quarterback is among its three highest-rated players, the star matchup is QB vs QB (Jordan Love vs Caleb Williams, not Love vs Jeffery Simmons). Whether the card shows (marquee) still comes from each team's top star.
 - The team's QB is always rated, even when missed games keep his season totals out of the team's top six.
