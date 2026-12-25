@@ -1,170 +1,13 @@
 {
- "updated": "2026-12-24T16:54:11.557800+00:00",
+ "updated": "2026-12-25T16:14:59.704200+00:00",
  "nfl": {
-  "401873140": {
-   "date": "2026-12-25T01:15Z",
-   "name": "HOU @ PHI",
-   "marquee": false,
-   "matchups": [
-    {
-     "kind": "QB VS RECEIVER",
-     "a": {
-      "id": "4432577",
-      "name": "C.J. Stroud",
-      "pos": "QB",
-      "jersey": "7",
-      "team": "HOU",
-      "teamName": "Houston Texans",
-      "teamNick": "Texans",
-      "color": "021018",
-      "alt": "eb0028",
-      "years": 3,
-      "age": 25,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4432577.png",
-      "score": 1.51,
-      "star": 1.19,
-      "known": 0.33,
-      "ranks": {
-       "passingYards": 6,
-       "passingTouchdowns": 7
-      },
-      "season": {
-       "completions": "332",
-       "passingAttempts": "523",
-       "completionPct": "63.5",
-       "passingYards": "3,729",
-       "yardsPerPassAttempt": "7.1",
-       "passingTouchdowns": "27",
-       "interceptions": "8",
-       "longPassing": "63",
-       "sacks": "30",
-       "QBRating": "95.5",
-       "rushingAttempts": "41",
-       "rushingYards": "203",
-       "yardsPerRushAttempt": "5.0",
-       "rushingTouchdowns": "1",
-       "longRushing": "26"
-      },
-      "first": "C.J.",
-      "last": "Stroud",
-      "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4432577.png",
-       "kind": "head",
-       "credit": ""
-      }
-     },
-     "b": {
-      "id": "4241478",
-      "name": "DeVonta Smith",
-      "pos": "WR",
-      "jersey": "6",
-      "team": "PHI",
-      "teamName": "Philadelphia Eagles",
-      "teamNick": "Eagles",
-      "color": "06424d",
-      "alt": "000000",
-      "years": 5,
-      "age": 28,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4241478.png",
-      "score": 1.29,
-      "star": 0.74,
-      "known": 0.55,
-      "ranks": {
-       "receivingYards": 35,
-       "receptions": 49,
-       "receivingTouchdowns": 18
-      },
-      "season": {
-       "receptions": "50",
-       "receivingTargets": "86",
-       "receivingYards": "710",
-       "yardsPerReception": "14.2",
-       "receivingTouchdowns": "6",
-       "longReception": "73",
-       "receivingFirstDowns": "29",
-       "rushingAttempts": "0",
-       "rushingYards": "0",
-       "yardsPerRushAttempt": "0.0",
-       "rushingTouchdowns": "0",
-       "longRushing": "0",
-       "fumbles": "0",
-       "fumblesLost": "0"
-      },
-      "first": "DeVonta",
-      "last": "Smith",
-      "photo": {
-       "src": "data/stars/devonta-smith-7163e30639.png",
-       "kind": "stand",
-       "credit": "Smith photo: All-Pro Reels, CC BY-SA 2.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:DeVonta_Smith_2022.jpg",
-       "file": "File:DeVonta Smith 2022.jpg",
-       "score": 1.25,
-       "year": 2022
-      }
-     },
-     "rows": [
-      {
-       "k": "",
-       "win": "",
-       "ka": "PASS YARDS",
-       "a": "3,729",
-       "ra": "6TH IN NFL",
-       "kb": "CATCHES",
-       "b": "50",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "TOUCHDOWNS",
-       "a": "27",
-       "ra": "7TH IN NFL",
-       "kb": "REC YARDS",
-       "b": "710",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "INTERCEPTIONS",
-       "a": "8",
-       "ra": "",
-       "kb": "TOUCHDOWNS",
-       "b": "6",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "COMPLETION %",
-       "a": "63.5",
-       "ra": "",
-       "kb": "YARDS / CATCH",
-       "b": "14.2",
-       "rb": ""
-      },
-      {
-       "k": "",
-       "win": "",
-       "ka": "PASSER RATING",
-       "a": "95.5",
-       "ra": "",
-       "kb": "LONGEST",
-       "b": "73",
-       "rb": ""
-      }
-     ],
-     "note": "Stroud is 6th in the NFL in passing yards (3,729)."
-    }
-   ]
-  },
   "401873141": {
    "date": "2026-12-25T18:00Z",
    "name": "GB @ CHI",
    "marquee": true,
    "matchups": [
     {
-     "kind": "QB VS PASS RUSHER",
+     "kind": "QB VS QB",
      "a": {
       "id": "4036378",
       "name": "Jordan Love",
@@ -216,104 +59,94 @@
       }
      },
      "b": {
-      "id": "4035369",
-      "name": "Jeffery Simmons",
-      "pos": "DT",
-      "jersey": "99",
+      "id": "4431611",
+      "name": "Caleb Williams",
+      "pos": "QB",
+      "jersey": "18",
       "team": "CHI",
       "teamName": "Chicago Bears",
       "teamNick": "Bears",
       "color": "0b1c3a",
       "alt": "e64100",
-      "years": 7,
-      "age": 29,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4035369.png",
-      "score": 1.58,
-      "star": 0.89,
-      "known": 0.69,
+      "years": 2,
+      "age": 25,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4431611.png",
+      "score": 1.23,
+      "star": 1.0,
+      "known": 0.23,
       "ranks": {
-       "sacks": 8,
-       "passesDefended": 59
+       "passingYards": 17,
+       "passingTouchdowns": 17,
+       "rushingTouchdowns": 50
       },
       "season": {
-       "totalTackles": "64",
-       "soloTackles": "36",
-       "assistTackles": "28",
-       "sacks": "10",
-       "fumblesForced": "2",
-       "fumblesRecovered": "1",
-       "fumblesRecoveredYards": "0",
-       "interceptions": "0",
-       "interceptionYards": "0",
-       "avgInterceptionYards": "0.0",
-       "interceptionTouchdowns": "0",
-       "longInterception": "0",
-       "passesDefended": "8",
-       "stuffs": "8",
-       "stuffYards": "6",
-       "kicksBlocked": "0"
+       "completions": "235",
+       "passingAttempts": "357",
+       "completionPct": "65.8",
+       "passingYards": "2,919",
+       "yardsPerPassAttempt": "8.2",
+       "passingTouchdowns": "18",
+       "interceptions": "7",
+       "longPassing": "58",
+       "sacks": "27",
+       "QBRating": "99.6",
+       "rushingAttempts": "51",
+       "rushingYards": "237",
+       "yardsPerRushAttempt": "4.6",
+       "rushingTouchdowns": "3",
+       "longRushing": "29"
       },
-      "first": "Jeffery",
-      "last": "Simmons",
+      "first": "Caleb",
+      "last": "Williams",
       "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4035369.png",
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4431611.png",
        "kind": "head",
        "credit": ""
       }
      },
      "rows": [
       {
-       "k": "",
-       "win": "",
-       "ka": "PASS YARDS",
+       "k": "PASS YARDS",
        "a": "3,877",
+       "b": "2,919",
        "ra": "3RD IN NFL",
-       "kb": "TACKLES",
-       "b": "64",
-       "rb": ""
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "TOUCHDOWNS",
+       "k": "TOUCHDOWNS",
        "a": "29",
+       "b": "18",
        "ra": "4TH IN NFL",
-       "kb": "SACKS",
-       "b": "10",
-       "rb": "8TH IN NFL"
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "INTERCEPTIONS",
+       "k": "INTERCEPTIONS",
        "a": "10",
+       "b": "7",
        "ra": "",
-       "kb": "INTERCEPTIONS",
-       "b": "0",
-       "rb": ""
+       "rb": "",
+       "win": "b"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "COMPLETION %",
+       "k": "COMPLETION %",
        "a": "63.6",
+       "b": "65.8",
        "ra": "",
-       "kb": "FORCED FUMBLES",
-       "b": "2",
-       "rb": ""
+       "rb": "",
+       "win": "b"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "PASSER RATING",
+       "k": "PASSER RATING",
        "a": "98.9",
+       "b": "99.6",
        "ra": "",
-       "kb": "PASSES DEFENDED",
-       "b": "8",
-       "rb": ""
+       "rb": "",
+       "win": "b"
       }
      ],
-     "note": "Love is 3rd in the NFL in passing yards (3,877). Simmons is 8th in the NFL in sacks (10)."
+     "note": "Love is 3rd in the NFL in passing yards (3,877)."
     }
    ]
   },
@@ -323,7 +156,7 @@
    "marquee": false,
    "matchups": [
     {
-     "kind": "QB VS LINEBACKER",
+     "kind": "QB VS QB",
      "a": {
       "id": "3918298",
       "name": "Josh Allen",
@@ -342,7 +175,7 @@
       "known": 0.71,
       "ranks": {
        "passingYards": 10,
-       "rushingYards": 32,
+       "rushingYards": 33,
        "passingTouchdowns": 10,
        "rushingTouchdowns": 5
       },
@@ -372,107 +205,93 @@
       }
      },
      "b": {
-      "id": "2612151",
-      "name": "Alex Singleton",
-      "pos": "LB",
-      "jersey": "49",
+      "id": "4426338",
+      "name": "Bo Nix",
+      "pos": "QB",
+      "jersey": "10",
       "team": "DEN",
       "teamName": "Denver Broncos",
       "teamNick": "Broncos",
       "color": "0a2343",
       "alt": "fc4c02",
-      "years": 7,
-      "age": 33,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/2612151.png",
-      "score": 1.29,
-      "star": 0.6,
-      "known": 0.69,
+      "years": 2,
+      "age": 26,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4426338.png",
+      "score": 1.23,
+      "star": 1.0,
+      "known": 0.24,
       "ranks": {
-       "totalTackles": 1
+       "passingYards": 15,
+       "passingTouchdowns": 15
       },
       "season": {
-       "totalTackles": "155",
-       "soloTackles": "67",
-       "assistTackles": "88",
-       "sacks": "4",
-       "fumblesForced": "0",
-       "fumblesRecovered": "0",
-       "fumblesRecoveredYards": "0",
-       "interceptions": "0",
-       "interceptionYards": "0",
-       "avgInterceptionYards": "0.0",
-       "interceptionTouchdowns": "0",
-       "longInterception": "0",
-       "passesDefended": "4",
-       "stuffs": "11",
-       "stuffYards": "9",
-       "kicksBlocked": "0"
+       "completions": "292",
+       "passingAttempts": "468",
+       "completionPct": "62.4",
+       "passingYards": "3,022",
+       "yardsPerPassAttempt": "6.5",
+       "passingTouchdowns": "19",
+       "interceptions": "10",
+       "longPassing": "52",
+       "sacks": "19",
+       "QBRating": "85.6",
+       "rushingAttempts": "55",
+       "rushingYards": "135",
+       "yardsPerRushAttempt": "2.5",
+       "rushingTouchdowns": "2",
+       "longRushing": "62"
       },
-      "first": "Alex",
-      "last": "Singleton",
+      "first": "Bo",
+      "last": "Nix",
       "photo": {
-       "credit": "Singleton photo: Tennessee Titans, CC BY 4.0 (Wikimedia Commons)",
-       "file": "File:Singleton 2025.png",
-       "kind": "stand",
-       "page": "https://commons.wikimedia.org/wiki/File:Singleton_2025.png",
-       "score": 1.76,
-       "src": "data/stars/alex-singleton-3e450b2d36.png",
-       "year": 2025
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4426338.png",
+       "kind": "head",
+       "credit": ""
       }
      },
      "rows": [
       {
-       "k": "",
-       "win": "",
-       "ka": "PASS YARDS",
+       "k": "PASS YARDS",
        "a": "3,377",
+       "b": "3,022",
        "ra": "10TH IN NFL",
-       "kb": "TACKLES",
-       "b": "155",
-       "rb": "1ST IN NFL"
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "TOUCHDOWNS",
+       "k": "TOUCHDOWNS",
        "a": "24",
+       "b": "19",
        "ra": "10TH IN NFL",
-       "kb": "SACKS",
-       "b": "4",
-       "rb": ""
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "INTERCEPTIONS",
+       "k": "INTERCEPTIONS",
        "a": "14",
+       "b": "10",
        "ra": "",
-       "kb": "INTERCEPTIONS",
-       "b": "0",
-       "rb": ""
+       "rb": "",
+       "win": "b"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "COMPLETION %",
+       "k": "COMPLETION %",
        "a": "64.2",
+       "b": "62.4",
        "ra": "",
-       "kb": "FORCED FUMBLES",
-       "b": "0",
-       "rb": ""
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "PASSER RATING",
+       "k": "PASSER RATING",
        "a": "94.6",
+       "b": "85.6",
        "ra": "",
-       "kb": "PASSES DEFENDED",
-       "b": "4",
-       "rb": ""
+       "rb": "",
+       "win": "a"
       }
      ],
-     "note": "Allen is 5th in the NFL in rushing touchdowns (12). Singleton leads the NFL in tackles (155)."
+     "note": "Allen is 5th in the NFL in rushing touchdowns (12)."
     }
    ]
   },
@@ -482,7 +301,7 @@
    "marquee": true,
    "matchups": [
     {
-     "kind": "QB VS RECEIVER",
+     "kind": "QB VS QB",
      "a": {
       "id": "12483",
       "name": "Matthew Stafford",
@@ -533,103 +352,93 @@
       }
      },
      "b": {
-      "id": "4430878",
-      "name": "Jaxon Smith-Njigba",
-      "pos": "WR",
-      "jersey": "11",
+      "id": "3912547",
+      "name": "Sam Darnold",
+      "pos": "QB",
+      "jersey": "14",
       "team": "SEA",
       "teamName": "Seattle Seahawks",
       "teamNick": "Seahawks",
       "color": "002a5c",
       "alt": "69be28",
-      "years": 3,
-      "age": 24,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4430878.png",
-      "score": 1.87,
-      "star": 1.41,
-      "known": 0.47,
+      "years": 8,
+      "age": 29,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3912547.png",
+      "score": 1.55,
+      "star": 0.98,
+      "known": 0.58,
       "ranks": {
-       "receivingYards": 1,
-       "receptions": 3,
-       "receivingTouchdowns": 1
+       "passingYards": 22,
+       "passingTouchdowns": 14
       },
       "season": {
-       "receptions": "100",
-       "receivingTargets": "137",
-       "receivingYards": "1,613",
-       "yardsPerReception": "16.1",
-       "receivingTouchdowns": "15",
-       "longReception": "89",
-       "receivingFirstDowns": "75",
-       "rushingAttempts": "3",
-       "rushingYards": "29",
-       "yardsPerRushAttempt": "9.7",
+       "completions": "191",
+       "passingAttempts": "298",
+       "completionPct": "64.1",
+       "passingYards": "2,281",
+       "yardsPerPassAttempt": "7.7",
+       "passingTouchdowns": "19",
+       "interceptions": "11",
+       "longPassing": "89",
+       "sacks": "31",
+       "QBRating": "93.3",
+       "rushingAttempts": "15",
+       "rushingYards": "105",
+       "yardsPerRushAttempt": "7.0",
        "rushingTouchdowns": "0",
-       "longRushing": "16",
-       "fumbles": "0",
-       "fumblesLost": "0"
+       "longRushing": "25"
       },
-      "first": "Jaxon",
-      "last": "Smith-Njigba",
+      "first": "Sam",
+      "last": "Darnold",
       "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4430878.png",
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3912547.png",
        "kind": "head",
        "credit": ""
       }
      },
      "rows": [
       {
-       "k": "",
-       "win": "",
-       "ka": "PASS YARDS",
+       "k": "PASS YARDS",
        "a": "3,305",
+       "b": "2,281",
        "ra": "",
-       "kb": "CATCHES",
-       "b": "100",
-       "rb": "3RD IN NFL"
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "TOUCHDOWNS",
+       "k": "TOUCHDOWNS",
        "a": "22",
+       "b": "19",
        "ra": "",
-       "kb": "REC YARDS",
-       "b": "1,613",
-       "rb": "1ST IN NFL"
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "INTERCEPTIONS",
+       "k": "INTERCEPTIONS",
        "a": "13",
+       "b": "11",
        "ra": "",
-       "kb": "TOUCHDOWNS",
-       "b": "15",
-       "rb": "1ST IN NFL"
+       "rb": "",
+       "win": "b"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "COMPLETION %",
+       "k": "COMPLETION %",
        "a": "67.2",
+       "b": "64.1",
        "ra": "",
-       "kb": "YARDS / CATCH",
-       "b": "16.1",
-       "rb": ""
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "PASSER RATING",
+       "k": "PASSER RATING",
        "a": "90.9",
+       "b": "93.3",
        "ra": "",
-       "kb": "LONGEST",
-       "b": "89",
-       "rb": ""
+       "rb": "",
+       "win": "b"
       }
      ],
-     "note": "Smith-Njigba leads the NFL in receiving yards (1,613)."
+     "note": "Stafford is in his 17th season."
     }
    ]
   },
@@ -794,48 +603,49 @@
    "marquee": true,
    "matchups": [
     {
-     "kind": "RECEIVER VS QB",
+     "kind": "QB VS QB",
      "a": {
-      "id": "2976212",
-      "name": "Stefon Diggs",
-      "pos": "WR",
-      "jersey": "3",
+      "id": "4426348",
+      "name": "Jayden Daniels",
+      "pos": "QB",
+      "jersey": "5",
       "team": "WSH",
       "teamName": "Washington Commanders",
       "teamNick": "Commanders",
       "color": "5a1414",
       "alt": "ffb612",
-      "years": 11,
-      "age": 33,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/2976212.png",
-      "score": 1.59,
-      "star": 0.84,
-      "known": 0.75,
+      "years": 2,
+      "age": 26,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4426348.png",
+      "score": 1.1,
+      "star": 0.93,
+      "known": 0.17,
       "ranks": {
-       "receivingYards": 40,
-       "receptions": 30,
-       "receivingTouchdowns": 14
+       "passingYards": 24,
+       "rushingYards": 38,
+       "passingTouchdowns": 23
       },
       "season": {
-       "receptions": "59",
-       "receivingTargets": "88",
-       "receivingYards": "649",
-       "yardsPerReception": "11.0",
-       "receivingTouchdowns": "6",
-       "longReception": "42",
-       "receivingFirstDowns": "31",
-       "rushingAttempts": "0",
-       "rushingYards": "0",
-       "yardsPerRushAttempt": "0.0",
-       "rushingTouchdowns": "0",
-       "longRushing": "0",
-       "fumbles": "0",
-       "fumblesLost": "0"
+       "completions": "209",
+       "passingAttempts": "321",
+       "completionPct": "65.1",
+       "passingYards": "2,219",
+       "yardsPerPassAttempt": "6.9",
+       "passingTouchdowns": "13",
+       "interceptions": "5",
+       "longPassing": "53",
+       "sacks": "27",
+       "QBRating": "92.2",
+       "rushingAttempts": "69",
+       "rushingYards": "462",
+       "yardsPerRushAttempt": "6.7",
+       "rushingTouchdowns": "2",
+       "longRushing": "47"
       },
-      "first": "Stefon",
-      "last": "Diggs",
+      "first": "Jayden",
+      "last": "Daniels",
       "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/2976212.png",
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4426348.png",
        "kind": "head",
        "credit": ""
       }
@@ -853,12 +663,12 @@
       "years": 14,
       "age": 38,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/14880.png",
-      "score": 2.04,
-      "star": 1.29,
+      "score": 2.03,
+      "star": 1.28,
       "known": 0.75,
       "ranks": {
        "passingYards": 2,
-       "passingTouchdowns": 5,
+       "passingTouchdowns": 6,
        "rushingTouchdowns": 55
       },
       "season": {
@@ -892,54 +702,44 @@
      },
      "rows": [
       {
-       "k": "",
-       "win": "",
-       "ka": "CATCHES",
-       "a": "59",
-       "ra": "",
-       "kb": "PASS YARDS",
+       "k": "PASS YARDS",
+       "a": "2,219",
        "b": "3,878",
-       "rb": "2ND IN NFL"
+       "ra": "",
+       "rb": "2ND IN NFL",
+       "win": "b"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "REC YARDS",
-       "a": "649",
-       "ra": "",
-       "kb": "TOUCHDOWNS",
+       "k": "TOUCHDOWNS",
+       "a": "13",
        "b": "28",
-       "rb": "5TH IN NFL"
+       "ra": "",
+       "rb": "6TH IN NFL",
+       "win": "b"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "TOUCHDOWNS",
-       "a": "6",
-       "ra": "",
-       "kb": "INTERCEPTIONS",
+       "k": "INTERCEPTIONS",
+       "a": "5",
        "b": "16",
-       "rb": ""
+       "ra": "",
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "YARDS / CATCH",
-       "a": "11.0",
-       "ra": "",
-       "kb": "COMPLETION %",
+       "k": "COMPLETION %",
+       "a": "65.1",
        "b": "66.1",
-       "rb": ""
+       "ra": "",
+       "rb": "",
+       "win": "b"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "LONGEST",
-       "a": "42",
-       "ra": "",
-       "kb": "PASSER RATING",
+       "k": "PASSER RATING",
+       "a": "92.2",
        "b": "92.2",
-       "rb": ""
+       "ra": "",
+       "rb": "",
+       "win": ""
       }
      ],
      "note": "Cousins is 2nd in the NFL in passing yards (3,878)."
@@ -952,149 +752,141 @@
    "marquee": true,
    "matchups": [
     {
-     "kind": "LINEBACKER VS RUNNING BACK",
+     "kind": "QB VS QB",
      "a": {
-      "id": "3043107",
-      "name": "Alex Anzalone",
-      "pos": "LB",
-      "jersey": "34",
+      "id": "3052587",
+      "name": "Baker Mayfield",
+      "pos": "QB",
+      "jersey": "6",
       "team": "TB",
       "teamName": "Tampa Bay Buccaneers",
       "teamNick": "Buccaneers",
       "color": "bd1c36",
       "alt": "3e3a35",
-      "years": 9,
-      "age": 32,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3043107.png",
-      "score": 1.56,
-      "star": 0.84,
-      "known": 0.72,
+      "years": 8,
+      "age": 31,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3052587.png",
+      "score": 1.52,
+      "star": 0.81,
+      "known": 0.71,
       "ranks": {
-       "interceptions": 2,
-       "passesDefended": 58
+       "passingYards": 25,
+       "passingTouchdowns": 24,
+       "rushingTouchdowns": 57
       },
       "season": {
-       "totalTackles": "74",
-       "soloTackles": "31",
-       "assistTackles": "43",
-       "sacks": "1",
-       "fumblesForced": "0",
-       "fumblesRecovered": "0",
-       "fumblesRecoveredYards": "0",
-       "interceptions": "5",
-       "interceptionYards": "31",
-       "avgInterceptionYards": "6.2",
-       "interceptionTouchdowns": "0",
-       "longInterception": "12",
-       "passesDefended": "8",
-       "stuffs": "3.5",
-       "stuffYards": "2",
-       "kicksBlocked": "0"
+       "completions": "208",
+       "passingAttempts": "329",
+       "completionPct": "63.2",
+       "passingYards": "2,139",
+       "yardsPerPassAttempt": "6.5",
+       "passingTouchdowns": "11",
+       "interceptions": "9",
+       "longPassing": "58",
+       "sacks": "37",
+       "QBRating": "81.6",
+       "rushingAttempts": "36",
+       "rushingYards": "188",
+       "yardsPerRushAttempt": "5.2",
+       "rushingTouchdowns": "2",
+       "longRushing": "18"
       },
-      "first": "Alex",
-      "last": "Anzalone",
+      "first": "Baker",
+      "last": "Mayfield",
       "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3043107.png",
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3052587.png",
        "kind": "head",
        "credit": ""
       }
      },
      "b": {
-      "id": "4430807",
-      "name": "Bijan Robinson",
-      "pos": "RB",
-      "jersey": "7",
+      "id": "14012",
+      "name": "Andy Dalton",
+      "pos": "QB",
+      "jersey": "13",
       "team": "ATL",
       "teamName": "Atlanta Falcons",
       "teamNick": "Falcons",
       "color": "a71930",
       "alt": "000000",
-      "years": 3,
-      "age": 24,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4430807.png",
-      "score": 1.57,
-      "star": 1.11,
-      "known": 0.46,
+      "years": 15,
+      "age": 39,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/14012.png",
+      "score": 1.29,
+      "star": 0.55,
+      "known": 0.75,
       "ranks": {
-       "rushingYards": 4,
-       "rushingTouchdowns": 17,
-       "receptions": 53
+       "passingYards": 42,
+       "passingTouchdowns": 34
       },
       "season": {
-       "rushingAttempts": "258",
-       "rushingYards": "1,219",
-       "yardsPerRushAttempt": "4.7",
-       "rushingTouchdowns": "7",
-       "longRushing": "59",
-       "receptions": "49",
-       "receivingYards": "422",
-       "yardsPerReception": "8.6",
-       "receivingTouchdowns": "2",
-       "longReception": "28",
-       "fumbles": "6",
-       "fumblesLost": "1"
+       "completions": "70",
+       "passingAttempts": "119",
+       "completionPct": "58.8",
+       "passingYards": "812",
+       "yardsPerPassAttempt": "6.8",
+       "passingTouchdowns": "6",
+       "interceptions": "4",
+       "longPassing": "42",
+       "sacks": "3",
+       "QBRating": "82.3",
+       "rushingAttempts": "5",
+       "rushingYards": "2",
+       "yardsPerRushAttempt": "0.4",
+       "rushingTouchdowns": "0",
+       "longRushing": "1"
       },
-      "first": "Bijan",
-      "last": "Robinson",
+      "first": "Andy",
+      "last": "Dalton",
       "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4430807.png",
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/14012.png",
        "kind": "head",
        "credit": ""
       }
      },
      "rows": [
       {
-       "k": "",
-       "win": "",
-       "ka": "TACKLES",
-       "a": "74",
+       "k": "PASS YARDS",
+       "a": "2,139",
+       "b": "812",
        "ra": "",
-       "kb": "RUSH YARDS",
-       "b": "1,219",
-       "rb": "4TH IN NFL"
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "SACKS",
-       "a": "1",
+       "k": "TOUCHDOWNS",
+       "a": "11",
+       "b": "6",
        "ra": "",
-       "kb": "RUSH TD",
-       "b": "7",
-       "rb": ""
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "INTERCEPTIONS",
-       "a": "5",
-       "ra": "2ND IN NFL",
-       "kb": "YARDS / CARRY",
-       "b": "4.7",
-       "rb": ""
+       "k": "INTERCEPTIONS",
+       "a": "9",
+       "b": "4",
+       "ra": "",
+       "rb": "",
+       "win": "b"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "FORCED FUMBLES",
-       "a": "0",
+       "k": "COMPLETION %",
+       "a": "63.2",
+       "b": "58.8",
        "ra": "",
-       "kb": "CATCHES",
-       "b": "49",
-       "rb": ""
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "PASSES DEFENDED",
-       "a": "8",
+       "k": "PASSER RATING",
+       "a": "81.6",
+       "b": "82.3",
        "ra": "",
-       "kb": "REC YARDS",
-       "b": "422",
-       "rb": ""
+       "rb": "",
+       "win": "b"
       }
      ],
-     "note": "Anzalone is 2nd in the NFL in interceptions (5). Robinson is 4th in the NFL in rushing yards (1,219)."
+     "note": "Mayfield is in his 8th season."
     }
    ]
   },
@@ -1104,7 +896,7 @@
    "marquee": false,
    "matchups": [
     {
-     "kind": "QB VS LINEBACKER",
+     "kind": "QB VS QB",
      "a": {
       "id": "4038941",
       "name": "Justin Herbert",
@@ -1153,103 +945,95 @@
       }
      },
      "b": {
-      "id": "4043130",
-      "name": "Jordyn Brooks",
-      "pos": "LB",
-      "jersey": "20",
+      "id": "4242512",
+      "name": "Malik Willis",
+      "pos": "QB",
+      "jersey": "2",
       "team": "MIA",
       "teamName": "Miami Dolphins",
       "teamNick": "Dolphins",
       "color": "008e97",
       "alt": "fc4c02",
-      "years": 6,
-      "age": 29,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4043130.png",
-      "score": 1.18,
-      "star": 0.51,
-      "known": 0.67,
+      "years": 4,
+      "age": 27,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4242512.png",
+      "score": 0.87,
+      "star": 0.73,
+      "known": 0.13,
       "ranks": {
-       "totalTackles": 10
+       "passingYards": 29,
+       "rushingYards": 58,
+       "passingTouchdowns": 33,
+       "rushingTouchdowns": 46
       },
       "season": {
-       "totalTackles": "124",
-       "soloTackles": "57",
-       "assistTackles": "67",
-       "sacks": "1",
-       "fumblesForced": "1",
-       "fumblesRecovered": "0",
-       "fumblesRecoveredYards": "0",
-       "interceptions": "0",
-       "interceptionYards": "0",
-       "avgInterceptionYards": "0.0",
-       "interceptionTouchdowns": "0",
-       "longInterception": "0",
-       "passesDefended": "3",
-       "stuffs": "9.5",
-       "stuffYards": "6",
-       "kicksBlocked": "0"
+       "completions": "130",
+       "passingAttempts": "223",
+       "completionPct": "58.3",
+       "passingYards": "1,506",
+       "yardsPerPassAttempt": "6.8",
+       "passingTouchdowns": "7",
+       "interceptions": "6",
+       "longPassing": "77",
+       "sacks": "28",
+       "QBRating": "78.1",
+       "rushingAttempts": "43",
+       "rushingYards": "270",
+       "yardsPerRushAttempt": "6.3",
+       "rushingTouchdowns": "3",
+       "longRushing": "39"
       },
-      "first": "Jordyn",
-      "last": "Brooks",
+      "first": "Malik",
+      "last": "Willis",
       "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4043130.png",
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4242512.png",
        "kind": "head",
        "credit": ""
       }
      },
      "rows": [
       {
-       "k": "",
-       "win": "",
-       "ka": "PASS YARDS",
+       "k": "PASS YARDS",
        "a": "2,603",
+       "b": "1,506",
        "ra": "",
-       "kb": "TACKLES",
-       "b": "124",
-       "rb": "10TH IN NFL"
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "TOUCHDOWNS",
+       "k": "TOUCHDOWNS",
        "a": "13",
+       "b": "7",
        "ra": "",
-       "kb": "SACKS",
-       "b": "1",
-       "rb": ""
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "INTERCEPTIONS",
+       "k": "INTERCEPTIONS",
        "a": "14",
+       "b": "6",
        "ra": "",
-       "kb": "INTERCEPTIONS",
-       "b": "0",
-       "rb": ""
+       "rb": "",
+       "win": "b"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "COMPLETION %",
+       "k": "COMPLETION %",
        "a": "63.0",
+       "b": "58.3",
        "ra": "",
-       "kb": "FORCED FUMBLES",
-       "b": "1",
-       "rb": ""
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "PASSER RATING",
+       "k": "PASSER RATING",
        "a": "79.6",
+       "b": "78.1",
        "ra": "",
-       "kb": "PASSES DEFENDED",
-       "b": "3",
-       "rb": ""
+       "rb": "",
+       "win": "a"
       }
      ],
-     "note": "Brooks is 10th in the NFL in tackles (124)."
+     "note": ""
     }
    ]
   },
@@ -1318,13 +1102,13 @@
       "years": 4,
       "age": 26,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4361370.png",
-      "score": 1.63,
-      "star": 1.16,
+      "score": 1.62,
+      "star": 1.15,
       "known": 0.47,
       "ranks": {
        "receivingYards": 4,
        "receptions": 6,
-       "receivingTouchdowns": 48
+       "receivingTouchdowns": 50
       },
       "season": {
        "receptions": "86",
@@ -1608,11 +1392,11 @@
       "years": 9,
       "age": 32,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3045282.png",
-      "score": 1.57,
-      "star": 0.95,
+      "score": 1.55,
+      "star": 0.93,
       "known": 0.62,
       "ranks": {
-       "sacks": 4
+       "sacks": 5
       },
       "season": {
        "totalTackles": "39",
@@ -1659,7 +1443,7 @@
        "ra": "2ND IN NFL",
        "kb": "SACKS",
        "b": "11.5",
-       "rb": "4TH IN NFL"
+       "rb": "5TH IN NFL"
       },
       {
        "k": "",
@@ -1692,7 +1476,7 @@
        "rb": ""
       }
      ],
-     "note": "Hubbard is 2nd in the NFL in rushing touchdowns (17). Watt is 4th in the NFL in sacks (11.5)."
+     "note": "Hubbard is 2nd in the NFL in rushing touchdowns (17). Watt is 5th in the NFL in sacks (11.5)."
     }
    ]
   },
@@ -1910,11 +1694,11 @@
       "age": 24,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4432665.png",
       "score": 1.23,
-      "star": 0.9,
+      "star": 0.89,
       "known": 0.34,
       "ranks": {
        "receivingYards": 22,
-       "receptions": 24,
+       "receptions": 25,
        "receivingTouchdowns": 26
       },
       "season": {
@@ -2003,48 +1787,49 @@
    "marquee": true,
    "matchups": [
     {
-     "kind": "RUNNING BACK VS QB",
+     "kind": "QB VS QB",
      "a": {
-      "id": "3117251",
-      "name": "Christian McCaffrey",
-      "pos": "RB",
-      "jersey": "23",
+      "id": "4361741",
+      "name": "Brock Purdy",
+      "pos": "QB",
+      "jersey": "13",
       "team": "SF",
       "teamName": "San Francisco 49ers",
       "teamNick": "49ers",
       "color": "aa0000",
       "alt": "b3995d",
-      "years": 9,
-      "age": 30,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3117251.png",
-      "score": 1.86,
-      "star": 1.13,
-      "known": 0.73,
+      "years": 4,
+      "age": 26,
+      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4361741.png",
+      "score": 1.62,
+      "star": 1.26,
+      "known": 0.36,
       "ranks": {
-       "rushingYards": 14,
-       "receivingYards": 39,
-       "rushingTouchdowns": 8,
-       "receptions": 23,
-       "receivingTouchdowns": 17
+       "passingYards": 9,
+       "rushingYards": 57,
+       "passingTouchdowns": 2
       },
       "season": {
-       "rushingAttempts": "186",
-       "rushingYards": "826",
-       "yardsPerRushAttempt": "4.4",
-       "rushingTouchdowns": "11",
-       "longRushing": "39",
-       "receptions": "62",
-       "receivingYards": "663",
-       "yardsPerReception": "10.7",
-       "receivingTouchdowns": "6",
-       "longReception": "74",
-       "fumbles": "1",
-       "fumblesLost": "1"
+       "completions": "275",
+       "passingAttempts": "385",
+       "completionPct": "71.4",
+       "passingYards": "3,476",
+       "yardsPerPassAttempt": "9.0",
+       "passingTouchdowns": "32",
+       "interceptions": "6",
+       "longPassing": "82",
+       "sacks": "20",
+       "QBRating": "120.4",
+       "rushingAttempts": "56",
+       "rushingYards": "275",
+       "yardsPerRushAttempt": "4.9",
+       "rushingTouchdowns": "2",
+       "longRushing": "35"
       },
-      "first": "Christian",
-      "last": "McCaffrey",
+      "first": "Brock",
+      "last": "Purdy",
       "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3117251.png",
+       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4361741.png",
        "kind": "head",
        "credit": ""
       }
@@ -2096,57 +1881,47 @@
      },
      "rows": [
       {
-       "k": "",
-       "win": "",
-       "ka": "RUSH YARDS",
-       "a": "826",
-       "ra": "",
-       "kb": "PASS YARDS",
+       "k": "PASS YARDS",
+       "a": "3,476",
        "b": "3,550",
-       "rb": "8TH IN NFL"
+       "ra": "9TH IN NFL",
+       "rb": "8TH IN NFL",
+       "win": "b"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "RUSH TD",
-       "a": "11",
-       "ra": "8TH IN NFL",
-       "kb": "TOUCHDOWNS",
+       "k": "TOUCHDOWNS",
+       "a": "32",
        "b": "24",
-       "rb": "9TH IN NFL"
+       "ra": "2ND IN NFL",
+       "rb": "9TH IN NFL",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "YARDS / CARRY",
-       "a": "4.4",
-       "ra": "",
-       "kb": "INTERCEPTIONS",
+       "k": "INTERCEPTIONS",
+       "a": "6",
        "b": "8",
-       "rb": ""
+       "ra": "",
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "CATCHES",
-       "a": "62",
-       "ra": "",
-       "kb": "COMPLETION %",
+       "k": "COMPLETION %",
+       "a": "71.4",
        "b": "64.3",
-       "rb": ""
+       "ra": "",
+       "rb": "",
+       "win": "a"
       },
       {
-       "k": "",
-       "win": "",
-       "ka": "REC YARDS",
-       "a": "663",
-       "ra": "",
-       "kb": "PASSER RATING",
+       "k": "PASSER RATING",
+       "a": "120.4",
        "b": "97.0",
-       "rb": ""
+       "ra": "",
+       "rb": "",
+       "win": "a"
       }
      ],
-     "note": "McCaffrey is 8th in the NFL in rushing touchdowns (11). Mahomes is 8th in the NFL in passing yards (3,550)."
+     "note": "Purdy is 2nd in the NFL in passing touchdowns (32). Mahomes is 8th in the NFL in passing yards (3,550)."
     }
    ]
   },
@@ -2219,12 +1994,12 @@
       "years": 10,
       "age": 33,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/2577417.png",
-      "score": 2.1,
-      "star": 1.35,
+      "score": 2.08,
+      "star": 1.33,
       "known": 0.75,
       "ranks": {
        "passingYards": 7,
-       "passingTouchdowns": 6,
+       "passingTouchdowns": 7,
        "rushingTouchdowns": 20
       },
       "season": {
@@ -2266,7 +2041,7 @@
        "a": "23",
        "b": "28",
        "ra": "",
-       "rb": "6TH IN NFL",
+       "rb": "7TH IN NFL",
        "win": "b"
       },
       {
@@ -2294,7 +2069,7 @@
        "win": "b"
       }
      ],
-     "note": "Prescott is 6th in the NFL in passing touchdowns (28)."
+     "note": "Prescott is 7th in the NFL in passing yards (3,714)."
     }
    ]
   },
@@ -2364,11 +2139,11 @@
       "years": 10,
       "age": 32,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3046779.png",
-      "score": 1.97,
-      "star": 1.22,
+      "score": 1.95,
+      "star": 1.2,
       "known": 0.75,
       "ranks": {
-       "passingYards": 5,
+       "passingYards": 6,
        "passingTouchdowns": 8,
        "rushingTouchdowns": 56
       },
@@ -2407,7 +2182,7 @@
        "a": "1,028",
        "b": "3,740",
        "ra": "",
-       "rb": "5TH IN NFL",
+       "rb": "6TH IN NFL",
        "win": "b"
       },
       {
@@ -2443,7 +2218,7 @@
        "win": "b"
       }
      ],
-     "note": "Goff is 5th in the NFL in passing yards (3,740)."
+     "note": "Goff is 6th in the NFL in passing yards (3,740)."
     }
    ]
   }
