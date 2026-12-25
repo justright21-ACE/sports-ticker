@@ -2875,6 +2875,20 @@
   .calv { font-size: 2.1vh; font-weight: 800; color: #7fdcff; margin-top: 0.3vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cals { font-size: 2vh; color: #9aa6c4; font-weight: 600; margin-top: 0.4vh; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .calg.sq .caln b { font-size: 5.6vw; } .calg.sq .caln span { font-size: 2.1vw; } .calg.sq .calt { font-size: 2.3vw; } .calg.sq .cald { font-size: 1.7vw; }
+  /* a matchup card (Dec 24): the game is the headline */
+  .calgm .calhd { height: 3.4vh; white-space: nowrap; overflow: hidden; padding-right: 9vw; } .calgm .calhd img { height: 3.2vh; vertical-align: middle; }
+  .calgm .calhd span { font-size: 2.3vh; font-weight: 900; color: #f5c400; letter-spacing: 0.15vw; margin-left: 0.7vw; vertical-align: middle; }
+  .calmu { display: flex; align-items: center; justify-content: center; margin-top: 1.2vh; }
+  .calside { -webkit-box-flex: 1; flex: 1; min-width: 0; text-align: center; }
+  .calside .logo { display: block; width: 7.6vh; height: 7.6vh; margin: 0 auto 0.6vh; }
+  .calside b { display: block; font-size: 3.5vh; font-weight: 900; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .calat { font-size: 2.2vh; font-weight: 900; color: #7f8aa8; padding: 0 0.6vw 4vh; }
+  .calrest { font-size: 2vh; font-weight: 800; color: #c9d1e6; margin-top: 0.8vh; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .calrest em { font-style: normal; color: #7f8aa8; }
+  .calwh { position: absolute; left: 1.4vw; right: 1.4vw; bottom: 1.4vh; font-size: 2.1vh; font-weight: 800; color: #dfe5f5; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .calwh2 { font-size: 1.9vh; color: #9aa6c4; margin-top: 0.4vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .calwh b { color: #f5c400; letter-spacing: 0.15vw; margin-right: 0.8vw; } .calwh i { font-style: normal; color: #7fdcff; }
+  .calg:not(.six) .calside .logo { width: 11vh; height: 11vh; } .calg:not(.six) .calside b { font-size: 4.2vh; }
+  .calg.sq .calside b { font-size: 2.4vw; } .calg.sq .calgm .calhd span { font-size: 1.6vw; } .calg.sq .calwh, .calg.sq .calrest { font-size: 1.4vw; }
   .calg.sq .calv { font-size: 1.6vw; } .calg.sq .cals { font-size: 1.5vw; } .calg.sq .calyt { font-size: 1.2vw; }
   /* ---- Selection Day: your team is in ---- */
   #selv { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 60; overflow: hidden; background: #070b16; color: #fff; text-align: center; -webkit-animation: selIn 15s ease forwards; animation: selIn 15s ease forwards; }
@@ -9734,11 +9748,12 @@ function yrHTML(pg) {
 function calET(y, mo, d, h, mi) { return Date.UTC(y, mo - 1, d, h + 5, mi || 0); }     // Eastern Standard Time (Dec-Feb)
 var CAL = [
   { t: calET(2026, 12, 18, 20), end: calET(2026, 12, 20, 2), lg: 'ncaaf', name: 'CFP FIRST ROUND', sub: '4 games at campus sites · Fri Dec 18 & Sat Dec 19', tv: 'ESPN · ABC · TNT' },
-  { t: calET(2026, 12, 24, 20, 15), lg: 'nfl', name: 'CHRISTMAS EVE', sub: 'Texans at Eagles', tv: 'Prime Video', fav: ['nfl:PHI'] },
-  { t: calET(2026, 12, 25, 13), lg: 'nfl', name: 'NFL ON CHRISTMAS', sub: 'Packers at Bears · then Bills at Broncos, Rams at Seahawks', tv: 'Netflix · FOX at night', fav: ['nfl:CHI'] },
-  { t: calET(2026, 12, 25, 12), lg: 'nba', name: 'NBA ON CHRISTMAS', sub: 'Spurs at Knicks to open 5 games (the Finals rematch)', tv: 'ABC · ESPN', fav: ['nba:SA'] },
+  { t: calET(2026, 12, 24, 20, 15), lg: 'nfl', name: 'CHRISTMAS EVE', sub: 'Texans at Eagles', tv: 'Prime Video', fav: ['nfl:PHI'], games: [['HOU', 'Texans', 'PHI', 'Eagles']] },
+  { t: calET(2026, 12, 25, 13), lg: 'nfl', name: 'NFL ON CHRISTMAS', sub: 'Packers at Bears · then Bills at Broncos, Rams at Seahawks', tv: 'Netflix · FOX at night', fav: ['nfl:CHI'],
+    games: [['GB', 'Packers', 'CHI', 'Bears'], ['BUF', 'Bills', 'DEN', 'Broncos'], ['LAR', 'Rams', 'SEA', 'Seahawks']] },
+  { t: calET(2026, 12, 25, 12), lg: 'nba', name: 'NBA ON CHRISTMAS', sub: 'Spurs at Knicks to open 5 games (the Finals rematch)', tv: 'ABC · ESPN', fav: ['nba:SA'], games: [['SA', 'Spurs', 'NYK', 'Knicks']], more: 'The Finals rematch opens 5 games' },
   { t: calET(2026, 12, 30, 19, 30), end: calET(2027, 1, 2, 2), lg: 'ncaaf', name: 'CFP QUARTERFINALS', sub: 'Fiesta Bowl Dec 30 · Peach, Rose, Cotton on New Year\u2019s Day', tv: 'TNT · ABC · ESPN' },
-  { t: calET(2026, 12, 31, 12), day: true, lg: 'nhl', name: 'WINTER CLASSIC', sub: 'Avalanche at Mammoth · Rice-Eccles Stadium, Salt Lake City', tv: '' },
+  { t: calET(2026, 12, 31, 12), day: true, lg: 'nhl', name: 'WINTER CLASSIC', sub: 'Avalanche at Mammoth · Rice-Eccles Stadium, Salt Lake City', tv: '', games: [['COL', 'Avalanche', 'UTAH', 'Mammoth']], more: 'Rice-Eccles Stadium, Salt Lake City' },
   { t: calET(2027, 1, 4, 12), day: true, lg: 'ncaaf', name: 'TRANSFER PORTAL OPENS', sub: 'College football\u2019s January transfer window', tv: '' },
   { t: calET(2027, 1, 14, 19, 30), end: calET(2027, 1, 16, 2), lg: 'ncaaf', name: 'CFP SEMIFINALS', sub: 'Orange Bowl Jan 14 · Sugar Bowl Jan 15', tv: 'TNT · ABC · ESPN' },
   { t: calET(2027, 1, 25, 19, 30), lg: 'ncaaf', name: 'NATIONAL CHAMPIONSHIP', sub: 'Allegiant Stadium, Las Vegas', tv: 'ABC · ESPN' },
@@ -9774,10 +9789,44 @@ function calLeft(e) {
   if (days === 1) return { n: '', u: 'TOMORROW' };
   return { n: String(days), u: 'DAYS' };
 }
+/* the games on a date (Dec 24, Jamie: "the information is lacking ... it's the opposite of the point"): the matchup is the
+   headline. Set in CAL (games: [away ab, away name, home ab, home name]) or, for the Playoff rounds, the real games from
+   ESPN's bowl schedule once the teams are set. Your team's game leads. */
+function calGames(e) {
+  var out = [], i, F;
+  if (e.games) for (i = 0; i < e.games.length; i++) { var x = e.games[i];
+    out.push({ lg: e.lg, a: { abbreviation: x[0], short: x[1] }, h: { abbreviation: x[2], short: x[3] } }); }
+  else if (e.lg === 'ncaaf' && /^CFP|CHAMPIONSHIP/.test(e.name)) {
+    var rd = /QUARTER/.test(e.name) ? /quarterfinal/i : /SEMI/.test(e.name) ? /semifinal/i : /CHAMPIONSHIP/.test(e.name) ? /title/i : null, end = e.end || e.t + 6 * 3600000;
+    for (i = 0; rd && i < bsched.list.length; i++) { var b = bsched.list[i], t = parseDate(b.g.date).getTime(), A = b.g.teams.away, H = b.g.teams.home;
+      if (t < e.t - 3600000 || t > end || !rd.test(b.nm[1] || '') || !A.abbreviation || !H.abbreviation || /^tbd$/i.test(A.abbreviation + H.abbreviation)) continue;
+      out.push({ lg: 'ncaaf', a: A, h: H, bowl: b.nm[0], college: true, t: t }); }
+  }
+  F = function (g) { var L2 = favList(g.lg); return inList(L2, String(g.a.abbreviation).toUpperCase()) || inList(L2, String(g.h.abbreviation).toUpperCase()); };
+  out.sort(function (p, q) { return (F(q) ? 1 : 0) - (F(p) ? 1 : 0); });
+  return out;
+}
+function calBig(t, college) { var n = (t.rank && t.rank <= 25 ? 3 : 0) + String(college ? (t.location || t.short || t.abbreviation) : (t.short || t.name || t.abbreviation)).length;   // long names smaller, not cut off
+  return '<b' + (n > 8 ? ' style="font-size:' + Math.max(2.2, 3.5 * 8 / n).toFixed(2) + 'vh"' : '') + '>' + calTeam(t, college) + '</b>'; }
+function calTeam(t, college) { return esc(String((t.rank && t.rank <= 25 ? '#' + t.rank + ' ' : '') + (college ? (t.location || t.short || t.abbreviation) : (t.short || t.name || t.abbreviation))).toUpperCase()); }
 function calHTML() {
   var L = calUpcoming(), W = window.innerWidth || 1920, H = window.innerHeight || 1080, h = '<div class="calg' + (L.length > 4 ? ' six' : '') + (W / H < 1.5 ? ' sq' : '') + '">';
   for (var i = 0; i < L.length; i++) {
-    var e = L[i], d = new Date(e.t), lf = calLeft(e), fav = calFav(e);
+    var e = L[i], d = new Date(e.t), lf = calLeft(e), fav = calFav(e), G = calGames(e);
+    if (G.length) {                                        // a matchup card: the game big, the date small
+      var g0 = G[0], rest = [], d0 = new Date(g0.t || e.t), lf0 = g0.t ? calLeft({ t: g0.t }) : lf, near = !lf0.n || lf0.u === 'HOURS' || lf0.u === 'HOUR';
+      for (var j = 1, used = 0; j < G.length; j++) {          // as many as fit on the line (~44 letters), the rest counted
+        var one = calTeam(G[j].a, G[j].college) + ' <em>' + (G[j].college ? 'vs' : 'at') + '</em> ' + calTeam(G[j].h, G[j].college), len = one.replace(/<[^>]+>/g, '').length + 3;
+        if (rest.length && used + len > 44) break; rest.push(one); used += len; }
+      h += '<div class="calc calgm' + (fav ? ' fav' : '') + '">' + (fav ? '<div class="calyt">YOUR TEAM</div>' : '') +
+        '<div class="calhd">' + leagueMarkHTML(e.lg, LEAGUE_NAMES[e.lg] || e.lg.toUpperCase(), 'cll', true) + '<span>' + esc(e.name) + '</span></div>' +
+        '<div class="calmu"><div class="calside">' + logoHTML(g0.a, g0.lg) + calBig(g0.a, g0.college) + '</div><div class="calat">' + (g0.college ? 'VS' : 'AT') + '</div>' +
+        '<div class="calside">' + logoHTML(g0.h, g0.lg) + calBig(g0.h, g0.college) + '</div></div>' +
+        (rest.length ? '<div class="calrest">' + (g0.college ? 'ALSO ' : 'THEN ') + rest.join(' \u00b7 ') + (G.length - 1 > rest.length ? ' + ' + (G.length - 1 - rest.length) + ' MORE' : '') + '</div>' : (e.more ? '<div class="calrest">' + esc(e.more) + '</div>' : '')) +
+        '<div class="calwh"><b>' + esc((lf0.n ? lf0.n + ' ' : '') + lf0.u) + '</b>' + (near ? '' : DAYS[d0.getDay()] + ' ' + MONTHS[d0.getMonth()] + ' ' + d0.getDate()) + (e.day ? '' : (near ? '' : ' \u00b7 ') + timeStr(d0)) +
+        '<div class="calwh2">' + [g0.bowl ? esc(g0.bowl.toUpperCase()) : '', e.tv ? '<i>' + esc(e.tv) + '</i>' : ''].filter(Boolean).join(' \u00b7 ') + '</div></div></div>';
+      continue;
+    }
     h += '<div class="calc' + (fav ? ' fav' : '') + '">' + (fav ? '<div class="calyt">YOUR TEAM</div>' : '') +
       '<div class="calk">' + leagueMarkHTML(e.lg, LEAGUE_NAMES[e.lg] || e.lg.toUpperCase(), 'cll', true) + '</div>' +
       '<div class="caln"><b>' + esc(lf.n) + '</b><span>' + esc(lf.u) + '</span></div>' +

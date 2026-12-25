@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 24 2026: ON THE CALENDAR leads with the games
+- A date with games now shows the matchup as the headline: both team logos and names big ("PACKERS at BEARS"), the other games that day under it ("THEN BILLS at BRONCOS · RAMS at SEAHAWKS"), and the countdown, time and channel along the bottom. The event name moves to a small gold line at the top.
+- Playoff rounds use the real matchups from ESPN's bowl schedule once the teams are set, your team's game first, with that game's own date, time and bowl. Until then the card looks as before.
+- Dates without games (the transfer portal, signing day) keep the big countdown. TV-only: REFRESH TVs.
+
 ## Dec 24 2026: boxing results added by hand
 - data/fights.json holds results for cards TheSportsDB never posts one for. The ticker checks it every 10 minutes and shows the winner ("DOUMBE WINS · RD 6 (2:59)"), with the loser dimmed like any final.
 - First entry: Cedric Doumbe over Jake Paul, round 6, Dubai, Dec 24 (Max Boxing, Bloody Elbow, Yahoo Sports). TV-only: REFRESH TVs.
