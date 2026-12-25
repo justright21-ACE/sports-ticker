@@ -231,8 +231,9 @@ def pick_star(tid, ab, leaders, cache, season):
                 log('   %-3s %s: not on the roster now, skipped' % (ab, aid)); cands.pop(aid)
             elif OUT_STATUS.search(ro[aid]):
                 log('   %-3s %s: %s, skipped' % (ab, aid, ro[aid])); cands.pop(aid)
-    scored = sorted(((star_score(x['ranks']), aid) for aid, x in cands.items()), reverse=True)[:6]
-    best = None
+    allsc = sorted(((star_score(x['ranks']), aid) for aid, x in cands.items()), reverse=True)
+    scored = allsc[:6] + [x for x in allsc[6:] if any(c.startswith('passing') for c in cands[x[1]]['ranks'])][:1]   # (+ the QB, even after missed games)
+    best, ranked = None, []
     for s, aid in scored:
         if aid not in cache:
             p = athlete(aid)
@@ -242,10 +243,17 @@ def pick_star(tid, ab, leaders, cache, season):
         k = known_score(p, career)
         tot = s + k
         log('   %-3s %-24s %-4s star %.2f known %.2f = %.2f' % (ab, p['name'], p['pos'], s, k, tot))
+        ranked.append((tot, aid, s, k))
         if not best or tot > best[0]: best = (tot, aid, s, k)
     if not best: return None
-    p, season_st, career, last5 = cache[best[1]]
-    return dict(p, score=round(best[0], 2), star=round(best[2], 2), known=round(best[3], 2), ranks=cands[best[1]]['ranks'], season=season_st, last5=last5, career=career)
+    def out(b):
+        p, season_st, career, last5 = cache[b[1]]
+        return dict(p, score=round(b[0], 2), star=round(b[2], 2), known=round(b[3], 2), ranks=cands[b[1]]['ranks'], season=season_st, last5=last5, career=career)
+    ranked.sort(reverse=True)
+    top = out(best)
+    qb = [b for b in ranked[:3] if cache[b[1]][0].get('pos') == 'QB']     # the team's QB, if he's one of its top three
+    top['qb3'] = out(qb[0]) if qb else None
+    return top
 
 
 def stat_rows(a, b):
@@ -723,11 +731,15 @@ def main():
             A = pick_star(g['teams']['away']['id'], g['teams']['away']['ab'], leaders, ac, season)
             B = pick_star(g['teams']['home']['id'], g['teams']['home']['ab'], leaders, ac, season)
             if not A or not B: continue
+            marquee = min(A['score'], B['score']) >= MARQUEE         # (from each team's top star, before any QB swap)
+            if A.get('qb3') and B.get('qb3') and not (A['pos'] == 'QB' and B['pos'] == 'QB'):
+                log('   both QBs in their team\'s top three: QB vs QB')   # Dec 25, Jamie: Love vs Caleb, not Love vs Simmons
+                A, B = A['qb3'], B['qb3']
+            A.pop('qb3', None); B.pop('qb3', None)
             for p in (A, B):
                 p['first'], p['last'] = split_name(p['name'])
                 p['photo'] = photo_for('nfl:' + p['id'], p['name'], 'NFL', cache, p['teamName'], {'src': p['head'], 'kind': 'head', 'credit': ''}, p['teamNick'], p['jersey'])
                 for k in ('career', 'last5'): p.pop(k, None)
-            marquee = min(A['score'], B['score']) >= MARQUEE
             out['nfl'][g['id']] = {'date': g['date'], 'name': g['name'], 'marquee': marquee,
                                    'matchups': [{'kind': kind_of(A, B), 'a': A, 'b': B, 'rows': stat_rows(A, B), 'note': note_for(A, B)}]}
             log('   => %s (%.2f) vs %s (%.2f)%s' % (A['name'], A['score'], B['name'], B['score'], '  MARQUEE' if marquee else ''))
