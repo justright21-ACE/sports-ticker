@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: the elf takes every Christmas turnover
+- Fumbles now get the mischievous elf too (he cartwheels in, scoops up the loose present, tongue out, hops off), in place of the snowman. TV-only: REFRESH TVs.
+
 ## Dec 25 2026: the mischievous elf takes Christmas interceptions
 - On Christmas Eve and Christmas, an interception on the matchup field now brings out a mischievous elf (green elf outfit, pointy hat with a bell, striped stockings, curly shoes; an original drawing): he cartwheels in, catches the present, sticks his tongue out and hops off with it. Fumbles keep the sneaky snowman. TV-only: REFRESH TVs.
 

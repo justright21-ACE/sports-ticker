@@ -1555,6 +1555,10 @@
   .ptv .tov .tsm.elf .tsmo { -webkit-animation: tsmOff 1.2s 2s ease-in both, elfHop 0.3s 2s ease-in-out 4 alternate; animation: tsmOff 1.2s 2s ease-in both, elfHop 0.3s 2s ease-in-out 4 alternate; }
   .ptv .tov .tsm.elf.rtl .tsmo { -webkit-animation-name: tsmOffR, elfHop; animation-name: tsmOffR, elfHop; }
   .ptv .tov .tsm.elf .tsmm { -webkit-animation: elfGone 0.4s 3.1s ease-in both; animation: elfGone 0.4s 3.1s ease-in both; }
+  .ptv .tov .tsm.elf.f .tsmf { -webkit-animation-delay: 1.05s; animation-delay: 1.05s; }      /* a fumble: he gets there later (the scoop at 2.3 s) */
+  .ptv .tov .tsm.elf.f .tg { -webkit-animation-delay: 2.55s; animation-delay: 2.55s; }
+  .ptv .tov .tsm.elf.f .tsmo { -webkit-animation-delay: 2.9s, 2.9s; animation-delay: 2.9s, 2.9s; }
+  .ptv .tov .tsm.elf.f .tsmm { -webkit-animation-delay: 4s; animation-delay: 4s; }
   @-webkit-keyframes elfCart { from { -webkit-transform: rotate(-360deg); } to { -webkit-transform: rotate(0); } }
   @keyframes elfCart { from { transform: rotate(-360deg); } to { transform: rotate(0); } }
   @-webkit-keyframes elfCartR { from { -webkit-transform: scaleX(-1) rotate(-360deg); } to { -webkit-transform: scaleX(-1) rotate(0); } }
@@ -12345,7 +12349,7 @@ function turnoverHTML(to, t, lg, box, rtl) {         // box: on the field; the d
     } else if (xmasGame() && to.kind === 'FUMBLE!') {            // Christmas: the present bounces loose, the snowman scoops it up
       var st2 = clampY(at - d * 6), en2 = clampY(at + d * 10);
       mv = ' style="left:' + fieldX(st2) + '%" data-to="' + fieldX(en2) + '%"';
-      figs = snowmanHTML('f', fieldX(en2), rtl);
+      figs = snowmanHTML('f', fieldX(en2), rtl, true);        // (the elf takes fumbles too, Dec 25)
     } else if (to.kind === 'INTERCEPTION!') {                             // the throw comes from the other team's side, he goes up and gets it, then takes off the other way
       var ct = clampY(at), qb = clampY(at + d * 16), run = clampY(at + d * 14);
       figs = '<div class="ipx" style="left:' + fieldX(qb) + '%" data-to="' + fieldX(ct) + '%"><div class="ipy">' + BALL() + '</div></div>' +
