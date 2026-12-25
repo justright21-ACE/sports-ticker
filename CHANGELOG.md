@@ -3,6 +3,14 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: lights hold on through blips; a Wi-Fi signal check
+- From Jamie's log (Dec 24 evening): no Wi-Fi drop on the tablet. Two light problems:
+  - The light strip (.101) timed out every 20-40 minutes.
+  - Bar lights 1 and 3 (.52, .77) got a stale-session reply ("not a KLAP message ... 200 OK") in the same second.
+  - Two misses in a row benched a light for 10 minutes, so a 2-second blip looked like a dead light.
+- Now a stale reply gets one retry on a fresh connection right away (no log line if that works). A light is left out only after 3 misses in a row, and for 2 minutes, not 10.
+- New: `python fancave_lights.py signal` prints each light's (and the bar switch's) Wi-Fi strength. Tablet update.
+
 ## Dec 24 2026: ON THE CALENDAR pulls the day's games from ESPN
 - Christmas Eve NFL, NFL on Christmas and NBA on Christmas now load that date's whole slate from ESPN's scoreboard (every hour), so all five NBA Christmas games are there, yours first, then by start time. The lead game's own time shows. The games typed in the calendar are only a fallback until ESPN answers.
 - The "then" line fits what it can and counts the rest ("THEN HEAT at CELTICS + 3 MORE"). TV-only: REFRESH TVs.

@@ -321,30 +321,41 @@ class Bulbs:
         return d
 
     async def _each(self, fn, ips=None):
+        async def drop(ip):
+            d = self.devs.pop(ip, None)
+            if d is not None:
+                try:
+                    await d.disconnect()                            # close its connection (no "Unclosed client session" notes)
+                except Exception:
+                    pass
+
         async def one(ip):
             if self.cool.get(ip, 0) > time.time():
                 return                                              # resting (it kept failing): not this time
-            try:
-                await fn(await self._dev(ip))
-                self.ok_at[ip] = time.time()
-                self.err.pop(ip, None)
-                self.fails[ip] = 0
-                self.cool.pop(ip, None)
-            except Exception as e:                                  # a bulb that's unplugged / off the Wi-Fi: skip it, reconnect next time
-                self.err[ip] = (time.time(), '%s: %s' % (type(e).__name__, str(e)[:80]))
-                self.fails[ip] = self.fails.get(ip, 0) + 1
-                if self.fails[ip] >= 2:
-                    self.cool[ip] = time.time() + 600
-                    log('bulb', ip, 'keeps failing: leaving it out for 10 minutes so the shows stay on time (is it still at that address? python fancave_lights.py find 192.168.1.1)')
-                d = self.devs.pop(ip, None)
-                if d is not None:
-                    try:
-                        await d.disconnect()                        # close its connection (no "Unclosed client session" notes)
-                    except Exception:
-                        pass
-                log('bulb', ip, 'skipped:', type(e).__name__, e)
-                self.failed.add(ip)
-                bad.append(ip)
+            for tries in (1, 2):
+                try:
+                    await fn(await self._dev(ip))
+                    self.ok_at[ip] = time.time()
+                    self.err.pop(ip, None)
+                    self.fails[ip] = 0
+                    self.cool.pop(ip, None)
+                    return
+                except Exception as e:
+                    await drop(ip)
+                    # Dec 25 (Jamie's log): a bulb's session goes stale ("not a KLAP message ... 200 OK", two bulbs in the same
+                    # second); a fresh connection right away fixes it. A timeout already waited, so it isn't tried again now.
+                    if tries == 1 and not isinstance(e, (asyncio.TimeoutError, TimeoutError)) and 'imeout' not in type(e).__name__:
+                        await asyncio.sleep(0.2)
+                        continue
+                    self.err[ip] = (time.time(), '%s: %s' % (type(e).__name__, str(e)[:80]))
+                    self.fails[ip] = self.fails.get(ip, 0) + 1
+                    if self.fails[ip] >= 3:                         # (was 2 misses -> 10 minutes out: a 2-second blip cost 10 minutes)
+                        self.cool[ip] = time.time() + 120
+                        log('bulb', ip, 'keeps failing: leaving it out for 2 minutes so the shows stay on time (signal: python fancave_lights.py signal)')
+                    log('bulb', ip, 'skipped%s:' % (' (and on a fresh retry)' if tries == 2 else ''), type(e).__name__, e)
+                    self.failed.add(ip)
+                    bad.append(ip)
+                    return
         bad, L = [], [ip for ip in (ips if ips is not None else self.cfg['bulbs']) if self.cool.get(ip, 0) <= time.time()]
         await asyncio.gather(*(one(ip) for ip in L))
         if len(L) > 1 and len(bad) == len(L):                         # Dec 23: every light failed at once: that's the tablet's own Wi-Fi
@@ -4247,6 +4258,23 @@ def main():
         asyncio.run(walk())
         save_key('light_order', pos)
         print('Saved: ' + ', '.join('%s = %s' % (ip, pos[ip]) for ip in sorted(pos, key=pos.get)) + '. Restart: ./start.sh')
+    elif cmd == 'signal':                                             # signal: each light's Wi-Fi strength (Dec 25: the strip kept timing out)
+        cf = load_cfg()
+        bl = Bulbs(cf)
+
+        async def sig():
+            for ip in list(cf.get('bulbs') or []) + ([cf['bar_switch']['ip']] if (cf.get('bar_switch') or {}).get('ip') else []):
+                try:
+                    d = await asyncio.wait_for(bl._dev(ip), 15)
+                    r = getattr(d, 'rssi', None)
+                    word = '?' if r is None else ('strong' if r >= -60 else 'OK' if r >= -67 else 'weak' if r >= -75 else 'very weak')
+                    print('  %-15s %-22s %s dBm  %s' % (ip, str(getattr(d, 'alias', '') or '')[:22], r, word))
+                except Exception as e:
+                    print('  %-15s no answer (%s)' % (ip, type(e).__name__))
+            await bl.close()
+            print('Weak or very weak: move the Orbi satellite closer, or the light closer to it. (-50 is great, -80 is barely there.)')
+
+        asyncio.run(sig())
     elif cmd == 'barswitch':                                          # barswitch "The Bar" | barswitch 192.168.1.60 | barswitch off | barswitch
         cf, a = load_cfg(), sys.argv[2:]
         cur = cf.get('bar_switch') or {}
