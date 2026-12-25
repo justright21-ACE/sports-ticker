@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: fix: the bar screen stuck on TOUCHDOWN BEARS
+- The touchdown video comes from the tablet. With the tablet's Wi-Fi down, the video stalled, the 15-second timer cleared it, and the stalled video's failure then put up the TOUCHDOWN card with nothing to take it down. Now a failure after the celebration has ended is ignored, and the fallback card always leaves after 7 seconds. TV-only: REFRESH TVs.
+
 ## Dec 25 2026: THE ICEMAN
 - A Bears touchdown in the 4th quarter or overtime that Caleb Williams threw or ran (his nickname: the Iceman, for his late comebacks) brings a big snowman in a navy Bears cap and orange scarf onto the matchup screen beside the touchdown package, "THE ICEMAN" under him: he slides up, takes a bow and melts. Any game, not just Christmas. TV-only: REFRESH TVs.
 

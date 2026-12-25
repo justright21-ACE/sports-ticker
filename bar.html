@@ -917,16 +917,20 @@ function redraw() {                                   // new data while a page i
 }
 
 /* ---------- a touchdown for one of your teams: your video (on the tablet), else a TOUCHDOWN card in its colors ---------- */
-var celeT = null;
+var celeT = null, celeN = 0;
 function celebrate(lg, ab, color, alt) {
   var box = $('cele'), f = isFav(lg, ab), name = lg + '-' + ab + '-td.mp4';
   clearTimeout(celeT);
-  var done = function () { box.style.display = 'none'; box.innerHTML = ''; };
+  var my = ++celeN, done = function () { if (my === celeN) { box.style.display = 'none'; box.innerHTML = ''; } };
+  var card = function () {                            // the video can't play: the card instead, for 7 seconds. Only while this celebration is
+    if (my !== celeN || box.style.display === 'none') return;   // still on (Dec 25: the tablet's Wi-Fi dropped, the video stalled, the 15 s timer cleared
+    clearTimeout(celeT); cardCele(box, f, ab, color, alt); celeT = setTimeout(done, 7000);   // it, and the stalled play() failing after that put up a card that never left)
+  };
   if (HUB && S.media[name]) {
     box.innerHTML = '<video muted playsinline autoplay src="' + BASE + 'media/' + name + '"></video>';
     box.style.display = 'block';
-    var v = box.firstChild; v.onended = done; v.onerror = function () { cardCele(box, f, ab, color, alt); };
-    try { var pr = v.play(); if (pr && pr.then) pr.then(null, function () { cardCele(box, f, ab, color, alt); }); } catch (e) {}
+    var v = box.firstChild; v.onended = done; v.onerror = card;
+    try { var pr = v.play(); if (pr && pr.then) pr.then(null, card); } catch (e) {}
     celeT = setTimeout(done, 15000);
   } else { cardCele(box, f, ab, color, alt); celeT = setTimeout(done, 7000); }
 }
