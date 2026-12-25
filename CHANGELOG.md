@@ -3,6 +3,13 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: Matchup Stats in fewer pages
+- During and after a game the stats screen now has two pages instead of five:
+  - GAME CENTER: team stats beside each team's top three performers, with a game photo (the next one every 45 seconds).
+  - SCORING: the line score, the scoring plays with their pictures, and the win probability chart.
+- The IN PICTURES page is gone: its photos show on GAME CENTER and by the scoring plays.
+- At halftime and after the final, THE TAPE and around-the-league follow. Before kickoff it's unchanged. `?statcore=0` brings back the old rotation. TV-only: REFRESH TVs.
+
 ## Dec 25 2026: the sneaky snowman steals the present on Christmas turnovers
 - On Christmas Eve and Christmas, an interception or fumble on the matchup field brings out a sneaky snowman (red stocking cap, green scarf, carrot nose, stick arms): he slides in under the play, catches the thrown present (or scoops up the loose one), holds it over his head, glides off with it and melts away. Original drawing. The PRESENT STOLEN banner stays. TV-only: REFRESH TVs.
 
