@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: the sneaky snowman steals the present on Christmas turnovers
+- On Christmas Eve and Christmas, an interception or fumble on the matchup field brings out a sneaky snowman (red stocking cap, green scarf, carrot nose, stick arms): he slides in under the play, catches the thrown present (or scoops up the loose one), holds it over his head, glides off with it and melts away. Original drawing. The PRESENT STOLEN banner stays. TV-only: REFRESH TVs.
+
 ## Dec 25 2026: snow on the helmets when it's snowing at the game
 - On the matchup screen, when a game's weather is snow or flurries (Open-Meteo's reading, or ESPN's own game weather), both helmets wear a snowcap drawn to the helmet pictures' outline (mirrored for the home helmet). A team logo (a school without a helmet picture) gets a small drift on top. Not for dome games. TV-only: REFRESH TVs.
 
