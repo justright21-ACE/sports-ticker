@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: a live game beats another game's pregame; the held game survives a restart
+- 11:30 today: the Bears' pregame fade-in took the glow from the live Spurs game (the restart at 11:16 had forgotten the remote's hold, and football ranks first), and the bar lights fell back to a leftover green. Now a game being played always wins over another game's pregame, and the remote's held game is saved, so a restart mid-game keeps it. Tablet update.
+
 ## Dec 25 2026: the bar lights wear your team's colors in non-football games
 - The bar lights follow "the team with the ball" in football. Basketball, hockey and baseball have none, so during the Spurs game they kept a leftover color (green) while the strip glowed Spurs. Now in those sports the bar lights wear your team's colors for the game (half the glow brightness), and go back to how they were at the final. Tablet update.
 

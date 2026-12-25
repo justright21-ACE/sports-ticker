@@ -2048,6 +2048,9 @@ class Watcher:
         self.queue, self.seq = asyncio.PriorityQueue(), 0
         self.games, self.tasks = {}, set()                            # game id: (away, home), for telling the screens
         self.focus, self.max_t = None, 0                              # the phone remote's held game: {lg, id, away, home, until}
+        f0 = cfg.get('focus')                                         # (Dec 25: kept, so a restart mid-game still holds it)
+        if isinstance(f0, dict) and f0.get('until', 0) > time.time():
+            self.focus = f0
         self.il = {}                                                  # Illinois schools ranked right now: {lg: {abbreviations}}
         self.amb, self.amb_on = {}, bool(cfg.get('game_glow', True))  # game glow: your live games' situations
         self.trk, self.livegames, self.mbase = {}, {}, {}             # star trackers (data/trackers.json), your live games, numbers as of each game's start
@@ -3083,7 +3086,8 @@ class Watcher:
                     log('postgame failed:', type(e).__name__, e)
                 continue
             if self.amb_on and self.amb and not self.movie:
-                pick = sorted(self.amb.values(), key=lambda v: (not v['focus'],                                # the game you hold, then football
+                pick = sorted(self.amb.values(), key=lambda v: (not v['focus'],                                # the game you hold, then
+                                                               bool(v.get('pre') or v.get('pick_pre')),                       # a game being played over another's pregame (Dec 25), then football
                                                                not v.get('close'),                                            # (a Sunday pick day's closest finish, late)
                                                                v['lg'] not in ('nfl', 'ncaaf'),                               # (yours or a premier game) over every
                                                                bool(v.get('neutral')),                                        # other sport (the Blackhawks wait), your teams, then
@@ -3485,6 +3489,7 @@ class Watcher:
             hold = min(float(m.get('hold') or 0) or 4 * 3600, 4 * 3600)
             self.focus = {'lg': m['lg'], 'id': str(m.get('id') or ''), 'away': m.get('away') or '', 'home': m.get('home') or '', 'until': time.time() + hold,
                           'end': m.get('end') or ''}
+            save_key('focus', self.focus)
             self.next_at[m['lg']] = 0                                 # look at that league right away
             log('remote: focused on', m['lg'].upper(), m.get('away'), '@', m.get('home'), 'for %d min' % round(hold / 60))
             self.say()
@@ -3578,6 +3583,7 @@ class Watcher:
             if self.focus:
                 log('remote: back to everything')
             self.focus = None
+            save_key('focus', None)
             self.say()
 
     def remote_listen(self):
