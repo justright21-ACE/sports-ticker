@@ -1147,6 +1147,10 @@
   .ptv.mu .band .side.away { left: 1.5vw; } .ptv.mu .band .side.home { right: 1.5vw; left: auto; }
   .ptv.mu .muh { position: absolute; left: 0; top: 4vh; width: 100%; height: 40vh; object-fit: contain; -webkit-filter: drop-shadow(0 2vh 3vh rgba(0,0,0,0.6)); filter: drop-shadow(0 2vh 3vh rgba(0,0,0,0.6)); }
   .ptv.mu .muh.r { -webkit-transform: scaleX(-1); transform: scaleX(-1); }
+  .ptv.mu .musnow { position: absolute; left: 0; top: 4vh; width: 100%; height: 40vh; overflow: visible; pointer-events: none; -webkit-filter: drop-shadow(0 0.4vh 0.6vh rgba(0,0,0,0.35)); filter: drop-shadow(0 0.4vh 0.6vh rgba(0,0,0,0.35)); }
+  .ptv.mu .musnow.r { -webkit-transform: scaleX(-1); transform: scaleX(-1); }
+  .ptv.mu .musnow.lgs { top: 6.2vh; height: 5vh; }
+  body.mview.couch .ptv.mu .musnow.lgs { top: 3.2vh; }
   .ptv.mu .band .side .txt { position: absolute; left: 0; right: 0; top: 47vh; text-align: center; }
   .ptv.mu .band .side .nm { font-size: 5vh; letter-spacing: 0.5vw; color: rgba(255,255,255,0.6); text-align: center; }
   .ptv.mu .band .center { position: absolute; left: 31vw; right: 31vw; top: 10vh; text-align: center; }
@@ -1411,13 +1415,13 @@
   @media (max-aspect-ratio: 3/2) {                                    /* squarer screens: the score sits between the helmets, not on them */
     body.mview .ptv.mu .bigsc { font-size: 12.5vh !important; } body.mview .ptv.mu .clk { font-size: 4.6vh !important; margin-top: 2vh; }
     .ptv.mu .band .center { left: 28vw; right: 28vw; top: 12vh; }
-    .ptv.mu .band .side { width: 27vw; } .ptv.mu .muh { top: 6vh; height: 28vh; } .ptv.mu .band .side .txt { top: 37vh; }
+    .ptv.mu .band .side { width: 27vw; } .ptv.mu .muh, .ptv.mu .musnow { top: 6vh; height: 28vh; } .ptv.mu .band .side .txt { top: 37vh; }
     body.mview .ptv.mu .side .nm { font-size: 3.8vh !important; }
     .ptv.mu .cols { top: 52vh; } body.mview .ptv.mu .field3 .fsvg { height: 24vh !important; }
   }
   /* the couch layout (matchup screen, football, wide screens): what you read from across the room, bigger; the fine print goes */
   @media (min-aspect-ratio: 3/2) {
-    body.mview.couch .ptv.mu:not(.bbon):not(.mlbon) .muh { top: 3vh; height: 31vh; }
+    body.mview.couch .ptv.mu:not(.bbon):not(.mlbon) .muh, body.mview.couch .ptv.mu:not(.bbon):not(.mlbon) .musnow { top: 3vh; height: 31vh; }
     body.mview.couch .ptv.mu:not(.bbon):not(.mlbon) .muh.lg { top: 5vh; height: 27vh; }
     body.mview.couch .ptv.mu:not(.bbon):not(.mlbon) .band .side .txt { top: 37vh; }
     body.mview.couch .ptv.mu:not(.bbon):not(.mlbon) .side .nm { font-size: 7vh !important; color: rgba(255,255,255,0.9); }
@@ -7898,6 +7902,7 @@ function muDecorate(pg) {                       // the real helmets on the big s
     var hu = tdHelmetURL(t, pg.lg), u = hu || tdLogoURL(t);              // the home helmet faces in (left); a logo never turns (it'd read backwards)
     var hl = hu && sides[i] === 'home' ? helmetFaceLeft(hu) : '';         // lettering: its own left-facing picture, the words still reading right
     if (u) el.insertAdjacentHTML('afterbegin', '<img class="muh' + (hu ? '' : ' lg') + (hu && sides[i] === 'home' && !hl ? ' r' : '') + '" src="' + esc(hl || u) + '" alt="">');
+    if (u && muSnowy(pg.game, pg.lg)) el.insertAdjacentHTML('beforeend', snowCapHTML(!!hu, sides[i] === 'home'));
   }
   for (var ri = 0; ri < 2; ri++) {                                     // each team's record under its name (a playoff series: the series)
     var rtx = pv.querySelector('.band .side.' + sides[ri] + ' .txt'), rt = pg.game.teams[sides[ri]] || {};
@@ -10831,6 +10836,21 @@ function wxIcon(code, day) {                        // a small drawn icon
    drifting by; 20+ mph wind slants the rain and snow and, with nothing falling, sends wisps across. Drawn as a few
    tiled pictures sliding past (no per-flake work), see-through enough that the score reads through it. ?wxfx=0 off. */
 var wxFxKey = '';
+/* SNOW ON THE HELMETS (Dec 25, Jamie: Packers at Bears in the flurries): when the game's weather is snow (flurries count),
+   the matchup screen's helmets wear a snowcap, drawn to the helmet pictures' own outline (every one shares it: 520 x 401),
+   mirrored for the home helmet facing in; a team logo gets a drift along its top. */
+var SNOWCAP = 'M16 114 L24 96 L32 82 L40 70 L48 59 L56 50 L64 42 L72 34 L80 27 L88 20 L96 14 L104 8 L112 2 L120 0 L128 -5 L136 -10 L144 -15 L152 -17 L160 -14 L168 -17 L176 -18 L184 -20 L192 -20 L200 -20 L208 -20 L216 -20 L224 -22 L232 -27 L240 -27 L248 -24 L256 -17 L264 -12 L272 -10 L280 -8 L288 -4 L296 0 L304 4 L312 9 L320 14 L328 17 L336 23 L344 31 L352 42 L360 53 L368 64 L376 75 L384 83 L392 80 L400 88 L408 103 L408 113 L400 101 L392 94 L384 99 L376 94 L368 84 L360 80 L352 67 L344 60 L336 54 L328 48 L320 51 L312 39 L304 36 L296 32 L288 29 L280 35 L272 24 L264 23 L256 21 L248 19 L240 28 L232 16 L224 17 L216 17 L208 17 L200 26 L192 16 L184 16 L176 18 L168 19 L160 30 L152 22 L144 25 L136 27 L128 29 L120 39 L112 34 L104 38 L96 42 L88 46 L80 57 L72 57 L64 63 L56 70 L48 77 L40 87 L32 95 L24 107 L16 122Z';
+function muSnowy(g, lg) {                             // Open-Meteo's reading, or ESPN's own game weather ("Flurries", "Snow")
+  try {
+    var k = wxFxKind(wxGet(g, lg)), ew = (g && g.raw && g.raw.weather) || {};
+    return k === 'snow' || k === 'snowheavy' || (!wxIndoor(g, lg) && /snow|flurr/i.test(String(ew.displayValue || '') + ' ' + String(ew.conditionId || '')));
+  } catch (e) { return false; }
+}
+function snowCapHTML(helmet, home) {
+  if (helmet) return '<svg class="musnow' + (home ? ' r' : '') + '" viewBox="0 0 520 401" preserveAspectRatio="xMidYMid meet"><path d="' + SNOWCAP + '" fill="#f7fbff" stroke="#cfe0f2" stroke-width="5" stroke-linejoin="round"/>' +
+    '<path d="M150 -2 L190 -9 M250 -10 L290 2" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.9"/></svg>';
+  return '<svg class="musnow lgs" viewBox="0 0 100 20" preserveAspectRatio="xMidYMax meet"><path d="M8 20 C10 9 20 8 26 11 C32 4 44 3 50 9 C56 2 70 4 74 11 C82 7 92 10 92 20Z" fill="#f7fbff" stroke="#cfe0f2" stroke-width="1.2"/></svg>';
+}
 function wxFxKind(w) {
   if (!w) return '';
   var c = w.code, k = '';
