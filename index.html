@@ -4774,11 +4774,13 @@ function fromBoxing(ev, idx) {
   if (!d || isNaN(d.getTime())) { var p = String(ev.dateEvent || '').split('-'); d = new Date(+p[0], +p[1] - 1, +p[2], 20, 0); }
   var res = String(ev.strResult || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
   var fin = !!res || /finish|final|^ft$|ended|complete/i.test(ev.strStatus || '');
+  var over = !fin && new Date().getTime() - d.getTime() > 6 * 3600000;   // no result posted (the free tier is slow or never posts one):
+  if (over) fin = true;                                                  // a card is over ~6 h after its listed start (Dec 24: Paul vs Doumbe said UNDERWAY all night)
   var day = ymd(d) === ymd(new Date()) ? 'Tonight' : DAYS[d.getDay()].charAt(0) + DAYS[d.getDay()].substr(1).toLowerCase();
   return {
     id: 'box' + ev.idEvent, ufc: true, box: true, promo: 'BOXING', teams: { away: fighter(m[0]), home: fighter(m[1]) }, tv: fightTv(ev),
     date: d.toISOString(), live: false, status: fin ? 'Final' : 'Scheduled',
-    detail: fin ? (res ? (res.length > 30 ? res.substr(0, 29) + '…' : res) : 'FINAL') : '',
+    detail: fin ? (res ? (res.length > 30 ? res.substr(0, 29) + '…' : res) : (over ? 'ENDED' : 'FINAL')) : '',
     wclass: ev.strVenue || '', order: idx + 1, mainEvent: true, winner: '', scores: null,
     evLabel: 'Boxing · ' + m[0].replace(/^\s+|\s+$/g, '') + ' vs ' + m[1].replace(/^\s+|\s+$/g, '') + ' · ' + day,
     evTitle: fighter(m[0]).name + ' vs ' + fighter(m[1]).name, evShort: lastName(fighter(m[0]).name) + ' vs ' + lastName(fighter(m[1]).name),
@@ -4806,7 +4808,7 @@ function fromWrestling(ev, idx, promo) {
   var ts = ev.strTimestamp || (ev.dateEvent && ev.strTime ? ev.dateEvent + 'T' + ev.strTime : '');
   var d = ts ? parseDate(/Z|[+-]\d\d:?\d\d$/.test(ts) ? ts : ts + 'Z') : null;
   if (!d || isNaN(d.getTime())) { var p = String(ev.dateEvent || '').split('-'); d = new Date(+p[0], +p[1] - 1, +p[2], 19, 0); }
-  var fin = /finish|final|^ft$|ended|complete/i.test(ev.strStatus || '');
+  var fin = /finish|final|^ft$|ended|complete/i.test(ev.strStatus || '') || new Date().getTime() - d.getTime() > 4 * 3600000;   // (a show is over ~4 h after its start)
   var day = ymd(d) === ymd(new Date()) ? 'Tonight' : DAYS[d.getDay()].charAt(0) + DAYS[d.getDay()].substr(1).toLowerCase();
   var place = ev.strVenue || ev.strCity || '';
   return {

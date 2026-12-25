@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 24 2026: fix: a boxing card no longer says UNDERWAY all night
+- Boxing comes from TheSportsDB's free listings, which often post no result. A card past its start time used to say UNDERWAY until midnight (Paul vs Doumbe ended about 4:45 PM CT and still said UNDERWAY at 8 PM).
+- Now a card with no result shows ENDED 6 hours after its listed start (WWE/AEW shows: 4 hours). A result, when posted, still shows as before.
+
 ## Dec 24 2026: Kwanzaa joins the holiday look
 - Dec 26-30: Kwanzaa in red, black and green (the header strip, drifting flames, HAPPY KWANZAA by the clock). The greeting card shows a kinara with that night's candles lit, in the official order (black first, then left to right), and the day's principle: Umoja, Kujichagulia, Ujima, Ujamaa, Nia.
 - Christmas Day's card adds "KWANZAA BEGINS TOMORROW". New Year's Eve and Day stay New Year's, with the Kwanzaa principle on the card (Kuumba, Imani).
