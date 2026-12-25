@@ -1,0 +1,6 @@
+{
+  "about": "Boxing results added by hand when TheSportsDB posts none (the ticker checks this first). Facts from news reports, checked by a person.",
+  "results": [
+    { "date": "2026-12-24", "a": "Jake Paul", "b": "Cedric Doumbe", "winner": "Cedric Doumbe", "how": "RD 6 (2:59)", "source": "Max Boxing, Bloody Elbow, Yahoo Sports (Dec 24 2026)" }
+  ]
+}

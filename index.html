@@ -4713,8 +4713,26 @@ function loadFighters(cb) {                                         // boxers: u
    Checked for today and tomorrow, at most one request per refresh, each cached an hour. */
 var SPORTSDB = 'https://www.thesportsdb.com/api/v1/json/123/';
 var boxCache = {};
+/* results added by hand (data/fights.json) for cards TheSportsDB never posts a result for (Dec 24: Paul vs Doumbe) */
+var fightRes = { at: 0, list: [] };
+function plainName(n) { return String(n || '').toLowerCase().replace(/[\u00e0-\u00e5]/g, 'a').replace(/[\u00e8-\u00eb]/g, 'e').replace(/[\u00ec-\u00ef]/g, 'i').replace(/[\u00f2-\u00f6]/g, 'o').replace(/[\u00f9-\u00fc]/g, 'u').replace(/[^a-z ]/g, ''); }
+function handResult(a, b, d) {
+  var la = lastName(plainName(a)), lb = lastName(plainName(b)), L = fightRes.list, i;
+  for (i = 0; i < L.length; i++) {
+    var r = L[i], ra = lastName(plainName(r.a)), rb = lastName(plainName(r.b));
+    if (!((ra === la && rb === lb) || (ra === lb && rb === la))) continue;
+    if (Math.abs(parseDate(r.date + 'T12:00:00').getTime() - d.getTime()) > 2 * 86400000) continue;   // the same card (within a day or two)
+    var w = lastName(plainName(r.winner));
+    return { text: (lastName(r.winner) + ' WINS' + (r.how ? ' \u00b7 ' + r.how : '')).toUpperCase(), side: w === la ? 'away' : (w === lb ? 'home' : '') };
+  }
+  return null;
+}
 function loadBoxing(cb) {
   var now = new Date(), keys = [], i, fetched = false;
+  if (now.getTime() - fightRes.at > 600000) {                 // the hand-added results, every 10 minutes
+    fightRes.at = now.getTime();
+    return getJSON('data/fights.json?t=' + Math.floor(now.getTime() / 600000), function (err, data) { if (!err && data && data.results) fightRes.list = data.results; loadBoxing(cb); });
+  }
   var days = [ymd(now), ymd(addDays(now, 1))], sports = ['Boxing', 'Fighting'];
   for (i = 0; i < days.length; i++) for (var j = 0; j < sports.length; j++) keys.push(days[i] + '|' + sports[j]);
   var k = 0;
@@ -4773,6 +4791,8 @@ function fromBoxing(ev, idx) {
   var d = ts ? parseDate(/Z|[+-]\d\d:?\d\d$/.test(ts) ? ts : ts + 'Z') : null;
   if (!d || isNaN(d.getTime())) { var p = String(ev.dateEvent || '').split('-'); d = new Date(+p[0], +p[1] - 1, +p[2], 20, 0); }
   var res = String(ev.strResult || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  var hand = res ? null : handResult(m[0], m[1], d);
+  if (hand) res = hand.text;
   var fin = !!res || /finish|final|^ft$|ended|complete/i.test(ev.strStatus || '');
   var over = !fin && new Date().getTime() - d.getTime() > 6 * 3600000;   // no result posted (the free tier is slow or never posts one):
   if (over) fin = true;                                                  // a card is over ~6 h after its listed start (Dec 24: Paul vs Doumbe said UNDERWAY all night)
@@ -4781,7 +4801,7 @@ function fromBoxing(ev, idx) {
     id: 'box' + ev.idEvent, ufc: true, box: true, promo: 'BOXING', teams: { away: fighter(m[0]), home: fighter(m[1]) }, tv: fightTv(ev),
     date: d.toISOString(), live: false, status: fin ? 'Final' : 'Scheduled',
     detail: fin ? (res ? (res.length > 30 ? res.substr(0, 29) + '…' : res) : (over ? 'ENDED' : 'FINAL')) : '',
-    wclass: ev.strVenue || '', order: idx + 1, mainEvent: true, winner: '', scores: null,
+    wclass: ev.strVenue || '', order: idx + 1, mainEvent: true, winner: hand ? hand.side : '', scores: null,
     evLabel: 'Boxing · ' + m[0].replace(/^\s+|\s+$/g, '') + ' vs ' + m[1].replace(/^\s+|\s+$/g, '') + ' · ' + day,
     evTitle: fighter(m[0]).name + ' vs ' + fighter(m[1]).name, evShort: lastName(fighter(m[0]).name) + ' vs ' + lastName(fighter(m[1]).name),
     evSub: 'Boxing' + (ev.strVenue ? ' · ' + ev.strVenue : '') + ' · ' + day

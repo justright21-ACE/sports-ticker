@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 24 2026: boxing results added by hand
+- data/fights.json holds results for cards TheSportsDB never posts one for. The ticker checks it every 10 minutes and shows the winner ("DOUMBE WINS · RD 6 (2:59)"), with the loser dimmed like any final.
+- First entry: Cedric Doumbe over Jake Paul, round 6, Dubai, Dec 24 (Max Boxing, Bloody Elbow, Yahoo Sports). TV-only: REFRESH TVs.
+
 ## Dec 24 2026: fix: a boxing card no longer says UNDERWAY all night
 - Boxing comes from TheSportsDB's free listings, which often post no result. A card past its start time used to say UNDERWAY until midnight (Paul vs Doumbe ended about 4:45 PM CT and still said UNDERWAY at 8 PM).
 - Now a card with no result shows ENDED 6 hours after its listed start (WWE/AEW shows: 4 hours). A result, when posted, still shows as before.
