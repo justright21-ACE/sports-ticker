@@ -2838,6 +2838,25 @@
   #statsv .wsg { display: flex; align-items: center; border-top: .2vh solid #26304f; padding: 2vh 0; font-size: 3.6vh; font-weight: 800; } #statsv .wsg.mine { color: #ffd76a; } #statsv .wsgl { width: 7vw; font-size: 2vh; color: #8a94b0; font-weight: 900; } #statsv .wsgm { flex: 1; } #statsv .wsgt { color: #f5b800; font-size: 3vh; }
   #statsv .wsnw { border-top: .2vh solid #26304f; padding: 1.8vh 0; } #statsv .wsnw .wslg { display: block; width: auto; margin-bottom: .4vh; } #statsv .wsnw b { display: block; font-size: 3.4vh; line-height: 1.2; } #statsv .wsnw small { display: block; font-size: 2.3vh; color: #9aa6c4; margin-top: .6vh; line-height: 1.3; max-height: 6vh; overflow: hidden; }
   /* ---- the game's weather on the matchup screen (wxFx) ---- */
+  #coldfx { position: fixed; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; pointer-events: none; z-index: 39; }
+  #coldfx .frc { position: absolute; opacity: 0; -webkit-animation: frGrow 6s ease-out forwards; animation: frGrow 6s ease-out forwards; }
+  #coldfx .frc svg { display: block; width: 100%; height: 100%; }
+  #coldfx .frc.tl { left: 0; top: 0; -webkit-transform-origin: 0 0; transform-origin: 0 0; }
+  #coldfx .frc.tr { right: 0; top: 0; -webkit-transform-origin: 100% 0; transform-origin: 100% 0; } #coldfx .frc.tr svg { -webkit-transform: scaleX(-1); transform: scaleX(-1); }
+  #coldfx .frc.bl { left: 0; bottom: 0; -webkit-transform-origin: 0 100%; transform-origin: 0 100%; } #coldfx .frc.bl svg { -webkit-transform: scaleY(-1); transform: scaleY(-1); }
+  #coldfx .frc.br { right: 0; bottom: 0; -webkit-transform-origin: 100% 100%; transform-origin: 100% 100%; } #coldfx .frc.br svg { -webkit-transform: scale(-1, -1); transform: scale(-1, -1); }
+  @-webkit-keyframes frGrow { from { opacity: 0; -webkit-transform: scale(0.25); } to { opacity: 1; -webkit-transform: scale(1); } }
+  @keyframes frGrow { from { opacity: 0; transform: scale(0.25); } to { opacity: 1; transform: scale(1); } }
+  #coldfx .icl { position: absolute; left: 0; right: 0; top: 0; height: 12vh; }
+  #coldfx .icl i { position: absolute; top: 0; width: 1.3vw; margin-left: -0.65vw; background: linear-gradient(to bottom, rgba(235,248,255,0.95), rgba(190,228,255,0.55) 70%, rgba(190,228,255,0)); clip-path: polygon(0 0, 100% 0, 50% 100%); -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  #coldfx .icl b { position: absolute; width: 0.45vh; height: 0.8vh; margin-left: -0.22vh; border-radius: 50%; background: #dff4ff; opacity: 0; -webkit-animation: icDrip 8.5s ease-in infinite; animation: icDrip 8.5s ease-in infinite; }
+  @-webkit-keyframes icDrip { 0%, 78% { opacity: 0; -webkit-transform: translateY(0); } 80% { opacity: 0.9; } 100% { opacity: 0; -webkit-transform: translateY(30vh); } }
+  @keyframes icDrip { 0%, 78% { opacity: 0; transform: translateY(0); } 80% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(30vh); } }
+  #coldfx .coldb { position: absolute; left: 4vw; bottom: 9vh; display: flex; align-items: center; padding: 1.4vh 1.6vw; border-radius: 1.6vh; background: rgba(10,24,48,0.82); border: 0.25vh solid rgba(220,244,255,0.55); box-shadow: 0 0 3vh rgba(127,208,255,0.35); color: #eaf7ff; font-family: Inter, Arial, sans-serif; }
+  #coldfx .coldb svg { width: 4vh; height: 8vh; margin-right: 1.2vw; }
+  #coldfx .coldb span { display: block; font-size: 1.9vh; font-weight: 800; letter-spacing: 0.3vw; color: #bfe6ff; }
+  #coldfx .coldb b { display: block; font-family: 'Anton', Impact, sans-serif; font-weight: normal; font-size: 7vh; line-height: 1; text-shadow: 0 0 1.5vh #7fd0ff; }
+  #coldfx .coldb em { display: block; font-style: normal; font-size: 1.8vh; font-weight: 700; color: #a9cbe3; letter-spacing: 0.1vw; }
   #wxfx { position: fixed; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; pointer-events: none; z-index: 40; }
   #wxfx .wl { position: absolute; right: 0; bottom: 0; background-repeat: repeat; will-change: transform;
               -webkit-animation-timing-function: linear; animation-timing-function: linear; -webkit-animation-iteration-count: infinite; animation-iteration-count: infinite; }
@@ -8005,6 +8024,7 @@ function muDecorate(pg) {                       // the real helmets on the big s
     var hl = hu && sides[i] === 'home' ? helmetFaceLeft(hu) : '';         // lettering: its own left-facing picture, the words still reading right
     if (u) el.insertAdjacentHTML('afterbegin', '<img class="muh' + (hu ? '' : ' lg') + (hu && sides[i] === 'home' && !hl ? ' r' : '') + '" src="' + esc(hl || u) + '" alt="">');
     if (u && muSnowy(pg.game, pg.lg)) el.insertAdjacentHTML('beforeend', snowCapHTML(!!hu, sides[i] === 'home'));
+    if (u && hu && coldOn(pg.game, pg.lg)) el.insertAdjacentHTML('beforeend', breathHTML(sides[i] === 'home', i));
   }
   for (var ri = 0; ri < 2; ri++) {                                     // each team's record under its name (a playoff series: the series)
     var rtx = pv.querySelector('.band .side.' + sides[ri] + ' .txt'), rt = pg.game.teams[sides[ri]] || {};
@@ -10950,6 +10970,13 @@ function muSnowy(g, lg) {                             // Open-Meteo's reading, o
     return k === 'snow' || k === 'snowheavy' || (!wxIndoor(g, lg) && /snow|flurr/i.test(String(ew.displayValue || '') + ' ' + String(ew.conditionId || '')));
   } catch (e) { return false; }
 }
+function breathHTML(home, n) {                         // frosty breath from the face mask (the helmet pictures' 520 x 401 box), every few seconds
+  var b = (n ? 1.9 : 0).toFixed(1), puff = function (dl, cy, r1) {
+    return '<circle cx="505" cy="' + cy + '" r="4" fill="#eef8ff" opacity="0"><animate attributeName="r" values="4;' + r1 + ';' + (r1 * 1.6).toFixed(0) + '" dur="3.8s" begin="' + (+b + dl).toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values="0;0.8;0" dur="3.8s" begin="' + (+b + dl).toFixed(1) + 's" repeatCount="indefinite"/><animate attributeName="cx" values="505;548;600" dur="3.8s" begin="' + (+b + dl).toFixed(1) + 's" repeatCount="indefinite"/></circle>';
+  };
+  return '<svg class="musnow mubreath' + (home ? ' r' : '') + '" viewBox="0 0 520 401" preserveAspectRatio="xMidYMid meet">' + puff(0, 292, 34) + puff(0.25, 278, 26) + puff(0.45, 304, 20) + '</svg>';
+}
 function snowCapHTML(helmet, home) {
   if (helmet) return '<svg class="musnow' + (home ? ' r' : '') + '" viewBox="0 0 520 401" preserveAspectRatio="xMidYMid meet"><path d="' + SNOWCAP + '" fill="#f7fbff" stroke="#cfe0f2" stroke-width="5" stroke-linejoin="round"/>' +
     '<path d="M150 -2 L190 -9 M250 -10 L290 2" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.9"/></svg>';
@@ -11004,7 +11031,62 @@ function wxFxHTML(key) {
   if (wind && (!k || k === 'fog' || k === 'drizzle')) h += wxFxLayer('wisp', false, wind > 1 ? 1.3 : 2, 'wxBlow', wind > 1 ? 0.5 : 0.35) + wxFxLayer('wisp', false, wind > 1 ? 1.9 : 2.8, 'wxBlow', 0.25);
   return h;
 }
+/* COLD GAMES (Dec 25, Jamie): 32 degrees or colder (feels like, with the wind chill), outdoors, on the matchup screen:
+   frost creeps in from the corners (more the colder), icicles hang from the top and drip, a FEELS LIKE badge, and the
+   helmets breathe frosty puffs. */
+function wxFeels(w) {                                   // the NWS wind chill (F, mph), at 50 degrees or colder with 3 mph or more of wind
+  if (!w || w.t === undefined || w.t === null) return null;
+  var T = +w.t, V = +(w.wind || 0);
+  if (T <= 50 && V >= 3) { var q = Math.pow(V, 0.16); return Math.min(T, Math.round(35.74 + 0.6215 * T - 35.75 * q + 0.4275 * T * q)); }
+  return T;
+}
+function coldOn(g, lg) {
+  if (!g || !(lg === 'nfl' || lg === 'ncaaf' || lg === 'mlb')) return null;
+  try { if (wxIndoor(g, lg)) return null; } catch (e) {}
+  var w = wxGet(g, lg), f = wxFeels(w);
+  return f !== null && f <= 32 ? { t: w.t, wind: w.wind || 0, feels: f } : null;
+}
+function frostCorner(seed) {                            // a corner of frost: rays from the corner with side twigs (the same each time)
+  var r = seed, rnd = function () { r = (r * 9301 + 49297) % 233280; return r / 233280; }, d = '', i, j;
+  for (i = 0; i < 9; i++) {
+    var a = (i + 0.5) / 9 * Math.PI / 2 + (rnd() - 0.5) * 0.12, L = 120 + rnd() * 150, x1 = Math.cos(a) * L, y1 = Math.sin(a) * L;
+    d += 'M0 0 L' + x1.toFixed(0) + ' ' + y1.toFixed(0);
+    for (j = 1; j <= 5; j++) {
+      var t = j / 6, bx = Math.cos(a) * L * t, by = Math.sin(a) * L * t, tl = (1 - t) * 46 + 8;
+      d += ' M' + bx.toFixed(0) + ' ' + by.toFixed(0) + ' l' + (Math.cos(a + 0.75) * tl).toFixed(0) + ' ' + (Math.sin(a + 0.75) * tl).toFixed(0) +
+           ' M' + bx.toFixed(0) + ' ' + by.toFixed(0) + ' l' + (Math.cos(a - 0.75) * tl).toFixed(0) + ' ' + (Math.sin(a - 0.75) * tl).toFixed(0);
+    }
+  }
+  return '<svg viewBox="0 0 300 300"><defs><radialGradient id="frg' + seed + '" cx="0" cy="0" r="1"><stop offset="0" stop-color="#eaf6ff" stop-opacity="0.55"/><stop offset="0.55" stop-color="#cfeaff" stop-opacity="0.18"/><stop offset="1" stop-color="#cfeaff" stop-opacity="0"/></radialGradient></defs>' +
+    '<rect width="300" height="300" fill="url(#frg' + seed + ')"/><path d="' + d + '" stroke="#f4fbff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.75"/></svg>';
+}
+function coldFxHTML(c) {
+  var k = Math.max(0.35, Math.min(1, (32 - c.feels) / 30 + 0.35)), sz = Math.round(16 + 20 * k), h = '', i;
+  var cs = ['tl', 'tr', 'bl', 'br'];
+  for (i = 0; i < 4; i++) h += '<div class="frc ' + cs[i] + '" style="width:' + sz + 'vh;height:' + sz + 'vh">' + frostCorner(7 + i * 13) + '</div>';
+  var ic = '', r = 11;
+  for (i = 0; i < 34; i++) { r = (r * 9301 + 49297) % 233280; var len = 1.6 + (r / 233280) * (2.4 + 3.4 * k), x = (i + 0.5) / 34 * 100;
+    ic += '<i style="left:' + x.toFixed(2) + '%;height:' + len.toFixed(1) + 'vh"></i>';
+    if (i % 7 === 3) ic += '<b style="left:' + x.toFixed(2) + '%;top:' + len.toFixed(1) + 'vh;-webkit-animation-delay:' + (i % 5 * 1.7).toFixed(1) + 's;animation-delay:' + (i % 5 * 1.7).toFixed(1) + 's"></b>'; }
+  h += '<div class="icl">' + ic + '</div>';
+  h += '<div class="coldb"><svg viewBox="0 0 24 48"><rect x="8" y="3" width="8" height="32" rx="4" fill="none" stroke="#dff4ff" stroke-width="2.4"/><circle cx="12" cy="38" r="7" fill="#7fd0ff" stroke="#dff4ff" stroke-width="2.4"/><rect x="10.5" y="' + (30 - 18 * k).toFixed(0) + '" width="3" height="' + (10 + 18 * k).toFixed(0) + '" fill="#7fd0ff"/></svg>' +
+       '<div><span>FEELS LIKE</span><b class="A">' + c.feels + '&deg;</b>' + (c.feels < c.t ? '<em>' + c.t + '&deg; &middot; WIND ' + c.wind + '</em>' : '') + '</div></div>';
+  return h;
+}
+var coldKey = '';
+function coldFxUpdate(pg) {
+  var c = null, key = '';
+  if (CONFIG.wxFx && CONFIG.weather && CONFIG.view === 'matchup' && !CONFIG.statsView && pg && pg.pt && pg.game && !isFinal(pg.game) && !document.getElementById('wrapmu')) c = coldOn(pg.game, pg.lg);
+  if (c) key = c.feels + '|' + c.t + '|' + c.wind;
+  if (key === coldKey) return;
+  coldKey = key;
+  var el = document.getElementById('coldfx');
+  if (!key) { if (el) el.parentNode.removeChild(el); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'coldfx'; document.body.appendChild(el); }
+  el.innerHTML = coldFxHTML(c);
+}
 function wxFxUpdate() {
+  try { coldFxUpdate(state.pages && state.pages[state.pageIndex]); } catch (e) {}
   var pg = state.pages && state.pages[state.pageIndex], key = '';
   if (CONFIG.wxFx && CONFIG.weather && CONFIG.view === 'matchup' && !CONFIG.statsView && pg && pg.pt && pg.game && !isFinal(pg.game) && !document.getElementById('wrapmu') && !(typeof wrapSideOn === 'function' && wrapSideOn()))
     key = wxFxKind(wxGet(pg.game, pg.lg));

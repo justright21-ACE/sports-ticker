@@ -3,6 +3,14 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: cold games on the matchup screen
+- When an outdoor game feels like 32 degrees or colder (the temperature, or the wind chill when that's lower), the matchup screen gets:
+  - frost growing in from the four corners, bigger the colder it is
+  - icicles along the top edge that drip now and then
+  - a FEELS LIKE badge (bottom left) with a thermometer, plus the real temperature and wind
+  - frosty breath puffing from both helmets' face masks every few seconds
+- Football and baseball, never domes. TV-only: REFRESH TVs.
+
 ## Dec 25 2026: fix: NFL timeouts showing one too many
 - Packers at Bears, late 4th: the screens showed GB with 1 timeout left when it had 0. Two fixes:
   - A numbered NFL timeout ("Timeout #3 by GB") always counts. It's never taken for a TV break, even at the same clock as a punt, score or turnover.
