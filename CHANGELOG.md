@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: fix: NFL timeouts showing one too many
+- Packers at Bears, late 4th: the screens showed GB with 1 timeout left when it had 0. Two fixes:
+  - A numbered NFL timeout ("Timeout #3 by GB") always counts. It's never taken for a TV break, even at the same clock as a punt, score or turnover.
+  - In the NFL, the screens show the lower of the play-by-play count and ESPN's scoreboard.
+- Both the score cards and the matchup screen use this count. TV-only: REFRESH TVs.
+
 ## Dec 25 2026: fix: the bar screen stuck on TOUCHDOWN BEARS
 - The touchdown video comes from the tablet. With the tablet's Wi-Fi down, the video stalled, the 15-second timer cleared it, and the stalled video's failure then put up the TOUCHDOWN card with nothing to take it down. Now a failure after the celebration has ended is ignored, and the fallback card always leaves after 7 seconds. TV-only: REFRESH TVs.
 

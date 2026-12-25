@@ -10581,7 +10581,7 @@ function timeoutPlays(data, g) {
     if (!/timeout/i.test(ty) && !/^\s*timeout\b/i.test(tx)) continue;
     if (/official|tv |media|injury|referee/i.test(ty + ' ' + tx)) continue;          // not charged to a team
     var pv = plays[i - 1], pclk = pv && pv.clock && pv.clock.displayValue, clk = pl.clock && pl.clock.displayValue;
-    if (pv && pclk && pclk === clk && ((pv.period && pv.period.number) || 0) === ((pl.period && pl.period.number) || 0) &&
+    if (!/timeout\s*#\s*\d/i.test(tx) && pv && pclk && pclk === clk && ((pv.period && pv.period.number) || 0) === ((pl.period && pl.period.number) || 0) &&
         /punt|kickoff|touchdown|field goal|extra point|two-point|safety|interception|fumble|end of/i.test(String((pv.type && pv.type.text) || '') + ' ' + String(pv.text || '').slice(0, 60))) continue;
                                                                                     // right after a punt, a score, a kickoff or a turnover, at the same clock: the TV break
                                                                                     // (college play-by-play lists it as "Timeout UCLA"), not charged to the team
@@ -10658,6 +10658,8 @@ function timeoutsLeft(g, det, s, which, lg) {
     var ck = String((g.raw && g.raw.status && g.raw.status.displayClock) || ''), mm = ck.match(/^(\d+):/);
     if (!((q === 2 || q === 4) && mm && +mm[1] < 3)) sbOk = false;
   }
+  if (lg === 'nfl' && pbp !== null && sbOk) return Math.min(pbp, v);   // NFL: the lower of the two (Dec 25: GB showed 1 left with 0; both sources err high:
+                                                                      // the scoreboard lags, the plays can miss one), timeouts only go down in a half
   return pbp !== null ? pbp : (sbOk ? v : null);                     // the play-by-play first (TV breaks left out; the scoreboard counts them in college and can lag a play in the NFL)
 }
 /* The field, drawn at an angle: stripes, end zones in team colors, goalposts, yard numbers, the line of
