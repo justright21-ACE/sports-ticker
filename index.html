@@ -2927,6 +2927,7 @@
   .mustk .msk { font-weight: 900; letter-spacing: 0.25vw; color: #f5c400; margin-right: 0.6vw; font-size: 1.7vh; }
   .mustk .msp { margin-left: 1.2vw; } .mustk .msp i { font-style: normal; font-size: 1.5vh; font-weight: 800; color: #9aa6c4; letter-spacing: 0.12vw; margin-right: 0.5vw; }
   .mustk .msp b { font-weight: 900; } .mustk .msp.in b { color: #4fd47f; } .mustk .msp.out b { color: #ff6b6b; } .mustk .msp.pi b { color: #6fb6ff; } .mustk .msp.po b { color: #fff; }
+  .mustk .mstm { margin-left: 1.6vw; font-weight: 900; letter-spacing: 0.12vw; color: #fff; } .mustk .mstm + .msp { margin-left: 0.8vw; }
   .mustk .msp small { font-size: 1.2vh; color: #6f7a94; margin-left: 0.4vw; font-weight: 700; }
   .mustk.sq { font-size: 1.45vw; padding: 0.5vh 1vw; } .mustk.sq .msk { font-size: 1.25vw; } .mustk.sq .msp i { font-size: 1.1vw; } .mustk.sq .msp small { display: none; } .mustk.sq .msp { margin-left: 1vw; }
   /* ---- THE YEAR IN REVIEW ---- */
@@ -7976,7 +7977,28 @@ function stakesSeed(lg, ab, lv) {
 function stakesFor(g, lg) {
   if (!CONFIG.stakes || !g || isFinal(g) || !g.teams) return null;
   var favs = favList(lg), A = String(g.teams.away.abbreviation).toUpperCase(), H = String(g.teams.home.abbreviation).toUpperCase(), me = inList(favs, A) && !teamOut(lg, A) ? A : (inList(favs, H) && !teamOut(lg, H) ? H : '');
-  if (!me) return null;                                               // (an eliminated team has nothing at stake: no card)
+  if (me) return stakesOne(g, lg, me, A, H);
+  if (!stakesAnyOn(lg)) return null;                                 // Dec 25, Jamie: any game on the matchup screen shows what's on the line (late season),
+  var teams = [], sides = [[A, g.teams.away], [H, g.teams.home]], j;  // for both teams: each one still alive whose win and loss land in different places
+  for (j = 0; j < 2; j++) {
+    if (teamOut(lg, sides[j][0])) continue;
+    var x = stakesOne(g, lg, sides[j][0], A, H), w = null, l = null, wl = null;
+    if (!x) continue;
+    for (var q = 0; q < x.parts.length; q++) { var pt = x.parts[q]; if (pt.k === 'WITH A WIN') w = pt; else if (pt.k === 'WITH A LOSS') l = pt; else if (pt.k === 'WIN OR LOSE') wl = pt; }
+    if (w && l) teams.push({ name: String(sides[j][1].short || sides[j][0]).toUpperCase(), parts: [{ k: 'WIN', v: w.v, cls: w.cls }, { k: 'LOSS', v: l.v, cls: l.cls }] });
+  }
+  return teams.length ? { both: teams } : null;
+}
+/* games that aren't yours: the last 4 weeks of the NFL season (Weeks 15-18), the last month of the NBA / WNBA / MLB regular seasons */
+function stakesAnyOn(lg) {
+  if (!PIC_LIVE[lg] || seasonPhase[lg] !== 2) return false;
+  if (lg === 'nfl') return nflWeek() >= 15;
+  var from = { nba: '03-13', wnba: '08-12', mlb: '08-28' }[lg];
+  if (!from) return false;
+  var now = new Date(), p = from.split('-'), st = new Date(now.getFullYear(), +p[0] - 1, +p[1]);
+  return now.getTime() >= st.getTime() && now.getMonth() <= (lg === 'nba' ? 4 : 9);
+}
+function stakesOne(g, lg, me, A, H) {
   var op = me === A ? H : A, out = { me: me, name: (me === A ? g.teams.away : g.teams.home).short || me, parts: [] }, i;
   if (PIC_LIVE[lg] && playoffPictureOpen(lg) && standCache[lg]) {
     var lv = picLiveGames(lg) || {}, base = {}, k;
@@ -8002,6 +8024,14 @@ function stakesHTML(g, lg) {
   var x = stakesFor(g, lg);
   if (!x) return '';
   var W = window.innerWidth || 1920, H = window.innerHeight || 1080;
+  if (x.both) {                                          // a game that isn't yours: each team with something riding on it, win and loss
+    var hb = '<div class="mustk both' + (W / H < 1.5 ? ' sq' : '') + '"><span class="msk">WHAT\u2019S ON THE LINE</span>';
+    for (var b = 0; b < x.both.length; b++) {
+      hb += '<span class="mstm">' + esc(x.both[b].name) + '</span>';
+      for (var c = 0; c < x.both[b].parts.length; c++) hb += '<span class="msp ' + x.both[b].parts[c].cls + '"><i>' + esc(x.both[b].parts[c].k) + '</i><b>' + esc(x.both[b].parts[c].v) + '</b></span>';
+    }
+    return hb + '</div>';
+  }
   var h = '<div class="mustk' + (W / H < 1.5 ? ' sq' : '') + '"><span class="msk">WHAT\u2019S AT STAKE \u00b7 ' + esc(String(x.name).toUpperCase()) + '</span>';
   for (var i = 0; i < x.parts.length; i++) h += '<span class="msp ' + x.parts[i].cls + '"><i>' + esc(x.parts[i].k) + '</i><b>' + esc(x.parts[i].v) + '</b>' + (x.parts[i].src ? '<small>' + esc(x.parts[i].src) + '</small>' : '') + '</span>';
   return h + '</div>';

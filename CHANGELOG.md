@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: WHAT'S ON THE LINE for any game on the matchup screen (late season)
+- A game that isn't one of your teams' now shows WHAT'S ON THE LINE: for each team still alive whose win and loss land in different places, "SEAHAWKS  WIN #1 SEED  LOSS #6 SEED". If neither team has anything riding on it, there's no card.
+- Only late in the season: the NFL's last 4 weeks (Weeks 15-18), and the last month of the NBA (from Mar 13), WNBA (from Aug 12) and MLB (from Aug 28) regular seasons.
+- Your own teams keep the full WHAT'S AT STAKE card as before. TV-only: REFRESH TVs.
+
 ## Dec 25 2026: cold games on the matchup screen
 - When an outdoor game feels like 32 degrees or colder (the temperature, or the wind chill when that's lower), the matchup screen gets:
   - frost growing in from the four corners, bigger the colder it is
