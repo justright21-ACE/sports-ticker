@@ -3784,7 +3784,7 @@ class Watcher:
         await asyncio.to_thread(self.tv_watch)
 
     async def remote(self):
-        if not re(r'^[a-z0-9]{6,24}$', str(self.cfg.get('remote_code') or '').lower()):
+        if not re.match(r'^[a-z0-9]{6,24}$', str(self.cfg.get('remote_code') or '').lower()):
             log('remote: no remote_code in lights.json, so a game you hold with the phone remote won\'t flash (the remote shows the code)')
             return
         await asyncio.to_thread(self.remote_listen)

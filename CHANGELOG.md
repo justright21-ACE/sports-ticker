@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 26 2026: fix: the tablet's lights and scores stopped after the TVs update
+- Adding the TV checks cut a word from the next line (`re.match` became `re`), so the remote listener crashed at start and took the lights, score checks and the TV checks down with it (the web server kept running, so the screens looked fine). Fixed; tablet update needed.
+
 ## Dec 26 2026: the TVs: what each screen is on, and the games you're watching
 - Every 30 s the tablet asks each Chromecast (left Vizio, right Vizio, bar) which app is in front, over the same adb as Open the bar: its ticker page, watching (YouTube TV, ESPN, ...), the home screen, or asleep. The remote's new THE TVS card shows it, with Auto / Ticker / Watching to override a screen. The log notes each change.
 - Open the bar leaves a Vizio that's playing something alone (Close the bar still turns everything off).
