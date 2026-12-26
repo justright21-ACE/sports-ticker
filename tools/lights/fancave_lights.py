@@ -972,6 +972,45 @@ def _adb(args, timeout=15):
         return 'ERR %s' % e
 
 
+# ======================= WHAT EACH CHROMECAST IS ON (Dec 26, Jamie) =======================
+# Some days the Vizios play games (YouTube TV) and only the matchup screen runs the ticker. Every 30 s the hub asks each
+# Chromecast in "screens" (main, stats, bar) which app is in front, over the same adb as Open the bar: BrowseHere = its
+# ticker page; another app = watching (YouTube TV, ESPN...); asleep = off. The remote shows it, can override it, and
+# Open the bar leaves a TV that's playing something alone.
+TV_APPS = {'com.google.android.youtube.tvunplugged': 'YouTube TV', 'com.google.android.youtube.tv': 'YouTube', 'com.espn.gtv': 'ESPN',
+           'com.espn.score_center': 'ESPN', 'com.espn.androidtv': 'ESPN', 'com.netflix.ninja': 'Netflix', 'com.amazon.amazonvideo.livingroom': 'Prime Video',
+           'com.peacocktv.peacockandroid': 'Peacock', 'com.cbs.ott': 'Paramount+', 'com.hulu.livingroomplus': 'Hulu', 'com.disney.disneyplus': 'Disney+',
+           'com.wbd.stream': 'Max', 'com.hbo.hbonow': 'Max', 'com.gotv.nflgamecenter.us.lite': 'NFL', 'com.nfl.gamepass': 'NFL+', 'com.foxsports.android.foxsportsgo': 'FOX Sports',
+           'com.fox.foxone': 'FOX One', 'com.foxsports.videogo': 'FOX Sports', 'com.nbaimd.gametime.nba2011': 'NBA', 'com.bamnetworks.mobile.android.gameday.atbat': 'MLB',
+           'com.google.android.apps.youtube.music': 'YouTube Music', 'com.spotify.tv.android': 'Spotify', 'com.plexapp.android': 'Plex', 'com.sling': 'Sling TV',
+           'com.fubo.firetv.screen': 'Fubo', 'tv.fubo.mobile': 'Fubo', 'com.apple.atve.androidtv.appletv': 'Apple TV'}
+TV_IDLE = ('com.google.android.apps.tv.launcherx', 'com.google.android.tvlauncher', 'com.google.android.leanbacklauncher', 'com.google.android.backdrop',
+           'com.google.android.apps.tv.dreamx')
+
+
+def tv_front(host):
+    """(use, app) for a Chromecast: ('ticker', ''), ('watching', 'YouTube TV'), ('idle', 'Home screen'), ('asleep', ''), or ('?', why)."""
+    dev = host if ':' in host else host + ':5555'
+    out = _adb(['connect', dev], 10)
+    if out == 'NO_ADB':
+        return '?', 'adb missing'
+    if 'connected' not in out or 'unable' in out or 'failed' in out:
+        return '?', 'not reachable'
+    pw = _adb(['-s', dev, 'shell', 'dumpsys power | grep -m1 mWakefulness='], 10)
+    if re.search(r'mWakefulness=(Asleep|Dozing)', pw or ''):
+        return 'asleep', ''
+    t = _adb(['-s', dev, 'shell', 'dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity"'], 12)
+    m = re.search(r' u0 ([\w.]+)/', t or '')
+    if not m:
+        return '?', 'no answer'
+    pkg = m.group(1)
+    if pkg == BROWSER_PKG:
+        return 'ticker', ''
+    if pkg in TV_IDLE or re.search(r'Dreaming', pw or ''):
+        return 'idle', 'Home screen' if pkg != 'com.google.android.backdrop' else 'Screensaver'
+    return 'watching', TV_APPS.get(pkg) or pkg.split('.')[-1].replace('_', ' ').title()
+
+
 def gtv(host, act, url=''):
     """A Chromecast with Google TV: 'open' (wake + the page in BrowseHere) or 'close' (sleep). Returns (ok, words)."""
     dev = host if ':' in host else host + ':5555'
@@ -2100,6 +2139,9 @@ class Watcher:
         self.hold = float(cfg.get('hold_until') or 0)                 # the remote's Hold lights: nothing changes the lights until this time (kept over a restart)
         self.off = bool(cfg.get('lights_off'))
         self.closed = bool(cfg.get('bar_closed', False))                # the bar closed (Open / Close the bar), kept across restarts (Dec 23)
+        self.tvs = {}                                                   # (Dec 26) each Chromecast: {'use', 'app', 'at'} from tv_front
+        self.tv_set = dict(cfg.get('tv_set') or {})                     # the remote's override per screen: 'ticker' / 'watching' ('auto': none)
+        self.ontv = {k: v for k, v in (cfg.get('ontv') or {}).items() if isinstance(v, dict) and time.time() - float(v.get('at', 0)) < 8 * 3600}   # games marked on a TV
         self.loop = None                        # the remote's Lights off: every light off, and nothing turns them on until you tap it again
         self.home_bar = self.home_tv = ''                             # what the home colors last put on the bar / TV lights ('' = not applied)
         self.home_said = ''
@@ -2805,6 +2847,11 @@ class Watcher:
             asyncio.run_coroutine_threadsafe(self.switch_set(act == 'open'), self.loop)
         done = []
         for key in ('main', 'stats', 'bar', 'matchup'):                 # (the Samsung last: on opening it takes a minute)
+            if act == 'open' and key != 'matchup' and self.tv_use(key) == 'watching':   # (Dec 26) a TV playing a game: left alone
+                app = (self.tvs.get(key) or {}).get('app') or 'a game'
+                log('  %s: left alone (watching %s)' % (SCREEN_NAME[key], app))
+                done.append('%s: left alone (on %s)' % (SCREEN_NAME[key].split(' (')[0], app))
+                continue
             ok, words = power_screen(self.cfg, key, act)
             if ok is None:
                 continue
@@ -3362,6 +3409,10 @@ class Watcher:
                'closed': bool(getattr(self, 'closed', False)), 'power': getattr(self, 'power_said', None),
                'showing': 'Lights OFF: nothing turns them on until you tap Lights on' if self.off else 'On hold: nothing changes the lights' if self.held() else 'Movie night: lights down to gold, screens on the marquee' if mv else (('Only %s @ %s%s' % (f['away'], f['home'], ' + your teams' if self.cfg.get('focus_keep_my_teams', True) else '')) if f else
                            ((self.sun['label'] + (' · closest finish now' if self.sun.get('close') else '')) if self.sun and self.sun.get('label') else 'Your teams + big games'))}
+        msg['tvs'] = self.tv_state()                                   # (Dec 26) what each Chromecast is on
+        self.ontv = {k: v for k, v in self.ontv.items() if time.time() - float(v.get('at', 0)) < 8 * 3600}
+        msg['ontv'] = {k: v.get('where') for k, v in self.ontv.items()}
+        msg['ontvL'] = {k: v.get('label', '') for k, v in self.ontv.items()}
         if self.cfg.get('sound'):                                    # the remote shows its Sound row only once sound is turned on here
             msg['sound'] = {'mode': self.cfg.get('sound_mode', 'all'), 'vol': int(self.cfg.get('sound_volume', 9)), 'tools': self.sound.tools()}
 
@@ -3606,6 +3657,25 @@ class Watcher:
                     pass
                 log('quiet hours:', 'on' if self.cfg['quiet_hours'] else 'off', '(remote)')
             self.say()
+        elif cmd == 'tvset' and m.get('screen') in ('main', 'stats', 'bar') and m.get('use') in ('auto', 'ticker', 'watching'):   # (Dec 26) the remote's override
+            if m['use'] == 'auto':
+                self.tv_set.pop(m['screen'], None)
+            else:
+                self.tv_set[m['screen']] = m['use']
+            save_key('tv_set', self.tv_set)
+            log('TVs: %s set to %s (remote)' % (SCREEN_NAME[m['screen']], m['use']))
+            self.say()
+        elif cmd == 'ontv' and m.get('id'):                           # (Dec 26) the remote: this game is on the big TV / a Vizio (or on none)
+            gid, where = str(m['id']), str(m.get('where') or '')
+            if where in ('big', 'left', 'right'):
+                for k in [k for k, v in self.ontv.items() if v.get('where') == where and where != 'big']:
+                    self.ontv.pop(k, None)                              # (a Vizio shows one game at a time)
+                self.ontv[gid] = {'where': where, 'label': str(m.get('label') or '')[:40], 'at': time.time()}
+            else:
+                self.ontv.pop(gid, None)
+            save_key('ontv', self.ontv)
+            log('TVs: %s %s (remote)' % (m.get('label') or gid, {'big': 'on the big TV', 'left': 'on the left Vizio', 'right': 'on the right Vizio'}.get(where, 'not on a TV')))
+            self.say()
         elif cmd == 'power' and m.get('act') in ('open', 'close'):   # the remote's Open the bar / Close the bar (Dec 21)
             threading.Thread(target=self.power, args=(m.get('act'),), daemon=True).start()
             return
@@ -3657,8 +3727,64 @@ class Watcher:
                 continue
             time.sleep(15)
 
+    def tv_use(self, key):
+        """What a screen is on, the remote's override first: 'ticker', 'watching', 'idle', 'asleep' or '?'."""
+        o = self.tv_set.get(key)
+        if o in ('ticker', 'watching'):
+            return o
+        return (self.tvs.get(key) or {}).get('use', '?')
+
+    def tv_state(self):
+        out = {}
+        for key in ('main', 'stats', 'bar'):
+            if not (self.cfg.get('screens') or {}).get(key):
+                continue
+            t = self.tvs.get(key) or {}
+            out[key] = {'use': self.tv_use(key), 'seen': t.get('use', '?'), 'app': t.get('app', ''), 'set': self.tv_set.get(key) or 'auto', 'at': int(t.get('at', 0) * 1000)}
+        return out
+
+    def tv_watch(self):
+        """Runs in a thread: every 30 s, which app each Chromecast has in front. A change goes to the log and the remote.
+        A TV that's back on its ticker page lets go of the game marked on it."""
+        quiet = {}
+        while True:
+            changed = False
+            for key in ('main', 'stats', 'bar'):
+                host = (self.cfg.get('screens') or {}).get(key)
+                if not host:
+                    continue
+                try:
+                    use, app = tv_front(host)
+                except Exception as e:
+                    use, app = '?', type(e).__name__
+                old = self.tvs.get(key) or {}
+                if use == '?' and old.get('use') not in (None, '?') and time.time() - old.get('at', 0) < 120:
+                    continue                                            # (one missed answer on a shaky Wi-Fi: keep what it was for 2 minutes)
+                self.tvs[key] = {'use': use, 'app': app, 'at': time.time()}
+                if (old.get('use'), old.get('app')) != (use, app):
+                    changed = True
+                    if use != '?' or not quiet.get(key):
+                        log('TVs: %s: %s' % (SCREEN_NAME[key], {'ticker': 'its ticker page', 'watching': 'watching ' + app, 'idle': app, 'asleep': 'asleep'}.get(use, 'no answer (%s)' % app)))
+                    quiet[key] = use == '?'
+                where = {'main': 'left', 'stats': 'right'}.get(key)
+                if where and self.tv_use(key) == 'ticker':
+                    drop = [gid for gid, v in self.ontv.items() if v.get('where') == where]
+                    for gid in drop:
+                        self.ontv.pop(gid, None)
+                    if drop:
+                        changed = True
+                        save_key('ontv', self.ontv)
+            if changed:
+                self.say()
+            time.sleep(30)
+
+    async def tvs_loop(self):
+        if not any((self.cfg.get('screens') or {}).get(k) for k in ('main', 'stats', 'bar')):
+            return
+        await asyncio.to_thread(self.tv_watch)
+
     async def remote(self):
-        if not re.match(r'^[a-z0-9]{6,24}$', str(self.cfg.get('remote_code') or '').lower()):
+        if not re(r'^[a-z0-9]{6,24}$', str(self.cfg.get('remote_code') or '').lower()):
             log('remote: no remote_code in lights.json, so a game you hold with the phone remote won\'t flash (the remote shows the code)')
             return
         await asyncio.to_thread(self.remote_listen)
@@ -4201,7 +4327,7 @@ async def cmd_run():
         log('remote: on (holding a game narrows the lights to it%s)' % (' + your teams' if cfg.get('focus_keep_my_teams', True) else ''))
     if cfg.get('sound'):
         log('sound: on (%s, volume %s)%s' % (cfg.get('sound_mode', 'all'), cfg.get('sound_volume', 9), '' if w.sound.tools() else ' but the Termux:API tools are missing: pkg install termux-api'))
-    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote(), w.cr7(), w.fights(), w.illinois(), w.nfl_table(), w.glow_loop(), w.trackers(), w.milestones(), w.sound_loop(), w.health(), w.bar_switch())
+    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote(), w.cr7(), w.fights(), w.illinois(), w.nfl_table(), w.glow_loop(), w.trackers(), w.milestones(), w.sound_loop(), w.health(), w.bar_switch(), w.tvs_loop())
 
 
 def main():

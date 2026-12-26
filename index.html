@@ -6083,7 +6083,30 @@ function muOnce() { var o = MU_ONCE[gotdDay()]; return !o ? null : (typeof o ===
 /* the season default: red zone style while football is on (live NFL / college); nobody inside the 20: the best live football
    game (the Bears / USC first), staying on it till a drive gets close; no football on: the usual picks */
 function muRzSeason() { if (rm.rz !== null) return rm.rz && !CONFIG.muTeam; return !!CONFIG.muRedZone && (CONFIG.muRedZone === true || gotdDay() < CONFIG.muRedZone) && !footballOff(new Date()) && !CONFIG.muTeam; }
+/* ON THE TVs (Dec 26, Jamie): the remote marks a game as on the big TV or a Vizio (the hub keeps the list and says it every
+   time it answers). While another game is live, the matchup screen passes those over and shows the games you aren't watching.
+   A game sent to this screen from the remote still comes; when every live game is on a TV, it shows them as before. */
+var tvOn = {};
+try { tvOn = JSON.parse(localStorage.getItem('fcw_tvon') || '{}') || {}; } catch (e) { tvOn = {}; }
+function tvOnSet(map) {
+  var n = {}, k, was = JSON.stringify(tvOn);
+  for (k in (map || {})) if (/^(big|left|right)$/.test(String(map[k]))) n[String(k)] = String(map[k]);
+  tvOn = n;
+  try { localStorage.setItem('fcw_tvon', JSON.stringify(n)); } catch (e) {}
+  return JSON.stringify(n) !== was;
+}
+function tvOther(g) {                                  // another live game (any sport) that isn't on a TV?
+  for (var lg in state.data) {
+    var L = (state.data[lg] && state.data[lg].games) || [];
+    for (var i = 0; i < L.length; i++) if (L[i].live && L[i].id !== g.id && !tvOn[L[i].id]) return true;
+  }
+  var A = muAll();
+  for (var j = 0; j < A.length; j++) if (A[j].g.live && A[j].g.id !== g.id && !tvOn[A[j].g.id]) return true;
+  return false;
+}
+function tvSkip(g) { return !!(g && tvOn[g.id] && !isFinal(g) && tvOther(g)); }
 function muOnBigTV(x, A) {                            // your team's game (the Bears, USC): you're watching it on the big TV, so the
+  if (x && tvSkip(x.g)) return true;                  // (or a game the remote marked as on a TV, Dec 26)
   if (!CONFIG.muSkipMine || !x || !isMustWatch(x.g, x.lg)) return false;   // red zone screen shows the rest, as long as other football is on
   A = A || muAll();
   for (var i = 0; i < A.length; i++) if ((A[i].lg === 'nfl' || A[i].lg === 'ncaaf') && A[i].g.live && !isMustWatch(A[i].g, A[i].lg) && !muSkipped(A[i].g)) return true;
@@ -6131,7 +6154,7 @@ function muBestFootball() {
   muRzBest = best ? best.g.id : '';
   return best;
 }
-function muSkipped(g) { var o = muOnce(), sk = (o && o.skip) || []; for (var i = 0; i < sk.length; i++) if (muIs(g.teams.away, String(sk[i]).toLowerCase()) || muIs(g.teams.home, String(sk[i]).toLowerCase())) return true; return false; }
+function muSkipped(g) { if (tvSkip(g)) return true; var o = muOnce(), sk = (o && o.skip) || []; for (var i = 0; i < sk.length; i++) if (muIs(g.teams.away, String(sk[i]).toLowerCase()) || muIs(g.teams.home, String(sk[i]).toLowerCase())) return true; return false; }
 var GOTD_FAVS = { ncaab: ['USC', 'WIS'] };                              // + the favorites list (Bulls, Spurs, Hawks, Sox...)
 function gotdDay() { return ymd(new Date(new Date().getTime() - 4 * 3600000)); }
 function gotdPool() {                                   // every head-to-head game today in the ranked sports (not football)
@@ -7473,6 +7496,7 @@ function movieCheck() {              // on start and after a reconnect: is it mo
   });
 }
 function rmMsg(m) {
+  if (m && m.cmd === 'here' && m.from === 'lights' && m.ontv && tvOnSet(m.ontv) && CONFIG.view === 'matchup') { try { rmRedraw(); } catch (e) {} }   // (Dec 26) the games on the TVs
   if (m && m.cmd === 'here' && m.from === 'lights' && m.movie !== undefined) { movieSet(+m.movie > 0, m.game); if (m.closed !== undefined) closedSet(!!m.closed); }   // movie night on / over
   if (m && m.cmd === 'closed') closedSet(!!m.on);                    // the remote's Close the bar / Open the bar (Dec 21)
   if (!m || !m.cmd || m.cmd === 'here') return;

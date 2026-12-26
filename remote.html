@@ -66,6 +66,11 @@
   .sheet .row { display: flex; gap: 8px; margin-top: 8px; } .sheet .row input { flex: 1; }
   .close { float: right; background: none; border: 0; color: #9aa6c4; font-size: 26px; line-height: 1; }
   .note { color: #8a94b0; font-size: 12px; margin: 8px 2px; }
+  .tvr { display: flex; flex-wrap: wrap; align-items: baseline; padding: 10px 14px; border-top: 1px solid #1d2645; } .tvr:first-child { border-top: 0; }
+  .tvr b { width: 96px; font-size: 13px; color: #9aa6c4; } .tvr span { flex: 1; font-size: 14px; font-weight: 700; } .tvr span.w { color: #f5b800; }
+  .tvr .chips { width: 100%; margin-top: 7px; gap: 6px; } .tvr .chip { padding: 5px 11px; font-size: 12px; }
+  .tvon { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px; border-top: 1px solid #1d2645; }
+  .tvon button { background: #26304f; color: #e8ecf6; border: 0; border-radius: 8px; padding: 7px 10px; font-weight: 800; font-size: 12px; }
   .sndl { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #f5b800; margin-right: 6px; }
   /* your teams, at the top */
   .yt .yr { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px; border: 0; border-top: 1px solid #1d2645; background: none; color: #fff; font: inherit; text-align: left; }
@@ -122,6 +127,10 @@
   <button class="alert" id="alert" hidden></button>
   <div class="brow pwr"><button class="glow" id="pOpen">Open the bar</button><button class="glow" id="pClose">Close the bar</button></div>
   <div id="pNote" class="h2s" style="display:block;margin:2px 2px 0;font-size:12px;opacity:.8"></div>
+  <div id="tvBox" hidden>
+    <h2>The TVs <small class="h2s">what each one is on</small></h2>
+    <div class="card" id="tvs"></div>
+  </div>
   <h2>Now showing <button class="ask" id="refresh" aria-label="Ask the screens again">&#8635;</button><button id="reloadTv">Refresh TVs</button></h2>
   <div class="card now"><div id="screens"><div class="none">Looking for screens…</div></div><button class="big" id="normal">BACK TO NORMAL</button></div>
 
@@ -185,6 +194,9 @@
   <h2>Send to</h2>
   <div class="chips" id="to"><button class="chip on" data-v="all">Every screen</button><button class="chip" data-v="main">Main TV</button><button class="chip" data-v="side">Both side TVs</button><button class="chip" data-v="matchup">Matchup</button><button class="chip" data-v="stats">Stats</button><button class="chip" data-v="lights">Lights only</button></div>
   <p class="note" id="toNote">Every TV choice moves the lights to this game too. Lights only leaves the TVs alone.</p>
+  <h2>On a TV <small class="h2s">you're watching it there</small></h2>
+  <div class="chips" id="ontvc"><button class="chip" data-v="">Not on a TV</button><button class="chip" data-v="big">Big TV</button><button class="chip" data-v="left">Left Vizio</button><button class="chip" data-v="right">Right Vizio</button></div>
+  <p class="note">The matchup screen then skips it and shows the games you aren't watching. Saved right away.</p>
   <h2>For</h2>
   <div class="chips" id="hold"><button class="chip" data-v="60">1 min</button><button class="chip on" data-v="300">5 min</button><button class="chip" data-v="900">15 min</button><button class="chip" data-v="final">Until the final</button><button class="chip" data-v="0">Until I say</button></div>
   <button class="big" id="gSend">SEND</button>
@@ -229,7 +241,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-23c';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-26a';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -360,6 +372,7 @@ function drawScreens(msg) {
     drawScreens.pw = lt.power.at; $('pNote').textContent = (lt.power.act === 'open' ? 'Opened: ' : 'Closed: ') + (lt.power.done.length ? lt.power.done.join(' \u00b7 ') : 'no TVs set up yet (screens still go dark / come back)');
   }
   drawLights(lastLights);
+  drawTvs(lastLights);
   $('screens').innerHTML = L.length ? L.map(function (s) {
     var left = s.held ? Math.max(0, Math.round((s.held - Date.now()) / 60000)) : 0;
     var quiet = s.at && Date.now() - s.at > 12 * 60000, who = esc(nm[s.screen] || s.screen) + (s.name ? ' \u00b7 ' + esc(s.name) : '');
@@ -698,8 +711,29 @@ function openGame(g) {
   gPick = g;
   $('gTitle').textContent = g.an + ' at ' + g.hn;
   $('gSub').textContent = (g.state === 'in' ? 'Live \u00b7 ' + g.detail : g.state === 'pre' ? 'Starts ' + clock(g.t) : 'Final') + (g.tv ? ' \u00b7 ' + g.tv : '');
+  chipSet('ontvc', (lastLights && lastLights.ontv && lastLights.ontv[g.id]) || '');
   $('gsheet').className = 'sheet on';
 }
+/* THE TVs (Dec 26): what the hub sees on each Chromecast (every 30 s), the override, and the games marked as on a TV */
+var TV_NM = { main: 'Left Vizio', stats: 'Right Vizio', bar: 'Bar screen' }, TV_W = { big: 'Big TV', left: 'Left Vizio', right: 'Right Vizio' };
+function tvWord(t) { return t.use === 'ticker' ? 'Ticker' : t.use === 'watching' ? 'Watching' + (t.app ? ' \u00b7 ' + t.app : '') : t.use === 'asleep' ? 'Asleep (off)' : t.use === 'idle' ? (t.app || 'Home screen') : 'Not answering'; }
+function drawTvs(lt) {
+  if (!lt || !lt.tvs || !Object.keys(lt.tvs).length) { $('tvBox').hidden = true; return; }
+  $('tvBox').hidden = false;
+  var h = ['main', 'stats', 'bar'].filter(function (k) { return lt.tvs[k]; }).map(function (k) {
+    var t = lt.tvs[k];
+    return '<div class="tvr"><b>' + TV_NM[k] + '</b><span' + (t.use === 'watching' ? ' class="w"' : '') + '>' + esc(tvWord(t)) + (t.set !== 'auto' ? ' (you set it)' : '') + '</span><div class="chips">' +
+      ['auto', 'ticker', 'watching'].map(function (v) { return '<button class="chip' + (t.set === v ? ' on' : '') + '" onclick="tvSet(\'' + k + '\',\'' + v + '\')">' + { auto: 'Auto', ticker: 'Ticker', watching: 'Watching' }[v] + '</button>'; }).join('') + '</div></div>';
+  }).join('');
+  var on = lt.ontv || {}, ids = Object.keys(on);
+  h += ids.length ? '<div class="tvon">' + ids.map(function (id) { return '<button onclick="tvMark(\'' + esc(id) + '\',\'\',\'\')">' + esc((lt.ontvL || {})[id] || 'A game') + ' \u00b7 ' + (TV_W[on[id]] || '') + ' &times;</button>'; }).join('') + '</div>'
+    : '<p class="note" style="padding:0 14px 6px">Watching games on the TVs? Tap a game below and pick its TV: the matchup screen shows the others.</p>';
+  $('tvs').innerHTML = h;
+  if (gPick) chipSet('ontvc', on[gPick.id] || '');
+}
+function tvSet(k, v) { send({ cmd: 'tvset', screen: k, use: v, time: Date.now() }, TV_NM[k] + ': ' + { auto: 'the hub checks it again', ticker: 'counted as its ticker', watching: 'counted as watching a game' }[v]); setTimeout(ping, 1500); }
+function tvMark(id, where, label) { send({ cmd: 'ontv', id: id, where: where, label: label, time: Date.now() }, where ? (label || 'The game') + ' on the ' + TV_W[where] : 'Not on a TV'); setTimeout(ping, 1500); }
+chips('ontvc', function (v) { if (gPick) tvMark(gPick.id, v, gPick.a + ' @ ' + gPick.h); });
 function closeSheets() { $('gsheet').className = 'sheet'; $('setup').className = 'sheet'; }
 $('gSend').onclick = function () { if (gPick) sendGame(gPick); $('gsheet').className = 'sheet'; setTimeout(ping, 1500); };
 $('gClose').onclick = closeSheets;

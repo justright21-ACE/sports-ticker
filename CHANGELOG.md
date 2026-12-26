@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 26 2026: the TVs: what each screen is on, and the games you're watching
+- Every 30 s the tablet asks each Chromecast (left Vizio, right Vizio, bar) which app is in front, over the same adb as Open the bar: its ticker page, watching (YouTube TV, ESPN, ...), the home screen, or asleep. The remote's new THE TVS card shows it, with Auto / Ticker / Watching to override a screen. The log notes each change.
+- Open the bar leaves a Vizio that's playing something alone (Close the bar still turns everything off).
+- In the remote's game panel, ON A TV: Big TV / Left Vizio / Right Vizio. While another game is live, the matchup screen passes the marked games over and shows the ones you aren't watching (a game sent to it from the remote still comes; when every live game is on a TV, it shows them). A Vizio that goes back to its ticker lets go of its game; marks end at the final or after 8 hours.
+- Tablet update needed (the hub), plus REFRESH TVs (matchup screen). Remote build 2026-12-26a.
+
 ## Dec 26 2026: fix: red zone mode missed bowl games
 - On bowl days the matchup screen had two copies of many bowl games: the bowl list's (from the all-college crawl, refreshed every ~2 minutes, without ESPN's down and distance) and the college slate the red zone checks every 20 s. It kept whichever it saw first, the bowl list's, so a team inside the 20 never showed: JMU at the goal line in the Fenway Bowl while the screen stayed on UVA-Northwestern. Now the copy with the live situation wins. Matchup and stats screens. TV-only: REFRESH TVs.
 
