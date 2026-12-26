@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: touchdown lights back to a simple team-color flash
+- Every touchdown the lights show now flashes all the bulbs together in the team's two colors, back and forth: 8 changes, 0.8 s apart (about 6 s). The Bears start on blue. The dance, fight-song and video-beat lights are off for touchdowns. They sent 19 to 37 changes in 10 to 15 s, many under 0.4 s apart (the Bears video's beat: 32 of 37), to every bulb. On a shaky Wi-Fi that's when bulbs fall behind and get benched.
+- The Bears video and its song still play on the TVs; only the lights changed. The remote's Test video uses the same simple flash.
+- `td_simple: false` in lights.json brings the dances back. Wins, game-winners and other shows are unchanged.
+
 ## Dec 25 2026: main ticker prime-time page: more cleanup
 - Each team's panel shows only its leaders; the YARDS / PASS / RUSH / TURNOVERS rows (and shots / FG% etc. for other sports) are on the stats screen.
 - The drive row keeps DOWN and BALL ON (START and PLAYS were often blank dashes).

@@ -77,7 +77,9 @@ DEFAULTS = {
     'auto_update': True,                  # pick up new versions from GitHub by itself
     'opponents': False,                   # in your teams' games: flash for the other team's scores too
     'delay_sec': 0,                       # TV a bit behind? wait this long before flashing (no spoilers)
-    'quick_flashes': 4, 'td_flashes': 10, 'step_sec': 1.2,
+    'quick_flashes': 4, 'td_flashes': 8, 'step_sec': 1.2,
+    'td_simple': True,                    # (Dec 25, Jamie) touchdowns: every bulb together, the team's colors back and forth (td_flashes changes, td_step_sec
+    'td_step_sec': 0.8,                   # apart, about 6 s); no dance, fight song or video-beat lights. Far fewer, slower commands for the bulbs. False: the dances
     'brightness': 100,
     'timezone': 'America/Chicago',
     'screen_follow': True,                # tell the ticker's TVs which game a show is for, so they put it on screen
@@ -1532,7 +1534,7 @@ def re_search(pat, txt):
 CFG_TOP10 = [True]
 CFG_TZ = ['America/Chicago']
 SHOWS = {                             # name: what it looks like
-    'td': 'touchdown: the team colors back and forth, 10 changes',
+    'td': 'touchdown: the team colors back and forth, 8 changes, 0.8 s apart',
     'quick': 'field goal / goal / home run: 4 quick changes',
     'goal': 'hockey goal: the goal lamp (red strobe, a red light spinning around the room, then the team colors)',
     'win': 'your team wins: a white strobe, then the team colors 12 times',
@@ -1998,7 +2000,10 @@ def pattern(kind, cols, cfg, cols2=None):
     alt = lambda n, sec: [((c1, c2)[i % 2] or '', sec) for i in range(n)]
     strobe = lambda n, sec: [('ffffff' if i % 2 == 0 else '', sec) for i in range(n)]
     if kind == 'td':
-        return alt(int(cfg['td_flashes']), st)
+        hh, ss = hsv_of(c1) if c1 else (0, 0)
+        if c2 and ss > 50 and 10 <= hh <= 45:                         # an orange first color (the Bears): start on the blue, like the video
+            c1, c2 = c2, c1
+        return alt(int(cfg['td_flashes']), float(cfg.get('td_step_sec', st)))
     if kind == 'win':
         return strobe(4, 0.35) + alt(12, st)
     if kind == 'gw':
@@ -3216,12 +3221,13 @@ class Watcher:
             return
         self.last[key] = now
         said = kind                                                   # (the call goes by what happened: a touchdown, before it becomes a dance / fight song)
-        if kind == 'td' and self.cfg.get('dance', True):
+        simple = said == 'td' and self.cfg.get('td_simple', True)    # (Dec 25) the plain team-color flash
+        if kind == 'td' and self.cfg.get('dance', True) and not simple:
             kind = 'dance'                                            # every touchdown the lights show (your teams, big games, the game you're holding): a dance
             spec = fight_of(lg, team) if self.cfg.get('fight_songs', True) else None
             if spec:
                 kind, cols2 = 'fight', spec                           # NFL and college: to the team's fight song
-        if said == 'td' and self.cfg.get('clips', True) and clip_file(lg, team.get('abbreviation', '')):
+        if said == 'td' and not simple and self.cfg.get('clips', True) and clip_file(lg, team.get('abbreviation', '')):
             kind, cols2 = 'clip', clip_file(lg, team.get('abbreviation', ''))   # your own video for this team: the lights to its beat (Dec 16)
         label = '%s %s %s' % (lg.upper(), team.get('abbreviation', ''), what)
         if self.movie and now < self.movie:
@@ -3577,7 +3583,8 @@ class Watcher:
             nm = clip_file(lg, ab)
             cols = COLORS.get(lg + ':' + ab) or COLORS.get('nfl:CHI')
             self.seq += 1
-            self.enqueue((0, self.seq, time.time(), time.time(), 'clip' if nm else 'dance', cols, nm, 'TEST %s touchdown (remote)' % ab, None))
+            tk = 'td' if self.cfg.get('td_simple', True) else ('clip' if nm else 'dance')   # (the lights as a real touchdown does them)
+            self.enqueue((0, self.seq, time.time(), time.time(), tk, cols, nm, 'TEST %s touchdown (remote)' % ab, None))
             log('remote: test touchdown,', ('video %s' % nm) if nm else 'no video on the tablet for it (the usual dance)')
         elif cmd == 'normal':
             if self.focus:
