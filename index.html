@@ -1964,6 +1964,7 @@
   .ptv .drv .drt { overflow: hidden; }
   .ptv .drv .ph { margin-bottom: 0.3vh; }
   .ptv .drv .dc { display: inline-block; width: 25%; text-align: center; vertical-align: top; }
+  .ptv .drv.two .dc { width: 50%; }
   .ptv .drv .dc b { display: block; font-size: 2.7vh; line-height: 3.1vh; font-weight: 800; color: #f2f4f8; white-space: nowrap; }
   .ptv .drv .dc i { display: block; font-style: normal; font-size: 1.6vh; line-height: 2vh; color: #9aa4ba; letter-spacing: 0.1vw; }
   .narrow .ptv .drv .dc b { font-size: 2.3vh; } .narrow .ptv .drv .logo { width: 5vh; height: 5vh; } .narrow .ptv .field3 .fsvg { height: 11vh; }
@@ -11242,7 +11243,7 @@ function ptHTML(g, kind, lg) {
     }
     if (!tl.length) html += '<div class="v" style="color:#9FA9BD">No leaders yet</div>';
     var st = det.stats[(cp.team || {}).id];
-    if (!pre && st) {
+    if (!pre && st && CONFIG.view === 'matchup') {                    // Dec 25, Jamie: the main ticker shows just the leaders (the stats screen has the team stats)
       var cells = foot ? [['YARDS', st.totalYards], ['PASS', st.netPassingYards], ['RUSH', st.rushingYards], ['TURNOVERS', st.turnovers]] :
                   hock ? [['SHOTS', st.shotsTotal || st.shots], ['POWER PLAY', st.powerPlayGoals !== undefined && st.powerPlayOpportunities !== undefined ? st.powerPlayGoals + '/' + st.powerPlayOpportunities : undefined],
                           ['FACEOFF %', st.faceoffPercent], ['HITS', st.hits]] :
@@ -11269,7 +11270,7 @@ function ptHTML(g, kind, lg) {
        '<tr><td class="t">' + esc(a.abbreviation) + '</td>' + ra + '<td class="tot">' + esc(scoreOf(g, 'away')) + '</td></tr>' +
        '<tr><td class="t">' + esc(h.abbreviation) + '</td>' + rh + '<td class="tot">' + esc(scoreOf(g, 'home')) + '</td></tr></table>';
   if (foot && !pre) {                                             // under the field: quarter scores, then the latest scores, then head to head
-    var faces = [qtable], scf = scoringFace(g, det, abbrById), h2f = lg === 'nfl' ? h2hFace(g, det) : '';
+    var faces = [qtable], scf = scoringFace(g, det, abbrById), h2f = lg === 'nfl' && CONFIG.view === 'matchup' ? h2hFace(g, det) : '';   // main ticker: no head to head mid-game (Dec 25)
     if (scf) faces.push(scf);
     if (h2f) faces.push(h2f);
     qtable = flipHTML(faces);
@@ -11334,8 +11335,9 @@ function ptHTML(g, kind, lg) {
       if (di.tid && String(di.tid) !== String(s.possession)) di = { start: ballOn, plays: 0 };   // the ball just changed hands: their drive starts here, not the other team's
       var dn = String(s.shortDownDistanceText || s.downDistanceText || '').replace(/ at .*$/i, '');
       var cell = function (v, l) { return '<span class="dc"><b>' + esc(v === undefined || v === null || v === '' ? '–' : String(v)) + '</b><i>' + l + '</i></span>'; };
-      p2 = '<div class="drv">' + logoHTML(offT, lg) + '<div class="drt"><div class="ph">' + (rzOk ? 'RED ZONE · ' : '') + (offAway ? esc(offT.abbreviation) + ' DRIVE <span class="dir">&#9654;</span>' : '<span class="dir">&#9664;</span> ' + esc(offT.abbreviation) + ' DRIVE') + '</div>' +
-           cell(dn, 'DOWN') + cell(di.start, 'START') + cell(ballOn, 'BALL ON') + cell(di.plays, 'PLAYS') + '</div></div>' + field +
+      var two = CONFIG.view !== 'matchup';                              // main ticker: DOWN + BALL ON only (START / PLAYS were often blank; the matchup screen keeps all four)
+      p2 = '<div class="drv' + (two ? ' two' : '') + '">' + logoHTML(offT, lg) + '<div class="drt"><div class="ph">' + (rzOk ? 'RED ZONE · ' : '') + (offAway ? esc(offT.abbreviation) + ' DRIVE <span class="dir">&#9654;</span>' : '<span class="dir">&#9664;</span> ' + esc(offT.abbreviation) + ' DRIVE') + '</div>' +
+           cell(dn, 'DOWN') + (two ? '' : cell(di.start, 'START')) + cell(ballOn, 'BALL ON') + (two ? '' : cell(di.plays, 'PLAYS')) + '</div></div>' + field +
            (s.lastPlay && s.lastPlay.text ? '<div class="note lp"><b>LAST PLAY</b><span>' + esc(wasReversed(s.lastPlay.text) ? 'After review: ' + finalText(s.lastPlay.text) : s.lastPlay.text) + '</span></div>' : '') + qtable;
     } else
     p2 = '<div class="ph">ON THE FIELD' + (rzOk ? ' · RED ZONE' : '') + '</div><div class="dd">' + esc(s.downDistanceText || s.shortDownDistanceText) +

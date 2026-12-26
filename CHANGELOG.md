@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: main ticker prime-time page: more cleanup
+- Each team's panel shows only its leaders; the YARDS / PASS / RUSH / TURNOVERS rows (and shots / FG% etc. for other sports) are on the stats screen.
+- The drive row keeps DOWN and BALL ON (START and PLAYS were often blank dashes).
+- The box under the field rotates quarter scores and the latest scores only; head to head is off during the game (it still shows before kickoff).
+- The matchup and stats screens are unchanged. TV-only: REFRESH TVs.
+
 ## Dec 25 2026: main ticker prime-time page: penalties removed
 - The matchup and stats screens show penalties, so the main ticker's prime-time page drops the PENALTIES line under each team's stats, and the PENALTIES row in its halftime comparison. The matchup screen is unchanged. TV-only: REFRESH TVs.
 
