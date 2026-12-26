@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: possession lights match the jersey each team is wearing
+- Football: the team with the ball shows on the bar lights as its jersey today. Home team (colored jersey): its jersey color on the two outside lights, its other color (or white) in the middle; Bears at home: blue, orange, blue. Road team (white jersey): white, team color, white; Packers on the road: white, green, white. This also keeps two blue teams apart: one of them is always in white.
+- Teams that wear white at home flip it (and their visitors wear color): the Cowboys and LSU to start; add more with "home_white": ["nfl:MIA"] in lights.json.
+- It goes by the usual home-dark / road-white rule, not that day's actual uniform (ESPN doesn't say), so a color-rush or throwback game can be off. Other sports and the touchdown flash are unchanged.
+
 ## Dec 25 2026: touchdown lights back to a simple team-color flash
 - Every touchdown the lights show now flashes all the bulbs together in the team's two colors, back and forth: 8 changes, 0.8 s apart (about 6 s). The Bears start on blue. The dance, fight-song and video-beat lights are off for touchdowns. They sent 19 to 37 changes in 10 to 15 s, many under 0.4 s apart (the Bears video's beat: 32 of 37), to every bulb. On a shaky Wi-Fi that's when bulbs fall behind and get benched.
 - The Bears video and its song still play on the TVs; only the lights changed. The remote's Test video uses the same simple flash.

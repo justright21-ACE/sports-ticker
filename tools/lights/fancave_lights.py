@@ -258,6 +258,36 @@ def team_colors(lg, team):
     return out[:2]
 
 
+HOME_WHITE = {'nfl:DAL', 'ncaaf:LSU'}   # teams that wear white at home (the visitors wear their colors there); add more in lights.json "home_white"
+
+
+def jersey_cols(lg, team, where, cfg=None):
+    """(Dec 25, Jamie) The possession split as the team's jersey today: football's home team in its color (the color on two
+    lights, its other color, or white, on the middle one), the road team in white (white on two, the team color in the middle).
+    A home team that wears white at home (HOME_WHITE / "home_white") flips both teams. Other sports: the team colors as before."""
+    C = team_colors(lg, team)
+    if lg not in ('nfl', 'ncaaf'):
+        return C
+    real = [c for c in C if c and c != 'ffffff']
+    if not real:
+        return C
+    main = real[0]
+    raw = team.get('color')
+    if color_kind(raw) == 'color' and len(real) > 1:                  # the jersey's color: the team color nearest ESPN's main one (the Bears: navy -> the blue)
+        h0 = hsv_of(bulb_color(raw))[0]
+        main = min(real, key=lambda c: min(abs(hsv_of(c)[0] - h0), 360 - abs(hsv_of(c)[0] - h0)))
+    other = next((c for c in C if c and c != main), 'ffffff')
+    return [main, other] if where == 'dark' else ['ffffff', main]
+
+
+def jersey_of(lg, side, which, cfg=None):
+    """'dark' or 'white' for side[which] (football): the home team dark, the visitors white, unless the home team wears white at home."""
+    hw = set(HOME_WHITE) | set((cfg or {}).get('home_white') or [])
+    home_ab = lg + ':' + str(side['home']['team'].get('abbreviation', '')).upper()
+    white_home = home_ab in hw
+    return ('white' if white_home else 'dark') if which == 'home' else ('dark' if white_home else 'white')
+
+
 def hsv_of(h):
     r, g, b = _rgb(h)
     hh, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
@@ -2598,7 +2628,8 @@ class Watcher:
                 rz = pos == str(side[me]['team'].get('id'))
                 opp = pos == str(side[op]['team'].get('id'))
             if pos and not at_break(comp):                            # the team with the ball (the bar lights, Dec 21)
-                pcols = team_colors(lg, side[me]['team']) if pos == str(side[me]['team'].get('id')) else (team_colors(lg, side[op]['team']) if pos == str(side[op]['team'].get('id')) else None)
+                pw = me if pos == str(side[me]['team'].get('id')) else (op if pos == str(side[op]['team'].get('id')) else '')   # (Dec 25: as the jersey it's wearing)
+                pcols = jersey_cols(lg, side[pw]['team'], jersey_of(lg, side, pw, self.cfg), self.cfg) if pw else None
         reg = {'nfl': 4, 'ncaaf': 4, 'nba': 4, 'wnba': 4, 'ncaab': 2, 'nhl': 3, 'mlb': 9}.get(lg, 2)
         close = {'nfl': 8, 'ncaaf': 8, 'nba': 6, 'wnba': 6, 'ncaab': 6, 'nhl': 1, 'mlb': 2}.get(lg, 1)
         secs = clock_secs(comp)
@@ -2650,7 +2681,7 @@ class Watcher:
             self.call_later('Close finish. ' + self.score_words(gid), 'close')
         split = self.rz_split()                                       # split (Dec 21, Jamie): the TV lights follow the leader, the bar lights the ball
         self.amb[gid] = {'lg': lg, 'ab': who, 'neutral': True, 'big': big, 'margin': abs(sa - sh),
-                         'pcols': cols(pside) if pside else None, 'prz': bool(rz),
+                         'pcols': jersey_cols(lg, side[pside]['team'], jersey_of(lg, side, pside, self.cfg), self.cfg) if pside else None, 'prz': bool(rz),
                          'cols': cols(rz) if (rz and not split) else (cols(lead) if lead else cols('away')),
                          'tie2': '' if lead else (cols('home')[0] or 'ffffff'), 'lead': 1 if lead else 0,
                          'rz': bool(rz), 'opp': False, 'tense': tense, 'at': time.time(),
