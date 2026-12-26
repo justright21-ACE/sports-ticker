@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 26 2026: Kwanzaa: falling candles instead of loose flames
+- During Kwanzaa (Dec 26-30) the screens' drifting decorations are lit candles in the kinara's colors (red, black, green), drifting down upright with a gentle sway instead of tumbling. The black ones have a light outline so they show on the dark screen. The twinkling stars and the kinara card are unchanged. TV-only: REFRESH TVs.
+
 ## Dec 25 2026: possession lights match the jersey each team is wearing
 - Football: the team with the ball shows on the bar lights as its jersey today. Home team (colored jersey): its jersey color on the two outside lights, its other color (or white) in the middle; Bears at home: blue, orange, blue. Road team (white jersey): white, team color, white; Packers on the road: white, green, white. This also keeps two blue teams apart: one of them is always in white.
 - Teams that wear white at home flip it (and their visitors wear color): the Cowboys and LSU to start; add more with "home_white": ["nfl:MIA"] in lights.json.

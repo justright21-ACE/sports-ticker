@@ -2584,11 +2584,14 @@
   #holfx { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 30; pointer-events: none; overflow: hidden; }
   #holfx i { position: absolute; display: block; opacity: 0.55; }
   #holfx .hfall { -webkit-animation: holFall 14s linear infinite; animation: holFall 14s linear infinite; }
+  #holfx .hfall.hup { -webkit-animation-name: holDrift; animation-name: holDrift; }
   #holfx .htw { opacity: 0; -webkit-animation: holTw 3s ease-in-out infinite; animation: holTw 3s ease-in-out infinite; }
   #holfx .hfly { -webkit-animation: holFly 18s linear infinite; animation: holFly 18s linear infinite; opacity: 0.75; }
   #holfx .hfly b { display: block; width: 100%; height: 100%; -webkit-animation: holFlap 0.35s ease-in-out infinite alternate; animation: holFlap 0.35s ease-in-out infinite alternate; }
   @-webkit-keyframes holFall { 0% { -webkit-transform: translate(0, -8vh) rotate(0deg); } 50% { -webkit-transform: translate(2.5vw, 50vh) rotate(180deg); } 100% { -webkit-transform: translate(0, 108vh) rotate(360deg); } }
   @keyframes holFall { 0% { transform: translate(0, -8vh) rotate(0deg); } 50% { transform: translate(2.5vw, 50vh) rotate(180deg); } 100% { transform: translate(0, 108vh) rotate(360deg); } }
+  @-webkit-keyframes holDrift { 0% { -webkit-transform: translate(0, -8vh) rotate(-6deg); } 50% { -webkit-transform: translate(2.5vw, 50vh) rotate(6deg); } 100% { -webkit-transform: translate(0, 108vh) rotate(-6deg); } }
+  @keyframes holDrift { 0% { transform: translate(0, -8vh) rotate(-6deg); } 50% { transform: translate(2.5vw, 50vh) rotate(6deg); } 100% { transform: translate(0, 108vh) rotate(-6deg); } }
   @-webkit-keyframes holTw { 0%, 100% { opacity: 0.08; -webkit-transform: scale(0.6); } 50% { opacity: 0.7; -webkit-transform: scale(1); } }
   @keyframes holTw { 0%, 100% { opacity: 0.08; transform: scale(0.6); } 50% { opacity: 0.7; transform: scale(1); } }
   @-webkit-keyframes holFly { 0% { -webkit-transform: translate(-10vw, 0); } 50% { -webkit-transform: translate(55vw, -5vh); } 100% { -webkit-transform: translate(115vw, 3vh); } }
@@ -18088,7 +18091,7 @@ var HOLIDAYS = {
   thanksgiving:{ tag: 'HAPPY THANKSGIVING', title: 'HAPPY THANKSGIVING', sub: '', c: ['#d2691e', '#e0a526', '#a0522d', '#c0392b'], fx: ['leaf'], card: 20, art: 'leaf' },
   xmaseve:     { tag: 'CHRISTMAS EVE', title: 'MERRY CHRISTMAS EVE', sub: '', c: ['#c8102e', '#0f8a3c', '#f5c542', '#ffffff'], fx: ['flake'], card: 15, art: 'flake' },
   christmas:   { tag: 'MERRY CHRISTMAS', title: 'MERRY CHRISTMAS', sub: 'KWANZAA BEGINS TOMORROW', c: ['#c8102e', '#0f8a3c', '#f5c542', '#ffffff'], fx: ['flake'], card: 15, art: 'flake' },
-  kwanzaa:     { tag: 'HAPPY KWANZAA', title: 'HAPPY KWANZAA', sub: '', c: ['#d21034', '#009b48', '#f5c542', '#111111'], strip: ['#d21034', '#111111', '#009b48'], fx: ['flame', 'tw'], card: 20, art: 'kinara' }
+  kwanzaa:     { tag: 'HAPPY KWANZAA', title: 'HAPPY KWANZAA', sub: '', c: ['#d21034', '#009b48', '#f5c542', '#111111'], strip: ['#d21034', '#111111', '#009b48'], fx: ['candle', 'tw'], card: 20, art: 'kinara' }   // (Dec 26, Jamie: candles, not loose flames)
 };
 /* Kwanzaa (Dec 26 - Jan 1, Dec 24 2026 at Jamie's ask): the holiday look carries on past Christmas. One principle of the
    Nguzo Saba each day, one more candle lit on the kinara (the official order: the black center first, then left to right, the reds, then the greens).
@@ -18143,6 +18146,12 @@ function holShape(s, col) {
   if (s === 'petal') return o + '<ellipse cx="50" cy="50" rx="22" ry="40" fill="' + col + '"/></svg>';
   if (s === 'confetti') return o + '<rect x="30" y="10" width="40" height="80" rx="6" fill="' + col + '"/></svg>';
   if (s === 'flame') return o + '<path fill="' + col + '" d="M50 6 C62 26 78 40 78 62 C78 80 66 94 50 94 C34 94 22 80 22 62 C22 46 34 38 38 22 C44 34 48 38 50 6Z"/><path fill="rgba(255,240,180,0.75)" d="M50 46 C56 58 64 64 64 74 C64 84 58 90 50 90 C42 90 36 84 36 74 C36 66 44 60 50 46Z"/></svg>';
+  if (s === 'candle') {                         // a Kwanzaa candle (red, black or green) with its flame; the black one outlined so it shows on the dark screen
+    var dk = col === '#111111';
+    return o + '<path fill="#ffb02e" d="M50 4 C56 14 62 20 62 28 C62 35 57 39 50 39 C43 39 38 35 38 28 C38 21 45 15 50 4Z"/><path fill="rgba(255,240,180,0.85)" d="M50 20 C53 26 56 28 56 32 C56 36 53 38 50 38 C47 38 44 36 44 32 C44 29 48 26 50 20Z"/>' +
+      '<rect x="47.5" y="37" width="5" height="6" fill="#3a2a1a"/><rect x="37" y="42" width="26" height="54" rx="3" fill="' + col + '"' + (dk ? ' stroke="#9a9a9a" stroke-width="3"' : '') + '/>' +
+      '<rect x="41" y="46" width="5" height="44" rx="2" fill="rgba(255,255,255,' + (dk ? '0.18' : '0.25') + ')"/></svg>';
+  }
   if (s === 'bat') return o + '<path fill="' + col + '" d="M50 40 C46 30 42 30 40 36 C30 24 14 22 4 34 C14 36 18 44 16 52 C24 46 34 48 38 56 C42 50 46 50 50 58 C54 50 58 50 62 56 C66 48 76 46 84 52 C82 44 86 36 96 34 C86 22 70 24 60 36 C58 30 54 30 50 40Z"/></svg>';
   return o + '</svg>';
 }
@@ -18209,10 +18218,10 @@ function holidayApply(d) {
     if (t === 'fw') { hol.fw = setInterval(function () { holBurst(c); }, 2600); continue; }
     var n = t === 'bat' ? 5 : (t === 'tw' ? 10 : 14);
     for (i = 0; i < n; i++) {
-      var col = c[i % c.length], sz = (t === 'tw' ? 1.4 + R() * 1.6 : (t === 'bat' ? 4 + R() * 2.5 : 1.8 + R() * 2.2)).toFixed(2), dur = (t === 'bat' ? 14 + R() * 10 : 10 + R() * 9).toFixed(1), del = (-R() * 20).toFixed(1);
+      var col = t === 'candle' ? ['#d21034', '#111111', '#009b48'][i % 3] : c[i % c.length], sz = (t === 'tw' ? 1.4 + R() * 1.6 : (t === 'bat' ? 4 + R() * 2.5 : (t === 'candle' ? 2.8 + R() * 2.2 : 1.8 + R() * 2.2))).toFixed(2), dur = (t === 'bat' ? 14 + R() * 10 : 10 + R() * 9).toFixed(1), del = (-R() * 20).toFixed(1);
       var pos = t === 'tw' ? 'left:' + (R() < 0.5 ? R() * 14 : 86 + R() * 12).toFixed(1) + 'vw;top:' + (11 + R() * 74).toFixed(1) + 'vh;' :
                 (t === 'bat' ? 'left:0;top:' + (12 + R() * 50).toFixed(1) + 'vh;' : 'left:' + (R() * 98).toFixed(1) + 'vw;top:0;');
-      var cls = t === 'tw' ? 'htw' : (t === 'bat' ? 'hfly' : 'hfall');
+      var cls = t === 'tw' ? 'htw' : (t === 'bat' ? 'hfly' : (t === 'candle' ? 'hfall hup' : 'hfall'));   // candles stay upright (a gentle sway)
       html += '<i class="' + cls + '" style="' + pos + 'width:' + sz + 'vh;height:' + sz + 'vh;-webkit-animation-duration:' + dur + 's;animation-duration:' + (t === 'tw' ? (2 + R() * 3).toFixed(1) : dur) + 's;-webkit-animation-delay:' + del + 's;animation-delay:' + del + 's">' +
               (t === 'bat' ? '<b>' + holShape('bat', i % 2 ? '#8a4dff' : '#ff7518') + '</b>' : holShape(t, col)) + '</i>';
     }
