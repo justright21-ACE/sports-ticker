@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: main ticker prime-time page: penalties removed
+- The matchup and stats screens show penalties, so the main ticker's prime-time page drops the PENALTIES line under each team's stats, and the PENALTIES row in its halftime comparison. The matchup screen is unchanged. TV-only: REFRESH TVs.
+
 ## Dec 25 2026: fix: WHAT'S ON THE LINE showed nothing for Rams-Seahawks
 - The card only showed a team whose "if the season ended today" seed changes with this one result. In a tight race one game often doesn't move it (Seattle 7th, the Rams 8th either way by the screen's tiebreak), so both were left off.
 - Now a team that's in the race (ESPN's playoff odds between 1% and 99%) shows where it stands and its odds: "SEAHAWKS NOW #7 SEED ODDS 71%". A win/loss that does change the seed still shows WIN / LOSS (plus the odds). TV-only: REFRESH TVs.

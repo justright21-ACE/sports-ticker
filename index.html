@@ -10873,6 +10873,7 @@ function halfHTML(g, lg, det, ca, ch) {
   for (var i = 0; i < list.length && n < 6; i++) {
     var va = pick(sa, list[i][1]), vh = pick(sh, list[i][1]), how = list[i][2];
     if (va === null || vh === null) continue;
+    if (how === 'pen' && CONFIG.view !== 'matchup') continue;          // Dec 25, Jamie: penalties are on the matchup and stats screens, not the main ticker
     var na = val(va, how), nh = val(vh, how);
     if (isNaN(na) || isNaN(nh)) continue;
     // fewer turnovers = the bigger bar
@@ -11248,7 +11249,7 @@ function ptHTML(g, kind, lg) {
                          [['FG %', st.fieldGoalPct], ['3PT %', st.threePointFieldGoalPct], ['REBOUNDS', st.totalRebounds || st.rebounds], ['TURNOVERS', st.totalTurnovers || st.turnovers]], c2 = '';
       for (var k = 0; k < cells.length; k++) if (cells[k][1] !== undefined) c2 += '<span>' + cells[k][0] + '<b>' + esc(cells[k][1]) + '</b></span>';
       if (c2) html += '<div class="tst">' + c2 + '</div>';
-      var pen = foot ? String(st.totalPenaltiesYards || '').match(/(\d+)\s*-\s*(\d+)/) : null;
+      var pen = foot && CONFIG.view === 'matchup' ? String(st.totalPenaltiesYards || '').match(/(\d+)\s*-\s*(\d+)/) : null;   // Dec 25, Jamie: main ticker drops penalties (the matchup + stats screens show them)
       if (pen) html += '<div class="tst pen"><span>PENALTIES<b>' + pen[1] + ' for ' + pen[2] + ' yds</b></span></div>';
     }
     return html + injHTML(g, cp, pre, cp === ch);
