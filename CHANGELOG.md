@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 25 2026: fix: WHAT'S ON THE LINE showed nothing for Rams-Seahawks
+- The card only showed a team whose "if the season ended today" seed changes with this one result. In a tight race one game often doesn't move it (Seattle 7th, the Rams 8th either way by the screen's tiebreak), so both were left off.
+- Now a team that's in the race (ESPN's playoff odds between 1% and 99%) shows where it stands and its odds: "SEAHAWKS NOW #7 SEED ODDS 71%". A win/loss that does change the seed still shows WIN / LOSS (plus the odds). TV-only: REFRESH TVs.
+
 ## Dec 25 2026: WHAT'S ON THE LINE for any game on the matchup screen (late season)
 - A game that isn't one of your teams' now shows WHAT'S ON THE LINE: for each team still alive whose win and loss land in different places, "SEAHAWKS  WIN #1 SEED  LOSS #6 SEED". If neither team has anything riding on it, there's no card.
 - Only late in the season: the NFL's last 4 weeks (Weeks 15-18), and the last month of the NBA (from Mar 13), WNBA (from Aug 12) and MLB (from Aug 28) regular seasons.

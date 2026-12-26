@@ -7982,10 +7982,13 @@ function stakesFor(g, lg) {
   var teams = [], sides = [[A, g.teams.away], [H, g.teams.home]], j;  // for both teams: each one still alive whose win and loss land in different places
   for (j = 0; j < 2; j++) {
     if (teamOut(lg, sides[j][0])) continue;
-    var x = stakesOne(g, lg, sides[j][0], A, H), w = null, l = null, wl = null;
+    var x = stakesOne(g, lg, sides[j][0], A, H), w = null, l = null, wl = null, nw = null, po = null;
     if (!x) continue;
-    for (var q = 0; q < x.parts.length; q++) { var pt = x.parts[q]; if (pt.k === 'WITH A WIN') w = pt; else if (pt.k === 'WITH A LOSS') l = pt; else if (pt.k === 'WIN OR LOSE') wl = pt; }
-    if (w && l) teams.push({ name: String(sides[j][1].short || sides[j][0]).toUpperCase(), parts: [{ k: 'WIN', v: w.v, cls: w.cls }, { k: 'LOSS', v: l.v, cls: l.cls }] });
+    for (var q = 0; q < x.parts.length; q++) { var pt = x.parts[q]; if (pt.k === 'WITH A WIN') w = pt; else if (pt.k === 'WITH A LOSS') l = pt; else if (pt.k === 'WIN OR LOSE') wl = pt; else if (pt.k === 'NOW' || pt.k === 'AS IT STANDS') nw = pt; else if (pt.cls === 'po') po = pt; }
+    var nm = String(sides[j][1].short || sides[j][0]).toUpperCase();
+    if (w && l) teams.push({ name: nm, parts: [{ k: 'WIN', v: w.v, cls: w.cls }, { k: 'LOSS', v: l.v, cls: l.cls }].concat(po ? [{ k: 'ODDS', v: po.v, cls: 'po' }] : []) });
+    else if (po) teams.push({ name: nm, parts: (nw ? [{ k: 'NOW', v: nw.v, cls: nw.cls }] : []).concat([{ k: 'ODDS', v: po.v, cls: 'po' }]) });   // in the race, but one game doesn't
+                                                                      // move the "if it ended today" seeds (Dec 25: Rams-Seahawks showed nothing): where they stand + ESPN's odds
   }
   return teams.length ? { both: teams } : null;
 }
