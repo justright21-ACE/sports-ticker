@@ -5976,7 +5976,18 @@ function buildPages() {
    the next one. */
 var muPin = '', muExtra = { at: 0, games: [] };
 function muAll() {
-  var out = [], seen = {}, add = function (L, lg) { for (var i = 0; i < (L || []).length; i++) if (!seen[L[i].id]) { seen[L[i].id] = 1; out.push({ g: L[i], lg: lg }); } };
+  var out = [], seen = {}, add = function (L, lg) {
+    for (var i = 0; i < (L || []).length; i++) {
+      var g = L[i];
+      if (!seen[g.id]) { seen[g.id] = out.length + 1; out.push({ g: g, lg: lg }); continue; }
+      var o = out[seen[g.id] - 1];                     // (Dec 26: JMU at the goal line in the Fenway Bowl, the screen stayed put) a copy without
+      if (!o.g.raw && g.raw) {                         // ESPN's full feed (the bowl list's, from the crawl, ~2 min old) gives way to one with it (the
+        if (!g.tag && o.g.tag) g.tag = o.g.tag;        // college slate, every 20 s in the red zone): the down, the spot, isRedZone
+        if (!g.note && o.g.note) g.note = o.g.note;
+        o.g = g;
+      }
+    }
+  };
   add(state.data.nfl && state.data.nfl.games, 'nfl');
   add(state.data.ncaaf && state.data.ncaaf.games, 'ncaaf');
   try { add(cfbGames(), 'ncaaf'); add(bowlGames(), 'ncaaf'); } catch (e) {}

@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 26 2026: fix: red zone mode missed bowl games
+- On bowl days the matchup screen had two copies of many bowl games: the bowl list's (from the all-college crawl, refreshed every ~2 minutes, without ESPN's down and distance) and the college slate the red zone checks every 20 s. It kept whichever it saw first, the bowl list's, so a team inside the 20 never showed: JMU at the goal line in the Fenway Bowl while the screen stayed on UVA-Northwestern. Now the copy with the live situation wins. Matchup and stats screens. TV-only: REFRESH TVs.
+
 ## Dec 26 2026: Kwanzaa: falling candles instead of loose flames
 - During Kwanzaa (Dec 26-30) the screens' drifting decorations are lit candles in the kinara's colors (red, black, green), drifting down upright with a gentle sway instead of tumbling. The black ones have a light outline so they show on the dark screen. The twinkling stars and the kinara card are unchanged. TV-only: REFRESH TVs.
 
