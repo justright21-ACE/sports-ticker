@@ -35,6 +35,7 @@ Each game show also tells the ticker's screens
 which game it's for (a short note through ntfy.sh), so the TVs jump to that game. Updates itself from GitHub every 6 hours.
 """
 import asyncio
+import traceback
 import hashlib
 import mimetypes
 import random
@@ -2144,6 +2145,8 @@ class Watcher:
         self.hold = float(cfg.get('hold_until') or 0)                 # the remote's Hold lights: nothing changes the lights until this time (kept over a restart)
         self.off = bool(cfg.get('lights_off'))
         self.closed = bool(cfg.get('bar_closed', False))                # the bar closed (Open / Close the bar), kept across restarts (Dec 23)
+        self.beat = {}                                                  # (Dec 26) heartbeats of the long-running jobs
+        self.job_err = {}                                               # (Dec 26) job name -> {'at', 'err', 'n'}: crashed and restarted
         self.jflip = {k: v for k, v in (cfg.get('jflip') or {}).items() if time.time() - float(v) < 12 * 3600}   # (Dec 26) games whose jerseys are flipped (remote)
         self.tvs = {}                                                   # (Dec 26) each Chromecast: {'use', 'app', 'at'} from tv_front
         self.tv_set = dict(cfg.get('tv_set') or {})                     # the remote's override per screen: 'ticker' / 'watching' ('auto': none)
@@ -3840,6 +3843,7 @@ class Watcher:
                     log('ESPN', lg, 'failed:', type(e).__name__, e)
                     self.espn_bad[lg] = self.espn_bad.get(lg, 0) + 1
                     self.next_at[lg] = now + 30
+            self.beat['poll'] = time.time()                            # (Dec 26) the health check's sign the score loop is alive
             await asyncio.sleep(2)
 
     async def sound_loop(self):
@@ -4138,6 +4142,13 @@ class Watcher:
             items.append({'name': 'Scores feed', 'level': 'yellow', 'why': 'last read %s ago' % mins(now - last)})
         else:
             items.append({'name': 'Scores feed', 'level': 'green', 'why': 'reading' if last else 'starting'})
+        pb = self.beat.get('poll')
+        if pb and now - pb > 120:                                      # (Dec 26: the score loop died with the lights for 16 minutes and the remote only said "yellow")
+            items.append({'name': 'Score checks', 'level': 'red', 'why': 'stopped %s ago on the tablet (they restart on their own; if this stays red, run ~/fancave-lights/start.sh)' % mins(now - pb)})
+        recent = [(k, v) for k, v in self.job_err.items() if now - v['at'] < 30 * 60]
+        if recent:
+            k, v = max(recent, key=lambda kv: kv[1]['at'])
+            items.append({'name': 'Tablet', 'level': 'yellow', 'why': '%s hit an error %s ago and restarted itself (%s)%s' % (k, mins(now - v['at']), v['err'][:80], '' if len(recent) == 1 else ' (+%d more)' % (len(recent) - 1))})
         up = 'running %s' % mins(now - self.started)
         if self.upd['at'] and self.upd['res'] != 'up to date':
             items.append({'name': 'Tablet', 'level': 'yellow', 'why': up + ' · last update check ' + self.upd['res']})
@@ -4344,7 +4355,33 @@ async def cmd_run():
         log('remote: on (holding a game narrows the lights to it%s)' % (' + your teams' if cfg.get('focus_keep_my_teams', True) else ''))
     if cfg.get('sound'):
         log('sound: on (%s, volume %s)%s' % (cfg.get('sound_mode', 'all'), cfg.get('sound_volume', 9), '' if w.sound.tools() else ' but the Termux:API tools are missing: pkg install termux-api'))
-    await asyncio.gather(w.poll(), w.shows(), w.records(), w.updates(), w.remote(), w.cr7(), w.fights(), w.illinois(), w.nfl_table(), w.glow_loop(), w.trackers(), w.milestones(), w.sound_loop(), w.health(), w.bar_switch(), w.tvs_loop())
+    jobs = [('the score checks', w.poll), ('the light shows', w.shows), ('records', w.records), ('updates', w.updates), ('the remote', w.remote), ('Ronaldo', w.cr7),
+            ('fights', w.fights), ('Illinois', w.illinois), ('the NFL table', w.nfl_table), ('the glow', w.glow_loop), ('trackers', w.trackers),
+            ('milestones', w.milestones), ('sound', w.sound_loop), ('the health check', w.health), ('the bar switch', w.bar_switch), ('the TV checks', w.tvs_loop)]
+    await asyncio.gather(*[supervise(w, nm, fn) for nm, fn in jobs])
+
+
+async def supervise(w, name, fn):
+    """(Dec 26) Runs one of the hub's jobs and starts it again if it crashes, so one bug can't stop the rest (a broken line in the
+    remote's job took the lights and the score checks down for 16 minutes). Waits 15 s, 30 s... (at most 5 minutes) between tries;
+    the log gets the error and the line it came from, the remote's health list says it restarted."""
+    fails = 0
+    while True:
+        t0 = time.time()
+        try:
+            await fn()
+            return                                                     # (a job that ends on its own, e.g. nothing to do, stays ended)
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:
+            fails = fails + 1 if time.time() - t0 < 600 else 1
+            wait = min(300, 15 * fails)
+            tb = traceback.extract_tb(e.__traceback__)
+            where = ('line %d (%s)' % (tb[-1].lineno, tb[-1].name)) if tb else ''
+            err = '%s: %s %s' % (type(e).__name__, e, where)
+            log('%s stopped: %s; starting it again in %d s' % (name, err, wait))
+            w.job_err[name] = {'at': time.time(), 'err': err, 'n': fails}
+            await asyncio.sleep(wait)
 
 
 def main():

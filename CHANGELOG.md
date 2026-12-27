@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 26 2026: the tablet's jobs restart themselves
+- Each of the tablet program's jobs (score checks, light shows, glow, the remote, TV checks...) now restarts itself if it crashes (after 15 s, then 30 s, up to 5 minutes), and the others keep running. Today one broken line in the remote's job stopped the lights and score checks for 16 minutes.
+- The remote's health bar: Score checks turns red if the score loop hasn't run for 2 minutes; Tablet turns yellow for 30 minutes after a job restarts, with the error and its line. The log says "<job> stopped: ... starting it again in N s". Tablet update needed.
+
 ## Dec 26 2026: matchup screen: who gets the ball to start the 2nd half
 - At halftime, and in the 3rd quarter until the kickoff, the row under the channel says "2ND HALF: PACKERS RECEIVE" (gold, with a football) in place of the weather / crew. It's the team that didn't have the ball first (from ESPN's drives), which is who receives in nearly every game. TV-only: REFRESH TVs.
 
