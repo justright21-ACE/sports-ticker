@@ -594,6 +594,58 @@ function seeded(L, salt, skip) {                      // the same pick all day
   var M = L.filter(function (x) { return skip.indexOf(x.n) < 0; });
   return M.length ? M[h % M.length] : null;
 }
+/* (Dec 27, Jamie: "if football is on, it leads everything") Football first for the drinks and the colors:
+   1. one of your football teams live; 2. any other football game live: the best one (the same idea as the remote's
+   65" pick: your fantasy players, matters for the Bears, good teams, close late, no blowouts), and it sticks unless
+   another is clearly better; 3. one of your football teams playing later today (game day all day); 4. football
+   starting within 3 hours: the best of the next kickoffs; 5. your football team's game that just ended (90 minutes).
+   Only with no football on (or the seasons over) do the Bulls, Spurs, Blackhawks and White Sox get the drink of the day. */
+var FOOT = { id: '' }, FANT = { at: 0, P: [] };
+function fantLoad() {
+  if (now() - FANT.at < 30 * 60000) return; FANT.at = now();
+  getJSON('data/fantasy.json?t=' + Math.floor(now() / 1800000), function (err, d) { FANT.P = !err && d && d.players && (!d.until || Date.parse(d.until) > now()) ? d.players : []; });
+}
+function footScore(g) {
+  var sc = 0, pa = pct(g.lg, g.a.rec), ph = pct(g.lg, g.h.rec), i;
+  if (pa !== null && ph !== null) sc += (pa + ph) * 20 + Math.min(pa, ph) * 20;
+  if (g.a.rank && g.h.rank) sc += 20; else if (g.a.rank || g.h.rank) sc += 8;
+  if (g.post || /Bowl|CFP|Playoff|Championship/i.test(g.note || '')) sc += 15;
+  if (new Date(g.t).getHours() >= 19) sc += 10;                                       // prime time
+  var R = (S.race && S.race.root) || []; for (i = 0; i < R.length; i++) if (g.lg === 'nfl' && R[i].a === g.a.ab && R[i].h === g.h.ab) sc += 35;
+  for (i = 0; i < FANT.P.length; i++) if (g.lg === 'nfl' && FANT.P[i].start && (FANT.P[i].team === g.a.ab || FANT.P[i].team === g.h.ab)) sc += /^(K|DEF)$/.test(FANT.P[i].pos) ? 7 : 14;
+  if (g.state === 'in') {
+    var m = Math.abs((+g.a.sc || 0) - (+g.h.sc || 0)), p = g.per || 0;
+    sc = sc * 0.6 + (p >= 5 ? 70 : p === 4 && m <= 3 ? 60 : p === 4 && m <= 8 ? 45 : p >= 3 && m <= 7 ? 15 : 0) - (p >= 3 && m >= 17 ? 40 : p === 2 && m >= 21 ? 25 : 0);
+  }
+  return sc;
+}
+function footNeutral(g) {                             // a football game that isn't yours: the home team's city leads, the visitors get the second drink
+  return { f: [g.lg, g.h.ab, (g.a.nick || g.a.nm) + ' at ' + (g.h.nick || g.h.nm), String(g.h.nick || g.h.nm).toUpperCase()], g: g, rank: 99, me: g.h, op: g.a, neutral: true };
+}
+function footBest(L) {
+  if (!L.length) return null;
+  L = L.map(function (g) { return { g: g, sc: footScore(g) }; }).sort(function (x, y) { return y.sc - x.sc; });
+  var cur = null; for (var i = 0; i < L.length; i++) if (L[i].g.id === FOOT.id) cur = L[i];
+  var top = cur && L[0].sc - cur.sc < 15 ? cur : L[0];                                 // (no ping-pong)
+  FOOT.id = top.g.id;
+  return footNeutral(top.g);
+}
+function footToday(mineOf) {
+  var F = S.games.filter(function (g) { return g.lg === 'nfl' || g.lg === 'ncaaf'; });
+  if (!F.length) return null;
+  var M = mineOf.filter(function (x) { return x.g.lg === 'nfl' || x.g.lg === 'ncaaf'; });
+  var x = M.filter(function (c) { return c.g.state === 'in'; })[0];
+  if (x) return x;
+  var live = F.filter(function (g) { return g.state === 'in'; });
+  if (live.length) return footBest(live);
+  x = M.filter(function (c) { return c.g.state === 'pre'; }).sort(function (a, b) { return a.g.t - b.g.t; })[0];
+  var post = M.filter(function (c) { return c.g.state === 'post' && now() - (S.endAt[c.g.id] || c.g.t) < 90 * 60000; })[0];
+  if (post && (!x || x.g.t - now() > 90 * 60000)) return post;
+  if (x) return x;
+  var soon = F.filter(function (g) { return g.state === 'pre' && g.t - now() < 3 * 3600000; });
+  if (soon.length) { var t0 = Math.min.apply(null, soon.map(function (g) { return g.t; })); return footBest(soon.filter(function (g) { return g.t - t0 < 30 * 60000; })); }
+  return null;
+}
 function today() {                                    // the game of yours the bar is on right now, or null (Dec 20: it changes through the day)
   var C = [];                                         // 1. one of yours live (your order breaks a tie); 2. the one that just ended, for 90 minutes,
   S.games.forEach(function (g) {                      //    unless the next one starts within 90 minutes; 3. the next one today
@@ -602,6 +654,9 @@ function today() {                                    // the game of yours the b
       break;
     }
   });
+  fantLoad();
+  var ft = footToday(C);                              // (Dec 27) football leads
+  if (ft) return ft;
   var live = C.filter(function (x) { return x.g.state === 'in'; }).sort(function (x, y) { return x.rank - y.rank; })[0];
   if (live) return live;
   var pre = C.filter(function (x) { return x.g.state === 'pre'; }).sort(function (x, y) { return (x.g.t - y.g.t) || (x.rank - y.rank); })[0];
@@ -639,11 +694,12 @@ function featured() {                                 // the three drinks up fro
   var pick = S.bar && S.bar.dotd ? findDrink(P, [S.bar.dotd], []) : null;
   var c1 = !pick && td ? cityPick(P, td.g.lg, td.me.ab, used, 'me') : null;
   var d1 = pick || (c1 && c1.d) || (td ? teamDrink(L, td.g.lg, td.me, used) : null) || (cityPick(P, 'nfl', 'CHI', used, 'home') || {}).d || seeded(L, 'a', used);
-  var when = td ? 'For ' + td.f[2] + ' ' + (td.g.state === 'in' ? 'game time' : td.g.state === 'post' ? 'after the game' : 'game day') + '.' : (pick ? 'Tonight\u2019s pick.' : 'Picked for today.');
+  var when = td ? (td.neutral ? 'For ' + td.f[2] + (td.g.state === 'in' ? ', on now.' : ' at ' + clock(td.g.t) + '.') : 'For ' + td.f[2] + ' ' + (td.g.state === 'in' ? 'game time' : td.g.state === 'post' ? 'after the game' : 'game day') + '.') : (pick ? 'Tonight\u2019s pick.' : 'Picked for today.');
   if (d1) { used.push(d1.n); out.push({ k: 'DRINK OF THE DAY', big: td ? td.f[3] + ' ' + d1.n : d1.n, d: d1, why: c1 ? c1.why + ' ' + when : when }); }
   var c2 = td ? cityPick(P, td.g.lg, td.op.ab, used, 'op') : null;
   var d2 = (c2 && c2.d) || (td ? teamDrink(L, td.g.lg, td.op, used) : null);
-  if (d2) { used.push(d2.n); out.push({ k: 'THE OPPONENT', big: String(td.op.nick || td.op.nm).toUpperCase() + ' ' + d2.n, d: d2, why: c2 ? c2.why + ' For anyone rooting the other way.' : 'For anyone rooting the other way. It changes with whoever ' + (td.f[2] === 'USC' ? 'USC plays' : 'the ' + td.f[2] + ' play') + '.' }); }
+  if (d2 && td.neutral) { used.push(d2.n); out.push({ k: 'THE VISITORS', big: String(td.op.nick || td.op.nm).toUpperCase() + ' ' + d2.n, d: d2, why: (c2 ? c2.why + ' ' : '') + 'For the ' + (td.op.nick || td.op.nm) + ' side of the room.' }); }
+  else if (d2) { used.push(d2.n); out.push({ k: 'THE OPPONENT', big: String(td.op.nick || td.op.nm).toUpperCase() + ' ' + d2.n, d: d2, why: c2 ? c2.why + ' For anyone rooting the other way.' : 'For anyone rooting the other way. It changes with whoever ' + (td.f[2] === 'USC' ? 'USC plays' : 'the ' + td.f[2] + ' play') + '.' }); }
   else { d2 = seeded(L, 'b', used); if (d2) { used.push(d2.n); out.push({ k: 'HOUSE PICK', big: d2.n, d: d2, why: 'A different one every day.' }); } }
   var d3 = findDrink(L, CLASSIC, used) || seeded(L, 'c', used);
   if (d3) out.push({ k: 'CHICAGO CLASSIC', big: d3.n, d: d3, why: d3.n === 'Southside' ? 'Born on the South Side, the story goes.' : 'A classic, Chicago style.' });
