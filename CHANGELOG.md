@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 26 2026: pre-update checks (tools/check)
+- `sh tools/check/run.sh` runs every check before an update goes out: the ES5 check on index.html and bar.html, the tablet program for ~25 s with fake lights and a fake live Bears game (tools/check/hub_smoke.py: fails if any job crashes, the web server or health report doesn't answer, or the lights get no commands), and every page loaded in a test browser (tools/check/screens.js: fails on any script error). With today's broken line put back, the hub check fails and names it. Nothing changes on the TVs or the tablet.
+
 ## Dec 26 2026: the tablet's jobs restart themselves
 - Each of the tablet program's jobs (score checks, light shows, glow, the remote, TV checks...) now restarts itself if it crashes (after 15 s, then 30 s, up to 5 minutes), and the others keep running. Today one broken line in the remote's job stopped the lights and score checks for 16 minutes.
 - The remote's health bar: Score checks turns red if the score loop hasn't run for 2 minutes; Tablet turns yellow for 30 minutes after a job restarts, with the error and its line. The log says "<job> stopped: ... starting it again in N s". Tablet update needed.
