@@ -3591,6 +3591,24 @@ class Watcher:
             self.next_at[m['lg']] = 0                                 # look at that league right away
             log('remote: focused on', m['lg'].upper(), m.get('away'), '@', m.get('home'), 'for %d min' % round(hold / 60))
             self.say()
+        elif cmd == 'clinch' and m.get('team'):                      # (Dec 26) a screen saw a clinch from a game that just ended (or the dress rehearsal)
+            lg, ab = str(m.get('lg') or 'nfl'), str(m.get('team')).upper()
+            done = self.__dict__.setdefault('clinch_done', {})
+            key = '%s:%s:%s' % (lg, ab, m.get('lvl', ''))
+            if key in done and time.time() - done[key] < 6 * 3600:
+                return
+            done[key] = time.time()
+            what = str(m.get('what') or 'clinched').upper()
+            team = {'abbreviation': ab, 'color': m.get('color') or '', 'alternateColor': m.get('alt') or ''}
+            log('clinched: %s %s %s' % (lg.upper(), ab, what))
+            if (self.movie and time.time() < self.movie) or self.held() or self.off:
+                return
+            if self.mine(lg, ab) or lg + ':' + ab in COLORS:
+                self.add(lg, 'clinch:' + key, team, 'CLINCHED ' + what, 'win', 0)
+            else:
+                self.seq += 1
+                now = time.time()
+                self.enqueue((1, self.seq, now, now, 'mutd', team_colors(lg, team), None, '%s %s clinched (screens)' % (lg.upper(), ab), None))
         elif cmd == 'celebrate' and m.get('team'):                   # a screen's big moment for your team (Selection Day: in the Playoff)
             lg, ab = str(m.get('lg') or ''), str(m.get('team')).upper()
             if self.mine(lg, ab) or lg + ':' + ab in COLORS:

@@ -2036,6 +2036,13 @@
   .ptv.mu .muwx { position: absolute; left: 32vw; right: 32vw; top: 47.6vh; z-index: 3; text-align: center; font-size: 3.2vh; color: #dfe6f5;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.05vw; }
   .ptv.mu.mlbon .muwx { top: 20.4vh; font-size: 2.6vh; }
+  .clinchfx { position: fixed; left: 0; right: 0; top: 34vh; z-index: 60; text-align: center; -webkit-animation: clinchIn 12.5s ease forwards; animation: clinchIn 12.5s ease forwards; }
+  .clinchfx .clb { display: inline-block; min-width: 56vw; padding: 2.4vh 4vw 2.8vh; border-top: 0.8vh solid; border-bottom: 0.8vh solid; box-shadow: 0 2vh 6vh rgba(0,0,0,0.6); }
+  .clinchfx .clk1 { font-size: 4vh; font-weight: 900; letter-spacing: 1.2vw; color: #f5b800; text-shadow: 0 0.4vh 1vh rgba(0,0,0,0.6); }
+  .clinchfx .clk2 { font-size: 11vh; font-weight: 900; line-height: 1.05; color: #fff; letter-spacing: 0.3vw; text-shadow: 0 0.6vh 1.6vh rgba(0,0,0,0.6); }
+  .clinchfx .clk3 { font-size: 4.4vh; font-weight: 800; color: #fff; letter-spacing: 0.3vw; opacity: 0.92; }
+  @-webkit-keyframes clinchIn { 0% { opacity: 0; -webkit-transform: scale(0.85); } 5% { opacity: 1; -webkit-transform: scale(1.03); } 8% { -webkit-transform: scale(1); } 92% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes clinchIn { 0% { opacity: 0; transform: scale(0.85); } 5% { opacity: 1; transform: scale(1.03); } 8% { transform: scale(1); } 92% { opacity: 1; } 100% { opacity: 0; } }
   .ptv.mu .muwx.mukick { color: #f5b800; font-weight: 800; letter-spacing: 0.08vw; }
   .ptv.mu .muwx.mukick svg { width: 3.6vh; height: 2.4vh; margin-right: 0.8vw; vertical-align: -0.3vh; }
   .ptv.mu .muwx.mucrew { color: #c9d0e0; font-weight: 600; font-size: 2.6vh; padding-top: 0.4vh; letter-spacing: 0; left: 33.5vw; right: 33.5vw; }
@@ -7581,6 +7588,7 @@ function rmMsg(m) {
   if (m && m.cmd === 'closed') closedSet(!!m.on);                    // the remote's Close the bar / Open the bar (Dec 21)
   if (!m || !m.cmd || m.cmd === 'here') return;
   if (m.cmd === 'score') return hubScore(m);                           // one trigger (Dec 14)
+  if (m.cmd === 'clinch') { if (m.from !== rm.id) clinchShow(m); return; }   // (Dec 26) another screen (or the dress rehearsal) saw a clinch
   if (m.cmd === 'turnover' || m.cmd === 'mutd') return;               // (for the tablet's lights)
   if (m.cmd === 'ping') return rmSay();
   if (!rmFor(m.to)) return;
@@ -17137,6 +17145,67 @@ function nflConfs() {                                  // the standings as confe
   }
   return out;
 }
+/* CLINCHED (Dec 26, Jamie): when a game that just ended clinches a playoff spot, the division, the bye or home field for one
+   of your teams (whatever game did it), or for a team in the game on the matchup screen, the main ticker and the matchup
+   screen show a CLINCHED banner for 12 s and the lights celebrate (your teams: the win show; others: a short flash). Levels
+   from ESPN's clinch marks plus the same worst-case math as the clinching lines, today's finals counted. The first look after
+   a screen loads only notes where everyone stands (no banner for an old clinch). ?clinch=0 off */
+var clinchSeen = null, clinchShown = {}, clinchFin = {}, clinchFinAt = 0;
+function nflClinchLevels() {
+  var C = nflConfs(), out = {}, i, j, q;
+  for (i = 0; i < C.length; i++) for (j = 0; j < C[i].length; j++) for (q = 0; q < C[i][j].rows.length; q++) {
+    var r = C[i][j].rows[q], cl = String(r.clinch || '').toLowerCase(), lv = cl === '*' ? 4 : (cl === 'z' ? 3 : (cl === 'y' ? 2 : (cl === 'x' ? 1 : 0)));
+    if (lv < 2 && nflDivClinched(C[i], r)) lv = 2;
+    if (lv < 1 && nflSpotClinched(C[i], r)) lv = 1;
+    out[r.ab] = { lv: lv, nm: r.nm, div: C[i][j].title, team: r.team };
+  }
+  return out;
+}
+function clinchWhat(lv, div) { return lv >= 4 ? 'HOME FIELD THROUGH THE PLAYOFFS' : (lv === 3 ? 'A FIRST-ROUND BYE' : (lv === 2 ? String(div || 'THE DIVISION').toUpperCase() + ' CHAMPIONS' : 'A PLAYOFF SPOT')); }
+function clinchCheck() {
+  if (/[?&]clinch=0/.test(location.search) || rmScreen() === 'stats' || seasonPhase.nfl !== 2 || !standCache.nfl || !nflWk || !nflWk.games) return;
+  var now = new Date().getTime(), fresh = [], i, k;
+  for (i = 0; i < nflWk.games.length; i++) {                         // games that just went final (since the last look)
+    var g = nflWk.games[i], gk = g.a + '@' + g.h;
+    if (g.st !== 'post') continue;
+    if (!clinchFin[gk]) { clinchFin[gk] = now; if (clinchSeen) { fresh.push(g); clinchFinAt = now; } }
+  }
+  var L = nflClinchLevels();
+  if (!Object.keys(L).length) return;
+  if (!clinchSeen) { clinchSeen = {}; for (k in L) clinchSeen[k] = L[k].lv; return; }
+  var favs = favList('nfl'), cur = state.pages[state.pageIndex], mg = rmScreen() === 'matchup' && cur && cur.game && cur.lg === 'nfl' ? cur.game : null;
+  for (k in L) {
+    if (L[k].lv <= (clinchSeen[k] || 0)) continue;
+    clinchSeen[k] = L[k].lv;
+    if (now - clinchFinAt > 40 * 60000) continue;                      // (a clinch mark that showed up later, not from a game that just ended)
+    var onMu = mg && (mg.teams.away.abbreviation === k || mg.teams.home.abbreviation === k);
+    if (!inList(favs, k) && !onMu) continue;
+    clinchFire({ lg: 'nfl', team: k, lvl: L[k].lv, name: String(L[k].team.short || L[k].nm || k).toUpperCase(), what: clinchWhat(L[k].lv, L[k].div),
+                 color: String(L[k].team.color || '').replace('#', ''), alt: String(L[k].team.alt || L[k].team.alternateColor || '').replace('#', ''), mine: inList(favs, k) });
+  }
+}
+function clinchFire(m) {
+  m.key = m.lg + ':' + m.team + ':' + m.lvl;
+  if (clinchShown[m.key]) return;
+  clinchShow(m);
+  if (!hubOn()) return;
+  try {
+    var xr = new XMLHttpRequest();
+    xr.open('POST', NTFY + rm.topic, true);
+    m.cmd = 'clinch'; m.src = 'tv'; m.from = rm.id; m.t = new Date().getTime();
+    xr.send(JSON.stringify(m));
+  } catch (e) {}
+}
+function clinchShow(m) {
+  if (!m || !m.key || clinchShown[m.key] || rmScreen() === 'stats' || /[?&]clinch=0/.test(location.search)) return;
+  clinchShown[m.key] = 1;
+  var c1 = /^[0-9a-f]{6}$/i.test(m.color || '') ? m.color : '1a2440', c2 = /^[0-9a-f]{6}$/i.test(m.alt || '') ? m.alt : 'f5b800';
+  var el = document.createElement('div');
+  el.className = 'clinchfx';
+  el.innerHTML = '<div class="clb" style="background:#' + c1 + ';border-color:#' + c2 + '"><div class="clk1">CLINCHED</div><div class="clk2">' + esc(m.name || m.team) + '</div><div class="clk3">' + esc(m.what || '') + '</div></div>';
+  document.body.appendChild(el);
+  setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 12500);
+}
 var NFL_G = 17;
 function nflMaxP(x) { return 2 * (NFL_G - x.l - x.t) + x.t; }
 function nflDivClinched(conf, me) {                    // me ahead of every rival's best possible finish
@@ -18551,6 +18620,7 @@ function refreshAll() {
       if (!jumped && cr7Jump()) jumped = true;      // Ronaldo or Messi scored: his screen
       refreshRender(jumped); if (jumped) scheduleRotate(); crunchJump(); renderCrawl(); renderFoot(errs);
       try { hubScan(); } catch (e) {}                                  // scores this screen saw first: to the others (Dec 14)
+      try { clinchCheck(); } catch (e) {}                              // (Dec 26) a clinch from a game that just ended
       if (hubLater) { hubLater = false; hubKick(); }
       state.refreshing = false;
       if (errs < CONFIG.leagues.length) snapSave();

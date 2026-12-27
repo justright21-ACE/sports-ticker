@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 26 2026: CLINCHED moment
+- When a game that just ended clinches a playoff spot, the division, the bye or home field for the Bears or Eagles (whichever game did it), or for a team in the game on the matchup screen, the main ticker and the matchup screen show a CLINCHED banner for 12 s in the team's colors ("CLINCHED · BEARS · NFC NORTH CHAMPIONS"). The lights celebrate: the win show for your teams, a short flash for others. Clinch levels come from ESPN's marks plus the clinching lines' worst-case math with today's finals; a clinch mark that appears later (not right after a game) doesn't fire, and the first look after a screen loads only records where everyone stands. ?clinch=0 off. Tablet update + REFRESH TVs.
+
 ## Dec 26 2026: pre-update checks (tools/check)
 - `sh tools/check/run.sh` runs every check before an update goes out: the ES5 check on index.html and bar.html, the tablet program for ~25 s with fake lights and a fake live Bears game (tools/check/hub_smoke.py: fails if any job crashes, the web server or health report doesn't answer, or the lights get no commands), and every page loaded in a test browser (tools/check/screens.js: fails on any script error). With today's broken line put back, the hub check fails and names it. Nothing changes on the TVs or the tablet.
 
