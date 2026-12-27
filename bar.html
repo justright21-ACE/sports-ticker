@@ -1000,6 +1000,7 @@ function say() {
   try { var x = new XMLHttpRequest(); x.open('POST', NTFY + TOPIC, true); x.send(JSON.stringify({ cmd: 'here', from: ID, hp: hp, screen: 'bar', name: NAME, showing: held() ? 'Drink menu (held)' : show, held: hd, pour: pour })); } catch (e) {}
 }
 function onMsg(m) {
+  if (m && m.cmd === 'here' && m.from === 'lights' && m.away !== undefined) { var was = awayNow(); AWAY = { on: !!m.away, at: now() }; if (was && !m.away) refresh(); return; }   // (Dec 27) away hours
   if (!m || !m.cmd || m.cmd === 'here') return;
   if (m.cmd === 'ping') return setTimeout(say, 300 + Math.random() * 2000);
   if (m.cmd === 'reload' && (!m.to || m.to === 'all' || m.to === 'bar') && (!m.time || m.time > now() - 60000)) return window.location.reload();
@@ -1025,7 +1026,10 @@ function listen() {
 setInterval(function () { if (TOPIC && S.heard && now() - S.heard > (HUB ? 70000 : 150000)) listen(); }, 20000);
 
 /* ---------- go ---------- */
-function refresh() { loadGames(redraw); }
+/* (Dec 27, Jamie) Away hours (weekdays 1 AM to 6 PM, the tablet decides): scores every 5 minutes, not every 20-60 s. */
+var AWAY = { on: false, at: 0 }, refAt = 0;
+function awayNow() { return AWAY.on && now() - AWAY.at < 30 * 60000; }
+function refresh() { if (awayNow() && now() - refAt < 295000) return; refAt = now(); loadGames(redraw); }
 loadBar(); loadWx(); loadTrk(); loadPack(); loadStand(); loadNext(); loadRace(); listen();
 loadGames(function () { next(); });
 setInterval(refresh, 60000);

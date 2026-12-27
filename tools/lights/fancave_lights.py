@@ -173,6 +173,34 @@ def quiet_now(cfg):
     return (h >= a or h < b) if a > b else (a <= h < b)
 
 
+def away_holiday(d):
+    """(Dec 27) Days off that land on a weekday: New Year's, Memorial Day, July 4, Labor Day, Thanksgiving and the Friday
+    after, Christmas Eve, Christmas, New Year's Eve."""
+    if (d.month, d.day) in ((1, 1), (7, 4), (12, 24), (12, 25), (12, 31)):
+        return True
+    if d.month == 5 and d.weekday() == 0 and d.day > 24:              # Memorial Day: the last Monday in May
+        return True
+    if d.month == 9 and d.weekday() == 0 and d.day <= 7:              # Labor Day: the first Monday in September
+        return True
+    if d.month == 11 and d.weekday() in (3, 4):                       # Thanksgiving (4th Thursday) and the Friday after
+        th = d - datetime.timedelta(days=d.weekday() - 3)
+        return 22 <= th.day <= 28
+    return False
+
+
+def away_window(cfg, now=None):
+    """(Dec 27, Jamie) Weekdays 1 AM to 6 PM Jamie is asleep or at work, so the tablet can take it easy. lights.json
+    "away_hours": {"days": [0, 1, 2, 3, 4], "from": 1, "to": 18} (0 = Monday), or false to turn it off."""
+    a = cfg.get('away_hours', {})
+    if a is False:
+        return False
+    a = a if isinstance(a, dict) else {}
+    now = now or datetime.datetime.now()
+    if now.weekday() not in a.get('days', [0, 1, 2, 3, 4]) or (cfg.get('away_holidays', True) and away_holiday(now.date())):
+        return False
+    return int(a.get('from', 1)) <= now.hour < int(a.get('to', 18))
+
+
 def soft(cfg):
     return float(cfg.get('quiet_brightness', 35)) / 100 if quiet_now(cfg) else 1.0
 
@@ -3511,6 +3539,45 @@ class Watcher:
         f = self.focused()
         return bool(f) and f['lg'] == lg and (str(f['id']) == str(gid) or (f['away'] and f['away'] == aw and f['home'] == hm))
 
+    def away(self):
+        """(Dec 27) Away hours (away_window) unless Jamie's clearly around: the remote used in the last 2 hours (the
+        remote opening counts), a game held with the remote, movie night or game mode, one of his teams playing or
+        starting within 45 minutes, or a Vizio playing something (YouTube TV...). While away: scores every 5 minutes
+        instead of every minute (every 5 s for a live game), the TV check every 5 minutes instead of 30 s, the light check
+        every hour instead of 15 minutes, and the TV pages refresh every 5 minutes. Anything sent from the remote ends it at once."""
+        why = None
+        if not away_window(self.cfg):
+            why = 'hours'
+        else:
+            now = time.time()
+            if now - getattr(self, 'home_at', 0) < 2 * 3600:
+                why = 'remote'
+            elif self.focused() or (self.movie and now < self.movie):
+                why = 'busy'
+            elif any(g.get('state') == 'in' or (g.get('state') == 'pre' and -900 < g.get('t', 0) - now < 45 * 60) for g in list(self.mygames.values())):
+                why = 'game'
+            elif any((v or {}).get('use') == 'watching' for v in list(self.tvs.values())):
+                why = 'tv'
+        on = why is None
+        if on != getattr(self, 'away_on', None):
+            was, self.away_on = getattr(self, 'away_on', None), on
+            if was is not None or on:
+                log('away hours: ' + ('taking it easy (weekday 1 AM to 6 PM): scores every 5 min, TV check every 5 min' if on else
+                    'back to normal (' + {'hours': 'the hours are over', 'remote': 'the remote was used', 'busy': 'a game is held, or movie night',
+                                          'game': 'one of your teams is on soon', 'tv': 'a TV is playing something'}[why] + ')'))
+            threading.Thread(target=self.say, daemon=True).start()   # the TV pages slow down / speed up with it
+        return on
+
+    async def away_loop(self):
+        """Checks away hours every minute, and tells the TV pages every 10 minutes while away."""
+        last = 0
+        while True:
+            on = self.away()
+            if on and time.time() - last > 600:
+                last = time.time()
+                await asyncio.to_thread(self.say)
+            await asyncio.sleep(60)
+
     def say(self):
         """Answer the remote: what the lights are doing."""
         code = str(self.cfg.get('remote_code') or '').lower()
@@ -3519,7 +3586,7 @@ class Watcher:
         f = self.focus if self.focus and time.time() < self.focus['until'] else None
         mv = self.movie if self.movie and time.time() < self.movie else 0
         msg = {'cmd': 'here', 'from': 'lights', 'screen': 'lights', 'name': '', 'held': int(f['until'] * 1000) if f else 0, 'glow': self.amb_on,
-               'movie': int(mv * 1000), 'game': self.game if mv else None, 'quiet': bool(self.cfg.get('quiet_hours', True)), 'quietNow': quiet_now(self.cfg),
+               'movie': int(mv * 1000), 'game': self.game if mv else None, 'away': bool(getattr(self, 'away_on', False)), 'quiet': bool(self.cfg.get('quiet_hours', True)), 'quietNow': quiet_now(self.cfg),
                'home': {'on': self.home_on, 'team': self.HOME_NAME.get(self.home_team()[0], ''), 'why': self.home_team()[1], 'now': bool(self.home_target())},
                'hold': int(self.hold * 1000) if self.hold and time.time() < self.hold else 0, 'off': self.off,
                'closed': bool(getattr(self, 'closed', False)), 'power': getattr(self, 'power_said', None),
@@ -3673,6 +3740,10 @@ class Watcher:
 
     def remote_msg(self, m):
         cmd = m.get('cmd')
+        if not m.get('from') and cmd not in ('score', 'turnover', 'mutd', 'clinch', 'here', 'soon', 'celebrate'):   # (the TV pages always say who they are)
+            self.home_at = time.time()                                # (Dec 27) the phone remote: Jamie's around, away hours end
+            if getattr(self, 'away_on', False):
+                self.away()
         if cmd == 'score':                                            # one trigger: a TV saw a score first (the tablet's own go out as 'lights')
             if m.get('src') == 'tv' and m.get('lg') in ('nfl', 'ncaaf'):
                 self.score_hint(m)
@@ -3935,7 +4006,7 @@ class Watcher:
                         save_key('ontv', self.ontv)
             if changed:
                 self.say()
-            time.sleep(30)
+            time.sleep(300 if getattr(self, 'away_on', False) else 30)   # (Dec 27) away hours: every 5 minutes
 
     def line(self, msg):
         code = str(self.cfg.get('remote_code') or '').lower()
@@ -4019,6 +4090,8 @@ class Watcher:
                     self.espn_ok[lg], self.espn_bad[lg] = time.time(), 0
                     first[lg] = False
                     self.next_at[lg] = now + (float(self.cfg.get('live_poll_sec', 5)) if live else 60)   # a game it's watching is on: every 5 seconds (was 8, Dec 17)
+                    if getattr(self, 'away_on', False) and not picked:
+                        self.next_at[lg] = now + 300                  # (Dec 27) away hours: every 5 minutes
                 except Exception as e:
                     log('ESPN', lg, 'failed:', type(e).__name__, e)
                     self.espn_bad[lg] = self.espn_bad.get(lg, 0) + 1
@@ -4249,7 +4322,7 @@ class Watcher:
             for g in list(self.mygames.values()):
                 if g.get('state') == 'pre' and 0 < g['t'] - now < 35 * 60 and '%s:%s' % (g['ab'], int(g['t'])) not in self.pre_done:
                     pre = g
-            if not pre and now - self.hc_at < 15 * 60:
+            if not pre and now - self.hc_at < (60 if getattr(self, 'away_on', False) else 15) * 60:   # (away hours: hourly)
                 continue
             if self.bulbs.busy:
                 continue
@@ -4538,7 +4611,7 @@ async def cmd_run():
         log('sound: on (%s, volume %s)%s' % (cfg.get('sound_mode', 'all'), cfg.get('sound_volume', 9), '' if w.sound.tools() else ' but the Termux:API tools are missing: pkg install termux-api'))
     jobs = [('the score checks', w.poll), ('the light shows', w.shows), ('records', w.records), ('updates', w.updates), ('the remote', w.remote), ('Ronaldo', w.cr7),
             ('fights', w.fights), ('Illinois', w.illinois), ('the NFL table', w.nfl_table), ('the glow', w.glow_loop), ('trackers', w.trackers),
-            ('milestones', w.milestones), ('sound', w.sound_loop), ('the health check', w.health), ('the bar switch', w.bar_switch), ('the TV checks', w.tvs_loop), ('the dress rehearsal', w.reh_loop)]
+            ('milestones', w.milestones), ('away hours', w.away_loop), ('sound', w.sound_loop), ('the health check', w.health), ('the bar switch', w.bar_switch), ('the TV checks', w.tvs_loop), ('the dress rehearsal', w.reh_loop)]
     await asyncio.gather(*[supervise(w, nm, fn) for nm, fn in jobs])
 
 

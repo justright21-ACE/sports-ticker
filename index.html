@@ -7601,6 +7601,7 @@ function movieCheck() {              // on start and after a reconnect: is it mo
 }
 function rmMsg(m) {
   if (m && m.cmd === 'here' && m.from === 'lights' && m.ontv && tvOnSet(m.ontv) && CONFIG.view === 'matchup') { try { rmRedraw(); } catch (e) {} }   // (Dec 26) the games on the TVs
+  if (m && m.cmd === 'here' && m.from === 'lights' && m.away !== undefined) awaySet(m.away);   // (Dec 27) away hours
   if (m && m.cmd === 'here' && m.from === 'lights' && m.movie !== undefined) { movieSet(+m.movie > 0, m.game); if (m.closed !== undefined) closedSet(!!m.closed); }   // movie night on / over
   if (m && m.cmd === 'closed') closedSet(!!m.on);                    // the remote's Close the bar / Open the bar (Dec 21)
   if (!m || !m.cmd || m.cmd === 'here') return;
@@ -18624,7 +18625,17 @@ function snapLoad() {
     return true;
   } catch (e) { state.data = {}; state.pages = []; state.fromSnap = false; return false; }
 }
+/* (Dec 27, Jamie) Away hours: weekdays 1 AM to 6 PM the tablet says "away" (unless Jamie's around: the remote used,
+   one of his teams on, a Vizio playing something) and this page refreshes scores every 5 minutes instead of every 30 s.
+   The tablet repeats it every 10 minutes; an answer older than 30 minutes is ignored. "Back" refreshes right away. */
+var hubAway = { on: false, at: 0 }, refreshT = null;
+function awayNow() { return hubAway.on && new Date().getTime() - hubAway.at < 30 * 60000; }
+function awaySet(on) {
+  var was = awayNow(); hubAway = { on: !!on, at: new Date().getTime() };
+  if (was && !on && !state.refreshing) { clearTimeout(refreshT); refreshAll(); }
+}
 function refreshAll() {
+  clearTimeout(refreshT);
   state.refreshing = true;
   applySeasonSwitch();
   var errs = 0, anyLive = false, jobs = [];
@@ -18685,7 +18696,8 @@ function refreshAll() {
       if (hubLater) { hubLater = false; hubKick(); }
       state.refreshing = false;
       if (errs < CONFIG.leagues.length) snapSave();
-      setTimeout(refreshAll, wait * 1000);
+      if (awayNow() && !rm.pin && !rm.extra) wait = Math.max(wait, 300);   // (Dec 27) away hours: every 5 minutes
+      refreshT = setTimeout(refreshAll, wait * 1000);
     }); }); });
   }
   next();

@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 27 2026: away hours (weekdays 1 AM to 6 PM)
+- Jamie is asleep or at work weekdays 1 AM to 6 PM, so the tablet takes it easy then: scores every 5 minutes instead of every minute (and instead of every 5 s for a big game nobody's watching), the Chromecast check every 5 minutes instead of 30 s, the idle light check hourly instead of every 15 minutes, and the TV pages (main, matchup, Stats, bar) refresh scores every 5 minutes instead of every 20-60 s.
+- It steps aside on its own when Jamie's clearly around: anything from the phone remote (opening it counts) for 2 hours, a game held with the remote, movie night or game mode, one of his teams playing or starting within 45 minutes (checked on the slower 5-minute scores, so a pregame still gets its fade-in), or a Vizio playing something (YouTube TV...). Not on holidays that fall on a weekday: New Year's Day, Memorial Day, July 4, Labor Day, Thanksgiving and the Friday after, Christmas Eve, Christmas, New Year's Eve. Going back to normal refreshes the TVs right away.
+- Log: "away hours: taking it easy..." / "away hours: back to normal (the remote was used)". lights.json: "away_hours": {"days": [0,1,2,3,4], "from": 1, "to": 18} to change it, or false to turn it off; "away_holidays": false to ignore the holiday list. Needs the tablet update; TVs pick it up with REFRESH TVs.
+
 ## Dec 26 2026: game mode finds every school (UCLA)
 - Remote > Game mode > Another team > College didn't find UCLA. The search used one big ESPN college list, which can leave schools out, and dropped any school listed without a color. Now it merges that list with ESPN's FBS and FCS lists, keeps schools with no color (a neutral slate until picked colors exist), and matches the school, the full name, the short name, the abbreviation or the nickname ("UCLA", "Bruins"); exact matches first. Tested with a fake ESPN where UCLA is missing from the big list and has no color: found. Remote build 2026-12-26f (REFRESH TVs, then reopen the remote).
 
