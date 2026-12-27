@@ -69,6 +69,7 @@
   .tvr { display: flex; flex-wrap: wrap; align-items: baseline; padding: 10px 14px; border-top: 1px solid #1d2645; } .tvr:first-child { border-top: 0; }
   .tvr b { width: 96px; font-size: 13px; color: #9aa6c4; } .tvr span { flex: 1; font-size: 14px; font-weight: 700; } .tvr span.w { color: #f5b800; }
   .tvr .chips { width: 100%; margin-top: 7px; gap: 6px; } .tvr .chip { padding: 5px 11px; font-size: 12px; }
+  .jerb { background: none; border: 1px solid #2f3a5e; color: #8a94b0; border-radius: 14px; padding: 3px 10px; font-size: 12px; font-weight: 700; margin-top: 6px; } .jerb.on { border-color: #f5b800; color: #f5b800; }
   .tvon { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px; border-top: 1px solid #1d2645; }
   .tvon button { background: #26304f; color: #e8ecf6; border: 0; border-radius: 8px; padding: 7px 10px; font-weight: 800; font-size: 12px; }
   .sndl { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #f5b800; margin-right: 6px; }
@@ -190,17 +191,13 @@
 <div class="sheet" id="gsheet"><div class="in">
   <button class="close" id="gClose" aria-label="Close">&times;</button>
   <h3 id="gTitle"></h3>
-  <p id="gSub"></p>
+  <p id="gSub"></p><button id="jerb" class="jerb" hidden onclick="jerTap()"></button>
   <h2>Send to</h2>
   <div class="chips" id="to"><button class="chip on" data-v="all">Every screen</button><button class="chip" data-v="main">Main TV</button><button class="chip" data-v="side">Both side TVs</button><button class="chip" data-v="matchup">Matchup</button><button class="chip" data-v="stats">Stats</button><button class="chip" data-v="lights">Lights only</button></div>
   <p class="note" id="toNote">Every TV choice moves the lights to this game too. Lights only leaves the TVs alone.</p>
   <h2>On a TV <small class="h2s">you're watching it there</small></h2>
   <div class="chips" id="ontvc"><button class="chip" data-v="">Not on a TV</button><button class="chip" data-v="big">Big TV</button><button class="chip" data-v="left">Left Vizio</button><button class="chip" data-v="right">Right Vizio</button></div>
   <p class="note">The matchup screen then skips it and shows the games you aren't watching. Saved right away.</p>
-  <div id="jerRow" hidden>
-    <h2>Jerseys <small class="h2s">for the lights</small></h2>
-    <div class="chips" id="jerc"><button class="chip" data-v="">Usual: home in color</button><button class="chip" data-v="1">Flipped: home in white</button></div>
-  </div>
   <h2>For</h2>
   <div class="chips" id="hold"><button class="chip" data-v="60">1 min</button><button class="chip on" data-v="300">5 min</button><button class="chip" data-v="900">15 min</button><button class="chip" data-v="final">Until the final</button><button class="chip" data-v="0">Until I say</button></div>
   <button class="big" id="gSend">SEND</button>
@@ -245,7 +242,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-26b';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-26c';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -716,8 +713,7 @@ function openGame(g) {
   $('gTitle').textContent = g.an + ' at ' + g.hn;
   $('gSub').textContent = (g.state === 'in' ? 'Live \u00b7 ' + g.detail : g.state === 'pre' ? 'Starts ' + clock(g.t) : 'Final') + (g.tv ? ' \u00b7 ' + g.tv : '');
   chipSet('ontvc', (lastLights && lastLights.ontv && lastLights.ontv[g.id]) || '');
-  $('jerRow').hidden = !(g.lg === 'nfl' || g.lg === 'ncaaf');
-  chipSet('jerc', lastLights && lastLights.jflip && lastLights.jflip.indexOf(g.id) >= 0 ? '1' : '');
+  jerDraw();
   $('gsheet').className = 'sheet on';
 }
 /* THE TVs (Dec 26): what the hub sees on each Chromecast (every 30 s), the override, and the games marked as on a TV */
@@ -739,7 +735,15 @@ function drawTvs(lt) {
 }
 function tvSet(k, v) { send({ cmd: 'tvset', screen: k, use: v, time: Date.now() }, TV_NM[k] + ': ' + { auto: 'the hub checks it again', ticker: 'counted as its ticker', watching: 'counted as watching a game' }[v]); setTimeout(ping, 1500); }
 function tvMark(id, where, label) { send({ cmd: 'ontv', id: id, where: where, label: label, time: Date.now() }, where ? (label || 'The game') + ' on the ' + TV_W[where] : 'Not on a TV'); setTimeout(ping, 1500); }
-chips('jerc', function (v) { if (gPick) send({ cmd: 'jersey', id: gPick.id, flip: !!v, label: gPick.a + ' @ ' + gPick.h, time: Date.now() }, v ? 'Jerseys flipped: ' + gPick.hn + ' in white, ' + gPick.an + ' in color' : 'Jerseys the usual way'); setTimeout(ping, 1500); });
+function jerFlipped(g) { return !!(g && lastLights && lastLights.jflip && lastLights.jflip.indexOf(g.id) >= 0); }
+function jerDraw() { var b = $('jerb'); if (!gPick || !(gPick.lg === 'nfl' || gPick.lg === 'ncaaf')) { b.hidden = true; return; } b.hidden = false; b.className = 'jerb' + (jerFlipped(gPick) ? ' on' : ''); b.textContent = jerFlipped(gPick) ? '\u21c4 jerseys swapped' : '\u21c4 jerseys'; }
+function jerTap() {                                   // (Dec 26) a game where the home team wears white: the lights swap the teams' jersey colors
+  if (!gPick) return;
+  var v = !jerFlipped(gPick);
+  if (lastLights) { lastLights.jflip = (lastLights.jflip || []).filter(function (x) { return x !== gPick.id; }); if (v) lastLights.jflip.push(gPick.id); }
+  send({ cmd: 'jersey', id: gPick.id, flip: v, label: gPick.a + ' @ ' + gPick.h, time: Date.now() }, v ? 'Lights: ' + gPick.hn + ' in white, ' + gPick.an + ' in color' : 'Lights: jerseys the usual way');
+  jerDraw();
+}
 chips('ontvc', function (v) { if (gPick) tvMark(gPick.id, v, gPick.a + ' @ ' + gPick.h); });
 function closeSheets() { $('gsheet').className = 'sheet'; $('setup').className = 'sheet'; }
 $('gSend').onclick = function () { if (gPick) sendGame(gPick); $('gsheet').className = 'sheet'; setTimeout(ping, 1500); };
