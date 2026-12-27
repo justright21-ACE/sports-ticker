@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 26 2026: Jerseys: flip a game's jersey colors from the remote
+- The possession lights follow the usual home-in-color / road-in-white rule, which some games break (Dec 26: the Vikings at home in their white Winter Warriors, Washington in burgundy). The remote's game panel has a Jerseys row for football: Usual (home in color) / Flipped (home in white). Flipped lasts 12 hours. Tablet update needed; remote build 2026-12-26b.
+
 ## Dec 26 2026: lights: burgundy and maroon look like burgundy and maroon
 - A bulb can't show a dark color, so team colors are brightened to full strength. Dark reds came out wrong that way: the Commanders' burgundy as a pale orange red, Texas A&M's and Mississippi State's maroon as fire-engine red. Dark reds (burgundy, maroon) now play as a deep wine-leaning crimson (ff0038). Brighter reds (Alabama, the Chiefs) are unchanged. Tablet update needed.
 

@@ -283,11 +283,13 @@ def jersey_cols(lg, team, where, cfg=None):
     return [main, other] if where == 'dark' else ['ffffff', main]
 
 
-def jersey_of(lg, side, which, cfg=None):
+def jersey_of(lg, side, which, cfg=None, flip=False):
     """'dark' or 'white' for side[which] (football): the home team dark, the visitors white, unless the home team wears white at home."""
     hw = set(HOME_WHITE) | set((cfg or {}).get('home_white') or [])
     home_ab = lg + ':' + str(side['home']['team'].get('abbreviation', '')).upper()
     white_home = home_ab in hw
+    if flip:                                                           # (Dec 26: the Vikings at home in white, Washington in burgundy) the remote's
+        white_home = not white_home                                    # Jerseys: Flipped for this game
     return ('white' if white_home else 'dark') if which == 'home' else ('dark' if white_home else 'white')
 
 
@@ -2142,6 +2144,7 @@ class Watcher:
         self.hold = float(cfg.get('hold_until') or 0)                 # the remote's Hold lights: nothing changes the lights until this time (kept over a restart)
         self.off = bool(cfg.get('lights_off'))
         self.closed = bool(cfg.get('bar_closed', False))                # the bar closed (Open / Close the bar), kept across restarts (Dec 23)
+        self.jflip = {k: v for k, v in (cfg.get('jflip') or {}).items() if time.time() - float(v) < 12 * 3600}   # (Dec 26) games whose jerseys are flipped (remote)
         self.tvs = {}                                                   # (Dec 26) each Chromecast: {'use', 'app', 'at'} from tv_front
         self.tv_set = dict(cfg.get('tv_set') or {})                     # the remote's override per screen: 'ticker' / 'watching' ('auto': none)
         self.ontv = {k: v for k, v in (cfg.get('ontv') or {}).items() if isinstance(v, dict) and time.time() - float(v.get('at', 0)) < 8 * 3600}   # games marked on a TV
@@ -2674,7 +2677,7 @@ class Watcher:
                 opp = pos == str(side[op]['team'].get('id'))
             if pos and not at_break(comp):                            # the team with the ball (the bar lights, Dec 21)
                 pw = me if pos == str(side[me]['team'].get('id')) else (op if pos == str(side[op]['team'].get('id')) else '')   # (Dec 25: as the jersey it's wearing)
-                pcols = jersey_cols(lg, side[pw]['team'], jersey_of(lg, side, pw, self.cfg), self.cfg) if pw else None
+                pcols = jersey_cols(lg, side[pw]['team'], jersey_of(lg, side, pw, self.cfg, gid in self.jflip), self.cfg) if pw else None
         reg = {'nfl': 4, 'ncaaf': 4, 'nba': 4, 'wnba': 4, 'ncaab': 2, 'nhl': 3, 'mlb': 9}.get(lg, 2)
         close = {'nfl': 8, 'ncaaf': 8, 'nba': 6, 'wnba': 6, 'ncaab': 6, 'nhl': 1, 'mlb': 2}.get(lg, 1)
         secs = clock_secs(comp)
@@ -2726,7 +2729,7 @@ class Watcher:
             self.call_later('Close finish. ' + self.score_words(gid), 'close')
         split = self.rz_split()                                       # split (Dec 21, Jamie): the TV lights follow the leader, the bar lights the ball
         self.amb[gid] = {'lg': lg, 'ab': who, 'neutral': True, 'big': big, 'margin': abs(sa - sh),
-                         'pcols': jersey_cols(lg, side[pside]['team'], jersey_of(lg, side, pside, self.cfg), self.cfg) if pside else None, 'prz': bool(rz),
+                         'pcols': jersey_cols(lg, side[pside]['team'], jersey_of(lg, side, pside, self.cfg, gid in self.jflip), self.cfg) if pside else None, 'prz': bool(rz),
                          'cols': cols(rz) if (rz and not split) else (cols(lead) if lead else cols('away')),
                          'tie2': '' if lead else (cols('home')[0] or 'ffffff'), 'lead': 1 if lead else 0,
                          'rz': bool(rz), 'opp': False, 'tense': tense, 'at': time.time(),
@@ -3412,6 +3415,7 @@ class Watcher:
                'closed': bool(getattr(self, 'closed', False)), 'power': getattr(self, 'power_said', None),
                'showing': 'Lights OFF: nothing turns them on until you tap Lights on' if self.off else 'On hold: nothing changes the lights' if self.held() else 'Movie night: lights down to gold, screens on the marquee' if mv else (('Only %s @ %s%s' % (f['away'], f['home'], ' + your teams' if self.cfg.get('focus_keep_my_teams', True) else '')) if f else
                            ((self.sun['label'] + (' · closest finish now' if self.sun.get('close') else '')) if self.sun and self.sun.get('label') else 'Your teams + big games'))}
+        msg['jflip'] = sorted(self.jflip)
         msg['tvs'] = self.tv_state()                                   # (Dec 26) what each Chromecast is on
         self.ontv = {k: v for k, v in self.ontv.items() if time.time() - float(v.get('at', 0)) < 8 * 3600}
         msg['ontv'] = {k: v.get('where') for k, v in self.ontv.items()}
@@ -3667,6 +3671,16 @@ class Watcher:
                 self.tv_set[m['screen']] = m['use']
             save_key('tv_set', self.tv_set)
             log('TVs: %s set to %s (remote)' % (SCREEN_NAME[m['screen']], m['use']))
+            self.say()
+        elif cmd == 'jersey' and m.get('id'):                         # (Dec 26) the remote: this game's jerseys are the other way round tonight
+            gid = str(m['id'])
+            if m.get('flip'):
+                self.jflip[gid] = time.time()
+            else:
+                self.jflip.pop(gid, None)
+            self.jflip = {k: v for k, v in self.jflip.items() if time.time() - float(v) < 12 * 3600}
+            save_key('jflip', self.jflip)
+            log('jerseys: %s %s (remote)' % (m.get('label') or gid, 'flipped: home team in white, visitors in color' if m.get('flip') else 'the usual way: home team in color'))
             self.say()
         elif cmd == 'ontv' and m.get('id'):                           # (Dec 26) the remote: this game is on the big TV / a Vizio (or on none)
             gid, where = str(m['id']), str(m.get('where') or '')
