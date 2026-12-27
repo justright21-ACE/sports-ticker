@@ -45,6 +45,8 @@
   .gm .lg { flex: none; width: 50px; font-size: 11px; font-weight: 900; color: #9aa6c4; letter-spacing: 1px; }
   .gm .tm { flex: 1; min-width: 0; } .gm .tm div { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; } .gm .tm div i { font-style: normal; font-weight: 900; }
   .gm .tm small { color: #9aa6c4; font-size: 12px; } .gm .st { flex: none; width: 92px; text-align: right; font-size: 12px; font-weight: 800; color: #9aa6c4; } .gm .st.live { color: #ff5a5a; }
+  .gm .st small.wr { display: block; margin-top: 3px; font-size: 10px; font-weight: 900; letter-spacing: .5px; color: #9fc4ff; border: 1px solid #3d5a8a; border-radius: 4px; padding: 0 4px; text-align: center; }
+  .gm .st small.wr.big { background: #f5b800; border-color: #f5b800; color: #0b1020; } .gm .tm small.wy { display: block; color: #f5b800; font-size: 11px; font-weight: 700; margin-top: 2px; }
   .gm .st .tv { display: block; color: #ffd76a; font-size: 11px; font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .scr { flex-wrap: wrap; } .scr .lbtns { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .scr .lbtns button.glow { margin-left: 0; }
   .scr button.glow { margin-left: 10px; background: #26304f; color: #c9d3ee; border: 0; border-radius: 8px; padding: 7px 10px; font-weight: 800; font-size: 12px; white-space: nowrap; }
@@ -248,7 +250,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-26f';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-27a';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -487,7 +489,7 @@ function loadGames() {
         var me = fav ? (FAV[l[0]].indexOf(A.team.abbreviation) >= 0 ? A : H) : null, sit = c.situation, pos = sit && (String(sit.possession) === String(A.team.id) ? A : (String(sit.possession) === String(H.team.id) ? H : null));
         out.push({ me: me ? me.team.abbreviation : '', col: me ? teamCol(me.team) : '', path: l[1],
                    sit: st.state === 'in' && sit && sit.downDistanceText ? { txt: (pos ? (pos.team.shortDisplayName || pos.team.abbreviation) + ' ball · ' : '') + sit.downDistanceText, rz: !!sit.isRedZone } : null, lg: l[0], tag: l[2], id: String(ev.id), a: A.team.abbreviation, h: H.team.abbreviation, an: A.team.shortDisplayName || A.team.displayName, hn: H.team.shortDisplayName || H.team.displayName,
-                   as: A.score, hs: H.score, ar: rk(A), hr: rk(H), state: st.state, per: (ev.status && ev.status.period) || 0, clk: (ev.status && ev.status.displayClock) || '', detail: st.shortDetail || '', t: Date.parse(ev.date), fav: fav, tv: tvOf(c, l[0], A, H), more: (l[0] === 'ncaab' || l[0] === 'ncaaf') && !fav && !rk(A) && !rk(H) ? l[0] : '' });   // every other D-I game: under More college basketball
+                   as: A.score, hs: H.score, ar: rk(A), hr: rk(H), state: st.state, per: (ev.status && ev.status.period) || 0, wpA: wpct(A), wpH: wpct(H), spr: spreadOf(c), clk: (ev.status && ev.status.displayClock) || '', detail: st.shortDetail || '', t: Date.parse(ev.date), fav: fav, tv: tvOf(c, l[0], A, H), more: (l[0] === 'ncaab' || l[0] === 'ncaaf') && !fav && !rk(A) && !rk(H) ? l[0] : '' });   // every other D-I game: under More college basketball
       });
     }).catch(function () {});
   }).concat(jobs.some(function (l) { return l[0] === 'ncaaf'; }) ? [fetch('https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=' + day + '&groups=81&limit=200').then(function (r) { return r.json(); }).then(function (d) {
@@ -614,13 +616,56 @@ function tvOf(c, lg, A, H) {
 var showMore = { ncaaf: null, ncaab: null };                                     // null: decide by how busy the day is
 var openSport = {}, showFinals = false;                                           // a sport's section: open while it has live games (or yours), unless you tapped it
 var SPORT = { nfl: 'NFL', ncaaf: 'COLLEGE FOOTBALL', nba: 'NBA', ncaab: 'COLLEGE HOOPS', nhl: 'NHL', mlb: 'MLB' };
+/* ---- (Dec 27, Jamie) WHAT TO WATCH: NFL Sundays with the Vizios on YouTube TV multiview and one game on the 65".
+   Ranks this window's NFL games (live, or starting within 30 minutes; before the window, the next window's games):
+   before kickoff by how good both teams are, how close the spread is, and whether it matters for the Bears (the main
+   ticker's rooting guide); once live, close late games jump up and blowouts drop. #1 gets "65\" TV", the rest "VIZIO n".
+   A Bears or Eagles game is always the 65". The 65" pick only changes when another game is clearly better (no ping-pong).
+   The Samsung stays the red zone screen. ---- */
+function wpct(x) { var r = ((x.records || [])[0] || {}).summary || '', m = /^(\d+)-(\d+)(?:-(\d+))?/.exec(r); if (!m) return -1; var w = +m[1], l = +m[2], t = +(m[3] || 0); return w + l + t ? (w + t / 2) / (w + l + t) : -1; }
+function spreadOf(c) { var o = ((c && c.odds) || [])[0]; if (!o) return null; var v = parseFloat(o.spread); if (isNaN(v)) { var m = /(-?\d+(\.\d+)?)\s*$/.exec(o.details || ''); v = m ? parseFloat(m[1]) : NaN; } return isNaN(v) ? (/EVEN|PK/i.test(o.details || '') ? 0 : null) : Math.abs(v); }
+var watchTop = { id: '', at: 0 }, watch = {};
+function watchRoot() {                               // games the main ticker's rooting guide says matter for the Bears
+  var R = {}; Object.keys(screens).forEach(function (k) { var r = screens[k] && screens[k].race; ((r && r.root) || []).forEach(function (x) { R[x.a + '@' + x.h] = 1; }); });
+  return R;
+}
+function watchScore(g, R) {
+  var why = [], sc = 0, pa = g.wpA, ph = g.wpH;
+  if (pa >= 0 && ph >= 0) { sc += (pa + ph) * 20 + Math.min(pa, ph) * 20; if (pa >= 0.6 && ph >= 0.6) why.push('two good teams'); }
+  if (g.spr !== null && g.spr !== undefined) { if (g.spr <= 3) { sc += 18; why.push(g.spr ? g.spr + '-pt spread' : 'even spread'); } else if (g.spr <= 6) sc += 8; else if (g.spr >= 10) sc -= 10; }
+  if (R[g.a + '@' + g.h]) { sc += 35; why.unshift('matters for the Bears'); }
+  if (g.state === 'in') {
+    var m = Math.abs((+g.as || 0) - (+g.hs || 0)), p = g.per || 0;
+    sc *= 0.6; why = why.filter(function (w) { return !/spread/.test(w); });   // (the spread means little once it's going)
+    if (p >= 5) { sc += 70; why.unshift('overtime'); }
+    else if (p === 4 && m <= 3) { sc += 60; why.unshift('one score, 4th quarter'); }
+    else if (p === 4 && m <= 8) { sc += 45; why.unshift('close in the 4th'); }
+    else if (p >= 3 && m <= 7) { sc += 15; why.unshift('close'); }
+    if (p >= 3 && m >= 17) { sc -= 40; why = ['blowout']; } else if (p === 2 && m >= 21) { sc -= 25; why = ['blowout']; }
+  }
+  return { sc: sc, why: why.slice(0, 2).join(' \u00b7 ') };
+}
+function watchRank() {
+  watch = {};
+  var now = Date.now(), N = games.filter(function (g) { return g.lg === 'nfl' && g.state !== 'post'; });
+  var win = N.filter(function (g) { return g.state === 'in' || g.t - now < 30 * 60000; });
+  if (!win.length && N.length) { var t0 = Math.min.apply(null, N.map(function (g) { return g.t; })); win = N.filter(function (g) { return g.t - t0 < 30 * 60000; }); }
+  if (win.length < 2) return;
+  var R = watchRoot(), L = win.map(function (g) { var w = watchScore(g, R); return { g: g, sc: g.fav ? 999 : w.sc, why: g.fav ? 'your team' : w.why }; });
+  L.sort(function (a, b) { return b.sc - a.sc; });
+  var cur = L.filter(function (x) { return x.g.id === watchTop.id; })[0];
+  if (cur && L[0] !== cur && !L[0].g.fav && L[0].sc - cur.sc < 15) { L.splice(L.indexOf(cur), 1); L.unshift(cur); }   // keep the 65" unless clearly beaten
+  if (L[0].g.id !== watchTop.id) watchTop = { id: L[0].g.id, at: now };
+  L.forEach(function (x, i) { watch[x.g.id] = { n: i + 1, why: x.why }; });
+}
 function drawGames() {
   var rank = { 'in': 0, pre: 1, post: 2 };
+  try { watchRank(); } catch (e) { watch = {}; }
   games.sort(function (x, y) { return (rank[x.state] - rank[y.state]) || (y.fav - x.fav) || (x.state === 'post' ? y.t - x.t : x.t - y.t); });
   var tm = function (n, ab, r, sc, show) { return '<div><span>' + (r ? '<span class="rk">' + r + '</span>' : '') + esc(n) + '</span>' + (show ? '<i>' + esc(sc) + '</i>' : '') + '</div>'; };
   var row = function (g, i, tag) {
     var live = g.state === 'in', st = g.state === 'pre' ? clock(g.t) : g.detail;
-    return '<button class="gm' + (g.fav ? ' fav' : '') + '" data-i="' + i + '">' + (tag ? '<span class="lg">' + g.tag + '</span>' : '') + '<span class="tm">' + tm(g.an, g.a, g.ar, g.as, g.state !== 'pre') + tm(g.hn, g.h, g.hr, g.hs, g.state !== 'pre') + '</span><span class="st' + (live ? ' live' : '') + '">' + esc(st) + (crunchOf(g) ? '<small class="cr">CRUNCH</small>' : '') + (g.state !== 'post' && g.tv ? '<small class="tv">' + esc(g.tv) + '</small>' : '') + '</span></button>';
+    return '<button class="gm' + (g.fav ? ' fav' : '') + '" data-i="' + i + '">' + (tag ? '<span class="lg">' + g.tag + '</span>' : '') + '<span class="tm">' + tm(g.an, g.a, g.ar, g.as, g.state !== 'pre') + tm(g.hn, g.h, g.hr, g.hs, g.state !== 'pre') + (watch[g.id] && g.lg === 'nfl' && watch[g.id].why ? '<small class="wy">' + esc(watch[g.id].why) + '</small>' : '') + '</span><span class="st' + (live ? ' live' : '') + '">' + esc(st) + (crunchOf(g) ? '<small class="cr">CRUNCH</small>' : '') + (watch[g.id] && g.lg === 'nfl' ? '<small class="wr' + (watch[g.id].n === 1 ? ' big' : '') + '">' + (watch[g.id].n === 1 ? '65\u2033 TV' : 'VIZIO ' + watch[g.id].n) + '</small>' : '') + (g.state !== 'post' && g.tv ? '<small class="tv">' + esc(g.tv) + '</small>' : '') + '</span></button>';
   };
   var act = games.filter(function (g) { return g.state !== 'post'; }), fin = games.filter(function (g) { return g.state === 'post' && !g.more; });
   var light = act.filter(function (g) { return !g.more; }).length < 4;          // a light day: open everything
@@ -633,6 +678,7 @@ function drawGames() {
     var sum = (G.live ? '<span class="lv">' + G.live + ' live</span>' : '') + (G.live && pre.length ? '<span> \u00b7 </span>' : '') + (pre.length ? '<span>' + (G.live ? pre.length + ' later' : pre.length + ' game' + (pre.length === 1 ? '' : 's') + ' \u00b7 first ' + clock(pre[0].t)) + '</span>' : '');
     var out = '<button class="sporthd" data-sp="' + G.lg + '"><b>' + (open ? '\u25be ' : '\u25b8 ') + SPORT[G.lg] + '</b><div>' + sum + '</div></button>';
     if (!open) return out;
+    if (G.lg === 'nfl' && Object.keys(watch).length) G.L.sort(function (a, b) { return ((watch[a.id] || {}).n || 99) - ((watch[b.id] || {}).n || 99) || rank[a.state] - rank[b.state] || a.t - b.t; });
     out += G.L.filter(function (g) { return !g.more; }).map(function (g) { return row(g, games.indexOf(g), g.tag !== 'CFB' && g.tag !== 'CBB' && g.lg !== g.tag.toLowerCase()); }).join('');
     var more = G.L.filter(function (g) { return g.more; });                       // every other D-I / FBS game
     if (more.length) {
