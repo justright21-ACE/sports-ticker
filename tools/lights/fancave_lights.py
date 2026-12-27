@@ -980,6 +980,34 @@ def _adb(args, timeout=15):
         return 'ERR %s' % e
 
 
+def adb_reopen(host):
+    """(Dec 26) A Chromecast that restarted closes port 5555 until it's opened again by hand (Wireless debugging > the port it
+    shows > adb connect > adb tcpip 5555). Its Wireless debugging also announces that port on the network (mDNS), so the
+    tablet can find it, connect and reopen 5555 by itself. Needs Wireless debugging left on and the tablet paired (both
+    already true here). Returns (ok, words)."""
+    ip = host.split(':')[0]
+    out = _adb(['mdns', 'services'], 10)
+    if out == 'NO_ADB':
+        return False, 'adb missing'
+    if re.search(r'unknown (command|option)|not supported|mdns.*(disabled|unavailable)', out, re.I):
+        return False, "this tablet's adb can't look for Chromecasts on the network (mDNS); reopen it by hand"
+    ports = re.findall(r'_adb-tls-connect\._tcp\.?\s+' + re.escape(ip) + r':(\d+)', out)
+    if not ports:
+        return False, "it isn't announcing a wireless-debugging port (is Wireless debugging still on? it's off after some restarts)"
+    dev = '%s:%s' % (ip, ports[-1])
+    c = _adb(['connect', dev], 10)
+    if 'authenticate' in c or 'unauthorized' in c:
+        return False, 'the tablet is no longer paired with it: pair again (Wireless debugging > Pair device with pairing code)'
+    if 'connected' not in c or 'failed' in c or 'unable' in c:
+        return False, 'found port %s but it refused (%s)' % (ports[-1], c[:60])
+    _adb(['-s', dev, 'tcpip', '5555'], 10)
+    time.sleep(3)
+    c2 = _adb(['connect', ip + ':5555'], 10)
+    if 'connected' in c2 and 'failed' not in c2 and 'unable' not in c2:
+        return True, 'reopened port 5555 (found it on %s)' % ports[-1]
+    return False, 'connected on %s but 5555 still closed (%s)' % (ports[-1], c2[:60])
+
+
 # ======================= WHAT EACH CHROMECAST IS ON (Dec 26, Jamie) =======================
 # Some days the Vizios play games (YouTube TV) and only the matchup screen runs the ticker. Every 30 s the hub asks each
 # Chromecast in "screens" (main, stats, bar) which app is in front, over the same adb as Open the bar: BrowseHere = its
@@ -1003,6 +1031,8 @@ def tv_front(host):
     if out == 'NO_ADB':
         return '?', 'adb missing'
     if 'connected' not in out or 'unable' in out or 'failed' in out:
+        return '?', 'not reachable'
+    if 'offline' in _adb(['-s', dev, 'get-state'], 8):
         return '?', 'not reachable'
     pw = _adb(['-s', dev, 'shell', 'dumpsys power | grep -m1 mWakefulness='], 10)
     if re.search(r'mWakefulness=(Asleep|Dozing)', pw or ''):
@@ -1082,7 +1112,10 @@ def gtv(host, act, url=''):
     if out == 'NO_ADB':
         return False, 'adb is missing on the tablet: pkg install android-tools'
     if 'connected' not in out or 'unable' in out or 'failed' in out:
-        return False, 'not reachable (%s): is it on the network, with USB debugging on?' % out[:80]
+        ok, why = adb_reopen(host)                                     # (Dec 26) port 5555 closed by a restart: open it again ourselves
+        log('  %s: 5555 closed; %s' % (host, why))
+        if not ok:
+            return False, 'not reachable (%s): is it on the network, with Wireless debugging on? (%s)' % (out[:60], why)
     st = _adb(['-s', dev, 'get-state'])
     if 'unauthorized' in st:
         return False, 'waiting for "Allow USB debugging" on the TV: pick Always allow, then try again'
@@ -3874,6 +3907,13 @@ class Watcher:
                     continue
                 try:
                     use, app = tv_front(host)
+                    tried = self.__dict__.setdefault('reopen_at', {})
+                    if use == '?' and app == 'not reachable' and time.time() - tried.get(key, 0) > 600:
+                        tried[key] = time.time()                       # (Dec 26) at most every 10 minutes: find its port and reopen 5555
+                        ok, why = adb_reopen(host)
+                        log('TVs: %s: port 5555 closed; %s' % (SCREEN_NAME[key], why))
+                        if ok:
+                            use, app = tv_front(host)
                 except Exception as e:
                     use, app = '?', type(e).__name__
                 old = self.tvs.get(key) or {}
@@ -4697,6 +4737,16 @@ def main():
                     print('The Samsung didn\'t send its app list (some models don\'t).')
             except Exception as e:
                 print('NOT DONE: %s %s' % (type(e).__name__, str(e)[:80]))
+        elif a[:1] == ['fix']:                                                      # (Dec 26) reopen port 5555 on the Chromecasts that lost it
+            keys = [k for k in (a[1:] or ['main', 'stats', 'bar']) if sc.get(k) and k != 'matchup']
+            print(_adb(['mdns', 'check'], 10))
+            for k in keys:
+                use, app = tv_front(sc[k])
+                if use != '?':
+                    print('%s: fine (%s)' % (SCREEN_NAME[k], app or use))
+                    continue
+                ok, why = adb_reopen(sc[k])
+                print('%s: %s%s' % (SCREEN_NAME[k], 'FIXED: ' if ok else 'NOT DONE: ', why))
         elif a[:1] == ['browser'] and a[1:2] == ['matchup'] and len(a) > 2:         # use this app as its browser
             save_key('samsung_browser', a[2])
             print('The Samsung\'s browser: %s' % a[2])
