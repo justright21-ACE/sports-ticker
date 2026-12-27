@@ -210,6 +210,10 @@
     <p class="note" id="hsub" style="margin:0 0 8px"></p>
     <div class="card" id="health"><div class="none">Checking…</div></div>
   </div>
+  <div class="sect">
+    <h3>Dress rehearsal</h3>
+    <button class="big alt" id="rehBtn">DRESS REHEARSAL<small>a made-up Packers at Bears playoff game on every screen and the lights, about 5 minutes</small></button>
+  </div>
   <div id="ltest" class="sect" hidden>
     <h3>Lights</h3>
     <button class="big alt" id="testFlash">TEST FLASH<small>every bulb flashes once, then back to how they were</small></button>
@@ -242,7 +246,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-26c';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-26d';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -374,6 +378,7 @@ function drawScreens(msg) {
   }
   drawLights(lastLights);
   drawTvs(lastLights);
+  rehBtnDraw();
   $('screens').innerHTML = L.length ? L.map(function (s) {
     var left = s.held ? Math.max(0, Math.round((s.held - Date.now()) / 60000)) : 0;
     var quiet = s.at && Date.now() - s.at > 12 * 60000, who = esc(nm[s.screen] || s.screen) + (s.name ? ' \u00b7 ' + esc(s.name) : '');
@@ -806,6 +811,13 @@ $('clipfile').onchange = function () {
   x.onerror = function () { toast('No connection to the tablet'); clipCheck(); };
   x.send(f);
 };
+$('rehBtn').onclick = function () {                  // (Dec 26) start or stop the dress rehearsal
+  var on = !(lastLights && lastLights.reh);
+  send({ cmd: 'rehearse', on: on, time: Date.now() }, on ? 'Dress rehearsal: kickoff alert now, kickoff in 30 s, final in about 4 min' : 'Dress rehearsal stopped');
+  if (lastLights) lastLights.reh = on;
+  rehBtnDraw(); setTimeout(ping, 1500);
+};
+function rehBtnDraw() { var b = $('rehBtn'); if (b) b.firstChild.nodeValue = lastLights && lastLights.reh ? 'STOP THE REHEARSAL' : 'DRESS REHEARSAL'; }
 $('cliptest').onclick = function () { send({ cmd: 'tdtest', lg: 'nfl', team: 'CHI', to: 'all', time: Date.now() }, 'Bears touchdown test: video + lights'); };
 clipCheck();
 /* the bar screen's drink menu (Dec 20): kept on the tablet (bar.json), changed here */

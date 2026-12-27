@@ -860,6 +860,8 @@ class Handler(BaseHTTPRequestHandler):
                 except OSError:
                     pass
                 return self._send(200, json.dumps(L).encode(), 'application/json')
+            if parts == ['rehearsal']:                                  # (Dec 26) the dress rehearsal's made-up game, for the TVs
+                return self._send(200, json.dumps({'on': bool(REH[0]), 'event': REH[0]}).encode(), 'application/json')
             if parts == ['bar']:                                        # the bar menu (Dec 20)
                 return self._send(200, json.dumps(bar_read()).encode(), 'application/json')
             if len(parts) == 2 and parts[0] == 'report':                # the health check (Dec 14)
@@ -1015,6 +1017,62 @@ def tv_front(host):
     if pkg in TV_IDLE or re.search(r'Dreaming', pw or ''):
         return 'idle', 'Home screen' if pkg != 'com.google.android.backdrop' else 'Screensaver'
     return 'watching', TV_APPS.get(pkg) or pkg.split('.')[-1].replace('_', ' ').title()
+
+
+# ======================= DRESS REHEARSAL (Dec 26, Jamie: before the playoffs) =======================
+# The remote's gear menu > Dress rehearsal plays a scripted, made-up Packers at Bears Wild Card game for about 5 minutes.
+# It goes into the tablet's own NFL scores (so the lights run their real code: glow, red zone, touchdowns, the win) and the
+# tablet serves it at /hub/rehearsal (so the TVs run theirs: the kickoff alert, the red zone, the touchdown package, a score
+# taken back, halftime with who gets the ball, the final, a CLINCHED-style banner). Every screen shows DRESS REHEARSAL.
+REH = [None]                                                           # the made-up game right now (an ESPN-style event), or None
+REH_ID = '990077'
+REH_SCRIPT = [   # (seconds in, state, period, clock s, CHI, GB, ball 'CHI'/'GB'/'', down text, red zone, last play, extra)
+    (0, 'pre', 0, 900, 0, 0, '', '', False, '', None),
+    (30, 'in', 1, 900, 0, 0, 'CHI', '1st & 10 at CHI 25', False, 'J.Ramirez kicks 65 yards from GB 35 to end zone, Touchback.', None),
+    (55, 'in', 1, 700, 0, 0, 'CHI', '2nd & 4 at GB 34', False, 'C.Williams pass short right to R.Odunze for 6 yards.', None),
+    (75, 'in', 1, 545, 0, 0, 'CHI', '1st & Goal at GB 8', True, "D.Swift up the middle to GB 8 for 11 yards.", None),
+    (95, 'in', 1, 501, 7, 0, '', '', False, 'C.Williams pass short left to R.Odunze for 8 yards, TOUCHDOWN.', None),
+    (115, 'in', 2, 370, 7, 0, 'GB', '1st & 10 at CHI 40', False, 'J.Jacobs left end to CHI 40 for 9 yards.', None),
+    (130, 'in', 2, 242, 7, 6, '', '', False, 'J.Love pass deep right to C.Watson for 40 yards, TOUCHDOWN.', None),
+    (150, 'in', 2, 242, 7, 0, 'GB', '2nd & 10 at CHI 40', False, 'REVERSED: after review, the pass is incomplete.', None),
+    (165, 'in', 2, 185, 7, 0, 'GB', '3rd & 10 at CHI 40', False, 'J.Love sacked at CHI 46 for -6 yards (M.Sweat).', None),
+    (175, 'half', 2, 0, 7, 0, '', '', False, 'End of 2nd half.', None),
+    (205, 'in', 3, 900, 7, 0, '', '', False, '', None),
+    (220, 'in', 4, 118, 7, 0, 'CHI', '1st & 10 at GB 14', True, 'C.Williams scrambles right to GB 14 for 12 yards.', None),
+    (235, 'in', 4, 72, 14, 0, '', '', False, 'D.Swift right tackle for 14 yards, TOUCHDOWN.', None),
+    (255, 'post', 4, 0, 14, 0, '', '', False, '', None),
+    (265, 'post', 4, 0, 14, 0, '', '', False, '', 'clinch'),
+    (300, 'end', 0, 0, 0, 0, '', '', False, '', None),
+]
+
+
+def reh_event(t0, row):
+    _, st, per, clk, chi, gb, ball, dd, rz, lp, _x = row
+    team = lambda i, ab, loc, nm, c, a: {'id': i, 'uid': 's:20~l:28~t:' + i, 'abbreviation': ab, 'location': loc, 'name': nm, 'displayName': loc + ' ' + nm,
+                                          'shortDisplayName': nm, 'color': c, 'alternateColor': a, 'logo': 'https://a.espncdn.com/i/teamlogos/nfl/500/%s.png' % ab.lower()}
+    kick = t0 + (240 if st == 'pre' else -30 - 900)
+    det = {'pre': 'Kickoff in 4 min', 'in': '%d:%02d - %s Quarter' % (clk // 60, clk % 60, ['', '1st', '2nd', '3rd', '4th'][per] if per else ''),
+           'half': 'Halftime', 'post': 'Final'}.get(st, '')
+    sit = None
+    if ball:
+        sit = {'possession': '3' if ball == 'CHI' else '9', 'downDistanceText': dd, 'shortDownDistanceText': dd.split(' at ')[0], 'possessionText': dd.split(' at ')[-1],
+               'isRedZone': bool(rz), 'down': 1, 'distance': 10, 'yardLine': 85 if rz else 50, 'homeTimeouts': 3, 'awayTimeouts': 3}
+    if lp:
+        sit = sit or {}
+        sit['lastPlay'] = {'text': lp, 'type': {'text': 'Passing Touchdown' if 'TOUCHDOWN' in lp else 'Rush'}, 'team': {'id': '3' if (chi and 'Odunze' in lp or 'Swift' in lp) else '9'}}
+    state = 'pre' if st == 'pre' else ('post' if st == 'post' else 'in')
+    return {'id': REH_ID, 'uid': 's:20~l:28~e:' + REH_ID, 'date': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime(kick)), 'name': 'Green Bay Packers at Chicago Bears',
+            'shortName': 'GB @ CHI', 'season': {'year': 2026, 'type': 3, 'slug': 'post-season'}, 'week': {'number': 1},
+            'status': {'clock': clk, 'displayClock': '%d:%02d' % (clk // 60, clk % 60), 'period': per,
+                       'type': {'state': state, 'completed': st == 'post', 'name': {'pre': 'STATUS_SCHEDULED', 'half': 'STATUS_HALFTIME', 'post': 'STATUS_FINAL'}.get(st, 'STATUS_IN_PROGRESS'),
+                                'detail': det, 'shortDetail': det, 'description': 'Halftime' if st == 'half' else det}},
+            'competitions': [{'id': REH_ID, 'date': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime(kick)), 'neutralSite': False, 'conferenceCompetition': True,
+                              'venue': {'fullName': 'Soldier Field', 'address': {'city': 'Chicago', 'state': 'IL'}, 'indoor': False},
+                              'competitors': [{'id': '3', 'homeAway': 'home', 'score': str(chi), 'team': team('3', 'CHI', 'Chicago', 'Bears', '0b162a', 'c83803'), 'records': [{'summary': '12-5'}]},
+                                              {'id': '9', 'homeAway': 'away', 'score': str(gb), 'team': team('9', 'GB', 'Green Bay', 'Packers', '204e32', 'ffb612'), 'records': [{'summary': '10-7'}]}],
+                              'notes': [{'type': 'event', 'headline': 'NFC Wild Card Playoffs - DRESS REHEARSAL'}],
+                              'broadcasts': [{'market': 'national', 'names': ['FOX']}], 'situation': sit or {},
+                              'status': {'clock': clk, 'displayClock': '%d:%02d' % (clk // 60, clk % 60), 'period': per, 'type': {'state': state, 'completed': st == 'post', 'detail': det}}}]}
 
 
 def gtv(host, act, url=''):
@@ -2146,6 +2204,7 @@ class Watcher:
         self.off = bool(cfg.get('lights_off'))
         self.closed = bool(cfg.get('bar_closed', False))                # the bar closed (Open / Close the bar), kept across restarts (Dec 23)
         self.beat = {}                                                  # (Dec 26) heartbeats of the long-running jobs
+        self.reh = None                                                 # (Dec 26) the dress rehearsal: {'t0', 'step'} while it plays
         self.job_err = {}                                               # (Dec 26) job name -> {'at', 'err', 'n'}: crashed and restarted
         self.jflip = {k: v for k, v in (cfg.get('jflip') or {}).items() if time.time() - float(v) < 12 * 3600}   # (Dec 26) games whose jerseys are flipped (remote)
         self.tvs = {}                                                   # (Dec 26) each Chromecast: {'use', 'app', 'at'} from tv_front
@@ -2424,12 +2483,27 @@ class Watcher:
             else:
                 self.livegames.pop(gid, None)
             p = self.seen.get(gid)
+            try:                                                      # game seconds gone by on this copy (to tell a lagging copy from a score taken back)
+                ck = float((ev.get('status') or comp.get('status') or {}).get('clock'))
+                clk = int(per) * 900 + (900 - ck) if per else None
+            except (TypeError, ValueError):
+                clk = None
+            low = None
             if p and not first and state == 'in' and (sa < p['a'] or sh < p['h']):
                 # an older copy of ESPN's scoreboard than the last look (or than a TV's score): a score doesn't go back
                 # down, so keep the higher one; when the copy catches up it's nothing new (Dec 15: a show came
-                # minutes after the score, when a lagging copy went back down and then up again)
-                sa, sh = max(sa, p['a']), max(sh, p['h'])
-            self.seen[gid] = {'a': sa, 'h': sh, 'fin': fin, 'state': state, 'per': per}
+                # minutes after the score, when a lagging copy went back down and then up again).
+                # (Dec 26, the dress rehearsal: but a score taken back on replay stayed forever and came back with the next score.)
+                # Lower AND newer (the clock 45+ game seconds past where it was at that score), or lower for 4 minutes: taken back.
+                low = p.get('low') or time.time()
+                if (p.get('clk') is not None and clk is not None and clk - p['clk'] >= 45) or time.time() - low >= 240:
+                    log('score taken back: %s %s %d-%d (was %d-%d)' % (lg.upper(), gid, sa, sh, p['a'], p['h']))
+                    low = None
+                else:
+                    sa, sh = max(sa, p['a']), max(sh, p['h'])
+            up = not p or sa + sh != p['a'] + p['h']
+            self.seen[gid] = {'a': sa, 'h': sh, 'fin': fin, 'state': state, 'per': per, 'low': low,
+                              'clk': clk if up or not p or p.get('clk') is None else p.get('clk')}
             sit = comp.get('situation') or {}
             lp = sit.get('lastPlay') or {}
             prev_play = self.plays.get(gid)
@@ -3419,6 +3493,7 @@ class Watcher:
                'showing': 'Lights OFF: nothing turns them on until you tap Lights on' if self.off else 'On hold: nothing changes the lights' if self.held() else 'Movie night: lights down to gold, screens on the marquee' if mv else (('Only %s @ %s%s' % (f['away'], f['home'], ' + your teams' if self.cfg.get('focus_keep_my_teams', True) else '')) if f else
                            ((self.sun['label'] + (' · closest finish now' if self.sun.get('close') else '')) if self.sun and self.sun.get('label') else 'Your teams + big games'))}
         msg['jflip'] = sorted(self.jflip)
+        msg['reh'] = bool(self.reh)
         msg['tvs'] = self.tv_state()                                   # (Dec 26) what each Chromecast is on
         self.ontv = {k: v for k, v in self.ontv.items() if time.time() - float(v.get('at', 0)) < 8 * 3600}
         msg['ontv'] = {k: v.get('where') for k, v in self.ontv.items()}
@@ -3591,6 +3666,12 @@ class Watcher:
             self.next_at[m['lg']] = 0                                 # look at that league right away
             log('remote: focused on', m['lg'].upper(), m.get('away'), '@', m.get('home'), 'for %d min' % round(hold / 60))
             self.say()
+        elif cmd == 'rehearse':                                       # (Dec 26) the remote's Dress rehearsal (on / stop)
+            if m.get('on'):
+                self.reh = {'t0': time.time(), 'step': -1}
+                log('dress rehearsal: starting (a made-up Packers at Bears Wild Card game, about 5 minutes)')
+            elif self.reh:
+                self.reh['t0'] = time.time() - REH_SCRIPT[-1][0]          # (ends on the next tick)
         elif cmd == 'clinch' and m.get('team'):                      # (Dec 26) a screen saw a clinch from a game that just ended (or the dress rehearsal)
             lg, ab = str(m.get('lg') or 'nfl'), str(m.get('team')).upper()
             done = self.__dict__.setdefault('clinch_done', {})
@@ -3816,6 +3897,45 @@ class Watcher:
                 self.say()
             time.sleep(30)
 
+    def line(self, msg):
+        code = str(self.cfg.get('remote_code') or '').lower()
+        if code and '/hub/' in NTFY[0]:
+            LINE.post('fancave-remote-' + code, json.dumps(msg))
+
+    async def reh_loop(self):
+        """(Dec 26) Plays the dress rehearsal's script while one is on: the made-up game for the scores and the TVs, step by step."""
+        said = 0
+        while True:
+            r = self.reh
+            if r:
+                t = time.time() - r['t0']
+                i = max(k for k, row in enumerate(REH_SCRIPT) if row[0] <= t)
+                row = REH_SCRIPT[i]
+                if row[1] == 'end':
+                    REH[0], self.reh = None, None
+                    self.line({'cmd': 'rehearsal', 'on': False})
+                    log('dress rehearsal: over')
+                    self.next_at['nfl'] = 0
+                    self.say()
+                else:
+                    REH[0] = reh_event(r['t0'], row)
+                    if i != r['step']:
+                        r['step'] = i
+                        self.next_at['nfl'] = 0                        # (the scores look at it right away)
+                        log('dress rehearsal: %ds %s' % (row[0], row[9] or row[1]))
+                        if row[10] == 'clinch':
+                            m = {'cmd': 'clinch', 'lg': 'nfl', 'team': 'CHI', 'lvl': 'rehearsal', 'name': 'BEARS', 'what': 'ON TO THE DIVISIONAL ROUND',
+                                 'color': '0b162a', 'alt': 'c83803', 'key': 'nfl:CHI:rehearsal:%d' % int(r['t0']), 'test': True}
+                            self.line(m)
+                            self.clinch_done = {k: v for k, v in self.__dict__.get('clinch_done', {}).items() if 'rehearsal' not in k}
+                            self.remote_msg(dict(m, src='hub'))
+                    if time.time() - said > 15 or i != r.get('said'):
+                        said, r['said'] = time.time(), i
+                        self.line({'cmd': 'rehearsal', 'on': True, 'at': int(r['t0'] * 1000)})   # (a screen that loads mid-way joins in)
+                    if self.next_at.get('nfl', 0) > time.time() + 4:
+                        self.next_at['nfl'] = time.time() + 4         # (the NFL scores every 4 s while it plays)
+            await asyncio.sleep(1)
+
     async def tvs_loop(self):
         if not any((self.cfg.get('screens') or {}).get(k) for k in ('main', 'stats', 'bar')):
             return
@@ -3848,6 +3968,8 @@ class Watcher:
                 q = {'ncaaf': '?groups=80&limit=300', 'ncaab': '?groups=50&limit=400'}.get(lg, '?limit=200')
                 try:
                     data = await asyncio.to_thread(get_json, ESPN + path + '/scoreboard' + q + '&_=%d' % int(now // 5))   # (a fresh copy, not a cached one)
+                    if lg == 'nfl' and REH[0]:
+                        data.setdefault('events', []).append(REH[0])           # (Dec 26) the dress rehearsal's made-up game
                     if lg == 'ncaaf' and self.cfg['big_games']:
                         fx = self.focused()
                         data.setdefault('events', []).extend(await asyncio.to_thread(fcs_big, fx['id'] if fx and fx['lg'] == 'ncaaf' else ''))   # the SWAC title game, the Celebration Bowl, the FCS title game
@@ -3908,9 +4030,10 @@ class Watcher:
             if self.held():
                 log('skipped (lights on hold):', label)
                 continue
-            tk = asyncio.create_task(asyncio.to_thread(tell_screens, self.cfg, info))   # the TVs jump to the game as the lights go
-            self.tasks.add(tk)
-            tk.add_done_callback(self.tasks.discard)
+            if info and (info.get('away') or info.get('home') or info.get('id')):   # (Dec 26: not for a show with no game, like a clinch)
+                tk = asyncio.create_task(asyncio.to_thread(tell_screens, self.cfg, info))   # the TVs jump to the game as the lights go
+                self.tasks.add(tk)
+                tk.add_done_callback(self.tasks.discard)
             try:
                 steps = pattern(kind, cols, self.cfg, cols2)
                 if self.sound.on(self.movie):
@@ -4375,7 +4498,7 @@ async def cmd_run():
         log('sound: on (%s, volume %s)%s' % (cfg.get('sound_mode', 'all'), cfg.get('sound_volume', 9), '' if w.sound.tools() else ' but the Termux:API tools are missing: pkg install termux-api'))
     jobs = [('the score checks', w.poll), ('the light shows', w.shows), ('records', w.records), ('updates', w.updates), ('the remote', w.remote), ('Ronaldo', w.cr7),
             ('fights', w.fights), ('Illinois', w.illinois), ('the NFL table', w.nfl_table), ('the glow', w.glow_loop), ('trackers', w.trackers),
-            ('milestones', w.milestones), ('sound', w.sound_loop), ('the health check', w.health), ('the bar switch', w.bar_switch), ('the TV checks', w.tvs_loop)]
+            ('milestones', w.milestones), ('sound', w.sound_loop), ('the health check', w.health), ('the bar switch', w.bar_switch), ('the TV checks', w.tvs_loop), ('the dress rehearsal', w.reh_loop)]
     await asyncio.gather(*[supervise(w, nm, fn) for nm, fn in jobs])
 
 

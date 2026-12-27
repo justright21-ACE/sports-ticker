@@ -410,6 +410,7 @@ function loadGames(cb) {
       if (--left === 0) {
         S.fail = bad && !out.length ? S.fail + 1 : 0;
         if (out.length || !bad) { S.games = out; S.dataAt = now(); }
+        rehMerge();                                                   // (Dec 26) the dress rehearsal's made-up game stays in
         out.forEach(function (g) {                                   // when each game ended (seen live: when it went final; else a guess)
           if (g.state === 'in') S.liveSeen[g.id] = 1;
           if (g.state === 'post' && !S.endAt[g.id]) S.endAt[g.id] = S.liveSeen[g.id] ? now() : g.t + (DUR[g.lg] || 3) * 3600000;
@@ -940,6 +941,40 @@ function cardCele(box, f, ab, color, alt) {
   box.style.display = 'block';
 }
 function teamOf(lg, ab) { for (var i = 0; i < S.games.length; i++) { var g = S.games[i]; if (g.lg === lg && (g.a.ab === ab || g.h.ab === ab)) return g.a.ab === ab ? g.a : g.h; } return null; }
+/* the dress rehearsal (Dec 26): the tablet's made-up Packers at Bears game joins the scoreboard; touchdowns come through
+   the tablet like real ones (the Bears video). A DRESS REHEARSAL tag sits in the corner while it plays. */
+var REH = { on: false, g: null, timer: null };
+function rehSet(on) {
+  if (on === REH.on) return;
+  REH.on = on;
+  var tag = document.getElementById('rehtag');
+  if (on) {
+    if (!tag) { tag = document.createElement('div'); tag.id = 'rehtag'; tag.innerHTML = 'DRESS REHEARSAL'; tag.style.cssText = 'position:fixed;top:1.2vh;right:1.2vw;z-index:90;background:#e0383e;color:#fff;font-weight:900;font-size:2.4vh;letter-spacing:.25vw;padding:.6vh 1vw;border-radius:.6vh'; document.body.appendChild(tag); }
+    rehPull(); REH.timer = setInterval(rehPull, 3000);
+  } else {
+    if (tag && tag.parentNode) tag.parentNode.removeChild(tag);
+    clearInterval(REH.timer); REH.timer = null; REH.g = null;
+    for (var i = S.games.length - 1; i >= 0; i--) if (S.games[i].reh) S.games.splice(i, 1);
+    redraw();
+  }
+}
+function rehPull() {
+  getJSON(NTFY + 'rehearsal?t=' + now(), function (err, d) {
+    if (err || !d) return;
+    if (!d.on || !d.event) return rehSet(false);
+    var g = parseEv('nfl', d.event);
+    if (!g) return;
+    g.reh = true; REH.g = g;
+    rehMerge(); redraw();
+  });
+}
+function rehMerge() {
+  if (!REH.on || !REH.g) return;
+  for (var i = 0; i < S.games.length; i++) if (S.games[i].reh || S.games[i].id === REH.g.id) {
+    S.games[i] = REH.g; return;
+  }
+  S.games.unshift(REH.g);
+}
 function onScore(m) {                                 // a score through the tablet (one trigger): your team's touchdown?
   if (m.lg !== 'nfl' && m.lg !== 'ncaaf') return;
   var g = null; for (var i = 0; i < S.games.length; i++) if (S.games[i].lg === m.lg && (S.games[i].id === String(m.id) || (S.games[i].a.ab === m.away && S.games[i].h.ab === m.home))) g = S.games[i];
@@ -973,6 +1008,7 @@ function onMsg(m) {
   if (m.cmd === 'barhold') return setHold(!!m.on, +m.sec || 0);
   if (m.cmd === 'normal' && (!m.to || m.to === 'all' || m.to === 'bar') && held()) return setHold(false);
   if (m.cmd === 'score') return onScore(m);
+  if (m.cmd === 'rehearsal') return HUB ? rehSet(!!m.on) : null;
   if (m.cmd === 'tdtest' && (!m.time || m.time > now() - 60000)) { var t = teamOf(m.lg || 'nfl', m.team || 'CHI') || {}; return celebrate(m.lg || 'nfl', m.team || 'CHI', t.color || '0b162a', t.alt || 'c83803'); }
 }
 function listen() {

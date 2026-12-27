@@ -2036,6 +2036,7 @@
   .ptv.mu .muwx { position: absolute; left: 32vw; right: 32vw; top: 47.6vh; z-index: 3; text-align: center; font-size: 3.2vh; color: #dfe6f5;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.05vw; }
   .ptv.mu.mlbon .muwx { top: 20.4vh; font-size: 2.6vh; }
+  #rehtag { position: fixed; top: 1.2vh; right: 1.2vw; z-index: 70; background: #e0383e; color: #fff; font-weight: 900; font-size: 2.2vh; letter-spacing: 0.25vw; padding: 0.6vh 1vw; border-radius: 0.6vh; box-shadow: 0 0.6vh 2vh rgba(0,0,0,0.5); }
   .clinchfx { position: fixed; left: 0; right: 0; top: 34vh; z-index: 60; text-align: center; -webkit-animation: clinchIn 12.5s ease forwards; animation: clinchIn 12.5s ease forwards; }
   .clinchfx .clb { display: inline-block; min-width: 56vw; padding: 2.4vh 4vw 2.8vh; border-top: 0.8vh solid; border-bottom: 0.8vh solid; box-shadow: 0 2vh 6vh rgba(0,0,0,0.6); }
   .clinchfx .clk1 { font-size: 4vh; font-weight: 900; letter-spacing: 1.2vw; color: #f5b800; text-shadow: 0 0.4vh 1vh rgba(0,0,0,0.6); }
@@ -7356,6 +7357,8 @@ function hubScore(m) {                               // a score from the tablet 
     if (!hubSame(m, x)) continue;
     var ca = num(scoreOf(x.g, 'away')), ch = num(scoreOf(x.g, 'home')), rl = hubRel[x.lg + ':' + hubId(x.g)];
     if (rl && a <= rl.a && h <= rl.h) continue;                      // (a score taken back: another screen's old word on it)
+    if (rl && a <= rl.a) a = Math.min(a, ca);                          // (the dress rehearsal: another screen still holding the taken-back score passed "6-14"
+    if (rl && h <= rl.h) h = Math.min(h, ch);                          //  on with the next touchdown; only the side that went up past it counts)
     hubTot[x.lg + ':' + hubId(x.g)] = { a: Math.max(a, ca), h: Math.max(h, ch) };
     if (a <= ca && h <= ch) continue;                                // this screen has it already
     a = Math.max(a, ca); h = Math.max(h, ch);
@@ -7372,6 +7375,7 @@ var hubLater = false;
 function hubKick() {                                 // the usual after-a-refresh steps, with the new score
   if (state.refreshing && !state.pages.length) { hubLater = true; return; }
   hubN++;
+  try { hubFix(); } catch (e) {}                                       // (Dec 26) a taken-back score lets go on every copy now, not at the next refresh
   try {
     var hit = detectJump();
     buildPages(); tdPreload();
@@ -7588,7 +7592,8 @@ function rmMsg(m) {
   if (m && m.cmd === 'closed') closedSet(!!m.on);                    // the remote's Close the bar / Open the bar (Dec 21)
   if (!m || !m.cmd || m.cmd === 'here') return;
   if (m.cmd === 'score') return hubScore(m);                           // one trigger (Dec 14)
-  if (m.cmd === 'clinch') { if (m.from !== rm.id) clinchShow(m); return; }   // (Dec 26) another screen (or the dress rehearsal) saw a clinch
+  if (m.cmd === 'clinch') { if (m.from !== rm.id) clinchShow(m); return; }
+  if (m.cmd === 'rehearsal') { if (hubOn()) rehSet(!!m.on); return; }   // (Dec 26) the dress rehearsal   // (Dec 26) another screen (or the dress rehearsal) saw a clinch
   if (m.cmd === 'turnover' || m.cmd === 'mutd') return;               // (for the tablet's lights)
   if (m.cmd === 'ping') return rmSay();
   if (!rmFor(m.to)) return;
@@ -17206,6 +17211,48 @@ function clinchShow(m) {
   document.body.appendChild(el);
   setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 12500);
 }
+/* DRESS REHEARSAL (Dec 26): the tablet plays a made-up Packers at Bears Wild Card game (the remote's gear menu). Every screen
+   keeps it in its NFL list (fetched from the tablet every 3 s), the matchup screen follows it, and a DRESS REHEARSAL tag
+   sits in the corner. Everything else (the alerts, the red zone, the touchdown package, the final) is the real code. */
+var reh = { on: false, ev: null, timer: null };
+function rehSet(on) {
+  if (on === reh.on) return;
+  reh.on = on;
+  var tag = document.getElementById('rehtag');
+  if (on) {
+    if (!tag) { tag = document.createElement('div'); tag.id = 'rehtag'; tag.textContent = 'DRESS REHEARSAL'; document.body.appendChild(tag); }
+    rehPull();
+    reh.timer = setInterval(rehPull, 3000);
+  } else {
+    if (tag && tag.parentNode) tag.parentNode.removeChild(tag);
+    clearInterval(reh.timer); reh.timer = null; reh.ev = null;
+    var L = state.data.nfl && state.data.nfl.games;
+    if (L) for (var i = L.length - 1; i >= 0; i--) if (L[i].reh) L.splice(i, 1);
+    if (rm.pin && rm.pin.reh) rm.pin = null;
+    try { hubKick(); } catch (e) {}
+  }
+}
+function rehPull() {
+  getJSON(NTFY + 'rehearsal?t=' + new Date().getTime(), function (err, d) {
+    if (err || !d) return;
+    if (!d.on || !d.event) { rehSet(false); return; }
+    reh.ev = d.event;
+    rehMerge('nfl');
+    if (CONFIG.view === 'matchup' && !(rm.pin && !rm.pin.reh)) rm.pin = { m: { lg: 'nfl', id: d.event.id, away: 'GB', home: 'CHI' }, until: new Date().getTime() + 120000, reh: true };
+    try { hubKick(); } catch (e) {}
+  });
+}
+function rehMerge(lg) {                                // the made-up game into this screen's NFL list (after every refresh too)
+  if (lg !== 'nfl' || !reh.on || !reh.ev || !state.data.nfl) return;
+  var g = fromEspn(reh.ev, 'nfl');
+  if (!g) return;
+  g.raw = reh.ev; g.reh = true;
+  var L = state.data.nfl.games || (state.data.nfl.games = []), i;
+  for (i = 0; i < L.length; i++) if (L[i].reh) { L[i] = g; break; }
+  if (i === L.length) L.push(g);
+  var d = ptDetail[g.eid] || (ptDetail[g.eid] = { stats: {}, scoring: [], drive: '', series: '' });
+  d.first = { id: '3', ab: 'CHI' };                                    // (the Bears had the ball first: the Packers get it in the 2nd half)
+}
 var NFL_G = 17;
 function nflMaxP(x) { return 2 * (NFL_G - x.l - x.t) + x.t; }
 function nflDivClinched(conf, me) {                    // me ahead of every rival's best possible finish
@@ -18581,6 +18628,7 @@ function refreshAll() {
             if (res.games[k].live) anyLive = true;
           }
           state.data[lg] = res;
+          try { rehMerge(lg); } catch (e) {}                           // (Dec 26) the dress rehearsal's game stays in the list
           try { hubFix(); } catch (e) {}                               // a score the tablet already sent stays (one trigger)
           checkChampion(lg);
           done();
