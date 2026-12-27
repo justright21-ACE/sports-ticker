@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 26 2026: matchup screen: who's calling the game
+- Under the channel on the matchup screen, live football games now show the TV crew: play-by-play, then the analyst(s), and the referee when there's room ("Noah Eagle · Luke Kuechly · Ref Cheffers"). It trades the row with the weather line every 8 seconds (or has the row to itself indoors).
+- ESPN doesn't list announcers, so they come from data/crews.json, hand-researched from the networks' published assignments (NFL weekly lists, ESPN's bowl crews). A weekly scheduled task (Thursdays) adds the next week's games. The referee is from ESPN's game summary. A game without a crew listed just shows the channel. ?crews=0 off. TV-only: REFRESH TVs.
+- First list (Dec 26): NFL Week 16 from Saturday on, and ESPN/ABC bowls through Jan 2 (the CW bowls and CFP quarterfinals had no crews announced yet).
+
 ## Dec 26 2026: Jerseys: flip a game's jersey colors from the remote
 - The possession lights follow the usual home-in-color / road-in-white rule, which some games break (Dec 26: the Vikings at home in their white Winter Warriors, Washington in burgundy). In the remote's game panel, a football game has a small ⇄ jerseys button under its title (Jamie: no new rows on the remote): tap it to swap (gold: swapped), tap again to put it back. Swapped lasts 12 hours. Tablet update needed; remote build 2026-12-26c.
 

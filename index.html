@@ -2036,6 +2036,13 @@
   .ptv.mu .muwx { position: absolute; left: 32vw; right: 32vw; top: 47.6vh; z-index: 3; text-align: center; font-size: 3.2vh; color: #dfe6f5;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.05vw; }
   .ptv.mu.mlbon .muwx { top: 20.4vh; font-size: 2.6vh; }
+  .ptv.mu .muwx.mucrew { color: #c9d0e0; font-weight: 600; font-size: 2.6vh; padding-top: 0.4vh; letter-spacing: 0; left: 33.5vw; right: 33.5vw; }
+  .ptv.mu .muwx.alt { opacity: 0; -webkit-animation: muAltA 16s infinite; animation: muAltA 16s infinite; }       /* (Dec 26) the weather and the TV crew trade the row */
+  .ptv.mu .muwx.mucrew.alt { -webkit-animation-name: muAltB; animation-name: muAltB; }
+  @-webkit-keyframes muAltA { 0%, 45% { opacity: 1; } 50%, 95% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes muAltA { 0%, 45% { opacity: 1; } 50%, 95% { opacity: 0; } 100% { opacity: 1; } }
+  @-webkit-keyframes muAltB { 0%, 45% { opacity: 0; } 50%, 95% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes muAltB { 0%, 45% { opacity: 0; } 50%, 95% { opacity: 1; } 100% { opacity: 0; } }
   .ptv.mu:not(.is-live) .center .clk, body.mview .ptv.mu:not(.is-live) .center .clk { font-size: 3.4vh !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* before the game: the network, small, between the helmets */
   @media (max-aspect-ratio: 3/2) { .ptv.mu .muwx { top: 37.4vh; left: 28vw; right: 28vw; font-size: 2.6vh; } }
   .ptv .pthead .r { float: right; }
@@ -4845,6 +4852,42 @@ function loadFighters(cb) {                                         // boxers: u
    Checked for today and tomorrow, at most one request per refresh, each cached an hour. */
 var SPORTSDB = 'https://www.thesportsdb.com/api/v1/json/123/';
 var boxCache = {};
+/* TV CREWS (Dec 26, Jamie): the matchup screen's small line under the channel: play-by-play, analysts (and the referee,
+   from ESPN's game summary). ESPN doesn't list announcers, so data/crews.json is hand-researched each week from the
+   networks' published assignments (the weekly scheduled task). Games without a crew just show the channel. ?crews=0 off */
+var crews = { at: 0, list: [] };
+function crewsLoad() {
+  var now = new Date().getTime();
+  if (now - crews.at < 30 * 60000) return;
+  crews.at = now;
+  getJSON('data/crews.json?t=' + Math.floor(now / 1800000), function (err, data) { if (!err && data && data.games) crews.list = data.games; });
+}
+function crewTeam(t, nm) {
+  var n = String(nm || '').toLowerCase(), f = [t.abbreviation, t.short, t.loc, t.name], i;
+  for (i = 0; i < f.length; i++) if (f[i] && String(f[i]).toLowerCase() === n) return true;
+  return !!(t.name && String(t.name).toLowerCase().slice(-n.length - 1) === ' ' + n);
+}
+function crewFor(g, lg) {
+  if (!g || !g.teams || /[?&]crews=0/.test(location.search)) return null;
+  var d = parseDate(g.date), L = crews.list, i;
+  if (!d) return null;
+  for (i = 0; i < L.length; i++) {
+    var c = L[i];
+    if (c.lg !== lg || !c.teams || c.teams.length !== 2) continue;
+    if (Math.abs(parseDate(c.date + 'T12:00:00').getTime() - d.getTime()) > 30 * 3600000) continue;   // (that game day: a late kickoff runs past midnight)
+    var A = g.teams.away, H = g.teams.home;
+    if ((crewTeam(A, c.teams[0]) && crewTeam(H, c.teams[1])) || (crewTeam(A, c.teams[1]) && crewTeam(H, c.teams[0]))) return c;
+  }
+  return null;
+}
+function crewLine(g, lg, det) {
+  var c = crewFor(g, lg), bits = [];
+  if (c && c.pbp) bits.push(c.pbp);
+  if (c && c.an && c.an.length) bits.push(c.an.join(' & '));
+  var ln = bits.join(' \u00b7 ');
+  if (c && det && det.ref && (ln + ' \u00b7 Ref ' + lastName(det.ref)).length <= 42) ln += ' \u00b7 Ref ' + lastName(det.ref);   // (the referee when there's room: a two-analyst booth fills the row)
+  return ln;
+}
 /* results added by hand (data/fights.json) for cards TheSportsDB never posts a result for (Dec 24: Paul vs Doumbe) */
 var fightRes = { at: 0, list: [] };
 function plainName(n) { return String(n || '').toLowerCase().replace(/[\u00e0-\u00e5]/g, 'a').replace(/[\u00e8-\u00eb]/g, 'e').replace(/[\u00ec-\u00ef]/g, 'i').replace(/[\u00f2-\u00f6]/g, 'o').replace(/[\u00f9-\u00fc]/g, 'u').replace(/[^a-z ]/g, ''); }
@@ -8129,6 +8172,12 @@ function muDecorate(pg) {                       // the real helmets on the big s
   }
   var bnd = pv.querySelector('.band'), mw = bnd ? wxHTML(pg.game, pg.lg, 'muwx') : '';
   if (mw) bnd.insertAdjacentHTML('beforeend', mw);                       // its own row, between the two team names
+  var crl = bnd && (pg.lg === 'nfl' || pg.lg === 'ncaaf') && pg.game.live ? crewLine(pg.game, pg.lg, ptDetail[pg.game.eid]) : '';
+  if (crl) {                                                             // (Dec 26) who's calling it: trades the row with the weather every 8 s (or has it)
+    var wxe = bnd.querySelector('.muwx');
+    if (wxe) wxe.className += ' alt';
+    bnd.insertAdjacentHTML('beforeend', '<div class="muwx mucrew' + (wxe ? ' alt' : '') + '">' + esc(crl) + '</div>');
+  }
   var st = (compOf(pg.game) || {}).situation;
   var bbd = ptDetail[pg.game.eid] && ptDetail[pg.game.eid].bb;
   if ((pg.lg === 'nba' || pg.lg === 'ncaab') && CONFIG.bbPanel && bbd && (pg.game.live || isFinal(pg.game))) {   // scorers, the last shot on a court, team stats
@@ -8916,6 +8965,8 @@ function loadPtDetails(cb) {
         var ss = data.seasonseries && data.seasonseries[0];
         if (ss) det.series = ss.summary || ss.description || '';
         det.inj = parseInjuries(data);
+        var ofc = (data.gameInfo && data.gameInfo.officials) || [];   // (Dec 26) the referee, for the crews line
+        for (var of2 = 0; of2 < ofc.length; of2++) if (/^referee$/i.test(String((ofc[of2].position && (ofc[of2].position.displayName || ofc[of2].position.name)) || ''))) det.ref = ofc[of2].displayName || ofc[of2].fullName || '';
         det.inact = parseInactives(data);
         var wpl = data.winprobability;                                   // live chances, play by play
         if (wpl && wpl.length && wpl[wpl.length - 1].homeWinPercentage !== undefined) det.wp = +wpl[wpl.length - 1].homeWinPercentage;
@@ -11222,6 +11273,7 @@ function ptHTML(g, kind, lg) {
   if (!det.stats) det = { stats: {}, drive: det.drive || '', series: det.series || '', scoring: det.scoring || [] };
   var abbrById = {}; abbrById[(ca.team || {}).id] = a.abbreviation; abbrById[(ch.team || {}).id] = h.abbreviation;
   var bc = tvLine(g, c, lg);
+  if (CONFIG.view === 'matchup') crewsLoad();
   var ven = c.venue ? (c.venue.fullName || '') + (c.venue.address && c.venue.address.city ? ', ' + c.venue.address.city : '') : '';
   var wk = ex.week && ex.week.number ? 'Week ' + ex.week.number : '';
   var wx = ex.weather ? ((ex.weather.temperature != null ? ex.weather.temperature + '° ' : '') + (ex.weather.displayValue || '')) : '';
