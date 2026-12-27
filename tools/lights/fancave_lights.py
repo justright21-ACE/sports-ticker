@@ -214,6 +214,9 @@ def bulb_color(h):
     mx, mn = max(c), min(c)
     if not mx or (mx - mn) / mx <= 0.3:
         return 'ffffff'
+    if mx < 0x80 and c[0] == mx and c[1] < mx * 0.45 and c[2] < mx * 0.45:
+        return 'ff0038'                                                # (Dec 26, Jamie: the Commanders looked off) burgundy / maroon can't be dark on a
+                                                                       # bulb; brightened as is it turns a pale orange red. A wine-leaning crimson reads closer.
     k = 255 / mx
     return ''.join('%02x' % min(255, round(v * k)) for v in c)
 

@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 26 2026: lights: burgundy and maroon look like burgundy and maroon
+- A bulb can't show a dark color, so team colors are brightened to full strength. Dark reds came out wrong that way: the Commanders' burgundy as a pale orange red, Texas A&M's and Mississippi State's maroon as fire-engine red. Dark reds (burgundy, maroon) now play as a deep wine-leaning crimson (ff0038). Brighter reds (Alabama, the Chiefs) are unchanged. Tablet update needed.
+
 ## Dec 26 2026: fix: a touchdown taken back stayed on the screens
 - Minnesota-UCF showed 3-6 when the feed said 3-0. A score passed around by the tablet or another TV is held for 15 minutes, so a lagging copy of ESPN's feed can't take it back and set off the touchdown twice, but that also kept a touchdown overturned on replay (or wiped out by a penalty). Now a copy of the feed that's lower and newer than the score (its game clock 45+ seconds past where it was then), or lower for 4 minutes straight, takes it back on every copy, and another screen's old word on that score is ignored for 10 minutes. A real score after that still counts. All screens; TV-only: REFRESH TVs.
 
