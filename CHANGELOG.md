@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 27 2026: live fantasy points on the matchup screen
+- data/fantasy.json now also has Jamie's league scoring (full PPR: 25 passing yards a point, 4 per passing TD, -1 per interception, 10 rushing/receiving yards a point, 6 per TD, 1 per catch, -1 per fumble lost; kickers 3/4/5 by field goal distance, 1 per extra point; defense 1 per sack, 2 per interception or fumble recovery, 6 per TD, 10/7/4/1/0/-1/-4 by points allowed).
+- Matchup screen (the Samsung), NFL games live or final: under each team's timeouts, FANTASY and his starters on that team with their points so far ("Warren 4.3"), worked out from the game's box score (kickers from the scoring plays' field goal distances; a defense from sacks, interceptions, the other team's lost fumbles, return/defensive TDs and the other team's score). Not counted: two-point conversions, safeties and blocked kicks, so Yahoo stays the official number. Checked against Yahoo's own lines (Herbert 47 pass + 3 rush yds = 2.18; Browns D 1 sack + 7 allowed = 5.0) and a test game. `?fantasy=0` off. TV-only: REFRESH TVs.
+
 ## Dec 27 2026: fantasy players in the what-to-watch ranking
 - data/fantasy.json: Jamie's fantasy lineup for the week (players, positions, NFL teams, starter or bench; nothing about the league). Week 16: Herbert, Warren, Walker, Higgins, Lamb, Tremble, Moore, Reichard, Browns D/ST; bench Downs, Kincaid. It stops counting after "until" (Monday night).
 - The remote's NFL ranking adds a bump for games with his players (+14 a starter, +7 kicker or defense, +3 a bench player, up to +40) and leads the reason with them ("fantasy: Warren, Tremble · one score, 4th quarter"). A blowout with his QB in it still says so ("fantasy: Herbert · blowout"). Remote build 2026-12-27b.

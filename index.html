@@ -2046,6 +2046,9 @@
   @keyframes clinchIn { 0% { opacity: 0; transform: scale(0.85); } 5% { opacity: 1; transform: scale(1.03); } 8% { transform: scale(1); } 92% { opacity: 1; } 100% { opacity: 0; } }
   .ptv.mu .muwx.mukick { color: #f5b800; font-weight: 800; letter-spacing: 0.08vw; }
   .ptv.mu .muwx.mukick svg { width: 3.6vh; height: 2.4vh; margin-right: 0.8vw; vertical-align: -0.3vh; }
+  .ptv.mu .mufan { margin-top: 2.2vh; font-size: 3vh; font-weight: 700; color: #c9d0e0; letter-spacing: 0; }
+  .ptv.mu .mufan i { display: block; font-style: normal; font-size: 1.9vh; font-weight: 800; letter-spacing: 0.4vw; color: #f5b800; margin-bottom: 0.4vh; }
+  .ptv.mu .mufan span { display: inline-block; margin: 0 1vw; white-space: nowrap; } .ptv.mu .mufan b { color: #fff; font-weight: 800; margin-left: 0.4vw; }
   .ptv.mu .muwx.mucrew { color: #c9d0e0; font-weight: 600; font-size: 2.6vh; padding-top: 0.4vh; letter-spacing: 0; left: 33.5vw; right: 33.5vw; }
   .ptv.mu .muwx.alt { opacity: 0; -webkit-animation: muAltA 16s infinite; animation: muAltA 16s infinite; }       /* (Dec 26) the weather and the TV crew trade the row */
   .ptv.mu .muwx.mucrew.alt { -webkit-animation-name: muAltB; animation-name: muAltB; }
@@ -4866,6 +4869,77 @@ var boxCache = {};
 /* TV CREWS (Dec 26, Jamie): the matchup screen's small line under the channel: play-by-play, analysts (and the referee,
    from ESPN's game summary). ESPN doesn't list announcers, so data/crews.json is hand-researched each week from the
    networks' published assignments (the weekly scheduled task). Games without a crew just show the channel. ?crews=0 off */
+/* (Dec 27, Jamie) Fantasy points on the matchup screen: data/fantasy.json lists his players and his league's scoring
+   (full PPR). Under each team's timeouts: FANTASY and his players on that team with live points, from the game's box
+   score (passing, rushing, receiving, fumbles lost; kickers by field goal distance from the scoring plays; a defense by
+   sacks, interceptions, fumble recoveries, return and defensive TDs, and points allowed). Not counted: two-point
+   conversions, safeties and blocked kicks (rare; Yahoo stays the official number). ?fantasy=0 off. */
+var fant = { at: 0, P: [], S: null };
+function fantLoad() {
+  var now = new Date().getTime();
+  if (now - fant.at < 30 * 60000 || /[?&]fantasy=0/.test(window.location.search)) return;
+  fant.at = now;
+  getJSON('data/fantasy.json?t=' + Math.floor(now / 1800000), function (err, d) {
+    fant.P = !err && d && d.players && (!d.until || Date.parse(d.until) > new Date().getTime()) ? d.players : []; fant.S = (d && d.scoring) || null;
+  });
+}
+function fantNorm(n) { return String(n || '').toLowerCase().replace(/[.']/g, '').replace(/\s+(jr|sr|ii|iii|iv|v)$/, '').replace(/\s+/g, ' ').trim(); }
+function fantSame(a, b) {                                // "Kenneth Walker III" = "Kenneth Walker"; "D. Moore" = "DJ Moore" / "D.J. Moore"
+  a = fantNorm(a); b = fantNorm(b); if (a === b) return true;
+  var x = a.split(' '), y = b.split(' ');
+  return x.length > 1 && y.length > 1 && x[x.length - 1] === y[y.length - 1] && x[0].charAt(0) === y[0].charAt(0);
+}
+function fantCalc(data, g) {                             // -> { 'Herbert': 12.4, ... } for his players in this game
+  var S = fant.S, out = {}, P = (data && data.boxscore && data.boxscore.players) || [], i, t, c, a;
+  if (!S || !fant.P.length) return null;
+  var mine = [], tm = {};
+  for (i = 0; i < fant.P.length; i++) { var f = fant.P[i]; if (f.team === g.teams.away.abbreviation || f.team === g.teams.home.abbreviation) mine.push(f); }
+  if (!mine.length) return null;
+  var rows = [];                                         // every player's numbers, by team
+  for (t = 0; t < P.length; t++) {
+    var ab = String((P[t].team && P[t].team.abbreviation) || ''), cats = P[t].statistics || [];
+    tm[ab] = tm[ab] || { sacks: 0, ints: 0, fumLost: 0, dTd: 0 };
+    for (c = 0; c < cats.length; c++) {
+      var cat = cats[c], keys = cat.keys || [], labels = cat.labels || [], ath = cat.athletes || [];
+      var col = function (k, l) { for (var j = 0; j < keys.length; j++) if (keys[j] === k) return j; for (j = 0; j < labels.length; j++) if (String(labels[j]).toUpperCase() === l) return j; return -1; };
+      for (a = 0; a < ath.length; a++) {
+        var at = ath[a].athlete || {}, st = ath[a].stats || [], v = function (k, l) { var q = col(k, l); return q >= 0 ? num(st[q]) : 0; };
+        var r = null; for (i = 0; i < rows.length; i++) if (rows[i].id === String(at.id) && rows[i].ab === ab) r = rows[i];
+        if (!r) { r = { id: String(at.id), name: at.displayName || '', ab: ab, py: 0, ptd: 0, pi: 0, ry: 0, rtd: 0, rc: 0, cy: 0, ctd: 0, fl: 0, xp: 0, ret: 0 }; rows.push(r); }
+        if (cat.name === 'passing') { r.py = v('passingYards', 'YDS'); r.ptd = v('passingTouchdowns', 'TD'); r.pi = v('interceptions', 'INT'); }
+        else if (cat.name === 'rushing') { r.ry = v('rushingYards', 'YDS'); r.rtd = v('rushingTouchdowns', 'TD'); }
+        else if (cat.name === 'receiving') { r.rc = v('receptions', 'REC'); r.cy = v('receivingYards', 'YDS'); r.ctd = v('receivingTouchdowns', 'TD'); }
+        else if (cat.name === 'fumbles') { r.fl = v('fumblesLost', 'LOST'); tm[ab].fumLost += r.fl; }
+        else if (cat.name === 'kicking') { var xq = col('extraPointsMade/extraPointAttempts', 'XP'); r.xp = xq >= 0 ? num(String(st[xq]).split('/')[0]) : 0; }
+        else if (cat.name === 'defensive') { tm[ab].sacks += v('sacks', 'SACKS'); tm[ab].dTd += v('defensiveTouchdowns', 'TD'); }
+        else if (cat.name === 'interceptions') { tm[ab].ints += v('interceptions', 'INT'); tm[ab].dTd += 0; }
+        else if (cat.name === 'kickReturns' || cat.name === 'puntReturns') { var rt = v(cat.name === 'kickReturns' ? 'kickReturnTouchdowns' : 'puntReturnTouchdowns', 'TD'); r.ret += rt; tm[ab].dTd += rt; }
+      }
+    }
+  }
+  var sp = (data && data.scoringPlays) || [];
+  for (i = 0; i < mine.length; i++) {
+    var f2 = mine[i], pts = 0, k;
+    if (f2.pos === 'DEF') {
+      var opp = f2.team === g.teams.away.abbreviation ? g.teams.home : g.teams.away, T = tm[f2.team] || { sacks: 0, ints: 0, dTd: 0 }, OT = tm[opp.abbreviation] || { fumLost: 0 };
+      var pa = +opp.score || 0, tier = 0; for (k = 0; k < (S.pa || []).length; k++) if (pa <= S.pa[k][0]) { tier = S.pa[k][1]; break; }
+      pts = T.sacks * S.defSack + T.ints * S.defInt + OT.fumLost * S.defFumRec + T.dTd * S.defTd + tier;
+    } else {
+      var me = null; for (k = 0; k < rows.length; k++) if (rows[k].ab === f2.team && fantSame(rows[k].name, f2.name)) { me = rows[k]; break; }
+      if (me) {
+        pts = me.py / S.passYdsPerPt + me.ptd * S.passTd + me.pi * S.int + me.ry / S.rushYdsPerPt + me.rtd * S.rushTd + me.rc * S.rec + me.cy / S.recYdsPerPt + me.ctd * S.recTd + me.ret * S.retTd + me.fl * S.fumLost;
+        if (f2.pos === 'K') {
+          pts = me.xp * S.pat;
+          var last = fantNorm(f2.name).split(' ').pop();
+          for (k = 0; k < sp.length; k++) { var tx = String(sp[k].text || ''), m = /(\d+)\s*Y(ar)?d\s*Field Goal/i.exec(tx);
+            if (m && fantNorm(tx).indexOf(last) >= 0 && !/no good|blocked/i.test(tx)) pts += +m[1] >= 50 ? S.fg50 : (+m[1] >= 40 ? S.fg40_49 : S.fg0_39); }
+        }
+      }
+    }
+    out[f2.short || f2.name] = Math.round(pts * 100) / 100;
+  }
+  return out;
+}
 var crews = { at: 0, list: [] };
 function crewsLoad() {
   var now = new Date().getTime();
@@ -8210,6 +8284,14 @@ function muDecorate(pg) {                       // the real helmets on the big s
     var rr = rt.srec ? 'SERIES ' + rt.srec : (rt.rec || recordOf(pg.game, sides[ri]));
     if (rtx && rr) { var rnm = rtx.querySelector('.nm'); (rnm || rtx).insertAdjacentHTML(rnm ? 'afterend' : 'beforeend', '<div class="murec">' + esc(rr) + '</div>'); }
   }
+  if (pg.lg === 'nfl' && fant.P.length && (pg.game.live || isFinal(pg.game))) {   // (Dec 27) FANTASY under each team's timeouts
+    var fd = (ptDetail[pg.game.eid] || {}).fan || {};
+    for (var fi = 0; fi < 2; fi++) {
+      var ftx = pv.querySelector('.band .side.' + sides[fi] + ' .txt'), fab = (pg.game.teams[sides[fi]] || {}).abbreviation, fl = [];
+      for (var fj = 0; fj < fant.P.length; fj++) if (fant.P[fj].team === fab && fant.P[fj].start) { var fk = fant.P[fj].short || fant.P[fj].name; fl.push('<span>' + esc(fk) + ' <b>' + (fd[fk] !== undefined ? fd[fk].toFixed(1) : '\u2013') + '</b></span>'); }
+      if (ftx && fl.length) ftx.insertAdjacentHTML('beforeend', '<div class="mufan"><i>FANTASY</i>' + fl.join('') + '</div>');
+    }
+  }
   var bnd = pv.querySelector('.band'), mw = bnd ? wxHTML(pg.game, pg.lg, 'muwx') : '';
   if (mw) bnd.insertAdjacentHTML('beforeend', mw);                       // its own row, between the two team names
   var k2 = bnd && (pg.lg === 'nfl' || pg.lg === 'ncaaf') ? half2Recv(pg.game, ptDetail[pg.game.eid]) : null;
@@ -8998,6 +9080,7 @@ function loadPtDetails(cb) {
         det.snap = lastSnap(data);
         det.videos = parseVideos(data);
         det.box = perfRows(data);                                        // every player's line: the leaders panels pick the best games
+        try { det.fan = fantCalc(data, g); } catch (fanErr) { det.fan = null; }   // (Dec 27) his fantasy players' points
         if (/^hockey\//.test(path[g.id] || '')) {
           try { det.hk = hkParse(data, g); } catch (hkErr) { det.hk = null; }
           var hbc = (data.header && data.header.competitions && data.header.competitions[0] && data.header.competitions[0].broadcasts) || [];
@@ -11321,7 +11404,7 @@ function ptHTML(g, kind, lg) {
   if (!det.stats) det = { stats: {}, drive: det.drive || '', series: det.series || '', scoring: det.scoring || [] };
   var abbrById = {}; abbrById[(ca.team || {}).id] = a.abbreviation; abbrById[(ch.team || {}).id] = h.abbreviation;
   var bc = tvLine(g, c, lg);
-  if (CONFIG.view === 'matchup') crewsLoad();
+  if (CONFIG.view === 'matchup') { crewsLoad(); fantLoad(); }
   var ven = c.venue ? (c.venue.fullName || '') + (c.venue.address && c.venue.address.city ? ', ' + c.venue.address.city : '') : '';
   var wk = ex.week && ex.week.number ? 'Week ' + ex.week.number : '';
   var wx = ex.weather ? ((ex.weather.temperature != null ? ex.weather.temperature + '° ' : '') + (ex.weather.displayValue || '')) : '';
