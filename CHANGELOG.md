@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 26 2026: game mode finds every school (UCLA)
+- Remote > Game mode > Another team > College didn't find UCLA. The search used one big ESPN college list, which can leave schools out, and dropped any school listed without a color. Now it merges that list with ESPN's FBS and FCS lists, keeps schools with no color (a neutral slate until picked colors exist), and matches the school, the full name, the short name, the abbreviation or the nickname ("UCLA", "Bruins"); exact matches first. Tested with a fake ESPN where UCLA is missing from the big list and has no color: found. Remote build 2026-12-26f (REFRESH TVs, then reopen the remote).
+
 ## Dec 26 2026: game mode keeps the matchup screen on live games
 - In game mode, the matchup screen (the 24" Samsung) stays a matchup screen while any game it covers is live (its usual rotation, red zone and all), so nothing's missed; when nothing's live it shows the GAME NIGHT marquee, and it goes back and forth on its own (checked every 15 s). Still silent (no touchdown video or sound), and the lights stay in game mode. The other screens keep the marquee. The 5-minute kickoff countdown still shows over the marquee; a football kickoff no longer locks the screen to that one game for 4 hours (the live rule covers it, and other games that start later rotate in). Another sport's kickoff for one of your teams still switches to that game. `?gmlive=0` on the matchup link turns this off.
 - Fixed: the `?game=` / `?movie=` preview links never drew the marquee (it ran before the marquee existed). TV-only: REFRESH TVs.

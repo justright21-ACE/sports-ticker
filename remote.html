@@ -248,7 +248,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-26e';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-26f';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -409,13 +409,23 @@ try { gameRecent = JSON.parse(localStorage.getItem('fcr_gteams') || '[]') || [];
 if (!gameRecent.length) gameRecent = [{ name: 'Chicago Bears', short: 'Bears', c: ['0b162a', 'c83803'] }];
 function gameTeamList(lg, then) {
   if (gameTeams[lg]) return then(gameTeams[lg]);
-  fetch('https://site.api.espn.com/apis/site/v2/sports/football/' + (lg === 'nfl' ? 'nfl/teams' : 'college-football/teams?limit=1000')).then(function (r) { return r.json(); }).then(function (d) {
-    var L = [];
-    (((d.sports || [])[0] || {}).leagues || []).forEach(function (l) { (l.teams || []).forEach(function (x) { var t = x.team || {};
-      if (t.color) L.push({ name: t.displayName, short: t.shortDisplayName || t.name, c: [t.color, t.alternateColor || t.color] }); }); });
+  // (Dec 26, Jamie: UCLA wasn't found) ESPN's one big college list can leave schools out, and a school with no color in
+  // it was dropped. Now: the big list plus the FBS and FCS lists, merged; a school with no color gets a neutral one.
+  var B = 'https://site.api.espn.com/apis/site/v2/sports/football/', U = lg === 'nfl' ? [B + 'nfl/teams'] :
+    [B + 'college-football/teams?limit=1000', B + 'college-football/teams?groups=80&limit=300', B + 'college-football/teams?groups=81&limit=300'];
+  var L = [], seen = {};
+  Promise.all(U.map(function (u) { return fetch(u).then(function (r) { return r.json(); }).catch(function () { return {}; }); })).then(function (all) {
+    all.forEach(function (d) {
+      (((d.sports || [])[0] || {}).leagues || []).forEach(function (l) { (l.teams || []).forEach(function (x) { var t = x.team || {};
+        if (!t.displayName || seen[t.id || t.displayName]) return; seen[t.id || t.displayName] = 1;
+        var c1 = t.color || t.alternateColor || '5a6478';
+        L.push({ name: t.displayName, short: t.shortDisplayName || t.name, c: [c1, t.alternateColor || c1],
+                 k: [t.displayName, t.shortDisplayName, t.abbreviation, t.location, t.name, t.nickname].join(' ').toLowerCase() }); }); });
+    });
     L.sort(function (a, b) { return a.name.localeCompare(b.name); });
-    gameTeams[lg] = L; then(L);
-  }, function () { then([]); });
+    if (L.length) gameTeams[lg] = L;                                   // (an empty answer is asked for again next time)
+    then(L);
+  });
 }
 function gameStart(team) {
   var t = gameVibe === 'sports' ? (team || gameRecent[0]) : null;
@@ -427,9 +437,11 @@ function gameFind(lg) {
   var q = String($('gq').value || '').toLowerCase().trim(); if (!q) { $('gres').innerHTML = ''; return; }
   $('gres').innerHTML = '<span class="gl">Looking…</span>';
   gameTeamList(lg, function (L) {
-    var hit = L.filter(function (t) { return t.name.toLowerCase().indexOf(q) >= 0; }).slice(0, 8);
+    var hit = L.filter(function (t) { return (t.k || t.name.toLowerCase()).indexOf(q) >= 0; });   // name, short name, abbreviation, school, nickname
+    hit.sort(function (a, b) { var x = a.name.toLowerCase().indexOf(q) === 0 || (a.short || '').toLowerCase() === q, y = b.name.toLowerCase().indexOf(q) === 0 || (b.short || '').toLowerCase() === q; return (y ? 1 : 0) - (x ? 1 : 0); });
+    hit = hit.slice(0, 8);
     $('gres').innerHTML = hit.length ? hit.map(function (t, i) { return '<button class="glow" data-i="' + i + '">' + gameSw(t) + esc(t.name) + '</button>'; }).join('') : '<span class="gl">No team matches “' + esc(q) + '”.</span>';
-    $('gres').querySelectorAll('button').forEach(function (b) { b.onclick = function () { gameStart(hit[+b.getAttribute('data-i')]); }; });
+    $('gres').querySelectorAll('button').forEach(function (b) { b.onclick = function () { var t = hit[+b.getAttribute('data-i')]; gameStart({ name: t.name, short: t.short, c: t.c }); }; });
   });
 }
 function gameSw(t) { return '<span class="gsw" style="background:#' + esc(t.c[0]) + '"></span><span class="gsw" style="background:#' + esc(t.c[1]) + '"></span> '; }
