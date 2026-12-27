@@ -1,0 +1,18 @@
+{
+  "_about": "Jamie's fantasy football players this week, for the remote's what-to-watch ranking (games with his starters move up). Players and NFL teams only. Updated by hand from his lineup.",
+  "week": 16,
+  "until": "2026-12-29T12:00:00Z",
+  "players": [
+    {"name": "Justin Herbert", "short": "Herbert", "pos": "QB", "team": "LAC", "start": true},
+    {"name": "Jaylen Warren", "short": "Warren", "pos": "RB", "team": "PIT", "start": true},
+    {"name": "Kenneth Walker III", "short": "Walker", "pos": "RB", "team": "KC", "start": true},
+    {"name": "Tee Higgins", "short": "Higgins", "pos": "WR", "team": "CIN", "start": true},
+    {"name": "CeeDee Lamb", "short": "Lamb", "pos": "WR", "team": "DAL", "start": true},
+    {"name": "Tommy Tremble", "short": "Tremble", "pos": "TE", "team": "CAR", "start": true},
+    {"name": "D. Moore", "short": "Moore", "pos": "WR", "team": "BUF", "start": true},
+    {"name": "Will Reichard", "short": "Reichard", "pos": "K", "team": "MIN", "start": true},
+    {"name": "Browns D/ST", "short": "Browns D", "pos": "DEF", "team": "CLE", "start": true},
+    {"name": "Josh Downs", "short": "Downs", "pos": "WR", "team": "KC", "start": false},
+    {"name": "Dalton Kincaid", "short": "Kincaid", "pos": "TE", "team": "BUF", "start": false}
+  ]
+}

@@ -250,7 +250,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-27a';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-27b';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -624,7 +624,14 @@ var SPORT = { nfl: 'NFL', ncaaf: 'COLLEGE FOOTBALL', nba: 'NBA', ncaab: 'COLLEGE
    The Samsung stays the red zone screen. ---- */
 function wpct(x) { var r = ((x.records || [])[0] || {}).summary || '', m = /^(\d+)-(\d+)(?:-(\d+))?/.exec(r); if (!m) return -1; var w = +m[1], l = +m[2], t = +(m[3] || 0); return w + l + t ? (w + t / 2) / (w + l + t) : -1; }
 function spreadOf(c) { var o = ((c && c.odds) || [])[0]; if (!o) return null; var v = parseFloat(o.spread); if (isNaN(v)) { var m = /(-?\d+(\.\d+)?)\s*$/.exec(o.details || ''); v = m ? parseFloat(m[1]) : NaN; } return isNaN(v) ? (/EVEN|PK/i.test(o.details || '') ? 0 : null) : Math.abs(v); }
-var watchTop = { id: '', at: 0 }, watch = {};
+var watchTop = { id: '', at: 0 }, watch = {}, fant = { at: 0, P: [] };
+function fantLoad() {                                // (Dec 27) Jamie's fantasy players (data/fantasy.json): games with his starters move up
+  if (Date.now() - fant.at < 30 * 60000) return; fant.at = Date.now();
+  fetch('data/fantasy.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+    fant.P = d && d.players && (!d.until || Date.parse(d.until) > Date.now()) ? d.players : []; drawGames();
+  }).catch(function () {});
+}
+function fantIn(g) { return fant.P.filter(function (x) { return x.team === g.a || x.team === g.h; }); }
 function watchRoot() {                               // games the main ticker's rooting guide says matter for the Bears
   var R = {}; Object.keys(screens).forEach(function (k) { var r = screens[k] && screens[k].race; ((r && r.root) || []).forEach(function (x) { R[x.a + '@' + x.h] = 1; }); });
   return R;
@@ -643,6 +650,11 @@ function watchScore(g, R) {
     else if (p >= 3 && m <= 7) { sc += 15; why.unshift('close'); }
     if (p >= 3 && m >= 17) { sc -= 40; why = ['blowout']; } else if (p === 2 && m >= 21) { sc -= 25; why = ['blowout']; }
   }
+  var F = fantIn(g), fs = F.filter(function (x) { return x.start; });
+  if (F.length) {                                    // fantasy: +14 a starter (+7 kicker/defense), +3 a bench player, up to +40
+    sc += Math.min(40, F.reduce(function (t, x) { return t + (x.start ? (/^(K|DEF)$/.test(x.pos) ? 7 : 14) : 3); }, 0));
+    if (fs.length) why.unshift('fantasy: ' + fs.map(function (x) { return x.short; }).join(', '));
+  }
   return { sc: sc, why: why.slice(0, 2).join(' \u00b7 ') };
 }
 function watchRank() {
@@ -660,6 +672,7 @@ function watchRank() {
 }
 function drawGames() {
   var rank = { 'in': 0, pre: 1, post: 2 };
+  fantLoad();
   try { watchRank(); } catch (e) { watch = {}; }
   games.sort(function (x, y) { return (rank[x.state] - rank[y.state]) || (y.fav - x.fav) || (x.state === 'post' ? y.t - x.t : x.t - y.t); });
   var tm = function (n, ab, r, sc, show) { return '<div><span>' + (r ? '<span class="rk">' + r + '</span>' : '') + esc(n) + '</span>' + (show ? '<i>' + esc(sc) + '</i>' : '') + '</div>'; };

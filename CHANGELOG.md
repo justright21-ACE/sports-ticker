@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 27 2026: fantasy players in the what-to-watch ranking
+- data/fantasy.json: Jamie's fantasy lineup for the week (players, positions, NFL teams, starter or bench; nothing about the league). Week 16: Herbert, Warren, Walker, Higgins, Lamb, Tremble, Moore, Reichard, Browns D/ST; bench Downs, Kincaid. It stops counting after "until" (Monday night).
+- The remote's NFL ranking adds a bump for games with his players (+14 a starter, +7 kicker or defense, +3 a bench player, up to +40) and leads the reason with them ("fantasy: Warren, Tremble · one score, 4th quarter"). A blowout with his QB in it still says so ("fantasy: Herbert · blowout"). Remote build 2026-12-27b.
+
 ## Dec 27 2026: what to watch (65" vs the Vizios)
 - Remote > Today's games > NFL: this window's games are ranked for Jamie's setup (one game on the 65", YouTube TV / Sunday Ticket multiview boxes on the two Vizios; the Samsung stays the red zone screen). #1 gets a gold "65″ TV" tag, the rest "VIZIO 2", "VIZIO 3"... in order, with a short reason under the teams ("one score, 4th quarter", "matters for the Bears", "two good teams", "3-pt spread", "blowout").
 - Before kickoff: both teams' records, how close the spread is, and whether the game matters for the Bears (from the main ticker's rooting guide). Live: overtime and close 4th quarters jump up, blowouts drop, the pregame spread stops counting. The window is the games on now plus any starting within 30 minutes (before the first kickoff: the next window). A Bears or Eagles game is always the 65". The 65" pick only moves when another game is clearly better, so it doesn't bounce around. No new rows: tags on the existing game rows, NFL list sorted by rank. Remote build 2026-12-27a (REFRESH TVs, then reopen the remote).
