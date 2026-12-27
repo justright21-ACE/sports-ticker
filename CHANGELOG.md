@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 26 2026: fix: a touchdown taken back stayed on the screens
+- Minnesota-UCF showed 3-6 when the feed said 3-0. A score passed around by the tablet or another TV is held for 15 minutes, so a lagging copy of ESPN's feed can't take it back and set off the touchdown twice, but that also kept a touchdown overturned on replay (or wiped out by a penalty). Now a copy of the feed that's lower and newer than the score (its game clock 45+ seconds past where it was then), or lower for 4 minutes straight, takes it back on every copy, and another screen's old word on that score is ignored for 10 minutes. A real score after that still counts. All screens; TV-only: REFRESH TVs.
+
 ## Dec 26 2026: fix: the tablet's lights and scores stopped after the TVs update
 - Adding the TV checks cut a word from the next line (`re.match` became `re`), so the remote listener crashed at start and took the lights, score checks and the TV checks down with it (the web server kept running, so the screens looked fine). Fixed; tablet update needed.
 

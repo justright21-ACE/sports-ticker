@@ -7228,7 +7228,13 @@ function rmRedraw() { buildPages(); if (CONFIG.view === 'matchup') state.pageInd
    its usual steps (the touchdown package, the jump, the red zone), and the lights play (the tablet waits ~0.8 s so the
    lights land with the package). The score is held until the TV's own feed catches up (4 minutes at most), so an older
    copy of the feed can't take it back and set it off twice. Only through the tablet (never ntfy.sh). ?hubscores=0 off */
-var hubTot = {}, hubHold = {}, hubN = 0;
+var hubTot = {}, hubHold = {}, hubN = 0, hubRel = {};
+function hubClk(g) {                                 // game seconds gone by on this copy (null: it doesn't say)
+  var c = compOf(g), st = c && c.status;
+  if (!st) return null;
+  var p = +st.period, s = +st.clock;
+  return isNaN(p) || isNaN(s) || p < 1 ? null : p * 900 + (900 - s);
+}
 function hubOn() { return !!(CONFIG.hubScores && rm.topic && NTFY.indexOf('/hub/') > 0 && !OUTER && !DEMO); }
 function hubId(g) { return String(g.eid || String(g.id || '').replace(/^espn/, '')); }
 function hubGames() {
@@ -7260,23 +7266,41 @@ function hubFix() {                                  // held scores back on any 
     var x = L[i], hk = x.lg + ':' + hubId(x.g), H = hubHold[hk];
     if (!H) continue;
     var a = num(scoreOf(x.g, 'away')), h = num(scoreOf(x.g, 'home'));
-    if (a < H.a || h < H.h) { hubSet(x.g, Math.max(a, H.a), Math.max(h, H.h)); x.g.hubAt = H.at; }   // (each copy: the bottom bar's, the matchup screen's...; scores only go up)
+    if (a < H.a || h < H.h) {
+      /* (Dec 26: Minnesota-UCF showed 3-6 for a touchdown taken back; the feed said 3-0.) A copy of the feed that's lower
+         but newer than the score (its game clock 45+ seconds past where it was then), or lower for 4 minutes straight, is a
+         score taken back (replay, penalty), not a lagging copy: let it go on every copy, and don't take the same score again. */
+      var ck = hubClk(x.g);
+      if (!H.low) H.low = now;
+      if ((H.clk !== null && H.clk !== undefined && ck !== null && ck - H.clk >= 45) || now - H.low >= 4 * 60000) {
+        delete hubHold[hk];
+        hubRel[hk] = { a: H.a, h: H.h, until: now + 10 * 60000 };
+        hubTot[hk] = { a: a, h: h };
+        x.g.hubAt = 0;
+        continue;
+      }
+      hubSet(x.g, Math.max(a, H.a), Math.max(h, H.h)); x.g.hubAt = H.at;   // (each copy: the bottom bar's, the matchup screen's...; scores only go up)
+    } else if (a >= H.a && h >= H.h) H.low = 0;
   }
 }
 function hubScore(m) {                               // a score from the tablet or another TV
   if (!hubOn() || !m || m.from === rm.id || (m.lg !== 'nfl' && m.lg !== 'ncaaf')) return;
   var a = +m.a, h = +m.h, L = hubGames(), hit = false, now = new Date().getTime(), i;
   if (isNaN(a) || isNaN(h)) return;
+  for (var rk in hubRel) if (hubRel.hasOwnProperty(rk) && now > hubRel[rk].until) delete hubRel[rk];
   for (i = 0; i < L.length; i++) {
     var x = L[i];
     if (!hubSame(m, x)) continue;
-    var ca = num(scoreOf(x.g, 'away')), ch = num(scoreOf(x.g, 'home'));
+    var ca = num(scoreOf(x.g, 'away')), ch = num(scoreOf(x.g, 'home')), rl = hubRel[x.lg + ':' + hubId(x.g)];
+    if (rl && a <= rl.a && h <= rl.h) continue;                      // (a score taken back: another screen's old word on it)
     hubTot[x.lg + ':' + hubId(x.g)] = { a: Math.max(a, ca), h: Math.max(h, ch) };
     if (a <= ca && h <= ch) continue;                                // this screen has it already
     a = Math.max(a, ca); h = Math.max(h, ch);
+    var clk0 = hubClk(x.g);
     hubSet(x.g, a, h); x.g.hubAt = now;
     if (m.play) { var c = compOf(x.g); if (c) { c.situation = c.situation || {}; if (!c.situation.lastPlay || c.situation.lastPlay.text !== m.play) c.situation.lastPlay = { text: String(m.play), type: { text: String(m.ptype || '') } }; } }
-    hubHold[x.lg + ':' + hubId(x.g)] = { a: a, h: h, at: now, until: now + 15 * 60000 };   // (15 minutes: a lagging copy of the feed can't take it back and set it off again)
+    var ph = hubHold[x.lg + ':' + hubId(x.g)];
+    hubHold[x.lg + ':' + hubId(x.g)] = { a: a, h: h, at: now, until: now + 15 * 60000, clk: clk0 !== null ? clk0 : (ph && ph.a === a && ph.h === h ? ph.clk : null), low: 0 };   // (15 minutes: a lagging copy of the feed can't take it back and set it off again)
     hit = true;
   }
   if (hit) hubKick();
