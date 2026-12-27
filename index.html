@@ -2036,6 +2036,8 @@
   .ptv.mu .muwx { position: absolute; left: 32vw; right: 32vw; top: 47.6vh; z-index: 3; text-align: center; font-size: 3.2vh; color: #dfe6f5;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.05vw; }
   .ptv.mu.mlbon .muwx { top: 20.4vh; font-size: 2.6vh; }
+  .ptv.mu .muwx.mukick { color: #f5b800; font-weight: 800; letter-spacing: 0.08vw; }
+  .ptv.mu .muwx.mukick svg { width: 3.6vh; height: 2.4vh; margin-right: 0.8vw; vertical-align: -0.3vh; }
   .ptv.mu .muwx.mucrew { color: #c9d0e0; font-weight: 600; font-size: 2.6vh; padding-top: 0.4vh; letter-spacing: 0; left: 33.5vw; right: 33.5vw; }
   .ptv.mu .muwx.alt { opacity: 0; -webkit-animation: muAltA 16s infinite; animation: muAltA 16s infinite; }       /* (Dec 26) the weather and the TV crew trade the row */
   .ptv.mu .muwx.mucrew.alt { -webkit-animation-name: muAltB; animation-name: muAltB; }
@@ -4176,6 +4178,7 @@ function tvPick(c, lg, teams) {
 }
 /* the channel line for a game: the parsed pick, else ESPN's first name */
 var TV_ICON = '<svg viewBox="0 0 24 20"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 1l4 3 4-3"/></svg>';   // a plain TV set
+var FOOTBALL_ICON = '<svg viewBox="0 0 36 24"><ellipse cx="18" cy="12" rx="17" ry="10.5" fill="#8b4a1c"/><path d="M11 12h14M14 9.5v5M18 9.5v5M22 9.5v5" stroke="#fff" stroke-width="1.6" fill="none"/></svg>';   // (Dec 26) the 2nd-half kickoff line
 function tvSoon(e) { return !!(e && e.tv && !e.live && !isFinal(e) && !/postpon|cancel/i.test(String(e.status || '') + ' ' + String(e.detail || ''))); }
 function tvLine(g, c, lg) {
   if (g && g.tv) return g.tv;
@@ -4879,6 +4882,16 @@ function crewFor(g, lg) {
     if ((crewTeam(A, c.teams[0]) && crewTeam(H, c.teams[1])) || (crewTeam(A, c.teams[1]) && crewTeam(H, c.teams[0]))) return c;
   }
   return null;
+}
+function half2Recv(g, det) {                         // the team getting the ball to start the 2nd half (the one that didn't have it first), at halftime or
+  if (!g || !g.live || !det || !det.first) return null;  // in the 3rd quarter before the kickoff; null otherwise
+  var q3 = quarterOf(g) === 3 && clockSecs(g) >= 895;
+  if (!isHalftime(g) && !q3) return null;
+  var a = g.teams.away, h = g.teams.home, cp = compOf(g), ids = {};
+  if (cp && cp.competitors) for (var i = 0; i < cp.competitors.length; i++) ids[cp.competitors[i].homeAway] = String((cp.competitors[i].team || {}).id || cp.competitors[i].id || '');
+  var firstHome = det.first.id ? det.first.id === ids.home : det.first.ab === h.abbreviation;
+  var t = firstHome ? a : h;
+  return String(t.short || t.abbreviation || '').toUpperCase();
 }
 function crewLine(g, lg, det) {
   var c = crewFor(g, lg), bits = [];
@@ -8172,7 +8185,13 @@ function muDecorate(pg) {                       // the real helmets on the big s
   }
   var bnd = pv.querySelector('.band'), mw = bnd ? wxHTML(pg.game, pg.lg, 'muwx') : '';
   if (mw) bnd.insertAdjacentHTML('beforeend', mw);                       // its own row, between the two team names
-  var crl = bnd && (pg.lg === 'nfl' || pg.lg === 'ncaaf') && pg.game.live ? crewLine(pg.game, pg.lg, ptDetail[pg.game.eid]) : '';
+  var k2 = bnd && (pg.lg === 'nfl' || pg.lg === 'ncaaf') ? half2Recv(pg.game, ptDetail[pg.game.eid]) : null;
+  if (k2) {                                                              // (Dec 26, Jamie) halftime, and the 3rd quarter until the kickoff: who gets the ball
+    var wx0 = bnd.querySelector('.muwx');
+    if (wx0) wx0.parentNode.removeChild(wx0);
+    bnd.insertAdjacentHTML('beforeend', '<div class="muwx mukick">' + FOOTBALL_ICON + esc('2ND HALF: ' + k2 + ' RECEIVE' + (/S$/.test(k2) && !/SS$/.test(k2) ? '' : 'S')) + '</div>');
+  }
+  var crl = !k2 && bnd && (pg.lg === 'nfl' || pg.lg === 'ncaaf') && pg.game.live ? crewLine(pg.game, pg.lg, ptDetail[pg.game.eid]) : '';
   if (crl) {                                                             // (Dec 26) who's calling it: trades the row with the weather every 8 s (or has it)
     var wxe = bnd.querySelector('.muwx');
     if (wxe) wxe.className += ' alt';
@@ -8935,6 +8954,8 @@ function loadPtDetails(cb) {
                                yards: cd.yards, team: cd.team && (cd.team.abbreviation || cd.team.id), tid: cd.team && cd.team.id ? String(cd.team.id) : '',
                                time: (cd.timeElapsed && cd.timeElapsed.displayValue) || '' } : null;
         var tdd = null, dl = (data.drives && data.drives.previous) || [];          // the latest touchdown drive (the scoring drive card, Dec 15)
+        var d0 = dl[0] || cd;                                            // (Dec 26) who had the ball first: the other team gets it to start the 2nd half
+        det.first = d0 && d0.team ? { id: String(d0.team.id || ''), ab: String(d0.team.abbreviation || '') } : null;
         if (cd && /touchdown|^td$/i.test(String(cd.result || cd.displayResult || ''))) tdd = cd;
         for (var di = dl.length - 1; di >= 0 && !tdd && di >= dl.length - 3; di--) if (/touchdown|^td$/i.test(String(dl[di].result || dl[di].displayResult || ''))) tdd = dl[di];
         det.tdDrive = tdd ? { id: String(tdd.id || ''), tid: tdd.team && tdd.team.id ? String(tdd.team.id) : '', plays: tdd.offensivePlays !== undefined ? tdd.offensivePlays : ((tdd.plays || []).length || ''),

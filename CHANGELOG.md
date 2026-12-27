@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 26 2026: matchup screen: who gets the ball to start the 2nd half
+- At halftime, and in the 3rd quarter until the kickoff, the row under the channel says "2ND HALF: PACKERS RECEIVE" (gold, with a football) in place of the weather / crew. It's the team that didn't have the ball first (from ESPN's drives), which is who receives in nearly every game. TV-only: REFRESH TVs.
+
 ## Dec 26 2026: matchup screen: who's calling the game
 - Under the channel on the matchup screen, live football games now show the TV crew: play-by-play, then the analyst(s), and the referee when there's room ("Noah Eagle · Luke Kuechly · Ref Cheffers"). It trades the row with the weather line every 8 seconds (or has the row to itself indoors).
 - ESPN doesn't list announcers, so they come from data/crews.json, hand-researched from the networks' published assignments (NFL weekly lists, ESPN's bowl crews). A weekly scheduled task (Thursdays) adds the next week's games. The referee is from ESPN's game summary. A game without a crew listed just shows the channel. ?crews=0 off. TV-only: REFRESH TVs.
