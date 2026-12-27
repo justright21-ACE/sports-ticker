@@ -250,7 +250,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-27b';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-27c';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -386,6 +386,9 @@ function drawScreens(msg) {
   $('screens').innerHTML = L.length ? L.map(function (s) {
     var left = s.held ? Math.max(0, Math.round((s.held - Date.now()) / 60000)) : 0;
     var quiet = s.at && Date.now() - s.at > 12 * 60000, who = esc(nm[s.screen] || s.screen) + (s.name ? ' \u00b7 ' + esc(s.name) : '');
+    var tvn = quiet && lastLights && lastLights.tvs && lastLights.tvs[s.screen];   // (Dec 27) its Chromecast is on another app (YouTube TV...): not offline
+    if (tvn && (tvn.use === 'watching' || tvn.use === 'asleep' || tvn.use === 'idle'))
+      return '<div class="scr"><b>' + who + '</b><span>' + esc(tvn.use === 'watching' ? 'Watching ' + (tvn.app || 'another app') + ' (the ticker waits)' : tvn.use === 'asleep' ? 'Asleep' : 'On the home screen') + '</span></div>';
     if (quiet) return '<div class="scr off"><b>' + who + '</b><span>Last heard from ' + esc(ago(s.at)) + '. Check that it\u2019s on and showing the ticker' + (s.screen === 'lights' ? ' (the lights: run ~/fancave-lights/start.sh on the tablet)' : '') + '.</span></div>';
     var what = s.screen === 'lights' ? lightsNow(s) : (s.showing || '') + (s.rz && s.rz !== 'auto' ? ' \u00b7 ' + (RZ_NAME[s.rz] || 'red zone ' + s.rz) : '');
     return '<div class="scr"><b>' + who + '</b><span>' + esc(what) + '</span>' + (s.held ? '<em>HELD' + (left > 120 ? '' : ' ' + left + 'm') + '</em>' : '') + '</div>';

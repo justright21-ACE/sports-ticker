@@ -4362,7 +4362,10 @@ class Watcher:
                 continue
             nm = names.get(m.get('screen'), m.get('screen') or 'Screen') + (' · ' + m['name'] if m.get('name') else '')
             hp, lv, why = m.get('hp') or {}, 'green', 'OK'
-            if ago > 7 * 60:
+            tvn = (self.tvs.get(m.get('screen')) or {}) if ago > 7 * 60 else {}
+            if tvn.get('use') in ('watching', 'asleep', 'idle'):          # (Dec 27) its Chromecast is on YouTube TV (or asleep): on purpose, not offline
+                lv, why = 'grey', {'watching': 'watching %s (the ticker waits)' % (tvn.get('app') or 'another app'), 'asleep': 'asleep', 'idle': 'on the home screen'}[tvn['use']]
+            elif ago > 7 * 60:
                 lv, why = ('red' if soon else 'grey'), ('no check-in for %s (off, asleep, or not on the ticker?)' % mins(ago) if soon else 'last seen %s ago (off?)' % mins(ago))
             elif hp.get('f', 0) >= 3:
                 lv, why = 'red', "can't reach the scores (%d tries in a row)" % hp['f']
