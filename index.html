@@ -7498,9 +7498,21 @@ function movieDrift() {
   var c = $('mvc'); if (!c) return;
   c.style.marginLeft = Math.round((Math.random() - 0.5) * 8) + 'vw'; c.style.marginTop = Math.round((Math.random() - 0.5) * 8) + 'vh';
 }
+/* (Dec 26, Jamie) Game mode on the matchup screen: while a game it covers is live, it stays a matchup screen (its usual
+   rotation, red zone and all) so nothing's missed; with nothing live it shows the GAME NIGHT marquee. Checked every 15 s.
+   Silent either way (no touchdown video or sound, as before); the other screens keep the marquee. ?gmlive=0 off */
+function gmLive() {
+  if (CONFIG.view !== 'matchup' || CONFIG.statsView || !movie.on || !movie.game || /[?&]gmlive=0/.test(window.location.search)) return false;
+  try { var A = muAll(); for (var i = 0; i < A.length; i++) { var g = A[i].g; if (g && g.live && !isFinal(g) && !g.reh) return true; } } catch (e) {}
+  return false;
+}
+setInterval(function () {             // (also draws a ?game= / ?movie= preview, which runs before the marquee's element exists)
+  try { var el = $('movie'), v = gmLive(), want = movie.on && !movie.koOff && !v; if (v !== !!movie.gml || (el && (el.style.display === 'block') !== want)) movieDraw(); } catch (e) {}
+}, 15000);
 function movieDraw() {
   var el = $('movie'); if (!el) return;
-  if (!movie.on || movie.koOff) { el.style.display = 'none'; el.innerHTML = ''; clearInterval(movie.t); movie.t = null; soonDraw(); return; }
+  movie.gml = gmLive();
+  if (!movie.on || movie.koOff || movie.gml) { el.style.display = 'none'; el.innerHTML = ''; clearInterval(movie.t); movie.t = null; soonDraw(); return; }
   el.innerHTML = movie.game ? gameHTML() : movieHTML(); el.style.background = movie.game ? '#07060d' : ''; el.style.display = 'block'; movieDrift();
   if (!movie.t) movie.t = setInterval(movieDrift, 4 * 60000);
 }
@@ -7544,7 +7556,7 @@ function soonGames() {
   var grp = []; for (i = 0; i < out.length; i++) if (out[i].t === out[0].t) grp.push(out[i]);   // the soonest start time: one banner
   return grp;
 }
-function soonOn() { return CONFIG.view === 'matchup' && !CONFIG.statsView && movie.on && !!movie.game && !movie.koOff && !OUTER && !DEMO; }
+function soonOn() { return CONFIG.view === 'matchup' && !CONFIG.statsView && movie.on && !!movie.game && !movie.koOff && !movie.gml && !OUTER && !DEMO; }
 function soonCol(t) { var c = String((t && t.color) || '').replace('#', ''); return /^[0-9a-f]{6}$/i.test(c) ? '#' + c : '#333a4d'; }
 function soonDraw() {
   var el = $('kso');
@@ -7553,10 +7565,11 @@ function soonDraw() {
   if (!G.length) { if (el) el.style.display = 'none'; return; }
   var x = G[0], g = x.g, A = g.teams.away, H = g.teams.home, now = new Date().getTime(), left = Math.max(0, Math.ceil((x.at - now) / 1000));
   var key = x.lg + ':' + g.id + ':' + x.t;
-  if (left <= 0 && !soon.flipped[key]) {                                // kickoff: this screen goes to the game, the others stay put
-    soon.flipped[key] = 1; movie.koOff = true; movieDraw();
-    try { window.localStorage.setItem('fcw_kooff', JSON.stringify({ g: JSON.stringify(movie.game), until: now + 4 * 3600000 })); } catch (e) {}   // (a REFRESH keeps it)
+  if (left <= 0 && !soon.flipped[key] && x.lg !== 'nfl' && x.lg !== 'ncaaf') {   // kickoff, another sport (your Bulls, say): this screen goes to it
+    soon.flipped[key] = 1;                                              // (football needs nothing: once it's live, gmLive() opens the matchup screen, Dec 26)
     try { rmMsg({ cmd: 'game', lg: x.lg, id: hubId(g), away: A.abbreviation, home: H.abbreviation, to: rmScreen(), hold: 4 * 3600, end: 'final', t: now }); } catch (e) {}
+    movie.koOff = true; movieDraw();
+    try { window.localStorage.setItem('fcw_kooff', JSON.stringify({ g: JSON.stringify(movie.game), until: now + 4 * 3600000 })); } catch (e) {}   // (a REFRESH keeps it)
     return;
   }
   if (!soon.sent[key] && rm.topic && NTFY.indexOf('/hub/') > 0) {       // the lights: one soft pulse, once (the tablet skips repeats)
