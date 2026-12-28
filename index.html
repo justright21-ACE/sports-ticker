@@ -2046,6 +2046,14 @@
   @keyframes clinchIn { 0% { opacity: 0; transform: scale(0.85); } 5% { opacity: 1; transform: scale(1.03); } 8% { transform: scale(1); } 92% { opacity: 1; } 100% { opacity: 0; } }
   .ptv.mu .muwx.mukick { color: #f5b800; font-weight: 800; letter-spacing: 0.08vw; }
   .ptv.mu .muwx.mukick svg { width: 3.6vh; height: 2.4vh; margin-right: 0.8vw; vertical-align: -0.3vh; }
+  .bbw { padding: 2vh 3vw; color: #e8ecf5; } .bbwis { display: flex; align-items: baseline; flex-wrap: wrap; padding: 1.6vh 1.6vw; margin-bottom: 2.4vh; border: 0.3vh solid #c5050c; border-radius: 1vh; background: rgba(197,5,12,0.12); }
+  .bbwis .bbk { font-size: 2.2vh; font-weight: 800; letter-spacing: 0.4vw; color: #ff6b70; margin-right: 1.6vw; } .bbwis b { font-size: 4.4vh; font-weight: 800; margin-right: 1.6vw; }
+  .bbwis .bbl { font-size: 2.8vh; color: #c9d0e0; margin-right: 1.6vw; } .bbcols { display: flex; } .bbc { flex: 1 1 0; min-width: 0; margin: 0 0.8vw; }
+  .bbh { font-size: 2.4vh; font-weight: 800; letter-spacing: 0.4vw; padding-bottom: 0.8vh; margin-bottom: 1vh; border-bottom: 0.3vh solid #3a4560; } .bbc.in .bbh { color: #4cd07d; } .bbc.out .bbh { color: #f5b800; } .bbc.nx .bbh { color: #e0383e; }
+  .bbr { display: flex; align-items: center; height: 8.4vh; } .bbt { flex: 1 1 auto; min-width: 0; } .bbt .bbn, .bbt .bbg { display: block; margin-left: 0; } .bbr .logo { width: 5vh; height: 5vh; margin-right: 1vw; } .bbr .logo img { width: 100%; height: 100%; }
+  .bbn { flex: 1 1 auto; min-width: 0; font-size: 3.1vh; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .bbn i { font-style: normal; font-weight: 500; color: #9aa6c4; font-size: 2.5vh; }
+  .bbg { font-size: 2.4vh; font-weight: 700; color: #9aa6c4; white-space: nowrap; margin-left: 0.6vw; } .bbg.lv { color: #ff5a5f; } .bbg.w { color: #4cd07d; } .bbg.l { color: #e0383e; }
+  .bbsoon { font-size: 3vh; color: #9aa6c4; padding: 2vh 0; } .bbsrc { margin-top: 2vh; font-size: 2vh; color: #7d89a6; }
   .ptv.mu .mufan { margin-top: 2.2vh; font-size: 3vh; font-weight: 700; color: #c9d0e0; letter-spacing: 0; }
   .ptv.mu .mufan i { display: block; font-style: normal; font-size: 1.9vh; font-weight: 800; letter-spacing: 0.4vw; color: #f5b800; margin-bottom: 0.4vh; }
   .ptv.mu .mufan span { display: inline-block; margin: 0 1vw; white-space: nowrap; } .ptv.mu .mufan b { color: #fff; font-weight: 800; margin-left: 0.4vw; }
@@ -5996,6 +6004,7 @@ function buildPages() {
     }
     if (!wg.length && !sportActive(lg)) continue;   // nothing within 72 hours: no tab
     if (!wg.length) {
+      if (lg === 'ncaab') pages = pages.concat(bubblePage());
       if (lg === 'ncaab' && bracketPages().length) pages = pages.concat(bracketPages());
       else if (rankingsFor(lg) && !seasonOver(lg)) { if (lg === 'ncaaf' && cfpField()) pages.push({ lg: lg, cfpb: true, hold: CONFIG.rankHoldSec, num: 'cfpb', of: 1, games: [] });
         pages.push({ lg: lg, rank: true, hold: CONFIG.rankHoldSec, num: 'rank', of: 1, games: [] }); }
@@ -6045,6 +6054,7 @@ function buildPages() {
     }
     var lpp = CONFIG.linesPerPage, lnp = Math.ceil(linePg.length / lpp);
     for (var lp = 0; lp < lnp; lp++) pages.push({ lg: lg, lines: true, games: linePg.slice(lp * lpp, (lp + 1) * lpp), num: 'lines' + (lp + 1), of: lnp, idx: lp + 1 });
+    if (lg === 'ncaab') pages = pages.concat(bubblePage());          // (Dec 27) Bubble Watch
     if (lg === 'ncaab' && bracketPages().length) pages = pages.concat(bracketPages());
     else if (rankingsFor(lg)) { if (lg === 'ncaaf' && cfpField()) pages.push({ lg: lg, cfpb: true, hold: CONFIG.rankHoldSec, num: 'cfpb', of: 1, games: [] });
       pages.push({ lg: lg, rank: true, hold: CONFIG.rankHoldSec, num: 'rank', of: 1, games: [] }); }
@@ -17535,6 +17545,59 @@ function rootState(x, root) {                          // good / bad / '' and th
   return me > op ? { c: 'good', tag: post ? 'WENT YOUR WAY' : 'GOING YOUR WAY' } : { c: 'bad', tag: post ? 'DIDN\u2019T GO YOUR WAY' : 'NOT GOING YOUR WAY' };
 }
 function rootClock(x) { return x.st === 'post' ? 'FINAL' : x.st === 'in' ? String(x.clk || 'LIVE').toUpperCase() : timeStr(new Date(x.t)); }
+/* ---- (Dec 27, Jamie) BUBBLE WATCH, college basketball. data/bubble.json is researched by hand twice a week (Mondays and
+   Thursdays) from published bracketology. Feb 15 (the day after the Super Bowl: football leads until then) to Selection
+   Sunday, Mar 14: a page after the college hoops scores with Wisconsin's outlook, LAST IN, FIRST OUT and NEXT OUT, each
+   with tonight's game (live score, time, or final). Jan 25 to Feb 14: just Wisconsin's outlook, on days with no football.
+   It hides itself if the file is more than 8 days old. ?bubble=0 off. ---- */
+var bubble = { at: 0, d: null };
+function bubbleLoad() {
+  var now = new Date().getTime(); if (now - bubble.at < 60 * 60000) return; bubble.at = now;
+  getJSON('data/bubble.json?t=' + Math.floor(now / 3600000), function (err, d) { if (!err && d) bubble.d = d; });
+}
+function bubbleMode() {                                // 'full', 'wis' or ''
+  if (/[?&]bubble=0/.test(window.location.search) || CONFIG.view === 'matchup' || CONFIG.statsView) return '';
+  bubbleLoad();
+  var d = bubble.d, now = new Date(), y = now.getMonth() >= 6 ? now.getFullYear() + 1 : now.getFullYear();
+  if (!d || !d.updated || now.getTime() - Date.parse(d.updated + 'T12:00:00') > 8 * 86400000) return '';
+  var t = now.getTime(), full0 = new Date(y, 1, 15).getTime(), end = new Date(y, 2, 14, 18).getTime(), wis0 = new Date(y, 0, 25).getTime();
+  if (t >= full0 && t < end && (d.lastIn || []).length) return 'full';
+  if (t >= wis0 && t < end && d.wis) {
+    var fb = false; ['nfl', 'ncaaf'].forEach(function (lg) { ((state.data[lg] && state.data[lg].games) || []).forEach(function (g) { if (new Date(g.date || 0).toDateString() === now.toDateString()) fb = true; }); });
+    return fb ? '' : 'wis';
+  }
+  return '';
+}
+function bubblePage() { var m = bubbleMode(); return m ? [{ lg: 'ncaab', bubble: m, hold: CONFIG.standingsHoldSec + 6, num: 'bubble', of: 1, games: [] }] : []; }
+function bubbleGame(ab) {                              // tonight's game for a team: "vs MICH 7:00 PM" / "LIVE 41-38 2H" / "W 71-65"
+  var G = (state.data.ncaab && state.data.ncaab.games) || [], now = new Date().toDateString();
+  for (var i = 0; i < G.length; i++) {
+    var g = G[i], A = g.teams && g.teams.away, H = g.teams && g.teams.home; if (!A || !H) continue;
+    var me = String(A.abbreviation).toUpperCase() === ab ? A : String(H.abbreviation).toUpperCase() === ab ? H : null; if (!me) continue;
+    var op = me === A ? H : A, at = me === A ? '@ ' : 'vs ', T = (g.scores && g.scores.total) || {}, ms = me === A ? T.away : T.home, os = me === A ? T.home : T.away;
+    if (g.live) return { c: 'lv', t: at + op.abbreviation + ' \u00b7 ' + ms + '-' + os + ' ' + (g.detail || '') };
+    if (isFinal(g)) { if (new Date(g.date || 0).toDateString() !== now) continue; return { c: +ms > +os ? 'w' : 'l', t: (+ms > +os ? 'W ' : 'L ') + ms + '-' + os + ' ' + at + op.abbreviation }; }
+    if (new Date(g.date || 0).toDateString() === now) return { c: '', t: at + op.abbreviation + ' \u00b7 ' + timeStr(new Date(g.date)) };
+  }
+  return null;
+}
+function bubbleHTML(mode) {
+  var d = bubble.d || {}, h = '<div class="bbw">';
+  var W = d.wis;
+  if (W) { var wg = bubbleGame('WIS');
+    h += '<div class="bbwis"><span class="bbk">WISCONSIN</span><b>' + esc(W.status === 'lock' ? 'IN (LOCK)' : W.status === 'in' ? 'IN' + (W.seed ? ' \u00b7 ' + W.seed + ' SEED' : '') : W.status === 'bubble' ? 'ON THE BUBBLE' : 'OUTSIDE LOOKING IN') + '</b>' +
+      (W.line ? '<span class="bbl">' + esc(W.line) + '</span>' : '') + (wg ? '<span class="bbg ' + wg.c + '">' + esc(wg.t) + '</span>' : '') + '</div>'; }
+  if (mode === 'full') {
+    var col = function (title, L, cls) {
+      var c = '<div class="bbc ' + cls + '"><div class="bbh">' + title + '</div>';
+      for (var i = 0; i < (L || []).length && i < 6; i++) { var x = L[i], gm = bubbleGame(String(x.ab || '').toUpperCase());
+        c += '<div class="bbr">' + logoHTML({ abbreviation: x.ab, id: x.id }, 'ncaab') + '<span class="bbt"><span class="bbn">' + esc(x.team) + (x.rec ? ' <i>' + esc(x.rec) + '</i>' : '') + '</span>' + (gm ? '<span class="bbg ' + gm.c + '">' + esc(gm.t) + '</span>' : '') + '</span></div>'; }
+      return c + '</div>';
+    };
+    h += '<div class="bbcols">' + col('LAST IN', d.lastIn, 'in') + col('FIRST OUT', d.firstOut, 'out') + col('NEXT OUT', d.nextOut, 'nx') + '</div>';
+  } else h += '<div class="bbsoon">Full Bubble Watch starts Feb 15, after the Super Bowl.</div>';
+  return h + '<div class="bbsrc">' + esc((d.field || 76) + '-team field \u00b7 Selection Sunday Mar 14' + (d.src ? ' \u00b7 ' + d.src : '') + (d.updated ? ' \u00b7 updated ' + new Date(d.updated + 'T12:00:00').toDateString().slice(0, 10) : '')) + '</div></div>';
+}
 function rootPage() { var R = null; try { R = rootGuide(); } catch (e) {} return R && R.rows.length ? [{ lg: 'nfl', root: true, hold: CONFIG.standingsHoldSec + 8, num: 'root', of: 1, games: [] }] : []; }
 function rootHTML() {
   var R = rootGuide(); if (!R || !R.rows.length) return '';
@@ -18149,6 +18212,12 @@ function renderPage() {
     renderTabs(pg.lg);
     $('heading').innerHTML = '<span class="lg">NBA CUP</span><span class="sub">' + (cupStage() === 'groups' ? 'Group stage · ' + esc(CONFIG.nbaCup.groupLabel) : 'Knockout rounds') + '</span>';
     try { $('cards').innerHTML = cupHTML(); } catch (err) { $('cards').innerHTML = ''; }
+    return;
+  }
+  if (pg.bubble) {
+    renderTabs(pg.lg);
+    $('heading').innerHTML = '<span class="lg">COLLEGE BASKETBALL</span><span class="sub">' + (pg.bubble === 'full' ? 'Bubble Watch \u00b7 who\u2019s in, who\u2019s sweating' : 'Wisconsin\u2019s tournament outlook') + '</span>';
+    try { $('cards').innerHTML = bubbleHTML(pg.bubble); } catch (err) { $('cards').innerHTML = ''; }
     return;
   }
   if (pg.root) {

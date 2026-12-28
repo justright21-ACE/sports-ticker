@@ -46,7 +46,7 @@
   .gm .tm { flex: 1; min-width: 0; } .gm .tm div { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; } .gm .tm div i { font-style: normal; font-weight: 900; }
   .gm .tm small { color: #9aa6c4; font-size: 12px; } .gm .st { flex: none; width: 92px; text-align: right; font-size: 12px; font-weight: 800; color: #9aa6c4; } .gm .st.live { color: #ff5a5a; }
   .gm .st small.wr { display: block; margin-top: 3px; font-size: 10px; font-weight: 900; letter-spacing: .5px; color: #9fc4ff; border: 1px solid #3d5a8a; border-radius: 4px; padding: 0 4px; text-align: center; }
-  .gm .st small.wr.big { background: #f5b800; border-color: #f5b800; color: #0b1020; } .gm .tm small.wy { display: block; color: #f5b800; font-size: 11px; font-weight: 700; margin-top: 2px; }
+  .gm .st small.wr.bub { color: #f5b800; border-color: #8a6a00; } .gm .st small.wr.big { background: #f5b800; border-color: #f5b800; color: #0b1020; } .gm .tm small.wy { display: block; color: #f5b800; font-size: 11px; font-weight: 700; margin-top: 2px; }
   .gm .st .tv { display: block; color: #ffd76a; font-size: 11px; font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .scr { flex-wrap: wrap; } .scr .lbtns { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .scr .lbtns button.glow { margin-left: 0; }
   .scr button.glow { margin-left: 10px; background: #26304f; color: #c9d3ee; border: 0; border-radius: 8px; padding: 7px 10px; font-weight: 800; font-size: 12px; white-space: nowrap; }
@@ -250,7 +250,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-27c';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-27d';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -634,6 +634,15 @@ function fantLoad() {                                // (Dec 27) Jamie's fantasy
     fant.P = d && d.players && (!d.until || Date.parse(d.until) > Date.now()) ? d.players : []; drawGames();
   }).catch(function () {});
 }
+var bub = { at: 0, T: {} };                           // (Dec 27) Bubble Watch teams (data/bubble.json): a BUBBLE tag on their college hoops games
+function bubLoad() {
+  if (Date.now() - bub.at < 60 * 60000) return; bub.at = Date.now();
+  fetch('data/bubble.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+    var T = {}, ok = d && d.updated && Date.now() - Date.parse(d.updated + 'T12:00:00') < 8 * 86400000;
+    if (ok) { ['lastIn', 'firstOut', 'nextOut'].forEach(function (k) { (d[k] || []).forEach(function (x) { if (x.ab) T[String(x.ab).toUpperCase()] = 1; }); }); if (d.wis && d.wis.status === 'bubble') T.WIS = 1; }
+    bub.T = T; drawGames();
+  }).catch(function () {});
+}
 function fantIn(g) { return fant.P.filter(function (x) { return x.team === g.a || x.team === g.h; }); }
 function watchRoot() {                               // games the main ticker's rooting guide says matter for the Bears
   var R = {}; Object.keys(screens).forEach(function (k) { var r = screens[k] && screens[k].race; ((r && r.root) || []).forEach(function (x) { R[x.a + '@' + x.h] = 1; }); });
@@ -675,13 +684,13 @@ function watchRank() {
 }
 function drawGames() {
   var rank = { 'in': 0, pre: 1, post: 2 };
-  fantLoad();
+  fantLoad(); bubLoad();
   try { watchRank(); } catch (e) { watch = {}; }
   games.sort(function (x, y) { return (rank[x.state] - rank[y.state]) || (y.fav - x.fav) || (x.state === 'post' ? y.t - x.t : x.t - y.t); });
   var tm = function (n, ab, r, sc, show) { return '<div><span>' + (r ? '<span class="rk">' + r + '</span>' : '') + esc(n) + '</span>' + (show ? '<i>' + esc(sc) + '</i>' : '') + '</div>'; };
   var row = function (g, i, tag) {
     var live = g.state === 'in', st = g.state === 'pre' ? clock(g.t) : g.detail;
-    return '<button class="gm' + (g.fav ? ' fav' : '') + '" data-i="' + i + '">' + (tag ? '<span class="lg">' + g.tag + '</span>' : '') + '<span class="tm">' + tm(g.an, g.a, g.ar, g.as, g.state !== 'pre') + tm(g.hn, g.h, g.hr, g.hs, g.state !== 'pre') + (watch[g.id] && g.lg === 'nfl' && watch[g.id].why ? '<small class="wy">' + esc(watch[g.id].why) + '</small>' : '') + '</span><span class="st' + (live ? ' live' : '') + '">' + esc(st) + (crunchOf(g) ? '<small class="cr">CRUNCH</small>' : '') + (watch[g.id] && g.lg === 'nfl' ? '<small class="wr' + (watch[g.id].n === 1 ? ' big' : '') + '">' + (watch[g.id].n === 1 ? '65\u2033 TV' : 'VIZIO ' + watch[g.id].n) + '</small>' : '') + (g.state !== 'post' && g.tv ? '<small class="tv">' + esc(g.tv) + '</small>' : '') + '</span></button>';
+    return '<button class="gm' + (g.fav ? ' fav' : '') + '" data-i="' + i + '">' + (tag ? '<span class="lg">' + g.tag + '</span>' : '') + '<span class="tm">' + tm(g.an, g.a, g.ar, g.as, g.state !== 'pre') + tm(g.hn, g.h, g.hr, g.hs, g.state !== 'pre') + (watch[g.id] && g.lg === 'nfl' && watch[g.id].why ? '<small class="wy">' + esc(watch[g.id].why) + '</small>' : '') + '</span><span class="st' + (live ? ' live' : '') + '">' + esc(st) + (crunchOf(g) ? '<small class="cr">CRUNCH</small>' : '') + (g.lg === 'ncaab' && (bub.T[g.a] || bub.T[g.h]) ? '<small class="wr bub">BUBBLE</small>' : '') + (watch[g.id] && g.lg === 'nfl' ? '<small class="wr' + (watch[g.id].n === 1 ? ' big' : '') + '">' + (watch[g.id].n === 1 ? '65\u2033 TV' : 'VIZIO ' + watch[g.id].n) + '</small>' : '') + (g.state !== 'post' && g.tv ? '<small class="tv">' + esc(g.tv) + '</small>' : '') + '</span></button>';
   };
   var act = games.filter(function (g) { return g.state !== 'post'; }), fin = games.filter(function (g) { return g.state === 'post' && !g.more; });
   var light = act.filter(function (g) { return !g.more; }).length < 4;          // a light day: open everything
