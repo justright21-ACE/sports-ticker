@@ -1015,7 +1015,7 @@ function rehSet(on) {
   REH.on = on;
   var tag = document.getElementById('rehtag');
   if (on) {
-    if (!tag) { tag = document.createElement('div'); tag.id = 'rehtag'; tag.innerHTML = 'DRESS REHEARSAL'; tag.style.cssText = 'position:fixed;top:1.2vh;right:1.2vw;z-index:90;background:#e0383e;color:#fff;font-weight:900;font-size:2.4vh;letter-spacing:.25vw;padding:.6vh 1vw;border-radius:.6vh'; document.body.appendChild(tag); }
+    if (!tag) { tag = document.createElement('div'); tag.id = 'rehtag'; tag.innerHTML = 'DRESS REHEARSAL'; tag.style.cssText = 'position:fixed;bottom:1.2vh;right:1.2vw;z-index:90;background:#e0383e;color:#fff;font-weight:900;font-size:2.4vh;letter-spacing:.25vw;padding:.6vh 1vw;border-radius:.6vh'; document.body.appendChild(tag); }
     rehPull(); REH.timer = setInterval(rehPull, 3000);
   } else {
     if (tag && tag.parentNode) tag.parentNode.removeChild(tag);
@@ -1066,7 +1066,7 @@ function rpbMerge() {
 function kinaraBg() {
   var d = new Date(), m = d.getMonth(), dd = d.getDate(), kd = m === 11 && dd >= 26 ? dd - 25 : (m === 0 && dd === 1 ? 7 : 0), el = $('kinbg');
   if (!kd) { if (el) el.style.display = 'none'; return; }
-  if (!el) { el = document.createElement('div'); el.id = 'kinbg'; el.style.cssText = 'position:fixed;left:0;right:0;top:14vh;bottom:8vh;z-index:3;pointer-events:none;text-align:center;opacity:0.11'; document.body.appendChild(el); }
+  if (!el) { el = document.createElement('div'); el.id = 'kinbg'; el.style.cssText = 'position:fixed;left:0;right:0;top:14vh;bottom:8vh;z-index:3;pointer-events:none;text-align:center;opacity:0.06'; document.body.appendChild(el); }
   if (el.getAttribute('data-d') === String(kd)) return;
   var lit = {}, ord = [3, 0, 1, 2, 4, 5, 6], kn = '', ci; for (ci = 0; ci < kd; ci++) lit[ord[ci]] = 1;
   for (ci = 0; ci < 7; ci++) {
