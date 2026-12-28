@@ -4659,7 +4659,9 @@ async def cmd_test(args):
             lg, ab = NICK[name].split(':')
             team, cols = {'abbreviation': ab, 'location': {'usc': 'USC', 'wisconsin': 'Wisconsin'}.get(name, '')}, COLORS[NICK[name]]
         elif name.startswith('nfl '):
-            lg, team, cols = 'nfl', {'abbreviation': name[4:].upper()}, None
+            q0 = name[4:].upper()                                     # (Dec 27: "test fight nfl WAS" found nobody: ESPN says WSH) the usual other spellings
+            q0 = {'WAS': 'WSH', 'JAC': 'JAX', 'LAR': 'LA', 'ARZ': 'ARI', 'GNB': 'GB', 'KAN': 'KC', 'NWE': 'NE', 'NOR': 'NO', 'SFO': 'SF', 'TAM': 'TB', 'LVR': 'LV', 'OAK': 'LV'}.get(q0, q0)
+            lg, team, cols = 'nfl', {'abbreviation': q0}, None
         else:
             lg, team, cols = 'ncaaf', {'location': name}, None
         if not cols:                                                 # the team's colors from ESPN
@@ -4672,6 +4674,10 @@ async def cmd_test(args):
                         break
             except Exception as e:
                 log('colors: could not look up (%s)' % type(e).__name__)
+        if not cols:
+            print('No team called %s on ESPN, so this is the standard orange and white (NFL: use ESPN\'s letters, like WSH or JAX).' % name)
+        else:
+            print('colors on the bulbs: #%s and #%s' % (cols[0], cols[1] or 'ffffff'))
         cols = cols or ['ffb400', 'ffffff']
         spec = fight_of(lg, team)
         known = (lg == 'nfl' and team.get('abbreviation', '').upper() in FIGHT_NFL) or (lg == 'ncaaf' and name in FIGHT_NCAAF) or name in NICK
