@@ -1,0 +1,6270 @@
+{
+ "metadata": {
+  "description": "Kasa smart bulb HSB (Hue 0-360, Saturation 0-100, Brightness 0-100) and official HEX color lookup for NFL and NCAA FBS teams.",
+  "note": "raw_hsb is the exact mathematical RGB-to-HSV conversion. kasa_hsb boosts saturation (>=92% for chromatic colors) and brightness (100%) so dark primaries like navy or dark green render vibrantly on RGB LED bulbs.",
+  "nfl_count": 32,
+  "fbs_count": 134
+ },
+ "nfl": [
+  {
+   "team": "Arizona Cardinals",
+   "abbreviation": "ARI",
+   "division_or_conference": "NFC West",
+   "colors": {
+    "primary": {
+     "name": "Cardinal Red",
+     "hex": "#97233F",
+     "raw_hsb": {
+      "hue": 346,
+      "saturation": 77,
+      "brightness": 59
+     },
+     "kasa_hsb": {
+      "hue": 346,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    },
+    "accent": {
+     "name": "Yellow",
+     "hex": "#FFB612",
+     "raw_hsb": {
+      "hue": 42,
+      "saturation": 93,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 42,
+      "saturation": 93,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Atlanta Falcons",
+   "abbreviation": "ATL",
+   "division_or_conference": "NFC South",
+   "colors": {
+    "primary": {
+     "name": "Red",
+     "hex": "#A71930",
+     "raw_hsb": {
+      "hue": 350,
+      "saturation": 85,
+      "brightness": 65
+     },
+     "kasa_hsb": {
+      "hue": 350,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    },
+    "accent": {
+     "name": "Silver",
+     "hex": "#A5ACAF",
+     "raw_hsb": {
+      "hue": 198,
+      "saturation": 6,
+      "brightness": 69
+     },
+     "kasa_hsb": {
+      "hue": 198,
+      "saturation": 6,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Baltimore Ravens",
+   "abbreviation": "BAL",
+   "division_or_conference": "AFC North",
+   "colors": {
+    "primary": {
+     "name": "Purple",
+     "hex": "#241773",
+     "raw_hsb": {
+      "hue": 248,
+      "saturation": 80,
+      "brightness": 45
+     },
+     "kasa_hsb": {
+      "hue": 248,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    },
+    "accent": {
+     "name": "Metallic Gold",
+     "hex": "#9E7C0C",
+     "raw_hsb": {
+      "hue": 46,
+      "saturation": 92,
+      "brightness": 62
+     },
+     "kasa_hsb": {
+      "hue": 46,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Buffalo Bills",
+   "abbreviation": "BUF",
+   "division_or_conference": "AFC East",
+   "colors": {
+    "primary": {
+     "name": "Royal Blue",
+     "hex": "#00338D",
+     "raw_hsb": {
+      "hue": 218,
+      "saturation": 100,
+      "brightness": 55
+     },
+     "kasa_hsb": {
+      "hue": 218,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Red",
+     "hex": "#C60C30",
+     "raw_hsb": {
+      "hue": 348,
+      "saturation": 94,
+      "brightness": 78
+     },
+     "kasa_hsb": {
+      "hue": 348,
+      "saturation": 94,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "Navy",
+     "hex": "#00274D",
+     "raw_hsb": {
+      "hue": 210,
+      "saturation": 100,
+      "brightness": 30
+     },
+     "kasa_hsb": {
+      "hue": 210,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Carolina Panthers",
+   "abbreviation": "CAR",
+   "division_or_conference": "NFC South",
+   "colors": {
+    "primary": {
+     "name": "Carolina Blue",
+     "hex": "#0085CA",
+     "raw_hsb": {
+      "hue": 200,
+      "saturation": 100,
+      "brightness": 79
+     },
+     "kasa_hsb": {
+      "hue": 200,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#101820",
+     "raw_hsb": {
+      "hue": 210,
+      "saturation": 50,
+      "brightness": 13
+     },
+     "kasa_hsb": {
+      "hue": 210,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "Silver",
+     "hex": "#BFC0BF",
+     "raw_hsb": {
+      "hue": 120,
+      "saturation": 1,
+      "brightness": 75
+     },
+     "kasa_hsb": {
+      "hue": 120,
+      "saturation": 1,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Chicago Bears",
+   "abbreviation": "CHI",
+   "division_or_conference": "NFC North",
+   "colors": {
+    "primary": {
+     "name": "Dark Navy",
+     "hex": "#0B162A",
+     "raw_hsb": {
+      "hue": 219,
+      "saturation": 74,
+      "brightness": 16
+     },
+     "kasa_hsb": {
+      "hue": 219,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Orange",
+     "hex": "#C83803",
+     "raw_hsb": {
+      "hue": 16,
+      "saturation": 99,
+      "brightness": 78
+     },
+     "kasa_hsb": {
+      "hue": 16,
+      "saturation": 99,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Cincinnati Bengals",
+   "abbreviation": "CIN",
+   "division_or_conference": "AFC North",
+   "colors": {
+    "primary": {
+     "name": "Orange",
+     "hex": "#FB4F14",
+     "raw_hsb": {
+      "hue": 15,
+      "saturation": 92,
+      "brightness": 98
+     },
+     "kasa_hsb": {
+      "hue": 15,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    },
+    "accent": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Cleveland Browns",
+   "abbreviation": "CLE",
+   "division_or_conference": "AFC North",
+   "colors": {
+    "primary": {
+     "name": "Brown",
+     "hex": "#311D00",
+     "raw_hsb": {
+      "hue": 36,
+      "saturation": 100,
+      "brightness": 19
+     },
+     "kasa_hsb": {
+      "hue": 36,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Orange",
+     "hex": "#FF3C00",
+     "raw_hsb": {
+      "hue": 14,
+      "saturation": 100,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 14,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Dallas Cowboys",
+   "abbreviation": "DAL",
+   "division_or_conference": "NFC East",
+   "colors": {
+    "primary": {
+     "name": "Royal Blue",
+     "hex": "#003594",
+     "raw_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 58
+     },
+     "kasa_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Navy",
+     "hex": "#041E42",
+     "raw_hsb": {
+      "hue": 215,
+      "saturation": 94,
+      "brightness": 26
+     },
+     "kasa_hsb": {
+      "hue": 215,
+      "saturation": 94,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "Silver",
+     "hex": "#869397",
+     "raw_hsb": {
+      "hue": 194,
+      "saturation": 11,
+      "brightness": 59
+     },
+     "kasa_hsb": {
+      "hue": 194,
+      "saturation": 11,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Denver Broncos",
+   "abbreviation": "DEN",
+   "division_or_conference": "AFC West",
+   "colors": {
+    "primary": {
+     "name": "Orange",
+     "hex": "#FB4F14",
+     "raw_hsb": {
+      "hue": 15,
+      "saturation": 92,
+      "brightness": 98
+     },
+     "kasa_hsb": {
+      "hue": 15,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Navy",
+     "hex": "#002244",
+     "raw_hsb": {
+      "hue": 210,
+      "saturation": 100,
+      "brightness": 27
+     },
+     "kasa_hsb": {
+      "hue": 210,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Detroit Lions",
+   "abbreviation": "DET",
+   "division_or_conference": "NFC North",
+   "colors": {
+    "primary": {
+     "name": "Honolulu Blue",
+     "hex": "#0076B6",
+     "raw_hsb": {
+      "hue": 201,
+      "saturation": 100,
+      "brightness": 71
+     },
+     "kasa_hsb": {
+      "hue": 201,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Silver",
+     "hex": "#B0B7BC",
+     "raw_hsb": {
+      "hue": 205,
+      "saturation": 6,
+      "brightness": 74
+     },
+     "kasa_hsb": {
+      "hue": 205,
+      "saturation": 6,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  },
+  {
+   "team": "Green Bay Packers",
+   "abbreviation": "GB",
+   "division_or_conference": "NFC North",
+   "colors": {
+    "primary": {
+     "name": "Dark Green",
+     "hex": "#203731",
+     "raw_hsb": {
+      "hue": 164,
+      "saturation": 42,
+      "brightness": 22
+     },
+     "kasa_hsb": {
+      "hue": 164,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FFB612",
+     "raw_hsb": {
+      "hue": 42,
+      "saturation": 93,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 42,
+      "saturation": 93,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Houston Texans",
+   "abbreviation": "HOU",
+   "division_or_conference": "AFC South",
+   "colors": {
+    "primary": {
+     "name": "Deep Steel Blue",
+     "hex": "#03202F",
+     "raw_hsb": {
+      "hue": 200,
+      "saturation": 94,
+      "brightness": 18
+     },
+     "kasa_hsb": {
+      "hue": 200,
+      "saturation": 94,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Battle Red",
+     "hex": "#A71930",
+     "raw_hsb": {
+      "hue": 350,
+      "saturation": 85,
+      "brightness": 65
+     },
+     "kasa_hsb": {
+      "hue": 350,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "Liberty White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Indianapolis Colts",
+   "abbreviation": "IND",
+   "division_or_conference": "AFC South",
+   "colors": {
+    "primary": {
+     "name": "Speed Blue",
+     "hex": "#002C5F",
+     "raw_hsb": {
+      "hue": 212,
+      "saturation": 100,
+      "brightness": 37
+     },
+     "kasa_hsb": {
+      "hue": 212,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gray",
+     "hex": "#A2AAAD",
+     "raw_hsb": {
+      "hue": 196,
+      "saturation": 6,
+      "brightness": 68
+     },
+     "kasa_hsb": {
+      "hue": 196,
+      "saturation": 6,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Jacksonville Jaguars",
+   "abbreviation": "JAX",
+   "division_or_conference": "AFC South",
+   "colors": {
+    "primary": {
+     "name": "Teal",
+     "hex": "#006778",
+     "raw_hsb": {
+      "hue": 188,
+      "saturation": 100,
+      "brightness": 47
+     },
+     "kasa_hsb": {
+      "hue": 188,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#101820",
+     "raw_hsb": {
+      "hue": 210,
+      "saturation": 50,
+      "brightness": 13
+     },
+     "kasa_hsb": {
+      "hue": 210,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "Gold",
+     "hex": "#D7A22A",
+     "raw_hsb": {
+      "hue": 42,
+      "saturation": 80,
+      "brightness": 84
+     },
+     "kasa_hsb": {
+      "hue": 42,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Kansas City Chiefs",
+   "abbreviation": "KC",
+   "division_or_conference": "AFC West",
+   "colors": {
+    "primary": {
+     "name": "Red",
+     "hex": "#E31837",
+     "raw_hsb": {
+      "hue": 351,
+      "saturation": 89,
+      "brightness": 89
+     },
+     "kasa_hsb": {
+      "hue": 351,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FFB81C",
+     "raw_hsb": {
+      "hue": 41,
+      "saturation": 89,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 41,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Las Vegas Raiders",
+   "abbreviation": "LV",
+   "division_or_conference": "AFC West",
+   "colors": {
+    "primary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    },
+    "secondary": {
+     "name": "Silver",
+     "hex": "#A5ACAF",
+     "raw_hsb": {
+      "hue": 198,
+      "saturation": 6,
+      "brightness": 69
+     },
+     "kasa_hsb": {
+      "hue": 198,
+      "saturation": 6,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Los Angeles Chargers",
+   "abbreviation": "LAC",
+   "division_or_conference": "AFC West",
+   "colors": {
+    "primary": {
+     "name": "Powder Blue",
+     "hex": "#0080C6",
+     "raw_hsb": {
+      "hue": 201,
+      "saturation": 100,
+      "brightness": 78
+     },
+     "kasa_hsb": {
+      "hue": 201,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Sunshine Gold",
+     "hex": "#FFC20E",
+     "raw_hsb": {
+      "hue": 45,
+      "saturation": 95,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 45,
+      "saturation": 95,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Los Angeles Rams",
+   "abbreviation": "LAR",
+   "division_or_conference": "NFC West",
+   "colors": {
+    "primary": {
+     "name": "Royal Blue",
+     "hex": "#003594",
+     "raw_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 58
+     },
+     "kasa_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Sol",
+     "hex": "#FFA300",
+     "raw_hsb": {
+      "hue": 38,
+      "saturation": 100,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 38,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Miami Dolphins",
+   "abbreviation": "MIA",
+   "division_or_conference": "AFC East",
+   "colors": {
+    "primary": {
+     "name": "Aqua",
+     "hex": "#008E97",
+     "raw_hsb": {
+      "hue": 184,
+      "saturation": 100,
+      "brightness": 59
+     },
+     "kasa_hsb": {
+      "hue": 184,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Orange",
+     "hex": "#FC4C02",
+     "raw_hsb": {
+      "hue": 18,
+      "saturation": 99,
+      "brightness": 99
+     },
+     "kasa_hsb": {
+      "hue": 18,
+      "saturation": 99,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "Marine Blue",
+     "hex": "#005778",
+     "raw_hsb": {
+      "hue": 197,
+      "saturation": 100,
+      "brightness": 47
+     },
+     "kasa_hsb": {
+      "hue": 197,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Minnesota Vikings",
+   "abbreviation": "MIN",
+   "division_or_conference": "NFC North",
+   "colors": {
+    "primary": {
+     "name": "Purple",
+     "hex": "#4F2683",
+     "raw_hsb": {
+      "hue": 266,
+      "saturation": 71,
+      "brightness": 51
+     },
+     "kasa_hsb": {
+      "hue": 266,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FFC62F",
+     "raw_hsb": {
+      "hue": 44,
+      "saturation": 82,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 44,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "New England Patriots",
+   "abbreviation": "NE",
+   "division_or_conference": "AFC East",
+   "colors": {
+    "primary": {
+     "name": "Nautical Blue",
+     "hex": "#002244",
+     "raw_hsb": {
+      "hue": 210,
+      "saturation": 100,
+      "brightness": 27
+     },
+     "kasa_hsb": {
+      "hue": 210,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Red",
+     "hex": "#C60C30",
+     "raw_hsb": {
+      "hue": 348,
+      "saturation": 94,
+      "brightness": 78
+     },
+     "kasa_hsb": {
+      "hue": 348,
+      "saturation": 94,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "Silver",
+     "hex": "#B0B7BC",
+     "raw_hsb": {
+      "hue": 205,
+      "saturation": 6,
+      "brightness": 74
+     },
+     "kasa_hsb": {
+      "hue": 205,
+      "saturation": 6,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "New Orleans Saints",
+   "abbreviation": "NO",
+   "division_or_conference": "NFC South",
+   "colors": {
+    "primary": {
+     "name": "Old Gold",
+     "hex": "#D3BC8D",
+     "raw_hsb": {
+      "hue": 40,
+      "saturation": 33,
+      "brightness": 83
+     },
+     "kasa_hsb": {
+      "hue": 40,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#101820",
+     "raw_hsb": {
+      "hue": 210,
+      "saturation": 50,
+      "brightness": 13
+     },
+     "kasa_hsb": {
+      "hue": 210,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "New York Giants",
+   "abbreviation": "NYG",
+   "division_or_conference": "NFC East",
+   "colors": {
+    "primary": {
+     "name": "Dark Blue",
+     "hex": "#0B2265",
+     "raw_hsb": {
+      "hue": 225,
+      "saturation": 89,
+      "brightness": 40
+     },
+     "kasa_hsb": {
+      "hue": 225,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Red",
+     "hex": "#A71930",
+     "raw_hsb": {
+      "hue": 350,
+      "saturation": 85,
+      "brightness": 65
+     },
+     "kasa_hsb": {
+      "hue": 350,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "Gray",
+     "hex": "#A5ACAF",
+     "raw_hsb": {
+      "hue": 198,
+      "saturation": 6,
+      "brightness": 69
+     },
+     "kasa_hsb": {
+      "hue": 198,
+      "saturation": 6,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "New York Jets",
+   "abbreviation": "NYJ",
+   "division_or_conference": "AFC East",
+   "colors": {
+    "primary": {
+     "name": "Gotham Green",
+     "hex": "#125740",
+     "raw_hsb": {
+      "hue": 160,
+      "saturation": 79,
+      "brightness": 34
+     },
+     "kasa_hsb": {
+      "hue": 160,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    },
+    "accent": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Philadelphia Eagles",
+   "abbreviation": "PHI",
+   "division_or_conference": "NFC East",
+   "colors": {
+    "primary": {
+     "name": "Midnight Green",
+     "hex": "#004C54",
+     "raw_hsb": {
+      "hue": 186,
+      "saturation": 100,
+      "brightness": 33
+     },
+     "kasa_hsb": {
+      "hue": 186,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Silver",
+     "hex": "#A5ACAF",
+     "raw_hsb": {
+      "hue": 198,
+      "saturation": 6,
+      "brightness": 69
+     },
+     "kasa_hsb": {
+      "hue": 198,
+      "saturation": 6,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  },
+  {
+   "team": "Pittsburgh Steelers",
+   "abbreviation": "PIT",
+   "division_or_conference": "AFC North",
+   "colors": {
+    "primary": {
+     "name": "Gold",
+     "hex": "#FFB612",
+     "raw_hsb": {
+      "hue": 42,
+      "saturation": 93,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 42,
+      "saturation": 93,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#101820",
+     "raw_hsb": {
+      "hue": 210,
+      "saturation": 50,
+      "brightness": 13
+     },
+     "kasa_hsb": {
+      "hue": 210,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "Red",
+     "hex": "#C60C30",
+     "raw_hsb": {
+      "hue": 348,
+      "saturation": 94,
+      "brightness": 78
+     },
+     "kasa_hsb": {
+      "hue": 348,
+      "saturation": 94,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "San Francisco 49ers",
+   "abbreviation": "SF",
+   "division_or_conference": "NFC West",
+   "colors": {
+    "primary": {
+     "name": "Red",
+     "hex": "#AA0000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 67
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#B3995D",
+     "raw_hsb": {
+      "hue": 42,
+      "saturation": 48,
+      "brightness": 70
+     },
+     "kasa_hsb": {
+      "hue": 42,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Seattle Seahawks",
+   "abbreviation": "SEA",
+   "division_or_conference": "NFC West",
+   "colors": {
+    "primary": {
+     "name": "College Navy",
+     "hex": "#002244",
+     "raw_hsb": {
+      "hue": 210,
+      "saturation": 100,
+      "brightness": 27
+     },
+     "kasa_hsb": {
+      "hue": 210,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Action Green",
+     "hex": "#69BE28",
+     "raw_hsb": {
+      "hue": 94,
+      "saturation": 79,
+      "brightness": 75
+     },
+     "kasa_hsb": {
+      "hue": 94,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "Wolf Gray",
+     "hex": "#A5ACAF",
+     "raw_hsb": {
+      "hue": 198,
+      "saturation": 6,
+      "brightness": 69
+     },
+     "kasa_hsb": {
+      "hue": 198,
+      "saturation": 6,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Tampa Bay Buccaneers",
+   "abbreviation": "TB",
+   "division_or_conference": "NFC South",
+   "colors": {
+    "primary": {
+     "name": "Red",
+     "hex": "#D50A0A",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 95,
+      "brightness": 84
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 95,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Pewter",
+     "hex": "#34302B",
+     "raw_hsb": {
+      "hue": 33,
+      "saturation": 17,
+      "brightness": 20
+     },
+     "kasa_hsb": {
+      "hue": 33,
+      "saturation": 17,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "Bay Orange",
+     "hex": "#FF7900",
+     "raw_hsb": {
+      "hue": 28,
+      "saturation": 100,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 28,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Tennessee Titans",
+   "abbreviation": "TEN",
+   "division_or_conference": "AFC South",
+   "colors": {
+    "primary": {
+     "name": "Titans Blue",
+     "hex": "#4B92DB",
+     "raw_hsb": {
+      "hue": 210,
+      "saturation": 66,
+      "brightness": 86
+     },
+     "kasa_hsb": {
+      "hue": 210,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Navy",
+     "hex": "#0C2340",
+     "raw_hsb": {
+      "hue": 213,
+      "saturation": 81,
+      "brightness": 25
+     },
+     "kasa_hsb": {
+      "hue": 213,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "Red",
+     "hex": "#C8102E",
+     "raw_hsb": {
+      "hue": 350,
+      "saturation": 92,
+      "brightness": 78
+     },
+     "kasa_hsb": {
+      "hue": 350,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Washington Commanders",
+   "abbreviation": "WAS",
+   "division_or_conference": "NFC East",
+   "colors": {
+    "primary": {
+     "name": "Burgundy",
+     "hex": "#5A1414",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 78,
+      "brightness": 35
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FFB612",
+     "raw_hsb": {
+      "hue": 42,
+      "saturation": 93,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 42,
+      "saturation": 93,
+      "brightness": 100
+     }
+    },
+    "accent": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  }
+ ],
+ "fbs": [
+  {
+   "team": "Alabama Crimson Tide",
+   "abbreviation": "ALA",
+   "division_or_conference": "SEC",
+   "colors": {
+    "primary": {
+     "name": "Crimson",
+     "hex": "#9E1B32",
+     "raw_hsb": {
+      "hue": 349,
+      "saturation": 83,
+      "brightness": 62
+     },
+     "kasa_hsb": {
+      "hue": 349,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Arkansas Razorbacks",
+   "abbreviation": "ARK",
+   "division_or_conference": "SEC",
+   "colors": {
+    "primary": {
+     "name": "Cardinal",
+     "hex": "#9D2235",
+     "raw_hsb": {
+      "hue": 351,
+      "saturation": 78,
+      "brightness": 62
+     },
+     "kasa_hsb": {
+      "hue": 351,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Auburn Tigers",
+   "abbreviation": "AUB",
+   "division_or_conference": "SEC",
+   "colors": {
+    "primary": {
+     "name": "Burnt Orange",
+     "hex": "#DD550C",
+     "raw_hsb": {
+      "hue": 21,
+      "saturation": 95,
+      "brightness": 87
+     },
+     "kasa_hsb": {
+      "hue": 21,
+      "saturation": 95,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Navy Blue",
+     "hex": "#0C2340",
+     "raw_hsb": {
+      "hue": 213,
+      "saturation": 81,
+      "brightness": 25
+     },
+     "kasa_hsb": {
+      "hue": 213,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Florida Gators",
+   "abbreviation": "FLA",
+   "division_or_conference": "SEC",
+   "colors": {
+    "primary": {
+     "name": "Blue",
+     "hex": "#0021A5",
+     "raw_hsb": {
+      "hue": 228,
+      "saturation": 100,
+      "brightness": 65
+     },
+     "kasa_hsb": {
+      "hue": 228,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Orange",
+     "hex": "#FA4616",
+     "raw_hsb": {
+      "hue": 13,
+      "saturation": 91,
+      "brightness": 98
+     },
+     "kasa_hsb": {
+      "hue": 13,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Georgia Bulldogs",
+   "abbreviation": "UGA",
+   "division_or_conference": "SEC",
+   "colors": {
+    "primary": {
+     "name": "Red",
+     "hex": "#BA0C2F",
+     "raw_hsb": {
+      "hue": 348,
+      "saturation": 94,
+      "brightness": 73
+     },
+     "kasa_hsb": {
+      "hue": 348,
+      "saturation": 94,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  },
+  {
+   "team": "Kentucky Wildcats",
+   "abbreviation": "UK",
+   "division_or_conference": "SEC",
+   "colors": {
+    "primary": {
+     "name": "Blue",
+     "hex": "#0033A0",
+     "raw_hsb": {
+      "hue": 221,
+      "saturation": 100,
+      "brightness": 63
+     },
+     "kasa_hsb": {
+      "hue": 221,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "LSU Tigers",
+   "abbreviation": "LSU",
+   "division_or_conference": "SEC",
+   "colors": {
+    "primary": {
+     "name": "Purple",
+     "hex": "#461D7C",
+     "raw_hsb": {
+      "hue": 266,
+      "saturation": 77,
+      "brightness": 49
+     },
+     "kasa_hsb": {
+      "hue": 266,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FDD023",
+     "raw_hsb": {
+      "hue": 48,
+      "saturation": 86,
+      "brightness": 99
+     },
+     "kasa_hsb": {
+      "hue": 48,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Mississippi State Bulldogs",
+   "abbreviation": "MSST",
+   "division_or_conference": "SEC",
+   "colors": {
+    "primary": {
+     "name": "Maroon",
+     "hex": "#660000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 40
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Missouri Tigers",
+   "abbreviation": "MIZ",
+   "division_or_conference": "SEC",
+   "colors": {
+    "primary": {
+     "name": "Gold",
+     "hex": "#F1B82D",
+     "raw_hsb": {
+      "hue": 43,
+      "saturation": 81,
+      "brightness": 95
+     },
+     "kasa_hsb": {
+      "hue": 43,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  },
+  {
+   "team": "Oklahoma Sooners",
+   "abbreviation": "OU",
+   "division_or_conference": "SEC",
+   "colors": {
+    "primary": {
+     "name": "Crimson",
+     "hex": "#841617",
+     "raw_hsb": {
+      "hue": 359,
+      "saturation": 83,
+      "brightness": 52
+     },
+     "kasa_hsb": {
+      "hue": 359,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Cream",
+     "hex": "#FDF9D8",
+     "raw_hsb": {
+      "hue": 54,
+      "saturation": 15,
+      "brightness": 99
+     },
+     "kasa_hsb": {
+      "hue": 54,
+      "saturation": 15,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Ole Miss Rebels",
+   "abbreviation": "MISS",
+   "division_or_conference": "SEC",
+   "colors": {
+    "primary": {
+     "name": "Cardinal Red",
+     "hex": "#CE1126",
+     "raw_hsb": {
+      "hue": 353,
+      "saturation": 92,
+      "brightness": 81
+     },
+     "kasa_hsb": {
+      "hue": 353,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Navy Blue",
+     "hex": "#14213D",
+     "raw_hsb": {
+      "hue": 221,
+      "saturation": 67,
+      "brightness": 24
+     },
+     "kasa_hsb": {
+      "hue": 221,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "South Carolina Gamecocks",
+   "abbreviation": "SC",
+   "division_or_conference": "SEC",
+   "colors": {
+    "primary": {
+     "name": "Garnet",
+     "hex": "#73000A",
+     "raw_hsb": {
+      "hue": 355,
+      "saturation": 100,
+      "brightness": 45
+     },
+     "kasa_hsb": {
+      "hue": 355,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  },
+  {
+   "team": "Tennessee Volunteers",
+   "abbreviation": "TENN",
+   "division_or_conference": "SEC",
+   "colors": {
+    "primary": {
+     "name": "Orange",
+     "hex": "#FF8200",
+     "raw_hsb": {
+      "hue": 31,
+      "saturation": 100,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 31,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Texas Longhorns",
+   "abbreviation": "TEX",
+   "division_or_conference": "SEC",
+   "colors": {
+    "primary": {
+     "name": "Burnt Orange",
+     "hex": "#BF5700",
+     "raw_hsb": {
+      "hue": 27,
+      "saturation": 100,
+      "brightness": 75
+     },
+     "kasa_hsb": {
+      "hue": 27,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Texas A&M Aggies",
+   "abbreviation": "TAMU",
+   "division_or_conference": "SEC",
+   "colors": {
+    "primary": {
+     "name": "Maroon",
+     "hex": "#500000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 31
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Vanderbilt Commodores",
+   "abbreviation": "VAN",
+   "division_or_conference": "SEC",
+   "colors": {
+    "primary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#866D4B",
+     "raw_hsb": {
+      "hue": 35,
+      "saturation": 44,
+      "brightness": 53
+     },
+     "kasa_hsb": {
+      "hue": 35,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Illinois Fighting Illini",
+   "abbreviation": "ILL",
+   "division_or_conference": "Big Ten",
+   "colors": {
+    "primary": {
+     "name": "Illini Orange",
+     "hex": "#FF5F05",
+     "raw_hsb": {
+      "hue": 22,
+      "saturation": 98,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 22,
+      "saturation": 98,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Illini Blue",
+     "hex": "#13294B",
+     "raw_hsb": {
+      "hue": 216,
+      "saturation": 75,
+      "brightness": 29
+     },
+     "kasa_hsb": {
+      "hue": 216,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Indiana Hoosiers",
+   "abbreviation": "IND",
+   "division_or_conference": "Big Ten",
+   "colors": {
+    "primary": {
+     "name": "Crimson",
+     "hex": "#990000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 60
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Cream",
+     "hex": "#EEEDEB",
+     "raw_hsb": {
+      "hue": 40,
+      "saturation": 1,
+      "brightness": 93
+     },
+     "kasa_hsb": {
+      "hue": 40,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Iowa Hawkeyes",
+   "abbreviation": "IOWA",
+   "division_or_conference": "Big Ten",
+   "colors": {
+    "primary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FFCD00",
+     "raw_hsb": {
+      "hue": 48,
+      "saturation": 100,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 48,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Maryland Terrapins",
+   "abbreviation": "MD",
+   "division_or_conference": "Big Ten",
+   "colors": {
+    "primary": {
+     "name": "Red",
+     "hex": "#E03A3E",
+     "raw_hsb": {
+      "hue": 359,
+      "saturation": 74,
+      "brightness": 88
+     },
+     "kasa_hsb": {
+      "hue": 359,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FFD520",
+     "raw_hsb": {
+      "hue": 49,
+      "saturation": 87,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 49,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Michigan Wolverines",
+   "abbreviation": "MICH",
+   "division_or_conference": "Big Ten",
+   "colors": {
+    "primary": {
+     "name": "Blue",
+     "hex": "#00274C",
+     "raw_hsb": {
+      "hue": 209,
+      "saturation": 100,
+      "brightness": 30
+     },
+     "kasa_hsb": {
+      "hue": 209,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Maize",
+     "hex": "#FFCB05",
+     "raw_hsb": {
+      "hue": 48,
+      "saturation": 98,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 48,
+      "saturation": 98,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Michigan State Spartans",
+   "abbreviation": "MSU",
+   "division_or_conference": "Big Ten",
+   "colors": {
+    "primary": {
+     "name": "Spartan Green",
+     "hex": "#18453B",
+     "raw_hsb": {
+      "hue": 167,
+      "saturation": 65,
+      "brightness": 27
+     },
+     "kasa_hsb": {
+      "hue": 167,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Minnesota Golden Gophers",
+   "abbreviation": "MINN",
+   "division_or_conference": "Big Ten",
+   "colors": {
+    "primary": {
+     "name": "Maroon",
+     "hex": "#7A0019",
+     "raw_hsb": {
+      "hue": 348,
+      "saturation": 100,
+      "brightness": 48
+     },
+     "kasa_hsb": {
+      "hue": 348,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FFCC33",
+     "raw_hsb": {
+      "hue": 45,
+      "saturation": 80,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 45,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Nebraska Cornhuskers",
+   "abbreviation": "NEB",
+   "division_or_conference": "Big Ten",
+   "colors": {
+    "primary": {
+     "name": "Scarlet",
+     "hex": "#E41C38",
+     "raw_hsb": {
+      "hue": 352,
+      "saturation": 88,
+      "brightness": 89
+     },
+     "kasa_hsb": {
+      "hue": 352,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Cream",
+     "hex": "#FDF2D9",
+     "raw_hsb": {
+      "hue": 42,
+      "saturation": 14,
+      "brightness": 99
+     },
+     "kasa_hsb": {
+      "hue": 42,
+      "saturation": 14,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Northwestern Wildcats",
+   "abbreviation": "NW",
+   "division_or_conference": "Big Ten",
+   "colors": {
+    "primary": {
+     "name": "Purple",
+     "hex": "#4E2A84",
+     "raw_hsb": {
+      "hue": 264,
+      "saturation": 68,
+      "brightness": 52
+     },
+     "kasa_hsb": {
+      "hue": 264,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Ohio State Buckeyes",
+   "abbreviation": "OSU",
+   "division_or_conference": "Big Ten",
+   "colors": {
+    "primary": {
+     "name": "Scarlet",
+     "hex": "#BB0000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 73
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gray",
+     "hex": "#666666",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 40
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Oregon Ducks",
+   "abbreviation": "ORE",
+   "division_or_conference": "Big Ten",
+   "colors": {
+    "primary": {
+     "name": "Green",
+     "hex": "#154733",
+     "raw_hsb": {
+      "hue": 156,
+      "saturation": 70,
+      "brightness": 28
+     },
+     "kasa_hsb": {
+      "hue": 156,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Yellow",
+     "hex": "#FEE123",
+     "raw_hsb": {
+      "hue": 52,
+      "saturation": 86,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 52,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Penn State Nittany Lions",
+   "abbreviation": "PSU",
+   "division_or_conference": "Big Ten",
+   "colors": {
+    "primary": {
+     "name": "Navy Blue",
+     "hex": "#041E42",
+     "raw_hsb": {
+      "hue": 215,
+      "saturation": 94,
+      "brightness": 26
+     },
+     "kasa_hsb": {
+      "hue": 215,
+      "saturation": 94,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Purdue Boilermakers",
+   "abbreviation": "PUR",
+   "division_or_conference": "Big Ten",
+   "colors": {
+    "primary": {
+     "name": "Old Gold",
+     "hex": "#CEB888",
+     "raw_hsb": {
+      "hue": 41,
+      "saturation": 34,
+      "brightness": 81
+     },
+     "kasa_hsb": {
+      "hue": 41,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  },
+  {
+   "team": "Rutgers Scarlet Knights",
+   "abbreviation": "RUTG",
+   "division_or_conference": "Big Ten",
+   "colors": {
+    "primary": {
+     "name": "Scarlet",
+     "hex": "#CC0033",
+     "raw_hsb": {
+      "hue": 345,
+      "saturation": 100,
+      "brightness": 80
+     },
+     "kasa_hsb": {
+      "hue": 345,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  },
+  {
+   "team": "UCLA Bruins",
+   "abbreviation": "UCLA",
+   "division_or_conference": "Big Ten",
+   "colors": {
+    "primary": {
+     "name": "UCLA Blue",
+     "hex": "#2D68C4",
+     "raw_hsb": {
+      "hue": 217,
+      "saturation": 77,
+      "brightness": 77
+     },
+     "kasa_hsb": {
+      "hue": 217,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#F2A900",
+     "raw_hsb": {
+      "hue": 42,
+      "saturation": 100,
+      "brightness": 95
+     },
+     "kasa_hsb": {
+      "hue": 42,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "USC Trojans",
+   "abbreviation": "USC",
+   "division_or_conference": "Big Ten",
+   "colors": {
+    "primary": {
+     "name": "Cardinal",
+     "hex": "#990000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 60
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FFC72C",
+     "raw_hsb": {
+      "hue": 44,
+      "saturation": 83,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 44,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Washington Huskies",
+   "abbreviation": "WASH",
+   "division_or_conference": "Big Ten",
+   "colors": {
+    "primary": {
+     "name": "Purple",
+     "hex": "#4B2E83",
+     "raw_hsb": {
+      "hue": 260,
+      "saturation": 65,
+      "brightness": 51
+     },
+     "kasa_hsb": {
+      "hue": 260,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#B7A57A",
+     "raw_hsb": {
+      "hue": 42,
+      "saturation": 33,
+      "brightness": 72
+     },
+     "kasa_hsb": {
+      "hue": 42,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Wisconsin Badgers",
+   "abbreviation": "WIS",
+   "division_or_conference": "Big Ten",
+   "colors": {
+    "primary": {
+     "name": "Cardinal",
+     "hex": "#C5050C",
+     "raw_hsb": {
+      "hue": 358,
+      "saturation": 97,
+      "brightness": 77
+     },
+     "kasa_hsb": {
+      "hue": 358,
+      "saturation": 97,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Boston College Eagles",
+   "abbreviation": "BC",
+   "division_or_conference": "ACC",
+   "colors": {
+    "primary": {
+     "name": "Maroon",
+     "hex": "#98002E",
+     "raw_hsb": {
+      "hue": 342,
+      "saturation": 100,
+      "brightness": 60
+     },
+     "kasa_hsb": {
+      "hue": 342,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#BC9B6A",
+     "raw_hsb": {
+      "hue": 36,
+      "saturation": 44,
+      "brightness": 74
+     },
+     "kasa_hsb": {
+      "hue": 36,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "California Golden Bears",
+   "abbreviation": "CAL",
+   "division_or_conference": "ACC",
+   "colors": {
+    "primary": {
+     "name": "Berkeley Blue",
+     "hex": "#003262",
+     "raw_hsb": {
+      "hue": 209,
+      "saturation": 100,
+      "brightness": 38
+     },
+     "kasa_hsb": {
+      "hue": 209,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "California Gold",
+     "hex": "#FDB515",
+     "raw_hsb": {
+      "hue": 41,
+      "saturation": 92,
+      "brightness": 99
+     },
+     "kasa_hsb": {
+      "hue": 41,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Clemson Tigers",
+   "abbreviation": "CLEM",
+   "division_or_conference": "ACC",
+   "colors": {
+    "primary": {
+     "name": "Clemson Orange",
+     "hex": "#F56600",
+     "raw_hsb": {
+      "hue": 25,
+      "saturation": 100,
+      "brightness": 96
+     },
+     "kasa_hsb": {
+      "hue": 25,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Regalia",
+     "hex": "#522D80",
+     "raw_hsb": {
+      "hue": 267,
+      "saturation": 65,
+      "brightness": 50
+     },
+     "kasa_hsb": {
+      "hue": 267,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Duke Blue Devils",
+   "abbreviation": "DUKE",
+   "division_or_conference": "ACC",
+   "colors": {
+    "primary": {
+     "name": "Duke Blue",
+     "hex": "#003087",
+     "raw_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 53
+     },
+     "kasa_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Florida State Seminoles",
+   "abbreviation": "FSU",
+   "division_or_conference": "ACC",
+   "colors": {
+    "primary": {
+     "name": "Garnet",
+     "hex": "#782F40",
+     "raw_hsb": {
+      "hue": 346,
+      "saturation": 61,
+      "brightness": 47
+     },
+     "kasa_hsb": {
+      "hue": 346,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#CEB888",
+     "raw_hsb": {
+      "hue": 41,
+      "saturation": 34,
+      "brightness": 81
+     },
+     "kasa_hsb": {
+      "hue": 41,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Georgia Tech Yellow Jackets",
+   "abbreviation": "GT",
+   "division_or_conference": "ACC",
+   "colors": {
+    "primary": {
+     "name": "Tech Gold",
+     "hex": "#B3A369",
+     "raw_hsb": {
+      "hue": 47,
+      "saturation": 41,
+      "brightness": 70
+     },
+     "kasa_hsb": {
+      "hue": 47,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Navy Blue",
+     "hex": "#003057",
+     "raw_hsb": {
+      "hue": 207,
+      "saturation": 100,
+      "brightness": 34
+     },
+     "kasa_hsb": {
+      "hue": 207,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Louisville Cardinals",
+   "abbreviation": "LOU",
+   "division_or_conference": "ACC",
+   "colors": {
+    "primary": {
+     "name": "Cardinal Red",
+     "hex": "#AD0000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 68
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  },
+  {
+   "team": "Miami Hurricanes",
+   "abbreviation": "MIA",
+   "division_or_conference": "ACC",
+   "colors": {
+    "primary": {
+     "name": "Orange",
+     "hex": "#F47321",
+     "raw_hsb": {
+      "hue": 23,
+      "saturation": 86,
+      "brightness": 96
+     },
+     "kasa_hsb": {
+      "hue": 23,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Green",
+     "hex": "#005030",
+     "raw_hsb": {
+      "hue": 156,
+      "saturation": 100,
+      "brightness": 31
+     },
+     "kasa_hsb": {
+      "hue": 156,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "NC State Wolfpack",
+   "abbreviation": "NCST",
+   "division_or_conference": "ACC",
+   "colors": {
+    "primary": {
+     "name": "Red",
+     "hex": "#CC0000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 80
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "North Carolina Tar Heels",
+   "abbreviation": "UNC",
+   "division_or_conference": "ACC",
+   "colors": {
+    "primary": {
+     "name": "Carolina Blue",
+     "hex": "#7BAFD4",
+     "raw_hsb": {
+      "hue": 205,
+      "saturation": 42,
+      "brightness": 83
+     },
+     "kasa_hsb": {
+      "hue": 205,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Navy",
+     "hex": "#13294B",
+     "raw_hsb": {
+      "hue": 216,
+      "saturation": 75,
+      "brightness": 29
+     },
+     "kasa_hsb": {
+      "hue": 216,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Pittsburgh Panthers",
+   "abbreviation": "PITT",
+   "division_or_conference": "ACC",
+   "colors": {
+    "primary": {
+     "name": "Royal",
+     "hex": "#003594",
+     "raw_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 58
+     },
+     "kasa_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FFB81C",
+     "raw_hsb": {
+      "hue": 41,
+      "saturation": 89,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 41,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "SMU Mustangs",
+   "abbreviation": "SMU",
+   "division_or_conference": "ACC",
+   "colors": {
+    "primary": {
+     "name": "SMU Red",
+     "hex": "#C8102E",
+     "raw_hsb": {
+      "hue": 350,
+      "saturation": 92,
+      "brightness": 78
+     },
+     "kasa_hsb": {
+      "hue": 350,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "SMU Blue",
+     "hex": "#0033A0",
+     "raw_hsb": {
+      "hue": 221,
+      "saturation": 100,
+      "brightness": 63
+     },
+     "kasa_hsb": {
+      "hue": 221,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Stanford Cardinal",
+   "abbreviation": "STAN",
+   "division_or_conference": "ACC",
+   "colors": {
+    "primary": {
+     "name": "Cardinal",
+     "hex": "#8C1515",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 85,
+      "brightness": 55
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Syracuse Orange",
+   "abbreviation": "SYR",
+   "division_or_conference": "ACC",
+   "colors": {
+    "primary": {
+     "name": "Orange",
+     "hex": "#F76900",
+     "raw_hsb": {
+      "hue": 26,
+      "saturation": 100,
+      "brightness": 97
+     },
+     "kasa_hsb": {
+      "hue": 26,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Blue",
+     "hex": "#000E54",
+     "raw_hsb": {
+      "hue": 230,
+      "saturation": 100,
+      "brightness": 33
+     },
+     "kasa_hsb": {
+      "hue": 230,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Virginia Cavaliers",
+   "abbreviation": "UVA",
+   "division_or_conference": "ACC",
+   "colors": {
+    "primary": {
+     "name": "Orange",
+     "hex": "#F84C1E",
+     "raw_hsb": {
+      "hue": 13,
+      "saturation": 88,
+      "brightness": 97
+     },
+     "kasa_hsb": {
+      "hue": 13,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Navy",
+     "hex": "#232D4B",
+     "raw_hsb": {
+      "hue": 225,
+      "saturation": 53,
+      "brightness": 29
+     },
+     "kasa_hsb": {
+      "hue": 225,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Virginia Tech Hokies",
+   "abbreviation": "VT",
+   "division_or_conference": "ACC",
+   "colors": {
+    "primary": {
+     "name": "Chicago Maroon",
+     "hex": "#630031",
+     "raw_hsb": {
+      "hue": 330,
+      "saturation": 100,
+      "brightness": 39
+     },
+     "kasa_hsb": {
+      "hue": 330,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Burnt Orange",
+     "hex": "#CF4420",
+     "raw_hsb": {
+      "hue": 12,
+      "saturation": 85,
+      "brightness": 81
+     },
+     "kasa_hsb": {
+      "hue": 12,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Wake Forest Demon Deacons",
+   "abbreviation": "WAKE",
+   "division_or_conference": "ACC",
+   "colors": {
+    "primary": {
+     "name": "Old Gold",
+     "hex": "#9E7E38",
+     "raw_hsb": {
+      "hue": 41,
+      "saturation": 65,
+      "brightness": 62
+     },
+     "kasa_hsb": {
+      "hue": 41,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  },
+  {
+   "team": "Arizona Wildcats",
+   "abbreviation": "ARIZ",
+   "division_or_conference": "Big 12",
+   "colors": {
+    "primary": {
+     "name": "Red",
+     "hex": "#CC0033",
+     "raw_hsb": {
+      "hue": 345,
+      "saturation": 100,
+      "brightness": 80
+     },
+     "kasa_hsb": {
+      "hue": 345,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Navy",
+     "hex": "#003366",
+     "raw_hsb": {
+      "hue": 210,
+      "saturation": 100,
+      "brightness": 40
+     },
+     "kasa_hsb": {
+      "hue": 210,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Arizona State Sun Devils",
+   "abbreviation": "ASU",
+   "division_or_conference": "Big 12",
+   "colors": {
+    "primary": {
+     "name": "Maroon",
+     "hex": "#8C1D40",
+     "raw_hsb": {
+      "hue": 341,
+      "saturation": 79,
+      "brightness": 55
+     },
+     "kasa_hsb": {
+      "hue": 341,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FFC627",
+     "raw_hsb": {
+      "hue": 44,
+      "saturation": 85,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 44,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Baylor Bears",
+   "abbreviation": "BAY",
+   "division_or_conference": "Big 12",
+   "colors": {
+    "primary": {
+     "name": "Green",
+     "hex": "#154734",
+     "raw_hsb": {
+      "hue": 157,
+      "saturation": 70,
+      "brightness": 28
+     },
+     "kasa_hsb": {
+      "hue": 157,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FFB81C",
+     "raw_hsb": {
+      "hue": 41,
+      "saturation": 89,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 41,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "BYU Cougars",
+   "abbreviation": "BYU",
+   "division_or_conference": "Big 12",
+   "colors": {
+    "primary": {
+     "name": "Royal",
+     "hex": "#0062B8",
+     "raw_hsb": {
+      "hue": 208,
+      "saturation": 100,
+      "brightness": 72
+     },
+     "kasa_hsb": {
+      "hue": 208,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Navy",
+     "hex": "#002E5D",
+     "raw_hsb": {
+      "hue": 210,
+      "saturation": 100,
+      "brightness": 36
+     },
+     "kasa_hsb": {
+      "hue": 210,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Cincinnati Bearcats",
+   "abbreviation": "CIN",
+   "division_or_conference": "Big 12",
+   "colors": {
+    "primary": {
+     "name": "Red",
+     "hex": "#E00122",
+     "raw_hsb": {
+      "hue": 351,
+      "saturation": 100,
+      "brightness": 88
+     },
+     "kasa_hsb": {
+      "hue": 351,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  },
+  {
+   "team": "Colorado Buffaloes",
+   "abbreviation": "COLO",
+   "division_or_conference": "Big 12",
+   "colors": {
+    "primary": {
+     "name": "Gold",
+     "hex": "#CFB87C",
+     "raw_hsb": {
+      "hue": 43,
+      "saturation": 40,
+      "brightness": 81
+     },
+     "kasa_hsb": {
+      "hue": 43,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  },
+  {
+   "team": "Houston Cougars",
+   "abbreviation": "HOU",
+   "division_or_conference": "Big 12",
+   "colors": {
+    "primary": {
+     "name": "Red",
+     "hex": "#C8102E",
+     "raw_hsb": {
+      "hue": 350,
+      "saturation": 92,
+      "brightness": 78
+     },
+     "kasa_hsb": {
+      "hue": 350,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Iowa State Cyclones",
+   "abbreviation": "ISU",
+   "division_or_conference": "Big 12",
+   "colors": {
+    "primary": {
+     "name": "Cardinal",
+     "hex": "#C8102E",
+     "raw_hsb": {
+      "hue": 350,
+      "saturation": 92,
+      "brightness": 78
+     },
+     "kasa_hsb": {
+      "hue": 350,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#F1BE48",
+     "raw_hsb": {
+      "hue": 42,
+      "saturation": 70,
+      "brightness": 95
+     },
+     "kasa_hsb": {
+      "hue": 42,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Kansas Jayhawks",
+   "abbreviation": "KU",
+   "division_or_conference": "Big 12",
+   "colors": {
+    "primary": {
+     "name": "Blue",
+     "hex": "#0051BA",
+     "raw_hsb": {
+      "hue": 214,
+      "saturation": 100,
+      "brightness": 73
+     },
+     "kasa_hsb": {
+      "hue": 214,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Crimson",
+     "hex": "#E8000D",
+     "raw_hsb": {
+      "hue": 357,
+      "saturation": 100,
+      "brightness": 91
+     },
+     "kasa_hsb": {
+      "hue": 357,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Kansas State Wildcats",
+   "abbreviation": "KSU",
+   "division_or_conference": "Big 12",
+   "colors": {
+    "primary": {
+     "name": "Purple",
+     "hex": "#512888",
+     "raw_hsb": {
+      "hue": 266,
+      "saturation": 71,
+      "brightness": 53
+     },
+     "kasa_hsb": {
+      "hue": 266,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Silver",
+     "hex": "#D1D1D1",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 82
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Oklahoma State Cowboys",
+   "abbreviation": "OKST",
+   "division_or_conference": "Big 12",
+   "colors": {
+    "primary": {
+     "name": "Orange",
+     "hex": "#FF7300",
+     "raw_hsb": {
+      "hue": 27,
+      "saturation": 100,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 27,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  },
+  {
+   "team": "TCU Horned Frogs",
+   "abbreviation": "TCU",
+   "division_or_conference": "Big 12",
+   "colors": {
+    "primary": {
+     "name": "Purple",
+     "hex": "#4D1979",
+     "raw_hsb": {
+      "hue": 273,
+      "saturation": 79,
+      "brightness": 47
+     },
+     "kasa_hsb": {
+      "hue": 273,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Texas Tech Red Raiders",
+   "abbreviation": "TTU",
+   "division_or_conference": "Big 12",
+   "colors": {
+    "primary": {
+     "name": "Scarlet",
+     "hex": "#CC0000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 80
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  },
+  {
+   "team": "UCF Knights",
+   "abbreviation": "UCF",
+   "division_or_conference": "Big 12",
+   "colors": {
+    "primary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#BA9B37",
+     "raw_hsb": {
+      "hue": 46,
+      "saturation": 70,
+      "brightness": 73
+     },
+     "kasa_hsb": {
+      "hue": 46,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Utah Utes",
+   "abbreviation": "UTAH",
+   "division_or_conference": "Big 12",
+   "colors": {
+    "primary": {
+     "name": "Red",
+     "hex": "#CC0000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 80
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "West Virginia Mountaineers",
+   "abbreviation": "WVU",
+   "division_or_conference": "Big 12",
+   "colors": {
+    "primary": {
+     "name": "Navy Blue",
+     "hex": "#002855",
+     "raw_hsb": {
+      "hue": 212,
+      "saturation": 100,
+      "brightness": 33
+     },
+     "kasa_hsb": {
+      "hue": 212,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#EAAA00",
+     "raw_hsb": {
+      "hue": 44,
+      "saturation": 100,
+      "brightness": 92
+     },
+     "kasa_hsb": {
+      "hue": 44,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Notre Dame Fighting Irish",
+   "abbreviation": "ND",
+   "division_or_conference": "Independent",
+   "colors": {
+    "primary": {
+     "name": "Navy Blue",
+     "hex": "#0C2340",
+     "raw_hsb": {
+      "hue": 213,
+      "saturation": 81,
+      "brightness": 25
+     },
+     "kasa_hsb": {
+      "hue": 213,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Metallic Gold",
+     "hex": "#C99700",
+     "raw_hsb": {
+      "hue": 45,
+      "saturation": 100,
+      "brightness": 79
+     },
+     "kasa_hsb": {
+      "hue": 45,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "UConn Huskies",
+   "abbreviation": "CONN",
+   "division_or_conference": "Independent",
+   "colors": {
+    "primary": {
+     "name": "Navy Blue",
+     "hex": "#000E2F",
+     "raw_hsb": {
+      "hue": 222,
+      "saturation": 100,
+      "brightness": 18
+     },
+     "kasa_hsb": {
+      "hue": 222,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "UMass Minutemen",
+   "abbreviation": "MASS",
+   "division_or_conference": "Independent",
+   "colors": {
+    "primary": {
+     "name": "Maroon",
+     "hex": "#881C1C",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 79,
+      "brightness": 53
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Oregon State Beavers",
+   "abbreviation": "ORST",
+   "division_or_conference": "Pac-12",
+   "colors": {
+    "primary": {
+     "name": "Orange",
+     "hex": "#DC4405",
+     "raw_hsb": {
+      "hue": 18,
+      "saturation": 98,
+      "brightness": 86
+     },
+     "kasa_hsb": {
+      "hue": 18,
+      "saturation": 98,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  },
+  {
+   "team": "Washington State Cougars",
+   "abbreviation": "WSU",
+   "division_or_conference": "Pac-12",
+   "colors": {
+    "primary": {
+     "name": "Crimson",
+     "hex": "#981E32",
+     "raw_hsb": {
+      "hue": 350,
+      "saturation": 80,
+      "brightness": 60
+     },
+     "kasa_hsb": {
+      "hue": 350,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gray",
+     "hex": "#5E6A71",
+     "raw_hsb": {
+      "hue": 202,
+      "saturation": 17,
+      "brightness": 44
+     },
+     "kasa_hsb": {
+      "hue": 202,
+      "saturation": 17,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Army Black Knights",
+   "abbreviation": "ARMY",
+   "division_or_conference": "AAC",
+   "colors": {
+    "primary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#D4BF91",
+     "raw_hsb": {
+      "hue": 41,
+      "saturation": 32,
+      "brightness": 83
+     },
+     "kasa_hsb": {
+      "hue": 41,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Charlotte 49ers",
+   "abbreviation": "CLT",
+   "division_or_conference": "AAC",
+   "colors": {
+    "primary": {
+     "name": "Green",
+     "hex": "#005035",
+     "raw_hsb": {
+      "hue": 160,
+      "saturation": 100,
+      "brightness": 31
+     },
+     "kasa_hsb": {
+      "hue": 160,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#A49665",
+     "raw_hsb": {
+      "hue": 47,
+      "saturation": 38,
+      "brightness": 64
+     },
+     "kasa_hsb": {
+      "hue": 47,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "East Carolina Pirates",
+   "abbreviation": "ECU",
+   "division_or_conference": "AAC",
+   "colors": {
+    "primary": {
+     "name": "Purple",
+     "hex": "#592A8A",
+     "raw_hsb": {
+      "hue": 269,
+      "saturation": 70,
+      "brightness": 54
+     },
+     "kasa_hsb": {
+      "hue": 269,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FDC82F",
+     "raw_hsb": {
+      "hue": 45,
+      "saturation": 81,
+      "brightness": 99
+     },
+     "kasa_hsb": {
+      "hue": 45,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Florida Atlantic Owls",
+   "abbreviation": "FAU",
+   "division_or_conference": "AAC",
+   "colors": {
+    "primary": {
+     "name": "Blue",
+     "hex": "#003366",
+     "raw_hsb": {
+      "hue": 210,
+      "saturation": 100,
+      "brightness": 40
+     },
+     "kasa_hsb": {
+      "hue": 210,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Red",
+     "hex": "#CC0000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 80
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Memphis Tigers",
+   "abbreviation": "MEM",
+   "division_or_conference": "AAC",
+   "colors": {
+    "primary": {
+     "name": "Blue",
+     "hex": "#003087",
+     "raw_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 53
+     },
+     "kasa_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gray",
+     "hex": "#898D8D",
+     "raw_hsb": {
+      "hue": 180,
+      "saturation": 3,
+      "brightness": 55
+     },
+     "kasa_hsb": {
+      "hue": 180,
+      "saturation": 3,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Navy Midshipmen",
+   "abbreviation": "NAVY",
+   "division_or_conference": "AAC",
+   "colors": {
+    "primary": {
+     "name": "Navy Blue",
+     "hex": "#00205B",
+     "raw_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 36
+     },
+     "kasa_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#C5B783",
+     "raw_hsb": {
+      "hue": 47,
+      "saturation": 34,
+      "brightness": 77
+     },
+     "kasa_hsb": {
+      "hue": 47,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "North Texas Mean Green",
+   "abbreviation": "UNT",
+   "division_or_conference": "AAC",
+   "colors": {
+    "primary": {
+     "name": "Green",
+     "hex": "#00853E",
+     "raw_hsb": {
+      "hue": 148,
+      "saturation": 100,
+      "brightness": 52
+     },
+     "kasa_hsb": {
+      "hue": 148,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Rice Owls",
+   "abbreviation": "RICE",
+   "division_or_conference": "AAC",
+   "colors": {
+    "primary": {
+     "name": "Blue",
+     "hex": "#00205B",
+     "raw_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 36
+     },
+     "kasa_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gray",
+     "hex": "#C1C6C8",
+     "raw_hsb": {
+      "hue": 197,
+      "saturation": 4,
+      "brightness": 78
+     },
+     "kasa_hsb": {
+      "hue": 197,
+      "saturation": 4,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "South Florida Bulls",
+   "abbreviation": "USF",
+   "division_or_conference": "AAC",
+   "colors": {
+    "primary": {
+     "name": "Green",
+     "hex": "#006747",
+     "raw_hsb": {
+      "hue": 161,
+      "saturation": 100,
+      "brightness": 40
+     },
+     "kasa_hsb": {
+      "hue": 161,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#CFC493",
+     "raw_hsb": {
+      "hue": 49,
+      "saturation": 29,
+      "brightness": 81
+     },
+     "kasa_hsb": {
+      "hue": 49,
+      "saturation": 29,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Temple Owls",
+   "abbreviation": "TEM",
+   "division_or_conference": "AAC",
+   "colors": {
+    "primary": {
+     "name": "Cherry",
+     "hex": "#9D2235",
+     "raw_hsb": {
+      "hue": 351,
+      "saturation": 78,
+      "brightness": 62
+     },
+     "kasa_hsb": {
+      "hue": 351,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Tulane Green Wave",
+   "abbreviation": "TULN",
+   "division_or_conference": "AAC",
+   "colors": {
+    "primary": {
+     "name": "Olive Green",
+     "hex": "#006747",
+     "raw_hsb": {
+      "hue": 161,
+      "saturation": 100,
+      "brightness": 40
+     },
+     "kasa_hsb": {
+      "hue": 161,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Sky Blue",
+     "hex": "#418FDE",
+     "raw_hsb": {
+      "hue": 210,
+      "saturation": 71,
+      "brightness": 87
+     },
+     "kasa_hsb": {
+      "hue": 210,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Tulsa Golden Hurricane",
+   "abbreviation": "TLSA",
+   "division_or_conference": "AAC",
+   "colors": {
+    "primary": {
+     "name": "Royal Blue",
+     "hex": "#002D72",
+     "raw_hsb": {
+      "hue": 216,
+      "saturation": 100,
+      "brightness": 45
+     },
+     "kasa_hsb": {
+      "hue": 216,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Old Gold",
+     "hex": "#C8B18B",
+     "raw_hsb": {
+      "hue": 37,
+      "saturation": 31,
+      "brightness": 78
+     },
+     "kasa_hsb": {
+      "hue": 37,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "UAB Blazers",
+   "abbreviation": "UAB",
+   "division_or_conference": "AAC",
+   "colors": {
+    "primary": {
+     "name": "Green",
+     "hex": "#1E6B52",
+     "raw_hsb": {
+      "hue": 161,
+      "saturation": 72,
+      "brightness": 42
+     },
+     "kasa_hsb": {
+      "hue": 161,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#CFC493",
+     "raw_hsb": {
+      "hue": 49,
+      "saturation": 29,
+      "brightness": 81
+     },
+     "kasa_hsb": {
+      "hue": 49,
+      "saturation": 29,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "UTSA Roadrunners",
+   "abbreviation": "UTSA",
+   "division_or_conference": "AAC",
+   "colors": {
+    "primary": {
+     "name": "Navy Blue",
+     "hex": "#0C2340",
+     "raw_hsb": {
+      "hue": 213,
+      "saturation": 81,
+      "brightness": 25
+     },
+     "kasa_hsb": {
+      "hue": 213,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Orange",
+     "hex": "#F15A22",
+     "raw_hsb": {
+      "hue": 16,
+      "saturation": 86,
+      "brightness": 95
+     },
+     "kasa_hsb": {
+      "hue": 16,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Air Force Falcons",
+   "abbreviation": "AFA",
+   "division_or_conference": "Mountain West",
+   "colors": {
+    "primary": {
+     "name": "Blue",
+     "hex": "#003087",
+     "raw_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 53
+     },
+     "kasa_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Silver",
+     "hex": "#8A8D8F",
+     "raw_hsb": {
+      "hue": 204,
+      "saturation": 3,
+      "brightness": 56
+     },
+     "kasa_hsb": {
+      "hue": 204,
+      "saturation": 3,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Boise State Broncos",
+   "abbreviation": "BSU",
+   "division_or_conference": "Mountain West",
+   "colors": {
+    "primary": {
+     "name": "Blue",
+     "hex": "#0033A0",
+     "raw_hsb": {
+      "hue": 221,
+      "saturation": 100,
+      "brightness": 63
+     },
+     "kasa_hsb": {
+      "hue": 221,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Orange",
+     "hex": "#D64309",
+     "raw_hsb": {
+      "hue": 17,
+      "saturation": 96,
+      "brightness": 84
+     },
+     "kasa_hsb": {
+      "hue": 17,
+      "saturation": 96,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Colorado State Rams",
+   "abbreviation": "CSU",
+   "division_or_conference": "Mountain West",
+   "colors": {
+    "primary": {
+     "name": "Green",
+     "hex": "#1E4D2B",
+     "raw_hsb": {
+      "hue": 137,
+      "saturation": 61,
+      "brightness": 30
+     },
+     "kasa_hsb": {
+      "hue": 137,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#C8C372",
+     "raw_hsb": {
+      "hue": 57,
+      "saturation": 43,
+      "brightness": 78
+     },
+     "kasa_hsb": {
+      "hue": 57,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Fresno State Bulldogs",
+   "abbreviation": "FRES",
+   "division_or_conference": "Mountain West",
+   "colors": {
+    "primary": {
+     "name": "Red",
+     "hex": "#DB0032",
+     "raw_hsb": {
+      "hue": 346,
+      "saturation": 100,
+      "brightness": 86
+     },
+     "kasa_hsb": {
+      "hue": 346,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Blue",
+     "hex": "#13284C",
+     "raw_hsb": {
+      "hue": 218,
+      "saturation": 75,
+      "brightness": 30
+     },
+     "kasa_hsb": {
+      "hue": 218,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Hawaii Rainbow Warriors",
+   "abbreviation": "HAW",
+   "division_or_conference": "Mountain West",
+   "colors": {
+    "primary": {
+     "name": "Green",
+     "hex": "#024731",
+     "raw_hsb": {
+      "hue": 161,
+      "saturation": 97,
+      "brightness": 28
+     },
+     "kasa_hsb": {
+      "hue": 161,
+      "saturation": 97,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Silver",
+     "hex": "#C8C8C8",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 78
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Nevada Wolf Pack",
+   "abbreviation": "NEV",
+   "division_or_conference": "Mountain West",
+   "colors": {
+    "primary": {
+     "name": "Navy Blue",
+     "hex": "#003366",
+     "raw_hsb": {
+      "hue": 210,
+      "saturation": 100,
+      "brightness": 40
+     },
+     "kasa_hsb": {
+      "hue": 210,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Silver",
+     "hex": "#807F84",
+     "raw_hsb": {
+      "hue": 252,
+      "saturation": 4,
+      "brightness": 52
+     },
+     "kasa_hsb": {
+      "hue": 252,
+      "saturation": 4,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "New Mexico Lobos",
+   "abbreviation": "UNM",
+   "division_or_conference": "Mountain West",
+   "colors": {
+    "primary": {
+     "name": "Cherry",
+     "hex": "#BA0C2F",
+     "raw_hsb": {
+      "hue": 348,
+      "saturation": 94,
+      "brightness": 73
+     },
+     "kasa_hsb": {
+      "hue": 348,
+      "saturation": 94,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Silver",
+     "hex": "#63666A",
+     "raw_hsb": {
+      "hue": 214,
+      "saturation": 7,
+      "brightness": 42
+     },
+     "kasa_hsb": {
+      "hue": 214,
+      "saturation": 7,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "San Diego State Aztecs",
+   "abbreviation": "SDSU",
+   "division_or_conference": "Mountain West",
+   "colors": {
+    "primary": {
+     "name": "Scarlet",
+     "hex": "#A6192E",
+     "raw_hsb": {
+      "hue": 351,
+      "saturation": 85,
+      "brightness": 65
+     },
+     "kasa_hsb": {
+      "hue": 351,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  },
+  {
+   "team": "San Jose State Spartans",
+   "abbreviation": "SJSU",
+   "division_or_conference": "Mountain West",
+   "colors": {
+    "primary": {
+     "name": "Blue",
+     "hex": "#0055A2",
+     "raw_hsb": {
+      "hue": 209,
+      "saturation": 100,
+      "brightness": 64
+     },
+     "kasa_hsb": {
+      "hue": 209,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#E5A823",
+     "raw_hsb": {
+      "hue": 41,
+      "saturation": 85,
+      "brightness": 90
+     },
+     "kasa_hsb": {
+      "hue": 41,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "UNLV Rebels",
+   "abbreviation": "UNLV",
+   "division_or_conference": "Mountain West",
+   "colors": {
+    "primary": {
+     "name": "Scarlet",
+     "hex": "#CF0A2C",
+     "raw_hsb": {
+      "hue": 350,
+      "saturation": 95,
+      "brightness": 81
+     },
+     "kasa_hsb": {
+      "hue": 350,
+      "saturation": 95,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gray",
+     "hex": "#CAC8C8",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 1,
+      "brightness": 79
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 1,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Utah State Aggies",
+   "abbreviation": "USU",
+   "division_or_conference": "Mountain West",
+   "colors": {
+    "primary": {
+     "name": "Navy Blue",
+     "hex": "#0F2439",
+     "raw_hsb": {
+      "hue": 210,
+      "saturation": 74,
+      "brightness": 22
+     },
+     "kasa_hsb": {
+      "hue": 210,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Pewter",
+     "hex": "#8A8D8F",
+     "raw_hsb": {
+      "hue": 204,
+      "saturation": 3,
+      "brightness": 56
+     },
+     "kasa_hsb": {
+      "hue": 204,
+      "saturation": 3,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Wyoming Cowboys",
+   "abbreviation": "WYO",
+   "division_or_conference": "Mountain West",
+   "colors": {
+    "primary": {
+     "name": "Brown",
+     "hex": "#492F24",
+     "raw_hsb": {
+      "hue": 18,
+      "saturation": 51,
+      "brightness": 29
+     },
+     "kasa_hsb": {
+      "hue": 18,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FFC425",
+     "raw_hsb": {
+      "hue": 44,
+      "saturation": 85,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 44,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Appalachian State Mountaineers",
+   "abbreviation": "APP",
+   "division_or_conference": "Sun Belt",
+   "colors": {
+    "primary": {
+     "name": "Black",
+     "hex": "#222222",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 13
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FFCC00",
+     "raw_hsb": {
+      "hue": 48,
+      "saturation": 100,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 48,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Arkansas State Red Wolves",
+   "abbreviation": "ARST",
+   "division_or_conference": "Sun Belt",
+   "colors": {
+    "primary": {
+     "name": "Scarlet",
+     "hex": "#CC092F",
+     "raw_hsb": {
+      "hue": 348,
+      "saturation": 96,
+      "brightness": 80
+     },
+     "kasa_hsb": {
+      "hue": 348,
+      "saturation": 96,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  },
+  {
+   "team": "Coastal Carolina Chanticleers",
+   "abbreviation": "CCU",
+   "division_or_conference": "Sun Belt",
+   "colors": {
+    "primary": {
+     "name": "Teal",
+     "hex": "#006F71",
+     "raw_hsb": {
+      "hue": 181,
+      "saturation": 100,
+      "brightness": 44
+     },
+     "kasa_hsb": {
+      "hue": 181,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Bronze",
+     "hex": "#A27752",
+     "raw_hsb": {
+      "hue": 28,
+      "saturation": 49,
+      "brightness": 64
+     },
+     "kasa_hsb": {
+      "hue": 28,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Georgia Southern Eagles",
+   "abbreviation": "GASO",
+   "division_or_conference": "Sun Belt",
+   "colors": {
+    "primary": {
+     "name": "Blue",
+     "hex": "#041E42",
+     "raw_hsb": {
+      "hue": 215,
+      "saturation": 94,
+      "brightness": 26
+     },
+     "kasa_hsb": {
+      "hue": 215,
+      "saturation": 94,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#87714D",
+     "raw_hsb": {
+      "hue": 37,
+      "saturation": 43,
+      "brightness": 53
+     },
+     "kasa_hsb": {
+      "hue": 37,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Georgia State Panthers",
+   "abbreviation": "GAST",
+   "division_or_conference": "Sun Belt",
+   "colors": {
+    "primary": {
+     "name": "Blue",
+     "hex": "#0039A6",
+     "raw_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 65
+     },
+     "kasa_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Red",
+     "hex": "#CC0000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 80
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "James Madison Dukes",
+   "abbreviation": "JMU",
+   "division_or_conference": "Sun Belt",
+   "colors": {
+    "primary": {
+     "name": "Purple",
+     "hex": "#450084",
+     "raw_hsb": {
+      "hue": 271,
+      "saturation": 100,
+      "brightness": 52
+     },
+     "kasa_hsb": {
+      "hue": 271,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#CBB677",
+     "raw_hsb": {
+      "hue": 45,
+      "saturation": 41,
+      "brightness": 80
+     },
+     "kasa_hsb": {
+      "hue": 45,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Louisiana Ragin' Cajuns",
+   "abbreviation": "ULL",
+   "division_or_conference": "Sun Belt",
+   "colors": {
+    "primary": {
+     "name": "Vermilion",
+     "hex": "#CE181E",
+     "raw_hsb": {
+      "hue": 358,
+      "saturation": 88,
+      "brightness": 81
+     },
+     "kasa_hsb": {
+      "hue": 358,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Louisiana-Monroe Warhawks",
+   "abbreviation": "ULM",
+   "division_or_conference": "Sun Belt",
+   "colors": {
+    "primary": {
+     "name": "Maroon",
+     "hex": "#840029",
+     "raw_hsb": {
+      "hue": 341,
+      "saturation": 100,
+      "brightness": 52
+     },
+     "kasa_hsb": {
+      "hue": 341,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FDB913",
+     "raw_hsb": {
+      "hue": 43,
+      "saturation": 92,
+      "brightness": 99
+     },
+     "kasa_hsb": {
+      "hue": 43,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Marshall Thundering Herd",
+   "abbreviation": "MRSH",
+   "division_or_conference": "Sun Belt",
+   "colors": {
+    "primary": {
+     "name": "Green",
+     "hex": "#00B140",
+     "raw_hsb": {
+      "hue": 142,
+      "saturation": 100,
+      "brightness": 69
+     },
+     "kasa_hsb": {
+      "hue": 142,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Old Dominion Monarchs",
+   "abbreviation": "ODU",
+   "division_or_conference": "Sun Belt",
+   "colors": {
+    "primary": {
+     "name": "Slate Blue",
+     "hex": "#003057",
+     "raw_hsb": {
+      "hue": 207,
+      "saturation": 100,
+      "brightness": 34
+     },
+     "kasa_hsb": {
+      "hue": 207,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Silver",
+     "hex": "#7C878E",
+     "raw_hsb": {
+      "hue": 203,
+      "saturation": 13,
+      "brightness": 56
+     },
+     "kasa_hsb": {
+      "hue": 203,
+      "saturation": 13,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "South Alabama Jaguars",
+   "abbreviation": "USA",
+   "division_or_conference": "Sun Belt",
+   "colors": {
+    "primary": {
+     "name": "Blue",
+     "hex": "#00205B",
+     "raw_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 36
+     },
+     "kasa_hsb": {
+      "hue": 219,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Red",
+     "hex": "#BF0D3E",
+     "raw_hsb": {
+      "hue": 343,
+      "saturation": 93,
+      "brightness": 75
+     },
+     "kasa_hsb": {
+      "hue": 343,
+      "saturation": 93,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Southern Miss Golden Eagles",
+   "abbreviation": "USM",
+   "division_or_conference": "Sun Belt",
+   "colors": {
+    "primary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FFAB00",
+     "raw_hsb": {
+      "hue": 40,
+      "saturation": 100,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 40,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Texas State Bobcats",
+   "abbreviation": "TXST",
+   "division_or_conference": "Sun Belt",
+   "colors": {
+    "primary": {
+     "name": "Maroon",
+     "hex": "#501214",
+     "raw_hsb": {
+      "hue": 358,
+      "saturation": 78,
+      "brightness": 31
+     },
+     "kasa_hsb": {
+      "hue": 358,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#8D734A",
+     "raw_hsb": {
+      "hue": 37,
+      "saturation": 48,
+      "brightness": 55
+     },
+     "kasa_hsb": {
+      "hue": 37,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Troy Trojans",
+   "abbreviation": "TROY",
+   "division_or_conference": "Sun Belt",
+   "colors": {
+    "primary": {
+     "name": "Cardinal",
+     "hex": "#8A2432",
+     "raw_hsb": {
+      "hue": 352,
+      "saturation": 74,
+      "brightness": 54
+     },
+     "kasa_hsb": {
+      "hue": 352,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Silver",
+     "hex": "#B3B5B8",
+     "raw_hsb": {
+      "hue": 216,
+      "saturation": 3,
+      "brightness": 72
+     },
+     "kasa_hsb": {
+      "hue": 216,
+      "saturation": 3,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Akron Zips",
+   "abbreviation": "AKR",
+   "division_or_conference": "MAC",
+   "colors": {
+    "primary": {
+     "name": "Blue",
+     "hex": "#041E42",
+     "raw_hsb": {
+      "hue": 215,
+      "saturation": 94,
+      "brightness": 26
+     },
+     "kasa_hsb": {
+      "hue": 215,
+      "saturation": 94,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#A89968",
+     "raw_hsb": {
+      "hue": 46,
+      "saturation": 38,
+      "brightness": 66
+     },
+     "kasa_hsb": {
+      "hue": 46,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Ball State Cardinals",
+   "abbreviation": "BALL",
+   "division_or_conference": "MAC",
+   "colors": {
+    "primary": {
+     "name": "Cardinal",
+     "hex": "#BA0C2F",
+     "raw_hsb": {
+      "hue": 348,
+      "saturation": 94,
+      "brightness": 73
+     },
+     "kasa_hsb": {
+      "hue": 348,
+      "saturation": 94,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Bowling Green Falcons",
+   "abbreviation": "BGSU",
+   "division_or_conference": "MAC",
+   "colors": {
+    "primary": {
+     "name": "Orange",
+     "hex": "#FE5000",
+     "raw_hsb": {
+      "hue": 19,
+      "saturation": 100,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 19,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Brown",
+     "hex": "#4F2C1D",
+     "raw_hsb": {
+      "hue": 18,
+      "saturation": 63,
+      "brightness": 31
+     },
+     "kasa_hsb": {
+      "hue": 18,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Buffalo Bulls",
+   "abbreviation": "BUFF",
+   "division_or_conference": "MAC",
+   "colors": {
+    "primary": {
+     "name": "Blue",
+     "hex": "#005BBB",
+     "raw_hsb": {
+      "hue": 211,
+      "saturation": 100,
+      "brightness": 73
+     },
+     "kasa_hsb": {
+      "hue": 211,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Central Michigan Chippewas",
+   "abbreviation": "CMU",
+   "division_or_conference": "MAC",
+   "colors": {
+    "primary": {
+     "name": "Maroon",
+     "hex": "#6A0032",
+     "raw_hsb": {
+      "hue": 332,
+      "saturation": 100,
+      "brightness": 42
+     },
+     "kasa_hsb": {
+      "hue": 332,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FFC82E",
+     "raw_hsb": {
+      "hue": 44,
+      "saturation": 82,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 44,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Eastern Michigan Eagles",
+   "abbreviation": "EMU",
+   "division_or_conference": "MAC",
+   "colors": {
+    "primary": {
+     "name": "Green",
+     "hex": "#046A38",
+     "raw_hsb": {
+      "hue": 151,
+      "saturation": 96,
+      "brightness": 42
+     },
+     "kasa_hsb": {
+      "hue": 151,
+      "saturation": 96,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Kent State Golden Flashes",
+   "abbreviation": "KENT",
+   "division_or_conference": "MAC",
+   "colors": {
+    "primary": {
+     "name": "Navy Blue",
+     "hex": "#002664",
+     "raw_hsb": {
+      "hue": 217,
+      "saturation": 100,
+      "brightness": 39
+     },
+     "kasa_hsb": {
+      "hue": 217,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#EAAB00",
+     "raw_hsb": {
+      "hue": 44,
+      "saturation": 100,
+      "brightness": 92
+     },
+     "kasa_hsb": {
+      "hue": 44,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Miami RedHawks",
+   "abbreviation": "M-OH",
+   "division_or_conference": "MAC",
+   "colors": {
+    "primary": {
+     "name": "Red",
+     "hex": "#B61E2E",
+     "raw_hsb": {
+      "hue": 354,
+      "saturation": 84,
+      "brightness": 71
+     },
+     "kasa_hsb": {
+      "hue": 354,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Northern Illinois Huskies",
+   "abbreviation": "NIU",
+   "division_or_conference": "MAC",
+   "colors": {
+    "primary": {
+     "name": "Cardinal",
+     "hex": "#BA0C2F",
+     "raw_hsb": {
+      "hue": 348,
+      "saturation": 94,
+      "brightness": 73
+     },
+     "kasa_hsb": {
+      "hue": 348,
+      "saturation": 94,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  },
+  {
+   "team": "Ohio Bobcats",
+   "abbreviation": "OHIO",
+   "division_or_conference": "MAC",
+   "colors": {
+    "primary": {
+     "name": "Green",
+     "hex": "#00694E",
+     "raw_hsb": {
+      "hue": 165,
+      "saturation": 100,
+      "brightness": 41
+     },
+     "kasa_hsb": {
+      "hue": 165,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Toledo Rockets",
+   "abbreviation": "TOL",
+   "division_or_conference": "MAC",
+   "colors": {
+    "primary": {
+     "name": "Midnight Blue",
+     "hex": "#15397F",
+     "raw_hsb": {
+      "hue": 220,
+      "saturation": 83,
+      "brightness": 50
+     },
+     "kasa_hsb": {
+      "hue": 220,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#FFDA00",
+     "raw_hsb": {
+      "hue": 51,
+      "saturation": 100,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 51,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Western Michigan Broncos",
+   "abbreviation": "WMU",
+   "division_or_conference": "MAC",
+   "colors": {
+    "primary": {
+     "name": "Brown",
+     "hex": "#6C4023",
+     "raw_hsb": {
+      "hue": 24,
+      "saturation": 68,
+      "brightness": 42
+     },
+     "kasa_hsb": {
+      "hue": 24,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#B5A167",
+     "raw_hsb": {
+      "hue": 45,
+      "saturation": 43,
+      "brightness": 71
+     },
+     "kasa_hsb": {
+      "hue": 45,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "FIU Panthers",
+   "abbreviation": "FIU",
+   "division_or_conference": "C-USA",
+   "colors": {
+    "primary": {
+     "name": "Blue",
+     "hex": "#081E3F",
+     "raw_hsb": {
+      "hue": 216,
+      "saturation": 87,
+      "brightness": 25
+     },
+     "kasa_hsb": {
+      "hue": 216,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Gold",
+     "hex": "#B6862C",
+     "raw_hsb": {
+      "hue": 39,
+      "saturation": 76,
+      "brightness": 71
+     },
+     "kasa_hsb": {
+      "hue": 39,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Jacksonville State Gamecocks",
+   "abbreviation": "JSU",
+   "division_or_conference": "C-USA",
+   "colors": {
+    "primary": {
+     "name": "Red",
+     "hex": "#CC0000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 80
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Kennesaw State Owls",
+   "abbreviation": "KENN",
+   "division_or_conference": "C-USA",
+   "colors": {
+    "primary": {
+     "name": "Gold",
+     "hex": "#FDBB30",
+     "raw_hsb": {
+      "hue": 41,
+      "saturation": 81,
+      "brightness": 99
+     },
+     "kasa_hsb": {
+      "hue": 41,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Black",
+     "hex": "#000000",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 15
+     }
+    }
+   }
+  },
+  {
+   "team": "Liberty Flames",
+   "abbreviation": "LIB",
+   "division_or_conference": "C-USA",
+   "colors": {
+    "primary": {
+     "name": "Navy Blue",
+     "hex": "#0A254E",
+     "raw_hsb": {
+      "hue": 216,
+      "saturation": 87,
+      "brightness": 31
+     },
+     "kasa_hsb": {
+      "hue": 216,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Red",
+     "hex": "#C41230",
+     "raw_hsb": {
+      "hue": 350,
+      "saturation": 91,
+      "brightness": 77
+     },
+     "kasa_hsb": {
+      "hue": 350,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Louisiana Tech Bulldogs",
+   "abbreviation": "LT",
+   "division_or_conference": "C-USA",
+   "colors": {
+    "primary": {
+     "name": "Blue",
+     "hex": "#002F8B",
+     "raw_hsb": {
+      "hue": 220,
+      "saturation": 100,
+      "brightness": 55
+     },
+     "kasa_hsb": {
+      "hue": 220,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Red",
+     "hex": "#E31B23",
+     "raw_hsb": {
+      "hue": 358,
+      "saturation": 88,
+      "brightness": 89
+     },
+     "kasa_hsb": {
+      "hue": 358,
+      "saturation": 92,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Middle Tennessee Blue Raiders",
+   "abbreviation": "MTSU",
+   "division_or_conference": "C-USA",
+   "colors": {
+    "primary": {
+     "name": "Royal Blue",
+     "hex": "#0066CC",
+     "raw_hsb": {
+      "hue": 210,
+      "saturation": 100,
+      "brightness": 80
+     },
+     "kasa_hsb": {
+      "hue": 210,
+      "saturation": 100,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "New Mexico State Aggies",
+   "abbreviation": "NMSU",
+   "division_or_conference": "C-USA",
+   "colors": {
+    "primary": {
+     "name": "Crimson",
+     "hex": "#861F41",
+     "raw_hsb": {
+      "hue": 340,
+      "saturation": 77,
+      "brightness": 53
+     },
+     "kasa_hsb": {
+      "hue": 340,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Sam Houston Bearkats",
+   "abbreviation": "SHSU",
+   "division_or_conference": "C-USA",
+   "colors": {
+    "primary": {
+     "name": "Orange",
+     "hex": "#F56423",
+     "raw_hsb": {
+      "hue": 19,
+      "saturation": 86,
+      "brightness": 96
+     },
+     "kasa_hsb": {
+      "hue": 19,
+      "saturation": 92,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "UTEP Miners",
+   "abbreviation": "UTEP",
+   "division_or_conference": "C-USA",
+   "colors": {
+    "primary": {
+     "name": "Dark Blue",
+     "hex": "#041E42",
+     "raw_hsb": {
+      "hue": 215,
+      "saturation": 94,
+      "brightness": 26
+     },
+     "kasa_hsb": {
+      "hue": 215,
+      "saturation": 94,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "Orange",
+     "hex": "#FF8200",
+     "raw_hsb": {
+      "hue": 31,
+      "saturation": 100,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 31,
+      "saturation": 100,
+      "brightness": 100
+     }
+    }
+   }
+  },
+  {
+   "team": "Western Kentucky Hilltoppers",
+   "abbreviation": "WKU",
+   "division_or_conference": "C-USA",
+   "colors": {
+    "primary": {
+     "name": "Red",
+     "hex": "#C60C30",
+     "raw_hsb": {
+      "hue": 348,
+      "saturation": 94,
+      "brightness": 78
+     },
+     "kasa_hsb": {
+      "hue": 348,
+      "saturation": 94,
+      "brightness": 100
+     }
+    },
+    "secondary": {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "raw_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     },
+     "kasa_hsb": {
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 100
+     }
+    }
+   }
+  }
+ ]
+}

@@ -287,9 +287,86 @@ def color_kind(h):
     return 'white' if mn >= 225 else 'dark'
 
 
+# (Dec 27, Jamie) His own color list for every NFL and FBS team, with the HSB each color should have on a Kasa bulb
+# (data/kasa-colors.json: dark colors get more saturation and full brightness so navy, dark green and purple read deep, not
+# pale). The lights use it for every NFL and college football team it covers, his own teams included; anything it doesn't
+# cover (other leagues, schools not in it) goes the old way. Black is left out (a bulb can't show it), silver / gray only
+# for the teams whose silver really is a main color, white when it's a real team color; burgundy / maroon use his pick
+# ("burgundy" in lights.json, #ff0080). Read from the site copy at start and every 12 hours.
+KASA = {'at': 0.0, 'by': {}}
+KASA_ALIAS = {'nfl:WAS': 'WSH', 'nfl:LAR': 'LA', 'ncaaf:TAMU': 'TA&M', 'ncaaf:ULL': 'UL'}
+
+
+def kasa_load():
+    if time.time() - KASA['at'] < (12 * 3600 if KASA['by'] else 600):
+        return                                                         # (didn't load: try again in 10 minutes, not on every play)
+    KASA['at'] = time.time()
+    try:
+        body, ct, _, code = SITE_COPY.get('data/kasa-colors.json')
+        if code != 200 or not body:
+            return
+        d, by = json.loads(body), {}
+        for src, lg in (('nfl', 'nfl'), ('fbs', 'ncaaf')):
+            for t in d.get(src, []):
+                k = lg + ':' + str(t.get('abbreviation', '')).upper()
+                by[k] = t
+                if k in KASA_ALIAS:
+                    by[lg + ':' + KASA_ALIAS[k]] = t
+                by[lg + ':name:' + str(t.get('team', '')).lower()] = t
+        KASA['by'] = by
+        log('team colors: your Kasa list (%d NFL, %d college)' % (len(d.get('nfl', [])), len(d.get('fbs', []))))
+    except Exception as e:
+        log('team colors: your Kasa list didn\'t load (%s); using ESPN\'s colors' % type(e).__name__)
+
+
+def _hue_gap(a, b):
+    ha, hb = [colorsys.rgb_to_hsv(*[x / 255.0 for x in _rgb(v)])[0] * 360 for v in (a, b)]
+    return min(abs(ha - hb), 360 - abs(ha - hb))
+
+
+def kasa_cols(lg, team):
+    if lg not in ('nfl', 'ncaaf'):
+        return None
+    kasa_load()
+    ab = str(team.get('abbreviation', '')).upper()
+    t = KASA['by'].get(lg + ':' + ab) or KASA['by'].get(lg + ':name:' + str(team.get('displayName', '')).lower())
+    if not t:
+        return None
+    key, chrom, light = lg + ':' + ab, [], []
+    for role in ('primary', 'secondary', 'accent'):
+        c = (t.get('colors') or {}).get(role)
+        if not c:
+            continue
+        k, raw, hx = c.get('kasa_hsb') or {}, c.get('raw_hsb') or {}, str(c.get('hex', '')).lstrip('#')
+        sat = float(k.get('saturation', 0))
+        if 'black' in str(c.get('name', '')).lower():
+            continue                                                   # black: a bulb can't show it (his list makes #101820 blue)
+        if sat >= 40:                                                  # a real color: his hue and saturation, full strength
+            if _rgb(hx) and bulb_color(hx) == burgundy():
+                v = burgundy()                                         # burgundy / maroon: his pick, not plain red
+            else:
+                r, g, b = colorsys.hsv_to_rgb(float(k.get('hue', 0)) / 360.0, sat / 100.0, 1.0)
+                v = '%02x%02x%02x' % (round(r * 255), round(g * 255), round(b * 255))
+            if not [x for x in chrom if _hue_gap(x, v) < 20]:          # a second shade of the same color (Cowboys', Titans' blues): skip it
+                chrom.append(v)
+        elif float(raw.get('brightness', 0)) >= 85 and float(raw.get('saturation', 0)) <= 15:
+            light.append('ffffff')                                     # a real white (or cream)
+        elif float(raw.get('brightness', 0)) >= 45 and key in KEEP_SILVER:
+            light.append('ffffff')                                     # silver that's really the team's color (Lions, Raiders, Cowboys...)
+    out = chrom[:2]
+    if len(out) < 2 and light:
+        out.append('ffffff')
+    if not out:
+        return ['ffffff', '']
+    return out if len(out) == 2 else [out[0], out[0]]
+
+
 def team_colors(lg, team):
     ab = str(team.get('abbreviation', '')).upper()
     key = lg + ':' + ab
+    kc = kasa_cols(lg, team)
+    if kc:
+        return kc
     if key in COLORS:
         return COLORS[key]
     out = []

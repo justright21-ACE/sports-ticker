@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 27 2026: Team light colors from your Kasa list
+- The lights now use your color list (data/kasa-colors.json) for all 32 NFL teams and all 134 FBS schools: your hue and saturation, at full strength, so navy, dark green and purple come out deep instead of pale.
+- Black is skipped (a bulb can't show it, and the list turns #101820 into a blue). A second shade of the same color (the Cowboys' two blues, the Titans' blues) gives way to the team's next color. Silver only shows where it's really the team's color. Burgundy and maroon (Commanders, Texas A&M, Mississippi State) use your burgundy pick, #ff0080.
+- Other leagues and any school not in the list keep the old colors. `test fight <team>` shows what a team will look like.
+
 ## Dec 27 2026: bar screen tidy-up (from Jamie's rehearsal photo)
 - The DRESS REHEARSAL tag moved to the bottom-right corner (it covered the BEARS · LIVE label at the top right), and the Kwanzaa kinara is fainter on the bar screen (it sat over the drink cards with the faded bar name and mark). TV-only: REFRESH TVs.
 
