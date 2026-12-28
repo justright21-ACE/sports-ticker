@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 27 2026: Chromecast after a restart: one short command (the automatic search is off)
+- Jamie's test (bar Chromecast unplugged and back): "open ports none (66 s)". A restarted Chromecast turns Wireless debugging off, so there's no port for the tablet to find, and the search cost a minute each time (it would have repeated every 10 minutes all night for a Chromecast that's off). The automatic search is now off (lights.json "auto_reopen": true brings it back). After a restart: on that Chromecast, Settings > System > Developer options > Wireless debugging: On, then on the tablet `python fancave_lights.py screens fix bar <the port shown under IP address & Port>` (main / stats / bar). It connects, reopens 5555 and checks it; Wireless debugging can go back off after. `screens fix` alone says which Chromecast needs it.
+
 ## Dec 27 2026: Chromecast self-reconnect without mDNS
 - Jamie's `screens fix` showed "adb: mdns is not supported by this version of adb": Termux's adb can't search the network, so the Dec 26 self-reconnect couldn't find a restarted Chromecast's wireless-debugging port. Now, when mDNS isn't there, the tablet knocks on the ports that Chromecast could be using (30000-50000, only that one device, a few seconds), tries adb on the ones that answer, and reopens 5555 as before. Log: "open ports [...] (n s)" then "reopened port 5555 (found it on ...)". Same triggers (the TV check at most every 10 minutes per Chromecast, Open the bar, `screens fix`). Needs the tablet update; to test, restart one Chromecast and run `python fancave_lights.py screens fix`.
 

@@ -1179,10 +1179,16 @@ def gtv(host, act, url=''):
     if out == 'NO_ADB':
         return False, 'adb is missing on the tablet: pkg install android-tools'
     if 'connected' not in out or 'unable' in out or 'failed' in out:
-        ok, why = adb_reopen(host)                                     # (Dec 26) port 5555 closed by a restart: open it again ourselves
-        log('  %s: 5555 closed; %s' % (host, why))
-        if not ok:
-            return False, 'not reachable (%s): is it on the network, with Wireless debugging on? (%s)' % (out[:60], why)
+        # (Dec 27: Jamie's test showed a restarted Chromecast turns Wireless debugging off, so there's no port to find; the
+        # automatic search only cost a minute. It's off unless "auto_reopen": true in lights.json.)
+        why = 'restarted? turn on Wireless debugging on it, then: python fancave_lights.py screens fix <name> <port it shows>'
+        if load_cfg().get('auto_reopen'):
+            ok, why = adb_reopen(host)
+            log('  %s: 5555 closed; %s' % (host, why))
+            if ok:
+                why = ''
+        if why:
+            return False, 'not reachable (%s): %s' % (out[:60], why)
     st = _adb(['-s', dev, 'get-state'])
     if 'unauthorized' in st:
         return False, 'waiting for "Allow USB debugging" on the TV: pick Always allow, then try again'
@@ -4069,7 +4075,7 @@ class Watcher:
                 try:
                     use, app = tv_front(host)
                     tried = self.__dict__.setdefault('reopen_at', {})
-                    if use == '?' and app == 'not reachable' and time.time() - tried.get(key, 0) > 600:
+                    if use == '?' and app == 'not reachable' and self.cfg.get('auto_reopen') and time.time() - tried.get(key, 0) > 600:   # (off: see adb_reopen, Dec 27)
                         tried[key] = time.time()                       # (Dec 26) at most every 10 minutes: find its port and reopen 5555
                         ok, why = adb_reopen(host)
                         log('TVs: %s: port 5555 closed; %s' % (SCREEN_NAME[key], why))
@@ -4911,16 +4917,27 @@ def main():
                     print('The Samsung didn\'t send its app list (some models don\'t).')
             except Exception as e:
                 print('NOT DONE: %s %s' % (type(e).__name__, str(e)[:80]))
+        elif a[:1] == ['fix'] and len(a) == 3 and a[2].isdigit():                   # (Dec 27) screens fix bar 41234: one step after a restart
+            k = a[1]
+            if not sc.get(k):
+                print('No screen called %s (main, stats, bar).' % k)
+            else:
+                ip = sc[k].split(':')[0]; dev = '%s:%s' % (ip, a[2])
+                c = _adb(['connect', dev], 10)
+                if 'connected' not in c or 'failed' in c or 'unable' in c:
+                    print('%s: NOT DONE: %s (is that the port under IP address & Port, with Wireless debugging still on? if it asks, pair again: Pair device with pairing code)' % (SCREEN_NAME[k], c[:80]))
+                else:
+                    _adb(['-s', dev, 'tcpip', '5555'], 10); time.sleep(3)
+                    use, app = tv_front(sc[k])
+                    print('%s: %s' % (SCREEN_NAME[k], 'FIXED: port 5555 open again (%s). You can turn Wireless debugging off.' % (app or use) if use != '?' else 'connected on %s, but 5555 didn\'t open; run it again' % a[2]))
         elif a[:1] == ['fix']:                                                      # (Dec 26) reopen port 5555 on the Chromecasts that lost it
             keys = [k for k in (a[1:] or ['main', 'stats', 'bar']) if sc.get(k) and k != 'matchup']
-            print(_adb(['mdns', 'check'], 10))
             for k in keys:
                 use, app = tv_front(sc[k])
                 if use != '?':
                     print('%s: fine (%s)' % (SCREEN_NAME[k], app or use))
                     continue
-                ok, why = adb_reopen(sc[k])
-                print('%s: %s%s' % (SCREEN_NAME[k], 'FIXED: ' if ok else 'NOT DONE: ', why))
+                print('%s: not reachable. On that Chromecast: Settings > System > Developer options > Wireless debugging: On, then run: python fancave_lights.py screens fix %s <the port shown under IP address & Port>' % (SCREEN_NAME[k], k))
         elif a[:1] == ['browser'] and a[1:2] == ['matchup'] and len(a) > 2:         # use this app as its browser
             save_key('samsung_browser', a[2])
             print('The Samsung\'s browser: %s' % a[2])
