@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 27 2026: the red zone pulses in any game the lights follow
+- Jamie (Jaguars at Cowboys, Sunday night): a game the lights follow that isn't one of his (prime time, a premier game, one held with the remote) now makes the TV string lights pulse in the colors of the team inside the 20 (its jerseys: tonight's Cowboys at home in white, so white and navy) for as long as it's there, then back to the leader's glow. The bar lights still brighten in that team's colors. Your own teams are unchanged (the faint red pulse on your drive, steady on the other team's). Log: "red zone, TV lights pulse in the colors of the team inside the 20". lights.json "rz_watch_pulse": false goes back to the old way. Needs the tablet update.
+
 ## Dec 27 2026: hockey GOAL! is a whole goal now
 - Jamie: "it only looks like half a goal": the puck slid across a dark screen to a small net at the far right edge, and the goal light's two beams left half the screen dark at a time. Now the net is front and center (bigger, posts, crossbar and goal line), the puck slides into the middle of it, the net shakes and the screen flashes in the team's color as it goes in, then GOAL! slams in with four beams sweeping the whole screen. TV-only: REFRESH TVs.
 

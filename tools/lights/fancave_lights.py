@@ -106,6 +106,7 @@ DEFAULTS = {
     'white_dim': 33,                      # (Dec 20) white and silver in team colors play at this % of the colors' brightness (glow, red zone, home colors, shows)
     'rz_split': True,                     # red zone, with glow_lights set: the bar lights trade the colors of the team inside the 20 (either team); the glow lights pulse red only on your drive
     'rz_pulse': 0.35,                     # how bright that red pulse gets, as a share of glow_brightness (faint by default)
+    'rz_watch_pulse': True,               # (Dec 27) a game the lights follow that isn't yours: the TV lights pulse in the colors of the team inside the 20
                                           # (touchdowns, scores, wins, milestones). Set it with:  python fancave_lights.py glowlights 192.168.1.101
     'glow_big_games': True,               # none of your teams playing: the glow follows a premier game (NFL prime time, a conference title game,
                                           # a bowl / the Playoff, a title series, the game you hold with the remote) in the leading team's colors
@@ -2895,6 +2896,10 @@ class Watcher:
                 return (c1 if tick % 6 < 3 else t2, max(3, int(top * 0.4)), 4000), True
             if v['rz'] and not self.rz_split():                       # a team in the red zone, every light: its colors, back and forth
                 return (c1 if tick % 2 else c2, top, 1500), True        # (split, Dec 21: the TV lights stay on the leader; the bar lights have the ball)
+            if v['rz'] and self.cfg.get('rz_watch_pulse', True):      # (Dec 27, Jamie: "if I'm watching a game and that team is in the red zone") the TV
+                P = v.get('pcols') or v['cols']                       # lights pulse in the colors (jerseys) of the team inside the 20, then back to the leader
+                p1 = P[0] or c1
+                return (p1 if tick % 2 else (P[1] or p1), top, 1200), True
             if not v['lead']:                                         # tied: both teams' colors trading (faster at a close finish)
                 if v['tense']:
                     return (c1 if tick % 2 else t2, top, 900), True
@@ -3166,6 +3171,8 @@ class Watcher:
             return who + ': pregame fade-in'
         if v.get('pick_pre'):
             return 'your pick, before kickoff: both teams, soft'
+        if v['rz'] and v.get('neutral') and split and self.cfg.get('rz_watch_pulse', True):
+            return who + ': red zone, TV lights pulse in the colors of the team inside the 20, bar lights too'
         if v['rz']:
             return who + (': red zone, TV lights pulse red, bar lights team colors' if split else ': red zone, team colors back and forth')
         if v.get('opp'):
