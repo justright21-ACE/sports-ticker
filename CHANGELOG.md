@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 27 2026: a soft amber pulse for the other team in your red zone, and a tidier remote
+- Lights (Jamie's #4): in your teams' games, when the other team gets inside your 20, the TV string lights pulse a soft amber (the bar lights already wear that team's colors) and go back to your glow when the drive ends. Log: "... inside your 20, bar lights their colors, TV lights a soft amber pulse". lights.json "opp_pulse": false goes back to steady. Needs the tablet update.
+- Remote (Jamie's #1): Now showing, Quick and Red zone fold to one line like the TVs card. Tap a heading to open or close it (each remembers). A folded line still says what matters: Now showing counts the screens and shows a held game in gold and screens not answering in red (a TV watching YouTube TV doesn't count as not answering); Red zone shows its setting (Auto, Football, NBA crunch time...). Refresh TVs and the ask-again arrow stay on the Now showing line. Build 2026-12-27e (REFRESH TVs, then reopen the remote).
+
 ## Dec 27 2026: Kwanzaa, the kinara instead of falling candles
 - Jamie: no more falling candles. Through Kwanzaa (Dec 26 to Jan 1) every screen has the kinara faint in the background, with that night's candles lit (the main ticker behind its pages, the matchup screen, Matchup Stats, the bar screen). On the Sunday, Monday and Thursday night football screens it sits across the lower half of the faint night-game badge, and the page-wide one steps aside there. Approved from a mockup. TV-only: REFRESH TVs.
 

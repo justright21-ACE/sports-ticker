@@ -106,6 +106,7 @@ DEFAULTS = {
     'white_dim': 33,                      # (Dec 20) white and silver in team colors play at this % of the colors' brightness (glow, red zone, home colors, shows)
     'rz_split': True,                     # red zone, with glow_lights set: the bar lights trade the colors of the team inside the 20 (either team); the glow lights pulse red only on your drive
     'rz_pulse': 0.35,                     # how bright that red pulse gets, as a share of glow_brightness (faint by default)
+    'opp_pulse': True,                    # (Dec 27) your teams' games: the other team inside your 20 = a soft amber pulse on the TV lights
     'rz_watch_pulse': True,               # (Dec 27) a game the lights follow that isn't yours: the TV lights pulse in the colors of the team inside the 20
                                           # (touchdowns, scores, wins, milestones). Set it with:  python fancave_lights.py glowlights 192.168.1.101
     'glow_big_games': True,               # none of your teams playing: the glow follows a premier game (NFL prime time, a conference title game,
@@ -2911,6 +2912,8 @@ class Watcher:
             if self.rz_split():                                       # (split: the glow lights pulse red, the bar lights get the colors)
                 return ('ff0000', self.rz_faint(top, tick), 1900), True
             return (c1 if tick % 2 else c2, top, 1500), True
+        if v['opp'] and self.rz_split() and self.cfg.get('opp_pulse', True):   # (Dec 27, Jamie) the other team inside your 20: the TV lights a soft
+            return ('ffb400', self.rz_faint(top, tick), 1900), True     # amber pulse (the bar lights already wear their colors); your glow again when it's over
         if v['opp'] and not self.rz_split():                          # the other team in your red zone, every light glowing: their colors
             o = v.get('ocols') or ['ffb400', 'ffffff']                  # back and forth (split: the bar lights show it; the TV lights stay calm)
             return ((o[0] or 'ffffff') if tick % 2 else (o[1] or o[0] or 'ffffff'), top, 1500), True
@@ -3176,7 +3179,7 @@ class Watcher:
         if v['rz']:
             return who + (': red zone, TV lights pulse red, bar lights team colors' if split else ': red zone, team colors back and forth')
         if v.get('opp'):
-            return who + ': %s inside your 20, ' % v.get('oab', 'the other team') + ('bar lights their colors, TV lights steady' if split else 'their colors back and forth')
+            return who + ': %s inside your 20, ' % v.get('oab', 'the other team') + (('bar lights their colors, TV lights a soft amber pulse' if self.cfg.get('opp_pulse', True) else 'bar lights their colors, TV lights steady') if split else 'their colors back and forth')
         if not v['lead']:
             return who + ': tied' + (', close finish (fast pulse)' if v['tense'] else '')
         if v.get('neutral'):

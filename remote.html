@@ -91,6 +91,8 @@
   /* the Dec 20 layout: what's on first, the rest folded away */
   [hidden] { display: none !important; }
   .h2s { margin-left: 8px; color: #8a94b0; letter-spacing: 0; text-transform: none; font-weight: 600; font-size: 12px; }
+  .fold .fhd { cursor: pointer; } .farr { color: #9aa6c4; font-size: 12px; margin-right: 8px; width: 10px; } .fsum { margin-left: 10px; color: #c9d0e0; font-size: 12px; letter-spacing: 0; text-transform: none; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+  .fsum i { font-style: normal; } .fsum i.w { color: #f5b800; } .fsum i.q { color: #e0383e; } .fold.shut .fbd { display: none; } .fold:not(.shut) .fsum { display: none; } .fold:not(.shut) .fhd + .fbd { display: block; }
   h2 button.ask { margin-left: 8px; font-size: 17px; color: #9aa6c4; padding: 0 4px; }
   .alert { display: block; width: 100%; margin-top: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid #6b2328; background: #3a1418; color: #ffb3b3; font: inherit; font-size: 14px; text-align: left; }
   .alert.yellow { background: #33290a; border-color: #6b5714; color: #f5d36b; } .alert b { color: #fff; }
@@ -136,8 +138,8 @@
   <div id="tvBox" hidden>
     <div class="card" id="tvs"></div>
   </div>
-  <h2>Now showing <button class="ask" id="refresh" aria-label="Ask the screens again">&#8635;</button><button id="reloadTv">Refresh TVs</button></h2>
-  <div class="card now"><div id="screens"><div class="none">Looking for screens…</div></div><button class="big" id="normal">BACK TO NORMAL</button></div>
+  <div class="fold" data-k="now"><h2 class="fhd"><b class="farr">&#9656;</b>Now showing<span class="fsum" id="nowSum"></span><button class="ask" id="refresh" aria-label="Ask the screens again">&#8635;</button><button id="reloadTv">Refresh TVs</button></h2>
+  <div class="fbd"><div class="card now"><div id="screens"><div class="none">Looking for screens…</div></div><button class="big" id="normal">BACK TO NORMAL</button></div></div></div>
 
   <div id="ytBox" hidden>
     <h2>Your teams <small class="h2s">today · live first</small></h2>
@@ -146,16 +148,16 @@
     <p class="note" id="ytNote">Tap a game to choose where it goes. Tap the one that’s on to let go.</p>
   </div>
 
-  <h2>Quick</h2>
-  <div class="grid">
+  <div class="fold" data-k="quick"><h2 class="fhd"><b class="farr">&#9656;</b>Quick<span class="fsum">Wire Wrap · Recruiting</span></h2>
+  <div class="fbd"><div class="grid">
     <button class="btn" id="wrap">WIRE WRAP<small>all 3 TVs</small></button>
     <button class="btn" id="rq">RECRUITING<span class="tag" id="rqTag" hidden></span><small>main TV</small></button>
     <button class="btn wide" id="csat" hidden>COLLEGE SATURDAY<small id="csatSub">main TV: everything</small></button>
-  </div>
+  </div></div></div>
 
-  <h2>Red zone <small class="h2s">matchup screen</small></h2>
+  <div class="fold" data-k="rz"><h2 class="fhd"><b class="farr">&#9656;</b>Red zone<span class="fsum" id="rzSum"></span></h2><div class="fbd">
   <div class="chips" id="rz"><button class="chip" data-v="on">Football</button><button class="chip" data-v="nba">NBA</button><button class="chip" data-v="ncaab">College hoops</button><button class="chip on" data-v="auto">Auto</button><button class="chip" data-v="off">Off</button></div>
-  <p class="note" id="rzNow">A sport shows up here while its games are on (or about to start).</p>
+  <p class="note" id="rzNow">A sport shows up here while its games are on (or about to start).</p></div></div>
 
   <div class="card lights" id="lightsBox" hidden>
     <div class="lhd"><button class="ltog" id="ltog" aria-expanded="false"><b id="larr">&#9656;</b> Lights<span id="lnow"></span></button><button class="glow lo" id="loff">Lights off</button><button class="glow" id="lmovie">Movie night</button><button class="glow" id="lgame">Game mode</button></div>
@@ -250,7 +252,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-27d';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-27e';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -383,6 +385,7 @@ function drawScreens(msg) {
   drawLights(lastLights);
   drawTvs(lastLights);
   rehBtnDraw();
+  try { nowSumDraw(L); } catch (e) {}
   $('screens').innerHTML = L.length ? L.map(function (s) {
     var left = s.held ? Math.max(0, Math.round((s.held - Date.now()) / 60000)) : 0;
     var quiet = s.at && Date.now() - s.at > 12 * 60000, who = esc(nm[s.screen] || s.screen) + (s.name ? ' \u00b7 ' + esc(s.name) : '');
@@ -747,6 +750,7 @@ function drawGames() {
 }
 /* Red zone chips: a sport shows while its games are live or start within the hour (or while the matchup screen is on it) */
 var rzMode = 'auto';
+setInterval(function () { var e = $('rzSum'); if (e) e.textContent = ({ auto: 'Auto', on: 'Football', off: 'Off', nba: 'NBA crunch time', ncaab: 'College hoops crunch time' })[rzMode] || rzMode; }, 1500);   // (the folded line)
 function rzChips() {
   var soon = Date.now() + 3600000, S = { on: ['nfl', 'ncaaf'], nba: ['nba'], ncaab: ['ncaab'] }, NAME = { on: 'Football', nba: 'NBA', ncaab: 'College hoops' }, any = false;
   var cn = { nba: 0, ncaab: 0 };
@@ -809,6 +813,27 @@ function openGame(g) {
 /* THE TVs (Dec 26): what the hub sees on each Chromecast (every 30 s), the override, and the games marked as on a TV */
 var TV_NM = { main: 'Left Vizio', stats: 'Right Vizio', bar: 'Bar screen' }, TV_W = { big: 'Big TV', left: 'Left Vizio', right: 'Right Vizio' };
 function tvWord(t) { return t.use === 'ticker' ? 'Ticker' : t.use === 'watching' ? 'Watching' + (t.app ? ' \u00b7 ' + t.app : '') : t.use === 'asleep' ? 'Asleep (off)' : t.use === 'idle' ? (t.app || 'Home screen') : 'Not answering'; }
+/* (Dec 27, Jamie: "a tidier remote") Now showing, Quick and Red zone fold to one line like the TVs card: tap the heading to
+   open or close; each remembers. A folded line says what matters (a screen in red, a held game, the red zone setting). */
+(function () {
+  var F = document.querySelectorAll('.fold');
+  for (var i = 0; i < F.length; i++) (function (f) {
+    var k = 'fcr_fold_' + f.getAttribute('data-k'), open = false;
+    try { open = localStorage.getItem(k) === '1'; } catch (e) {}
+    var draw = function () { f.className = 'fold' + (open ? '' : ' shut'); var a = f.querySelector('.farr'); if (a) a.innerHTML = open ? '&#9662;' : '&#9656;'; };
+    f.querySelector('.fhd').onclick = function (ev) { if (ev.target.tagName === 'BUTTON') return; open = !open; try { localStorage.setItem(k, open ? '1' : '0'); } catch (e) {} draw(); };
+    draw();
+  })(F[i]);
+})();
+function nowSumDraw(L) {
+  var off = 0, held = '', n = 0;
+  L.forEach(function (s) { if (s.screen === 'lights') return; n++; var q = s.at && Date.now() - s.at > 12 * 60000, tv = lastLights && lastLights.tvs && lastLights.tvs[s.screen];
+    if (q && !(tv && /watching|asleep|idle/.test(tv.use))) off++; if (s.held && !held) held = s.showing || 'a game'; });
+  var h = n ? n + ' screen' + (n > 1 ? 's' : '') : 'looking…';
+  if (held) h += ' · <i class="w">HELD: ' + esc(held) + '</i>';
+  if (off) h += ' · <i class="q">' + off + ' not answering</i>';
+  $('nowSum').innerHTML = h;
+}
 var tvOpen = false;
 try { tvOpen = localStorage.getItem('fcw_tvopen') === '1'; } catch (e) {}
 function tvShort(t) { return t.use === 'ticker' ? 'Ticker' : t.use === 'watching' ? (t.app || 'Watching') : t.use === 'asleep' ? 'Off' : t.use === 'idle' ? 'Home' : '?'; }
