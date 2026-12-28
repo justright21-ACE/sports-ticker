@@ -490,9 +490,18 @@ function loadWx() {
    data/facts.json (facts can be reused; their sites are never scraped or contacted from here). Every other FUN FACTS turn is
    one of them, the newest first (a weekly one gets added), credited at the bottom (its own src, or the pack's).
    {braces} in a fact = the highlighted words. */
-function loadPack() { getJSON(BASE + 'data/facts.json?t=' + Math.floor(now() / 3600000), function (err, d) { if (d && d.facts) S.pack = d; }); }
+function loadPack() {
+  getJSON(BASE + 'data/facts.json?t=' + Math.floor(now() / 3600000), function (err, d) { if (d && d.facts) S.pack = d; });
+  if (new Date().getMonth() === 1) getJSON(BASE + 'data/bhm.json?t=' + Math.floor(now() / 3600000), function (err, d) { if (d && d.days) S.bhm = d; });   // (Dec 27) Black History Month
+}
+function bhmToday() {                                 // (Dec 27, Jamie) February: a Black athlete or sports pioneer a day (data/bhm.json)
+  var d = new Date(), k = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  return S.bhm && S.bhm.days && S.bhm.days[k] || null;
+}
 function packFacts() {
-  var P = S.pack, out = [], L;
+  var P = S.pack, out = [], L, B = bhmToday();
+  if (B) out.push({ k: esc(B.k), h: esc(B.h).replace(/\{([^{}]+)\}/g, '<em>$1</em>'), bar: null, long: String(B.h).length > 62, src: '',
+                    row: B.row && B.row.length ? B.row.slice(0, 3).map(function (r) { return [esc(r[0]), esc(r[1])]; }) : null });   // today's leads
   if (!P || !P.facts) return out;
   L = P.facts.slice().sort(function (x, y) { return String(y.added || '') < String(x.added || '') ? -1 : String(y.added || '') > String(x.added || '') ? 1 : 0; });   // the newest first (the weekly one, Dec 22)
   L.forEach(function (f) {

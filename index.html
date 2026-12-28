@@ -2046,6 +2046,10 @@
   @keyframes clinchIn { 0% { opacity: 0; transform: scale(0.85); } 5% { opacity: 1; transform: scale(1.03); } 8% { transform: scale(1); } 92% { opacity: 1; } 100% { opacity: 0; } }
   .ptv.mu .muwx.mukick { color: #f5b800; font-weight: 800; letter-spacing: 0.08vw; }
   .ptv.mu .muwx.mukick svg { width: 3.6vh; height: 2.4vh; margin-right: 0.8vw; vertical-align: -0.3vh; }
+  .bhmp { padding: 5vh 6vw 0; } .bhmw { font-size: 2.6vh; font-weight: 800; letter-spacing: 0.5vw; color: #f5b800; margin-bottom: 2.4vh; }
+  .bhmh { font-size: 6.2vh; line-height: 1.18; font-weight: 800; color: #fff; } .bhmh em { font-style: normal; color: #f5b800; }
+  .bhmr { display: flex; margin-top: 5vh; } .bhmr div { margin-right: 5vw; } .bhmr b { display: block; font-size: 6vh; font-weight: 800; color: #4cd07d; } .bhmr span { font-size: 2.6vh; color: #c9d0e0; }
+  .bhms { margin-top: 6vh; width: 40vw; height: 0.8vh; background: linear-gradient(90deg, #d21034 0 33.3%, #111 33.3% 66.6%, #009b48 66.6%); }
   .bbw { padding: 2vh 3vw; color: #e8ecf5; } .bbwis { display: flex; align-items: baseline; flex-wrap: wrap; padding: 1.6vh 1.6vw; margin-bottom: 2.4vh; border: 0.3vh solid #c5050c; border-radius: 1vh; background: rgba(197,5,12,0.12); }
   .bbwis .bbk { font-size: 2.2vh; font-weight: 800; letter-spacing: 0.4vw; color: #ff6b70; margin-right: 1.6vw; } .bbwis b { font-size: 4.4vh; font-weight: 800; margin-right: 1.6vw; }
   .bbwis .bbl { font-size: 2.8vh; color: #c9d0e0; margin-right: 1.6vw; } .bbcols { display: flex; } .bbc { flex: 1 1 0; min-width: 0; margin: 0 0.8vw; }
@@ -6071,6 +6075,7 @@ function buildPages() {
   if (!gmaj.length) pages = pages.concat(golfPages());
   pages = pages.concat(cr7Pages());
   pages = pages.concat(smallPages());
+  pages = pages.concat(bhmPages());                               // (Dec 27) February: Black History Month
   pages = pages.concat(hsPages());
   pages = pages.concat(rqPages());
   pages = pages.concat(bowlPages());
@@ -17598,6 +17603,22 @@ function bubbleHTML(mode) {
   } else h += '<div class="bbsoon">Full Bubble Watch starts Feb 15, after the Super Bowl.</div>';
   return h + '<div class="bbsrc">' + esc((d.field || 76) + '-team field \u00b7 Selection Sunday Mar 14' + (d.src ? ' \u00b7 ' + d.src : '') + (d.updated ? ' \u00b7 updated ' + new Date(d.updated + 'T12:00:00').toDateString().slice(0, 10) : '')) + '</div></div>';
 }
+/* (Dec 27, Jamie) Black History Month: in February, a page with the day's fact about a Black athlete or sports pioneer
+   (data/bhm.json, written by hand), once a loop on the main ticker. ?bhm=0 off. */
+var bhmD = { at: 0, d: null };
+function bhmToday() {
+  var n = new Date(); if (n.getMonth() !== 1 || /[?&]bhm=0/.test(window.location.search) || CONFIG.view === 'matchup' || CONFIG.statsView) return null;
+  if (n.getTime() - bhmD.at > 3600000) { bhmD.at = n.getTime(); getJSON('data/bhm.json?t=' + Math.floor(n.getTime() / 3600000), function (err, d) { if (!err && d) bhmD.d = d; }); }
+  var k = n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate());
+  return bhmD.d && bhmD.d.days && bhmD.d.days[k] || null;
+}
+function bhmPages() { return bhmToday() ? [{ lg: 'bhm', bhm: true, hold: 16, num: 'bhm', of: 1, games: [], key: 'bhm' }] : []; }
+function bhmHTML() {
+  var B = bhmToday(); if (!B) return '';
+  var h = '<div class="bhmp"><div class="bhmw">' + esc(B.who).toUpperCase() + (B.sport ? ' \u00b7 ' + esc(B.sport).toUpperCase() : '') + '</div><div class="bhmh">' + esc(B.h).replace(/\{([^{}]+)\}/g, '<em>$1</em>') + '</div>';
+  if (B.row && B.row.length) { h += '<div class="bhmr">'; for (var i = 0; i < B.row.length && i < 3; i++) h += '<div><b>' + esc(B.row[i][0]) + '</b><span>' + esc(B.row[i][1]) + '</span></div>'; h += '</div>'; }
+  return h + '<div class="bhms"></div></div>';
+}
 function rootPage() { var R = null; try { R = rootGuide(); } catch (e) {} return R && R.rows.length ? [{ lg: 'nfl', root: true, hold: CONFIG.standingsHoldSec + 8, num: 'root', of: 1, games: [] }] : []; }
 function rootHTML() {
   var R = rootGuide(); if (!R || !R.rows.length) return '';
@@ -18212,6 +18233,11 @@ function renderPage() {
     renderTabs(pg.lg);
     $('heading').innerHTML = '<span class="lg">NBA CUP</span><span class="sub">' + (cupStage() === 'groups' ? 'Group stage · ' + esc(CONFIG.nbaCup.groupLabel) : 'Knockout rounds') + '</span>';
     try { $('cards').innerHTML = cupHTML(); } catch (err) { $('cards').innerHTML = ''; }
+    return;
+  }
+  if (pg.bhm) {
+    $('heading').innerHTML = '<span class="lg">BLACK HISTORY MONTH</span><span class="sub">' + esc(new Date().toDateString().slice(4, 8) + new Date().getDate()) + ' \u00b7 a pioneer a day</span>';
+    try { $('cards').innerHTML = bhmHTML(); } catch (err) { $('cards').innerHTML = ''; }
     return;
   }
   if (pg.bubble) {

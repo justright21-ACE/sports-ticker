@@ -1,0 +1,350 @@
+{
+ "_about": "Black History Month, Feb 2027: one fact a day about a Black athlete or sports pioneer, shown first on the bar screen's FUN FACTS that day and as a page on the main ticker. Written by hand in our own words from widely documented history. {braces} = highlighted words.",
+ "year": 2027,
+ "days": {
+  "2027-02-01": {
+   "who": "Jackie Robinson",
+   "sport": "baseball",
+   "k": "BLACK HISTORY MONTH",
+   "h": "On {April 15, 1947}, Jackie Robinson took the field for Brooklyn and broke MLB's color line",
+   "row": [
+    [
+     "42",
+     "retired by every MLB team"
+    ],
+    [
+     "1947",
+     "first Rookie of the Year"
+    ],
+    [
+     "1949",
+     "NL MVP"
+    ]
+   ]
+  },
+  "2027-02-02": {
+   "who": "Jesse Owens",
+   "sport": "track",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Jesse Owens won {four gold medals} at the 1936 Berlin Olympics",
+   "row": [
+    [
+     "100m",
+     "gold"
+    ],
+    [
+     "200m",
+     "gold"
+    ],
+    [
+     "Long jump",
+     "gold"
+    ]
+   ]
+  },
+  "2027-02-03": {
+   "who": "Wilma Rudolph",
+   "sport": "track",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Wilma Rudolph wore a leg brace after childhood polio, then won {three Olympic golds} in 1960",
+   "row": [
+    [
+     "100m",
+     "gold"
+    ],
+    [
+     "200m",
+     "gold"
+    ],
+    [
+     "4x100",
+     "gold"
+    ]
+   ]
+  },
+  "2027-02-04": {
+   "who": "Tony Dungy and Lovie Smith",
+   "sport": "football",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Super Bowl XLI: Tony Dungy and the Bears' Lovie Smith were the {first Black head coaches} in a Super Bowl",
+   "row": [
+    [
+     "Feb 4, 2007",
+     "20 years ago today"
+    ],
+    [
+     "Dungy",
+     "first Black coach to win it"
+    ]
+   ]
+  },
+  "2027-02-05": {
+   "who": "Willie O'Ree",
+   "sport": "hockey",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Willie O'Ree became the {NHL's first Black player} with Boston in 1958, while nearly blind in one eye",
+   "row": [
+    [
+     "1958",
+     "debut, Bruins"
+    ],
+    [
+     "2018",
+     "Hall of Fame"
+    ]
+   ]
+  },
+  "2027-02-06": {
+   "who": "Bill Russell",
+   "sport": "basketball",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Bill Russell won {11 championships} in 13 seasons and became the NBA's first Black head coach",
+   "row": [
+    [
+     "11",
+     "titles"
+    ],
+    [
+     "1966",
+     "player-coach"
+    ]
+   ]
+  },
+  "2027-02-07": {
+   "who": "Fritz Pollard",
+   "sport": "football",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Fritz Pollard was the NFL's {first Black head coach}, in 1921, a year after starring on its first champion",
+   "row": [
+    [
+     "1921",
+     "Akron Pros"
+    ],
+    [
+     "2005",
+     "Hall of Fame"
+    ]
+   ]
+  },
+  "2027-02-08": {
+   "who": "Kenny Washington",
+   "sport": "football",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Kenny Washington signed with the Rams in 1946, {reintegrating the NFL} after 12 seasons without a Black player"
+  },
+  "2027-02-09": {
+   "who": "Althea Gibson",
+   "sport": "tennis",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Althea Gibson was the {first Black player to win a Grand Slam} title, at the 1956 French Championships",
+   "row": [
+    [
+     "1957",
+     "Wimbledon"
+    ],
+    [
+     "1957",
+     "U.S. Nationals"
+    ]
+   ]
+  },
+  "2027-02-10": {
+   "who": "Arthur Ashe",
+   "sport": "tennis",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Arthur Ashe is still the {only Black man} to win U.S. Open, Wimbledon and Australian Open singles titles",
+   "row": [
+    [
+     "1968",
+     "U.S. Open"
+    ],
+    [
+     "1970",
+     "Australian Open"
+    ],
+    [
+     "1975",
+     "Wimbledon"
+    ]
+   ]
+  },
+  "2027-02-11": {
+   "who": "Jack Johnson",
+   "sport": "boxing",
+   "k": "BLACK HISTORY MONTH",
+   "h": "In 1908 Jack Johnson became the {first Black heavyweight champion} of the world"
+  },
+  "2027-02-12": {
+   "who": "Joe Louis",
+   "sport": "boxing",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Joe Louis held the heavyweight title for nearly {12 years}, with {25 successful defenses}",
+   "row": [
+    [
+     "1937-49",
+     "champion"
+    ],
+    [
+     "25",
+     "defenses"
+    ]
+   ]
+  },
+  "2027-02-13": {
+   "who": "Major Taylor",
+   "sport": "cycling",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Cyclist Major Taylor won the {1899 world sprint title}, one of the first Black world champions in any sport"
+  },
+  "2027-02-14": {
+   "who": "Doug Williams",
+   "sport": "football",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Super Bowl XXII: Doug Williams threw {four TD passes in one quarter} and became the first Black QB to win it",
+   "row": [
+    [
+     "4",
+     "2nd-quarter TDs"
+    ],
+    [
+     "MVP",
+     "Super Bowl XXII"
+    ]
+   ]
+  },
+  "2027-02-15": {
+   "who": "Earl Lloyd",
+   "sport": "basketball",
+   "k": "BLACK HISTORY MONTH",
+   "h": "On Oct. 31, 1950, Earl Lloyd became the {first Black player in an NBA game}"
+  },
+  "2027-02-16": {
+   "who": "Ernie Davis",
+   "sport": "football",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Syracuse's Ernie Davis became the {first Black Heisman Trophy winner} in 1961"
+  },
+  "2027-02-17": {
+   "who": "Michael Jordan",
+   "sport": "basketball",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Happy birthday, MJ: {six titles} with the Bulls, {six Finals MVPs}, and never a Game 7 in the Finals",
+   "row": [
+    [
+     "6",
+     "titles"
+    ],
+    [
+     "6",
+     "Finals MVPs"
+    ],
+    [
+     "5",
+     "MVPs"
+    ]
+   ]
+  },
+  "2027-02-18": {
+   "who": "Wendell Scott",
+   "sport": "racing",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Wendell Scott won at Jacksonville in 1963, the {first Black driver to win} a NASCAR Cup Series race"
+  },
+  "2027-02-19": {
+   "who": "Rube Foster",
+   "sport": "baseball",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Rube Foster, owner of the Chicago American Giants, founded the {Negro National League} in 1920"
+  },
+  "2027-02-20": {
+   "who": "Minnie Minoso",
+   "sport": "baseball",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Minnie Minoso, the {White Sox's first Black player}, homered off the Yankees in his first Sox at-bat in 1951"
+  },
+  "2027-02-21": {
+   "who": "Larry Doby",
+   "sport": "baseball",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Larry Doby integrated the AL in 1947 and later managed the {White Sox}, MLB's second Black manager",
+   "row": [
+    [
+     "1947",
+     "AL debut"
+    ],
+    [
+     "1978",
+     "White Sox manager"
+    ]
+   ]
+  },
+  "2027-02-22": {
+   "who": "Frank Robinson",
+   "sport": "baseball",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Frank Robinson became {MLB's first Black manager} in 1975, and homered in his first game as player-manager",
+   "row": [
+    [
+     "2",
+     "MVPs, one in each league"
+    ]
+   ]
+  },
+  "2027-02-23": {
+   "who": "Walter Payton",
+   "sport": "football",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Sweetness: Walter Payton retired as the NFL's {all-time leading rusher}, every yard as a Bear",
+   "row": [
+    [
+     "16,726",
+     "rushing yards"
+    ],
+    [
+     "1985",
+     "Super Bowl champion"
+    ]
+   ]
+  },
+  "2027-02-24": {
+   "who": "Vonetta Flowers",
+   "sport": "bobsled",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Vonetta Flowers became the {first Black athlete to win Winter Olympic gold}, in bobsled, 2002"
+  },
+  "2027-02-25": {
+   "who": "Serena Williams",
+   "sport": "tennis",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Serena Williams won {23 Grand Slam singles titles}, the most in the Open Era",
+   "row": [
+    [
+     "23",
+     "Grand Slam singles"
+    ],
+    [
+     "4",
+     "Olympic golds"
+    ]
+   ]
+  },
+  "2027-02-26": {
+   "who": "Mike Garrett",
+   "sport": "football",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Mike Garrett became {USC's first Heisman winner} in 1965"
+  },
+  "2027-02-27": {
+   "who": "Ron Dayne",
+   "sport": "football",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Wisconsin's Ron Dayne won the {1999 Heisman} and left as major college football's career rushing leader"
+  },
+  "2027-02-28": {
+   "who": "Satchel Paige",
+   "sport": "baseball",
+   "k": "BLACK HISTORY MONTH",
+   "h": "Satchel Paige reached the majors at {42}, the oldest rookie in MLB history, and won the 1948 World Series"
+  }
+ }
+}

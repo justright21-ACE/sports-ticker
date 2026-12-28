@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 27 2026: Black History Month, a pioneer a day (February)
+- data/bhm.json: 28 facts for February 2027, one a day, each about a Black athlete or sports pioneer, written by hand in our own words: Jackie Robinson, Jesse Owens, Wilma Rudolph, Tony Dungy and Lovie Smith (Feb 4: Super Bowl XLI, 20 years to the day), Willie O'Ree, Bill Russell, Fritz Pollard, Kenny Washington, Althea Gibson, Arthur Ashe, Jack Johnson, Joe Louis, Major Taylor, Doug Williams (Feb 14, Super Bowl Sunday), Earl Lloyd, Ernie Davis, Michael Jordan (Feb 17, his birthday), Wendell Scott, Rube Foster, Minnie Minoso, Larry Doby, Frank Robinson, Walter Payton, Vonetta Flowers, Serena Williams, Mike Garrett, Ron Dayne, Satchel Paige. Several tie to Jamie's teams (Bears, White Sox, Bulls, USC, Wisconsin).
+- Main ticker: a BLACK HISTORY MONTH page with the day's fact once a loop through February (`?bhm=0` off). Bar screen: the day's fact leads FUN FACTS. TV-only.
+
 ## Dec 27 2026: Bubble Watch (ready for Feb 15)
 - Main ticker, college basketball: a BUBBLE WATCH page after the college hoops scores from Feb 15 (the day after the Super Bowl; football leads until then) to Selection Sunday, Mar 14 2027: Wisconsin's outlook up top (in / on the bubble / out, a seed, a one-line note, tonight's game), then LAST IN, FIRST OUT and NEXT OUT with each team's record and tonight's game (live score in red, time, or W/L final). Jan 25 to Feb 14: just Wisconsin's outlook, and only on days with no football. 76-team field (the first year of it). Hides itself if the data is more than 8 days old. `?bubble=0` off.
 - data/bubble.json: the bubble, researched by hand from published bracketology (team names and positions only), by a new scheduled task "Bubble Watch update" on Mondays and Thursdays (Jan 25 to Mar 11) and the morning of Selection Sunday. Empty until then.
