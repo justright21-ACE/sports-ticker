@@ -2632,6 +2632,10 @@
   /* touchdown run: a curtain in the team's colors, pulled across by the team's animal (or its helmet) */
   /* holidays */
   #holstrip { display: none; position: absolute; left: 0; right: 0; bottom: -0.35vh; height: 0.5vh; }
+  #holkin { position: fixed; left: 0; right: 0; top: 10vh; bottom: 6vh; z-index: -1; pointer-events: none; text-align: center; display: none; }
+  #holkin svg { height: 100%; opacity: 0.10; } body.hkhide #holkin { display: none !important; }
+  .ptv .ptbg .ptkin { position: absolute; left: 50%; top: 64%; height: 46%; opacity: 0.16; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); }
+  .ptv .ptbg.side .ptkin { left: auto; right: 6%; top: 70%; -webkit-transform: translate(0, -50%); transform: translate(0, -50%); }
   #holfx { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 30; pointer-events: none; overflow: hidden; }
   #holfx i { position: absolute; display: block; opacity: 0.55; }
   #holfx .hfall { -webkit-animation: holFall 14s linear infinite; animation: holFall 14s linear infinite; }
@@ -3436,6 +3440,7 @@
   <div id="koframe"></div>
   <div id="kofx"></div>
   <div id="recfx"></div>
+  <div id="holkin"></div>
   <div id="holfx"></div>
   <div id="holcard"></div>
   <div id="muhol"><i></i><b></b></div>
@@ -18176,6 +18181,7 @@ function rankHTML(lg, rk) {
 
 function renderPage() {
   var pg = state.pages[state.pageIndex];
+  if (document.body.className.indexOf('hkhide') >= 0) document.body.className = document.body.className.replace(/\s*hkhide/g, '');   // (the prime-time screen puts it back)
   if (CONFIG.view === 'matchup' && !CONFIG.statsView && cfpMuRender(pg)) { wrapMuRender(null); return; }   // Playoff days: the bracket
   if (CONFIG.view === 'matchup' && !CONFIG.statsView && wrapMuRender(pg)) return;   // the Wrap: TONIGHT'S FINALS
   if (!pg && CONFIG.view === 'matchup') { $('msg').style.display = 'none'; $('cards').innerHTML = '<div class="mumsg">No game on right now</div>'; return; }
@@ -18430,7 +18436,9 @@ function renderPage() {
       if (CONFIG.view === 'matchup') muDecorate(pg);
       else bbMainDecorate(pg);
       var bgb = CONFIG.bgBadge && pg.lg === 'nfl' ? ptBadge(pg.kind) : '', pv0 = bgb && $('cards').querySelector('.ptv');
-      if (pv0) pv0.insertAdjacentHTML('beforeend', '<div class="ptbg ' + CONFIG.bgBadge + '"><img src="img/badge/' + bgb + '.png" alt=""></div>');   // the broadcast badge, faint, over the screen
+      var kinOn = false; try { kinOn = kwanzaaDay(new Date()) > 0; } catch (eK) {}
+      if (pv0) pv0.insertAdjacentHTML('beforeend', '<div class="ptbg ' + CONFIG.bgBadge + '"><img src="img/badge/' + bgb + '.png" alt="">' + (kinOn ? '<span class="ptkin">' + holArt('kwanzaa', HOLIDAYS.kwanzaa) + '</span>' : '') + '</div>');   // the broadcast badge, faint, over the screen (Kwanzaa: the kinara across its lower half, Dec 27)
+      if (pv0 && kinOn && document.body.className.indexOf('hkhide') < 0) document.body.className += ' hkhide';
       if (CONFIG.statsView) { var pvs = $('cards').querySelector('.ptv'); for (var ci = 0; pvs && ci < pvs.children.length; ci++) pvs.children[ci].setAttribute('class', (pvs.children[ci].getAttribute('class') || '') + ' ptb'); }   // Matchup Stats: only the moments show
       try { fitInjuries(); } catch (e3) {}
       try { ptAnimate(pg); } catch (e2) {}
@@ -18689,7 +18697,7 @@ var HOLIDAYS = {
   thanksgiving:{ tag: 'HAPPY THANKSGIVING', title: 'HAPPY THANKSGIVING', sub: '', c: ['#d2691e', '#e0a526', '#a0522d', '#c0392b'], fx: ['leaf'], card: 20, art: 'leaf' },
   xmaseve:     { tag: 'CHRISTMAS EVE', title: 'MERRY CHRISTMAS EVE', sub: '', c: ['#c8102e', '#0f8a3c', '#f5c542', '#ffffff'], fx: ['flake'], card: 15, art: 'flake' },
   christmas:   { tag: 'MERRY CHRISTMAS', title: 'MERRY CHRISTMAS', sub: 'KWANZAA BEGINS TOMORROW', c: ['#c8102e', '#0f8a3c', '#f5c542', '#ffffff'], fx: ['flake'], card: 15, art: 'flake' },
-  kwanzaa:     { tag: 'HAPPY KWANZAA', title: 'HAPPY KWANZAA', sub: '', c: ['#d21034', '#009b48', '#f5c542', '#111111'], strip: ['#d21034', '#111111', '#009b48'], fx: ['candle', 'tw'], card: 20, art: 'kinara' }   // (Dec 26, Jamie: candles, not loose flames)
+  kwanzaa:     { tag: 'HAPPY KWANZAA', title: 'HAPPY KWANZAA', sub: '', c: ['#d21034', '#009b48', '#f5c542', '#111111'], strip: ['#d21034', '#111111', '#009b48'], fx: [], card: 20, art: 'kinara' }   // (Dec 26, Jamie: candles, not loose flames)
 };
 /* Kwanzaa (Dec 26 - Jan 1, Dec 24 2026 at Jamie's ask): the holiday look carries on past Christmas. One principle of the
    Nguzo Saba each day, one more candle lit on the kinara (the official order: the black center first, then left to right, the reds, then the greens).
@@ -18806,6 +18814,8 @@ function holidayApply(d) {
   var fx = $('holfx'), st = $('holstrip');
   if (hol.fw) { clearInterval(hol.fw); hol.fw = null; }
   fx.innerHTML = ''; st.style.display = 'none'; body.style.backgroundImage = '';
+  var kin = $('holkin');                          // (Dec 27, Jamie) Kwanzaa: the kinara in the background of every screen (no falling candles)
+  if (kin) { var kon = kwanzaaDay(d) > 0; kin.innerHTML = kon ? holArt('kwanzaa', HOLIDAYS.kwanzaa) : ''; kin.style.display = kon ? 'block' : 'none'; }
   if (!k) return k;
   var h = HOLIDAYS[k], c = h.c, sc = h.strip || c, html = '', i, R = Math.random;
   st.style.background = '-webkit-linear-gradient(left, ' + sc.join(', ') + ')'; st.style.background = 'linear-gradient(to right, ' + sc.join(', ') + ')'; st.style.display = 'block';

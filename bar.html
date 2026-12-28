@@ -1062,6 +1062,22 @@ function rpbMerge() {
   });
   S.games = out;
 }
+/* (Dec 27, Jamie) Kwanzaa (Dec 26 - Jan 1): the kinara faint in the background, like the other screens. */
+function kinaraBg() {
+  var d = new Date(), m = d.getMonth(), dd = d.getDate(), kd = m === 11 && dd >= 26 ? dd - 25 : (m === 0 && dd === 1 ? 7 : 0), el = $('kinbg');
+  if (!kd) { if (el) el.style.display = 'none'; return; }
+  if (!el) { el = document.createElement('div'); el.id = 'kinbg'; el.style.cssText = 'position:fixed;left:0;right:0;top:14vh;bottom:8vh;z-index:3;pointer-events:none;text-align:center;opacity:0.11'; document.body.appendChild(el); }
+  if (el.getAttribute('data-d') === String(kd)) return;
+  var lit = {}, ord = [3, 0, 1, 2, 4, 5, 6], kn = '', ci; for (ci = 0; ci < kd; ci++) lit[ord[ci]] = 1;
+  for (ci = 0; ci < 7; ci++) {
+    var cx = 60 + ci * 30, top = 70 + Math.abs(ci - 3) * 6, col = ci < 3 ? '#d21034' : ci > 3 ? '#009b48' : '#111111';
+    kn += '<rect x="' + (cx - 9) + '" y="' + top + '" width="18" height="' + (150 - top) + '" rx="3" fill="' + col + '"' + (ci === 3 ? ' stroke="#e8ecf4" stroke-width="2"' : '') + '/><line x1="' + cx + '" y1="' + (top - 7) + '" x2="' + cx + '" y2="' + top + '" stroke="#e8ecf4" stroke-width="2"/>';
+    if (lit[ci]) kn += '<path d="M' + cx + ' ' + (top - 30) + ' C' + (cx + 8) + ' ' + (top - 20) + ' ' + (cx + 7) + ' ' + (top - 10) + ' ' + cx + ' ' + (top - 8) + ' C' + (cx - 7) + ' ' + (top - 10) + ' ' + (cx - 8) + ' ' + (top - 20) + ' ' + cx + ' ' + (top - 30) + 'Z" fill="#ffb02e"/>';
+  }
+  el.innerHTML = '<svg viewBox="0 0 300 200" style="height:100%"><path d="M40 150 H260 Q258 166 240 168 H60 Q42 166 40 150Z" fill="#b07a3a"/><rect x="138" y="168" width="24" height="16" fill="#8a5a28"/><rect x="104" y="184" width="92" height="10" rx="4" fill="#b07a3a"/>' + kn + '</svg>';
+  el.setAttribute('data-d', String(kd)); el.style.display = 'block';
+}
+setInterval(function () { try { kinaraBg(); } catch (e) {} }, 60000); setTimeout(function () { try { kinaraBg(); } catch (e) {} }, 1500);
 function rehMerge() {
   if (!REH.on || !REH.g) return;
   for (var i = 0; i < S.games.length; i++) if (S.games[i].reh || S.games[i].id === REH.g.id) {

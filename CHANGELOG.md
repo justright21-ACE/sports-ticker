@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 27 2026: Kwanzaa, the kinara instead of falling candles
+- Jamie: no more falling candles. Through Kwanzaa (Dec 26 to Jan 1) every screen has the kinara faint in the background, with that night's candles lit (the main ticker behind its pages, the matchup screen, Matchup Stats, the bar screen). On the Sunday, Monday and Thursday night football screens it sits across the lower half of the faint night-game badge, and the page-wide one steps aside there. Approved from a mockup. TV-only: REFRESH TVs.
+
 ## Dec 27 2026: the red zone pulses in any game the lights follow
 - Jamie (Jaguars at Cowboys, Sunday night): a game the lights follow that isn't one of his (prime time, a premier game, one held with the remote) now makes the TV string lights pulse in the colors of the team inside the 20 (its jerseys: tonight's Cowboys at home in white, so white and navy) for as long as it's there, then back to the leader's glow. The bar lights still brighten in that team's colors. Your own teams are unchanged (the faint red pulse on your drive, steady on the other team's). Log: "red zone, TV lights pulse in the colors of the team inside the 20". lights.json "rz_watch_pulse": false goes back to the old way. Needs the tablet update.
 
