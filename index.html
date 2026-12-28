@@ -2046,6 +2046,19 @@
   @keyframes clinchIn { 0% { opacity: 0; transform: scale(0.85); } 5% { opacity: 1; transform: scale(1.03); } 8% { transform: scale(1); } 92% { opacity: 1; } 100% { opacity: 0; } }
   .ptv.mu .muwx.mukick { color: #f5b800; font-weight: 800; letter-spacing: 0.08vw; }
   .ptv.mu .muwx.mukick svg { width: 3.6vh; height: 2.4vh; margin-right: 0.8vw; vertical-align: -0.3vh; }
+  .rpmu { position: absolute; left: 0; right: 0; top: 60vh; text-align: center; } .rpmu table { margin: 0 auto; border-collapse: collapse; font-size: 4.2vh; font-weight: 700; color: #e8ecf5; }
+  .rpmu th { font-size: 2.4vh; color: #7d89a6; font-weight: 700; padding: 0 1.1vw 0.6vh; } .rpmu td { padding: 0.4vh 1.1vw; min-width: 2.2vw; } .rpmu td.t { text-align: left; color: #c4ced4; font-weight: 800; }
+  .rpmu .r { color: #fff; border-left: 0.3vh solid #3a4560; } .rpp { margin-top: 2.4vh; font-size: 3.2vh; color: #c9d0e0; } .rpk { margin-top: 1.4vh; font-size: 2.3vh; letter-spacing: 0.3vw; font-weight: 800; color: #f5b800; }
+  .rpn { margin-top: 1vh; font-size: 1.6vh; color: #5d6884; }
+  .rpst { display: flex; padding: 1vh 2vw; } .rpdv { flex: 1 1 0; margin: 0 1vw; } .rpdh { display: flex; font-size: 2.3vh; font-weight: 800; letter-spacing: 0.3vw; color: #9aa6c4; padding-bottom: 0.8vh; border-bottom: 0.3vh solid #3a4560; }
+  .rpdh { padding-left: 6.4vh; } .rpdh span, .rpr span { width: 4.6vw; text-align: right; } .rpdh { justify-content: flex-end; } .rpdh:first-letter { } .rpr { display: flex; align-items: center; height: 8.6vh; font-size: 3.4vh; }
+  .rpr .logo { width: 5vh; height: 5vh; margin-right: 1.2vw; } .rpr .logo img { width: 100%; height: 100%; } .rpr b { flex: 1 1 auto; min-width: 0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rpr.me b { color: #c4ced4; } .rpr.me { background: rgba(196,206,212,0.10); border-radius: 0.8vh; }
+  .rpld { padding: 0 2vw; } .rplg { display: flex; align-items: flex-start; margin-bottom: 1.6vh; width: 100%; } .rplh { width: 5vw; font-size: 4vh; font-weight: 800; color: #9aa6c4; padding-top: 3vh; }
+  .rpcats { flex: 1 1 0; min-width: 0; display: flex; } .rpcat { flex: 1 1 0; min-width: 0; margin: 0 0.6vw; } .rpcat i { display: block; font-style: normal; font-size: 1.9vh; font-weight: 800; letter-spacing: 0.25vw; color: #f5b800; margin-bottom: 0.6vh; }
+  .rpcat div { display: flex; font-size: 2.3vh; height: 3.7vh; align-items: center; } .rpcat div span { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rpcat div small { color: #7d89a6; }
+  .rpcat div b { margin-left: 0.4vw; } .rpcat div.me span { color: #c4ced4; font-weight: 700; } .rpsox { font-size: 2.4vh; color: #c9d0e0; } .rpsox i { font-style: normal; font-weight: 800; color: #c4ced4; letter-spacing: 0.3vw; margin-right: 1vw; }
+  .rpsox span { margin-right: 1.6vw; } .rpnote { padding: 1.2vh 3vw 0; font-size: 1.6vh; color: #6a7590; }
   .bhmp { padding: 5vh 6vw 0; } .bhmw { font-size: 2.6vh; font-weight: 800; letter-spacing: 0.5vw; color: #f5b800; margin-bottom: 2.4vh; }
   .bhmh { font-size: 6.2vh; line-height: 1.18; font-weight: 800; color: #fff; } .bhmh em { font-style: normal; color: #f5b800; }
   .bhmr { display: flex; margin-top: 5vh; } .bhmr div { margin-right: 5vw; } .bhmr b { display: block; font-size: 6vh; font-weight: 800; color: #4cd07d; } .bhmr span { font-size: 2.6vh; color: #c9d0e0; }
@@ -7932,13 +7945,16 @@ function muPages() {
   var mbf = muBest();                                                  // football first, always: any football game on (the best of them), before the game of the day
   if (mbf && mbf.g.live && (mbf.lg === 'nfl' || mbf.lg === 'ncaaf')) return [muPage(mbf, 60)];
   var gd = CONFIG.gotd ? gotdPick() : null;                            // no football on: the game of the day
+  var rpS = null; try { rpS = rpSoxLive(); } catch (e) {}              // (Dec 27) the 2005 replay's Sox game, after football and a live real game
   var tonight = up.length && ymd(parseDate(up[0].g.date)) === ymd(new Date()) ? up[0] : null;
   if (!tonight) for (i = 0; i < all.length; i++) {                     // any football later today (the earliest)
     var tg = all[i].g;
     if ((all[i].lg === 'nfl' || all[i].lg === 'ncaaf') && !tg.live && !isFinal(tg) && parseDate(tg.date).getTime() > now && ymd(parseDate(tg.date)) === ymd(new Date()) &&
         (!tonight || parseDate(tg.date) < parseDate(tonight.g.date))) tonight = all[i];
   }
-  if (tonight && !(gd && gd.g.live && parseDate(tonight.g.date).getTime() - now > 60 * 60000)) return [muPage(tonight, 60)];   // football later today beats it (a live game of the day keeps the screen until the hour before kickoff)
+  if (tonight && !((gd && gd.g.live || rpS) && parseDate(tonight.g.date).getTime() - now > 60 * 60000)) return [muPage(tonight, 60)];
+  if (gd && gd.g.live) return [muPage(gd, 60)];
+  if (rpS) return [muPage(rpS, 60)];   // football later today beats it (a live game of the day keeps the screen until the hour before kickoff)
   if (gd) return [muPage(gd, 60)];
   if (up.length) return [muPage(up[0], 60)];                           // nothing on: the next one, with its kickoff time
   if (off) return [];
@@ -8278,6 +8294,7 @@ function muDecorate(pg) {                       // the real helmets on the big s
   var pv = $('cards').querySelector('.ptv');
   if (!pv) return;
   pv.className += ' mu mu-' + pg.lg;
+  if (pg.game.rp && pg.game.raw) { try { pv.insertAdjacentHTML('beforeend', rpMuHTML(pg.game)); } catch (e) {} return; }   // (Dec 27) the 2005 replay: line score + pitchers
   try { var stk = stakesHTML(pg.game, pg.lg); if (stk) pv.insertAdjacentHTML('beforeend', stk); } catch (e) {}
   var sides = ['away', 'home'];
   if (pg.game.live || isFinal(pg.game)) {                               // during and after the game: the line under the clock (as of kickoff), where it opened, who's covering
@@ -9050,6 +9067,7 @@ function loadPtDetails(cb) {
   for (var jn = 0; jn < nbc.length; jn++) { games.push(nbc[jn]); path[nbc[jn].id] = 'basketball/nba'; }
   var fvd = favScreenGames(), FAVPATH = { nfl: 'football/nfl', nba: 'basketball/nba', nhl: 'hockey/nhl' };
   for (var fk = 0; fk < fvd.length; fk++) if (FAVPATH[fvd[fk].lg]) { games.push(fvd[fk].g); path[fvd[fk].g.id] = FAVPATH[fvd[fk].lg]; }
+  games = games.filter(function (g) { return !g.rp; });              // (Dec 27) the 2005 replay has no ESPN game feed
   var closeIds = {}, cg = closeGames('nfl').concat(closeGames('ncaaf'));
   for (var cj = 0; cj < cg.length; cj++) closeIds[cg[cj].id] = 1;
   function step() {
@@ -16869,6 +16887,7 @@ function parseStandings(lg, data) {
   return screens;
 }
 function standingsPages(lg) {
+  if (lg === 'mlb' && rpOn()) return rpPages();                        // (Dec 27) the 2005 replay's standings and leaders
   var c = standCache[lg], out = [];
   if (!c || !standingsDay() || !standingsOpen(lg) || seasonOver(lg) || !standingsSeason(lg) || lg === 'ncaab' || lg === 'ufc') return out;
   for (var i = 0; i < c.screens.length; i++)
@@ -17619,6 +17638,132 @@ function bhmHTML() {
   if (B.row && B.row.length) { h += '<div class="bhmr">'; for (var i = 0; i < B.row.length && i < 3; i++) h += '<div><b>' + esc(B.row[i][0]) + '</b><span>' + esc(B.row[i][1]) + '</span></div>'; h += '</div>'; }
   return h + '<div class="bhms"></div></div>';
 }
+/* ---- (Dec 27, Jamie) THE 2005 REPLAY: with MLB locked out, the White Sox's 2005 World Series season plays again, day by
+   day, on the same weekday (2005 + 8,036 days: Opening Night Sun Apr 3, 2005 = Sun Apr 4, 2027; the clincher Wed Oct 26 =
+   Wed Oct 27). Every game of that day goes into the MLB list as if it were live: it starts at its 2005 first-pitch time
+   (Central) and fills in half-inning by half-inning over its real length, then goes final; last night's finals stay until
+   noon. Standings and league leaders are as of that morning in 2005 (data/replay2005, built from Retrosheet by
+   tools/replay2005/build.py). The Samsung shows the Sox game when no football or other real game is on. It stops for good
+   once real 2027 MLB games are played (from Mar 20). ?replay=0 off; ?replay=YYYY-MM-DD shows that 2005 date now. ---- */
+var RP = { day: {}, real: false, at: {} };
+try { RP.real = window.localStorage.getItem('fcw_rpreal') === '1'; } catch (e) {}
+var RP_SHIFT = 8036 * 86400000;
+function rpQ() { var m = /[?&]replay=([0-9-]+|0)/.exec(window.location.search); return m ? m[1] : ''; }
+function rp05(d) {                                      // the 2005 date for a 2027 day ("20050403"), or ''
+  var q = rpQ(); if (q && q !== '0') return q.replace(/-/g, '');
+  var t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12).getTime() - RP_SHIFT, o = new Date(t);
+  return o.getFullYear() + pad(o.getMonth() + 1) + pad(o.getDate());
+}
+function rpOn() {
+  if (rpQ() === '0' || CONFIG.leagues.indexOf('mlb') < 0) return false;
+  if (rpQ()) return true;
+  if (RP.real) return false;
+  var n = new Date(), a = new Date(2027, 3, 4).getTime(), b = new Date(2027, 9, 28).getTime();
+  return n.getTime() >= a && n.getTime() < b;
+}
+function rpLoad(k) {
+  if (RP.day[k] || (RP.at[k] && new Date().getTime() - RP.at[k] < 600000)) return RP.day[k] || null;
+  RP.at[k] = new Date().getTime();
+  getJSON('data/replay2005/' + k + '.json', function (err, d) { if (!err && d && d.games) RP.day[k] = d; else RP.day[k] = { games: [], none: true }; });
+  return null;
+}
+function rpWhen(base, ct) { var p = String(ct || '18:05').split(':'); return new Date(base.getFullYear(), base.getMonth(), base.getDate(), +p[0], +p[1]); }
+function rpEvent(x, day, base, now) {                   // one 2005 game as an ESPN scoreboard event, as it stands right now
+  var start = rpWhen(base, x.ct), dur = (x.mins || 175) * 60000, H = x.ls[0].length + x.ls[1].length, st = 'pre', k = 0;
+  if (now >= start.getTime() + dur) { st = 'post'; k = H; } else if (now >= start.getTime()) { st = 'in'; k = Math.min(H - 1, Math.floor((now - start.getTime()) / dur * H)); }
+  var aI = Math.ceil(k / 2), hI = Math.floor(k / 2), sum = function (L, n) { var t = 0; for (var i = 0; i < n && i < L.length; i++) t += L[i]; return t; };
+  var as = sum(x.ls[0], aI), hs = sum(x.ls[1], hI), inn = Math.floor(k / 2) + 1, innN = Math.max(x.ls[0].length, 9);
+  if (st === 'post') { as = x.as; hs = x.hs; }
+  var rec = function (t) { for (var i = 0; i < day.std.length; i++) for (var j = 0; j < day.std[i].teams.length; j++) if (day.std[i].teams[j][0] === t) return day.std[i].teams[j][1] + '-' + day.std[i].teams[j][2]; return ''; };
+  var team = function (t) { var n = (day.names && day.names[t]) || [t, t]; return { abbreviation: t, displayName: n[0] + ' ' + n[1], shortDisplayName: n[1], name: n[1], location: n[0], logo: 'https://a.espncdn.com/i/teamlogos/mlb/500/' + t.toLowerCase() + '.png' }; };
+  var ls = function (L, n) { var o = []; for (var i = 0; i < n && i < L.length; i++) o.push({ value: L[i], displayValue: String(L[i]) }); return o; };
+  var det = st === 'pre' ? '' : st === 'post' ? ('Final' + (innN > 9 ? '/' + innN : '')) : ((k % 2 ? 'Bot ' : 'Top ') + ordinal(inn));
+  return { id: 'rp' + x.id, date: start.toISOString(), season: { year: 2005, type: x.post ? 3 : 2 },
+    status: { period: st === 'pre' ? 0 : (st === 'post' ? innN : inn), displayClock: '0:00', type: { state: st, completed: st === 'post', shortDetail: det, detail: det, description: st === 'post' ? 'Final' : st === 'in' ? 'In Progress' : 'Scheduled' } },
+    competitions: [{ notes: x.post ? [{ headline: '2005 ' + x.post }] : [], broadcasts: [],
+      competitors: [{ homeAway: 'away', score: st === 'pre' ? '' : String(as), records: [{ summary: rec(x.a) }], team: team(x.a), linescores: ls(x.ls[0], aI) },
+                    { homeAway: 'home', score: st === 'pre' ? '' : String(hs), records: [{ summary: rec(x.h) }], team: team(x.h), linescores: ls(x.ls[1], hI) }] }],
+    rp: { wp: x.wp, lp: x.lp, sv: x.sv, asp: x.asp, hsp: x.hsp, att: x.att, k: k, H: H } };
+}
+function rpGames() {                                    // today's replayed games, plus last night's finals until noon
+  var now = new Date(), out = [], tk = rp05(now), yd = new Date(now.getTime() - 86400000), yk = rp05(yd);
+  var T = rpLoad(tk), Y = now.getHours() < 12 && !rpQ() ? rpLoad(yk) : null;
+  var add = function (D, base) { if (!D || !D.games) return; for (var i = 0; i < D.games.length; i++) { var ev = rpEvent(D.games[i], D, base, now.getTime()), g = fromEspn(ev, 'mlb'); if (!g) continue; g.raw = ev; g.rp = ev.rp; out.push(g); } };
+  add(Y, yd); add(T, now);
+  return out;
+}
+function rpMerge(lg, res) {                             // after every MLB refresh: the replay takes the list while it's on
+  if (lg !== 'mlb' || !res) return;
+  var real = res.games || [], cut = new Date(2027, 2, 20).getTime(), i;
+  for (i = 0; i < real.length; i++) if (!real[i].rp && (real[i].live || isFinal(real[i])) && parseDate(real[i].date).getTime() >= cut && !/postpon|cancel/i.test(real[i].status + ' ' + real[i].detail)) {
+    if (!RP.real && !rpQ()) { RP.real = true; try { window.localStorage.setItem('fcw_rpreal', '1'); } catch (e) {} }   // real baseball is back: the replay steps aside for good
+  }
+  if (!rpOn()) { LEAGUE_NAMES.mlb = 'MLB'; return; }
+  var L = rpGames();
+  if (!L.length && !RP.day[rp05(new Date())]) return;
+  res.games = L; res.label = '2005 Replay'; LEAGUE_NAMES.mlb = 'MLB 2005';
+}
+setInterval(function () { try { if (rpOn() && state.data.mlb) rpMerge('mlb', state.data.mlb); } catch (e) {} }, 30000);   // the innings move on between refreshes
+function rpToday() { return RP.day[rp05(new Date())] || null; }
+function rpPages() {
+  var D = rpToday(); if (!D || !D.std) return [];
+  return [{ lg: 'mlb', rpstd: 'AL', hold: CONFIG.standingsHoldSec, num: 'rpAL', of: 1, games: [] }, { lg: 'mlb', rpstd: 'NL', hold: CONFIG.standingsHoldSec, num: 'rpNL', of: 1, games: [] },
+          { lg: 'mlb', rplead: true, hold: CONFIG.standingsHoldSec + 4, num: 'rpld', of: 1, games: [] }];
+}
+function rpDate05() { var k = rp05(new Date()); return new Date(+k.slice(0, 4), +k.slice(4, 6) - 1, +k.slice(6, 8)).toDateString().replace(/^(\w+) (\w+) 0?(\d+) (\d+)$/, '$1, $2 $3, $4'); }
+var RP_NOTE = 'The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at www.retrosheet.org.';
+function rpStdHTML(lg) {
+  var D = rpToday(); if (!D) return '';
+  var h = '<div class="rpst">';
+  for (var i = 0; i < D.std.length; i++) {
+    if (D.std[i].div.indexOf(lg) !== 0) continue;
+    var T = D.std[i].teams, top = T[0];
+    h += '<div class="rpdv"><div class="rpdh">' + esc(D.std[i].div.toUpperCase()) + '<span>W</span><span>L</span><span>GB</span></div>';
+    for (var j = 0; j < T.length; j++) {
+      var gb = ((top[1] - T[j][1]) + (T[j][2] - top[2])) / 2, nmT = (D.names && D.names[T[j][0]]) ? D.names[T[j][0]][1] : T[j][0];
+      h += '<div class="rpr' + (T[j][0] === 'CHW' ? ' me' : '') + '">' + logoHTML({ abbreviation: T[j][0] }, 'mlb') + '<b>' + esc(nmT) + '</b><span>' + T[j][1] + '</span><span>' + T[j][2] + '</span><span>' + (gb ? (gb % 1 ? gb.toFixed(1) : gb) : '\u2013') + '</span></div>';
+    }
+    h += '</div>';
+  }
+  return h + '</div><div class="rpnote">' + esc(RP_NOTE) + '</div>';
+}
+function rpLeadHTML() {
+  var D = rpToday(); if (!D || !D.lead) return '';
+  var cats = [['HR', 'HOME RUNS'], ['AVG', 'BATTING AVG'], ['RBI', 'RBI'], ['W', 'WINS'], ['ERA', 'ERA'], ['SV', 'SAVES']], h = '<div class="rpld">';
+  ['AL', 'NL'].forEach(function (lg) {
+    h += '<div class="rplg"><div class="rplh">' + lg + '</div><div class="rpcats">';
+    cats.forEach(function (c) {
+      var L = (D.lead[lg] || {})[c[0]] || []; h += '<div class="rpcat"><i>' + c[1] + '</i>';
+      for (var i = 0; i < L.length && i < 3; i++) h += '<div' + (L[i][1] === 'CHW' ? ' class="me"' : '') + '><span>' + esc(L[i][0]) + ' <small>' + esc(L[i][1]) + '</small></span><b>' + esc(L[i][2]) + '</b></div>';
+      h += '</div>';
+    });
+    h += '</div></div>';
+  });
+  if (D.sox && D.sox.length) h += '<div class="rpsox"><i>WHITE SOX</i>' + D.sox.map(function (x) { return '<span>' + esc(x[0]) + ' <b>' + (x[2] ? ('.' + ('00' + Math.round(x[1] / x[2] * 1000)).slice(-3)) : '') + ' \u00b7 ' + x[3] + ' HR \u00b7 ' + x[4] + ' RBI</b></span>'; }).join('') + '</div>';
+  return h + '</div><div class="rpnote">' + esc(RP_NOTE) + '</div>';
+}
+function rpMuHTML(g) {                                 // under the score: the inning-by-inning line, the pitchers, the crowd
+  var ev = g.raw, C = ev.competitions[0].competitors, R = g.rp, fin = isFinal(g), N = 9, i, h = '<div class="rpmu">';
+  var src = null, D = rpToday(), Y = null; for (var k in RP.day) if (RP.day.hasOwnProperty(k) && RP.day[k].games) for (i = 0; i < RP.day[k].games.length; i++) if ('rp' + RP.day[k].games[i].id === ev.id) src = RP.day[k].games[i];
+  if (src) N = Math.max(9, src.ls[0].length);
+  h += '<table><tr><th></th>'; for (i = 1; i <= N; i++) h += '<th>' + i + '</th>'; h += '<th class="r">R</th>' + (fin && src ? '<th>H</th><th>E</th>' : '') + '</tr>';
+  for (var sd = 0; sd < 2; sd++) {
+    var c = C[sd], L = c.linescores || []; h += '<tr><td class="t">' + esc(c.team.abbreviation) + '</td>';
+    for (i = 0; i < N; i++) h += '<td>' + (i < L.length ? L[i].displayValue : (fin && sd === 1 && src && i >= src.ls[1].length && i < src.ls[0].length ? 'X' : '')) + '</td>';
+    h += '<td class="r">' + esc(c.score || '0') + '</td>' + (fin && src ? '<td>' + src.he[sd] + '</td><td>' + src.he[2 + sd] + '</td>' : '') + '</tr>';
+  }
+  h += '</table><div class="rpp">' + (fin ? 'W: ' + esc(R.wp) + ' \u00b7 L: ' + esc(R.lp) + (R.sv ? ' \u00b7 S: ' + esc(R.sv) : '') : 'Starters: ' + esc(R.asp) + ' vs ' + esc(R.hsp)) + '</div>';
+  var note = (ev.competitions[0].notes[0] || {}).headline || '';
+  return h + '<div class="rpk">' + esc((note ? note.toUpperCase() + ' \u00b7 ' : '2005 REPLAY \u00b7 ') + rpDate05() + (fin && R.att ? ' \u00b7 ' + R.att.toLocaleString() + ' fans' : '')) + '</div><div class="rpn">Retrosheet</div></div>';
+}
+function rpSoxLive() {                                  // the matchup screen: the replayed Sox game (live, or just over: 20 minutes)
+  if (!rpOn() || !state.data.mlb) return null;
+  var G = state.data.mlb.games || [], now = new Date().getTime();
+  for (var i = 0; i < G.length; i++) { var g = G[i]; if (!g.rp || (g.teams.away.abbreviation !== 'CHW' && g.teams.home.abbreviation !== 'CHW')) continue;
+    if (g.live) return { g: g, lg: 'mlb' };
+    if (isFinal(g) && now - parseDate(g.date).getTime() < ((g.rp.H || 18) / 18 * 200 + 20) * 60000 && now - parseDate(g.date).getTime() > 0) return { g: g, lg: 'mlb' }; }
+  return null;
+}
 function rootPage() { var R = null; try { R = rootGuide(); } catch (e) {} return R && R.rows.length ? [{ lg: 'nfl', root: true, hold: CONFIG.standingsHoldSec + 8, num: 'root', of: 1, games: [] }] : []; }
 function rootHTML() {
   var R = rootGuide(); if (!R || !R.rows.length) return '';
@@ -18240,6 +18385,12 @@ function renderPage() {
     try { $('cards').innerHTML = bhmHTML(); } catch (err) { $('cards').innerHTML = ''; }
     return;
   }
+  if (pg.rpstd || pg.rplead) {
+    renderTabs(pg.lg);
+    $('heading').innerHTML = '<span class="lg">MLB 2005</span><span class="sub">' + (pg.rplead ? 'League leaders' : (pg.rpstd === 'AL' ? 'American League' : 'National League') + ' standings') + ' \u00b7 the morning of ' + esc(rpDate05()) + '</span>';
+    try { $('cards').innerHTML = pg.rplead ? rpLeadHTML() : rpStdHTML(pg.rpstd); } catch (err) { $('cards').innerHTML = ''; }
+    return;
+  }
   if (pg.bubble) {
     renderTabs(pg.lg);
     $('heading').innerHTML = '<span class="lg">COLLEGE BASKETBALL</span><span class="sub">' + (pg.bubble === 'full' ? 'Bubble Watch \u00b7 who\u2019s in, who\u2019s sweating' : 'Wisconsin\u2019s tournament outlook') + '</span>';
@@ -18829,6 +18980,7 @@ function refreshAll() {
             res.games[k].sit = ex.sit || '';
             if (res.games[k].live) anyLive = true;
           }
+          try { rpMerge(lg, res); } catch (e) {}                       // (Dec 27) the 2005 replay
           state.data[lg] = res;
           try { rehMerge(lg); } catch (e) {}                           // (Dec 26) the dress rehearsal's game stays in the list
           try { hubFix(); } catch (e) {}                               // a score the tablet already sent stays (one trigger)

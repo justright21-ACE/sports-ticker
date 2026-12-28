@@ -410,6 +410,7 @@ function loadGames(cb) {
       if (--left === 0) {
         S.fail = bad && !out.length ? S.fail + 1 : 0;
         if (out.length || !bad) { S.games = out; S.dataAt = now(); }
+        try { rpbMerge(); } catch (e) {}                 // (Dec 27) the 2005 replay
         rehMerge();                                                   // (Dec 26) the dress rehearsal's made-up game stays in
         out.forEach(function (g) {                                   // when each game ended (seen live: when it went final; else a guess)
           if (g.state === 'in') S.liveSeen[g.id] = 1;
@@ -1032,6 +1033,34 @@ function rehPull() {
     g.reh = true; REH.g = g;
     rehMerge(); redraw();
   });
+}
+/* (Dec 27, Jamie) The 2005 replay (MLB locked out): the White Sox's 2005 season, same weekday (2005 + 8,036 days),
+   Apr 4 to Oct 27, 2027, game by game as if live (data/replay2005, from Retrosheet). Gone for good once real 2027 games
+   are played. The main ticker does the same; this keeps the bar's scoreboard in step. ?replay=0 off. */
+var RPB = { d: null, k: '', at: 0, real: false };
+try { RPB.real = window.localStorage.getItem('fcw_rpreal') === '1'; } catch (e) {}
+function rpbOn() { var t = now(); return !/[?&]replay=0/.test(window.location.search) && !RPB.real && t >= new Date(2027, 3, 4).getTime() && t < new Date(2027, 9, 28).getTime(); }
+function rpbMerge() {
+  var i, real = S.games.filter(function (g) { return g.lg === 'mlb'; });
+  for (i = 0; i < real.length; i++) if (real[i].t >= new Date(2027, 2, 20).getTime() && (real[i].state === 'in' || real[i].state === 'post') && !/postpon|cancel/i.test(real[i].detail)) { RPB.real = true; try { window.localStorage.setItem('fcw_rpreal', '1'); } catch (e) {} }
+  if (!rpbOn()) return;
+  var d = new Date(), o = new Date(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12).getTime() - 8036 * 86400000), k = o.getFullYear() + ('0' + (o.getMonth() + 1)).slice(-2) + ('0' + o.getDate()).slice(-2);
+  if (RPB.k !== k && now() - RPB.at > 300000) { RPB.at = now(); getJSON(BASE + 'data/replay2005/' + k + '.json', function (err, D) { if (!err && D && D.games) { RPB.d = D; RPB.k = k; } }); }
+  if (RPB.k !== k || !RPB.d) return;
+  var D = RPB.d, out = S.games.filter(function (g) { return g.lg !== 'mlb'; }), t = now();
+  var rec = function (ab) { for (var a = 0; a < D.std.length; a++) for (var b = 0; b < D.std[a].teams.length; b++) if (D.std[a].teams[b][0] === ab) return D.std[a].teams[b][1] + '-' + D.std[a].teams[b][2]; return ''; };
+  D.games.forEach(function (x) {
+    var p = String(x.ct || '18:05').split(':'), st0 = new Date(d.getFullYear(), d.getMonth(), d.getDate(), +p[0], +p[1]).getTime(), dur = (x.mins || 175) * 60000;
+    var H = x.ls[0].length + x.ls[1].length, kk = t >= st0 + dur ? H : t >= st0 ? Math.min(H - 1, Math.floor((t - st0) / dur * H)) : 0, state = t >= st0 + dur ? 'post' : t >= st0 ? 'in' : 'pre';
+    var sum = function (L, n) { var r = 0; for (var q = 0; q < n && q < L.length; q++) r += L[q]; return r; };
+    var team = function (ab, side) { var n = (D.names && D.names[ab]) || [ab, ab]; return { homeAway: side, score: state === 'pre' ? '' : String(state === 'post' ? (side === 'away' ? x.as : x.hs) : sum(x.ls[side === 'away' ? 0 : 1], side === 'away' ? Math.ceil(kk / 2) : Math.floor(kk / 2))), records: [{ summary: rec(ab) }],
+      team: { abbreviation: ab, shortDisplayName: n[1], displayName: n[0] + ' ' + n[1], name: n[1], location: n[0] } }; };
+    var inn = Math.floor(kk / 2) + 1, det = state === 'pre' ? '' : state === 'post' ? 'Final' : ((kk % 2 ? 'Bot ' : 'Top ') + inn);
+    var g = parseEv('mlb', { id: 'rp' + x.id, date: new Date(st0).toISOString(), season: { type: x.post ? 3 : 2 }, status: { period: state === 'pre' ? 0 : inn, displayClock: '', type: { state: state, shortDetail: det } },
+      competitions: [{ competitors: [team(x.a, 'away'), team(x.h, 'home')], broadcasts: [], notes: x.post ? [{ headline: '2005 ' + x.post }] : [{ headline: '2005 Replay' }] }] });
+    if (g) { g.rp = true; out.push(g); }
+  });
+  S.games = out;
 }
 function rehMerge() {
   if (!REH.on || !REH.g) return;

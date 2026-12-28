@@ -3568,6 +3568,49 @@ class Watcher:
             threading.Thread(target=self.say, daemon=True).start()   # the TV pages slow down / speed up with it
         return on
 
+    async def replay_loop(self):
+        """(Dec 27, Jamie) The 2005 replay (MLB locked out): the TV pages replay the White Sox's 2005 season day by day on the
+        same weekday (2005 + 8,036 days, Apr 4 to Oct 27, 2027). Here: the White Sox win show on the lights when a replayed
+        Sox game ends in a win (at its 2005 start time plus its real length), and a double show for the World Series clincher
+        (Wed Oct 27, 2027 = Oct 26, 2005). It stops for good once real 2027 MLB games are played (the screens and this agree:
+        a live or final MLB game from Mar 20 on). lights.json "replay": false turns it off."""
+        done = set()
+        while True:
+            await asyncio.sleep(60)
+            try:
+                if self.cfg.get('replay') is False or self.cfg.get('replay_over'):
+                    continue
+                now = datetime.datetime.now()
+                if not (datetime.datetime(2027, 4, 4) <= now < datetime.datetime(2027, 10, 28)):
+                    continue
+                d05 = (datetime.datetime(now.year, now.month, now.day, 12) - datetime.timedelta(days=8036)).strftime('%Y%m%d')
+                body, ct, _, code = await asyncio.to_thread(SITE_COPY.get, 'data/replay2005/%s.json' % d05)
+                if code != 200 or not body:
+                    continue
+                day = json.loads(body)
+                for g in day.get('games', []):
+                    if 'CHW' not in (g.get('a'), g.get('h')) or g['id'] in done:
+                        continue
+                    hh, mm = [int(x) for x in str(g.get('ct') or '18:05').split(':')]
+                    end = datetime.datetime(now.year, now.month, now.day, hh % 24, mm) + datetime.timedelta(minutes=int(g.get('mins') or 175))
+                    if now < end:
+                        continue
+                    done.add(g['id'])
+                    if (now - end).total_seconds() > 15 * 60:
+                        continue                                       # (a restart later in the day doesn't replay old shows)
+                    sox = g['as'] > g['hs'] if g['a'] == 'CHW' else g['hs'] > g['as']
+                    log('2005 replay: %s %d, %s %d (%s)%s' % (g['a'], g['as'], g['h'], g['hs'], g.get('post') or 'regular season', ' : White Sox win' if sox else ''))
+                    if not sox or (self.movie and time.time() < self.movie) or self.held() or self.off:
+                        continue
+                    team = {'abbreviation': 'CHW', 'color': '27251f', 'alternateColor': 'c4ced4'}
+                    big = g.get('post') == 'World Series' and g['id'] == 'HOU200510260'
+                    self.add('mlb', 'rp:' + g['id'], team, 'WORLD SERIES CHAMPIONS (2005)' if big else 'WHITE SOX WIN (2005 replay)', 'win', 0)
+                    if big:
+                        await asyncio.sleep(25)
+                        self.add('mlb', 'rp2:' + g['id'], team, 'WORLD SERIES CHAMPIONS (2005)', 'win', 0)
+            except Exception as e:
+                log('2005 replay: %s' % e)
+
     async def away_loop(self):
         """Checks away hours every minute, and tells the TV pages every 10 minutes while away."""
         last = 0
@@ -4081,6 +4124,14 @@ class Watcher:
                     data = await asyncio.to_thread(get_json, ESPN + path + '/scoreboard' + q + '&_=%d' % int(now // 5))   # (a fresh copy, not a cached one)
                     if lg == 'nfl' and REH[0]:
                         data.setdefault('events', []).append(REH[0])           # (Dec 26) the dress rehearsal's made-up game
+                    if lg == 'mlb' and not self.cfg.get('replay_over'):    # (Dec 27) real 2027 games played: the 2005 replay is over for good
+                        for ev in data.get('events', []):
+                            st = ((ev.get('status') or {}).get('type') or {})
+                            if str(ev.get('date', '')) >= '2027-03-20' and st.get('state') in ('in', 'post') and not re.search(r'postpon|cancel', str(st.get('description', '')), re.I):
+                                self.cfg['replay_over'] = True
+                                save_cfg(self.cfg)
+                                log('2005 replay: real MLB games are back; the replay is over')
+                                break
                     if lg == 'ncaaf' and self.cfg['big_games']:
                         fx = self.focused()
                         data.setdefault('events', []).extend(await asyncio.to_thread(fcs_big, fx['id'] if fx and fx['lg'] == 'ncaaf' else ''))   # the SWAC title game, the Celebration Bowl, the FCS title game
@@ -4614,7 +4665,7 @@ async def cmd_run():
         log('sound: on (%s, volume %s)%s' % (cfg.get('sound_mode', 'all'), cfg.get('sound_volume', 9), '' if w.sound.tools() else ' but the Termux:API tools are missing: pkg install termux-api'))
     jobs = [('the score checks', w.poll), ('the light shows', w.shows), ('records', w.records), ('updates', w.updates), ('the remote', w.remote), ('Ronaldo', w.cr7),
             ('fights', w.fights), ('Illinois', w.illinois), ('the NFL table', w.nfl_table), ('the glow', w.glow_loop), ('trackers', w.trackers),
-            ('milestones', w.milestones), ('away hours', w.away_loop), ('sound', w.sound_loop), ('the health check', w.health), ('the bar switch', w.bar_switch), ('the TV checks', w.tvs_loop), ('the dress rehearsal', w.reh_loop)]
+            ('milestones', w.milestones), ('away hours', w.away_loop), ('2005 replay', w.replay_loop), ('sound', w.sound_loop), ('the health check', w.health), ('the bar switch', w.bar_switch), ('the TV checks', w.tvs_loop), ('the dress rehearsal', w.reh_loop)]
     await asyncio.gather(*[supervise(w, nm, fn) for nm, fn in jobs])
 
 
