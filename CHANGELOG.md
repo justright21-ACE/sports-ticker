@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 27 2026: screens fix restarts a stuck adb by itself
+- Jamie's bar Chromecast fix: `screens fix bar 36199` timed out until `adb kill-server`; then `screens fix bar 44011` said "FIXED: port 5555 open again". Now when the connect times out, `screens fix <name> <port>` restarts adb and tries again on its own, so after a Chromecast restart it's still just: Wireless debugging On, `screens fix <name> <port on screen>`, Wireless debugging back to Disabled.
+
 ## Dec 27 2026: Chromecast after a restart: one short command (the automatic search is off)
 - Jamie's test (bar Chromecast unplugged and back): "open ports none (66 s)". A restarted Chromecast turns Wireless debugging off, so there's no port for the tablet to find, and the search cost a minute each time (it would have repeated every 10 minutes all night for a Chromecast that's off). The automatic search is now off (lights.json "auto_reopen": true brings it back). After a restart: on that Chromecast, Settings > System > Developer options > Wireless debugging: On, then on the tablet `python fancave_lights.py screens fix bar <the port shown under IP address & Port>` (main / stats / bar). It connects, reopens 5555 and checks it; Wireless debugging can go back off after. `screens fix` alone says which Chromecast needs it.
 

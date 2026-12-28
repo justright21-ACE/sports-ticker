@@ -4924,6 +4924,9 @@ def main():
             else:
                 ip = sc[k].split(':')[0]; dev = '%s:%s' % (ip, a[2])
                 c = _adb(['connect', dev], 10)
+                if 'timed out' in c or c.startswith('ERR'):                 # (Dec 27: adb itself was stuck; kill-server fixed it) restart adb, try again
+                    _adb(['kill-server'], 10); _adb(['start-server'], 15)
+                    c = _adb(['connect', dev], 15)
                 if 'connected' not in c or 'failed' in c or 'unable' in c:
                     print('%s: NOT DONE: %s (is that the port under IP address & Port, with Wireless debugging still on? if it asks, pair again: Pair device with pairing code)' % (SCREEN_NAME[k], c[:80]))
                 else:
