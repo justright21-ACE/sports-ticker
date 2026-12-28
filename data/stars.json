@@ -1,298 +1,6 @@
 {
- "updated": "2026-12-27T21:07:09.743766+00:00",
+ "updated": "2026-12-28T20:24:07.720204+00:00",
  "nfl": {
-  "401873153": {
-   "date": "2026-12-27T21:25Z",
-   "name": "SF @ KC",
-   "marquee": true,
-   "matchups": [
-    {
-     "kind": "QB VS QB",
-     "a": {
-      "id": "4361741",
-      "name": "Brock Purdy",
-      "pos": "QB",
-      "jersey": "13",
-      "team": "SF",
-      "teamName": "San Francisco 49ers",
-      "teamNick": "49ers",
-      "color": "aa0000",
-      "alt": "b3995d",
-      "years": 4,
-      "age": 26,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4361741.png",
-      "score": 1.61,
-      "star": 1.25,
-      "known": 0.36,
-      "ranks": {
-       "passingYards": 11,
-       "rushingYards": 57,
-       "passingTouchdowns": 2
-      },
-      "season": {
-       "completions": "275",
-       "passingAttempts": "385",
-       "completionPct": "71.4",
-       "passingYards": "3,476",
-       "yardsPerPassAttempt": "9.0",
-       "passingTouchdowns": "32",
-       "interceptions": "6",
-       "longPassing": "82",
-       "sacks": "20",
-       "QBRating": "120.4",
-       "rushingAttempts": "56",
-       "rushingYards": "275",
-       "yardsPerRushAttempt": "4.9",
-       "rushingTouchdowns": "2",
-       "longRushing": "35"
-      },
-      "first": "Brock",
-      "last": "Purdy",
-      "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/4361741.png",
-       "kind": "head",
-       "credit": ""
-      }
-     },
-     "b": {
-      "id": "3139477",
-      "name": "Patrick Mahomes",
-      "pos": "QB",
-      "jersey": "15",
-      "team": "KC",
-      "teamName": "Kansas City Chiefs",
-      "teamNick": "Chiefs",
-      "color": "e31837",
-      "alt": "ffb612",
-      "years": 9,
-      "age": 31,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3139477.png",
-      "score": 1.85,
-      "star": 1.12,
-      "known": 0.73,
-      "ranks": {
-       "passingYards": 9,
-       "passingTouchdowns": 10
-      },
-      "season": {
-       "completions": "302",
-       "passingAttempts": "470",
-       "completionPct": "64.3",
-       "passingYards": "3,550",
-       "yardsPerPassAttempt": "7.6",
-       "passingTouchdowns": "24",
-       "interceptions": "8",
-       "longPassing": "73",
-       "sacks": "18",
-       "QBRating": "97.0",
-       "rushingAttempts": "40",
-       "rushingYards": "171",
-       "yardsPerRushAttempt": "4.3",
-       "rushingTouchdowns": "1",
-       "longRushing": "15"
-      },
-      "first": "Patrick",
-      "last": "Mahomes",
-      "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3139477.png",
-       "kind": "head",
-       "credit": ""
-      }
-     },
-     "rows": [
-      {
-       "k": "PASS YARDS",
-       "a": "3,476",
-       "b": "3,550",
-       "ra": "",
-       "rb": "9TH IN NFL",
-       "win": "b"
-      },
-      {
-       "k": "TOUCHDOWNS",
-       "a": "32",
-       "b": "24",
-       "ra": "2ND IN NFL",
-       "rb": "10TH IN NFL",
-       "win": "a"
-      },
-      {
-       "k": "INTERCEPTIONS",
-       "a": "6",
-       "b": "8",
-       "ra": "",
-       "rb": "",
-       "win": "a"
-      },
-      {
-       "k": "COMPLETION %",
-       "a": "71.4",
-       "b": "64.3",
-       "ra": "",
-       "rb": "",
-       "win": "a"
-      },
-      {
-       "k": "PASSER RATING",
-       "a": "120.4",
-       "b": "97.0",
-       "ra": "",
-       "rb": "",
-       "win": "a"
-      }
-     ],
-     "note": "Purdy is 2nd in the NFL in passing touchdowns (32). Mahomes is 9th in the NFL in passing yards (3,550)."
-    }
-   ]
-  },
-  "401873154": {
-   "date": "2026-12-28T01:20Z",
-   "name": "JAX @ DAL",
-   "marquee": true,
-   "matchups": [
-    {
-     "kind": "QB VS QB",
-     "a": {
-      "id": "4360310",
-      "name": "Trevor Lawrence",
-      "pos": "QB",
-      "jersey": "16",
-      "team": "JAX",
-      "teamName": "Jacksonville Jaguars",
-      "teamNick": "Jaguars",
-      "color": "007487",
-      "alt": "d7a22a",
-      "years": 5,
-      "age": 27,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4360310.png",
-      "score": 1.56,
-      "star": 1.07,
-      "known": 0.48,
-      "ranks": {
-       "passingYards": 13,
-       "passingTouchdowns": 11
-      },
-      "season": {
-       "completions": "256",
-       "passingAttempts": "403",
-       "completionPct": "63.5",
-       "passingYards": "3,167",
-       "yardsPerPassAttempt": "7.9",
-       "passingTouchdowns": "23",
-       "interceptions": "11",
-       "longPassing": "52",
-       "sacks": "20",
-       "QBRating": "95.4",
-       "rushingAttempts": "42",
-       "rushingYards": "162",
-       "yardsPerRushAttempt": "3.9",
-       "rushingTouchdowns": "2",
-       "longRushing": "26"
-      },
-      "first": "Trevor",
-      "last": "Lawrence",
-      "photo": {
-       "credit": "Lawrence photo: All-Pro Reels from District of Columbia, USA, CC BY-SA 2.0 (Wikimedia Commons)",
-       "file": "File:Trevor Lawrence vs Commanders 2022.jpg",
-       "kind": "stand",
-       "page": "https://commons.wikimedia.org/wiki/File:Trevor_Lawrence_vs_Commanders_2022.jpg",
-       "score": 1.24,
-       "src": "data/stars/trevor-lawrence-d471767608.png",
-       "year": 2022
-      }
-     },
-     "b": {
-      "id": "2577417",
-      "name": "Dak Prescott",
-      "pos": "QB",
-      "jersey": "4",
-      "team": "DAL",
-      "teamName": "Dallas Cowboys",
-      "teamNick": "Cowboys",
-      "color": "002a5c",
-      "alt": "b0b7bc",
-      "years": 10,
-      "age": 33,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/2577417.png",
-      "score": 2.08,
-      "star": 1.33,
-      "known": 0.75,
-      "ranks": {
-       "passingYards": 7,
-       "passingTouchdowns": 7,
-       "rushingTouchdowns": 21
-      },
-      "season": {
-       "completions": "326",
-       "passingAttempts": "497",
-       "completionPct": "65.6",
-       "passingYards": "3,714",
-       "yardsPerPassAttempt": "7.5",
-       "passingTouchdowns": "28",
-       "interceptions": "9",
-       "longPassing": "67",
-       "sacks": "23",
-       "QBRating": "99.1",
-       "rushingAttempts": "46",
-       "rushingYards": "206",
-       "yardsPerRushAttempt": "4.5",
-       "rushingTouchdowns": "6",
-       "longRushing": "28"
-      },
-      "first": "Dak",
-      "last": "Prescott",
-      "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/2577417.png",
-       "kind": "head",
-       "credit": ""
-      }
-     },
-     "rows": [
-      {
-       "k": "PASS YARDS",
-       "a": "3,167",
-       "b": "3,714",
-       "ra": "",
-       "rb": "7TH IN NFL",
-       "win": "b"
-      },
-      {
-       "k": "TOUCHDOWNS",
-       "a": "23",
-       "b": "28",
-       "ra": "",
-       "rb": "7TH IN NFL",
-       "win": "b"
-      },
-      {
-       "k": "INTERCEPTIONS",
-       "a": "11",
-       "b": "9",
-       "ra": "",
-       "rb": "",
-       "win": "b"
-      },
-      {
-       "k": "COMPLETION %",
-       "a": "63.5",
-       "b": "65.6",
-       "ra": "",
-       "rb": "",
-       "win": "b"
-      },
-      {
-       "k": "PASSER RATING",
-       "a": "95.4",
-       "b": "99.1",
-       "ra": "",
-       "rb": "",
-       "win": "b"
-      }
-     ],
-     "note": "Prescott is 7th in the NFL in passing yards (3,714)."
-    }
-   ]
-  },
   "401873155": {
    "date": "2026-12-29T01:15Z",
    "name": "NYG @ DET",
@@ -313,13 +21,13 @@
       "years": 11,
       "age": 32,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/2969939.png",
-      "score": 1.53,
-      "star": 0.85,
+      "score": 1.5,
+      "star": 0.83,
       "known": 0.67,
       "ranks": {
-       "passingYards": 32,
+       "passingYards": 34,
        "passingTouchdowns": 26,
-       "rushingTouchdowns": 30
+       "rushingTouchdowns": 34
       },
       "season": {
        "completions": "96",
@@ -359,12 +67,12 @@
       "years": 10,
       "age": 32,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3046779.png",
-      "score": 1.94,
-      "star": 1.19,
+      "score": 1.9,
+      "star": 1.15,
       "known": 0.75,
       "ranks": {
-       "passingYards": 6,
-       "passingTouchdowns": 9,
+       "passingYards": 8,
+       "passingTouchdowns": 11,
        "rushingTouchdowns": 57
       },
       "season": {
@@ -402,7 +110,7 @@
        "a": "1,028",
        "b": "3,740",
        "ra": "",
-       "rb": "6TH IN NFL",
+       "rb": "8TH IN NFL",
        "win": "b"
       },
       {
@@ -410,7 +118,7 @@
        "a": "8",
        "b": "24",
        "ra": "",
-       "rb": "9TH IN NFL",
+       "rb": "",
        "win": "b"
       },
       {
@@ -438,7 +146,7 @@
        "win": "b"
       }
      ],
-     "note": "Goff is 6th in the NFL in passing yards (3,740)."
+     "note": "Goff is 8th in the NFL in passing yards (3,740)."
     }
    ]
   }
