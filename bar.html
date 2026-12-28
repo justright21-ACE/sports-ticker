@@ -809,7 +809,10 @@ function boardHTML() {
   if (!N.length && !S.nextOk) return '';                          // (still loading: not "no games" yet)
   for (i = 0; i < N.length && !big; i++) if ((N[i].f[1] === 'CHI' && N[i].f[0] === 'nfl') || N[i].f[1] === 'PHI') if (N[i].g.t - now() < 8 * 86400000) big = N[i];
   if (!big) big = N[0];
-  var rest = N.filter(function (x) { return x !== big; }).slice(0, 2);
+  var rest = N.filter(function (x) { return x !== big; });
+  var isFoot = function (x) { return (x.f[0] === 'nfl' || x.f[0] === 'ncaaf') && x.g.t - now() < 8 * 86400000; };   // (Dec 27, Jamie) football first: your football
+  rest = rest.filter(isFoot).concat(rest.filter(function (x) { return !isFoot(x); })).slice(0, 2);                     // games in the next 8 days take the small spots, soonest first
+  rest.sort(function (x, y) { return x.g.t - y.g.t; });                                                                  // (then basketball / hockey); shown in date order
   var h = '<div class="bd"><div class="top"><div class="next">';
   if (big) {
     var g = big.g, op = g[big.op], live = g.state === 'in';
