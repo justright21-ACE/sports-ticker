@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 27 2026: hockey GOAL! is a whole goal now
+- Jamie: "it only looks like half a goal": the puck slid across a dark screen to a small net at the far right edge, and the goal light's two beams left half the screen dark at a time. Now the net is front and center (bigger, posts, crossbar and goal line), the puck slides into the middle of it, the net shakes and the screen flashes in the team's color as it goes in, then GOAL! slams in with four beams sweeping the whole screen. TV-only: REFRESH TVs.
+
 ## Dec 27 2026: the 2005 replay (while MLB is locked out)
 - MLB locked out its players on Dec 2; Opening Day (Mar 24) is in doubt. Until real games are played, the White Sox's 2005 World Series season plays again, day by day, on the same weekday: 2005 + 8,036 days, so Opening Night (Sun Apr 3, 2005) is Sun Apr 4, 2027 and the clincher (Wed Oct 26, 2005, Game 4 in Houston, 1-0) is Wed Oct 27, 2027.
 - Every game of that 2005 day goes into the MLB list as if live: it starts at its 2005 first-pitch time (Central) and fills in half-inning by half-inning over its real length, then goes final (last night's finals stay until noon). The MLB tab reads MLB 2005; its standings pages are the 2005 AL and NL standings as of that morning, plus a league leaders page (HR, average, RBI, wins, ERA, saves; the White Sox's top hitters along the bottom). Postseason games carry "2005 ALDS / ALCS / World Series".
