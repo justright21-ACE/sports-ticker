@@ -238,6 +238,21 @@ def _rgb(h):
         return None
 
 
+_BURG = ['ff0060', 0.0]
+
+
+def burgundy():
+    """(Dec 27) The shade burgundy / maroon gets on the bulbs: lights.json "burgundy" (pick one with `test color`), read at most once a minute."""
+    if time.time() - _BURG[1] > 60:
+        _BURG[1] = time.time()
+        try:
+            v = str(json.load(open(CFG)).get('burgundy') or 'ff0060').lstrip('#').lower()
+            _BURG[0] = v if re.match(r'^[0-9a-f]{6}$', v) else 'ff0060'
+        except Exception:
+            pass
+    return _BURG[0]
+
+
 def bulb_color(h):
     """A team color as a bulb can show it: colorful ones at full strength, black / white / gray as white."""
     c = _rgb(h)
@@ -247,7 +262,8 @@ def bulb_color(h):
     if not mx or (mx - mn) / mx <= 0.3:
         return 'ffffff'
     if mx < 0x80 and c[0] == mx and c[1] < mx * 0.45 and c[2] < mx * 0.45:
-        return 'ff0038'                                                # (Dec 26, Jamie: the Commanders looked off) burgundy / maroon can't be dark on a
+        return burgundy()                                              # (Dec 26, Jamie: the Commanders looked off) burgundy / maroon can't be dark on a
+                                                                       # (Dec 27: #ff0038 still a bit bright red; lights.json "burgundy" picks the shade)
                                                                        # bulb; brightened as is it turns a pale orange red. A wine-leaning crimson reads closer.
     k = 255 / mx
     return ''.join('%02x' % min(255, round(v * k)) for v in c)
@@ -4686,6 +4702,15 @@ async def cmd_test(args):
         await b.play(fight_show(spec, cols[0], cols[1] or 'ffffff'), 'TEST fight %s' % name)
         await b.close()
         return
+    if words and words[0] == 'color':                                # (Dec 27) test color ff0048 ff0060 ff0080: each one on every light, 6 s, to compare
+        L = [w.lstrip('#') for w in words[1:] if re.match(r'^#?[0-9a-f]{6}$', w)] or ['ff0048', 'ff0060', 'ff0080']
+        b = Bulbs(cfg)
+        for i, h in enumerate(L):
+            print('%s: #%s' % ('ABCDEFGH'[i], h))
+            await b.play([([h], 6.0, 100, 0)], 'TEST color %s' % h)
+            await asyncio.sleep(1.5)
+        await b.close()
+        return
     key = next((NICK[w] for w in words if w in NICK), 'nfl:CHI')
     kind = next((w for w in words if w in SHOWS), 'quick')
     other = COLORS['nfl:CHI'] if key != 'nfl:CHI' else COLORS['nfl:PHI']
@@ -4870,6 +4895,13 @@ def main():
             print('Weak or very weak: move the Orbi satellite closer, or the light closer to it. (-50 is great, -80 is barely there.)')
 
         asyncio.run(sig())
+    elif cmd == 'burgundy':                                           # (Dec 27) burgundy ff0080: the shade maroon / burgundy teams get on the bulbs
+        v = (sys.argv[2:3] or [''])[0].lstrip('#').lower()
+        if re.match(r'^[0-9a-f]{6}$', v):
+            save_key('burgundy', v)
+            print('Burgundy on the bulbs: #%s (the running lights pick it up within a minute)' % v)
+        else:
+            print('Burgundy on the bulbs: #%s. Compare shades: python fancave_lights.py test color ff0048 ff0060 ff0080, then: python fancave_lights.py burgundy <the one you like>' % burgundy())
     elif cmd == 'barswitch':                                          # barswitch "The Bar" | barswitch 192.168.1.60 | barswitch off | barswitch
         cf, a = load_cfg(), sys.argv[2:]
         cur = cf.get('bar_switch') or {}

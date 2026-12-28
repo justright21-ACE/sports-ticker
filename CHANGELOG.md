@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 27 2026: burgundy, your pick
+- `test fight nfl WSH`: Jamie said the wine-red (#ff0038) was still a little bright red. The default moves further toward wine (#ff0060), and he can pick the shade on the real bulbs: `python fancave_lights.py test color ff0048 ff0060 ff0080` shows each on every light for 6 seconds (A, B, C), then `python fancave_lights.py burgundy <the one he likes>` saves it (lights.json "burgundy"; the running lights pick it up within a minute). Used for every burgundy / maroon team (Commanders, and any dark red ESPN gives). Needs the tablet update.
+
 ## Dec 27 2026: test fight finds the Commanders (WSH)
 - Jamie's `test fight nfl WAS` played orange and white, no red: ESPN's letters for Washington are WSH, so the test found no team and quietly used its standard orange and white. The new wine-red (#ff0038) was never on the bulbs. Now the test accepts the usual other spellings (WAS, JAC, LAR, GNB, KAN...), prints the two colors it's using, and says so when it can't find the team. Games always used ESPN's own team, so the real colors were never affected. Movie night's gold levels: perfect (Jamie). Needs the tablet update.
 
