@@ -36,6 +36,7 @@ which game it's for (a short note through ntfy.sh), so the TVs jump to that game
 """
 import asyncio
 import traceback
+import concurrent.futures
 import hashlib
 import mimetypes
 import random
@@ -1010,6 +1011,33 @@ def _adb(args, timeout=15):
         return 'ERR %s' % e
 
 
+def adb_ports(ip, lo=30000, hi=50000, wait=0.35):
+    """(Dec 27) Termux's adb has no mDNS ("mdns is not supported by this version of adb"), so find the Chromecast's
+    wireless-debugging port the plain way: knock on every port it could be (Android picks one between about 30000 and
+    50000) and list the ones that answer. Only this one Chromecast on the home network, a few seconds, and only when its
+    5555 is closed (at most every 10 minutes)."""
+    async def knock(port, sem, found):
+        async with sem:
+            try:
+                r, w = await asyncio.wait_for(asyncio.open_connection(ip, port), wait)
+                found.append(port)
+                w.close()
+            except Exception:
+                pass
+    async def scan():
+        sem, found = asyncio.Semaphore(300), []
+        await asyncio.gather(*[knock(p, sem, found) for p in range(lo, hi)])
+        return sorted(found)
+    def run():
+        return asyncio.run(scan())
+    try:
+        asyncio.get_running_loop()
+        with concurrent.futures.ThreadPoolExecutor(1) as ex:             # (called from the hub's own loop: scan in a thread)
+            return ex.submit(run).result()
+    except RuntimeError:
+        return run()
+
+
 def adb_reopen(host):
     """(Dec 26) A Chromecast that restarted closes port 5555 until it's opened again by hand (Wireless debugging > the port it
     shows > adb connect > adb tcpip 5555). Its Wireless debugging also announces that port on the network (mDNS), so the
@@ -1019,11 +1047,20 @@ def adb_reopen(host):
     out = _adb(['mdns', 'services'], 10)
     if out == 'NO_ADB':
         return False, 'adb missing'
-    if re.search(r'unknown (command|option)|not supported|mdns.*(disabled|unavailable)', out, re.I):
-        return False, "this tablet's adb can't look for Chromecasts on the network (mDNS); reopen it by hand"
     ports = re.findall(r'_adb-tls-connect\._tcp\.?\s+' + re.escape(ip) + r':(\d+)', out)
-    if not ports:
-        return False, "it isn't announcing a wireless-debugging port (is Wireless debugging still on? it's off after some restarts)"
+    if not ports:                                                      # no mDNS in Termux's adb (Dec 27): knock on the ports instead
+        t0 = time.time()
+        open_ = [p for p in adb_ports(ip) if p != 5555]
+        log('  %s: open ports %s (%.0f s)' % (ip, open_ or 'none', time.time() - t0))
+        for p in open_:
+            c = _adb(['connect', '%s:%d' % (ip, p)], 8)
+            if 'connected' in c and 'failed' not in c and 'unable' not in c:
+                ports = [str(p)]
+                break
+            _adb(['disconnect', '%s:%d' % (ip, p)], 5)
+        if not ports:
+            return False, ("no wireless-debugging port answering (is Wireless debugging still on? it can turn off after a restart)" if not open_ else
+                           'ports %s answer but adb won\'t connect (paired? Wireless debugging > Paired devices should list the tablet)' % open_)
     dev = '%s:%s' % (ip, ports[-1])
     c = _adb(['connect', dev], 10)
     if 'authenticate' in c or 'unauthorized' in c:
