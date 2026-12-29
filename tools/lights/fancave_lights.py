@@ -454,6 +454,12 @@ def white_bri(c, bri, cfg):
     return bri
 
 
+def movie_screens(L):
+    """(Dec 29) The TVs movie night / game mode covers: a list of 'main', 'stats', 'matchup', or None for every one."""
+    L = [x for x in ('main', 'stats', 'matchup') if isinstance(L, list) and x in L]
+    return L if 0 < len(L) < 3 else None
+
+
 def norm_mac(m):
     """A hardware address as AA:BB:CC:DD:EE:FF, or '' if it isn't one."""
     m = re.sub(r'[^0-9a-fA-F]', '', str(m or '')).upper()
@@ -3921,7 +3927,7 @@ class Watcher:
         f = self.focus if self.focus and time.time() < self.focus['until'] else None
         mv = self.movie if self.movie and time.time() < self.movie else 0
         msg = {'cmd': 'here', 'from': 'lights', 'screen': 'lights', 'name': '', 'held': int(f['until'] * 1000) if f else 0, 'glow': self.amb_on,
-               'movie': int(mv * 1000), 'game': self.game if mv else None, 'away': bool(getattr(self, 'away_on', False)), 'quiet': bool(self.cfg.get('quiet_hours', True)), 'quietNow': quiet_now(self.cfg),
+               'movie': int(mv * 1000), 'game': self.game if mv else None, 'mscreens': getattr(self, 'movie_screens', None) if mv else None, 'away': bool(getattr(self, 'away_on', False)), 'quiet': bool(self.cfg.get('quiet_hours', True)), 'quietNow': quiet_now(self.cfg),
                'home': {'on': self.home_on, 'team': self.HOME_NAME.get(self.home_team()[0], ''), 'why': self.home_team()[1], 'now': bool(self.home_target())},
                'hold': int(self.hold * 1000) if self.hold and time.time() < self.hold else 0, 'off': self.off,
                'closed': bool(getattr(self, 'closed', False)), 'power': getattr(self, 'power_said', None),
@@ -4160,9 +4166,13 @@ class Watcher:
                 cols = COLORS.get('nfl:CHI')
                 self.enqueue((0, self.seq, time.time(), time.time(), 'dance', cols, None, 'TEST (remote)', None))
                 log('remote: test flash')
+            elif act == 'mscreens':                                       # (Dec 29) which TVs show movie night / game mode, changed while it's on
+                self.movie_screens = movie_screens(m.get('screens'))
+                log('movie night / game mode on:', ', '.join(self.movie_screens) if self.movie_screens else 'every TV')
             elif act == 'movie':
                 hrs = min(float(m.get('hours') or 4), 12)
                 self.movie = time.time() + hrs * 3600 if m.get('on') else 0
+                self.movie_screens = movie_screens(m.get('screens')) if self.movie else None   # (Dec 29, Jamie) just some TVs
                 g = None
                 if self.movie and m.get('kind') == 'game':                # game mode: the same quiet, its own lights and marquee
                     vibe = str(m.get('vibe') or 'neon')

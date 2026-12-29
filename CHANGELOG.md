@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 29 2026: Movie night and game mode on just some TVs; a game you send beats the sign
+- Jamie: playing the PS5 in game mode, he sometimes watches something on one of the other TVs, and wants the matchup screen on that game while the rest stay on game night.
+- **Which TVs:** the Game mode panel and the Lights panel on the remote have "Movie night & game mode go to": All TVs, or any of Main ticker, Matchup Stats, Matchup. The TVs left out keep their usual pages. Changing it while one is on changes it right away (new tablet message "mscreens"). The Lights line says which ("Game mode: neon · matchup only"). Kept on the phone. (Not a chip in the Lights row: that row is full on a phone.)
+- **A game you send beats the sign:** tap a game, pick Matchup (or any TV), and that screen shows the game over the GAME NIGHT / movie sign until its hold ends or Back to normal. Before, the matchup screen only came off the sign for live games it already covered.
+- Needs the tablet update; remote BUILD 2026-12-29a.
+
 ## Dec 28 2026: Basketball matchup: team stats and quarter scores fixed
 - Jamie's photos of the Suns game and the Kings-Canucks game on the matchup screen: the right-hand column (basketball TEAM STATS, hockey SHOT ATTEMPTS) was piled on top of itself in one line, and the quarter / period scores showed dashes.
 - Team stats: the Bubble Watch page (Dec 27) used the same style names (.bbr, .bbc, .bbh, .bbl) as the basketball panel's columns, and its .bbr rule squeezed the panel's right column into one short row. Bubble Watch has its own names now (.bub…). A check of the other recent pages found no other clashes.

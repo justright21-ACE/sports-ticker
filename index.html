@@ -7617,17 +7617,20 @@ function movieDrift() {
 /* (Dec 26, Jamie) Game mode on the matchup screen: while a game it covers is live, it stays a matchup screen (its usual
    rotation, red zone and all) so nothing's missed; with nothing live it shows the GAME NIGHT marquee. Checked every 15 s.
    Silent either way (no touchdown video or sound, as before); the other screens keep the marquee. ?gmlive=0 off */
+function movieOut() {                // (Dec 29, Jamie) the sign steps aside: game mode's live games on the matchup screen, or a game you sent to this screen
+  return gmLive() || !!(movie.on && rm.pin && !rm.pin.reh && rmNow() < rm.pin.until);
+}
 function gmLive() {
   if (CONFIG.view !== 'matchup' || CONFIG.statsView || !movie.on || !movie.game || /[?&]gmlive=0/.test(window.location.search)) return false;
   try { var A = muAll(); for (var i = 0; i < A.length; i++) { var g = A[i].g; if (g && g.live && !isFinal(g) && !g.reh) return true; } } catch (e) {}
   return false;
 }
 setInterval(function () {             // (also draws a ?game= / ?movie= preview, which runs before the marquee's element exists)
-  try { var el = $('movie'), v = gmLive(), want = movie.on && !movie.koOff && !v; if (v !== !!movie.gml || (el && (el.style.display === 'block') !== want)) movieDraw(); } catch (e) {}
+  try { var el = $('movie'), v = movieOut(), want = movie.on && !movie.koOff && !v; if (v !== !!movie.gml || (el && (el.style.display === 'block') !== want)) movieDraw(); } catch (e) {}
 }, 15000);
 function movieDraw() {
   var el = $('movie'); if (!el) return;
-  movie.gml = gmLive();
+  movie.gml = movieOut();
   if (!movie.on || movie.koOff || movie.gml) { el.style.display = 'none'; el.innerHTML = ''; clearInterval(movie.t); movie.t = null; soonDraw(); return; }
   el.innerHTML = movie.game ? gameHTML() : movieHTML(); el.style.background = movie.game ? '#07060d' : ''; el.style.display = 'block'; movieDrift();
   if (!movie.t) movie.t = setInterval(movieDrift, 4 * 60000);
@@ -7636,7 +7639,8 @@ function movieGet(path, then) {
   if (NTFY.indexOf('/hub/') < 0) return;
   try { var x = new XMLHttpRequest(); x.open('GET', NTFY + path, true); x.onload = function () { try { then(JSON.parse(x.responseText)); } catch (e) {} }; x.send(); } catch (e) {}
 }
-function movieSet(on, game) {
+function movieSet(on, game, scr) {
+  if (scr && scr.length && scr.indexOf(rmScreen()) < 0) on = false;   // (Dec 29, Jamie) movie night / game mode on other TVs only: this one carries on as usual
   on = !!on; game = on && game && typeof game === 'object' ? game : null;
   var gk = JSON.stringify(game), same = on === movie.on && gk === JSON.stringify(movie.game);
   if (same) return;
@@ -7712,13 +7716,13 @@ function closedSet(on) {            // the bar is closed: this screen goes black
 function movieCheck() {              // on start and after a reconnect: is it movie night? (the tablet's last check-in)
   if (!rm.topic) return;
   movieGet('status/' + rm.topic, function (L) {
-    for (var i = 0; i < (L || []).length; i++) if (L[i] && L[i].from === 'lights') { movieSet(+L[i].movie > +L[i].at, L[i].game); closedSet(!!L[i].closed); }
+    for (var i = 0; i < (L || []).length; i++) if (L[i] && L[i].from === 'lights') { movieSet(+L[i].movie > +L[i].at, L[i].game, L[i].mscreens); closedSet(!!L[i].closed); }
   });
 }
 function rmMsg(m) {
   if (m && m.cmd === 'here' && m.from === 'lights' && m.ontv && tvOnSet(m.ontv) && CONFIG.view === 'matchup') { try { rmRedraw(); } catch (e) {} }   // (Dec 26) the games on the TVs
   if (m && m.cmd === 'here' && m.from === 'lights' && m.away !== undefined) awaySet(m.away);   // (Dec 27) away hours
-  if (m && m.cmd === 'here' && m.from === 'lights' && m.movie !== undefined) { movieSet(+m.movie > 0, m.game); if (m.closed !== undefined) closedSet(!!m.closed); }   // movie night on / over
+  if (m && m.cmd === 'here' && m.from === 'lights' && m.movie !== undefined) { movieSet(+m.movie > 0, m.game, m.mscreens); if (m.closed !== undefined) closedSet(!!m.closed); }   // movie night on / over
   if (m && m.cmd === 'closed') closedSet(!!m.on);                    // the remote's Close the bar / Open the bar (Dec 21)
   if (!m || !m.cmd || m.cmd === 'here') return;
   if (m.cmd === 'score') return hubScore(m);                           // one trigger (Dec 14)
@@ -7773,6 +7777,7 @@ function rmMsg(m) {
     if (CONFIG.view === 'matchup') { rm.rz = null; rm.rzs = ''; try { window.localStorage.removeItem('fcw_rmrz'); } catch (e) {} }
   } else return;
   if (m.cmd === 'page' && m.page === 'wrap') { rmPill(); try { loadWrap(function () { rmRedraw(); rmSay(); }); } catch (e) {} return; }   // the Wrap reads its games first
+  try { movieDraw(); } catch (e) {}                                    // (Dec 29) a game sent here steps the sign aside; Back to normal brings it back
   rmRedraw();
   rmPill();
   rmSay();
