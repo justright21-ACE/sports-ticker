@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 29 2026: Matchup Stats page cleaned up: the field / court / rink, no photos during play
+- Jamie: the stats page is busy, and some of it is noise you can't watch. After mockups he picked: the field view on the stats page too (the matchup screen stays as it is), and photos only before and after the game and at halftime / intermissions.
+- **While the game is on**, GAME CENTER is the matchup screen's own drawing, big on the left: the field with the drive, line to gain and last play's path (football), the court with the shots (basketball), the rink with this period's shots (hockey). The last play sits under it with a tag (+3, MISS, SAVE, GOAL...). On the right: five key team stats and each team's top two.
+- **No photos during play:** no GAME CENTER photo, no IN PICTURES page, no picture by each scoring play. At the breaks (before, halftime, intermissions, after) GAME CENTER goes back to its photo version, IN PICTURES comes back after SCORING, and the scoring plays get their pictures again.
+- If a game's plays haven't loaded yet, GAME CENTER shows the stats version without a photo. The NEW HIGHLIGHT corner card is unchanged. TV only: REFRESH TVs.
+
 ## Dec 29 2026: Movie night and game mode on just some TVs; a game you send beats the sign
 - Jamie: playing the PS5 in game mode, he sometimes watches something on one of the other TVs, and wants the matchup screen on that game while the rest stay on game night.
 - **Which TVs:** the Game mode panel and the Lights panel on the remote have "Movie night & game mode go to": All TVs, or any of Main ticker, Matchup Stats, Matchup. The TVs left out keep their usual pages. Changing it while one is on changes it right away (new tablet message "mscreens"). The Lights line says which ("Game mode: neon · matchup only"). Kept on the phone. (Not a chip in the Lights row: that row is full on a phone.)

@@ -3340,6 +3340,18 @@
   /* GAME CENTER (Dec 25): team stats + top performers + a game photo on one page */
   #statsv .stcore .strow { height: 10vh; } #statsv .stcore .stv { font-size: 4.2vh; } #statsv .stcore .stlab { font-size: 2.4vh; } #statsv .stcore .sttrack { height: 1.6vh; }
   #statsv .stcright { display: flex; flex-direction: column; }
+  /* (Dec 29) GAME CENTER while the game is on: the drawing big on the left, the key numbers on the right */
+  #statsv .stgc { display: flex; } #statsv .stgc > .stviz { width: 60%; min-width: 0; } #statsv .stgcr { margin-left: 1.6vw; width: 40%; min-width: 0; display: flex; flex-direction: column; }
+  #statsv .stviz .stvd { position: relative; } #statsv .stviz .stvd svg { display: block; width: 100%; height: auto; max-height: 50vh; }
+  #statsv .stviz .field3 .fsvg { width: 100%; height: 36vh; }
+  #statsv .stlast { display: flex; align-items: center; margin-top: 1.4vh; background: rgba(255,255,255,0.06); border-radius: .8vh; padding: 1.2vh 1.4vw; }
+  #statsv .stlast > div { flex: 1; min-width: 0; } #statsv .stlast b { display: block; font-size: 2.8vh; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #statsv .stlast i { display: block; font-style: normal; font-size: 2vh; color: #9aa6c4; font-weight: 700; margin-top: .3vh; }
+  #statsv .stlast.none { font-size: 2.2vh; color: rgba(255,255,255,0.45); justify-content: center; }
+  #statsv .sttg { margin-left: 1vw; font-size: 2vh; font-weight: 900; letter-spacing: .15vw; padding: .5vh .9vw; border-radius: .6vh; background: #3a4566; color: #fff; white-space: nowrap; }
+  #statsv .sttg.ok { background: #1f9d55; } #statsv .sttg.no { background: #e0383e; } #statsv .sttg.sv { background: #3a5aa8; }
+  #statsv .stgcr .stcore .strow { height: 6.6vh; } #statsv .stgcr .stcore .stv { font-size: 3.4vh; } #statsv .stgcr .stcore .stlab { font-size: 1.9vh; } #statsv .stgcr .stcore .sttrack { height: 1.2vh; }
+  #statsv .stgcr .stcright { margin-top: 1.6vh; } #statsv .stgcr .stcp { font-size: 2.1vh; padding: .5vh 0; }
   #statsv .stcteam { margin-bottom: 1.4vh; } #statsv .stcteam .stt { display: flex; align-items: center; font-size: 2.8vh; font-weight: 900; letter-spacing: .1vw; margin-bottom: .4vh; } #statsv .stcteam .stt .stlogo { margin-right: .8vw; }
   #statsv .stcp { display: flex; align-items: baseline; font-size: 2.4vh; padding: .6vh 0; border-top: .2vh solid #26304f; white-space: nowrap; overflow: hidden; }
   #statsv .stcp b { font-weight: 900; margin-right: 1vw; } #statsv .stcp span { color: #c9d0e0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
@@ -6753,6 +6765,7 @@ function stPanels(ph, s, g, lg) {                          // the panels, with I
   var L = ST_PANELS[ph === 'pre' ? 'pre' : 'live'].slice(0), i, play = ph === 'live' && CONFIG.statsPlayOnly && !stBreak(g, lg);
   if (CONFIG.statsCore && ph !== 'pre') {                  // Dec 25, Jamie ("just a lot for a stats page ... condensed into less pages", the pictures
     var C = [['core', 'GAME CENTER'], ['scoring', 'SCORING']];  // sprinkled in, not their own page): team stats + top performers + a photo, then scoring +
+    if (CONFIG.statsPics && s && stPics(s).length && stBreak(g, lg)) C.splice(2, 0, ['pics', 'IN PICTURES']);   // (Dec 29, Jamie) pictures at the breaks only
     if (!play) {                                          // win probability; at breaks and after the game THE TAPE and around the league too
       C.push(['tape', 'THE TAPE']);
       if (CONFIG.statsLeague && s && s.league && s.league.length) C.push(['league', stLeagueName(s.lg)]);
@@ -6762,7 +6775,7 @@ function stPanels(ph, s, g, lg) {                          // the panels, with I
     return C;
   }
   if (play) { var K = []; for (i = 0; i < L.length; i++) if (L[i][0] !== 'tape') K.push(L[i]); L = K; }
-  if (CONFIG.statsPics && s && stPics(s).length) { var at = 0; for (i = 0; i < L.length; i++) if (L[i][0] === 'scoring') at = i + 1; L.splice(at || L.length, 0, ['pics', 'IN PICTURES']); }
+  if (CONFIG.statsPics && s && stPics(s).length && stBreak(g, lg)) { var at = 0; for (i = 0; i < L.length; i++) if (L[i][0] === 'scoring') at = i + 1; L.splice(at || L.length, 0, ['pics', 'IN PICTURES']); }
   if (CONFIG.statsLeague && s && s.league && s.league.length && !play) L.push(['league', stLeagueName(s.lg)]);
   var oot = false; try { oot = rootOotOn(); } catch (e) {}
   if (oot) L.push(['oot', 'OUT-OF-TOWN']);                                    // Sundays: the games your teams need (Dec 21)
@@ -6999,6 +7012,46 @@ function statsHead(pg, s, ph) {
          '<div class="sttm">' + stLogo(A, 11) + '<div><b' + lng(A) + '>' + nm(A) + '</b><span>' + sub('away') + '</span></div></div><div class="stmid">' + mid + '</div>' +
          '<div class="sttm r">' + stLogo(H, 11) + '<div><b' + lng(H) + '>' + nm(H) + '</b><span>' + sub('home') + '</span></div></div></div>';
 }
+/* (Dec 29, Jamie) The Matchup Stats page while the game is on: the matchup screen's own drawing (the field with the drive,
+   the court with the shots, the rink with the shots) big on the left with the last play under it, the key numbers on the
+   right. The stats screen runs as the matchup screen (view=matchup), so ptDetail has the same plays. '' if not ready yet. */
+function stVizHTML(pg) {
+  var g = pg.game, lg = pg.lg, sp = statsSport(lg), det = ptDetail[g.eid] || {}, a = g.teams.away, h = g.teams.home, svg = '', ttl = '', txt = '', sub = '', tag = '', tc = '';
+  var cA = '#' + (barColor(a, lg) || 'cfd6e6'), cH = '#' + (barColor(h, lg) || '8a94a8');
+  if (sp === 'foot') {
+    var c = compOf(g) || {}, st = c.situation || {}, cs = c.competitors || [], caw = {}, i;
+    for (i = 0; i < cs.length; i++) if (cs[i].homeAway !== 'home') caw = cs[i];
+    var pt = String(st.possessionText || '').match(/^([A-Z]+)\s+(\d+)$/);
+    if (!(st.downDistanceText || st.shortDownDistanceText) || !(pt || /50/.test(st.possessionText || ''))) return '';
+    var offAway = String(st.possession) === String((caw.team || {}).id), yd = pt ? +pt[2] : 50, fromLeft = (pt ? pt[1] : '') === h.abbreviation ? 100 - yd : yd;
+    var toGo = +st.distance || 0, fdL = offAway ? fromLeft + toGo : fromLeft - toGo, ls = det.lastSpots, arc = null, lp = st.lastPlay || {};
+    if (ls && ls.tid && String(ls.tid) !== String(st.possession)) ls = null;
+    if (ls && ls.s !== undefined && ls.e !== undefined && (!lp.id || String(ls.id) === String(lp.id))) arc = offAway ? [100 - ls.s, 100 - ls.e] : [ls.s, ls.e];
+    else if (lp.statYardage && (!lp.team || !lp.team.id || String(lp.team.id) === String(st.possession)) && !/punt|kick|penalty|no play|intercept|fumble|touchdown|field goal|extra point/i.test(String(lp.text || '') + ' ' + ((lp.type || {}).text || '')))
+      arc = [offAway ? fromLeft - +lp.statYardage : fromLeft + +lp.statYardage, fromLeft];
+    var rz = !!(CONFIG.redZone && redZoneOf(g, lg)), offT = offAway ? a : h, gl = /goal/i.test(st.downDistanceText || '');
+    svg = '<div class="field3' + (rz ? ' rz' : '') + '">' + fieldSVG({ awayC: homeColor(a, lg), homeC: homeColor(h, lg), los: fromLeft, fd: toGo && !gl ? fdL : null, tgt: offAway ? 'home' : 'away', arc: arc,
+      offC: homeColor(offT, lg), awayAb: a.abbreviation, homeAb: h.abbreviation, logo: logoURL(offT, lg) }) + '</div>';
+    ttl = (rz ? 'RED ZONE · ' : 'THE FIELD · ') + esc(offT.abbreviation) + ' BALL · ' + esc(String(st.downDistanceText || st.shortDownDistanceText).toUpperCase());
+    if (lp.text) { txt = wasReversed(lp.text) ? 'After review: ' + finalText(lp.text) : lp.text; sub = 'Last play'; }
+  } else if (sp === 'hoop') {
+    var bb = det.bb; if (!bb) return '';
+    var sh = bb.shots.length ? bb.shots[bb.shots.length - 1] : null;
+    svg = bbCourtSVG(g, lg, bb, sh, true);
+    ttl = 'THE COURT · LAST SHOT';
+    if (sh) { var who = sh.who && bb.byId[sh.who]; txt = (who && (who.short || who.name)) || sh.name || 'Last shot'; sub = bbShotLine(sh) + ' · ' + bbPerLabel(sh.per, lg) + (sh.clk ? ' ' + sh.clk : '');
+      tag = sh.made ? '+' + sh.pts : (sh.blk ? 'BLOCKED' : 'MISS'); tc = sh.made ? 'ok' : 'no'; }
+  } else if (sp === 'hockey') {
+    var hk = det.hk; if (!hk) return '';
+    svg = hkRinkSVG(g, hk, cA, cH);
+    ttl = 'THE RINK · ' + hkPerLabel(hk.per || 1) + ' PERIOD';
+    var l = hk.last;
+    if (l) { var T = { goal: ['GOAL', 'ok'], pen: ['PENALTY', 'no'], shot: ['SAVE', 'sv'], miss: ['WIDE', 'sv'], block: ['BLOCKED', 'sv'] }[l.kind] || ['', ''];
+      txt = l.text; sub = (g.teams[l.side] ? g.teams[l.side].abbreviation + ' · ' : '') + hkPerLabel(l.per) + ' ' + hkSecs(hkLen(l.per, hk.post) - l.el) + ' left'; tag = T[0]; tc = T[1]; }
+  } else return '';
+  return '<div class="stpanel stviz"><div class="stk stk0">' + ttl + '</div><div class="stvd">' + svg + '</div>' +
+    (txt ? '<div class="stlast"><div><b>' + esc(txt) + '</b><i>' + esc(sub) + '</i></div>' + (tag ? '<span class="sttg ' + tc + '">' + esc(tag) + '</span>' : '') + '</div>' : '<div class="stlast none">' + (sp === 'foot' ? 'No plays yet' : 'No shots yet') + '</div>') + '</div>';
+}
 function statsPanelHTML(kind, pg, s) {
   var lg = pg.lg, A = s.teams.away, H = s.teams.home, ca = stCol(A, lg), ch = stCol(H, lg), h = '', i;
   if (kind === 'tape') {
@@ -7055,15 +7108,18 @@ function statsPanelHTML(kind, pg, s) {
     return h + '</div>';
   }
   if (kind === 'core') {                                  // GAME CENTER: the key team stats, each team's top two, win probability as a bar
-    var R2 = stLiveRows(s).slice(0, 6), lh = '';
+    var onNow = statsPhase(pg.game) === 'live' && !stBreak(pg.game, lg), viz = onNow ? stVizHTML(pg) : '';   // (Dec 29, Jamie) while it's on: no photo; the field / court / rink
+    var R2 = stLiveRows(s).slice(0, viz ? 5 : 6), lh = '';
     for (i = 0; i < R2.length; i++) { var x2 = R2[i], tt = (x2[3] + x2[4]) || 1;
       lh += '<div class="strow"><div class="stv">' + x2[1] + '</div><div class="stmid2"><div class="stlab">' + esc(x2[0].toUpperCase()) + '</div><div class="sttrack"><i style="width:' + (x2[3] / tt * 100).toFixed(1) + '%;background:' + ca + '"></i><i style="width:' + (x2[4] / tt * 100).toFixed(1) + '%;background:' + ch + '"></i></div></div><div class="stv r">' + x2[2] + '</div></div>'; }
     var top2 = function (sd) {
-      var t = s.teams[sd], B = stBox(s, sd).slice(0, 3), rows = '';
+      var t = s.teams[sd], B = stBox(s, sd).slice(0, viz ? 2 : 3), rows = '';
       for (var j = 0; j < B.length; j++) rows += '<div class="stcp"><b>' + esc(B[j][1]) + '</b><span>' + esc(B[j][2]) + '</span></div>';
       return '<div class="stcteam"><div class="stt">' + stLogo(t, 3.6) + ' ' + esc(String(wrapCollege(lg) ? (t.loc || t.name) : (t.nick || t.name)).toUpperCase()) + '</div>' + (rows || '<div class="stcp"><span>Stats after the first plays</span></div>') + '</div>';
     };
-    var wpb = '', PX2 = stPics(s);
+    var wpb = '', PX2 = onNow ? [] : stPics(s);
+    if (viz) return '<div class="stk">GAME CENTER · LIVE</div><div class="stgc">' + viz + '<div class="stgcr"><div class="stpanel stlv stcore">' + (lh || '<div class="stempty">Team stats start with the first play…</div>') + '</div>' +
+           '<div class="stpanel stcright">' + top2('away') + top2('home') + '</div></div></div>';
     if (PX2.length) {                                       // a game photo, the next one each time around (the pictures, sprinkled in)
       var ph3 = PX2[Math.floor(new Date().getTime() / 45000) % PX2.length];
       wpb = '<div class="stcph"><img class="stcbg" src="' + esc(ph3.src) + '" alt=""><img class="stcfg" src="' + esc(ph3.src) + '" alt="" onerror="this.parentNode.style.display=\'none\'">' + (ph3.cap ? '<span>' + esc(String(ph3.cap).slice(0, 90)) + '</span>' : '') + '</div>';
@@ -7103,7 +7159,7 @@ function statsPanelHTML(kind, pg, s) {
   if (kind === 'scoring') {
     var sp2 = statsSport(lg), left = '';
     if (s.scoring.length && sp2 !== 'hoop') {
-      var SC = s.scoring.slice(-8), SP = CONFIG.statsPics ? stScoringPics(s).slice(-8) : [];
+      var SC = s.scoring.slice(-8), SP = CONFIG.statsPics && stBreak(pg.game, lg) ? stScoringPics(s).slice(-8) : [];   // (Dec 29) pictures by the plays at the breaks only
       left = '<div class="stpanel stscr"><div class="stk stk0">' + (sp2 === 'hockey' ? 'GOALS' : 'SCORING SUMMARY') + (s.scoring.length > 8 ? ' · LAST 8' : '') + '</div>';
       for (i = 0; i < SC.length; i++) left += '<div class="stsr' + (SP.length ? ' pic' : '') + '">' + (SP.length ? (SP[i] ? '<span class="stsp' + (SP[i].clip ? ' clip' : ' head') + '"><img src="' + esc(SP[i].src) + '" alt="" onerror="this.style.display=\'none\'"></span>' : '<span class="stsp none"></span>') : '') + '<span class="stq">' + (SC[i].per > (sp2 === 'hockey' ? 3 : 4) ? 'OT' : SC[i].per + (sp2 === 'hockey' ? 'P' : 'Q')) + '</span><span class="stab" style="color:' + stTxt(SC[i].ab === A.ab ? ca : ch) + '">' + esc(SC[i].ab) + '</span><span class="sttx">' + esc(SC[i].text) + '</span><span class="sts">' + esc(String(SC[i].a) + '–' + String(SC[i].h)) + '</span></div>';
       left += '</div>';
