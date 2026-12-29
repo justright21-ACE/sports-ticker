@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 28 2026: No play symbol on highlight pictures
+- Jamie asked why "random pop-ups" showed up when video is off. They're the NEW HIGHLIGHT corner card: a new ESPN clip's still and headline for 20 seconds, nothing plays (video highlights have been paused since Nov 8). Its ▶ symbol made it look like a video about to start. Jamie picked: keep the card, drop the ▶.
+- The ▶ is gone from the corner card and from the clip stills on the IN PICTURES page. TV only: REFRESH TVs.
+
 ## Dec 28 2026: Game Center photos show the whole picture
 - Jamie: the photos on the Matchup Stats screen's Game Center page cut off the top or bottom of people's heads. The photo frame there is about 3.6 times wider than it is tall, and ESPN's photos and video stills are 16:9, so filling the frame cut away about half of every picture.
 - Now the whole picture shows, centered, with a dimmed, blurred copy of it filling the sides. The caption stays along the bottom. The IN PICTURES page already showed whole pictures. TV only: REFRESH TVs.

@@ -6807,7 +6807,7 @@ function stHighlight(pg, s) {                          // a highlight ESPN just 
   var old = $('sthl'); if (old) old.parentNode.removeChild(old);
   var el = document.createElement('div');
   el.id = 'sthl';
-  el.innerHTML = '<div class="sthp"><img src="' + esc(newest.thumb) + '" alt="" onerror="var b=document.getElementById(\'sthl\');if(b)b.parentNode.removeChild(b)"><i></i></div><div class="stht"><em>NEW HIGHLIGHT</em><b>' + esc(newest.title) + '</b></div>';
+  el.innerHTML = '<div class="sthp"><img src="' + esc(newest.thumb) + '" alt="" onerror="var b=document.getElementById(\'sthl\');if(b)b.parentNode.removeChild(b)"></div><div class="stht"><em>NEW HIGHLIGHT</em><b>' + esc(newest.title) + '</b></div>';
   document.body.appendChild(el);
   setTimeout(function () { el.className = 'out'; setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 800); }, 20000);
 }
@@ -7097,7 +7097,7 @@ function statsPanelHTML(kind, pg, s) {
     var px = Math.floor(new Date().getTime() / 10000) % PX.length, P = PX[px], dots = '';
     for (i = 0; i < PX.length; i++) dots += '<i' + (i === px ? ' class="on"' : '') + '></i>';
     return '<div class="stpics"><div class="stk">IN PICTURES<span class="stpn">' + (px + 1) + ' OF ' + PX.length + ' ' + dots + '</span></div>' +
-      '<div class="stpic"><img src="' + esc(P.src) + '" alt="" onerror="this.parentNode.className=\'stpic none\'"><b class="stpb"></b>' + (P.clip ? '<span class="stplay"></span>' : '') + '</div>' +
+      '<div class="stpic"><img src="' + esc(P.src) + '" alt="" onerror="this.parentNode.className=\'stpic none\'"><b class="stpb"></b></div>' +
       '<div class="stpc">' + esc(P.cap || '') + '<small>' + (P.clip ? 'HIGHLIGHT \u00b7 ' : '') + 'ESPN</small></div></div>';
   }
   if (kind === 'scoring') {
