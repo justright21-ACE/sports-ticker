@@ -2,6 +2,8 @@
 import asyncio
 
 SENT = []                                   # every command any device got: (ip, what, args)
+DOWN = set()                                # (Dec 28) addresses nothing answers at (a light that moved away)
+MOVED = {}                                  # new address: the hardware address of the light now there
 
 
 class Credentials:
@@ -41,6 +43,7 @@ class _Dev:
         self.modules = {} if self.model == 'KP115' else {Module.Light: _Light(self)}
         self.rssi = -55
         self.hw_info = {}
+        self.mac = MOVED.get(host) or '50:91:E3:00:00:%02X' % int(host.split('.')[-1])
 
     @property
     def is_on(self):
@@ -64,8 +67,10 @@ class _Dev:
 class Discover:
     @staticmethod
     async def discover_single(ip, credentials=None, discovery_timeout=5, **k):
+        if ip in DOWN:
+            raise TimeoutError('no answer from ' + ip)
         return _Dev(ip)
 
     @staticmethod
     async def discover(**k):
-        return {}
+        return {ip: _Dev(ip) for ip in MOVED}

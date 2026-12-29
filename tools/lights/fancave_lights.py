@@ -454,6 +454,121 @@ def white_bri(c, bri, cfg):
     return bri
 
 
+def norm_mac(m):
+    """A hardware address as AA:BB:CC:DD:EE:FF, or '' if it isn't one."""
+    m = re.sub(r'[^0-9a-fA-F]', '', str(m or '')).upper()
+    return ':'.join(m[i:i + 2] for i in range(0, 12, 2)) if len(m) == 12 else ''
+
+
+def home_net():
+    """The first three parts of the home network's addresses ('192.168.1')."""
+    return '.'.join((my_ip() or '192.168.1.1').split('.')[:3])
+
+
+def open_hosts(port, skip=(), timeout=0.7):
+    """(Dec 28) The addresses on the home network with this port open (a few seconds for all 254)."""
+    import socket
+    from concurrent.futures import ThreadPoolExecutor
+    base, me = home_net(), my_ip()
+
+    def knock(ip):
+        try:
+            with socket.create_connection((ip, port), timeout):
+                return ip
+        except Exception:
+            return None
+    ips = [ip for ip in ('%s.%d' % (base, i) for i in range(1, 255)) if ip not in skip and ip != me]
+    with ThreadPoolExecutor(64) as ex:
+        return [ip for ip in ex.map(knock, ips) if ip]
+
+
+def find_samsung(mac, skip=()):
+    """(Dec 28) The Samsung with this hardware address (its own wifiMac), wherever it is now; None if it isn't on the network
+    (or is off: it only answers while on)."""
+    want = norm_mac(mac)
+    if not want:
+        return None
+    for ip in open_hosts(8001, skip):
+        if norm_mac((samsung_info(ip) or {}).get('wifiMac')) == want:
+            return ip
+    return None
+
+
+def find_chromecast(serial, skip=()):
+    """(Dec 28) The Chromecast with this serial number, wherever it is now, among the addresses with port 5555 open; None if
+    none (a Chromecast that restarted has Wireless debugging off, so it can't be found this way: screens fix <name> <port>)."""
+    if not serial:
+        return None
+    for ip in open_hosts(5555, skip):
+        dev = ip + ':5555'
+        out = _adb(['connect', dev], 8)
+        if 'connected' not in out or 'unable' in out or 'failed' in out:
+            continue
+        if _adb(['-s', dev, 'shell', 'getprop', 'ro.serialno'], 8).strip() == serial:
+            return ip
+        _adb(['disconnect', dev], 5)
+    return None
+
+
+async def scan_kasa(base, creds, want=()):
+    """(Dec 28) The Kasa lights and plugs on the home network by hardware address: {MAC: (ip, name, model)}. Asks them all
+    at once first; only if one it's looking for didn't answer, goes address by address like `find` (about a minute)."""
+    from kasa import Discover
+    found = {}
+
+    async def note(d):
+        try:
+            await d.update()
+            m = norm_mac(getattr(d, 'mac', ''))
+            if m:
+                found[m] = (str(d.host), str(getattr(d, 'alias', '') or ''), str(getattr(d, 'model', '') or '?'))
+        except Exception:
+            pass
+        finally:
+            try:
+                await d.disconnect()
+            except Exception:
+                pass
+    try:
+        devs = await Discover.discover(target=base + '.255', credentials=creds, discovery_timeout=6)
+        await asyncio.gather(*(note(d) for d in (devs or {}).values()))
+    except Exception:
+        pass
+    want = {norm_mac(m) for m in want if norm_mac(m)}
+    if want - set(found):
+        sem = asyncio.Semaphore(16)
+
+        async def one(ip):
+            if ip in [v[0] for v in found.values()]:
+                return
+            async with sem:
+                try:
+                    d = await Discover.discover_single(ip, credentials=creds, discovery_timeout=4)
+                except Exception:
+                    return
+                if d is not None:
+                    await note(d)
+        for _ in range(2):
+            if not want - set(found):
+                break
+            await asyncio.gather(*(one('%s.%d' % (base, i)) for i in range(1, 255)))
+    return found
+
+
+def move_ip(cfg, old, new):
+    """A light that moved from old to new: every list it's in and its place left to right (light_order), saved and in cfg."""
+    rep_ = lambda L: [new if ip == old else ip for ip in L]
+    cfg['bulbs'] = rep_(cfg.get('bulbs') or [])
+    save_key('bulbs', cfg['bulbs'])
+    if isinstance(cfg.get('glow_lights'), list) and old in cfg['glow_lights']:
+        cfg['glow_lights'] = rep_(cfg['glow_lights'])
+        save_key('glow_lights', cfg['glow_lights'])
+    lo = cfg.get('light_order')
+    if isinstance(lo, dict) and old in lo:
+        lo[new] = lo.pop(old)
+        save_key('light_order', lo)
+
+
 # ---------------------------------------------------------------- bulbs
 class Bulbs:
     def __init__(self, cfg):
@@ -461,6 +576,7 @@ class Bulbs:
         self.failed = set()                                         # bulbs that dropped a command (a show puts them back after)
         self.ok_at, self.err = {}, {}                               # the health check: each bulb's last answer, its last failure (Dec 14)
         self.fails, self.cool = {}, {}                              # a bulb that keeps failing rests 10 minutes, so it can't hold up the shows (Dec 15)
+        self.macs = {}                                              # (Dec 28) each light's hardware address, learned when it answers (to find it if it moves)
 
     def _creds(self):
         from kasa import Credentials
@@ -475,6 +591,9 @@ class Bulbs:
                 raise RuntimeError('no answer from ' + ip)
             self.devs[ip] = d
         await d.update()
+        m = norm_mac(getattr(d, 'mac', ''))
+        if m:
+            self.macs[ip] = m
         if str(getattr(d, 'model', '') or '').upper().startswith(('KL400', 'KL420', 'KL430')) and \
                 getattr(d, 'LIGHT_SERVICE', '') == 'smartlife.iot.smartbulb.lightingservice':
             d.LIGHT_SERVICE = 'smartlife.iot.lightStrip'             # a Kasa light strip taken for a bulb: it only answers to the strip's commands
@@ -1463,9 +1582,27 @@ def samsung_browser(cfg, host, url):
         except Exception: pass
 
 
+def samsung_moved(cfg, host):
+    """(Dec 28) The Samsung isn't answering at host: look for it by its hardware address (samsung_mac). Saves and returns its
+    new address, or None (not found: off, or really gone)."""
+    nh = find_samsung(cfg.get('samsung_mac'))
+    if not nh or nh == host:
+        return None
+    sc = dict(cfg.get('screens') or {})
+    sc['matchup'] = nh
+    cfg['screens'] = sc
+    save_key('screens', sc)
+    log('Samsung: moved from %s to %s: using the new address (an address reservation in the Orbi keeps it put)' % (host, nh))
+    return nh
+
+
 def samsung(cfg, host, act):
     """The Samsung: 'open' (wake + browser) or 'close' (off). Returns (ok, words)."""
     info = samsung_info(host)
+    if not info and cfg.get('samsung_mac'):                           # (Dec 28) on, but at a new address? (off: a few seconds' look, then on as before)
+        nh = samsung_moved(cfg, host)
+        if nh:
+            host, info = nh, samsung_info(nh)
     if info and info.get('wifiMac') and cfg.get('samsung_mac') != info.get('wifiMac'):
         save_key('samsung_mac', info.get('wifiMac'))                  # (learned while it's on, for waking it later)
         cfg['samsung_mac'] = info.get('wifiMac')
@@ -1482,9 +1619,13 @@ def samsung(cfg, host, act):
     if not on:
         if not wol(cfg.get('samsung_mac')):
             return False, 'off, and its network address isn\'t known yet: turn it on once by hand while the tablet runs'
-        for _ in range(20):
+        for k in range(20):
             time.sleep(1.5)
             info = samsung_info(host)
+            if not info and k == 8:                                   # (Dec 28) woke up (it wakes by hardware address) but somewhere else?
+                nh = samsung_moved(cfg, host)
+                if nh:
+                    host, info = nh, samsung_info(nh)
             if info and str(info.get('PowerState') or 'on').lower() == 'on':
                 break
         else:
@@ -3167,6 +3308,9 @@ class Watcher:
         log('bar switch: "%s" (%s): turning it on opens the bar, off closes it (Alexa, the Kasa app)' % (sw.get('name', ''), ip))
         self.switch_dev, last, bad = None, None, 0
         while True:
+            ip2 = (self.cfg.get('bar_switch') or {}).get('ip') or ip
+            if ip2 != ip:                                             # (Dec 28) the finder found it at a new address
+                ip, self.switch_dev = ip2, None
             try:
                 if self.switch_dev is None:
                     self.switch_dev = await Discover.discover_single(ip, credentials=self.bulbs._creds(), discovery_timeout=5)
@@ -3174,9 +3318,10 @@ class Watcher:
                         raise RuntimeError('no answer')
                 await self.switch_dev.update()
                 on = bool(self.switch_dev.is_on)
+                self.switch_mac = norm_mac(getattr(self.switch_dev, 'mac', '')) or getattr(self, 'switch_mac', '')
                 if bad >= 3:
                     log('bar switch: answering again')
-                bad = 0
+                bad = self.switch_bad = 0
                 if last is not None and on != last:
                     if getattr(self, 'switch_expect', None) == on:
                         self.switch_expect = None                     # (the remote's own change: already done)
@@ -3186,6 +3331,7 @@ class Watcher:
                 last = on
             except Exception as e:
                 bad += 1
+                self.switch_bad = bad
                 if bad == 3:
                     log('bar switch: not answering (%s: %s): is the plug in, and still at %s? python fancave_lights.py barswitch "%s"' % (type(e).__name__, str(e)[:60], ip, sw.get('name', 'The Bar')))
                 d, self.switch_dev = self.switch_dev, None
@@ -4155,6 +4301,130 @@ class Watcher:
             out[key] = {'use': self.tv_use(key), 'seen': t.get('use', '?'), 'app': t.get('app', ''), 'set': self.tv_set.get(key) or 'auto', 'at': int(t.get('at', 0) * 1000)}
         return out
 
+    def ids(self):
+        """(Dec 28) What each device is, apart from its address (lights.json "device_ids"): the Kasa lights and the bar switch by
+        hardware address {"kasa": {MAC: ip}}, the Chromecasts by serial number {"screens": {name: serial}}."""
+        d = self.cfg.get('device_ids')
+        if not isinstance(d, dict):
+            d = self.cfg['device_ids'] = {}
+        d.setdefault('kasa', {})
+        d.setdefault('screens', {})
+        return d
+
+    def ids_learn(self):
+        """The lights' and the bar switch's hardware addresses, learned while they answer, kept."""
+        ids, ch = self.ids(), False
+        pairs = list(self.bulbs.macs.items())
+        sw = (self.cfg.get('bar_switch') or {}).get('ip')
+        if sw and getattr(self, 'switch_mac', ''):
+            pairs.append((sw, self.switch_mac))
+        for ip, mac in pairs:
+            if ids['kasa'].get(mac) != ip:
+                for m in [m for m, v in ids['kasa'].items() if v == ip and m != mac]:
+                    ids['kasa'].pop(m)                                  # (another device has that address now)
+                ids['kasa'][mac] = ip
+                ch = True
+        if ch:
+            save_key('device_ids', ids)
+
+    def learn_serial(self, key, host):
+        """A Chromecast that answered: its serial number, once per address."""
+        seen = self.__dict__.setdefault('serial_seen', {})
+        if seen.get(key) == host:
+            return
+        dev = host if ':' in host else host + ':5555'
+        sn = _adb(['-s', dev, 'shell', 'getprop', 'ro.serialno'], 8).strip()
+        if re.match(r'^[A-Za-z0-9_-]{6,40}$', sn):
+            seen[key] = host
+            ids = self.ids()
+            if ids['screens'].get(key) != sn:
+                ids['screens'][key] = sn
+                save_key('device_ids', ids)
+
+    def find_screen(self, key, host):
+        """(Dec 28) A Chromecast not reachable at its address: look for it by serial number among the addresses with port 5555
+        open (at most every 10 minutes). Saves and returns its new address, or None."""
+        sn = self.ids()['screens'].get(key)
+        tried = self.__dict__.setdefault('find_at', {})
+        told = self.__dict__.setdefault('find_told', {})
+        if not sn or time.time() - tried.get(key, 0) < 600:
+            return None
+        tried[key] = time.time()
+        sc = dict(self.cfg.get('screens') or {})
+        skip = [str(v).split(':')[0] for k, v in sc.items() if k != key and v]
+        ip = find_chromecast(sn, skip)
+        if not ip or ip == host.split(':')[0]:
+            if not told.get(key):
+                told[key] = True
+                log('TVs: %s: not reachable at %s, and not found anywhere else (off? if it restarted, Wireless debugging is off: '
+                    'turn it on and run python fancave_lights.py screens fix %s <the port it shows>)' % (SCREEN_NAME[key], host, key))
+            return None
+        told[key] = False
+        sc[key] = ip
+        self.cfg['screens'] = sc
+        save_key('screens', sc)
+        log('TVs: %s moved from %s to %s: using the new address (an address reservation in the Orbi keeps it put)' % (SCREEN_NAME[key], host, ip))
+        return ip
+
+    async def finder(self):
+        """(Dec 28, Jamie) A light or the bar switch that stops answering may only have moved: the Orbi gave it a new address.
+        Every 5 minutes (away hours: 30) one that has been quiet for 5 minutes is looked for by its hardware address (at most
+        every 10 minutes) and used at its new address: its spot (TV or bar) and its place left to right go with it. The
+        Chromecasts and the Samsung are looked for when they don't answer (find_screen, samsung_moved)."""
+        await asyncio.sleep(60)
+        last = 0
+        while True:
+            self.ids_learn()
+            now, ids = time.time(), self.ids()
+            mac_of = {ip: m for m, ip in ids['kasa'].items()}
+            lost = []
+            for ip in self.cfg.get('bulbs') or []:
+                e, ok = self.bulbs.err.get(ip), self.bulbs.ok_at.get(ip, self.started)
+                if e and e[0] >= ok and now - ok > 300 and mac_of.get(ip):
+                    lost.append(('light', ip, mac_of[ip]))
+            sw = (self.cfg.get('bar_switch') or {}).get('ip')
+            if sw and getattr(self, 'switch_bad', 0) >= 3 and mac_of.get(sw):
+                lost.append(('bar switch', sw, mac_of[sw]))
+            if lost and now - last > 600 and not self.bulbs.busy:
+                last = now
+                await self.relocate(lost)
+            await asyncio.sleep(1800 if getattr(self, 'away_on', False) else 300)
+
+    async def relocate(self, lost):
+        log('finder: %s not answering: looking for %s by hardware address' % (', '.join(ip for _, ip, _ in lost), 'it' if len(lost) == 1 else 'them'))
+        found = await scan_kasa(home_net(), self.bulbs._creds(), [m for _, _, m in lost])
+        ids = self.ids()
+        for kind, old, mac in lost:
+            hit = found.get(mac)
+            if not hit:
+                log('finder: the %s at %s (%s) isn\'t on the network: unplugged, or switched off at the wall?' % (kind, old, mac))
+                continue
+            new, name = hit[0], hit[1] or kind
+            if new == old:
+                continue                                              # (it's there: it just missed a few)
+            if kind == 'light':
+                if new in (self.cfg.get('bulbs') or []):
+                    log('finder: "%s" is at %s now, but that\'s another light\'s address in the list: left as it is' % (name, new))
+                    continue
+                d = self.bulbs.devs.pop(old, None)
+                if d is not None:
+                    try:
+                        await d.disconnect()
+                    except Exception:
+                        pass
+                for m in (self.bulbs.err, self.bulbs.ok_at, self.bulbs.fails, self.bulbs.cool, self.bulbs.macs):
+                    m.pop(old, None)
+                self.bulbs.failed.discard(old)
+                move_ip(self.cfg, old, new)
+            else:
+                sw = dict(self.cfg.get('bar_switch') or {})
+                sw['ip'] = new
+                self.cfg['bar_switch'] = sw
+                save_key('bar_switch', sw)
+            ids['kasa'][mac] = new
+            save_key('device_ids', ids)
+            log('finder: "%s" moved from %s to %s: using the new address (an address reservation in the Orbi keeps it put)' % (name, old, new))
+
     def tv_watch(self):
         """Runs in a thread: every 30 s, which app each Chromecast has in front. A change goes to the log and the remote.
         A TV that's back on its ticker page lets go of the game marked on it."""
@@ -4167,6 +4437,13 @@ class Watcher:
                     continue
                 try:
                     use, app = tv_front(host)
+                    if use != '?':
+                        self.learn_serial(key, host)
+                    elif app == 'not reachable':
+                        nh = self.find_screen(key, host)                # (Dec 28) moved to a new address?
+                        if nh:
+                            host = nh
+                            use, app = tv_front(host)
                     tried = self.__dict__.setdefault('reopen_at', {})
                     if use == '?' and app == 'not reachable' and self.cfg.get('auto_reopen') and time.time() - tried.get(key, 0) > 600:   # (off: see adb_reopen, Dec 27)
                         tried[key] = time.time()                       # (Dec 26) at most every 10 minutes: find its port and reopen 5555
@@ -4826,7 +5103,7 @@ async def cmd_run():
         log('sound: on (%s, volume %s)%s' % (cfg.get('sound_mode', 'all'), cfg.get('sound_volume', 9), '' if w.sound.tools() else ' but the Termux:API tools are missing: pkg install termux-api'))
     jobs = [('the score checks', w.poll), ('the light shows', w.shows), ('records', w.records), ('updates', w.updates), ('the remote', w.remote), ('Ronaldo', w.cr7),
             ('fights', w.fights), ('Illinois', w.illinois), ('the NFL table', w.nfl_table), ('the glow', w.glow_loop), ('trackers', w.trackers),
-            ('milestones', w.milestones), ('away hours', w.away_loop), ('2005 replay', w.replay_loop), ('sound', w.sound_loop), ('the health check', w.health), ('the bar switch', w.bar_switch), ('the TV checks', w.tvs_loop), ('the dress rehearsal', w.reh_loop)]
+            ('milestones', w.milestones), ('away hours', w.away_loop), ('2005 replay', w.replay_loop), ('sound', w.sound_loop), ('the health check', w.health), ('the bar switch', w.bar_switch), ('the TV checks', w.tvs_loop), ('the finder', w.finder), ('the dress rehearsal', w.reh_loop)]
     await asyncio.gather(*[supervise(w, nm, fn) for nm, fn in jobs])
 
 
@@ -4916,6 +5193,10 @@ def main():
         save_key('bulbs', rep(cfg['bulbs']))
         if cfg.get('glow_lights'):
             save_key('glow_lights', rep(cfg['glow_lights']))
+        lo = cfg.get('light_order')
+        if isinstance(lo, dict) and hit[0] in lo:                     # (Dec 28) its place left to right carries over too
+            lo[new] = lo.pop(hit[0])
+            save_key('light_order', lo)
         print('Swapped %s for %s. Your lights: %s. Restart with ./start.sh, then tap Test flash on the remote.' % (hit[0], new, ', '.join(rep(cfg['bulbs']))))
     elif cmd == 'find' and len(sys.argv) > 2:
         cf = load_cfg()                                             # with the saved Kasa login, so each light gives its name (Dec 15)

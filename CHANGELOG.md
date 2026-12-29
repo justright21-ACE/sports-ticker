@@ -3,6 +3,15 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 28 2026: The tablet finds a light or screen that moved
+- On Dec 28 the Orbi handed out new addresses: three bar lights, the matchup Samsung and two Chromecasts moved, and it took `find`, `swap` and `screens add` by hand to point the tablet at them again. Now it looks for them itself.
+- While each device answers, the tablet learns what it is, separate from its address: the lights and the bar switch by hardware address, the Chromecasts by serial number (lights.json "device_ids"; the Samsung's was already kept).
+- If a light or the bar switch stays quiet for 5 minutes, the tablet asks every Kasa device on the network who it is (at most every 10 minutes; every 30 in away hours) and uses the new address. The light keeps its spot (TV or bar) and its place left to right. One that isn't on the network at all is reported in the log ("unplugged, or switched off at the wall?"), not guessed at.
+- If a Chromecast isn't reachable, the tablet checks the network for it by serial number (at most every 10 minutes). If it can't be found, which is what happens after a restart (Wireless debugging is off), the log says to run `screens fix <name> <port>`.
+- If the Samsung doesn't answer at its address on Open / Close the bar, the tablet looks for it by its hardware address, including right after waking it.
+- `swap` now carries a light's place left to right too (Dec 28's swaps left the old order behind, so the sweeps ran out of order until `order` was run again).
+- Each move is logged as "moved from X to Y". The Orbi reservations stay the first line of defense; this is the backup. Needs the tablet update.
+
 ## Dec 27 2026: Bar board: football takes the small spots first
 - On the bar board, the two small spots under NEXT UP now go to your football games (Bears, Eagles, USC, Wisconsin) in the next 8 days before any basketball or hockey game, even when a Bulls or Spurs game is sooner. They're still shown in date order. With no football in the next 8 days (after the bowls and the Super Bowl), the soonest games fill them as before. The big spot is unchanged.
 
