@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 28 2026: Basketball matchup: team stats and quarter scores fixed
+- Jamie's photos of the Suns game and the Kings-Canucks game on the matchup screen: the right-hand column (basketball TEAM STATS, hockey SHOT ATTEMPTS) was piled on top of itself in one line, and the quarter / period scores showed dashes.
+- Team stats: the Bubble Watch page (Dec 27) used the same style names (.bbr, .bbc, .bbh, .bbl) as the basketball panel's columns, and its .bbr rule squeezed the panel's right column into one short row. Bubble Watch has its own names now (.bub…). A check of the other recent pages found no other clashes.
+- Quarter scores: when ESPN's scoreboard leaves out quarters, the table now takes them from the game's own summary (which the screen already downloads), on the basketball line score and the matchup table.
+- TV only: REFRESH TVs.
+
 ## Dec 28 2026: No play symbol on highlight pictures
 - Jamie asked why "random pop-ups" showed up when video is off. They're the NEW HIGHLIGHT corner card: a new ESPN clip's still and headline for 20 seconds, nothing plays (video highlights have been paused since Nov 8). Its ▶ symbol made it look like a video about to start. Jamie picked: keep the card, drop the ▶.
 - The ▶ is gone from the corner card and from the clip stills on the IN PICTURES page. TV only: REFRESH TVs.
