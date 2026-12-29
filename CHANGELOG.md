@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 28 2026: Game Center photos show the whole picture
+- Jamie: the photos on the Matchup Stats screen's Game Center page cut off the top or bottom of people's heads. The photo frame there is about 3.6 times wider than it is tall, and ESPN's photos and video stills are 16:9, so filling the frame cut away about half of every picture.
+- Now the whole picture shows, centered, with a dimmed, blurred copy of it filling the sides. The caption stays along the bottom. The IN PICTURES page already showed whole pictures. TV only: REFRESH TVs.
+
 ## Dec 28 2026: The tablet finds a light or screen that moved
 - On Dec 28 the Orbi handed out new addresses: three bar lights, the matchup Samsung and two Chromecasts moved, and it took `find`, `swap` and `screens add` by hand to point the tablet at them again. Now it looks for them itself.
 - While each device answers, the tablet learns what it is, separate from its address: the lights and the bar switch by hardware address, the Chromecasts by serial number (lights.json "device_ids"; the Samsung's was already kept).

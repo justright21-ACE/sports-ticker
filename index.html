@@ -3344,8 +3344,11 @@
   #statsv .stcp { display: flex; align-items: baseline; font-size: 2.4vh; padding: .6vh 0; border-top: .2vh solid #26304f; white-space: nowrap; overflow: hidden; }
   #statsv .stcp b { font-weight: 900; margin-right: 1vw; } #statsv .stcp span { color: #c9d0e0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
   #statsv .stcph { position: relative; margin-top: auto; height: 22vh; border-radius: 1vh; overflow: hidden; background: #0b1020; flex: none; }
-  #statsv .stcph img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  #statsv .stcph span { position: absolute; left: 0; right: 0; bottom: 0; padding: .8vh 1vw; font-size: 1.8vh; font-weight: 700; color: #fff; background: rgba(0,0,0,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* (Dec 28, Jamie: heads cut off) the frame is about 3.6 wide to 1 tall and ESPN's pictures 16:9, so filling it cut away half of
+     each: now the whole picture, with a dimmed, blurred copy of it filling the sides */
+  #statsv .stcph img.stcbg { position: absolute; left: -5%; top: -10%; width: 110%; height: 120%; object-fit: cover; -webkit-filter: blur(2vh) brightness(.45); filter: blur(2vh) brightness(.45); }
+  #statsv .stcph img.stcfg { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; }
+  #statsv .stcph span { z-index: 2; position: absolute; left: 0; right: 0; bottom: 0; padding: .8vh 1vw; font-size: 1.8vh; font-weight: 700; color: #fff; background: rgba(0,0,0,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #statsv .stcwp { margin-top: auto; } #statsv .stcwp .stwpbar { height: 2.4vh; border-radius: 1.2vh; }
   #statsv .stcwpn { display: flex; justify-content: space-between; font-size: 2.6vh; font-weight: 800; color: #c9d0e0; } #statsv .stcwpn b { color: #fff; font-size: 3.2vh; }
   #statsv .stlv .stv { width: 15%; font-size: 3.3vh; font-weight: 900; white-space: nowrap; } #statsv .stlv .stv.r { text-align: right; } #statsv .stlv .stv small { font-size: 2vh; color: #9aa6c4; }
@@ -7063,7 +7066,7 @@ function statsPanelHTML(kind, pg, s) {
     var wpb = '', PX2 = stPics(s);
     if (PX2.length) {                                       // a game photo, the next one each time around (the pictures, sprinkled in)
       var ph3 = PX2[Math.floor(new Date().getTime() / 45000) % PX2.length];
-      wpb = '<div class="stcph"><img src="' + esc(ph3.src) + '" alt="" onerror="this.parentNode.style.display=\'none\'">' + (ph3.cap ? '<span>' + esc(String(ph3.cap).slice(0, 90)) + '</span>' : '') + '</div>';
+      wpb = '<div class="stcph"><img class="stcbg" src="' + esc(ph3.src) + '" alt=""><img class="stcfg" src="' + esc(ph3.src) + '" alt="" onerror="this.parentNode.style.display=\'none\'">' + (ph3.cap ? '<span>' + esc(String(ph3.cap).slice(0, 90)) + '</span>' : '') + '</div>';
     } else if (s.wp && s.wp.length > 1) { var lw = s.wp[s.wp.length - 1], pa2 = Math.round((1 - lw) * 100);
       wpb = '<div class="stcwp"><div class="stk stk0">WIN PROBABILITY</div><div class="stwpbar"><i style="width:' + pa2 + '%;background:' + ca + '"></i><i style="width:' + (100 - pa2) + '%;background:' + ch + '"></i></div>' +
             '<div class="stcwpn"><span>' + esc(s.teams.away.ab) + ' <b>' + pa2 + '%</b></span><span><b>' + (100 - pa2) + '%</b> ' + esc(s.teams.home.ab) + '</span></div></div>'; }
