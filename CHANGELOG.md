@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 30 2026: Every bowl game on the bar's scoreboard
+
+- Jamie: the drink of the day was the Auburn Mint Julep (the Gator Bowl, live), but the scoreboard skipped Auburn and showed Miami's Fiesta Bowl tonight. The scoreboard listed a college game only if both teams were ranked or it was a Playoff or New Year's Six bowl; the drink goes by any football that's on.
+- Now every bowl game counts for the scoreboard, and the drink of the day's game is always on it.
+
 ## Dec 29 2026: College football win screens with each program's cry
 
 - Jamie: the same as the NFL for the big college programs. 73 of them (WIN_CHANT_CFB in index.html, by ESPN's full team name): every SEC and Big Ten team, most of the ACC and Big 12, Notre Dame, Army, Navy, Washington State, Oregon State, Tulane, Marshall. A few: Mississippi State HAIL STATE!, Alabama ROLL TIDE!, Auburn WAR EAGLE!, LSU GEAUX TIGERS!, Ole Miss HOTTY TODDY!, Texas A&M GIG 'EM!, Ohio State O-H! I-O!, Michigan GO BLUE!, Penn State WE ARE! PENN STATE!, Oklahoma BOOMER SOONER!, Texas HOOK 'EM HORNS!, Kansas ROCK CHALK JAYHAWK!, Miami IT'S ALL ABOUT THE U!

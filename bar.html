@@ -730,10 +730,10 @@ function pct(lg, rec) {                                // how good a team is fro
   if (!(w + l + o >= 15)) return null;
   return lg === 'nhl' ? (2 * w + o) / (2 * (w + l + o)) : w / (w + l);
 }
-function bigGame(g) {
+function bigGame(g) {                                 // (Dec 30: every bowl game counts, not just the Playoff and New Year's Six)
   var lg = g.lg, a = g.a.ab, h = g.h.ab, m = new Date().getMonth() + 1;
   if (lg === 'nfl') return true;
-  if (lg === 'ncaaf') return g.fav || !!(g.a.rank && g.h.rank) || /playoff|cfp|national championship|rose bowl|sugar bowl|orange bowl|cotton bowl|peach bowl|fiesta bowl/i.test(g.note);
+  if (lg === 'ncaaf') return g.fav || g.post || !!(g.a.rank && g.h.rank) || /playoff|cfp|national championship|rose bowl|sugar bowl|orange bowl|cotton bowl|peach bowl|fiesta bowl/i.test(g.note);
   if (lg === 'ncaam') return HOOPS_FAV.indexOf(a) >= 0 || HOOPS_FAV.indexOf(h) >= 0 || !!(g.a.rank && g.h.rank) || g.post || /men's basketball championship|ncaa tournament|final four|first four/i.test(g.note);
   if (g.fav || g.post || /play-?in|cup.*(quarter|semi|final|champ)/i.test(g.note)) return true;
   if ((' ' + (RIVAL[lg] || '') + ' ').indexOf(' ' + a + '-' + h + ' ') >= 0 || (' ' + (RIVAL[lg] || '') + ' ').indexOf(' ' + h + '-' + a + ' ') >= 0) return true;
@@ -744,7 +744,9 @@ function bigGame(g) {
   return (m === 3 || m === 4) && pa >= 0.5 && ph >= 0.5;                          // March-April: the playoff race
 }
 function barGames() {                                  // what the scoreboard shows: football if there's any today, else the big ones
-  var big = S.games.filter(bigGame), fb = big.filter(function (g) { return g.lg === 'nfl' || g.lg === 'ncaaf'; });
+  var big = S.games.filter(bigGame), td = today(), fb;
+  if (td && big.indexOf(td.g) < 0) big.push(td.g);                  // (Dec 30, Jamie: the Auburn Mint Julep with no Auburn score) the drink's game is always on the board
+  fb = big.filter(function (g) { return g.lg === 'nfl' || g.lg === 'ncaaf'; });
   return fb.length ? fb : big;
 }
 function liveAny() { var L = barGames(); for (var i = 0; i < L.length; i++) if (L[i].state === 'in') return true; return false; }
