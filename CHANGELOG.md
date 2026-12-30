@@ -3,6 +3,9 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 29 2026: Matchup Stats: team-stat numbers no longer cut off
+- Jamie's photo of the Bulls-Hawks game: in the new GAME CENTER, numbers like "30-65 42%" were cut off. The stats there sit in a narrower column, but each number was still held to 15% of its width. They now take the room they need (the narrow-screen layout too). TV only: REFRESH TVs.
+
 ## Dec 29 2026: Matchup Stats page cleaned up: the field / court / rink, no photos during play
 - Jamie: the stats page is busy, and some of it is noise you can't watch. After mockups he picked: the field view on the stats page too (the matchup screen stays as it is), and photos only before and after the game and at halftime / intermissions.
 - **While the game is on**, GAME CENTER is the matchup screen's own drawing, big on the left: the field with the drive, line to gain and last play's path (football), the court with the shots (basketball), the rink with this period's shots (hockey). The last play sits under it with a tag (+3, MISS, SAVE, GOAL...). On the right: five key team stats and each team's top two.
