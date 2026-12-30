@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 29 2026: Your own touchdown pictures (the Oregon Duck)
+- Jamie asked why Oregon gets a helmet, not the Duck. The run's animals are photos of real animals, never a team's mascot character, and there was no duck on the list. He has the Duck logo, so now any team can have a picture of yours.
+- **From the phone remote** (the alerts sheet, under the Bears video): Touchdown pictures. Pick College or NFL, type the team's letters (ORE), say which way the picture faces, send. It's kept on the lights tablet only (media/ncaaf-ORE-td.png, or -td-l.png if it faces left), never in the public repo, like the Bears video. One picture per team; a new one replaces it. TEST IT runs that team's touchdown on every screen.
+- **On the TVs:** that team's touchdown run carries your picture across in place of its animal or helmet, turned to face the way it's going (the run comes back the other way too). It also leaps up in the scoring package and jumps up in both corners of the win celebration, each facing in. A picture with a see-through background works best.
+- Needs the tablet update (the tablet takes pictures now); remote BUILD 2026-12-29b.
+
 ## Dec 29 2026: Matchup Stats: team-stat numbers no longer cut off
 - Jamie's photo of the Bulls-Hawks game: in the new GAME CENTER, numbers like "30-65 42%" were cut off. The stats there sit in a narrower column, but each number was still held to 15% of its width. They now take the room they need (the narrow-screen layout too). TV only: REFRESH TVs.
 

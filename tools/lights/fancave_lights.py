@@ -1016,7 +1016,7 @@ class Handler(BaseHTTPRequestHandler):
         q = urllib.parse.parse_qs(self.path.split('?', 1)[1]) if '?' in self.path else {}
         n = int(self.headers.get('Content-Length') or 0)
         bad = (403, b'wrong remote code') if not HUB_CODE[0] or (q.get('code') or [''])[0].lower() != HUB_CODE[0] else \
-              ((400, b'not a team video (or too big)') if not MEDIA_NAME.match(name) or n < 10000 or n > MEDIA_MAX else None)
+              ((400, b'not a team video or picture (or too big)') if not MEDIA_NAME.match(name) or n < (10000 if name.endswith('.mp4') else 500) or n > (MEDIA_MAX if name.endswith('.mp4') else MEDIA_PIC_MAX) else None)
         if bad:
             if n <= MEDIA_MAX:                                       # (read it all first, so the phone gets the answer, not a dropped line)
                 left = n
@@ -1041,6 +1041,11 @@ class Handler(BaseHTTPRequestHandler):
         if got != n:
             os.remove(tmp)
             return self._send(400, b'upload cut off', 'text/plain')
+        if not name.endswith('.mp4'):                               # (Dec 29) one picture per team: a new one replaces the old (any type, either way it faces)
+            pre = name.split('-td')[0] + '-td'
+            for f in os.listdir(MEDIA):
+                if f != name and not f.endswith('.mp4') and MEDIA_NAME.match(f) and f.startswith(pre):
+                    os.remove(os.path.join(MEDIA, f))
         os.replace(tmp, os.path.join(MEDIA, name))
         log('media: %s saved (%.1f MB)' % (name, n / 1048576.0))
         return self._send(200, json.dumps({'ok': True, 'name': name, 'size': n}).encode(), 'application/json')
@@ -1066,7 +1071,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.end_headers()
                 return
         self.send_response(206 if rg and (rg.group(1) or rg.group(2)) else 200)
-        self.send_header('Content-Type', 'video/mp4')
+        self.send_header('Content-Type', {'png': 'image/png', 'jpg': 'image/jpeg', 'webp': 'image/webp'}.get(name.rsplit('.', 1)[-1], 'video/mp4'))
         self.send_header('Accept-Ranges', 'bytes')
         self.send_header('Content-Length', str(b - a + 1))
         if rg and (rg.group(1) or rg.group(2)):
@@ -1183,7 +1188,8 @@ HEALTH = [None]                                 # the health check's report (the
 HUB_CODE = ['']                                 # the remote code: an upload to the tablet needs it
 MEDIA = os.path.join(HOME, 'media')             # your own celebration videos (Dec 16): kept on the tablet only, never in the public repo
 MEDIA_MAX = 120 * 1024 * 1024
-MEDIA_NAME = re.compile(r'^(nfl|ncaaf)-[A-Z0-9]{2,5}-td\.mp4$')
+MEDIA_NAME = re.compile(r'^(nfl|ncaaf)-[A-Z0-9]{2,5}-td(\.mp4|(-l)?\.(png|jpg|webp))$')   # (Dec 29) or a picture of yours for the run (-l: it faces left)
+MEDIA_PIC_MAX = 6 * 1024 * 1024
 BAR = os.path.join(HOME, 'bar.json')             # the bar screen's drink menu (Dec 20): kept on the tablet only, changed from the remote
 BAR_LOCK = threading.Lock()
 

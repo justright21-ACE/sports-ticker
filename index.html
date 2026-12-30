@@ -2697,6 +2697,9 @@
   .tdchar.leap { -webkit-animation: tdLeap 1s ease-in-out infinite alternate; animation: tdLeap 1s ease-in-out infinite alternate; }
   .tdchar.spin { top: 40vh; width: 40vh; height: 32vh; -webkit-animation: tdWobble 0.5s ease-in-out infinite alternate; animation: tdWobble 0.5s ease-in-out infinite alternate; }
   .tdchar.photo { text-align: center; } .tdchar.photo .tdph { max-width: 100%; max-height: 100%; vertical-align: bottom; }
+  .tdchar.mine.faceL .tdph, .tdcur.back .tdchar.mine.faceR .tdph { -webkit-transform: scaleX(-1); transform: scaleX(-1); }   /* (Dec 29) yours faces the way it's going */
+  .tdcur.back .tdchar.mine.faceL .tdph { -webkit-transform: none; transform: none; }
+  .bwin .bwfig img.mflip { -webkit-transform: scaleX(-1); transform: scaleX(-1); }
   .tdchar.photo.glide { top: 14vh; -webkit-animation: tdGlide 0.9s ease-in-out infinite alternate; animation: tdGlide 0.9s ease-in-out infinite alternate; }
   .tdchar.photo.run, .tdchar.photo.leap { height: 40vh; top: 38vh; }
   .tfleap { text-align: center; } .tfleap .tdph { max-width: 100%; max-height: 100%; vertical-align: bottom; }
@@ -12370,8 +12373,19 @@ var TD_COLLEGE = [
   var n = 'patriot jet giant cowboy commander viking packer raider lightning bronco elf steelworker saint buccaneer chargers ravens'.split(' ');   // the NFL's people and things
   for (i = 0; i < n.length; i++) TD_PHOTOS['n-' + n[i]] = 'n-' + n[i];
 })();
+/* (Dec 29, Jamie: the Oregon Duck) a picture of yours for a team, kept on the lights tablet (media/ncaaf-ORE-td.png, sent from
+   the phone remote, never in the public repo): it's what runs across / leaps up for that team in place of the animal or helmet.
+   A name ending -td-l.png faces left: it's turned to face the way it's going. */
+function tdMine(t, lg) {
+  if (!t || !clips.list) return '';
+  var b = lg + '-' + String(t.abbreviation || '').toUpperCase() + '-td', x = ['.png', '-l.png', '.jpg', '-l.jpg', '.webp', '-l.webp'];
+  for (var i = 0; i < x.length; i++) if (clips.list[b + x[i]]) return '/media/' + b + x[i] + '?s=' + clips.list[b + x[i]];
+  return '';
+}
+function tdMineLeft(kind) { return /-td-l\.(png|jpg|webp)/.test(String(kind)); }
 function tdKind(t, lg) {
   if (!t) return '';
+  var mine = tdMine(t, lg); if (mine) return mine;
   if (lg === 'ncaaf' || lg === 'ncaab') {
     var n = String(t.name || '');
     for (var i = 0; i < TD_COLLEGE.length; i++) if (TD_COLLEGE[i][0].test(n)) return CONFIG.tdPhotos || tdAnimalSVG(TD_COLLEGE[i][1]) ? TD_COLLEGE[i][1] : '';
@@ -12381,7 +12395,7 @@ function tdKind(t, lg) {
   if (!CONFIG.tdPhotos && k.indexOf('n-') === 0) k = { 'n-bronco': 'horse', 'n-ravens': 'raven' }[k] || '';   // drawings only: the old drawn animals
   return k;
 }
-function tdPhoto(kind) { return CONFIG.tdPhotos && TD_PHOTOS[kind] ? 'img/td/' + TD_PHOTOS[kind] + '.png' : ''; }
+function tdPhoto(kind) { return String(kind).indexOf('/media/') === 0 ? kind : (CONFIG.tdPhotos && TD_PHOTOS[kind] ? 'img/td/' + TD_PHOTOS[kind] + '.png' : ''); }
 function tdLogoURL(t) { return t && t.logo ? String(t.logo) : ''; }   // kind 'logo': the team's own logo is what leaps out (Chiefs: the arrowhead)
 function tdPhotoHTML(kind) { var u = tdPhoto(kind); return u ? '<img class="tdph" src="' + u + '" alt="">' : ''; }
 var tdPre = {};
@@ -12502,7 +12516,8 @@ function tdRunHTML(t, lg) {
   if (col.toLowerCase() === alt.toLowerCase()) alt = '#ffffff';
   var kind = tdKind(t, lg), who, ph = kind === 'logo' ? (tdLogoURL(t) ? '<img class="tdph" src="' + esc(tdLogoURL(t)) + '" alt="">' : '') : (kind ? tdPhotoHTML(kind) : '');
   if (!ph && kind && !tdAnimalSVG(kind)) kind = '';                 // no drawing of this one (bull): the helmet
-  if (ph) who = '<div class="tdchar photo' + (TD_BIRDS[kind] ? ' glide' : (kind === 'dolphin' ? ' leap' : ' run')) + '">' + ph + '</div>';
+  var mn = String(kind).indexOf('/media/') === 0;
+  if (ph) who = '<div class="tdchar photo' + (mn ? ' mine glide ' + (tdMineLeft(kind) ? 'faceL' : 'faceR') : (TD_BIRDS[kind] ? ' glide' : (kind === 'dolphin' ? ' leap' : ' run'))) + '">' + ph + '</div>';
   else if (kind && TD_BIRDS[kind]) who = '<div class="tdchar fly"><div class="f0">' + tdAnimalSVG(kind, 0) + '</div><div class="f1">' + tdAnimalSVG(kind, 1) + '</div></div>';
   else if (kind === 'dolphin') who = '<div class="tdchar leap">' + tdAnimalSVG(kind) + '</div>';
   else if (kind) who = '<div class="tdchar run">' + tdAnimalSVG(kind) + '</div>';
@@ -12533,6 +12548,7 @@ function clipsPrep() {
   if (!box) return;
   for (var nm in clips.list) {
     if (!clips.list.hasOwnProperty(nm)) continue;
+    if (!/\.mp4$/.test(nm)) continue;                                 // (a picture for the run: tdMine)
     var v = clips.v[nm], src = '/media/' + nm + '?s=' + clips.list[nm];
     if (v && v.getAttribute('data-src') === src) continue;            // (a new upload: a new size, so it loads again)
     if (!v) { v = document.createElement('video'); box.appendChild(v); clips.v[nm] = v; }
@@ -13677,6 +13693,7 @@ function winFigHTML(t, lg, ring) {             // the team's animal / figure jum
   if (!u) return '';
   var im = '<img src="' + esc(u) + '" alt="" style="-webkit-filter:drop-shadow(0 0 2vh ' + ring + ');filter:drop-shadow(0 0 2vh ' + ring + ')">';
   var imR = TD_FLIP_ASSET[k] ? im.replace(esc(u), esc(TD_FLIP_ASSET[k])) : im, nf = k === 'logo' || TD_FLIP_ASSET[k] ? ' nf' : '';   // words never come out backwards
+  if (tdMineLeft(k)) { im = im.replace('<img ', '<img class="mflip" '); nf = ' nf'; }   // (yours facing left: the left one turns to face in, the right one already does)
   return '<div class="bwfig l"><div class="bwfb">' + im + '</div></div><div class="bwfig r' + nf + '"><div class="bwfb">' + imR + '</div></div>';
 }
 function primeWinCfg(t, lg) {                 // a celebration built from the team's own colors, the logo popping out big

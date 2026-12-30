@@ -232,6 +232,15 @@
     <input type="file" id="clipfile" accept="video/mp4,video/*" style="display:none">
     <button class="big alt" id="clipsend">SEND A VIDEO TO THE TABLET<small>an .mp4 from this phone; it plays full screen on every Bears touchdown</small></button>
     <button class="big alt" id="cliptest">TEST IT<small>the video on every screen, the lights to its beat</small></button>
+    <h3>Touchdown pictures</h3>
+    <p class="note" style="margin:0">A picture of yours runs across in place of a team's animal or helmet (a logo with a see-through background works best). Kept on the tablet only.</p>
+    <div class="card"><div class="none" id="picst">Checking the tablet…</div></div>
+    <div class="chips" id="piclg"><button data-v="ncaaf" class="on">College</button><button data-v="nfl">NFL</button></div>
+    <input id="picab" placeholder="Team letters, like ORE" maxlength="5" autocapitalize="characters" style="width:100%;box-sizing:border-box;margin:8px 0;padding:10px;font-size:16px;border-radius:8px;border:1px solid #33406a;background:#0f1730;color:#fff">
+    <div class="chips" id="picface"><button data-v="r" class="on">It faces right</button><button data-v="l">It faces left</button></div>
+    <input type="file" id="picfile" accept="image/png,image/jpeg,image/webp" style="display:none">
+    <button class="big alt" id="picsend">SEND A PICTURE<small>for that team's touchdowns</small></button>
+    <button class="big alt" id="pictest">TEST IT<small>that team's touchdown on every screen</small></button>
   </div>
   <div class="sect">
   <h3>Set up your screens</h3>
@@ -253,7 +262,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-29a';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-29b';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -968,6 +977,35 @@ $('rehBtn').onclick = function () {                  // (Dec 26) start or stop t
   rehBtnDraw(); setTimeout(ping, 1500);
 };
 function rehBtnDraw() { var b = $('rehBtn'); if (b) b.firstChild.nodeValue = lastLights && lastLights.reh ? 'STOP THE REHEARSAL' : 'DRESS REHEARSAL'; }
+/* (Dec 29, Jamie: the Oregon Duck) a team's touchdown picture, sent like the video: media/ncaaf-ORE-td.png (-l: it faces left) */
+var picLg = 'ncaaf', picFace = 'r';
+chips('piclg', function (v) { picLg = v; }); chips('picface', function (v) { picFace = v; });
+function picAb() { return String($('picab').value || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function picCheck() {
+  if (NTFY.indexOf('/hub/') < 0) return;
+  fetch(NTFY + 'media?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (L) {
+    var P = Object.keys(L).filter(function (n) { return !/\.mp4$/.test(n); }).map(function (n) { var m = n.match(/^(nfl|ncaaf)-([A-Z0-9]+)-td/); return m ? (m[1] === 'nfl' ? 'NFL ' : '') + m[2] : n; });
+    $('picst').textContent = P.length ? 'On the tablet: ' + P.join(', ') : 'No pictures yet: every team gets its animal or helmet.';
+  }).catch(function () { $('picst').textContent = 'Couldn\u2019t reach the tablet.'; });
+}
+$('picsend').onclick = function () { if (picAb().length < 2) return toast('Type the team\u2019s letters first (like ORE)'); $('picfile').value = ''; $('picfile').click(); };
+$('picfile').onchange = function () {
+  var f = $('picfile').files && $('picfile').files[0];
+  if (!f) return;
+  if (f.size > 6 * 1048576) return toast('That one is too big (6 MB at most)');
+  var ext = /png/.test(f.type) ? 'png' : (/webp/.test(f.type) ? 'webp' : 'jpg'), nm = picLg + '-' + picAb() + '-td' + (picFace === 'l' ? '-l' : '') + '.' + ext;
+  var x = new XMLHttpRequest();
+  x.open('PUT', BASE + 'hub/upload/' + nm + '?code=' + encodeURIComponent(code));
+  x.onload = function () {
+    if (x.status === 200) { toast('Picture saved for ' + picAb()); send({ cmd: 'reload', to: 'all', time: Date.now() }, 'Saved: refreshing the screens so they load it'); }
+    else toast(x.status === 403 ? 'The tablet has a different remote code' : 'Not saved: ' + x.responseText + ' (the tablet needs the update?)');
+    picCheck();
+  };
+  x.onerror = function () { toast('No connection to the tablet'); picCheck(); };
+  x.send(f);
+};
+$('pictest').onclick = function () { if (picAb().length < 2) return toast('Type the team\u2019s letters first'); send({ cmd: 'tdtest', lg: picLg, team: picAb(), to: 'all', time: Date.now() }, picAb() + ' touchdown test'); };
+picCheck();
 $('cliptest').onclick = function () { send({ cmd: 'tdtest', lg: 'nfl', team: 'CHI', to: 'all', time: Date.now() }, 'Bears touchdown test: video + lights'); };
 clipCheck();
 /* the bar screen's drink menu (Dec 20): kept on the tablet (bar.json), changed here */
