@@ -3,6 +3,15 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 29 2026: The midnight countdown (New Year's Eve)
+
+- At 11:59:50 PM on Dec 31, every screen (the main ticker, Matchup Stats, the matchup screen and the bar screen) shows a big gold 10-to-1 with ten dots filling in under it, "COUNTDOWN TO 2027" above.
+- At midnight: a white flash, then HAPPY NEW YEAR and a big gold 2027, with gold, white and lavender fireworks across the whole screen for about 13 seconds. It fades out at 15 seconds and the screen goes back to what was on. It plays once, over anything, a live game or game mode included.
+- It skips a TV in movie night, and every screen in away hours. The screens go by their own clocks, so they count together.
+- The lights count with it: ten gold beats getting brighter, a white pop at midnight, a gold, white and lavender sparkle (each bulb its own color), then a long gold glow (about 25 seconds). They skip it like any show when they're off or on hold, or in movie night or game mode. A show still running at 11:59:50 makes them skip it rather than count late. `nye_lights: false` in lights.json turns the lights' part off.
+- Test it: the remote's Setup has a small **Test the midnight countdown** button under Test flash. Every screen and the lights start together 3 seconds after the tap. `?nyetest=1` on a page plays it there alone.
+- A TV's 6-hourly fresh start waits until the countdown is over.
+
 ## Dec 29 2026: Your own touchdown pictures (the Oregon Duck)
 - Jamie asked why Oregon gets a helmet, not the Duck. The run's animals are photos of real animals, never a team's mascot character, and there was no duck on the list. He has the Duck logo, so now any team can have a picture of yours.
 - **From the phone remote** (the alerts sheet, under the Bears video): Touchdown pictures. Pick College or NFL, type the team's letters (ORE), say which way the picture faces, send. It's kept on the lights tablet only (media/ncaaf-ORE-td.png, or -td-l.png if it faces left), never in the public repo, like the Bears video. One picture per team; a new one replaces it. TEST IT runs that team's touchdown on every screen.

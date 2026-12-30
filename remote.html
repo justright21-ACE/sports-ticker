@@ -224,6 +224,7 @@
   <div id="ltest" class="sect" hidden>
     <h3>Lights</h3>
     <button class="big alt" id="testFlash">TEST FLASH<small>every bulb flashes once, then back to how they were</small></button>
+    <button class="glow" id="nyeTest" style="margin-top:8px">Test the midnight countdown</button>
   </div>
   <div id="clipwrap" class="sect" hidden>
     <h3>Bears touchdown video</h3>
@@ -262,7 +263,7 @@ var NTFY = (function () {
   var h = String(window.location.hostname || '');
   return window.location.protocol === 'http:' && /^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ? 'http://' + window.location.host + '/hub/' : 'https://ntfy.sh/';
 })();
-var BUILD = '2026-12-29b';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
+var BUILD = '2026-12-29c';                         // bump with every change: an open remote (a home-screen app keeps its page) reloads itself into the new one
 function selfUpdate() {
   fetch(BASE + 'remote.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var BUILD = '([^']+)'/);
@@ -943,6 +944,7 @@ function pageHold() { return hold === 'final' ? 900 : hold; }                  /
 $('wrap').onclick = function () { send({ cmd: 'page', page: 'wrap', to: 'all', hold: pageHold() }, 'The Wire Wrap on all three TVs' + holdLabel(pageHold())); };
 $('rq').onclick = function () { send({ cmd: 'page', page: 'rq', to: 'main', hold: pageHold() }, 'Recruiting on the main TV' + holdLabel(pageHold())); };
 $('testFlash').onclick = function () { lightsAct('test'); };
+$('nyeTest').onclick = function () { send({ cmd: 'nyetest', to: 'all', time: Date.now() }, 'Midnight countdown on every screen and the lights in 3 s (about 25 s)'); };   // (Dec 29) New Year's Eve
 $('alert').onclick = function () { $('setup').className = 'sheet on'; };
 $('refresh').onclick = ping; $('reload').onclick = loadGames;
 /* your Bears touchdown video (Dec 16): sent from this phone to the lights tablet (never to GitHub), played on every Bears touchdown */

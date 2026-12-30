@@ -1081,6 +1081,94 @@ function kinaraBg() {
   el.setAttribute('data-d', String(kd)); el.style.display = 'block';
 }
 setInterval(function () { try { kinaraBg(); } catch (e) {} }, 60000); setTimeout(function () { try { kinaraBg(); } catch (e) {} }, 1500);
+/* (Dec 29, Jamie) Midnight on New Year's Eve: from 11:59:50 PM a big 10-to-1 on every screen, then HAPPY NEW YEAR with fireworks
+   across the whole screen, about 25 seconds, once, over anything (a live game too), then back to what was on. Not in movie night or
+   away hours. ?nyetest=1, or the remote's Test midnight, plays it now. (Its styles are made here: one copy for every page.) */
+var NYE = { el: null, test: 0, n: -1, mid: false, lb: 0, go: 0 };
+function nyeEl() {
+  if (NYE.el) return NYE.el;
+  var st = document.createElement('style'), K = function (n, b) { return '@-webkit-keyframes ' + n + '{' + b.replace(/transform/g, '-webkit-transform') + '}@keyframes ' + n + '{' + b + '}'; };
+  st.innerHTML = '#nyec{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147482500;overflow:hidden;pointer-events:none;text-align:center;color:#ffffff;' +
+    'font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;background:#05070d;background:radial-gradient(ellipse at 50% 46%,#241d52,#05070d 72%);opacity:1;-webkit-transition:opacity 1.2s;transition:opacity 1.2s}' +
+    '#nyec.on{display:block}#nyec.out{opacity:0}' +
+    '#nyec .nyt{position:absolute;left:0;right:0;top:8vh;font-size:5vh;font-weight:800;letter-spacing:1.2vh;color:#b48cff;white-space:nowrap}' +
+    '#nyec .nyn{position:absolute;left:0;right:0;top:50%;height:58vh;margin-top:-27vh;line-height:58vh;font-size:54vh;font-weight:900;color:#f5c542;text-shadow:0 0 6vh rgba(245,197,66,0.55)}' +
+    '#nyec .nyn.p{-webkit-animation:nyPop 0.95s ease-out both;animation:nyPop 0.95s ease-out both}' +
+    '#nyec .nyd{position:absolute;left:0;right:0;bottom:8vh;font-size:0;white-space:nowrap}' +
+    '#nyec .nyd i{display:inline-block;width:2.6vh;height:2.6vh;margin:0 1vh;border-radius:50%;background:#2c2660;-webkit-transition:background 0.3s;transition:background 0.3s}' +
+    '#nyec .nyd i.f{background:#f5c542;box-shadow:0 0 2vh #f5c542}' +
+    '#nyec .nyh,#nyec .nyy{display:none;position:absolute;left:0;right:0;white-space:nowrap;font-weight:900}' +
+    '#nyec .nyh{top:20vh;font-size:12vh;letter-spacing:1.3vh;text-shadow:0 0.6vh 3vh rgba(0,0,0,0.8)}' +
+    '#nyec .nyy{top:36vh;font-size:40vh;line-height:1.05;color:#f5c542;text-shadow:0 0 7vh rgba(245,197,66,0.6),0 0.8vh 3vh rgba(0,0,0,0.7)}' +
+    '#nyec.ny .nyh{display:block;-webkit-animation:nyIn 1.1s cubic-bezier(.2,.9,.3,1.3) both;animation:nyIn 1.1s cubic-bezier(.2,.9,.3,1.3) both}' +
+    '#nyec.ny .nyy{display:block;-webkit-animation:nyIn 1.1s cubic-bezier(.2,.9,.3,1.3) 0.35s both;animation:nyIn 1.1s cubic-bezier(.2,.9,.3,1.3) 0.35s both}' +
+    '#nyec.ny .nyn,#nyec.ny .nyd,#nyec.ny .nyt{display:none}' +
+    '#nyec .nyfl{position:absolute;left:0;top:0;right:0;bottom:0;background:#ffffff;opacity:0}' +
+    '#nyec.ny .nyfl{-webkit-animation:nyFl 1s ease-out both;animation:nyFl 1s ease-out both}' +
+    '#nyec .nyfx{position:absolute;left:0;top:0;right:0;bottom:0}' +
+    '.nyfw{position:absolute;width:0;height:0}' +
+    '.nyfw span{position:absolute;left:0;top:0;width:12vh;height:0.7vh;-webkit-transform-origin:0 50%;transform-origin:0 50%}' +
+    '.nyfw b{display:block;height:100%;border-radius:0.4vh;-webkit-transform-origin:0 50%;transform-origin:0 50%;-webkit-animation:nyRay 1.8s ease-out both;animation:nyRay 1.8s ease-out both}' +
+    K('nyPop', '0%{transform:scale(1.7);opacity:0}14%{transform:scale(1);opacity:1}75%{transform:scale(0.97);opacity:1}100%{transform:scale(0.8);opacity:0.15}') +
+    K('nyIn', '0%{transform:scale(0.3);opacity:0}100%{transform:scale(1);opacity:1}') +
+    K('nyFl', '0%{opacity:0.9}100%{opacity:0}') +
+    K('nyRay', '0%{transform:translateX(0) scaleX(0.1);opacity:1}40%{transform:translateX(2.5vh) scaleX(1);opacity:0.95}100%{transform:translateX(9vh) scaleX(0.3);opacity:0}');
+  document.getElementsByTagName('head')[0].appendChild(st);
+  var el = document.createElement('div'), dots = '', i;
+  for (i = 0; i < 10; i++) dots += '<i></i>';
+  el.id = 'nyec';
+  el.innerHTML = '<div class="nyfx"></div><div class="nyfl"></div><div class="nyt"></div><div class="nyn"></div><div class="nyd">' + dots + '</div><div class="nyh">HAPPY NEW YEAR</div><div class="nyy"></div>';
+  document.body.appendChild(el);
+  NYE.el = el;
+  return el;
+}
+function nyeBurst() {
+  var fx = NYE.el.firstChild, R = Math.random, c = ['#f5c542', '#ffffff', '#b48cff', '#f5c542'], col = c[Math.floor(R() * c.length)], rays = '', i;
+  for (i = 0; i < 16; i++) rays += '<span style="-webkit-transform:rotate(' + (i * 22.5) + 'deg);transform:rotate(' + (i * 22.5) + 'deg)"><b style="background:' + col + '"></b></span>';
+  var el = document.createElement('div'); el.className = 'nyfw'; el.style.left = (5 + R() * 90) + 'vw'; el.style.top = (6 + R() * 70) + 'vh'; el.innerHTML = rays;
+  fx.appendChild(el); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2000);
+}
+function nyeMidnight(nw) {                           // the midnight this screen is counting to (Dec 31 / Jan 1), or 0
+  var d = new Date(nw);
+  if (d.getMonth() === 11 && d.getDate() === 31) return new Date(d.getFullYear() + 1, 0, 1).getTime();
+  if (d.getMonth() === 0 && d.getDate() === 1) return new Date(d.getFullYear(), 0, 1).getTime();
+  return 0;
+}
+function nyeTest(t) {                                // the remote's Test midnight (its tap time, so every screen counts together) or ?nyetest=1
+  var nw = new Date().getTime(), b = t && Math.abs(nw - t) < 8000 ? t : nw;
+  NYE.test = b + 3000 + 10000;
+}
+function nyeTick() {
+  var nw = new Date().getTime(), tg = NYE.test || nyeMidnight(nw), s = tg ? (nw - tg) / 1000 : -99, el = NYE.el;
+  if (s < -10 || s >= 16) {
+    if (el && el.className) { el.className = ''; el.firstChild.innerHTML = ''; }
+    if (NYE.test && s >= 16) NYE.test = 0;
+    NYE.n = -1; NYE.mid = false; NYE.go = 0;
+    return;
+  }
+  if (!NYE.go) NYE.go = !NYE.test && nyeSkip() ? 2 : 1;   // (movie night, away hours: checked once, as it starts)
+  if (NYE.go === 2) return;
+  el = nyeEl();
+  var d = new Date(tg), yr = NYE.test ? (new Date(nw).getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear()) : d.getFullYear();
+  if (s < 0) {
+    var n = Math.ceil(-s);
+    if (n !== NYE.n) {
+      NYE.n = n;
+      el.className = 'on';
+      el.childNodes[2].innerHTML = 'COUNTDOWN TO ' + yr;
+      var nn = el.childNodes[3], ds = el.childNodes[4].childNodes, i;
+      nn.innerHTML = n; nn.className = 'nyn'; void nn.offsetWidth; nn.className = 'nyn p';
+      for (i = 0; i < ds.length; i++) ds[i].className = i < 11 - n ? 'f' : '';
+    }
+    return;
+  }
+  if (!NYE.mid) { NYE.mid = true; el.childNodes[6].innerHTML = yr; el.className = 'on ny'; }
+  if (s < 13 && nw - NYE.lb > (s < 4 ? 140 : 260)) { NYE.lb = nw; nyeBurst(); }
+  if (s >= 14.5 && el.className.indexOf('out') < 0) el.className = 'on ny out';
+}
+if (/[?&]nyetest=1/.test(window.location.search)) setTimeout(function () { nyeTest(0); }, 1500);
+setInterval(function () { try { nyeTick(); } catch (e) {} }, 200);
+function nyeSkip() { return awayNow(); }
 function rehMerge() {
   if (!REH.on || !REH.g) return;
   for (var i = 0; i < S.games.length; i++) if (S.games[i].reh || S.games[i].id === REH.g.id) {
@@ -1123,6 +1211,7 @@ function onMsg(m) {
   if (m.cmd === 'normal' && (!m.to || m.to === 'all' || m.to === 'bar') && held()) return setHold(false);
   if (m.cmd === 'score') return onScore(m);
   if (m.cmd === 'rehearsal') return HUB ? rehSet(!!m.on) : null;
+  if (m.cmd === 'nyetest') { if (!m.time || m.time > now() - 60000) nyeTest(m.time); return; }   // (Dec 29) the remote's Test midnight
   if (m.cmd === 'tdtest' && (!m.time || m.time > now() - 60000)) { var t = teamOf(m.lg || 'nfl', m.team || 'CHI') || {}; return celebrate(m.lg || 'nfl', m.team || 'CHI', t.color || '0b162a', t.alt || 'c83803'); }
 }
 function listen() {

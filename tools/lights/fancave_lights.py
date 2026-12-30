@@ -2437,6 +2437,28 @@ def dance(c1, c2):
     return d
 
 
+def nye_show():
+    """(Dec 29, Jamie) New Year's Eve, with the screens' countdown: ten gold beats getting brighter (11:59:50 to midnight), then at
+    midnight a white pop and a gold, white and lavender sparkle, and a long gold glow (about 25 seconds in all)."""
+    G, W, L = 'f5c542', 'ffffff', 'b48cff'
+    d = []
+    for i in range(10):                                               # 10 ... 1: one beat a second
+        d += [([G], 0.45, 30 + i * 7, 0), ([G], 0.55, 6, 350)]
+    d += [([W], 0.2, 100, 0), ([G], 0.2, 100, 0), ([W], 0.2, 100, 0), ([L], 0.2, 100, 0), ([W], 0.3, 100, 0)]   # midnight: the pop
+    rnd = random.Random(2027)
+    cs = [G, W, L]
+    for i in range(24):                                               # the sparkle: every bulb its own color, a new one each beat
+        row = []
+        for j in range(4):
+            c = rnd.choice(cs)
+            while row and c == row[-1]:
+                c = rnd.choice(cs)
+            row.append(c)
+        d.append((row, 0.4, 100, 120))
+    d += [([G, L], 2.0, 100, 600), ([G], 2.4, 100, 800)]             # and the glow
+    return d
+
+
 def milestone_show(kind):
     """The milestone shows (see the storyboard): Wembanyama, a Bears franchise record, Ronaldo's 1,000th goal."""
     W, K, G = 'ffffff', '000000', 'ffb400'
@@ -2528,6 +2550,8 @@ def pattern(kind, cols, cfg, cols2=None):
         return fight_show(cols2 or FIGHT_DEFAULT, c1 or 'ffffff', c2 or 'ffffff')
     if kind in ('wemby', 'bearsrec', 'cr7k'):
         return milestone_show(kind)
+    if kind == 'nye':
+        return nye_show()
     return alt(int(cfg['quick_flashes']), st)
 
 
@@ -2973,6 +2997,29 @@ class Watcher:
                 except Exception:
                     continue
             await asyncio.sleep(1200)
+
+    def nye_go(self, at, label):
+        if self.movie and time.time() < self.movie:
+            log('skipped (movie night / game mode):', label)
+            return
+        self.seq += 1
+        self.enqueue((0, self.seq, at, time.time(), 'nye', ['f5c542', 'b48cff'], None, label, None))
+        log('New Year: the lights count down at %s' % time.strftime('%H:%M:%S', time.localtime(at)))
+
+    async def nye(self):
+        """(Dec 29, Jamie) 11:59:50 PM on New Year's Eve: the lights count down with the screens and sparkle at midnight (once a
+        year; skipped like any show when the lights are off or on hold, and in movie night or game mode). nye_lights: false turns it off."""
+        while True:
+            now = datetime.datetime.now()
+            go = datetime.datetime(now.year + 1, 1, 1) - datetime.timedelta(seconds=10)
+            wait = (go - now).total_seconds()
+            if wait > 90:
+                await asyncio.sleep(min(wait - 60, 3600))
+                continue
+            await asyncio.sleep(max(0, wait - 3))
+            if self.cfg.get('nye_lights', True):
+                self.nye_go(time.time() + max(0, (go - datetime.datetime.now()).total_seconds()), 'NEW YEAR countdown')
+            await asyncio.sleep(120)
 
     async def milestones(self):
         """Every 30 seconds while the Spurs or the Bears are on: the box score, for Wembanyama's line and a Bears record."""
@@ -4253,6 +4300,10 @@ class Watcher:
         elif cmd == 'power' and m.get('act') in ('open', 'close'):   # the remote's Open the bar / Close the bar (Dec 21)
             threading.Thread(target=self.power, args=(m.get('act'),), daemon=True).start()
             return
+        elif cmd == 'nyetest':                                       # (Dec 29) the remote's Test midnight: the TVs and the lights together, 3 s after the tap
+            t0 = float(m.get('time') or 0) / 1000.0
+            t0 = t0 if abs(time.time() - t0) < 8 else time.time()
+            self.nye_go(t0 + 3, 'TEST New Year countdown (remote)')
         elif cmd == 'tdtest':                                        # the remote's Test video: the TVs play it, the lights to its beat
             lg, ab = str(m.get('lg') or 'nfl'), str(m.get('team') or 'CHI').upper()
             nm = clip_file(lg, ab)
@@ -4630,6 +4681,9 @@ class Watcher:
                 continue
             if at > time.time():
                 await asyncio.sleep(at - time.time())
+            if kind == 'nye' and time.time() - at > 4:                # (another show ran over 11:59:50: the countdown out of step with the TVs is no countdown)
+                log('skipped (too late):', label)
+                continue
             if self.held():
                 log('skipped (lights on hold):', label)
                 continue
@@ -5119,7 +5173,7 @@ async def cmd_run():
         log('sound: on (%s, volume %s)%s' % (cfg.get('sound_mode', 'all'), cfg.get('sound_volume', 9), '' if w.sound.tools() else ' but the Termux:API tools are missing: pkg install termux-api'))
     jobs = [('the score checks', w.poll), ('the light shows', w.shows), ('records', w.records), ('updates', w.updates), ('the remote', w.remote), ('Ronaldo', w.cr7),
             ('fights', w.fights), ('Illinois', w.illinois), ('the NFL table', w.nfl_table), ('the glow', w.glow_loop), ('trackers', w.trackers),
-            ('milestones', w.milestones), ('away hours', w.away_loop), ('2005 replay', w.replay_loop), ('sound', w.sound_loop), ('the health check', w.health), ('the bar switch', w.bar_switch), ('the TV checks', w.tvs_loop), ('the finder', w.finder), ('the dress rehearsal', w.reh_loop)]
+            ('milestones', w.milestones), ('New Year', w.nye), ('away hours', w.away_loop), ('2005 replay', w.replay_loop), ('sound', w.sound_loop), ('the health check', w.health), ('the bar switch', w.bar_switch), ('the TV checks', w.tvs_loop), ('the finder', w.finder), ('the dress rehearsal', w.reh_loop)]
     await asyncio.gather(*[supervise(w, nm, fn) for nm, fn in jobs])
 
 
