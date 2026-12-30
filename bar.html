@@ -349,7 +349,7 @@ var BY_COLOR = { orange: ['Old Fashioned', 'Peach Cobbler', 'Golden Ace', 'Frost
                  white: ['Lychee Martini', 'Frosted Ambrosia', 'Espresso Martini'] };
 var CLASSIC = ['Southside', 'Manhattan', 'Old Fashioned', 'Whiskey Sour'];
 var DUR = { nfl: 3.25, ncaaf: 3.5, nba: 2.4, nhl: 2.6, mlb: 3 };
-var S = { liveSeen: {}, endAt: {}, games: [], next: [], wx: null, trk: null, stand: {}, bar: null, media: {}, fail: 0, dataAt: 0, heard: 0, errs: [], fact: 0, seen: {} };
+var S = { liveSeen: {}, endAt: {}, games: [], next: [], wx: null, trk: null, stand: {}, bar: null, media: {}, fail: 0, dataAt: 0, heard: 0, errs: [], fact: 0, seen: {}, mpg: 0 };
 
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -806,21 +806,23 @@ function sbHTML(lg, L, part, parts) {
   if (nx) ft += '<div class="ft A" style="right:auto"><b>NEXT</b>' + esc((nx.f[2] + ' ' + (nx.me === 'h' ? 'vs ' : 'at ') + (nx.g[nx.op].nick || nx.g[nx.op].nm)).toUpperCase()) + ' · ' + esc((DAYS[new Date(nx.g.t).getDay()] + ' ' + clock(nx.g.t)).toUpperCase()) + (nx.g.tv ? ' · ' + esc(nx.g.tv.toUpperCase()) : '') + '</div>';
   return '<div class="sb' + (mlb ? ' mlb' : '') + '"><div class="hd A">' + esc(LG[lg][1]) + ' · ' + DAYL[new Date().getDay()].toUpperCase() + (parts > 1 ? ' ' + (part + 1) + '/' + parts : '') + '<small>' + right + '</small></div>' + body + ft + '</div>';
 }
-function boardHTML() {
-  var N = S.next.filter(function (x) { return x.g.state !== 'post'; }), big = null, i;
-  if (!N.length && !S.nextOk) return '';                          // (still loading: not "no games" yet)
+function boardHTML(on) {                              // on: the game that's on now leads (Dec 30, a game live), whoever's playing
+  var N = S.next.filter(function (x) { return x.g.state !== 'post'; }), big = on || null, i;
+  if (!N.length && !S.nextOk && !on) return '';                   // (still loading: not "no games" yet)
   for (i = 0; i < N.length && !big; i++) if ((N[i].f[1] === 'CHI' && N[i].f[0] === 'nfl') || N[i].f[1] === 'PHI') if (N[i].g.t - now() < 8 * 86400000) big = N[i];
   if (!big) big = N[0];
-  var rest = N.filter(function (x) { return x !== big; });
+  var rest = N.filter(function (x) { return x !== big && !(big && x.g.id === big.g.id); });
   var isFoot = function (x) { return (x.f[0] === 'nfl' || x.f[0] === 'ncaaf') && x.g.t - now() < 8 * 86400000; };   // (Dec 27, Jamie) football first: your football
   rest = rest.filter(isFoot).concat(rest.filter(function (x) { return !isFoot(x); })).slice(0, 2);                     // games in the next 8 days take the small spots, soonest first
   rest.sort(function (x, y) { return x.g.t - y.g.t; });                                                                  // (then basketball / hockey); shown in date order
   var h = '<div class="bd"><div class="top"><div class="next">';
   if (big) {
     var g = big.g, op = g[big.op], live = g.state === 'in';
-    h += '<div class="k">' + (live ? 'ON NOW' : 'NEXT UP') + '</div><div class="mu A">' + esc(big.f[2].toUpperCase()) + ' <em>' + (big.me === 'h' ? 'vs' : 'at') + '</em><br>' + esc(String(op.nick || op.nm).toUpperCase()) + '</div>';
+    if (big.neutral) h += '<div class="k">' + (live ? 'ON NOW' : 'NEXT UP') + (g.note ? ' · ' + esc(String(g.note).replace(/^.*?(\w[\w' .&-]*Bowl)\b.*$/, '$1').toUpperCase()) : '') + '</div><div class="mu A">' + esc(String(op.nick || op.nm).toUpperCase()) + ' <em>at</em><br>' + esc(String(g[big.me].nick || g[big.me].nm).toUpperCase()) + '</div>';   // (a game that isn't yours: away at home)
+    else h += '<div class="k">' + (live ? 'ON NOW' : 'NEXT UP') + '</div><div class="mu A">' + esc(big.f[2].toUpperCase()) + ' <em>' + (big.me === 'h' ? 'vs' : 'at') + '</em><br>' + esc(String(op.nick || op.nm).toUpperCase()) + '</div>';
     h += '<div class="when">' + esc(live ? (g.detail + (g.tv ? ' · ' + g.tv : '')) : when(g.t) + (g.tv ? ' · ' + g.tv : '')) + '</div>';
-    if (live) h += '<div class="cd"><div><b class="A">' + esc(g[big.me].sc) + '</b><span>' + esc(big.f[2].toUpperCase()) + '</span></div><div><b class="A">' + esc(op.sc) + '</b><span>' + esc(String(op.nick || op.ab).toUpperCase()) + '</span></div></div>';
+    if (live && big.neutral) h += '<div class="cd"><div><b class="A">' + esc(op.sc) + '</b><span>' + esc(String(op.nick || op.ab).toUpperCase()) + '</span></div><div><b class="A">' + esc(g[big.me].sc) + '</b><span>' + esc(String(g[big.me].nick || g[big.me].ab).toUpperCase()) + '</span></div></div>';
+    else if (live) h += '<div class="cd"><div><b class="A">' + esc(g[big.me].sc) + '</b><span>' + esc(big.f[2].toUpperCase()) + '</span></div><div><b class="A">' + esc(op.sc) + '</b><span>' + esc(String(op.nick || op.ab).toUpperCase()) + '</span></div></div>';
     else { var ms = Math.max(0, g.t - now()), dd = Math.floor(ms / 86400000), hh = Math.floor(ms % 86400000 / 3600000), mm = Math.floor(ms % 3600000 / 60000);
       h += '<div class="cd">' + (dd ? '<div><b class="A">' + dd + '</b><span>DAY' + (dd === 1 ? '' : 'S') + '</span></div>' : '') + '<div><b class="A">' + hh + '</b><span>HR' + (hh === 1 ? '' : 'S') + '</span></div><div><b class="A">' + mm + '</b><span>MIN</span></div></div>'; }
   } else h += '<div class="k">EDWARDS\u2019 SPORTS WIRE</div><div class="mu A">NO GAMES<br>ON DECK</div><div class="when">None of your teams play in the next three weeks.</div>';
@@ -967,9 +969,12 @@ function plan() {
   } });
   var board = [{ key: 'board', dur: 25, html: boardHTML }], sign = barName() ? [{ key: 'sign', dur: 10, html: signHTML }] : [];
   var race = raceHTML() ? [{ key: 'race', dur: 18, html: raceHTML }] : [];
-  if (liveAny()) {                                    // a game on: keep it quiet (Dec 24, Jamie): the drinks, a quick look at the
-    var quick = sb.map(function (p) { return { key: p.key, dur: 10, html: p.html }; });   // scores (same picks), then the logo page holds.
-    return [].concat(feat, menu, quick, sign.length ? [{ key: 'sign', dur: 30, html: signHTML }] : []);   // No race, facts or board.
+  if (liveAny()) {                                    // a game on (Dec 30, Jamie: "everything else when a game is live is just noise"): the scores,
+    var td = today(), on = td && td.g.state === 'in' ? td : null;   // the sign, the game that's on now (what's up next only in the small
+    var sc = sb.map(function (p) { return { key: p.key, dur: 20, html: p.html }; });   // spots under it), then the menu: the drinks up
+    var nowP = on ? [{ key: 'board', dur: 15, html: function () { var t = today(); return boardHTML(t && t.g.state === 'in' ? { f: t.f, g: t.g, me: t.me === t.g.a ? 'a' : 'h', op: t.me === t.g.a ? 'h' : 'a', neutral: !!t.neutral } : null);   /* (today's me / op are the teams; the board's are 'a' / 'h') */ } }] : [];   // front, then
+    var mp = menu.length ? [menu[S.mpg++ % menu.length]] : [];   // one page of the full menu each time round. No race or facts.
+    return [].concat(sc, sign, nowP, feat.map(function (p) { return { key: p.key, dur: 15, html: p.html }; }), mp);
   }
   return [].concat(sign, board, feat, race, menu, fact, sb);
 }

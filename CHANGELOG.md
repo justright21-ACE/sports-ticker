@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 30 2026: The bar screen's live-game loop
+
+- Jamie: with a game on, everything but the scores, the sign, the game and the menu is noise. Live, the loop is now: the scoreboard (20 s a page), the sign (10 s), ON NOW for the game that's on (15 s: its bowl, the score, the clock, the drink of the day, and your next game in the small spots underneath), the drinks of the day (15 s), then one page of the full menu (a different page each time round). No facts, race or full "next up" board while a game is on.
+- The ON NOW page works for any game the bar is on, not just yours (CARDINALS at TIGERS, away at home).
+- (The Auburn game hadn't counted as "a game on" at all: the scoreboard skipped it, see below, so the bar ran its full loop.)
+
 ## Dec 30 2026: Every bowl game on the bar's scoreboard
 
 - Jamie: the drink of the day was the Auburn Mint Julep (the Gator Bowl, live), but the scoreboard skipped Auburn and showed Miami's Fiesta Bowl tonight. The scoreboard listed a college game only if both teams were ranked or it was a Playoff or New Year's Six bowl; the drink goes by any football that's on.
