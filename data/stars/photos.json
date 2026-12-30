@@ -45,6 +45,12 @@
   "photo": null,
   "v": 4
  },
+ "nfl:2578570": {
+  "at": "2026-12-30T17:21:14.866344+00:00",
+  "name": "Jacoby Brissett",
+  "photo": null,
+  "v": 4
+ },
  "nfl:2612151": {
   "at": "2026-12-04T04:58:06.869221+00:00",
   "name": "Alex Singleton",
@@ -361,6 +367,20 @@
   "at": "2026-12-10T00:24:35.896442+00:00",
   "name": "Rhamondre Stevenson",
   "photo": null,
+  "v": 4
+ },
+ "nfl:4685720": {
+  "at": "2026-12-30T17:21:14.866344+00:00",
+  "name": "Bryce Young",
+  "photo": {
+   "credit": "Young photo: Tennessee Titans, CC BY 3.0 (Wikimedia Commons)",
+   "file": "File:Bryce Young Carolina Panthers 2023 season.png",
+   "kind": "cut",
+   "page": "https://commons.wikimedia.org/wiki/File:Bryce_Young_Carolina_Panthers_2023_season.png",
+   "score": 1.22,
+   "src": "data/stars/bryce-young-0f5cdae6bd.png",
+   "year": 2023
+  },
   "v": 4
  },
  "nfl:8439": {
