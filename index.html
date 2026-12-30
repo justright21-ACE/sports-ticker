@@ -13663,7 +13663,7 @@ function runInactives() {
 var ptSeen = {}, ptLastKey = '';
 /* =================== WIN CELEBRATIONS: Bears, USC, Wisconsin ===================
    When one of these teams wins, its big screen gets a full-screen celebration in the team's colors:
-   Bears: "BEARS WIN! BEARS WIN!"; USC: "TROJANS WIN! FIGHT ON!" with the Trojan V hand sign pumping;
+   Bears: "BEARS WIN! BEAR DOWN!"; USC: "TROJANS WIN! FIGHT ON!" with the Trojan V hand sign pumping;
    Wisconsin: "BADGERS WIN! ON, WISCONSIN!" with the letters jumping around. */
 var V_HAND = '<svg viewBox="0 0 100 140"><g fill="#FFC72C" stroke="#5a0000" stroke-width="2.6" stroke-linejoin="round">' +
   '<rect x="27" y="4" width="17" height="66" rx="8.5" transform="rotate(-13 35 66)"/><rect x="50" y="2" width="17" height="68" rx="8.5" transform="rotate(11 58 66)"/>' +
@@ -13672,7 +13672,7 @@ var V_HAND = '<svg viewBox="0 0 100 140"><g fill="#FFC72C" stroke="#5a0000" stro
   '<path d="M24 84 Q16 80 14 90 Q14 98 26 102 L52 92 Q58 89 56 83 Q54 77 47 79 Z"/>' +
   '<rect x="36" y="124" width="34" height="14" rx="3" fill="#990000" stroke="#FFC72C"/></g></svg>';
 var CELEBRATE = {
-  'nfl:CHI':   { name: 'BEARS', bg: '#0B162A', st: '#C83803', ring: '#C83803', l1: 'BEARS WIN!', l2: 'BEARS WIN!',
+  'nfl:CHI':   { name: 'BEARS', bg: '#0B162A', st: '#C83803', ring: '#C83803', l1: 'BEARS WIN!', l2: 'BEAR DOWN!',
                  c1: '#ffffff', s1: '#C83803', c2: '#C83803', s2: '#ffffff', conf: ['#C83803', '#ffffff', '#ff7a33', '#a5aec4'] },
   'ncaaf:USC': { name: 'TROJANS', bg: '#990000', st: '#FFC72C', ring: '#FFC72C', l1: 'TROJANS WIN!', l2: 'FIGHT ON!',
                  c1: '#FFC72C', s1: '#4a0000', c2: '#ffffff', s2: '#4a0000', conf: ['#FFC72C', '#ffffff', '#ffdf80', '#ff6b6b'], hand: true },
@@ -13697,13 +13697,22 @@ function winFigHTML(t, lg, ring) {             // the team's animal / figure jum
   if (tdMineLeft(k)) { im = im.replace('<img ', '<img class="mflip" '); nf = ' nf'; }   // (yours facing left: the left one turns to face in, the right one already does)
   return '<div class="bwfig l"><div class="bwfb">' + im + '</div></div><div class="bwfig r' + nf + '"><div class="bwfb">' + imR + '</div></div>';
 }
+/* (Dec 29, Jamie) the second line of an NFL win: each team's own rallying cry, like BEAR DOWN! and GO SPURS GO! */
+var WIN_CHANT = {
+  ARI: 'RISE UP, RED SEA!', ATL: 'RISE UP!', BAL: 'RAVENS FLOCK!', BUF: 'BILLS MAFIA!', CAR: 'KEEP POUNDING!', CHI: 'BEAR DOWN!',
+  CIN: 'WHO DEY!', CLE: 'HERE WE GO, BROWNIES!', DAL: 'HOW \'BOUT THEM COWBOYS!', DEN: 'BRONCOS COUNTRY, LET\'S RIDE!', DET: 'ONE PRIDE!',
+  GB: 'GO PACK GO!', HOU: 'WE ARE TEXANS!', IND: 'FOR THE SHOE!', JAX: 'DUUUVAL!', KC: 'CHIEFS KINGDOM!', LV: 'JUST WIN, BABY!',
+  LAC: 'BOLT UP!', LAR: 'WHOSE HOUSE? RAMS HOUSE!', LA: 'WHOSE HOUSE? RAMS HOUSE!', MIA: 'FINS UP!', MIN: 'SKOL!', NE: 'GO PATS!',
+  NO: 'WHO DAT!', NYG: 'GO BIG BLUE!', NYJ: 'J-E-T-S! JETS! JETS! JETS!', PHI: 'FLY, EAGLES, FLY!', PIT: 'HERE WE GO, STEELERS!',
+  SF: 'FAITHFUL TO THE BAY!', SEA: 'GO HAWKS!', TB: 'FIRE THE CANNONS!', TEN: 'TITAN UP!', WSH: 'HAIL TO THE COMMANDERS!', WAS: 'HAIL TO THE COMMANDERS!'
+};
 function primeWinCfg(t, lg) {                 // a celebration built from the team's own colors, the logo popping out big
   var look = teamLook(t, lg) || {}, hx = function (v, d) { v = String(v || d).replace('#', ''); return /^[0-9a-f]{6}$/i.test(v) ? '#' + v : '#' + d; };
   var col = hx(look.color || homeColor(t, lg), '333333'), alt = hx(look.alt || t.alt, 'ffffff');
   var lum = function (c) { c = c.replace('#', ''); return 0.3 * parseInt(c.substr(0, 2), 16) + 0.59 * parseInt(c.substr(2, 2), 16) + 0.11 * parseInt(c.substr(4, 2), 16); };
   if (col.toLowerCase() === alt.toLowerCase()) alt = '#ffffff';
   var nick = String(t.short || nickname(t.name) || t.abbreviation).toUpperCase(), light = lum(col) > 150;
-  return { name: nick, bg: col, st: alt, ring: alt, l1: nick + ' WIN!', l2: '', big: true,
+  return { name: nick, bg: col, st: alt, ring: alt, l1: nick + ' WIN!', l2: lg === 'nfl' ? WIN_CHANT[String(t.abbreviation || '').toUpperCase()] || '' : '', big: true,
            c1: light ? '#101820' : '#ffffff', s1: light ? '#ffffff' : (lum(alt) > 60 ? alt : '#000000'), c2: '#ffffff', s2: '#000000', conf: [alt, '#ffffff', col] };
 }
 function gameOver(g, lg) {                     // final, or football at 0:00 of the 4th (or later) and not tied: ESPN can take minutes to say "Final"

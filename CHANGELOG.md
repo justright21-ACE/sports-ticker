@@ -3,6 +3,16 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 29 2026: Each NFL team's rallying cry on its win screen
+
+- Jamie: the Bears' win screen said BEARS WIN! twice. It now says BEARS WIN! / BEAR DOWN!, like the Spurs' GO SPURS GO!.
+- Every NFL team that wins a big game (prime time, a holiday game, the playoffs) gets its own second line, from WIN_CHANT in index.html:
+  - Cardinals RISE UP, RED SEA! · Falcons RISE UP! · Ravens RAVENS FLOCK! · Bills BILLS MAFIA! · Panthers KEEP POUNDING! · Bengals WHO DEY! · Browns HERE WE GO, BROWNIES!
+  - Cowboys HOW 'BOUT THEM COWBOYS! · Broncos BRONCOS COUNTRY, LET'S RIDE! · Lions ONE PRIDE! · Packers GO PACK GO! · Texans WE ARE TEXANS! · Colts FOR THE SHOE!
+  - Jaguars DUUUVAL! · Chiefs CHIEFS KINGDOM! · Raiders JUST WIN, BABY! · Chargers BOLT UP! · Rams WHOSE HOUSE? RAMS HOUSE! · Dolphins FINS UP! · Vikings SKOL!
+  - Patriots GO PATS! · Saints WHO DAT! · Giants GO BIG BLUE! · Jets J-E-T-S! JETS! JETS! JETS! · Eagles FLY, EAGLES, FLY! · Steelers HERE WE GO, STEELERS!
+  - 49ers FAITHFUL TO THE BAY! · Seahawks GO HAWKS! · Buccaneers FIRE THE CANNONS! · Titans TITAN UP! · Commanders HAIL TO THE COMMANDERS!
+
 ## Dec 29 2026: The midnight countdown on Matchup Stats
 
 - Jamie's test: the countdown played on every TV but Matchup Stats. That screen hides everything on the page but its own parts, and the countdown wasn't on its list. Now it is.
