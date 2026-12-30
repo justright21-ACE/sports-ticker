@@ -3,6 +3,14 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 30 2026: Every saved team's touchdown mascot checked
+
+- Jamie: check every team against its real mascot. All 32 NFL and 134 college teams in the colors list were run through the touchdown picker.
+- A bug: a Dec 23 note had swallowed two lines, so South Carolina and Jacksonville State (Gamecocks) got a helmet instead of the gamecock. Fixed.
+- Changed: Texas A&M from a steer (that's Texas's Bevo; A&M's is Reveille, a collie) to its logo. Utah State from a steer to a bull (Big Blue). New Mexico State from a steer to a cowboy (Pistol Pete). James Madison from a monarch to a bulldog (the Duke Dog). Middle Tennessee from a cavalry rider (their retired Blue Raider) to a horse (Lightning). Ole Miss and UNLV from a Civil War-era "rebel" (Colonel Reb and Hey Reb are both retired) to their logos. Arkansas from an African warthog to its logo (the razorback itself). The 49ers from a helmet to a gold miner (Sourdough Sam).
+- Jamie's picks: Alabama from a wave to its logo (no elephant picture for Big Al). Texas Tech from Middle Tennessee's cavalry rider to its logo (Jamie's Raider Red picture goes on the tablet).
+- Left as they are: Navy's midshipman (Bill the Goat has no picture), Tulane's wave, Iowa State's cyclone, the Wildcats' bobcat. A team with no picture keeps its helmet.
+
 ## Dec 30 2026: Penn State's touchdown animal is a mountain lion
 
 - Jamie: a Nittany Lion is a mountain lion, not an African lion. Penn State touchdowns now use the mountain lion picture (the same one as the Cougars: BYU, Houston, Washington State). The Detroit Lions and other Lions teams keep the lion.
