@@ -3,6 +3,13 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 29 2026: College football win screens with each program's cry
+
+- Jamie: the same as the NFL for the big college programs. 73 of them (WIN_CHANT_CFB in index.html, by ESPN's full team name): every SEC and Big Ten team, most of the ACC and Big 12, Notre Dame, Army, Navy, Washington State, Oregon State, Tulane, Marshall. A few: Mississippi State HAIL STATE!, Alabama ROLL TIDE!, Auburn WAR EAGLE!, LSU GEAUX TIGERS!, Ole Miss HOTTY TODDY!, Texas A&M GIG 'EM!, Ohio State O-H! I-O!, Michigan GO BLUE!, Penn State WE ARE! PENN STATE!, Oklahoma BOOMER SOONER!, Texas HOOK 'EM HORNS!, Kansas ROCK CHALK JAYHAWK!, Miami IT'S ALL ABOUT THE U!
+- New: a college win screen for the winner of every bowl and Playoff game (they already have big screens), and for your college teams winning their game day. Never for a team that just beat USC or Wisconsin. USC and Wisconsin keep their own celebrations (FIGHT ON!, ON, WISCONSIN!).
+- College teams go by their nickname: BULLDOGS WIN! / HAIL STATE!, CRIMSON TIDE WINS!. A program not on the list gets the win line and no second line.
+- Win-screen words leave a little more room at the edges (CRIMSON TIDE WIN! touched them).
+
 ## Dec 29 2026: Each NFL team's rallying cry on its win screen
 
 - Jamie: the Bears' win screen said BEARS WIN! twice. It now says BEARS WIN! / BEAR DOWN!, like the Spurs' GO SPURS GO!.
