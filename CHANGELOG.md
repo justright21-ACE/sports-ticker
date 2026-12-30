@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 30 2026: Penn State's touchdown animal is a mountain lion
+
+- Jamie: a Nittany Lion is a mountain lion, not an African lion. Penn State touchdowns now use the mountain lion picture (the same one as the Cougars: BYU, Houston, Washington State). The Detroit Lions and other Lions teams keep the lion.
+
 ## Dec 30 2026: The bar screen's live-game loop
 
 - Jamie: with a game on, everything but the scores, the sign, the game and the menu is noise. Live, the loop is now: the scoreboard (20 s a page), the sign (10 s), ON NOW for the game that's on (15 s: its bowl, the score, the clock, the drink of the day, and your next game in the small spots underneath), the drinks of the day (15 s), then one page of the full menu (a different page each time round). No facts, race or full "next up" board while a game is on.
