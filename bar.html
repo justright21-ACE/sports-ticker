@@ -1084,11 +1084,18 @@ setInterval(function () { try { kinaraBg(); } catch (e) {} }, 60000); setTimeout
 /* (Dec 29, Jamie) Midnight on New Year's Eve: from 11:59:50 PM a big 10-to-1 on every screen, then HAPPY NEW YEAR with fireworks
    across the whole screen, about 25 seconds, once, over anything (a live game too), then back to what was on. Not in movie night or
    away hours. ?nyetest=1, or the remote's Test midnight, plays it now. (Its styles are made here: one copy for every page.) */
-var NYE = { el: null, test: 0, n: -1, mid: false, lb: 0, go: 0 };
+var NYE = { el: null, test: 0, n: -1, mid: false, lb: 0, go: 0, off: 0, o1: null };
+function nyeClock(t) {                             // (Dec 29: the stats TV missed the test) the tablet's keepalive time: a TV whose own clock is off by more than
+  if (!t) return;                                  // 3 s counts by the tablet's instead (two in a row that agree, so one slow note can't move it)
+  var o = t * 1000 + 500 - new Date().getTime();
+  if (NYE.o1 !== null && Math.abs(o - NYE.o1) < 2000) NYE.off = Math.abs(o) > 3000 ? Math.round((o + NYE.o1) / 2) : 0;
+  NYE.o1 = o;
+}
+
 function nyeEl() {
   if (NYE.el) return NYE.el;
   var st = document.createElement('style'), K = function (n, b) { return '@-webkit-keyframes ' + n + '{' + b.replace(/transform/g, '-webkit-transform') + '}@keyframes ' + n + '{' + b + '}'; };
-  st.innerHTML = '#nyec{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147482500;overflow:hidden;pointer-events:none;text-align:center;color:#ffffff;' +
+  st.innerHTML = '#nyec{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483300;overflow:hidden;pointer-events:none;text-align:center;color:#ffffff;' +
     'font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;background:#05070d;background:radial-gradient(ellipse at 50% 46%,#241d52,#05070d 72%);opacity:1;-webkit-transition:opacity 1.2s;transition:opacity 1.2s}' +
     '#nyec.on{display:block}#nyec.out{opacity:0}' +
     '#nyec .nyt{position:absolute;left:0;right:0;top:8vh;font-size:5vh;font-weight:800;letter-spacing:1.2vh;color:#b48cff;white-space:nowrap}' +
@@ -1135,11 +1142,14 @@ function nyeMidnight(nw) {                           // the midnight this screen
   return 0;
 }
 function nyeTest(t) {                                // the remote's Test midnight (its tap time, so every screen counts together) or ?nyetest=1
-  var nw = new Date().getTime(), b = t && Math.abs(nw - t) < 8000 ? t : nw;
+  var nw = new Date().getTime() + NYE.off;
+  if (t && nw - t > 60000) return;                   // (an old tap)
+  var b = t && Math.abs(nw - t) < 8000 ? t : nw;
   NYE.test = b + 3000 + 10000;
 }
 function nyeTick() {
-  var nw = new Date().getTime(), tg = NYE.test || nyeMidnight(nw), s = tg ? (nw - tg) / 1000 : -99, el = NYE.el;
+  if (window.OUTER) return;                          // (a framed TV: the page inside the frame does it)
+  var nw = new Date().getTime() + NYE.off, tg = NYE.test || nyeMidnight(nw), s = tg ? (nw - tg) / 1000 : -99, el = NYE.el;
   if (s < -10 || s >= 16) {
     if (el && el.className) { el.className = ''; el.firstChild.innerHTML = ''; }
     if (NYE.test && s >= 16) NYE.test = 0;
@@ -1211,7 +1221,7 @@ function onMsg(m) {
   if (m.cmd === 'normal' && (!m.to || m.to === 'all' || m.to === 'bar') && held()) return setHold(false);
   if (m.cmd === 'score') return onScore(m);
   if (m.cmd === 'rehearsal') return HUB ? rehSet(!!m.on) : null;
-  if (m.cmd === 'nyetest') { if (!m.time || m.time > now() - 60000) nyeTest(m.time); return; }   // (Dec 29) the remote's Test midnight
+  if (m.cmd === 'nyetest') { nyeTest(m.time); return; }   // (Dec 29) the remote's Test midnight
   if (m.cmd === 'tdtest' && (!m.time || m.time > now() - 60000)) { var t = teamOf(m.lg || 'nfl', m.team || 'CHI') || {}; return celebrate(m.lg || 'nfl', m.team || 'CHI', t.color || '0b162a', t.alt || 'c83803'); }
 }
 function listen() {
@@ -1221,7 +1231,7 @@ function listen() {
   es.onopen = function () { S.heard = now(); say(); };
   es.onmessage = function (e) {
     S.heard = now();
-    try { var d = JSON.parse(e.data); if (!d || d.event !== 'message') return; if (d.time && d.time < now() / 1000 - 300) return; onMsg(JSON.parse(d.message)); } catch (x) {}
+    try { var d = JSON.parse(e.data); if (d && d.event === 'keepalive') nyeClock(d.time); if (!d || d.event !== 'message') return; if (d.time && d.time < now() / 1000 - 300) return; onMsg(JSON.parse(d.message)); } catch (x) {}
   };
   es.onerror = function () { if (es && es.readyState === 2) setTimeout(listen, 15000); };
 }

@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 29 2026: The midnight countdown on Matchup Stats
+
+- Jamie's test: the countdown played on every TV but Matchup Stats. That screen hides everything on the page but its own parts, and the countdown wasn't on its list. Now it is.
+- The countdown now sits above game mode's cover too (it was under it).
+- A TV whose clock is off by more than 3 seconds counts by the tablet's clock instead (from the tablet's keepalive every 25 s), so every screen hits midnight together.
+
 ## Dec 29 2026: The midnight countdown (New Year's Eve)
 
 - At 11:59:50 PM on Dec 31, every screen (the main ticker, Matchup Stats, the matchup screen and the bar screen) shows a big gold 10-to-1 with ten dots filling in under it, "COUNTDOWN TO 2027" above.
