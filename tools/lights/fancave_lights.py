@@ -1107,6 +1107,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._stream(parts[0].split(','), parts[1], since)
             if parts == ['health']:
                 return self._send(200, b'ok', 'text/plain')
+            if parts == ['clock']:                                      # (Dec 30: the main TV a second behind on the midnight test) the tablet's time to the
+                return self._send(200, json.dumps({'ms': int(time.time() * 1000)}).encode(), 'application/json')   # millisecond: the TVs set their count by it
             if parts == ['media']:                                      # the celebration videos on the tablet: {name: size}
                 L = {}
                 try:

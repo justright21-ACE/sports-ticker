@@ -19065,8 +19065,17 @@ function holidayCard() {                         // every few minutes: the greet
    across the whole screen, about 25 seconds, once, over anything (a live game too), then back to what was on. Not in movie night or
    away hours. ?nyetest=1, or the remote's Test midnight, plays it now. (Its styles are made here: one copy for every page.) */
 var NYE = { el: null, test: 0, n: -1, mid: false, lb: 0, go: 0, off: 0, o1: null };
+function nyeSync(n, best) {                          // (Dec 30: the main TV a second behind) the tablet's clock to a few hundredths of a second:
+  if (typeof NTFY !== 'string' || NTFY.indexOf('/hub/') < 0) return;   // ask it the time, allow half the round trip, best of n tries
+  var x = new XMLHttpRequest(), t0 = new Date().getTime();
+  function next() { if (n > 1) setTimeout(function () { nyeSync(n - 1, best); }, 300); else if (best) { NYE.off = Math.abs(best.o) > 60 ? Math.round(best.o) : 0; NYE.clk = 1; NYE.syncAt = new Date().getTime(); } }
+  x.open('GET', NTFY + 'clock?t=' + t0, true); x.timeout = 3000;
+  x.onload = function () { try { var t1 = new Date().getTime(), d = JSON.parse(x.responseText); if (x.status === 200 && d && d.ms && t1 - t0 < 1500 && (!best || t1 - t0 < best.rtt)) best = { rtt: t1 - t0, o: d.ms - (t0 + t1) / 2 }; } catch (e) {} next(); };
+  x.onerror = x.ontimeout = next;
+  x.send();
+}
 function nyeClock(t) {                             // (Dec 29: the stats TV missed the test) the tablet's keepalive time: a TV whose own clock is off by more than
-  if (!t) return;                                  // 3 s counts by the tablet's instead (two in a row that agree, so one slow note can't move it)
+  if (!t || NYE.clk) return;                       // 3 s counts by the tablet's instead (not once nyeSync has the exact time) (two in a row that agree, so one slow note can't move it)
   var o = t * 1000 + 500 - new Date().getTime();
   if (NYE.o1 !== null && Math.abs(o - NYE.o1) < 2000) NYE.off = Math.abs(o) > 3000 ? Math.round((o + NYE.o1) / 2) : 0;
   NYE.o1 = o;
@@ -19124,6 +19133,7 @@ function nyeMidnight(nw) {                           // the midnight this screen
 function nyeTest(t) {                                // the remote's Test midnight (its tap time, so every screen counts together) or ?nyetest=1
   var nw = new Date().getTime() + NYE.off;
   if (t && nw - t > 60000) return;                   // (an old tap)
+  nyeSync(3);                                        // (the count starts in 3 s: time enough to check the clock)
   var b = t && Math.abs(nw - t) < 8000 ? t : nw;
   NYE.test = b + 3000 + 10000;
 }
@@ -19134,6 +19144,7 @@ function nyeTick() {
     if (el && el.className) { el.className = ''; el.firstChild.innerHTML = ''; }
     if (NYE.test && s >= 16) NYE.test = 0;
     NYE.n = -1; NYE.mid = false; NYE.go = 0;
+    if (tg && s > -90 && s < -15 && nw - (NYE.syncAt || 0) > 60000) { NYE.syncAt = nw; nyeSync(3); }   // (a fresh look at the clock just before midnight)
     return;
   }
   if (!NYE.go) NYE.go = !NYE.test && nyeSkip() ? 2 : 1;   // (movie night, away hours: checked once, as it starts)
@@ -19158,6 +19169,7 @@ function nyeTick() {
 }
 if (/[?&]nyetest=1/.test(window.location.search)) setTimeout(function () { nyeTest(0); }, 1500);
 setInterval(function () { try { nyeTick(); } catch (e) {} }, 200);
+setTimeout(function () { nyeSync(3); }, 6000); setInterval(function () { nyeSync(3); }, 15 * 60000);
 function nyeSkip() { return (movie.on && !movie.game && !movie.gml) || awayNow(); }   // movie night on this TV (game mode still counts down), away hours
 function nyeReload() { if (NYE.el && NYE.el.className) return setTimeout(nyeReload, 20000); window.location.reload(); }   // (not in the middle of midnight)
 var THEME_DAYS = { '2026-11-25': 'sunset', '2026-11-27': 'bfdoor', '2026-11-30': 'cyber' };                               // one-day looks, by date: { '2026-11-25': 'sunset' } (?theme=sunset to preview)

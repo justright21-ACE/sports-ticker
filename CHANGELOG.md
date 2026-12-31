@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 30 2026: Every screen counts to midnight on the tablet's clock
+
+- Jamie's test: all four TVs went off, but the main TV was a second behind. Each TV counted by its own clock, and the fix from yesterday only stepped in at 3 seconds off (the keepalive only gives whole seconds).
+- The tablet now answers /hub/clock with its time to the millisecond. Each TV asks three times, allows half the round trip, keeps the best answer, and counts by the tablet's clock (the same clock the lights use). It asks when it starts, every 15 minutes, a minute before midnight, and on Test the midnight countdown. A difference under 0.06 s is left alone.
+- A tablet without the update still works the old way (the keepalive).
+
 ## Dec 30 2026: Twelve smoke woods on the bar menu
 
 - Jamie's new tins: mesquite, hickory, American oak, cherry, apple, pear, peach, orange, cinnamon, pecan, rosemary and beech (it was cherry, apple, pecan and oak).
