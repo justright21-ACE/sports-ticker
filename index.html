@@ -9191,6 +9191,7 @@ function primetimeGames() {
   return out;
 }
 /* ESPN's detailed game feed: team stats, current drive, season series */
+var PT_LG = { 'football/nfl': 'nfl', 'football/college-football': 'ncaaf', 'basketball/nba': 'nba', 'basketball/wnba': 'wnba', 'hockey/nhl': 'nhl', 'baseball/mlb': 'mlb', 'basketball/mens-college-basketball': 'ncaab', 'soccer/eng.1': 'epl', 'soccer/uefa.champions': 'ucl' }, ptEidMiss = {};
 function loadPtDetails(cb) {
   var games = primetimeGames().concat(closeGames('nfl')), cfb = cfbGames().concat(closeGames('ncaaf')).concat(bowlGames()), i = 0, path = {};
   var MUPATH = { nba: 'basketball/nba', mlb: 'baseball/mlb', nhl: 'hockey/nhl', ncaab: 'basketball/mens-college-basketball', epl: 'soccer/eng.1', ucl: 'soccer/uefa.champions' };
@@ -9215,6 +9216,14 @@ function loadPtDetails(cb) {
   function step() {
     if (i >= games.length) return cb();
     var g = games[i++], c = ptDetail[g.eid], now = new Date().getTime();
+    if (!g.eid && stv.eids[g.id]) { g.eid = stv.eids[g.id]; c = ptDetail[g.eid]; }
+    if (!g.eid && CONFIG.primetimeDetail && !DEMO) {                  // (Dec 30, Jamie: the remote's pick, Kraken at Canucks, had no leaders on the main TV) a game
+      var plg = PT_LG[path[g.id] || 'football/nfl'], miss = ptEidMiss[g.id];   // from the backup scores has no ESPN id: find it by the teams, as Matchup Stats does
+      if (plg && ESPN_PATHS[plg] && !(miss && now - miss < 10 * 60000)) {
+        statsEid(g, plg, function (eid) { if (eid) { g.eid = eid; i--; } else ptEidMiss[g.id] = now; step(); });
+        return;
+      }
+    }
     var mwl = path[g.id] === 'football/college-football' ? 'ncaaf' : 'nfl';
     if (/^football\//.test(path[g.id] || 'football/nfl') && g.live) { loadKickers(mwl, g.teams.away.tid); loadKickers(mwl, g.teams.home.tid); }   // the field-goal photo, ready ahead of time
     var osg = CONFIG.fastScreen ? onScreenLive() : null;
@@ -9279,6 +9288,7 @@ function loadPtDetails(cb) {
         var pr = data.predictor;                                         // ESPN's pregame projection
         if (pr && pr.homeTeam && pr.homeTeam.gameProjection !== undefined) det.pred = parseFloat(pr.homeTeam.gameProjection) / 100;
         var hcs = (data.header && data.header.competitions && data.header.competitions[0] && data.header.competitions[0].competitors) || [];
+        if (hcs.length) det.comp = data.header.competitions[0];   // (Dec 30) the game itself (teams, records, periods), for a game from the backup scores
         det.ls = {};                                                     // (Dec 28) each team's quarters, for when the scoreboard leaves them out
         for (var lq = 0; lq < hcs.length; lq++) if (hcs[lq].team && hcs[lq].linescores && hcs[lq].linescores.length) det.ls[String(hcs[lq].team.id)] = hcs[lq].linescores;
         ptDetail[g.eid] = det;
@@ -11208,7 +11218,7 @@ function sideComp(c, side) {
   return null;
 }
 function recOf(cp, type) {
-  var r = (cp && cp.records) || [];
+  var r = (cp && (cp.records || cp.record)) || [];                   // (the game feed's header calls it record)
   for (var i = 0; i < r.length; i++) {
     var t = r[i].type || r[i].name || '';
     if (type === 'total' ? (t === 'total' || t === 'overall' || i === 0) : (t === type || (type === 'road' && t === 'away'))) return r[i].summary || '';
@@ -11576,7 +11586,7 @@ var ptSitLast = {};
 function ptHTML(g, kind, lg) {
   lg = lg || 'nfl';
   if (gsOn(g, lg)) { try { return gsHTML(g, kind, lg); } catch (e) {} }     // bowl season: the video-game look (Dec 15)
-  var c = compOf(g) || {}, a = g.teams.away, h = g.teams.home, s = c.situation || {};
+  var c = compOf(g) || (g.eid && ptDetail[g.eid] && ptDetail[g.eid].comp) || {}, a = g.teams.away, h = g.teams.home, s = c.situation || {};
   var ca = sideComp(c, 'away') || {}, ch = sideComp(c, 'home') || {};
   var fin = isFinal(g), pre = !g.live && !fin;
   var foot = lg === 'nfl' || lg === 'ncaaf', hock = lg === 'nhl', startWord = foot ? 'KICKOFF' : (hock ? 'PUCK DROP' : 'TIP-OFF');

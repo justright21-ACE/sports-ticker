@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 30 2026: The remote's pick shows its leaders on the main TV
+
+- Jamie: picking Kraken at Canucks on the remote, every TV looked right but the main one. It held the game, but no leaders, no period scores, just the score and the clock.
+- The game came from the backup scores (SportsBlaze), which has no ESPN game id, and the main TV's big screen loads its leaders and periods from ESPN by that id. Matchup Stats already found the id by the two teams. Now the main TV does too (once found, it's kept; a miss waits 10 minutes before trying again), and it builds the game's teams, records and periods from ESPN's game feed when it has no ESPN scoreboard copy of the game.
+
 ## Dec 30 2026: Game-day lights, red zone edge, touchdown shot, Guests are here, game-day check
 
 Jamie picked these from a list of ideas.
