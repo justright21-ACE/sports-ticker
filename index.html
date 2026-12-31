@@ -7773,7 +7773,7 @@ function movieDrift() {
    rotation, red zone and all) so nothing's missed; with nothing live it shows the GAME NIGHT marquee. Checked every 15 s.
    Silent either way (no touchdown video or sound, as before); the other screens keep the marquee. ?gmlive=0 off */
 function movieOut() {                // (Dec 29, Jamie) the sign steps aside: game mode's live games on the matchup screen, or a game you sent to this screen
-  return gmLive() || !!(movie.on && rm.pin && !rm.pin.reh && rmNow() < rm.pin.until);
+  return gmLive() || !!(movie.on && rm.pin && !rm.pin.reh && rmNow() < rm.pin.until && rmPinned());   // (Dec 30: only while the game you sent is still there to show)
 }
 function gmLive() {
   if (CONFIG.view !== 'matchup' || CONFIG.statsView || !movie.on || !movie.game || /[?&]gmlive=0/.test(window.location.search)) return false;
@@ -8010,6 +8010,9 @@ function rmTick() {                                 // a hold that ran out: back
   if (rm.pin && rm.pin.m.end === 'final' && now < rm.pin.until) {   // held until the final: 15 minutes after it ends, back to normal
     var fx = lightsGame(rm.pin.m);
     if (fx && isFinal(fx.g)) { if (!rm.pin.finAt) rm.pin.finAt = now; if (now - rm.pin.finAt > 15 * 60000) rm.pin.until = now; }
+    if (fx) rm.pin.goneAt = 0;                                       // (Dec 30, Jamie: movie night didn't take the main TV) a game that's dropped out of the
+    else if (!rm.pin.goneAt) rm.pin.goneAt = now;                     // scores (the backup feed lets a game go once it ends): gone for 10 minutes counts
+    else if (now - rm.pin.goneAt > 10 * 60000) rm.pin.until = now;   // as over, so the hold ends instead of running its full 4 hours
   }
   if (rm.pin && now >= rm.pin.until) { rm.pin = null; changed = true; }
   if (rm.page && now >= rm.page.until) { rmEndPage(); changed = true; }

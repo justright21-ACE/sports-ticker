@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 30 2026: Movie night isn't held up by a game that's gone
+
+- Jamie: movie night on every TV, but the main TV kept its normal loop for a while (then the sign came up on its own). The game sent from the remote earlier (Kraken at Canucks, "until the final") still held the main TV, and a game you send beats the movie sign. The main TV's copy came from the backup scores, which dropped the game once it ended, so the main TV never saw the final and held on with nothing to show.
+- Now the movie sign only steps aside while the game you sent is still there to show, and a held game that's gone from the scores for 10 minutes counts as over.
+
 ## Dec 30 2026: The new Game Center look for basketball and hockey too
 
 - Jamie: all the sports, not just football. Basketball: the court with the shooter's name big over it, the shot underneath ("3-POINTER · Q4 3:18"), and the result in color (+3 green, MISS red, BLOCKED). Hockey: the rink with the moment big over it (GOAL green, SAVE blue, PENALTY red), the team and time left under it, and LAST PLAY under the rink. No boxes; the stat bars and top performers on the right behind a thin line, as with football.
