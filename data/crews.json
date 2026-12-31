@@ -1,321 +1,7 @@
 {
  "_about": "TV crews for the matchup screen (play-by-play, analysts, sideline). Hand-researched from published network announcements and media coverage, a handful of pages a week; never scraped. teams: ESPN team nickname (NFL) or school (college), either order. date: local game day.",
- "updated": "2026-12-26",
+ "updated": "2026-12-31",
  "games": [
-  {
-   "lg": "nfl",
-   "date": "2026-12-26",
-   "teams": [
-    "Commanders",
-    "Vikings"
-   ],
-   "net": "NFL Network",
-   "pbp": "Dave Pasch",
-   "an": [
-    "Kurt Warner",
-    "Jason Kelce"
-   ],
-   "side": [
-    "Molly McGrath"
-   ],
-   "src": "Yahoo Sports / Awful Announcing Week 16 announcer list (Dec 2026)"
-  },
-  {
-   "lg": "nfl",
-   "date": "2026-12-26",
-   "teams": [
-    "Bengals",
-    "Colts"
-   ],
-   "net": "NFL Network",
-   "pbp": "Bob Wischusen",
-   "an": [
-    "Louis Riddick"
-   ],
-   "side": [
-    "Peter Schrager"
-   ],
-   "src": "Yahoo Sports / Awful Announcing Week 16 announcer list (Dec 2026)"
-  },
-  {
-   "lg": "nfl",
-   "date": "2026-12-27",
-   "teams": [
-    "Browns",
-    "Ravens"
-   ],
-   "net": "CBS",
-   "pbp": "Ian Eagle",
-   "an": [
-    "Ross Tucker"
-   ],
-   "side": [
-    "Evan Washburn"
-   ],
-   "src": "Yahoo Sports / Awful Announcing Week 16 announcer list (Dec 2026)"
-  },
-  {
-   "lg": "nfl",
-   "date": "2026-12-27",
-   "teams": [
-    "Patriots",
-    "Jets"
-   ],
-   "net": "CBS",
-   "pbp": "Andrew Catalon",
-   "an": [
-    "Logan Ryan"
-   ],
-   "side": [
-    "AJ Ross"
-   ],
-   "src": "Yahoo Sports / Awful Announcing Week 16 announcer list (Dec 2026)"
-  },
-  {
-   "lg": "nfl",
-   "date": "2026-12-27",
-   "teams": [
-    "Buccaneers",
-    "Falcons"
-   ],
-   "net": "CBS",
-   "pbp": "Kevin Harlan",
-   "an": [
-    "Trent Green"
-   ],
-   "side": [
-    "Melanie Collins"
-   ],
-   "src": "Yahoo Sports / Awful Announcing Week 16 announcer list (Dec 2026)"
-  },
-  {
-   "lg": "nfl",
-   "date": "2026-12-27",
-   "teams": [
-    "Cardinals",
-    "Saints"
-   ],
-   "net": "FOX",
-   "pbp": "Kevin Kugler",
-   "an": [
-    "Daryl Johnston"
-   ],
-   "side": [
-    "Allison Williams"
-   ],
-   "src": "Yahoo Sports / Awful Announcing Week 16 announcer list (Dec 2026)"
-  },
-  {
-   "lg": "nfl",
-   "date": "2026-12-27",
-   "teams": [
-    "Panthers",
-    "Steelers"
-   ],
-   "net": "FOX",
-   "pbp": "Joe Davis",
-   "an": [
-    "Greg Olsen"
-   ],
-   "side": [
-    "Pam Oliver"
-   ],
-   "src": "Yahoo Sports / Awful Announcing Week 16 announcer list (Dec 2026)"
-  },
-  {
-   "lg": "nfl",
-   "date": "2026-12-27",
-   "teams": [
-    "Chargers",
-    "Dolphins"
-   ],
-   "net": "FOX",
-   "pbp": "Kenny Albert",
-   "an": [
-    "Jonathan Vilma"
-   ],
-   "side": [
-    "Megan Olivi"
-   ],
-   "src": "Yahoo Sports / Awful Announcing Week 16 announcer list (Dec 2026)"
-  },
-  {
-   "lg": "nfl",
-   "date": "2026-12-27",
-   "teams": [
-    "Titans",
-    "Raiders"
-   ],
-   "net": "FOX",
-   "pbp": "Adam Amin",
-   "an": [
-    "Drew Brees"
-   ],
-   "side": [
-    "Kristina Pink"
-   ],
-   "src": "Yahoo Sports / Awful Announcing Week 16 announcer list (Dec 2026)"
-  },
-  {
-   "lg": "nfl",
-   "date": "2026-12-27",
-   "teams": [
-    "49ers",
-    "Chiefs"
-   ],
-   "net": "CBS",
-   "pbp": "Jim Nantz",
-   "an": [
-    "J.J. Watt"
-   ],
-   "side": [
-    "Tracy Wolfson"
-   ],
-   "src": "Yahoo Sports / Awful Announcing Week 16 announcer list (Dec 2026)"
-  },
-  {
-   "lg": "nfl",
-   "date": "2026-12-27",
-   "teams": [
-    "Jaguars",
-    "Cowboys"
-   ],
-   "net": "NBC",
-   "pbp": "Mike Tirico",
-   "an": [
-    "Cris Collinsworth"
-   ],
-   "side": [
-    "Melissa Stark"
-   ],
-   "src": "Yahoo Sports / Awful Announcing Week 16 announcer list (Dec 2026)"
-  },
-  {
-   "lg": "nfl",
-   "date": "2026-12-28",
-   "teams": [
-    "Giants",
-    "Lions"
-   ],
-   "net": "ESPN",
-   "pbp": "Joe Buck",
-   "an": [
-    "Troy Aikman"
-   ],
-   "side": [
-    "Lisa Salters",
-    "Laura Rutledge"
-   ],
-   "src": "Yahoo Sports / Awful Announcing Week 16 announcer list (Dec 2026)"
-  },
-  {
-   "lg": "ncaaf",
-   "date": "2026-12-26",
-   "teams": [
-    "Virginia",
-    "Northwestern"
-   ],
-   "net": "ABC",
-   "game": "Pinstripe Bowl",
-   "pbp": "Tom Hart",
-   "an": [
-    "Roddy Jones"
-   ],
-   "side": [
-    "Quint Kessenich"
-   ],
-   "src": "ESPN bowl crews (fbschedules.com / Awful Announcing, Dec 2026)"
-  },
-  {
-   "lg": "ncaaf",
-   "date": "2026-12-26",
-   "teams": [
-    "James Madison",
-    "Pittsburgh"
-   ],
-   "net": "ESPN",
-   "game": "Fenway Bowl",
-   "pbp": "Jay Alter",
-   "an": [
-    "Tom Luginbill"
-   ],
-   "side": [
-    "Lauren Sisler"
-   ],
-   "src": "ESPN bowl crews (fbschedules.com / Awful Announcing, Dec 2026)"
-  },
-  {
-   "lg": "ncaaf",
-   "date": "2026-12-26",
-   "teams": [
-    "Illinois",
-    "North Carolina"
-   ],
-   "net": "ABC",
-   "game": "Duke's Mayo Bowl",
-   "pbp": "Joe Tessitore",
-   "an": [
-    "Jesse Palmer"
-   ],
-   "side": [
-    "Kris Budden"
-   ],
-   "src": "ESPN bowl crews (fbschedules.com / Awful Announcing, Dec 2026)"
-  },
-  {
-   "lg": "ncaaf",
-   "date": "2026-12-26",
-   "teams": [
-    "Marshall",
-    "Central Michigan"
-   ],
-   "net": "ESPN",
-   "game": "68 Ventures Bowl",
-   "pbp": "Roxy Bernstein",
-   "an": [
-    "Matt Stinchcomb"
-   ],
-   "side": [
-    "Michella Chester"
-   ],
-   "src": "ESPN bowl crews (fbschedules.com / Awful Announcing, Dec 2026)"
-  },
-  {
-   "lg": "ncaaf",
-   "date": "2026-12-26",
-   "teams": [
-    "Minnesota",
-    "UCF"
-   ],
-   "net": "ABC",
-   "game": "Cactus Bowl",
-   "pbp": "Roy Philpott",
-   "an": [
-    "Brock Osweiler"
-   ],
-   "side": [
-    "Sherree Burruss"
-   ],
-   "src": "ESPN bowl crews (fbschedules.com / Awful Announcing, Dec 2026)"
-  },
-  {
-   "lg": "ncaaf",
-   "date": "2026-12-28",
-   "teams": [
-    "Army",
-    "Virginia Tech"
-   ],
-   "net": "ESPN",
-   "game": "Military Bowl",
-   "pbp": "Jorge Sedano",
-   "an": [
-    "Dave Clawson"
-   ],
-   "side": [
-    "Madison Hock"
-   ],
-   "src": "ESPN bowl crews (fbschedules.com / Awful Announcing, Dec 2026)"
-  },
   {
    "lg": "ncaaf",
    "date": "2026-12-29",
@@ -513,6 +199,350 @@
     "Quint Kessenich"
    ],
    "src": "ESPN bowl crews (fbschedules.com / Awful Announcing, Dec 2026)"
+  },
+  {
+   "lg": "nfl",
+   "date": "2026-12-31",
+   "teams": [
+    "Ravens",
+    "Bengals"
+   ],
+   "net": "Prime Video",
+   "pbp": "Al Michaels",
+   "an": [
+    "Kirk Herbstreit"
+   ],
+   "side": [
+    "Kaylee Hartung"
+   ],
+   "src": "Awful Announcing Week 17 NFL announcing schedule (Dec 29 2026)"
+  },
+  {
+   "lg": "nfl",
+   "date": "2027-01-02",
+   "teams": [
+    "Commanders",
+    "Jaguars"
+   ],
+   "net": "NBC",
+   "pbp": "Noah Eagle",
+   "an": [
+    "Todd Blackledge"
+   ],
+   "side": [
+    "Kathryn Tappen"
+   ],
+   "src": "Awful Announcing Week 17 NFL announcing schedule (Dec 29 2026)"
+  },
+  {
+   "lg": "nfl",
+   "date": "2027-01-02",
+   "teams": [
+    "Chiefs",
+    "Chargers"
+   ],
+   "net": "Peacock",
+   "pbp": "Jason Benetti",
+   "an": [
+    "Jason Garrett"
+   ],
+   "side": [
+    "Caroline Pineda"
+   ],
+   "src": "Awful Announcing Week 17 NFL announcing schedule (Dec 29 2026)"
+  },
+  {
+   "lg": "nfl",
+   "date": "2027-01-03",
+   "teams": [
+    "Bills",
+    "Dolphins"
+   ],
+   "net": "CBS",
+   "pbp": "Andrew Catalon",
+   "an": [
+    "Logan Ryan"
+   ],
+   "side": [
+    "AJ Ross"
+   ],
+   "src": "Awful Announcing Week 17 NFL announcing schedule (Dec 29 2026)"
+  },
+  {
+   "lg": "nfl",
+   "date": "2027-01-03",
+   "teams": [
+    "Vikings",
+    "Jets"
+   ],
+   "net": "CBS",
+   "pbp": "Kevin Harlan",
+   "an": [
+    "Trent Green"
+   ],
+   "side": [
+    "Melanie Collins"
+   ],
+   "src": "Awful Announcing Week 17 NFL announcing schedule (Dec 29 2026)"
+  },
+  {
+   "lg": "nfl",
+   "date": "2027-01-03",
+   "teams": [
+    "Steelers",
+    "Titans"
+   ],
+   "net": "CBS",
+   "pbp": "Ian Eagle",
+   "an": [
+    "Ross Tucker"
+   ],
+   "side": [
+    "Evan Washburn"
+   ],
+   "src": "Awful Announcing Week 17 NFL announcing schedule (Dec 29 2026)"
+  },
+  {
+   "lg": "nfl",
+   "date": "2027-01-03",
+   "teams": [
+    "Seahawks",
+    "Panthers"
+   ],
+   "net": "CBS",
+   "pbp": "Jim Nantz",
+   "an": [
+    "J.J. Watt"
+   ],
+   "side": [
+    "Tracy Wolfson"
+   ],
+   "src": "Awful Announcing Week 17 NFL announcing schedule (Dec 29 2026)"
+  },
+  {
+   "lg": "nfl",
+   "date": "2027-01-03",
+   "teams": [
+    "Colts",
+    "Browns"
+   ],
+   "net": "FOX",
+   "pbp": "Kevin Kugler",
+   "an": [
+    "Daryl Johnston"
+   ],
+   "side": [
+    "Allison Williams"
+   ],
+   "src": "Awful Announcing Week 17 NFL announcing schedule (Dec 29 2026)"
+  },
+  {
+   "lg": "nfl",
+   "date": "2027-01-03",
+   "teams": [
+    "Rams",
+    "Buccaneers"
+   ],
+   "net": "FOX",
+   "pbp": "Kenny Albert",
+   "an": [
+    "Jonathan Vilma"
+   ],
+   "side": [
+    "Megan Olivi"
+   ],
+   "src": "Awful Announcing Week 17 NFL announcing schedule (Dec 29 2026)"
+  },
+  {
+   "lg": "nfl",
+   "date": "2027-01-03",
+   "teams": [
+    "Saints",
+    "Falcons"
+   ],
+   "net": "FOX",
+   "pbp": "Chris Myers",
+   "an": [
+    "Mark Schlereth"
+   ],
+   "side": [
+    "Jen Hale"
+   ],
+   "src": "Awful Announcing Week 17 NFL announcing schedule (Dec 29 2026)"
+  },
+  {
+   "lg": "nfl",
+   "date": "2027-01-03",
+   "teams": [
+    "Giants",
+    "Cowboys"
+   ],
+   "net": "FOX",
+   "pbp": "Joe Davis",
+   "an": [
+    "Greg Olsen"
+   ],
+   "side": [
+    "Pam Oliver"
+   ],
+   "src": "Awful Announcing Week 17 NFL announcing schedule (Dec 29 2026)"
+  },
+  {
+   "lg": "nfl",
+   "date": "2027-01-03",
+   "teams": [
+    "Raiders",
+    "Cardinals"
+   ],
+   "net": "CBS",
+   "pbp": "Spero Dedes",
+   "an": [
+    "Adam Archuleta"
+   ],
+   "side": [
+    "Aditi Kinkhabwala"
+   ],
+   "src": "Awful Announcing Week 17 NFL announcing schedule (Dec 29 2026)"
+  },
+  {
+   "lg": "nfl",
+   "date": "2027-01-03",
+   "teams": [
+    "Lions",
+    "Bears"
+   ],
+   "net": "FOX",
+   "pbp": "Kevin Burkhardt",
+   "an": [
+    "Tom Brady"
+   ],
+   "side": [
+    "Erin Andrews",
+    "Tom Rinaldi"
+   ],
+   "src": "Awful Announcing Week 17 NFL announcing schedule (Dec 29 2026)"
+  },
+  {
+   "lg": "nfl",
+   "date": "2027-01-03",
+   "teams": [
+    "Eagles",
+    "49ers"
+   ],
+   "net": "FOX",
+   "pbp": "Adam Amin",
+   "an": [
+    "Drew Brees"
+   ],
+   "side": [
+    "Kristina Pink"
+   ],
+   "src": "Awful Announcing Week 17 NFL announcing schedule (Dec 29 2026)"
+  },
+  {
+   "lg": "nfl",
+   "date": "2027-01-03",
+   "teams": [
+    "Broncos",
+    "Patriots"
+   ],
+   "net": "NBC",
+   "pbp": "Mike Tirico",
+   "an": [
+    "Cris Collinsworth"
+   ],
+   "side": [
+    "Melissa Stark"
+   ],
+   "src": "Awful Announcing Week 17 NFL announcing schedule (Dec 29 2026)"
+  },
+  {
+   "lg": "nfl",
+   "date": "2027-01-04",
+   "teams": [
+    "Texans",
+    "Packers"
+   ],
+   "net": "ESPN",
+   "pbp": "Joe Buck",
+   "an": [
+    "Troy Aikman"
+   ],
+   "side": [
+    "Lisa Salters",
+    "Laura Rutledge"
+   ],
+   "src": "Awful Announcing Week 17 NFL announcing schedule (Dec 29 2026)"
+  },
+  {
+   "lg": "ncaaf",
+   "date": "2026-12-30",
+   "teams": [
+    "Miami",
+    "Utah"
+   ],
+   "net": "TNT",
+   "game": "Fiesta Bowl",
+   "pbp": "Bob Wischusen",
+   "an": [
+    "Louis Riddick"
+   ],
+   "side": [],
+   "src": "ESPN Press Room / fbschedules.com CFP quarterfinal crews (Dec 28 2026); roles per ESPN 2026 commentator teams release"
+  },
+  {
+   "lg": "ncaaf",
+   "date": "2027-01-01",
+   "teams": [
+    "Iowa",
+    "Notre Dame"
+   ],
+   "net": "TNT",
+   "game": "Cotton Bowl",
+   "pbp": "Joe Tessitore",
+   "an": [
+    "Jesse Palmer"
+   ],
+   "side": [
+    "Kris Budden"
+   ],
+   "src": "ESPN Press Room / fbschedules.com CFP quarterfinal crews (Dec 28 2026); roles per ESPN 2026 commentator teams release"
+  },
+  {
+   "lg": "ncaaf",
+   "date": "2027-01-01",
+   "teams": [
+    "BYU",
+    "Georgia"
+   ],
+   "net": "ESPN",
+   "game": "Peach Bowl",
+   "pbp": "Chris Fowler",
+   "an": [
+    "Kirk Herbstreit"
+   ],
+   "side": [
+    "Holly Rowe"
+   ],
+   "src": "ESPN Press Room / fbschedules.com CFP quarterfinal crews (Dec 28 2026); roles per ESPN 2026 commentator teams release"
+  },
+  {
+   "lg": "ncaaf",
+   "date": "2027-01-01",
+   "teams": [
+    "Texas",
+    "Wake Forest"
+   ],
+   "net": "ESPN",
+   "game": "Rose Bowl",
+   "pbp": "Sean McDonough",
+   "an": [
+    "Greg McElroy"
+   ],
+   "side": [
+    "Katie George"
+   ],
+   "src": "ESPN Press Room / fbschedules.com CFP quarterfinal crews (Dec 28 2026); roles per ESPN 2026 commentator teams release"
   }
  ]
 }
