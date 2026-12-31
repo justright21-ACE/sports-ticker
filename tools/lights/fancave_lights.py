@@ -2997,15 +2997,18 @@ class Watcher:
                 if lg in ('nfl', 'ncaaf'):
                     if d < 2:
                         continue                                      # the extra point: part of the touchdown
+                    tdk = self.__dict__.setdefault('td_seen', {})
                     if d >= 6:
                         kind, what = 'td', 'touchdown'
+                        tdk[gid + ':' + x] = time.time()              # (Dec 31: the try that may follow belongs to this touchdown)
                     elif d == 3:
                         kind, what = 'fg', 'field goal'                # its own show: the kick through, then 3 flashes (Dec 14)
                     else:
                         txt2 = (str(lp.get('text', '')) + ' ' + str((lp.get('type') or {}).get('text', ''))).lower()
-                        if 'safety' in txt2 and not any(k in txt2 for k in ('conversion', 'two-point', '2-point', '2pt')):
-                            kind, what = 'safety', 'safety'            # the hit, then 2 flashes (Dec 14)
-                        else:
+                        conv = any(k in txt2 for k in ('conversion', 'two-point', '2-point', '2pt'))
+                        if not conv and ('safety' in txt2 or 'free kick' in txt2 or time.time() - tdk.get(gid + ':' + x, 0) > 6 * 60):
+                            kind, what = 'safety', 'safety'            # the hit, then 2 flashes (Dec 14). (Dec 31, Jamie: Nebraska's safety: the last play
+                        else:                                          # is often the free kick by now, and only a touchdown just before makes it a try)
                             what = 'two points'
                 elif lg == 'mlb':
                     txt = str(lp.get('text', '')) + ' ' + str((lp.get('type') or {}).get('text', ''))

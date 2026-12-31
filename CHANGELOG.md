@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 31 2026: A safety says SAFETY
+
+- Jamie: Nebraska's sack for a safety showed 2-POINT CONVERSION on the main ticker. Two points counted as a safety only if the last play said "safety", and by the time the score changes the last play is usually already the free kick that follows.
+- The main ticker now goes, in order: the play says two-point or conversion (a try), or safety or free kick (a free kick only ever follows a safety); then ESPN's scoring plays when they've caught up to the score; then whether that team scored a touchdown in the last 6 minutes (a try); a sack or tackle in the end zone is a safety; with nothing to go on it says 2 POINTS rather than guess.
+- The tablet's lights: the same, so a safety gets the safety show (the hard hit, then 2 flashes). Two points without a touchdown by that team in the last 6 minutes is a safety.
+
 ## Dec 30 2026: Movie night isn't held up by a game that's gone
 
 - Jamie: movie night on every TV, but the main TV kept its normal loop for a while (then the sign came up on its own). The game sent from the remote earlier (Kraken at Canucks, "until the final") still held the main TV, and a game you send beats the movie sign. The main TV's copy came from the backup scores, which dropped the game once it ended, so the main TV never saw the final and held on with nothing to show.

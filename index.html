@@ -13941,15 +13941,26 @@ function twoMinute(g, lg) {
   var late = lg === 'nhl' ? q >= 3 : (lg === 'nfl' || lg === 'ncaaf' ? (q === 2 || q >= 4) : q >= 4);
   return late && cs >= 0 && cs <= 120;
 }
-function scoreLabel(lg, d, lp, lpType) {
+var tdSeenAt = {};                                   // (Dec 31) game:side -> when this screen saw that team score a touchdown
+function scoreLabel(lg, d, lp, lpType, g, side) {
   if (lg === 'mlb') return d > 1 ? d + ' RUNS SCORE' : 'RUN SCORES';
   if (lg === 'nhl') return 'GOAL!';
   if (lg === 'nba' || lg === 'wnba' || lg === 'ncaab') return '';
   if (d >= 6) return 'TOUCHDOWN';
   if (d === 3) return 'FIELD GOAL';
-  if (d === 2) {                                                     // 2 points: a safety only when the play says so (the last play is often
-    var tx2 = String(lp || '') + ' ' + String(lpType || '');         // already the kickoff by now); otherwise it's the try after a touchdown
-    return /safety/i.test(tx2) && !/two-point|2-point|2pt|conversion/i.test(tx2) ? 'SAFETY' : '2-POINT CONVERSION';
+  if (d === 2) {                                                     // 2 points (Dec 31, Jamie: Nebraska's sack for a safety said 2-POINT CONVERSION):
+    var tx2 = String(lp || '') + ' ' + String(lpType || '');         // the last play is often already the kick that follows, so in order:
+    if (/two-point|2-point|2pt|conversion/i.test(tx2)) return '2-POINT CONVERSION';   // the play says which
+    if (/safety|free kick/i.test(tx2)) return 'SAFETY';              // (a free kick only ever follows a safety)
+    var det = g && g.eid && ptDetail[g.eid], sc = (det && det.scoring) || [], last = sc[sc.length - 1];
+    if (last && g && +last.awayScore === num(scoreOf(g, 'away')) && +last.homeScore === num(scoreOf(g, 'home'))) {   // ESPN's scoring plays, if they're caught up
+      var lt = String((last.type && last.type.text) || '') + ' ' + String(last.text || '');
+      if (/two-point|2-point|conversion/i.test(lt)) return '2-POINT CONVERSION';
+      if (/safety/i.test(lt)) return 'SAFETY';
+    }
+    var ts = g && tdSeenAt[g.id + ':' + side];                        // the try comes right after that team's touchdown
+    if (ts && new Date().getTime() - ts < 6 * 60000) return '2-POINT CONVERSION';
+    return /sack|tackled|end zone|intentional grounding/i.test(tx2) ? 'SAFETY' : '2 POINTS';   // (not sure: say what it is, not a guess)
   }
   return '';
 }
@@ -14089,7 +14100,8 @@ function ptAnimate(pg) {
   // a score since this screen was last up: banner in the scoring team's color, then the number flips
   if (prev && !fin && (a > prev.a || h > prev.h) && pg.lg !== 'nba' && pg.lg !== 'wnba' && pg.lg !== 'ncaab') {
     var side = a - prev.a >= h - prev.h ? 'away' : 'home', d = side === 'away' ? a - prev.a : h - prev.h, t = g.teams[side];
-    var lab = scoreLabel(pg.lg, d, ((sitN.lastPlay || {}).text || ''), (((sitN.lastPlay || {}).type || {}).text || '')), lead = (prev.a - prev.h) * (a - h) <= 0 && a !== h ? ' TAKE THE LEAD' : (a === h ? ' TIE IT' : '');   // (breaking a tie is taking the lead too)
+    var lab = scoreLabel(pg.lg, d, ((sitN.lastPlay || {}).text || ''), (((sitN.lastPlay || {}).type || {}).text || ''), g, side), lead = (prev.a - prev.h) * (a - h) <= 0 && a !== h ? ' TAKE THE LEAD' : (a === h ? ' TIE IT' : '');   // (breaking a tie is taking the lead too)
+    if (lab === 'TOUCHDOWN') tdSeenAt[g.id + ':' + side] = new Date().getTime();
     var fx = CONFIG.tdFx && FX_WORDS[lab] && (pg.lg === 'nfl' || pg.lg === 'ncaaf');
     if (fx && lab === 'TOUCHDOWN') hubMuTd(pg.lg, g, t);
     if (fx && lab === 'TOUCHDOWN' && tdRunHold[id]) return;           // the run is on: the package after it (this screen keeps the old score till then)
