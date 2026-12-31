@@ -277,6 +277,27 @@
    ],
    "src": "Basketball Reference",
    "added": "2026-12-24"
+  },
+  {
+   "team": "PHI",
+   "k": "EAGLES HISTORY",
+   "h": "Saquon Barkley’s {2,005} rushing yards in 2024 are the Eagles’ record",
+   "row": [
+    [
+     "1,607",
+     "LeSean McCoy, 2013, the old record"
+    ],
+    [
+     "345",
+     "carries, most in the NFL"
+    ],
+    [
+     "5.8",
+     "yards per carry"
+    ]
+   ],
+   "src": "Pro Football Reference",
+   "added": "2026-12-31"
   }
  ]
 }

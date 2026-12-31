@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 31 2026: Weekly fun fact
+
+- Eagles: Saquon Barkley's 2,005 rushing yards in 2024 are the Eagles' single-season record (source: Pro Football Reference).
+
 ## Dec 31 2026: A safety says SAFETY
 
 - Jamie: Nebraska's sack for a safety showed 2-POINT CONVERSION on the main ticker. Two points counted as a safety only if the last play said "safety", and by the time the score changes the last play is usually already the free kick that follows.
