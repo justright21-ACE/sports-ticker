@@ -3,6 +3,12 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 30 2026: Twelve smoke woods on the bar menu
+
+- Jamie's new tins: mesquite, hickory, American oak, cherry, apple, pear, peach, orange, cinnamon, pecan, rosemary and beech (it was cherry, apple, pecan and oak).
+- Each smokable drink gets the wood that suits it: mezcal, aged tequila and the Bloody Mary mesquite; anything with peach or pear in it peach or pear; coffee, caramel and dessert drinks pecan; spiced and cozy ones (Hot Toddy, eggnog) cinnamon; cider, honey and the Whiskey Sour apple; the Manhattan family cherry; the Negroni family and the Sidecar orange; the Old Fashioned, maple and bourbon hickory; rye, scotch, cognac and neat pours American oak; gin martinis rosemary; vodka martinis beech. Bright, fizzy, minty and frozen drinks, beer and wine still don't get smoked.
+- Each wood has its own colored dot. The SMOKED TO ORDER key moved to its own line under the menu's rule, since twelve didn't fit beside THE MENU. The drink cards and section strips say the wood by name ("Try it smoked · american oak wood").
+
 ## Dec 30 2026: Bulls and Blackhawks cries; no more same-color stat bars
 
 - Win screens: BULLS WIN! / SEE RED! and HAWKS WIN! / ONE GOAL! (they said their win line twice).
