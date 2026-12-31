@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 30 2026: Bulls and Blackhawks cries; no more same-color stat bars
+
+- Win screens: BULLS WIN! / SEE RED! and HAWKS WIN! / ONE GOAL! (they said their win line twice).
+- Jamie: when both teams' colors are close (Bulls and Hawks, both red), the home team keeps its main color and the away team takes its second color. If that's close too, or too dark to see on the screen (the Bulls' black), the away team goes light gray. On Matchup Stats: the Tale of the Tape and team-stat bars, the header's color wash, the field / court / rink drawings and the basketball and hockey panels.
+
 ## Dec 30 2026: Matchup Stats goes through the Playoff matchups while the bracket is up
 
 - Jamie: when the matchup screen shows the CFP bracket, Matchup Stats should rotate quickly through the bracket's games. Before, it said there was no game.

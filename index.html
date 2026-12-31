@@ -5879,6 +5879,21 @@ function barColor(t, lg) {
   }
   return c;
 }
+/* (Dec 30, Jamie: Bulls vs Hawks, both red bars) when the two teams' colors are too close to tell apart, the home team keeps
+   its main color and the away team takes its second color (or a plain light gray if that's close too, or too dark to see) */
+function colNear(x, y) {
+  x = String(x || '').replace('#', ''); y = String(y || '').replace('#', '');
+  if (lum(x) < 0 || lum(y) < 0) return false;
+  var d = 0; for (var i = 0; i < 3; i++) { var v = parseInt(x.substr(i * 2, 2), 16) - parseInt(y.substr(i * 2, 2), 16); d += v * v; }
+  return Math.sqrt(d) < 110;
+}
+function awayCol(A, lg, cA, cH) {                       // cA / cH as given ('#' or not); the away color back the same way
+  if (!colNear(cA, cH)) return cA;
+  var hash = String(cA).charAt(0) === '#', look = teamLook(A, lg) || {}, alt = String(look.alt || look.alternateColor || A.alt || '').replace('#', ''), c = 'cfd6e6';
+  if (lum(alt) >= 0.2 && !colNear(alt, cH)) c = alt;
+  if (colNear(c, cH)) c = '8a94a8';
+  return (hash ? '#' : '') + c;
+}
 function rgba(hex, alpha) {
   return 'rgba(' + parseInt(hex.substr(0, 2), 16) + ',' + parseInt(hex.substr(2, 2), 16) + ',' +
          parseInt(hex.substr(4, 2), 16) + ',' + alpha + ')';
@@ -7047,7 +7062,7 @@ function statsHead(pg, s, ph) {
   if (ph === 'pre') mid = '<div class="stsc pre">' + esc(timeStr(d)) + '</div><div class="stst">' + esc([ymd(d) === ymd(new Date()) ? (d.getHours() >= 17 ? 'TONIGHT' : 'TODAY') : DAYS[d.getDay()], (s && s.venue) || g.venue || '', g.tv || ''].join(' · ').replace(/ · (?= · |$)/g, '').toUpperCase()) + '</div>';
   else mid = '<div class="stsc">' + esc(String(sc ? sc.away : (A.score || 0))) + '<i>–</i>' + esc(String(sc ? sc.home : (H.score || 0))) + '</div><div class="stst' + (ph === 'live' ? ' live' : '') + '">' +
              (ph === 'live' ? '&#9679; ' + esc(String(g.detail || g.status || '').toUpperCase()) + (sit && sit.downDistanceText ? ' · ' + esc(String(sit.downDistanceText).toUpperCase()) : '') : 'FINAL' + (/OT|SO/.test(g.detail || '') ? ' · ' + esc(String(g.detail).replace(/^Final\/?\s*/i, '').toUpperCase()) : '')) + '</div>';
-  return '<div class="sthdr" style="background:linear-gradient(90deg,' + stCol(A, lg) + '55 0%,#121a33 33%,#121a33 67%,' + stCol(H, lg) + '55 100%)">' +
+  return '<div class="sthdr" style="background:linear-gradient(90deg,' + awayCol(A, lg, stCol(A, lg), stCol(H, lg)) + '55 0%,#121a33 33%,#121a33 67%,' + stCol(H, lg) + '55 100%)">' +
          '<div class="sttm">' + stLogo(A, 11) + '<div><b' + lng(A) + '>' + nm(A) + '</b><span>' + sub('away') + '</span></div></div><div class="stmid">' + mid + '</div>' +
          '<div class="sttm r">' + stLogo(H, 11) + '<div><b' + lng(H) + '>' + nm(H) + '</b><span>' + sub('home') + '</span></div></div></div>';
 }
@@ -7057,6 +7072,7 @@ function statsHead(pg, s, ph) {
 function stVizHTML(pg) {
   var g = pg.game, lg = pg.lg, sp = statsSport(lg), det = ptDetail[g.eid] || {}, a = g.teams.away, h = g.teams.home, svg = '', ttl = '', txt = '', sub = '', tag = '', tc = '';
   var cA = '#' + (barColor(a, lg) || 'cfd6e6'), cH = '#' + (barColor(h, lg) || '8a94a8');
+  cA = awayCol(a, lg, cA, cH);
   if (sp === 'foot') {
     var c = compOf(g) || {}, st = c.situation || {}, cs = c.competitors || [], caw = {}, i;
     for (i = 0; i < cs.length; i++) if (cs[i].homeAway !== 'home') caw = cs[i];
@@ -7092,7 +7108,7 @@ function stVizHTML(pg) {
     (txt ? '<div class="stlast"><div><b>' + esc(txt) + '</b><i>' + esc(sub) + '</i></div>' + (tag ? '<span class="sttg ' + tc + '">' + esc(tag) + '</span>' : '') + '</div>' : '<div class="stlast none">' + (sp === 'foot' ? 'No plays yet' : 'No shots yet') + '</div>') + '</div>';
 }
 function statsPanelHTML(kind, pg, s) {
-  var lg = pg.lg, A = s.teams.away, H = s.teams.home, ca = stCol(A, lg), ch = stCol(H, lg), h = '', i;
+  var lg = pg.lg, A = s.teams.away, H = s.teams.home, ch = stCol(H, lg), ca = awayCol(A, lg, stCol(A, lg), ch), h = '', i;
   if (kind === 'tape') {
     var T = stTape(lg, s);
     if (!T.length) return '<div class="stempty">Season numbers are on their way…</div>';
@@ -9385,6 +9401,7 @@ function bbSpot(sh) {                              // ESPN feet -> the court: aw
 function bbCourtSVG(g, lg, bb, s, live) {
   var col = lg === 'ncaab', L = 'rgba(255,255,255,0.42)';
   var cA = barColor(g.teams.away, lg) || 'cfd6e6', cH = barColor(g.teams.home, lg) || '8a94a8';
+  cA = awayCol(g.teams.away, lg, cA, cH);
   var o = '<svg class="bbct" viewBox="0 0 940 500" preserveAspectRatio="xMidYMid meet">' +
     '<defs><radialGradient id="bbfl" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#1d2740"/><stop offset="1" stop-color="#0b1020"/></radialGradient></defs>' +
     '<rect x="2" y="2" width="936" height="496" rx="6" fill="url(#bbfl)" stroke="' + L + '" stroke-width="4"/>' +
@@ -9425,6 +9442,7 @@ function bbShotLine(s) {                          // "26-ft 3-pointer", "14-ft p
 }
 function bbPanelHTML(g, lg, bb) {
   var A = g.teams.away, H = g.teams.home, cA = '#' + (barColor(A, lg) || 'cfd6e6'), cH = '#' + (barColor(H, lg) || '8a94a8');
+  cA = awayCol(A, lg, cA, cH);
   // top scorers: two a team
   var top = function (side) { var r = []; for (var i = 0; i < bb.players.length; i++) if (bb.players[i].side === side) r.push(bb.players[i]);
     r.sort(function (x, y) { return y.pts - x.pts || y.reb + y.ast - x.reb - x.ast; }); return r.slice(0, 2); };
@@ -10936,6 +10954,7 @@ window.hkGoalTest = function (kind) {                 // for testing: the goal p
 };
 function hkPanelHTML(g, lg, hk) {
   var A = g.teams.away, H = g.teams.home, cA = '#' + (barColor(A, lg) || 'cfd6e6'), cH = '#' + (barColor(H, lg) || '8a94a8'), live = g.live && !isHalftime(g);
+  cA = awayCol(A, lg, cA, cH);
   var st = (ptDetail[g.eid] && ptDetail[g.eid].stats) || {}, xa = st[A.tid] || {}, xh = st[H.tid] || {};
   // left: the situation
   var pw = hkPower(hk), left = '<div class="bbh">SITUATION</div>';
@@ -13721,11 +13740,11 @@ var CELEBRATE = {
   'ncaaf:WIS': { name: 'BADGERS', bg: '#C5050C', st: '#ffffff', ring: '#ffffff', l1: 'BADGERS WIN!', l2: 'ON, WISCONSIN!',
                  c1: '#ffffff', s1: '#5e0003', c2: '#ffffff', s2: '#282728', conf: ['#ffffff', '#282728', '#ffd6d8', '#dadfe1'], jump: true },
   /* Bulls, Spurs, Blackhawks: only on their own big screen (when they have one that day); never makes one */
-  'nba:CHI':   { name: 'BULLS', bg: '#CE1141', st: '#000000', ring: '#000000', l1: 'BULLS WIN!', l2: 'BULLS WIN!',
+  'nba:CHI':   { name: 'BULLS', bg: '#CE1141', st: '#000000', ring: '#000000', l1: 'BULLS WIN!', l2: 'SEE RED!',
                  c1: '#ffffff', s1: '#000000', c2: '#000000', s2: '#ffffff', conf: ['#000000', '#ffffff', '#ff4d6d', '#CE1141'], screenOnly: true },
   'nba:SA':    { name: 'SPURS', bg: '#000000', st: '#C4CED4', ring: '#C4CED4', l1: 'SPURS WIN!', l2: 'GO SPURS GO!',
                  c1: '#ffffff', s1: '#5b6770', c2: '#C4CED4', s2: '#000000', conf: ['#C4CED4', '#ffffff', '#8a8d8f', '#000000'], screenOnly: true },
-  'nhl:CHI':   { name: 'BLACKHAWKS', bg: '#CF0A2C', st: '#000000', ring: '#FFD100', l1: 'HAWKS WIN!', l2: 'HAWKS WIN!',
+  'nhl:CHI':   { name: 'BLACKHAWKS', bg: '#CF0A2C', st: '#000000', ring: '#FFD100', l1: 'HAWKS WIN!', l2: 'ONE GOAL!',
                  c1: '#ffffff', s1: '#000000', c2: '#FFD100', s2: '#000000', conf: ['#000000', '#ffffff', '#FFD100', '#00833E'], screenOnly: true }
 };
 TD_ANIMALS.nba = { CHI: 'logo', SA: 'logo' };    // their logos jump up in the celebration's corners (never mirrored)
