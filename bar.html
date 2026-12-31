@@ -971,9 +971,23 @@ function setHold(on, sec) {
   try { window.localStorage.setItem('fcw_barhold', JSON.stringify(HOLD)); } catch (e) {}
   cyc = []; ci = 0; next(); setTimeout(say, 1500);
 }
+/* (Dec 30, Jamie) a touchdown for one of your teams: for the next 5 minutes, a TOUCHDOWN SHOT page leads the loop, a shot-size
+   pour of the drink of the day (in that team's colors when it's that team's day) */
+function tdShotHTML() {
+  var T = S.tds; if (!T || now() > T.until) return '';
+  var F = featured(), c = F[0] || null, w = c ? smokeWood(c.d.n, c.d.note, c.d.sec) : '';
+  var big = c ? (c.big.toUpperCase() + ' SHOT') : 'TOUCHDOWN SHOT', sz = big.length > 30 ? ' style="font-size:6.2rem"' : (big.length > 22 ? ' style="font-size:7.2rem"' : '');
+  return '<div class="mn"><div class="top"><h1 class="A">TOUCHDOWN SHOT</h1><span>' + esc(String(T.nm).toUpperCase()) + ' SCORED</span></div><div class="rule"></div>' +
+    '<div class="feat"><div class="card"><div class="k">TOUCHDOWN SPECIAL</div><div class="gd A"' + sz + '>' + esc(big) + '</div>' +
+    (c && c.big !== c.d.n ? '<div class="real">' + esc(c.d.n) + '</div>' : '') +
+    '<div class="sp">' + (c ? 'a shot-size pour of today\u2019s drink of the day' : 'a shot for the touchdown') + '</div>' +
+    (w ? '<div class="smk">Try it smoked &middot; ' + smokeName(w) + ' wood</div>' : '') +
+    '<div class="why">For the ' + esc(T.nm) + ' touchdown, until ' + clock(T.until) + '.</div></div></div></div>';
+}
 function plan() {
   var sb = sbPages(), feat = featHTML() ? [{ key: 'feat', dur: 20, html: featHTML }] : [], menu = menuPages(), F = facts(), fact = [];
-  if (held() && (feat.length || menu.length)) return [].concat(feat, menu);
+  var tds = tdShotHTML() ? [{ key: 'tdshot', dur: 15, html: tdShotHTML }] : [];   // (Dec 30) the touchdown shot leads, 5 minutes
+  if (held() && (feat.length || menu.length)) return [].concat(tds, feat, menu);
   var PK = packFacts();
   if (F.length || PK.length) fact.push({ key: 'fact', dur: 16, html: function () {        // (every other turn one from the fact pack, Dec 22)
     var L = facts(), K = packFacts(), t = S.fact++;
@@ -987,9 +1001,9 @@ function plan() {
     var sc = sb.map(function (p) { return { key: p.key, dur: 20, html: p.html }; });   // spots under it), then the menu: the drinks up
     var nowP = on ? [{ key: 'board', dur: 15, html: function () { var t = today(); return boardHTML(t && t.g.state === 'in' ? { f: t.f, g: t.g, me: t.me === t.g.a ? 'a' : 'h', op: t.me === t.g.a ? 'h' : 'a', neutral: !!t.neutral } : null);   /* (today's me / op are the teams; the board's are 'a' / 'h') */ } }] : [];   // front, then
     var mp = menu.length ? [menu[S.mpg++ % menu.length]] : [];   // one page of the full menu each time round. No race or facts.
-    return [].concat(sc, sign, nowP, feat.map(function (p) { return { key: p.key, dur: 15, html: p.html }; }), mp);
+    return [].concat(tds, sc, sign, nowP, feat.map(function (p) { return { key: p.key, dur: 15, html: p.html }; }), mp);
   }
-  return [].concat(sign, board, feat, race, menu, fact, sb);
+  return [].concat(tds, sign, board, feat, race, menu, fact, sb);
 }
 function next() {
   clearTimeout(pageT);
@@ -1011,6 +1025,10 @@ var celeT = null, celeN = 0;
 function celebrate(lg, ab, color, alt) {
   var box = $('cele'), f = isFav(lg, ab), name = lg + '-' + ab + '-td.mp4';
   clearTimeout(celeT);
+  if (f && (lg === 'nfl' || lg === 'ncaaf')) {           // (Dec 30) the touchdown shot: on the screen right after the celebration
+    S.tds = { lg: lg, ab: ab, nm: f[2], until: now() + 5 * 60000 };
+    setTimeout(function () { cyc = []; ci = 0; next(); }, 16000);
+  }
   var my = ++celeN, done = function () { if (my === celeN) { box.style.display = 'none'; box.innerHTML = ''; } };
   var card = function () {                            // the video can't play: the card instead, for 7 seconds. Only while this celebration is
     if (my !== celeN || box.style.display === 'none') return;   // still on (Dec 25: the tablet's Wi-Fi dropped, the video stalled, the 15 s timer cleared
@@ -1253,7 +1271,8 @@ function onMsg(m) {
   if (m.cmd === 'normal' && (!m.to || m.to === 'all' || m.to === 'bar') && held()) return setHold(false);
   if (m.cmd === 'score') return onScore(m);
   if (m.cmd === 'rehearsal') return HUB ? rehSet(!!m.on) : null;
-  if (m.cmd === 'nyetest') { nyeTest(m.time); return; }   // (Dec 29) the remote's Test midnight
+  if (m.cmd === 'nyetest') { nyeTest(m.time); return; }
+  if (m.cmd === 'guests' && (!m.time || m.time > now() - 60000)) { var gs = [].concat(barName() ? [{ key: 'sign', dur: 30, html: signHTML }] : [], featHTML() ? [{ key: 'feat', dur: 25, html: featHTML }] : [], menuPages()); if (gs.length) { cyc = gs; ci = 0; next(); } return; }   // (Dec 30) Guests are here: the sign, the drinks, the menu, then the usual loop   // (Dec 29) the remote's Test midnight
   if (m.cmd === 'tdtest' && (!m.time || m.time > now() - 60000)) { var t = teamOf(m.lg || 'nfl', m.team || 'CHI') || {}; return celebrate(m.lg || 'nfl', m.team || 'CHI', t.color || '0b162a', t.alt || 'c83803'); }
 }
 function listen() {

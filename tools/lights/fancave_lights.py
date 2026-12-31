@@ -1899,6 +1899,67 @@ def at_break(comp):
     return str(st.get('name') or '') in ('STATUS_HALFTIME', 'STATUS_END_PERIOD') or 'half' in str(st.get('description') or '').lower()
 
 
+def knock_port(ip, port, timeout=2.0):
+    import socket
+    try:
+        with socket.create_connection((ip, port), timeout):
+            return True
+    except Exception:
+        return False
+
+
+def phone_post(topic, title, body, tags='', prio='default'):
+    """(Dec 30) a note to Jamie's phone: the ntfy app, subscribed to a private channel whose name lives only in lights.json."""
+    if not topic:
+        return False, 'no channel'
+    try:
+        rq = urllib.request.Request('https://ntfy.sh/' + topic, data=body.encode('utf-8'), method='POST',
+                                    headers={'Title': title.encode('ascii', 'replace').decode(), 'Tags': tags, 'Priority': prio})
+        with urllib.request.urlopen(rq, timeout=15) as r:
+            return r.status == 200, 'sent'
+    except Exception as e:
+        return False, type(e).__name__
+
+
+def long_break(lg, comp):
+    """(Dec 30, Jamie) halftime, or a hockey intermission: time to refill (not the short breaks between quarters)."""
+    st = (comp.get('status') or {}).get('type') or {}
+    nm = str(st.get('name') or '')
+    if nm == 'STATUS_HALFTIME' or 'halftime' in str(st.get('description') or '').lower():
+        return True
+    per = int((comp.get('status') or {}).get('period') or 0)
+    return lg == 'nhl' and nm == 'STATUS_END_PERIOD' and per in (1, 2)
+
+
+def crunch_level(lg, per, secs, margin):
+    """(Dec 30, Jamie) how tight a game is late: 0 calm (early, or a blowout), 1 tight, 2 tighter, 3 the last moments.
+    The TV lights breathe in your team's color, slow at 1, faster at 2, the fast pulse at 3."""
+    reg = {'nfl': 4, 'ncaaf': 4, 'nba': 4, 'wnba': 4, 'ncaab': 2, 'nhl': 3, 'mlb': 9}.get(lg, 0)
+    if lg == 'mlb':                                                   # baseball: the 8th on, within two runs
+        return 0 if per < 8 or margin > 2 else (3 if per > 9 or (per == 9 and margin <= 1) else (2 if per == 9 or margin <= 1 else 1))
+    if not reg or per < reg:
+        return 0
+    if per > reg:                                                     # overtime: as tight as it gets
+        return 3 if margin <= {'nhl': 1}.get(lg, 8) else 0
+    if secs < 0:
+        return 0
+    if lg in ('nfl', 'ncaaf'):                                        # one score
+        if margin > 8:
+            return 0
+        return 3 if secs <= 120 else (2 if secs <= 480 else 1)
+    if lg == 'nhl':
+        if margin > 2 or (margin == 2 and secs > 300):
+            return 0
+        return 3 if secs <= 120 and margin <= 1 else (2 if secs <= 300 else 1)
+    if margin > 10:                                                   # basketball (the last 6 minutes; college: the second half's)
+        return 0
+    if secs <= 60 and margin <= 5:
+        return 3
+    if secs <= 180 and margin <= 8:
+        return 2
+    return 1 if secs <= 360 else 0
+
+
 def rank(c):
     r = (c.get('curatedRank') or {}).get('current') or 99
     return r if 0 < r <= 25 else 0
@@ -2524,6 +2585,9 @@ def pattern(kind, cols, cfg, cols2=None):
         return [([a], 0.45, 70, 0), ('', 0.3), ([b], 0.45, 70, 0), ('', 0.3), ([a], 0.6, 70, 0)]
     if kind == 'soon':                                                # game mode: a game is 5 minutes out (Dec 24): one soft pulse in its team's color, then back
         return [([c1 or 'ffffff'], 1.6, 55, 500)]
+    if kind == 'welcome':                                             # (Dec 30, Jamie: Guests are here) the team's two colors walking slowly
+        W = [([c1 if (j + i) % 2 == 0 else c2 for j in range(4)], 1.2, 85, 900) for i in range(4)]   # across the lights, then the room settles
+        return W + [(c1, 2.5)]                                        # in its main color (and back to how it was)
     if kind == 'kick':
         o = cols2 or [c2, c1]
         return [(c1, 2.0), ('', 1.0), (o[0], 2.0), ('', 1.0), (c1, 2.0), (o[0], 2.0)]
@@ -2842,6 +2906,7 @@ class Watcher:
                 if 0 < t0 - time.time() <= 30 * 60:                   # pregame: the bulbs fade into your team's colors
                     self.glow_note(lg, gid, comp, side, ours, 0, 0, 0)
                     self.amb[gid]['pre'] = True
+                    self.amb[gid]['t0'] = t0                          # (Dec 30: brighter as kickoff gets closer)
                     if self.sound.on(self.movie) and self.edge(gid + ':pre', True):
                         nm = team_word(side[ours[0]]['team'])
                         tv = ''
@@ -3169,7 +3234,8 @@ class Watcher:
                 self.call_later('Close finish. ' + self.score_words(gid), 'close')
         self.amb[gid] = {'lg': lg, 'ab': ab(me), 'cols': team_colors(lg, side[me]['team']), 'ocols': team_colors(lg, side[op]['team']), 'oab': ab(op),
                          'lead': (my > th) - (my < th), 'pcols': pcols, 'prz': bool(rz or opp),
-                         'rz': rz, 'opp': opp, 'tense': tense, 'at': time.time(), 'focus': self.is_focus(lg, gid, ab('away'), ab('home')), 'pre': False}
+                         'rz': rz, 'opp': opp, 'tense': tense, 'at': time.time(), 'focus': self.is_focus(lg, gid, ab('away'), ab('home')), 'pre': False,
+                         'crunch': max(3 if tense else 0, crunch_level(lg, per, secs, abs(my - th))) if per else 0, 'half': long_break(lg, comp)}   # (Dec 30)
 
     def glow_lead(self, lg, gid, comp, side, sa, sh, per, big):
         """Game glow for a premier game none of your teams is in: the team in the lead, its colors (tied: both teams, trading slowly)."""
@@ -3211,7 +3277,8 @@ class Watcher:
                          'cols': cols(rz) if (rz and not split) else (cols(lead) if lead else cols('away')),
                          'tie2': '' if lead else (cols('home')[0] or 'ffffff'), 'lead': 1 if lead else 0,
                          'rz': bool(rz), 'opp': False, 'tense': tense, 'at': time.time(),
-                         'focus': self.is_focus(lg, gid, ab('away'), ab('home')), 'pre': False, 'close': big == 'closest finish'}
+                         'focus': self.is_focus(lg, gid, ab('away'), ab('home')), 'pre': False, 'close': big == 'closest finish',
+                         'crunch': max(3 if tense else 0, crunch_level(lg, per, secs, abs(sa - sh))), 'half': long_break(lg, comp)}   # (Dec 30)
 
     def glow_pick_pre(self, lg, gid, side):
         """A game picked with the remote before kickoff: the two teams' colors trading slowly, soft, so you can see the pick took.
@@ -3227,8 +3294,10 @@ class Watcher:
         c1 = v['cols'][0] or 'ffffff'
         c2 = v['cols'][1] or c1
         top = max(5, min(100, int(self.cfg.get('glow_brightness', 60))))
-        if v.get('pre'):                                              # pregame: a slow fade in (20 seconds) to a soft glow
-            return (c1, max(3, int(top * 0.45)), 20000), False
+        if v.get('pre'):                                              # pregame: a slow fade in (20 seconds) to a soft glow, then (Dec 30, Jamie) a
+            left = max(0.0, min(30.0, (float(v.get('t0') or 0) - time.time()) / 60.0)) if v.get('t0') else 30.0   # little brighter every minute,
+            k = 0.45 + 0.55 * (1 - left / 30.0) ** 1.5                 # the most in the last ten, to full at kickoff
+            return (c1, max(3, int(top * k)), 20000 if left > 29 else 50000), False
         if v.get('neutral'):                                          # a premier game, none of your teams: the leader's colors
             t2 = v.get('tie2') or c2
             if v.get('pick_pre'):                                     # your pick, before kickoff: the two teams, slowly, soft
@@ -3240,11 +3309,14 @@ class Watcher:
                 p1 = P[0] or c1
                 return (p1 if tick % 2 else (P[1] or p1), top, 1200), True
             if not v['lead']:                                         # tied: both teams' colors trading (faster at a close finish)
-                if v['tense']:
+                if v.get('crunch', 0) >= 3 or v['tense']:
                     return (c1 if tick % 2 else t2, top, 900), True
+                if v.get('crunch', 0) == 2:
+                    return (c1 if tick % 2 else t2, top, 1800), True
                 return (c1 if tick % 4 < 2 else t2, max(3, int(top * 0.5)), 3000), True
-            if v['tense']:                                            # a close finish: the leader's color, pulsing faster
-                return (c1, top if tick % 2 else max(3, top // 5), 900), True
+            cr = self.crunch_frame(c1, top, tick, v)
+            if cr:                                                    # crunch time (Dec 30): the leader's color, breathing faster as it tightens
+                return cr
             return (c1, max(3, int(top * 0.7)), 3000), False
         if v['rz']:                                                   # your team in the red zone: its colors, back and forth
             if self.rz_split():                                       # (split: the glow lights pulse red, the bar lights get the colors)
@@ -3255,9 +3327,24 @@ class Watcher:
         if v['opp'] and not self.rz_split():                          # the other team in your red zone, every light glowing: their colors
             o = v.get('ocols') or ['ffb400', 'ffffff']                  # back and forth (split: the bar lights show it; the TV lights stay calm)
             return ((o[0] or 'ffffff') if tick % 2 else (o[1] or o[0] or 'ffffff'), top, 1500), True
-        if v['tense']:                                                # a close finish: your color, pulsing faster
-            return (c1, top if tick % 2 else max(3, top // 5), 900), True
+        cr = self.crunch_frame(c1, top, tick, v)
+        if cr:                                                        # crunch time (Dec 30, Jamie): your color, breathing faster as it tightens
+            return cr
         return (c1, max(3, int(top * {1: 0.7, 0: 0.4, -1: 0.15}[v['lead']])), 3000), False
+
+    def crunch_frame(self, c1, top, tick, v):
+        """(Dec 30, Jamie) a tight game late: 1 a slow breath (8 s), 2 faster (4 s), 3 the fast pulse (the old close-finish one).
+        lights.json crunch: false = only the last-two-minutes pulse, as before."""
+        lv = v.get('crunch', 0) if self.cfg.get('crunch', True) else (3 if v.get('tense') else 0)
+        if v.get('tense'):
+            lv = 3
+        if lv >= 3:
+            return (c1, top if tick % 2 else max(3, top // 5), 900), True
+        if lv == 2:
+            return (c1, top if tick % 2 else max(3, top // 4), 1800), True
+        if lv == 1:
+            return (c1, top if tick % 4 < 2 else max(3, top // 3), 3600), True
+        return None
 
     HOME_NAME = {'nfl:CHI': 'Bears', 'ncaaf:USC': 'USC', 'ncaaf:WIS': 'Wisconsin', 'mlb:CHW': 'White Sox', 'nba:CHI': 'Bulls', 'nba:SA': 'Spurs', 'nhl:CHI': 'Blackhawks'}
 
@@ -3523,11 +3610,14 @@ class Watcher:
             return who + (': red zone, TV lights pulse red, bar lights team colors' if split else ': red zone, team colors back and forth')
         if v.get('opp'):
             return who + ': %s inside your 20, ' % v.get('oab', 'the other team') + (('bar lights their colors, TV lights a soft amber pulse' if self.cfg.get('opp_pulse', True) else 'bar lights their colors, TV lights steady') if split else 'their colors back and forth')
+        cw = {1: ', crunch time (slow breath)', 2: ', crunch time (faster)', 3: ', close finish (fast pulse)'}.get(3 if v.get('tense') else v.get('crunch', 0), '')
+        if v.get('half') and self.rz_split() and self.cfg.get('half_bar', True):
+            cw += ', halftime: the bar lights warm and bright'
         if not v['lead']:
-            return who + ': tied' + (', close finish (fast pulse)' if v['tense'] else '')
+            return who + ': tied' + cw
         if v.get('neutral'):
-            return who + ' leading (%s)' % v.get('big', '') + (', close finish (fast pulse)' if v['tense'] else '')
-        return who + (' ahead' if v['lead'] > 0 else ' behind') + (', close finish (fast pulse)' if v['tense'] else '')
+            return who + ' leading (%s)' % v.get('big', '') + cw
+        return who + (' ahead' if v['lead'] > 0 else ' behind') + cw
 
     def rz_faint(self, top, tick):
         """The red zone's red on the TV lights: a faint, slow pulse (between about 35% and 12% of the glow brightness;
@@ -3544,6 +3634,9 @@ class Watcher:
         Back to the home colors at halftime and after the game. "bar_possession": false = the red zone only, as before."""
         if not v or v.get('pre') or v.get('pick_pre') or not self.rz_split():
             return None
+        if v.get('half') and self.cfg.get('half_bar', True):          # (Dec 30, Jamie) halftime / intermission: the bar lights warm and bright for
+            hb = max(5, min(100, int(self.cfg.get('half_bar_brightness', 90))))   # refills, back to the game when play starts
+            return (('ffd29a', 'ffd29a'), hb)
         if not self.cfg.get('bar_possession', True) and not v.get('prz'):
             return None
         C = v.get('pcols')
@@ -3701,7 +3794,7 @@ class Watcher:
                     if bsaved is None:
                         bsaved = self.kept('bar') or await self.bulbs.snapshot(self.bulbs.bar_ips())   # (one from before a restart wins)
                         self.kept('bar', bsaved)
-                        log('the bar lights take the colors of the team with the ball' if pick['lg'] in ('nfl', 'ncaaf') else 'the bar lights wear %s colors for the game' % pick.get('ab', ''))
+                        log('halftime: the bar lights warm and bright' if pick.get('half') else ('the bar lights take the colors of the team with the ball' if pick['lg'] in ('nfl', 'ncaaf') else 'the bar lights wear %s colors for the game' % pick.get('ab', '')))
                         bar_last = None
                     if bf != bar_last:                                # set once (and again only when the ball changes hands, or a red zone starts or ends)
                         await self.bulbs.split(self.bulbs.bar_ips(), list(bf[0]), bf[1], 1500)
@@ -3991,6 +4084,7 @@ class Watcher:
         msg['jflip'] = sorted(self.jflip)
         msg['reh'] = bool(self.reh)
         msg['tvs'] = self.tv_state()                                   # (Dec 26) what each Chromecast is on
+        msg['phone'] = self.phone_topic()                             # (Dec 30) the game-day check's channel, for the remote's Setup
         self.ontv = {k: v for k, v in self.ontv.items() if time.time() - float(v.get('at', 0)) < 8 * 3600}
         msg['ontv'] = {k: v.get('where') for k, v in self.ontv.items()}
         msg['ontvL'] = {k: v.get('label', '') for k, v in self.ontv.items()}
@@ -4302,6 +4396,17 @@ class Watcher:
         elif cmd == 'power' and m.get('act') in ('open', 'close'):   # the remote's Open the bar / Close the bar (Dec 21)
             threading.Thread(target=self.power, args=(m.get('act'),), daemon=True).start()
             return
+        elif cmd == 'phonetest':                                     # (Dec 30) the remote's Test the game-day check: the real check, sent either way
+            threading.Thread(target=self.gameday_check, args=({'lg': 'nfl', 'ab': 'CHI', 't': time.time() + 3600}, 60, True), daemon=True).start()
+        elif cmd == 'guests':                                        # (Dec 30, Jamie) one tap when people arrive: the bar opened if it's closed (TVs on,
+            if self.closed or self.off:                               # lights on), today's team colors painted again, and a slow welcome in them;
+                self.power('open', 'guests')                          # the screens do their part from the same message
+            self.home_bar = self.home_tv = ''
+            key = (self.home_target() or [self.home_team()[0]])[0]
+            cols = COLORS.get(key) or ['ffffff', 'ffffff']
+            if not (self.movie and time.time() < self.movie) and not self.held():
+                self.seq += 1
+                self.enqueue((1, self.seq, time.time() + 4, time.time(), 'welcome', cols, None, 'GUESTS: welcome in %s colors' % self.HOME_NAME.get(key, key), None))
         elif cmd == 'nyetest':                                       # (Dec 29) the remote's Test midnight: the TVs and the lights together, 3 s after the tap
             t0 = float(m.get('time') or 0) / 1000.0
             t0 = t0 if abs(time.time() - t0) < 8 else time.time()
@@ -4868,6 +4973,15 @@ class Watcher:
             for g in list(self.mygames.values()):
                 if g.get('state') == 'pre' and 0 < g['t'] - now < 35 * 60 and '%s:%s' % (g['ab'], int(g['t'])) not in self.pre_done:
                     pre = g
+            for g in list(self.mygames.values()):                    # (Dec 30, Jamie) the game-day check to the phone: an hour before, and again 20
+                for lead in (60, 20):                                 # minutes before if something was wrong, only when there's something to fix
+                    k = 'gd%d:%s:%s' % (lead, g['ab'], int(g['t']))
+                    if not getattr(self, 'away_on', False) and g.get('state') == 'pre' and lead - 5 < (g['t'] - now) / 60.0 <= lead and k not in self.pre_done and (lead == 60 or k.replace('gd20', 'gd60') in getattr(self, 'gd_bad', set())):
+                        self.pre_done.add(k)
+                        try:
+                            await asyncio.get_event_loop().run_in_executor(None, self.gameday_check, g, lead)
+                        except Exception as e:
+                            log('game-day check failed:', type(e).__name__, e)
             if not pre and now - self.hc_at < (60 if getattr(self, 'away_on', False) else 15) * 60:   # (away hours: hourly)
                 continue
             if self.bulbs.busy:
@@ -4884,6 +4998,46 @@ class Watcher:
                 r = self.report(str(self.cfg.get('remote_code') or ''))
                 bad = [i['name'] + ': ' + i['why'] for i in r['items'] if i['level'] in ('red', 'yellow')]
                 log('pre-game check (%s):' % pre['ab'], 'all good' if not bad else '; '.join(bad))
+
+    def phone_topic(self):
+        """The phone's private ntfy channel: made up once, kept in lights.json only (never in the repo)."""
+        t = str(self.cfg.get('phone_topic') or '')
+        if not t:
+            t = 'fancave-alerts-' + ''.join(random.choice(string.ascii_lowercase + string.digits) for _ in range(12))
+            self.cfg['phone_topic'] = t
+            save_key('phone_topic', t)
+        return t
+
+    def gameday_problems(self):
+        """What would stop Open the bar or the game from working: a TV that's off is fine (Jamie turns everything off)."""
+        out = []
+        for key in ('main', 'stats', 'bar'):                          # a Chromecast that's on but won't take commands: Wireless debugging is off
+            host = (self.cfg.get('screens') or {}).get(key)
+            tv = self.tvs.get(key) or {}
+            if host and tv.get('use') == '?' and (knock_port(host, 8008) or knock_port(host, 8009)):
+                out.append('%s: Wireless debugging looks off (on that Chromecast: Settings > System > Developer options > Wireless debugging), so Open the bar can\'t turn it on' % SCREEN_NAME[key].split(' (')[0])
+        r = self.report(str(self.cfg.get('remote_code') or ''))
+        for i in r['items']:
+            if i['name'] in ('Lights', 'Scores feed', 'Score checks') and i['level'] in ('red', 'yellow'):
+                out.append('%s: %s' % (i['name'], i['why']))
+            elif i['name'] == 'Tablet' and i['level'] == 'red':
+                out.append('Tablet: ' + i['why'])
+        return out
+
+    def gameday_check(self, g, lead, test=False):
+        """Runs in a thread. Nothing wrong: nothing sent (a line in the log). Something wrong: one note to the phone."""
+        bad = self.gameday_problems()
+        nm = self.HOME_NAME.get('%s:%s' % (g.get('lg', ''), g.get('ab', '')), g.get('ab', 'Your team'))
+        when = time.strftime('%I:%M %p', time.localtime(g['t'])).lstrip('0') if g.get('t') else ''
+        if not bad and not test:
+            log('game-day check (%s, %d min before): all good, nothing sent' % (nm, lead))
+            return
+        if bad:
+            self.__dict__.setdefault('gd_bad', set()).add('gd%d:%s:%s' % (lead, g.get('ab'), int(g.get('t', 0))))
+        title = ('Still to fix before ' if lead == 20 else 'Before ') + '%s at %s' % (nm, when) if not test else 'Game-day check (test)'
+        body = '\n'.join('- ' + b for b in bad) if bad else 'Everything is ready. You only get a note like this when something needs fixing.'
+        ok, why = phone_post(self.phone_topic(), title, body, 'warning' if bad else 'white_check_mark', 'high' if bad else 'default')
+        log('game-day check (%s, %d min before): %s; phone %s' % (nm, lead, '; '.join(bad) or 'all good', why))
 
     def report(self, code):
         """Everything the health check knows, for the remote and the main TV (/hub/report/<channel>)."""

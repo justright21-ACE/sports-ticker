@@ -3,6 +3,33 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 30 2026: Game-day lights, red zone edge, touchdown shot, Guests are here, game-day check
+
+Jamie picked these from a list of ideas.
+
+- **Pregame:** the TV lights already faded into your team's colors 30 minutes before kickoff, at a soft glow. Now they get a little brighter every minute, the most in the last ten, and reach full glow at kickoff. Kickoff already has its own show.
+- **Crunch time:** the TV lights used to pulse fast only in the last two minutes of a one-score game. Now a tight game breathes through the whole final quarter or period, in three steps: a slow breath when it's tight, faster when it's tighter, the fast pulse at the end and in overtime.
+  - Football: within 8 points in the 4th (8 minutes left: faster; 2 minutes: fast).
+  - Basketball: within 10 points in the last 6 minutes (3 minutes and within 8: faster; the last minute and within 5: fast).
+  - Hockey: within a goal in the 3rd, or two goals in the last 5 minutes.
+  - Baseball: within two runs from the 8th.
+  - A blowout stays calm. `crunch: false` in lights.json goes back to the old last-two-minutes pulse.
+- **Halftime:** at halftime, or a hockey intermission, the bar lights go warm and bright (90%) for refills, then back to the game when play starts. `half_bar: false` turns it off, and `half_bar_brightness` sets how bright.
+- **Red zone on the main ticker:** when one of your teams has the ball inside the 20 (NFL or college), a glowing edge in its color goes around the main ticker, whatever page is up, with a tag at the bottom like "BEARS · RED ZONE · 2nd & 6 at GB 14". Not on that game's own big screen, which already says so.
+- **Touchdown shot:** after one of your teams' touchdowns, a TOUCHDOWN SHOT page leads the bar screen's loop for 5 minutes, right after the celebration: a shot-size pour of the drink of the day ("BEARS OLD FASHIONED SHOT"), with its smoke wood.
+- **Guests are here:** a new button between Open the bar and Close the bar on the remote.
+  - The bar opens if it's closed (TVs and lights on).
+  - Today's team colors walk slowly across the lights as a welcome.
+  - Every TV goes to the game: one of yours that's on (football first), else the biggest game on, else yours coming up in the next 3 hours.
+  - The bar screen shows the sign for 30 seconds, then the drinks of the day and the full menu with its smoke woods, then its usual loop.
+- **Game-day check:** an hour before each of your teams' games, the tablet checks what would stop Open the bar or the game from working, and sends a note to Jamie's phone only if something needs fixing. If it's still wrong, it sends another note 20 minutes before. It checks for:
+  - a Chromecast that's on but has Wireless debugging off
+  - lights that don't answer
+  - the tablet losing the scores feed
+  - the tablet's score checks stopping
+  - a TV that's simply off is fine.
+  - The note goes through the free ntfy app, on a private channel the tablet makes up once and keeps in lights.json only. The remote's Setup shows the channel to subscribe to, and has a Test the game-day check button that sends the note either way. Not during away hours.
+
 ## Dec 30 2026: Every screen counts to midnight on the tablet's clock
 
 - Jamie's test: all four TVs went off, but the main TV was a second behind. Each TV counted by its own clock, and the fix from yesterday only stepped in at 3 seconds off (the keepalive only gives whole seconds).

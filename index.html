@@ -2675,6 +2675,14 @@
   @keyframes hcUp { 0% { transform: translateY(4vh); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
   .nomotion #holfx { display: none; }
   #tdrun { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 70; overflow: hidden; pointer-events: none; }
+  /* (Dec 30, Jamie) your team inside the 20: a glowing edge around the main ticker, whatever page is up, and a tag with the down and distance */
+  #rzedge { display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 65; pointer-events: none; }
+  #rzedge.on { display: block; }
+  #rzedge .rzg { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border: .7vh solid; -webkit-animation: rzGlow 1.6s ease-in-out infinite alternate; animation: rzGlow 1.6s ease-in-out infinite alternate; }
+  #rzedge .rzt { position: absolute; left: 50%; bottom: 0; -webkit-transform: translateX(-50%); transform: translateX(-50%); padding: .6vh 2vw .5vh; border-radius: 1.4vh 1.4vh 0 0; font-size: 2.4vh; font-weight: 900; letter-spacing: .25vw; color: #fff; white-space: nowrap; text-shadow: 0 .2vh .6vh rgba(0,0,0,.6); }
+  #rzedge .rzt b { color: #ffd24a; margin: 0 .8vw; }
+  @-webkit-keyframes rzGlow { from { opacity: .45; } to { opacity: 1; } }
+  @keyframes rzGlow { from { opacity: .45; } to { opacity: 1; } }
   /* your own celebration video (Dec 16), full screen in place of the run */
   #tdclip { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 71; overflow: hidden; pointer-events: none; background: #000; opacity: 0; -webkit-transition: opacity 0.25s; transition: opacity 0.25s; }
   #tdclip.on { opacity: 1; }
@@ -7844,7 +7852,8 @@ function rmMsg(m) {
   if (m.cmd === 'turnover' || m.cmd === 'mutd') return;               // (for the tablet's lights)
   if (m.cmd === 'ping') return rmSay();
   if (!rmFor(m.to)) return;
-  if (m.cmd === 'nyetest') { nyeTest(m.time); return; }   // (Dec 29) the remote's Test midnight
+  if (m.cmd === 'nyetest') { nyeTest(m.time); return; }
+  if (m.cmd === 'guests') { if (!m.time || m.time > new Date().getTime() - 60000) guestsGo(); return; }   // (Dec 30) Guests are here: every TV on the game   // (Dec 29) the remote's Test midnight
   if (m.cmd === 'tdtest') {                                            // the remote's Test touchdown: this team's video (or its run) right now
     if (m.time && m.time < new Date().getTime() - 60000) return;
     var tt = String(m.team || 'CHI').toUpperCase(), tl = m.lg === 'ncaaf' ? 'ncaaf' : 'nfl', tm = null, GL = (state.data[tl] && state.data[tl].games) || [];
@@ -19171,6 +19180,55 @@ if (/[?&]nyetest=1/.test(window.location.search)) setTimeout(function () { nyeTe
 setInterval(function () { try { nyeTick(); } catch (e) {} }, 200);
 setTimeout(function () { nyeSync(3); }, 6000); setInterval(function () { nyeSync(3); }, 15 * 60000);
 function nyeSkip() { return (movie.on && !movie.game && !movie.gml) || awayNow(); }   // movie night on this TV (game mode still counts down), away hours
+function guestsGame() {                              // (Dec 30) the game for Guests are here: one of yours that's on (football first), else the
+  var L = ['nfl', 'ncaaf', 'nba', 'nhl', 'mlb', 'ncaab', 'wnba'], i, j, soon = null, now = new Date().getTime();   // biggest game that's on, else yours up next today
+  for (i = 0; i < L.length; i++) {
+    var G = (state.data[L[i]] && state.data[L[i]].games) || [], favs = favList(L[i]);
+    for (j = 0; j < G.length; j++) {
+      var g = G[j], mine = inList(favs, String(g.teams.away.abbreviation).toUpperCase()) || inList(favs, String(g.teams.home.abbreviation).toUpperCase());
+      if (!mine || isFinal(g)) continue;
+      if (g.live) return { g: g, lg: L[i] };
+      var t = parseDate(g.date).getTime();
+      if (t - now < 3 * 3600000 && (!soon || t < soon.t)) soon = { g: g, lg: L[i], t: t };
+    }
+  }
+  var F = []; try { F = featuredGames(); } catch (e) {}
+  for (i = 0; i < F.length; i++) if (F[i].g && F[i].g.live) return { g: F[i].g, lg: F[i].lg };
+  return soon;
+}
+function guestsGo() {
+  var x = guestsGame();
+  if (!x) return;
+  lightsMsg({ lg: x.lg, id: x.g.id, away: x.g.teams.away.abbreviation, home: x.g.teams.home.abbreviation, what: 'guests' });
+}
+function rzEdgeTick() {                               // (Dec 30, Jamie) the main ticker: your team inside the 20 (NFL or college), any page
+  if (!CONFIG.redZone || CONFIG.view === 'matchup' || OUTER || (NYE.el && NYE.el.className)) return rzEdgeSet(null);
+  if (movie.on && !movie.game) return rzEdgeSet(null);
+  var pg = state.pages[state.pageIndex], L = ['nfl', 'ncaaf'], best = null, i, j;
+  for (i = 0; i < L.length; i++) {
+    var G = (state.data[L[i]] && state.data[L[i]].games) || [], favs = favList(L[i]);
+    for (j = 0; j < G.length; j++) {
+      var g = G[j]; if (!g.live) continue;
+      var rz = redZoneOf(g, L[i]);
+      if (!rz || !inList(favs, String(rz.team.abbreviation || '').toUpperCase())) continue;
+      if (pg && pg.pt && pg.game && pg.game.id === g.id) continue;   // (its own big screen already says so)
+      if (!best) best = { g: g, lg: L[i], rz: rz };
+    }
+  }
+  rzEdgeSet(best);
+}
+function rzEdgeSet(x) {
+  var el = $('rzedge');
+  if (!x) { if (el && el.className) el.className = ''; return; }
+  if (!el) { el = document.createElement('div'); el.id = 'rzedge'; el.innerHTML = '<div class="rzg"></div><div class="rzt"></div>'; document.body.appendChild(el); }
+  var c = '#' + (barColor(x.rz.team, x.lg) || 'e23b3b'), nm = String(x.rz.team.short || nickname(x.rz.team.name) || x.rz.team.abbreviation).toUpperCase();
+  el.firstChild.style.borderColor = c;
+  el.firstChild.style.boxShadow = 'inset 0 0 4vh ' + c + ', 0 0 0 transparent';
+  el.lastChild.style.background = c;
+  el.lastChild.innerHTML = esc(nm) + '<b>RED ZONE</b>' + esc(String(x.rz.spot || '').replace(/&amp;/g, '&'));
+  el.className = 'on';
+}
+setInterval(function () { try { rzEdgeTick(); } catch (e) {} }, 2000);
 function nyeReload() { if (NYE.el && NYE.el.className) return setTimeout(nyeReload, 20000); window.location.reload(); }   // (not in the middle of midnight)
 var THEME_DAYS = { '2026-11-25': 'sunset', '2026-11-27': 'bfdoor', '2026-11-30': 'cyber' };                               // one-day looks, by date: { '2026-11-25': 'sunset' } (?theme=sunset to preview)
 function applyTheme(d) {
