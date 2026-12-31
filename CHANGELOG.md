@@ -3,6 +3,13 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 30 2026: Matchup Stats goes through the Playoff matchups while the bracket is up
+
+- Jamie: when the matchup screen shows the CFP bracket, Matchup Stats should rotate quickly through the bracket's games. Before, it said there was no game.
+- Now, while the bracket is up, Matchup Stats shows each Playoff game still to play for 8 seconds, in order of kickoff: the teams, records, kickoff time and channel, and its TALE OF THE TAPE. A game that just finished comes first, with its GAME CENTER. The bar lists every matchup (MIA · UTAH, IOWA · ND, BYU · UGA, TEX · WAKE) with the current one lit, and a bar fills until the next. Up to 6 games.
+- Each game's stats are kept for 5 minutes (30 seconds while it's on), so going round doesn't ask ESPN again every 8 seconds.
+- (The NFL and NBA brackets are on the main ticker, not the matchup screen, so this is the Playoff bracket for now.)
+
 ## Dec 30 2026: Every saved team's touchdown mascot checked
 
 - Jamie: check every team against its real mascot. All 32 NFL and 134 college teams in the colors list were run through the touchdown picker.

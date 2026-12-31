@@ -3305,6 +3305,7 @@
   #statsv .stbar { white-space: nowrap; overflow: hidden; position: absolute; left: 0; right: 0; top: 17.4vh; height: 5.4vh; display: flex; align-items: center; padding: 0 2vw; font-size: 1.9vh; font-weight: 800; letter-spacing: .15vw; color: #5d6888; }
   #statsv .stbar > * { margin-right: 1.4vw; } #statsv .stsegs > * { margin-right: 1.4vw; }
   #statsv .stpill { background: #f5b800; color: #0b1020; padding: .4vh .9vw; border-radius: .4vh; font-weight: 900; letter-spacing: .3vw; }
+  #statsv .stsegs .stbrkk { color: #b48cff; }   /* (Dec 30) PLAYOFF MATCHUPS, while the matchup screen has the bracket */
   #statsv .stsegs b { color: #fff; border-bottom: .4vh solid #f5b800; } #statsv .stfol { margin-left: auto; margin-right: 0; color: #7fdcff; }
   #statsv .stprog { position: absolute; left: 2vw; right: 2vw; top: 22.4vh; height: .6vh; background: #1d2645; border-radius: .3vh; overflow: hidden; }
   #statsv .stprog b { display: block; height: 100%; background: #f5b800; -webkit-transform-origin: 0 50%; transform-origin: 0 50%; -webkit-animation: stFill linear 1 both; animation: stFill linear 1 both; }
@@ -6578,7 +6579,38 @@ var ST_PANELS = { pre: [['tape', 'TALE OF THE TAPE'], ['form', 'FORM & HISTORY']
 var stv = { eid: '', gid: '', lg: '', at: 0, sum: null, ts: {}, tsAt: {}, sch: {}, schAt: {}, schYr: {}, walk: {}, busy: false, ver: 0, key: '', eids: {}, tick: 0 };
 
 function statsSport(lg) { return lg === 'nfl' || lg === 'ncaaf' ? 'foot' : (lg === 'nba' || lg === 'ncaab' || lg === 'wnba' || lg === 'ncaaw' ? 'hoop' : (lg === 'nhl' ? 'hockey' : 'other')); }
-function statsCur() { var pg = state.pages[state.pageIndex]; return pg && pg.pt && pg.game ? pg : null; }
+function statsCur() { var pg = state.pages[state.pageIndex]; return pg && pg.pt && pg.game ? pg : (pg && pg.cfpmu ? stBrkCur(pg) : null); }
+/* (Dec 30, Jamie) while the matchup screen shows the Playoff bracket, Matchup Stats goes through the bracket's games, a few
+   seconds each: the one that just finished first (its GAME CENTER), then the ones still to play in order (TALE OF THE TAPE). */
+var STBRK_SEC = 8, stBrkPg = {};
+function stBrkFind(x) {                                // the ticker's own copy of the game (fresher) or the one from the Playoff list
+  var id = 'espn' + x.id, L = ((state.data.ncaaf && state.data.ncaaf.games) || []).concat((crawlFull.ncaaf && crawlFull.ncaaf.games) || []), i;
+  for (i = 0; i < L.length; i++) if (L[i].id === id || String(L[i].eid || '') === x.id) return L[i];
+  return x.tg || null;
+}
+function stBrkGames(pg) {
+  var L = cfpGames.list, out = [], i, x, g;
+  if (pg.just && pg.just.g) { g = stBrkFind(pg.just.g); if (g) out.push(g); }
+  var up = [];
+  for (i = 0; i < L.length; i++) { x = L[i]; if (x.state !== 'post' && x.tids.length === 2 && x.tids[0] && x.tids[1] && x.names[x.tids[0]] && x.names[x.tids[1]]) up.push(x); }
+  if (!up.length && !out.length) { var day = ymd(new Date(new Date().getTime() - 4 * 3600000)); for (i = 0; i < L.length; i++) if (ymd(new Date(L[i].t - 4 * 3600000)) === day) up.push(L[i]); }
+  up.sort(function (a, b) { return a.t - b.t; });
+  for (i = 0; i < up.length && out.length < 6; i++) { g = stBrkFind(up[i]); if (g && (!out.length || out[0].id !== g.id)) out.push(g); }
+  return out;
+}
+function stBrkCur(pg) {
+  var G = stBrkGames(pg);
+  if (!G.length) return null;
+  var k = Math.floor(new Date().getTime() / (STBRK_SEC * 1000)) % G.length, g = G[k];
+  var b = stBrkPg[g.id] || (stBrkPg[g.id] = { pt: true, lg: 'ncaaf', key: 'stbrk:' + g.id, num: 'stbrk', of: 1, games: [g] });
+  b.game = g; b.games = [g]; b.brk = G; b.brkI = k;
+  return b;
+}
+function stBrkSegs(b) {                                // the bar: every matchup in the rotation, this one lit
+  var h = '', i, t;
+  for (i = 0; i < b.brk.length; i++) { t = b.brk[i].teams; var nm = esc(String(t.away.abbreviation) + ' \u00b7 ' + String(t.home.abbreviation)); h += i === b.brkI ? '<b>' + nm + '</b>' : '<span>' + nm + '</span>'; }
+  return h;
+}
 function statsPhase(g) { return g.live ? 'live' : (isFinal(g) ? 'final' : 'pre'); }
 
 /* ---- loading ---- */
@@ -6596,9 +6628,10 @@ function statsEid(g, lg, cb) {                       // the ESPN game id (the ti
   });
 }
 function statsLoad(g, lg) {
-  var now = new Date().getTime();
+  var now = new Date().getTime(), mem = stv.mem && stv.mem[g.id];
   if (stv.busy || !ESPN_PATHS[lg]) return;
   if (stv.gid === g.id && now - stv.at < (g.live ? 30000 : 300000)) return;
+  if (stv.gid !== g.id && mem && now - mem.at < (g.live ? 30000 : 300000)) { stv.gid = g.id; stv.sum = mem.sum; stv.at = mem.at; stv.eid = mem.eid; stv.lg = lg; stv.ver++; return; }   // (Dec 30: the bracket rotation comes back round)
   stv.busy = true;
   statsEid(g, lg, function (eid) {
     if (!eid) { stv.busy = false; stv.gid = g.id; stv.at = now; stv.sum = null; stv.ver++; return; }
@@ -6607,6 +6640,7 @@ function statsLoad(g, lg) {
       if (stv.gid !== g.id) stv.sum = null;
       stv.gid = g.id; stv.at = new Date().getTime();
       if (!err && data) { try { stv.sum = statsParse(data, lg); stv.eid = eid; stv.lg = lg; } catch (e) {} }
+      if (stv.sum) { stv.mem = stv.mem || {}; stv.mem[g.id] = { sum: stv.sum, at: stv.at, eid: eid }; }
       stv.ver++;
       if (stv.sum) statsExtras(lg, stv.sum);
     });
@@ -7246,6 +7280,7 @@ function statsFit() {                                // grow (or shrink) a panel
   tall(k);
   f.style.webkitTransform = f.style.transform = 'scale(' + k.toFixed(3) + ')';
 }
+function stBrkProg(b) { if (b.brk.length < 2) return ''; var per = STBRK_SEC * 1000, done = (new Date().getTime() % per) / 1000, st = 'animation-duration:' + STBRK_SEC + 's;animation-delay:-' + done.toFixed(2) + 's;'; return '<div class="stprog"><b style="' + st + '-webkit-' + st + '"></b></div>'; }
 function statsProg(list) {                           // a bar under the panel names that fills up until the next panel
   if (list.length < 2 || CONFIG.statsPanel) return '';
   var per = CONFIG.statsPanelSec * 1000, done = (new Date().getTime() % per) / 1000, st = 'animation-duration:' + CONFIG.statsPanelSec + 's;animation-delay:-' + done.toFixed(2) + 's;';
@@ -7260,12 +7295,13 @@ function statsRender() {
     el.innerHTML = oo ? '<div class="stbar"><span class="stpill">MATCHUP STATS</span><span class="stsegs"><b>OUT-OF-TOWN</b></span></div><div class="stmain"><div class="stfit">' + oo + '</div></div>' : '<div class="stnone"><b>MATCHUP STATS</b><span>No game on the matchup screen right now</span></div>';
     stv.key = 'none'; if (oo) statsFit(); return; }
   var g = pg.game, ph = statsPhase(g), s = stv.gid === g.id ? stv.sum : null, list = stPanels(ph, s, g, pg.lg);
-  var pi = statsPi(list), segs = '';
-  for (var i = 0; i < list.length; i++) segs += i === pi ? '<b>' + list[i][1] + '</b>' : '<span>' + list[i][1] + '</span>';
+  var pi = pg.brk ? 0 : statsPi(list), segs = '';
+  if (pg.brk) segs = '<span class="stbrkk">PLAYOFF MATCHUPS</span>' + stBrkSegs(pg);   // (Dec 30) the bracket rotation
+  else for (var i = 0; i < list.length; i++) segs += i === pi ? '<b>' + list[i][1] + '</b>' : '<span>' + list[i][1] + '</span>';
   var body = '';
   if (!s) body = '<div class="stempty">' + (stv.busy || stv.gid !== g.id ? 'Loading the matchup…' : 'No detailed stats for this game') + '</div>';
   else { try { body = statsPanelHTML(list[pi][0], pg, s); } catch (e) { body = '<div class="stempty">Stats are on their way…</div>'; } }
-  el.innerHTML = statsHead(pg, s, ph) + '<div class="stbar"><span class="stpill">MATCHUP STATS</span><span class="stsegs">' + segs + '</span>' + (rmPillText() ? '<span class="stfol strm"><b>REMOTE</b> ' + rmPillText() + '</span>' : '<span class="stfol">&#9679; FOLLOWING MATCHUP</span>') + '</div>' + statsProg(list) + '<div class="stmain">' + (/^<div class="st(empty|pics)[" ]/.test(body) ? body : '<div class="stfit">' + body + '</div>') + '</div>';
+  el.innerHTML = statsHead(pg, s, ph) + '<div class="stbar"><span class="stpill">MATCHUP STATS</span><span class="stsegs">' + segs + '</span>' + (rmPillText() ? '<span class="stfol strm"><b>REMOTE</b> ' + rmPillText() + '</span>' : '<span class="stfol">&#9679; FOLLOWING MATCHUP</span>') + '</div>' + (pg.brk ? stBrkProg(pg) : statsProg(list)) + '<div class="stmain">' + (/^<div class="st(empty|pics)[" ]/.test(body) ? body : '<div class="stfit">' + body + '</div>') + '</div>';
   statsFit();
 }
 function statsTick() {
@@ -7278,7 +7314,7 @@ function statsTick() {
   var pg = statsCur();
   if (pg) statsLoad(pg.game, pg.lg);
   var g = pg && pg.game, ph = g ? statsPhase(g) : '', s0 = g && stv.gid === g.id ? stv.sum : null, list = stPanels(ph, s0, g, pg && pg.lg);
-  var pi = statsPi(list);
+  var pi = pg && pg.brk ? 0 : statsPi(list);
   if (s0) { try { stHighlight(pg, s0); } catch (e) {} }
   if (!g) { var ok = 'none|' + Math.floor(new Date().getTime() / 30000); if (ok !== stv.key) { try { statsRender(); } catch (e) {} stv.key = ok; } return; }   // no game: the out-of-town board can still update
   var key = g ? [g.id, pi, stv.ver, ph, list[pi] && (list[pi][0] === 'pics' || list[pi][0] === 'league' || list[pi][0] === 'oot') ? Math.floor(new Date().getTime() / 10000) : '', g.detail, g.scores && g.scores.total ? g.scores.total.away + '-' + g.scores.total.home : ''].join('|') : 'none';
@@ -16810,6 +16846,7 @@ function loadCfpGames(cb) {
         g.tids.push(tid); g.sc[tid] = cs[k].score; g.names[tid] = (cs[k].team || {}).location || (cs[k].team || {}).shortDisplayName || (cs[k].team || {}).abbreviation || '';
         if (cs[k].winner) g.win = tid;
       }
+      try { g.tg = fromEspn(evs[j], 'ncaaf'); } catch (e) {}   // (Dec 30) the ticker's own form, for the stats screen's bracket rotation
       out.push(g);
     }
     if (!err) cfpGames.list = out;
