@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 30 2026: The new Game Center look for basketball and hockey too
+
+- Jamie: all the sports, not just football. Basketball: the court with the shooter's name big over it, the shot underneath ("3-POINTER · Q4 3:18"), and the result in color (+3 green, MISS red, BLOCKED). Hockey: the rink with the moment big over it (GOAL green, SAVE blue, PENALTY red), the team and time left under it, and LAST PLAY under the rink. No boxes; the stat bars and top performers on the right behind a thin line, as with football.
+
 ## Dec 30 2026: Matchup Stats' Game Center in the matchup screen's look
 
 - Jamie: the two screens' football Game Center pages had a similar feel but not a similar look, and the matchup screen's looked better. After a mockup, Jamie said yes.

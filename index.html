@@ -3371,8 +3371,11 @@
   #statsv .gmdrv { text-align: center; margin-bottom: 1vh; }
   #statsv .gmph { font-size: 2.6vh; font-weight: 800; letter-spacing: .35vw; color: #ff9f40; } #statsv .gmph span { color: #ffd24a; } #statsv .gmdrv.rz .gmph { color: #ff5a5a; }
   #statsv .gmdc { margin-top: .6vh; white-space: nowrap; } #statsv .gmdc span { display: inline-block; margin: 0 3.5vw; text-align: center; vertical-align: top; }
-  #statsv .gmdc b { display: block; font-size: 7vh; line-height: 7.6vh; font-weight: 800; color: #fff; } #statsv .gmdc i { display: block; font-style: normal; font-size: 2.1vh; letter-spacing: .3vw; color: #9aa6c4; font-weight: 700; }
+  #statsv .gmdc b { display: block; font-size: 7vh; line-height: 7.6vh; font-weight: 800; color: #fff; } #statsv .gmdc i { display: block; font-style: normal; font-size: 2.1vh; letter-spacing: .3vw; color: #9aa6c4; font-weight: 700; text-transform: uppercase; }
   #statsv .stgc.gm .field3 .fsvg { height: 34vh; }
+  #statsv .stgc.gm .stviz .stvd svg { max-height: 44vh; margin: 0 auto; }
+  #statsv .gmdc span.nm { max-width: 32vw; } #statsv .gmdc span.nm b { font-size: 5.4vh; line-height: 6.4vh; overflow: hidden; text-overflow: ellipsis; }
+  #statsv .gmdc b.gmok { color: #3ddc84; } #statsv .gmdc b.gmno { color: #ff5a5f; } #statsv .gmdc b.gmsv { color: #7fa8ff; }
   #statsv .gmlp { text-align: center; margin-top: 1.2vh; font-size: 2.7vh; color: #e2e7f2; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #statsv .gmlp b { font-size: 2vh; letter-spacing: .3vw; color: #8b95ab; margin-right: 1.2vw; font-weight: 800; }
   #statsv .stgc.gm .stgcr { border-left: .2vh solid rgba(255,255,255,0.08); padding-left: 1.6vw; }
@@ -7136,6 +7139,13 @@ function stVizHTML(pg) {
     if (l) { var T = { goal: ['GOAL', 'ok'], pen: ['PENALTY', 'no'], shot: ['SAVE', 'sv'], miss: ['WIDE', 'sv'], block: ['BLOCKED', 'sv'] }[l.kind] || ['', ''];
       txt = l.text; sub = (g.teams[l.side] ? g.teams[l.side].abbreviation + ' · ' : '') + hkPerLabel(l.per) + ' ' + hkSecs(hkLen(l.per, hk.post) - l.el) + ' left'; tag = T[0]; tc = T[1]; }
   } else return '';
+  if (CONFIG.gcMu) {                                      // (Dec 30, Jamie: all the sports, not just football) the matchup screen's look: the moment big over the drawing
+    var gcl = '';
+    if (sp === 'hoop' && txt) gcl = '<span class="nm"><b>' + esc(txt) + '</b><i>' + esc(sub) + '</i></span>' + (tag ? '<span><b class="gm' + tc + '">' + esc(tag) + '</b><i>THE SHOT</i></span>' : '');
+    if (sp === 'hockey' && tag) gcl = '<span><b class="gm' + tc + '">' + esc(tag) + '</b><i>' + esc(sub) + '</i></span>';
+    return '<div class="stpanel stviz gm"><div class="gmdrv"><div class="gmph">' + ttl + '</div>' + (gcl ? '<div class="gmdc">' + gcl + '</div>' : '') + '</div><div class="stvd">' + svg + '</div>' +
+      (sp === 'hockey' && txt ? '<div class="gmlp"><b>LAST PLAY</b>' + esc(txt) + '</div>' : (txt ? '' : '<div class="gmlp"><b>' + (sp === 'foot' ? 'NO PLAYS YET' : 'NO SHOTS YET') + '</b></div>')) + '</div>';
+  }
   return '<div class="stpanel stviz"><div class="stk stk0">' + ttl + '</div><div class="stvd">' + svg + '</div>' +
     (txt ? '<div class="stlast"><div><b>' + esc(txt) + '</b><i>' + esc(sub) + '</i></div>' + (tag ? '<span class="sttg ' + tc + '">' + esc(tag) + '</span>' : '') + '</div>' : '<div class="stlast none">' + (sp === 'foot' ? 'No plays yet' : 'No shots yet') + '</div>') + '</div>';
 }
