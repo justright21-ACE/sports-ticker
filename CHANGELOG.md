@@ -3,6 +3,10 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 31 2026: No fireworks until midnight
+
+- Jamie: fireworks and confetti on New Year's Eve afternoon should be tomorrow's. New Year's Eve now keeps its gold, white and lavender look with a gentle twinkle and the COUNTDOWN TO 2027 card (stars instead of fireworks). The midnight countdown is the first burst, and New Year's Day keeps the fireworks and confetti.
+
 ## Dec 31 2026: Weekly fun fact
 
 - Eagles: Saquon Barkley's 2,005 rushing yards in 2024 are the Eagles' single-season record (source: Pro Football Reference).
