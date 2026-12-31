@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T17:21:14.866344+00:00",
+ "updated": "2026-12-31T17:33:37.139013+00:00",
  "nfl": {
   "401873156": {
    "date": "2027-01-01T01:15Z",
@@ -655,12 +655,12 @@
       "years": 8,
       "age": 29,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3915535.png",
-      "score": 1.59,
-      "star": 0.88,
+      "score": 1.6,
+      "star": 0.89,
       "known": 0.71,
       "ranks": {
        "interceptions": 10,
-       "passesDefended": 2
+       "passesDefended": 1
       },
       "season": {
        "totalTackles": "57",
@@ -675,7 +675,7 @@
        "avgInterceptionYards": "8.5",
        "interceptionTouchdowns": "0",
        "longInterception": "34",
-       "passesDefended": "18",
+       "passesDefended": "19",
        "stuffs": "0.5",
        "stuffYards": "0",
        "kicksBlocked": "0"
@@ -736,11 +736,11 @@
        "a": "353",
        "ra": "",
        "kb": "PASSES DEFENDED",
-       "b": "18",
-       "rb": "2ND IN NFL"
+       "b": "19",
+       "rb": "1ST IN NFL"
       }
      ],
-     "note": "Taylor is 9th in the NFL in rushing yards (1,078). Ward is 2nd in the NFL in passes defended (18)."
+     "note": "Taylor is 9th in the NFL in rushing yards (1,078). Ward leads the NFL in passes defended (19)."
     }
    ]
   },
@@ -1582,12 +1582,12 @@
       "first": "Bryce",
       "last": "Young",
       "photo": {
-       "src": "data/stars/bryce-young-0f5cdae6bd.png",
-       "kind": "cut",
        "credit": "Young photo: Tennessee Titans, CC BY 3.0 (Wikimedia Commons)",
-       "page": "https://commons.wikimedia.org/wiki/File:Bryce_Young_Carolina_Panthers_2023_season.png",
        "file": "File:Bryce Young Carolina Panthers 2023 season.png",
+       "kind": "cut",
+       "page": "https://commons.wikimedia.org/wiki/File:Bryce_Young_Carolina_Panthers_2023_season.png",
        "score": 1.22,
+       "src": "data/stars/bryce-young-0f5cdae6bd.png",
        "year": 2023
       }
      },
