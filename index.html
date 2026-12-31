@@ -3364,6 +3364,20 @@
   #statsv .sttg.ok { background: #1f9d55; } #statsv .sttg.no { background: #e0383e; } #statsv .sttg.sv { background: #3a5aa8; }
   #statsv .stgcr .stlv .stv { width: auto; min-width: 4vw; flex: none; font-size: 3vh; } #statsv .stgcr .stlv .stv small { font-size: 1.7vh; margin: 0 .3vw; }   /* (Dec 29, Jamie: numbers cut off) the column is narrower: the numbers take what they need */
   #statsv .stgcr .stmid2 { min-width: 0; padding: 0 1vw; }
+  /* (Dec 30, Jamie) GAME CENTER in the matchup screen's look (?gcmu=0 for the old boxed look): no boxes, the drive's DOWN and BALL ON big over the field, LAST PLAY under it */
+  #statsv .stk.stgck { display: none; }
+  #statsv .stgc.gm { margin-top: 2vh; } #statsv .stgc.gm .stpanel { background: none; border: 0; box-shadow: none; }
+  #statsv .stgc.gm > .stviz { padding: 0; }
+  #statsv .gmdrv { text-align: center; margin-bottom: 1vh; }
+  #statsv .gmph { font-size: 2.6vh; font-weight: 800; letter-spacing: .35vw; color: #ff9f40; } #statsv .gmph span { color: #ffd24a; } #statsv .gmdrv.rz .gmph { color: #ff5a5a; }
+  #statsv .gmdc { margin-top: .6vh; white-space: nowrap; } #statsv .gmdc span { display: inline-block; margin: 0 3.5vw; text-align: center; vertical-align: top; }
+  #statsv .gmdc b { display: block; font-size: 7vh; line-height: 7.6vh; font-weight: 800; color: #fff; } #statsv .gmdc i { display: block; font-style: normal; font-size: 2.1vh; letter-spacing: .3vw; color: #9aa6c4; font-weight: 700; }
+  #statsv .stgc.gm .field3 .fsvg { height: 34vh; }
+  #statsv .gmlp { text-align: center; margin-top: 1.2vh; font-size: 2.7vh; color: #e2e7f2; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #statsv .gmlp b { font-size: 2vh; letter-spacing: .3vw; color: #8b95ab; margin-right: 1.2vw; font-weight: 800; }
+  #statsv .stgc.gm .stgcr { border-left: .2vh solid rgba(255,255,255,0.08); padding-left: 1.6vw; }
+  #statsv .stgc.gm .stgcr .stcore .stv { font-size: 3.8vh; font-weight: 800; } #statsv .stgc.gm .stgcr .stcore .stlab { font-size: 2vh; color: #9aa6c4; }
+  #statsv .stgc.gm .stgcr .stcore .strow { border-bottom: .15vh solid rgba(255,255,255,0.07); }
   #statsv .stgcr .stcore .strow { height: 6.6vh; } #statsv .stgcr .stcore .stlab { font-size: 1.9vh; } #statsv .stgcr .stcore .sttrack { height: 1.2vh; }
   #statsv .stgcr .stcright { margin-top: 1.6vh; } #statsv .stgcr .stcp { font-size: 2.1vh; padding: .5vh 0; }
   #statsv .stcteam { margin-bottom: 1.4vh; } #statsv .stcteam .stt { display: flex; align-items: center; font-size: 2.8vh; font-weight: 900; letter-spacing: .1vw; margin-bottom: .4vh; } #statsv .stcteam .stt .stlogo { margin-right: .8vw; }
@@ -3564,6 +3578,7 @@ var CONFIG = {
   fightRecords: true,    // boxing cards: each boxer's record, from Wikipedia (UFC / PFL records come from ESPN; wrestling: none) (?fightrec=0 off)
   aew: true,             // the COMBAT tab: AEW pay-per-views next to WWE's premium live events, with the match card (?aew=0 off)
   statsCore: true,       // Matchup Stats while the ball is in play: one condensed GAME CENTER panel instead of the rotation (?statcore=0 off) (Dec 25)
+  gcMu: true,            // (Dec 30, Jamie) Matchup Stats' football GAME CENTER in the matchup screen's look: no boxes, DOWN / BALL ON big, LAST PLAY under the field (?gcmu=0: the boxed look)
   statsPlayOnly: true,   // Matchup Stats while the ball is in play: only the game (team stats, box score, scoring), the pictures every 3rd time, the rest at halftime (?statplay=0: everything, always)
   statsPicsEvery: 3,     // ... IN PICTURES every this many times through (?statpicsevery=)
   statsLeague: true,     // Matchup Stats: AROUND THE NFL (or that league), the league's other news with pictures, its own clearly labeled panel (?statleague=0 off)
@@ -3818,6 +3833,7 @@ function readParams() {
     if (k === 'statpics') CONFIG.statsPics = v !== '0';
     if (k === 'statplay') CONFIG.statsPlayOnly = v !== '0';
     if (k === 'statcore') CONFIG.statsCore = v !== '0';
+    if (k === 'gcmu') CONFIG.gcMu = v !== '0';   // (Dec 30, Jamie: a mockup) Matchup Stats' GAME CENTER in the matchup screen's look
     if (k === 'fightrec') CONFIG.fightRecords = v !== '0';
     if (k === 'aew') CONFIG.aew = v !== '0';
     if (k === 'statpicsevery') CONFIG.statsPicsEvery = Math.max(1, parseInt(v, 10) || 3);
@@ -7097,6 +7113,14 @@ function stVizHTML(pg) {
       offC: homeColor(offT, lg), awayAb: a.abbreviation, homeAb: h.abbreviation, logo: logoURL(offT, lg) }) + '</div>';
     ttl = (rz ? 'RED ZONE · ' : 'THE FIELD · ') + esc(offT.abbreviation) + ' BALL · ' + esc(String(st.downDistanceText || st.shortDownDistanceText).toUpperCase());
     if (lp.text) { txt = wasReversed(lp.text) ? 'After review: ' + finalText(lp.text) : lp.text; sub = 'Last play'; }
+    if (CONFIG.gcMu) {                                     // (Dec 30) the matchup screen's look: the drive, DOWN and BALL ON big, the field, LAST PLAY under it
+      var gdn = String(st.shortDownDistanceText || st.downDistanceText || '').replace(/ at .*$/i, ''), gbo = String(st.possessionText || '').replace(/^\s+|\s+$/g, '');
+      var gsvg = '<div class="field3' + (rz ? ' rz' : '') + '">' + fieldSVG({ awayC: homeColor(a, lg), homeC: homeColor(h, lg), los: fromLeft, fd: toGo && !gl ? fdL : null, tgt: offAway ? 'home' : 'away', arc: arc,
+        offC: homeColor(offT, lg), awayAb: a.abbreviation, homeAb: h.abbreviation, logo: '' }) + '</div>';   // (no badge on the ball, as on the matchup screen)
+      return '<div class="stpanel stviz gm"><div class="gmdrv' + (rz ? ' rz' : '') + '"><div class="gmph">' + (rz ? 'RED ZONE · ' : '') + (offAway ? esc(offT.abbreviation) + ' DRIVE <span>&#9654;</span>' : '<span>&#9664;</span> ' + esc(offT.abbreviation) + ' DRIVE') + '</div>' +
+        '<div class="gmdc"><span><b>' + esc(gdn || '–') + '</b><i>DOWN</i></span><span><b>' + esc(gbo || '–') + '</b><i>BALL ON</i></span></div></div>' +
+        '<div class="stvd">' + gsvg + '</div>' + (lp.text ? '<div class="gmlp"><b>LAST PLAY</b>' + esc(txt) + '</div>' : '') + '</div>';
+    }
   } else if (sp === 'hoop') {
     var bb = det.bb; if (!bb) return '';
     var sh = bb.shots.length ? bb.shots[bb.shots.length - 1] : null;
@@ -7181,7 +7205,7 @@ function statsPanelHTML(kind, pg, s) {
       return '<div class="stcteam"><div class="stt">' + stLogo(t, 3.6) + ' ' + esc(String(wrapCollege(lg) ? (t.loc || t.name) : (t.nick || t.name)).toUpperCase()) + '</div>' + (rows || '<div class="stcp"><span>Stats after the first plays</span></div>') + '</div>';
     };
     var wpb = '', PX2 = onNow ? [] : stPics(s);
-    if (viz) return '<div class="stk">GAME CENTER · LIVE</div><div class="stgc">' + viz + '<div class="stgcr"><div class="stpanel stlv stcore">' + (lh || '<div class="stempty">Team stats start with the first play…</div>') + '</div>' +
+    if (viz) return '<div class="stk' + (CONFIG.gcMu ? ' stgck' : '') + '">GAME CENTER · LIVE</div><div class="stgc' + (CONFIG.gcMu ? ' gm' : '') + '">' + viz + '<div class="stgcr"><div class="stpanel stlv stcore">' + (lh || '<div class="stempty">Team stats start with the first play…</div>') + '</div>' +
            '<div class="stpanel stcright">' + top2('away') + top2('home') + '</div></div></div>';
     if (PX2.length) {                                       // a game photo, the next one each time around (the pictures, sprinkled in)
       var ph3 = PX2[Math.floor(new Date().getTime() / 45000) % PX2.length];

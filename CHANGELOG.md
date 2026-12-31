@@ -3,6 +3,11 @@
 Everything that's been built, in the order it was added, in full detail (this was the README until Dec 1 2026).
 The short guide is in [README.md](README.md); every option, always current, is on [help.html](https://justright21-ace.github.io/sports-ticker/help.html).
 
+## Dec 30 2026: Matchup Stats' Game Center in the matchup screen's look
+
+- Jamie: the two screens' football Game Center pages had a similar feel but not a similar look, and the matchup screen's looked better. After a mockup, Jamie said yes.
+- Matchup Stats' live Game Center now has no boxes. "GB DRIVE ▶" sits over big DOWN and BALL ON numbers, then the same wide field (no team badge on the ball, as on the matchup screen), then a plain LAST PLAY line. The team stat bars and top performers stay on the right, set off by a thin line instead of a box, with bigger numbers. The top strip and the other pages are as they were. `?gcmu=0` brings back the boxed look.
+
 ## Dec 30 2026: The remote's pick shows its leaders on the main TV
 
 - Jamie: picking Kraken at Canucks on the remote, every TV looked right but the main one. It held the game, but no leaders, no period scores, just the score and the clock.
