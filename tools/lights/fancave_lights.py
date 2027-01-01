@@ -77,6 +77,7 @@ DEFAULTS = {
     'big_games': True,                    # the ticker's big games (bowls / CFP, title series, March Madness, close and upset finishes), either team
     'moments': {'wins': True, 'kickoff': True, 'turnovers': True, 'game_winners': True, 'records': True},
     'auto_update': True,                  # pick up new versions from GitHub by itself
+    'root_against': {'nfl': ['DAL', 'GB'], 'ncaaf': ['ND']},   # (Jan 1, Jamie) always root against: their touchdowns get a deflate, their losses a party
     'opponents': False,                   # in your teams' games: flash for the other team's scores too
     'delay_sec': 0,                       # TV a bit behind? wait this long before flashing (no spoilers)
     'quick_flashes': 4, 'td_flashes': 8, 'step_sec': 1.2,
@@ -2627,6 +2628,14 @@ def pattern(kind, cols, cfg, cols2=None):
         return milestone_show(kind)
     if kind == 'nye':
         return nye_show()
+    if kind == 'boo':                                                 # (Jan 1) a team we root against scored: the room deflates. A cold gray-blue
+        g = '6f86b3'                                                  # that sinks, brr, then back (no party in their colors)
+        return [([g] * 4, 0.6, 70, 200), ([g] * 4, 0.7, 45, 500), ([g] * 4, 0.8, 22, 700), ([g] * 4, 1.2, 8, 900), ('', 0.4)]
+    if kind == 'rivalloss':                                           # (Jan 1) and they lost: a party. Strobe, confetti colors spinning round the room,
+        a, b = c1 or 'ffd24a', c2 or 'ffffff'                         # then whoever beat them, in their colors
+        conf = ['ffd24a', 'ff3b3b', 'ffffff', '3f7bff', '20d3c2']
+        spin = [([conf[(j + i) % 5] for j in range(4)], 0.3, 100, 0) for i in range(16)]
+        return strobe(6, 0.22) + spin + [(('ffffff', '')[i % 2], 0.18) for i in range(4)] + [((a, b)[i % 2], st) for i in range(10)]
     return alt(int(cfg['quick_flashes']), st)
 
 
@@ -2675,6 +2684,9 @@ class Watcher:
         self.sc, self.tryspot = {}, {}                               # each glowing game's last score; a score's try / kickoff wait (no red zone glow)
         CFG_TZ[0] = cfg['timezone']
         CFG_TOP10[0] = bool(cfg.get('top10_matchups', True))
+
+    def rival(self, lg, ab):                                          # (Jan 1) a team we always root against
+        return str(ab or '').upper() in [str(x).upper() for x in (self.cfg.get('root_against') or {}).get(lg, [])]
 
     def mine(self, lg, ab):
         return str(ab).upper() in [x.upper() for x in self.cfg['teams'].get(lg, [])] or str(ab).upper() in self.il.get(lg, ())
@@ -2868,6 +2880,12 @@ class Watcher:
             if sun and not ours and gid0 in self.sun_root and (live or fin) and (gid0 == sun['pick'] or fin):
                 rooting = self.sun_root[gid0]                         # a Sunday rooting game (Dec 20): the side your teams need, like one of yours
                 ours = [rooting]
+            rv = [x for x in ('away', 'home') if self.rival(lg, side[x]['team'].get('abbreviation'))]
+            boo = rv[0] if len(rv) == 1 and rv[0] not in ours else ''   # (Jan 1) Dallas, Green Bay, Notre Dame: whoever plays them is ours for the day
+            boo_root = bool(boo and not ours and (live or fin))
+            if boo_root:
+                rooting = 'home' if boo == 'away' else 'away'
+                ours = [rooting]
             big = big_game(lg, ev, comp, side, per, live, fin) if self.cfg['big_games'] else ''
             if sun and not ours and gid0 == sun['close']:
                 big = 'closest finish'
@@ -2970,6 +2988,10 @@ class Watcher:
             prio = 0 if ours and not rooting else 1
             sides = ours if ours and not self.cfg['opponents'] else ['away', 'home']
             tag = (' (' + big + ')') if big and not ours else (' (rooting)' if rooting else '')
+            if boo:
+                sides = [x for x in sides if x != boo]                # (never a show for them)
+                if boo_root:
+                    tag = ' (rooting against %s)' % str(side[boo]['team'].get('abbreviation') or '')
             # kickoff / tip-off
             if M.get('kickoff') and p['state'] == 'pre' and live and (ours or big in ('Super Bowl', 'NFL playoffs', 'prime time', 'bowl / CFP', 'conference title', 'top-10 matchup', 'title series', 'your pick')):
                 t1 = side[ours[0]]['team'] if ours else a['team']
@@ -2977,7 +2999,7 @@ class Watcher:
                 self.add(lg, gid + ':kick', t1, 'kickoff' + tag, 'kick', prio, cols2=team_colors(lg, t2))
             basket = lg in ('nba', 'ncaab', 'wnba')
             if basket or not (live or fin):
-                self.final(lg, gid, side, sa, sh, fin, p, ours, sides, basket, tag, prio)
+                self.final(lg, gid, side, sa, sh, fin, p, ours, sides, basket, tag, prio, boo if boo_root else '')
                 continue
             # turnovers a TV saw first (its play-by-play is ahead of the scoreboard): the show now, not when the scoreboard catches up
             th = self.take_to_hint(lg, gid, side) if lg in ('nfl', 'ncaaf') and M.get('turnovers') and live else None
@@ -3001,6 +3023,9 @@ class Watcher:
                             self.to_done[gid] = time.time()
             # scores
             for x, d in (('away', sa - p['a']), ('home', sh - p['h'])):
+                if boo and x == boo and d >= 6 and lg in ('nfl', 'ncaaf') and self.cfg['moments'].get('touchdowns', True):
+                    self.add(lg, gid + ':boo:' + x, side[x]['team'], 'touchdown (ugh)', 'boo', 1)   # (Jan 1) their touchdown: the room deflates
+                    continue
                 if d <= 0 or x not in sides:
                     continue
                 kind, what = ('td' if lg in ('epl', 'ucl') else ('goal' if lg == 'nhl' else 'quick')), 'goal'
@@ -3034,7 +3059,7 @@ class Watcher:
                 if M.get('game_winners') and late and mine_now > theirs_now and mine_was <= theirs_was:
                     kind, what = 'gw', 'GAME-WINNING ' + what
                 self.add(lg, gid + ':' + x, side[x]['team'], what + tag, kind, prio)
-            self.final(lg, gid, side, sa, sh, fin, p, ours, sides, basket, tag, prio)   # (after the winning score's own show)
+            self.final(lg, gid, side, sa, sh, fin, p, ours, sides, basket, tag, prio, boo if boo_root else '')   # (after the winning score's own show)
         return live_any
 
     # ---------------- milestones (Wembanyama, Bears records, Ronaldo's 1,000th)
@@ -3940,11 +3965,15 @@ class Watcher:
             except Exception as e:
                 log('game glow failed:', type(e).__name__, e)
 
-    def final(self, lg, gid, side, sa, sh, fin, p, ours, sides, basket, tag, prio):
+    def final(self, lg, gid, side, sa, sh, fin, p, ours, sides, basket, tag, prio, boo=''):
         """The final: your team won (every sport): the victory show; big basketball games: the winner."""
         if not fin or p['fin'] or sa == sh:
             return
         w = 'away' if sa > sh else 'home'
+        if boo:                                                       # (Jan 1) a team we root against: their loss is the party, their win is nothing
+            if w != boo and self.cfg['moments'].get('wins'):
+                self.add(lg, gid + ':win', side[w]['team'], '%s LOSE' % str(side[boo]['team'].get('abbreviation') or ''), 'rivalloss', prio)
+            return
         if ours and self.cfg.get('postgame', True):
             me = ours[0]
             self.post.append({'res': 'w' if w in ours else 'l', 'cols': team_colors(lg, side[w if w in ours else me]['team']),
@@ -4860,7 +4889,7 @@ class Watcher:
     async def shows(self):
         while True:
             prio, _, at, made, kind, cols, cols2, label, info = await self.queue.get()
-            late = 15 if kind in ('mutd', 'soon') else (30 if kind in ('turnover', 'kick', 'goal', 'quick', 'fg', 'safety') else 90)   # a quick moment a minute late just confuses (Dec 15)
+            late = 15 if kind in ('mutd', 'soon') else (30 if kind in ('turnover', 'kick', 'goal', 'quick', 'fg', 'safety', 'boo') else 90)   # a quick moment a minute late just confuses (Dec 15)
             if prio > 0 and time.time() - made > late:                # a big-game show that waited too long behind others: skip it
                 log('skipped (too late):', label)
                 continue

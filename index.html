@@ -2702,6 +2702,26 @@
   .nomotion #holfx { display: none; }
   #tdrun { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 70; overflow: hidden; pointer-events: none; }
   /* (Dec 30, Jamie) your team inside the 20: a glowing edge around the main ticker, whatever page is up, and a tag with the down and distance */
+  /* (Jan 1, Jamie) the teams we root against: UGH. when they score or take the lead; a party when they lose */
+  .boo { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 60; background: rgba(8,10,18,.86); text-align: center; pointer-events: none;
+         -webkit-animation: booIn 6s ease both; animation: booIn 6s ease both; }
+  .boo .bootd { margin-top: 9vh; height: 20vh; -webkit-animation: booDown 1.2s cubic-bezier(.3,1.6,.5,1) .2s both; animation: booDown 1.2s cubic-bezier(.3,1.6,.5,1) .2s both; }
+  .boo .bootd svg { height: 20vh; width: 20vh; }
+  .boo .boox { font-size: 21vh; line-height: 1; font-weight: 900; color: #d5dcea; letter-spacing: .4vw; -webkit-animation: booDroop 2.4s ease-in-out .6s both; animation: booDroop 2.4s ease-in-out .6s both; }
+  .boo .boo2 { margin-top: 1vh; font-size: 4.4vh; font-weight: 800; letter-spacing: .4vw; color: #ff6b6b; }
+  .boo .boo3 { margin-top: 1.6vh; font-size: 3.4vh; font-weight: 700; color: #9aa6c4; letter-spacing: .15vw; }
+  @-webkit-keyframes booIn { 0% { opacity: 0; } 6% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes booIn { 0% { opacity: 0; } 6% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; } }
+  @-webkit-keyframes booDown { from { -webkit-transform: translateY(-30vh) rotate(-20deg); opacity: 0; } to { -webkit-transform: none; opacity: 1; } }
+  @keyframes booDown { from { transform: translateY(-30vh) rotate(-20deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  @-webkit-keyframes booDroop { 0% { -webkit-transform: none; } 60% { -webkit-transform: translateY(1.5vh) rotate(-3deg) scaleY(.92); } 100% { -webkit-transform: translateY(2.5vh) rotate(-4deg) scaleY(.88); } }
+  @keyframes booDroop { 0% { transform: none; } 60% { transform: translateY(1.5vh) rotate(-3deg) scaleY(.92); } 100% { transform: translateY(2.5vh) rotate(-4deg) scaleY(.88); } }
+  .ptv .pthead .booh { color: #ff6b6b; text-transform: uppercase; }
+  .bwlogo img.booL { -webkit-filter: grayscale(1) brightness(.7); filter: grayscale(1) brightness(.7); }
+  .bwlx { position: absolute; left: 0; top: 0; right: 0; bottom: 0; text-align: center; font-weight: 900; color: #ff3b3b; text-shadow: 0 .8vh 2vh rgba(0,0,0,.6);
+          -webkit-transform: rotate(-14deg); transform: rotate(-14deg); -webkit-animation: booStamp .5s cubic-bezier(.2,1.8,.4,1) 1.6s both; animation: booStamp .5s cubic-bezier(.2,1.8,.4,1) 1.6s both; }
+  @-webkit-keyframes booStamp { from { -webkit-transform: rotate(-14deg) scale(3); opacity: 0; } to { -webkit-transform: rotate(-14deg) scale(1); opacity: 1; } }
+  @keyframes booStamp { from { transform: rotate(-14deg) scale(3); opacity: 0; } to { transform: rotate(-14deg) scale(1); opacity: 1; } }
   #rzedge { display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 65; pointer-events: none; }
   #rzedge.on { display: block; }
   #rzedge .rzg { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border: .7vh solid; -webkit-animation: rzGlow 1.6s ease-in-out infinite alternate; animation: rzGlow 1.6s ease-in-out infinite alternate; }
@@ -3607,6 +3627,7 @@ var CONFIG = {
   fightRecords: true,    // boxing cards: each boxer's record, from Wikipedia (UFC / PFL records come from ESPN; wrestling: none) (?fightrec=0 off)
   aew: true,             // the COMBAT tab: AEW pay-per-views next to WWE's premium live events, with the match card (?aew=0 off)
   statsCore: true,       // Matchup Stats while the ball is in play: one condensed GAME CENTER panel instead of the rotation (?statcore=0 off) (Dec 25)
+  rootAgainst: { nfl: ['DAL', 'GB'], ncaaf: ['ND'] },   // (Jan 1, Jamie) always root against these: cheeky when they score or lead, a party when they lose (?boo=0 off)
   gcMu: true,            // (Dec 30, Jamie) Matchup Stats' football GAME CENTER in the matchup screen's look: no boxes, DOWN / BALL ON big, LAST PLAY under the field (?gcmu=0: the boxed look)
   statsPlayOnly: true,   // Matchup Stats while the ball is in play: only the game (team stats, box score, scoring), the pictures every 3rd time, the rest at halftime (?statplay=0: everything, always)
   statsPicsEvery: 3,     // ... IN PICTURES every this many times through (?statpicsevery=)
@@ -3862,7 +3883,8 @@ function readParams() {
     if (k === 'statpics') CONFIG.statsPics = v !== '0';
     if (k === 'statplay') CONFIG.statsPlayOnly = v !== '0';
     if (k === 'statcore') CONFIG.statsCore = v !== '0';
-    if (k === 'gcmu') CONFIG.gcMu = v !== '0';   // (Dec 30, Jamie: a mockup) Matchup Stats' GAME CENTER in the matchup screen's look
+    if (k === 'gcmu') CONFIG.gcMu = v !== '0';
+    if (k === 'boo' && v === '0') CONFIG.rootAgainst = {};   // (Dec 30, Jamie: a mockup) Matchup Stats' GAME CENTER in the matchup screen's look
     if (k === 'fightrec') CONFIG.fightRecords = v !== '0';
     if (k === 'aew') CONFIG.aew = v !== '0';
     if (k === 'statpicsevery') CONFIG.statsPicsEvery = Math.max(1, parseInt(v, 10) || 3);
@@ -9302,6 +9324,12 @@ function featuredGames() {
   for (i = 0; i < cb2.length; i++) { if (tseen[cb2[i].id]) continue; ck = closeKind(cb2[i], 'ncaab'); out.push({ g: cb2[i], lg: 'ncaab', kind: ck, hold: closeHold(cb2[i], ck, 'ncaab'), upset: true }); }
   for (i = 0; i < nb.length; i++) { var nlg = nb[i].wnba ? 'wnba' : 'nba'; ck = closeKind(nb[i], nlg); out.push({ g: nb[i], lg: nlg, kind: ck, hold: closeHold(nb[i], ck, nlg) }); }
   for (i = 0; i < ws.length; i++) out.push({ g: ws[i].g, lg: ws[i].lg, kind: ws[i].kind });
+  var bgm = booGames(), bi, bk2;                                    // (Jan 1) the teams we root against: ROOTING AGAINST
+  for (bi = 0; bi < bgm.length; bi++) {
+    for (bk2 = 0; bk2 < out.length; bk2++) if (out[bk2].g.id === bgm[bi].g.id) break;
+    if (bk2 < out.length) continue;                                 // (already has a screen: the cheeky line goes in its heading)
+    out.push({ g: bgm[bi].g, lg: bgm[bi].lg, kind: ['ROOTING AGAINST', 'Rooting against'], hold: bgm[bi].g.live ? 40 : 25 });
+  }
   var rpx = CONFIG.view !== 'matchup' ? rmPinned() : null;          // the phone remote's pick gets a big screen of its own
   if (rpx) { for (i = 0; i < out.length && rpx; i++) if (out[i].g.id === rpx.g.id) rpx = null; if (rpx) out.push({ g: rpx.g, lg: rpx.lg, kind: ['YOUR PICK', 'Your pick'], hold: 60 }); }
   return out;
@@ -9331,6 +9359,7 @@ function loadPtDetails(cb) {
     if (mpg.lg === 'nfl') games.push(mpg.game); else if (mpg.lg === 'ncaaf') cfb.push(mpg.game);
     else if (MUPATH[mpg.lg]) { games.push(mpg.game); path[mpg.game.id] = MUPATH[mpg.lg]; }
   }
+  var bgd = booGames(); for (var bq = 0; bq < bgd.length; bq++) (bgd[bq].lg === 'nfl' ? games : cfb).push(bgd[bq].g);   // (Jan 1) the rival games' screens
   var rpd = CONFIG.view !== 'matchup' ? rmPinned() : null;          // the phone remote's pick: its plays and stats too
   if (rpd) { if (rpd.lg === 'nfl') games.push(rpd.g); else if (rpd.lg === 'ncaaf') cfb.push(rpd.g); else if (MUPATH[rpd.lg]) { games.push(rpd.g); path[rpd.g.id] = MUPATH[rpd.lg]; } }
   for (var j = 0; j < cfb.length; j++) { games.push(cfb[j]); path[cfb[j].id] = 'football/college-football'; }
@@ -11937,6 +11966,7 @@ function ptHTML(g, kind, lg) {
   // right side first so it floats correctly on older browsers; during/after the game the line replaces the venue
   var head = '<div class="pthead">' + wxHTML(g, lg, 'r wxc') + (ln ? '<span class="r hl">' + ln + '</span>' : (wk ? '<span class="r">' + esc(wk) + '</span>' : '')) +
              '<span class="pl"><b>' + esc(kind[1] + (g.tag ? ' · ' + (kind[2] ? g.tag : shortRound(g.tag)) : '')) + '</b>' + (rv ? '<b class="rvh">' + trophyIcon(rv, 'tri') + esc(rv.name) + '</b>' : '') +
+             (booSide(g, lg) ? '<b class="booh">' + esc(booLine(g, lg)) + '</b>' : '') +
              esc((ln || rv ? [bc] : [bc, ven]).join(' · ').replace(/^ · | · $/g, '')) + '</span></div>';
   var half = halfHTML(g, lg, det, ca, ch);
   return '<div class="ptv' + (g.live ? ' is-live' : '') + (twoMinute(g, lg) ? ' urgent' : '') + (fin ? ' done' : '') + '">' + head + band +
@@ -12849,6 +12879,7 @@ function tdJump(hit) {
   var g = null;
   for (var i = 0; i < state.pages.length && !g; i++) if (state.pages[i].pt && state.pages[i].game && state.pages[i].game.id === hit.id) g = state.pages[i].game;
   if (!g) return false;
+  if (booTeam(hit.lg, g.teams[hit.side].abbreviation)) return false;   // (Jan 1) a rival's touchdown: no victory run, just go there (UGH. waits on the big screen)
   hubMuTd(hit.lg, g, g.teams[hit.side]);
   return tdRun(g.teams[hit.side], hit.lg, function () {
     if (jumpTo(hit)) { refreshRender(true); scheduleRotate(); }
@@ -13958,6 +13989,53 @@ function gameOver(g, lg) {                     // final, or football at 0:00 of 
   if (/end of (the )?(4th|fourth|ot|overtime|regulation)|end of game/i.test(String(g.detail || '') + ' ' + String(g.status || ''))) return true;
   return clockSecs(g) === 0 && Math.abs(a - h) > 2;               // 0:00 but a try still to come could tie it at 1-2 points: wait for the word
 }
+/* (Jan 1, Jamie) "We always root against Dallas, Green Bay and Notre Dame, no matter what." */
+var BOO_LINES = {
+  'nfl:DAL': { score: ['BOOOO, DALLAS.', "AMERICA'S TEAM? NOT IN THIS HOUSE.", 'HOW \u2019BOUT THEM... NOPE.'], lose: 'HOW \u2019BOUT THEM COWBOYS?' },
+  'nfl:GB': { score: ['BOOOO, GREEN BAY.', 'THE CHEESE STANDS ALONE.', 'NOBODY ASKED, CHEESEHEADS.'], lose: 'CHEESE OFF THE MENU!' },
+  'ncaaf:ND': { score: ['BOOOO, NOTRE DAME.', 'SIT DOWN, IRISH.', 'NOT ON OUR WATCH, IRISH.'], lose: 'NOT SO FIGHTING TODAY', l1: 'NOTRE DAME LOSES!' }
+};
+function booTeam(lg, ab) { var L = (CONFIG.rootAgainst || {})[lg]; return !!(L && inList(L, String(ab || '').toUpperCase())); }
+function booSide(g, lg) { return g && g.teams ? (booTeam(lg, g.teams.away.abbreviation) ? 'away' : (booTeam(lg, g.teams.home.abbreviation) ? 'home' : '')) : ''; }
+function booNick(t, lg) { var n = String(t.short || nickname(t.name) || t.abbreviation).toUpperCase(); if (lg === 'ncaaf' && t.loc && String(t.name || '').indexOf(t.loc + ' ') === 0) n = String(t.name).slice(t.loc.length + 1).toUpperCase(); return n === 'FIGHTING IRISH' ? 'IRISH' : n; }
+function booHTML(t, lg, lab, lead) {                  // a rival scored (or took the lead): UGH.
+  var L = BOO_LINES[lg + ':' + String(t.abbreviation).toUpperCase()] || { score: ['BOOOO.'] }, nm = booNick(t, lg);
+  var what = lead === ' TAKE THE LEAD' ? nm + ' TAKE THE LEAD' : nm + ' ' + (lab || 'SCORE');
+  return '<div class="boo"><div class="bootd">' + THUMBS_DOWN + '</div><div class="boox">UGH.</div><div class="boo2">' + esc(what) + '</div><div class="boo3">' + esc(L.score[Math.floor(Math.random() * L.score.length)]) + '</div></div>';
+}
+var THUMBS_DOWN = '<svg viewBox="0 0 100 100"><g transform="rotate(180 50 50)"><path d="M30 44 L30 88 L14 88 L14 44 Z" fill="#ff5a5f"/><path d="M36 86 L36 46 C44 40 50 30 52 14 C53 8 62 8 64 16 C66 26 62 34 60 40 L82 40 C90 40 92 48 88 52 C92 56 90 62 86 64 C89 68 87 74 82 75 C84 80 80 86 74 86 Z" fill="#ff5a5f"/></g></svg>';   // (drawn for this: a plain thumbs-down)
+function booGames() {                                  // rival games get a big screen of their own: ROOTING AGAINST
+  var out = [], L = ['nfl', 'ncaaf'], now = new Date().getTime(), today = ymd(new Date()), i, j;
+  for (i = 0; i < L.length; i++) {
+    var G = (state.data[L[i]] && state.data[L[i]].games) || [];
+    for (j = 0; j < G.length; j++) {
+      var g = G[j]; if (!booSide(g, L[i])) continue;
+      if (isFinal(g)) { seenFinal(g.id, now); if (now - finalSeen[g.id] > 60 * 60000 || now - parseDate(g.date).getTime() > 8 * 3600000) continue; }
+      else if (!g.live && (ymd(parseDate(g.date)) !== today || parseDate(g.date).getTime() - now > 3 * 3600000)) continue;
+      out.push({ g: g, lg: L[i] });
+    }
+  }
+  return out;
+}
+function booLine(g, lg) {                             // the heading of a rival's game: how it's going, cheekily
+  var bs = booSide(g, lg); if (!bs) return '';
+  var os = bs === 'away' ? 'home' : 'away', nm = booNick(g.teams[bs], lg), b = num(scoreOf(g, bs)), o = num(scoreOf(g, os));
+  nm = nm.charAt(0) + nm.slice(1).toLowerCase();
+  if (isFinal(g)) return b < o ? 'The ' + nm + ' lost. Beautiful' : 'The ' + nm + ' won. Ugh';
+  if (!g.live) return 'Rooting against the ' + nm;
+  if (b > o) return 'Ugh. The ' + nm + ' are winning';
+  if (b < o) return 'The ' + nm + ' are losing. Keep it up';
+  return 'Tied. Anybody but the ' + nm;
+}
+function booLoss(g, lg) {                              // a rival lost: a party, the rival's logo grayed with a big red L
+  var bs = booSide(g, lg); if (!bs || !gameOver(g, lg)) return null;
+  var os = bs === 'away' ? 'home' : 'away', b = num(scoreOf(g, bs)), o = num(scoreOf(g, os));
+  if (b >= o) return null;
+  var t = g.teams[bs], nm = booNick(t, lg), L = BOO_LINES[lg + ':' + String(t.abbreviation).toUpperCase()] || {};
+  var cfg = { name: booNick(g.teams[os], lg), bg: '#121a33', st: '#ffd24a', ring: '#ff3b3b', l1: L.l1 || nm + ' LOSE!', l2: L.lose || 'THE BEST KIND OF LOSS.', big: true, loser: true,
+              c1: '#ffd24a', s1: '#000000', c2: '#ffffff', s2: '#000000', conf: ['#ffd24a', '#ffffff', '#ff3b3b', '#6fd3ff'] };
+  return { cfg: cfg, side: os, lside: bs, me: o, op: b, opp: t, lg: lg };
+}
 function winFor(g, lg) {                       // one of our teams just won this game: which, and the score
   if (!g || !g.teams || !gameOver(g, lg)) return null;
   var sides = ['away', 'home'];
@@ -13967,6 +14045,8 @@ function winFor(g, lg) {                       // one of our teams just won this
     var side = sides[i], other = side === 'away' ? 'home' : 'away', me = num(scoreOf(g, side)), op = num(scoreOf(g, other));
     if (me > op) return { cfg: cfg, side: side, me: me, op: op, opp: g.teams[other], lg: lg };
   }
+  var bl = booLoss(g, lg); if (bl) return bl;                        // (Jan 1) a team we root against lost: the party
+  if (booSide(g, lg)) return null;                                   // ...and a win of theirs gets nothing
   // anyone else: an NFL primetime / special-day game (SNF, MNF, TNF, Thanksgiving, Christmas...): the winner gets it too, in their colors
   if (CONFIG.primeWin && lg === 'nfl' && g.date && ptKind(g)) {
     var a = num(scoreOf(g, 'away')), h = num(scoreOf(g, 'home'));
@@ -13995,8 +14075,8 @@ function winFor(g, lg) {                       // one of our teams just won this
 }
 function winHTML(g, w, root) {
   var c = w.cfg, W = root.offsetWidth || 1000, H = root.offsetHeight || 700, longest = Math.max(c.l1.length, c.l2.length);
-  var fs = Math.round(Math.min(H * 0.16, W / (longest * 0.74))), lz = Math.round(Math.min(H * (c.big ? 0.38 : 0.24), W * (c.big ? 0.3 : 0.22))), lh = Math.round(fs * 1.12);
-  var t = g.teams[w.side], logo = t.logo ? '<img src="' + esc(t.logo) + '" onerror="this.style.display=\'none\'" alt="">' : '';
+  var fs = Math.round(Math.min(H * 0.16, W / (longest * (c.loser ? 0.86 : 0.74)))), lz = Math.round(Math.min(H * (c.big ? 0.38 : 0.24), W * (c.big ? 0.3 : 0.22))), lh = Math.round(fs * 1.12);
+  var t = g.teams[c.loser ? w.lside : w.side], logo = t.logo ? '<img' + (c.loser ? ' class="booL"' : '') + ' src="' + esc(t.logo) + '" onerror="this.style.display=\'none\'" alt="">' : '';   // (Jan 1: a rival's loss: their logo, grayed)
   var cf = '', i;
   for (i = 0; i < 44; i++) {
     var d = (0.5 + Math.random() * 2.6).toFixed(2), dur = (2.6 + Math.random() * 1.8).toFixed(2), sz = (0.8 + Math.random() * 1.2).toFixed(1);
@@ -14024,8 +14104,9 @@ function winHTML(g, w, root) {
   var opp = String(w.opp.short || nickname(w.opp.name) || w.opp.abbreviation).toUpperCase(), top1 = Math.round(H * (c.big ? 0.47 : 0.33));
   var dur = '-webkit-animation-duration:' + CONFIG.celebrateSec + 's;animation-duration:' + CONFIG.celebrateSec + 's;';
   return '<div class="bwin" style="' + dur + '"><div class="bwbg" style="background:' + c.bg + '"></div><div class="bwst" style="' + dur + 'background:repeating-linear-gradient(120deg,' + c.st + ' 0,' + c.st + ' 4vh,rgba(0,0,0,0) 4vh,rgba(0,0,0,0) 11vh)"></div>' + cf + hands +
-    winFigHTML(t, w.lg, c.ring) +
-    '<div class="bwlogo" style="width:' + lz + 'px;height:' + lz + 'px;margin-left:' + (-lz / 2) + 'px;box-shadow:0 0 0 0.8vh ' + c.ring + '">' + logo + '</div>' +
+    (c.loser ? '' : winFigHTML(t, w.lg, c.ring)) +
+    '<div class="bwlogo" style="width:' + lz + 'px;height:' + lz + 'px;margin-left:' + (-lz / 2) + 'px;box-shadow:0 0 0 0.8vh ' + c.ring + '">' + logo +
+      (c.loser ? '<div class="bwlx" style="font-size:' + Math.round(lz * 0.9) + 'px;line-height:' + lz + 'px">L</div>' : '') + '</div>' +
     line(c.l1, 'bw1', top1, c.c1, c.s1) + (c.l2 ? line(c.l2, 'bw2', Math.round(top1 + fs * 1.22), c.c2, c.s2) : '') +
     '<div class="bwsc">' + esc(c.name) + ' ' + w.me + ' &nbsp;·&nbsp; ' + esc(opp) + ' ' + w.op + '</div></div>';
 }
@@ -14196,7 +14277,12 @@ function ptAnimate(pg) {
     var side = a - prev.a >= h - prev.h ? 'away' : 'home', d = side === 'away' ? a - prev.a : h - prev.h, t = g.teams[side];
     var lab = scoreLabel(pg.lg, d, ((sitN.lastPlay || {}).text || ''), (((sitN.lastPlay || {}).type || {}).text || ''), g, side), lead = (prev.a - prev.h) * (a - h) <= 0 && a !== h ? ' TAKE THE LEAD' : (a === h ? ' TIE IT' : '');   // (breaking a tie is taking the lead too)
     if (lab === 'TOUCHDOWN') tdSeenAt[g.id + ':' + side] = new Date().getTime();
-    var fx = CONFIG.tdFx && FX_WORDS[lab] && (pg.lg === 'nfl' || pg.lg === 'ncaaf');
+    var boo = booTeam(pg.lg, t.abbreviation) && (lab === 'TOUCHDOWN' || lead === ' TAKE THE LEAD');   // (Jan 1) a rival's touchdown, or the lead: UGH., no party
+    if (boo && !root.querySelector('.boo')) {
+      root.insertAdjacentHTML('beforeend', booHTML(t, pg.lg, lab, lead));
+      setTimeout(function () { var be = root.querySelector('.boo'); if (be && be.parentNode) be.parentNode.removeChild(be); }, 6200);
+    }
+    var fx = !booTeam(pg.lg, t.abbreviation) && CONFIG.tdFx && FX_WORDS[lab] && (pg.lg === 'nfl' || pg.lg === 'ncaaf');
     if (fx && lab === 'TOUCHDOWN') hubMuTd(pg.lg, g, t);
     if (fx && lab === 'TOUCHDOWN' && tdRunHold[id]) return;           // the run is on: the package after it (this screen keeps the old score till then)
     if (fx && lab === 'TOUCHDOWN' && CONFIG.tdRun && CONFIG.tdRunMine && !tdRunDone[id + ':' + a + '-' + h] && isFav({ teams: { away: t, home: t } }, pg.lg) && document.body.className.indexOf('nomotion') < 0) {

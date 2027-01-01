@@ -7,6 +7,15 @@ The short guide is in [README.md](README.md); every option, always current, is o
 
 - Added TV crews for 20 games, Dec 30 2026 to Jan 4 2027 (NFL Week 17 and the College Football Playoff quarterfinals); dropped games before Dec 29.
 
+## Jan 01 2027: Rooting against Dallas, Green Bay and Notre Dame
+
+Jamie: "We always root against Dallas, the Packers and Notre Dame, no matter what. Something cheeky when they're winning or score a touchdown, and something extra exciting when they lose."
+
+- **Their games get a big screen** on the main ticker ("Rooting against"), and the heading of any of their games says how it's going in red: "Ugh. The Cowboys are winning", "The Packers are losing. Keep it up", "Tied. Anybody but the Irish".
+- **Their touchdown, or when they take the lead:** no touchdown package, no mascot run. A dark "UGH." card drops in with a thumbs-down, what they did ("COWBOYS TOUCHDOWN") and a cheeky line ("AMERICA'S TEAM? NOT IN THIS HOUSE.", "THE CHEESE STANDS ALONE.", "SIT DOWN, IRISH."). Their field goals just flip the number.
+- **They lose:** a celebration. Their logo grayed out with a big red L stamped on it, confetti, "COWBOYS LOSE! / HOW 'BOUT THEM COWBOYS?", "PACKERS LOSE! / CHEESE OFF THE MENU!", "NOTRE DAME LOSES! / NOT SO FIGHTING TODAY". Their wins get nothing, even in primetime or a bowl. A Bears win over the Packers is still BEARS WIN.
+- **Lights (tablet):** whoever plays them is yours for the day, so that team's scores get shows. Their touchdown: the room deflates, a cold gray-blue sinking to almost off, then back. Their loss: white strobe, confetti colors spinning around the room, then the winner's colors. Setting `root_against` in lights.json (default Dallas, Green Bay, Notre Dame). `?boo=0` turns the TV part off.
+
 ## Dec 31 2026: Purple looks purple on the bulbs, gold looks gold
 
 - Jamie: the Ravens had the ball and the bar lights were white and blue, not purple. Jamie's color list gives the Ravens' purple hue 248, and a Kasa bulb shows 240-255 as blue; their gold at hue 46 came out nearly white.
