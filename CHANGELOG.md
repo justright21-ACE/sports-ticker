@@ -7,6 +7,11 @@ The short guide is in [README.md](README.md); every option, always current, is o
 
 - Added TV crews for 20 games, Dec 30 2026 to Jan 4 2027 (NFL Week 17 and the College Football Playoff quarterfinals); dropped games before Dec 29.
 
+## Dec 31 2026: Purple looks purple on the bulbs, gold looks gold
+
+- Jamie: the Ravens had the ball and the bar lights were white and blue, not purple. Jamie's color list gives the Ravens' purple hue 248, and a Kasa bulb shows 240-255 as blue; their gold at hue 46 came out nearly white.
+- Any color named purple or violet now goes to the bulbs at hue 272 or more, full color (the Ravens, Vikings, LSU, TCU, Washington and the rest). Any color named gold goes at hue 42 or less, full color, so it reads as gold. The screens' colors aren't touched.
+
 ## Dec 31 2026: Party mode and TV mode
 
 Jamie asked for a music/party mode and a TV mode for when no game is on. The remote's **Game mode** button is now **Modes**. It opens Party (Drift or Beat), TV mode and game mode's vibes; no new row. Both new modes ride on game mode: the same quiet, the same "go to" choice of TVs (All TVs includes the bar screen), 6 hours. Only your teams' moments get through: their light shows, and the screens step aside for them the way they do for a game you send.

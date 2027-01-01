@@ -342,10 +342,15 @@ def kasa_cols(lg, team):
         if 'black' in str(c.get('name', '')).lower():
             continue                                                   # black: a bulb can't show it (his list makes #101820 blue)
         if sat >= 40:                                                  # a real color: his hue and saturation, full strength
+            nm, hue = str(c.get('name', '')).lower(), float(k.get('hue', 0))
+            if 'purple' in nm or 'violet' in nm:                       # (Dec 31, Jamie: the Ravens' purple showed blue) a bulb shows 240-255 as blue:
+                hue, sat = max(hue, 272.0), 100.0                      # purple needs to sit past 270
+            elif 'gold' in nm:                                         # (and their gold showed nearly white: a deeper amber reads as gold on a bulb)
+                hue, sat = min(hue, 42.0), 100.0
             if _rgb(hx) and bulb_color(hx) == burgundy():
                 v = burgundy()                                         # burgundy / maroon: his pick, not plain red
             else:
-                r, g, b = colorsys.hsv_to_rgb(float(k.get('hue', 0)) / 360.0, sat / 100.0, 1.0)
+                r, g, b = colorsys.hsv_to_rgb(hue / 360.0, sat / 100.0, 1.0)
                 v = '%02x%02x%02x' % (round(r * 255), round(g * 255), round(b * 255))
             if not [x for x in chrom if _hue_gap(x, v) < 20]:          # a second shade of the same color (Cowboys', Titans' blues): skip it
                 chrom.append(v)
