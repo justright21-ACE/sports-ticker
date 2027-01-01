@@ -7,6 +7,12 @@ The short guide is in [README.md](README.md); every option, always current, is o
 
 - Added TV crews for 20 games, Dec 30 2026 to Jan 4 2027 (NFL Week 17 and the College Football Playoff quarterfinals); dropped games before Dec 29.
 
+## Jan 01 2027: A phone note when a Chromecast drops off
+
+The left Vizio's Chromecast restarted this morning and the tablet lost it (a restart turns Wireless debugging off, and nothing on the network can turn it back on). Jamie found out by looking at a blank screen. The game-day check already warned about this an hour before your own teams' games, but not on other days.
+
+- Now, any day, 8 AM to 11 PM (outside away hours): a Chromecast that's on but hasn't taken commands for 10 minutes sends one note to the phone (ntfy), with the fix: Wireless debugging on that TV, `screens fix main <port>`, Wireless debugging back off. Once per time it happens; it resets when the tablet reaches it again. `"tv_lost_note": false` in lights.json turns it off.
+
 ## Jan 01 2027: Rooting against Dallas, Green Bay and Notre Dame
 
 Jamie: "We always root against Dallas, the Packers and Notre Dame, no matter what. Something cheeky when they're winning or score a touchdown, and something extra exciting when they lose."

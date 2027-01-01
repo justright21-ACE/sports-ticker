@@ -4738,6 +4738,10 @@ class Watcher:
                 if use == '?' and old.get('use') not in (None, '?') and time.time() - old.get('at', 0) < 120:
                     continue                                            # (one missed answer on a shaky Wi-Fi: keep what it was for 2 minutes)
                 self.tvs[key] = {'use': use, 'app': app, 'at': time.time()}
+                try:
+                    self.tv_lost(key, host, use)
+                except Exception as e:
+                    log('TVs: lost-connection note: %s' % type(e).__name__)
                 if (old.get('use'), old.get('app')) != (use, app):
                     changed = True
                     if use != '?' or not quiet.get(key):
@@ -4754,6 +4758,32 @@ class Watcher:
             if changed:
                 self.say()
             time.sleep(300 if getattr(self, 'away_on', False) else 30)   # (Dec 27) away hours: every 5 minutes
+
+    def tv_lost(self, key, host, use):
+        """(Jan 1 2027, Jamie: the left Vizio's Chromecast restarted and dropped off; he found out at game time) A Chromecast
+        that's on but won't take commands for 10 minutes: one note to the phone, whatever's on today. Once per time it
+        happens (it resets when the tablet reaches it again); 8 AM to 11 PM and not in away hours (then it waits).
+        lights.json "tv_lost_note": false turns it off."""
+        L = self.__dict__.setdefault('lost_at', {})
+        if use != '?':
+            if L.pop(key, None):
+                log('TVs: %s answers again' % SCREEN_NAME[key])
+            return
+        if not self.cfg.get('tv_lost_note', True) or not (knock_port(host, 8008) or knock_port(host, 8009)):
+            return                                                      # (off, or really unplugged: nothing to fix from the couch)
+        now = time.time()
+        rec = L.setdefault(key, {'at': now, 'sent': False})
+        hr = datetime.datetime.now().hour
+        if rec['sent'] or now - rec['at'] < 600 or getattr(self, 'away_on', False) or not (8 <= hr < 23):
+            return
+        rec['sent'] = True
+        nm = SCREEN_NAME[key].split(' (')[0]
+        body = ('%s is on but the tablet lost its connection (it probably restarted), so Open / Close the bar can\'t reach it (and after a restart its ticker page may not be open).\n'
+                'Fix: on that TV, Settings > System > Developer options > Wireless debugging: Enabled. Then in Termux:\n'
+                'cd ~/fancave-lights && python fancave_lights.py screens fix %s <the port after the colon under IP address & Port>\n'
+                'Then set Wireless debugging back to Disabled.') % (nm, key)
+        ok, why = phone_post(self.phone_topic(), '%s lost its connection' % nm, body, 'warning', 'high')
+        log('TVs: %s lost its connection 10 min ago; phone %s' % (SCREEN_NAME[key], why))
 
     def line(self, msg):
         code = str(self.cfg.get('remote_code') or '').lower()
