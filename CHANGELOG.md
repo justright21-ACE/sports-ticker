@@ -7,6 +7,12 @@ The short guide is in [README.md](README.md); every option, always current, is o
 
 - Added TV crews for 20 games, Dec 30 2026 to Jan 4 2027 (NFL Week 17 and the College Football Playoff quarterfinals); dropped games before Dec 29.
 
+## Jan 01 2027: Clinch marks on the division standings, every sport
+
+Jamie: the x / y marks only showed on the playoff picture; they belong on the division pages too, in every sport.
+
+- Every standings page (NFL divisions, NBA, NHL, MLB, and the rest) now shows ESPN's clinch mark in small green letters after the team's name, the same as the playoff picture: x playoff spot, y division, z bye (or the conference's best record), * home field / league's best; MLB's w (wild card) and NHL's p (Presidents' Trophy) too. Eliminated teams get no mark. The playoff picture takes the same two extra letters.
+
 ## Jan 01 2027: A phone note when a Chromecast drops off
 
 The left Vizio's Chromecast restarted this morning and the tablet lost it (a restart turns Wireless debugging off, and nothing on the network can turn it back on). Jamie found out by looking at a blank screen. The game-day check already warned about this an hour before your own teams' games, but not on other days.

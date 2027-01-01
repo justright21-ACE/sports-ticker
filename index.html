@@ -956,7 +956,7 @@
   .pic .strow.out { opacity: 0.62; }
   .pic .sc.pr { width: 7.5em; text-align: right; font-size: 0.8em; color: #9FA9BD; font-weight: 700; letter-spacing: 0.05vw; }
   .pic .strow .sn { width: 2.6em; }
-  .pic .clx { font-size: 0.7em; color: #4fd47f; margin-left: 0.4vw; vertical-align: 0.3em; }
+  .stand .clx { font-size: 0.7em; color: #4fd47f; margin-left: 0.4vw; vertical-align: 0.3em; }   /* (Jan 1 2027) the division pages too, every sport */
   .pic .plv { font-size: 0.62em; margin-left: 0.6vw; padding: 0 0.4em; border-radius: 0.3em; vertical-align: 0.25em; background: #3a4254; color: #fff; }
   .pic .plv.w { background: #1f7a43; } .pic .plv.l { background: #8a2430; }
   .pic .pmv { font-size: 0.62em; margin-left: 0.5vw; vertical-align: 0.25em; } .pic .pmv.up { color: #4fd47f; } .pic .pmv.dn { color: #ff6b6b; }
@@ -17660,7 +17660,7 @@ function picHTML(lg) {
       var it = pc.list[k], r = it.r, t = r.team, fav = inList(favs, String(t.abbreviation).toUpperCase());
       if (it.kind !== last) { html += '<div class="strow psec ' + it.kind + '" style="height:' + em + ';line-height:' + em + '">' + esc((PIC_SECTIONS[lg] || {})[it.kind] || '') + '</div>'; last = it.kind; }
       var right = lg === 'nhl' && it.kind !== 'hunt' ? r.pts + ' PTS' : it.kind === 'div' ? shortGroup(r.div).replace(/^(AFC|NFC|AL|NL|AMERICAN|NATIONAL)\s+/, '') : (it.gb ? (it.gb === '–' ? 'TIED' : it.gb + (/BACK/.test(it.gb) ? '' : ' GB')) : '');
-      var cl = /^[xyz*]$/i.test(r.clinch) ? '<b class="clx">' + esc(r.clinch.toLowerCase()) + '</b>' : '';
+      var cl = clinchMark(r);
       if (r.live) cl += '<b class="plv ' + r.live.r + '">' + r.live.me + '-' + r.live.op + '</b>';
       var w0 = was[String(t.abbreviation).toUpperCase()];
       if (lv && pics.length && w0) {
@@ -18329,6 +18329,9 @@ function nflClinchLines() {
   for (var fi = 0; fi < favs.length; fi++) { try { out = out.concat(nflWeekLines(String(favs[fi]).toUpperCase())); } catch (e) {} }   // this week's scenarios (Dec 14)
   return out;
 }
+/* (Jan 1 2027, Jamie) ESPN's clinch marks on every standings page in every sport, not just the playoff picture:
+   x playoff spot, y division, z bye / conference's best, * home field / league's best, w wild card (MLB), p Presidents' Trophy (NHL) */
+function clinchMark(r) { var c = String((r && r.clinch) || '').toLowerCase(); return /^[xyz*wp]$/.test(c) ? '<b class="clx">' + esc(c) + '</b>' : ''; }
 function standHTML(lg, scr) {
   var boxes = scr.boxes, cols = [], i, favs = favList(lg), head = STAND_HEAD[lg] || STAND_HEAD.nba;
   // lay out the tables: one table splits into two columns; 3 tables side by side; otherwise 2 columns
@@ -18361,7 +18364,7 @@ function standHTML(lg, scr) {
         for (var k2 = 0; k2 < row.cols.length; k2++) cc += '<span class="sc' + (k2 === 0 ? ' w' : (head[k2] === 'GP' || head[k2] === 'GB' ? ' n' : (head[k2] === 'OVERALL' ? ' x' : ''))) + '">' + esc(row.cols[k2]) + '</span>';
         html += '<div class="strow' + (fav ? ' fav' : '') + '" style="height:' + em + ';line-height:' + em + '">' +
           '<span class="sn">' + ((bx.start || 0) + r + 1) + '</span>' + logoHTML(t, lg) + (rk ? '<span class="srk">' + rk + '</span>' : '') +
-          '<span class="stt">' + esc(t.name || t.abbreviation) + '</span><span class="scs">' + cc + '</span></div>';
+          '<span class="stt">' + esc(t.name || t.abbreviation) + clinchMark(row) + '</span><span class="scs">' + cc + '</span></div>';
       }
       html += '</div>';
     }
