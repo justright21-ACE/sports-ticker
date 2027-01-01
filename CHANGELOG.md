@@ -7,6 +7,22 @@ The short guide is in [README.md](README.md); every option, always current, is o
 
 - Added TV crews for 20 games, Dec 30 2026 to Jan 4 2027 (NFL Week 17 and the College Football Playoff quarterfinals); dropped games before Dec 29.
 
+## Dec 31 2026: Party mode and TV mode
+
+Jamie asked for a music/party mode and a TV mode for when no game is on. The remote's **Game mode** button is now **Modes**. It opens Party (Drift or Beat), TV mode and game mode's vibes; no new row. Both new modes ride on game mode: the same quiet, the same "go to" choice of TVs (All TVs includes the bar screen), 6 hours. Only your teams' moments get through: their light shows, and the screens step aside for them the way they do for a game you send.
+
+- **Party mode**
+  - The lights:
+    - **Drift:** each light in its own party color (purple, pink, blue, gold, teal), moving on to the next every 4 seconds.
+    - **Beat:** a gentle pulse at 120 beats a minute, new colors every 8 beats.
+    - lights.json options: `party_brightness` (70) and `party_bpm` (120).
+  - The main TV, the matchup screen and Matchup Stats: slow drifting party colors, the bar's mark, a big clock, NOW POURING and the drink of the day, and your teams' and tonight's games small along the bottom. On New Year's Eve evening the line under the clock counts down ("1 HOUR 42 MIN TO 2027").
+  - The bar screen: the sign, the drinks and the menu.
+- **TV mode**
+  - The lights: a low warm glow behind the TV (the strip at 18%) and the bar lights warm and soft (30%). lights.json: `tv_strip`, `tv_bar`.
+  - Every screen: dim and still. A big gray clock, the date, Chicago's weather, and TONIGHT: up to 6 games, yours first.
+- **Midnight:** both modes count down with the screens and the lights. Movie night still skips it.
+
 ## Dec 31 2026: No fireworks until midnight
 
 - Jamie: fireworks and confetti on New Year's Eve afternoon should be tomorrow's. New Year's Eve now keeps its gold, white and lavender look with a gentle twinkle and the COUNTDOWN TO 2027 card (stars instead of fireworks). The midnight countdown is the first burst, and New Year's Day keeps the fireworks and confetti.

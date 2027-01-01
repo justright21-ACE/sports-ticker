@@ -424,6 +424,10 @@ def hsv_of(h):
     return round(hh * 360) % 360, round(s * 100)
 
 
+PARTY_COLS = ['b14cff', 'ff3fa4', '3f7bff', 'ffc23d', '20d3c2']     # (Dec 31, Jamie) party mode: purple, pink, blue, gold, teal
+MODE_VIBES = ('party', 'tv')                                          # party and TV mode ride on game mode: the same quiet (your teams still get through)
+
+
 GAME_VIBES = {                                                       # game mode's vibes (Dec 23): two colors, brightness %
     'neon': (['8a2be2', '00c8ff'], 45),                               # purple and cyan
     'stealth': (['0f6e64', '8a7a55'], 14),                            # dim teal and khaki (Assassin's Creed)
@@ -2638,6 +2642,7 @@ class Watcher:
         self.post = []                                                # postgame: your team's final, for the glow loop (win: ease back; loss: a slow fade)
         self.movie = 0                                                # movie night: no shows or glow until this time (0: off)
         self.game = None                                              # game mode (Dec 23): movie night's quiet, the lights in a vibe {vibe, name, cols}
+        self.mode_lit = False                                         # (Dec 31) party / TV mode has the lights (the beat may pulse them)
         self.game_rev = 0
         self.glow_said = ''                                          # the glow's last logged state
         self.mygames = {}                                             # your teams' games seen on the scoreboards (the home colors)
@@ -3068,8 +3073,50 @@ class Watcher:
                     continue
             await asyncio.sleep(1200)
 
+    def drift_sec(self):
+        """How often game / party mode's colors move on: party drift every 4 seconds, party beat never here (its own loop), TV mode never."""
+        v, g = self.mode_vibe(), self.game or {}
+        if v == 'party':
+            return 4 if g.get('style') != 'beat' else 10 ** 9
+        return 10 ** 9 if v == 'tv' else 30
+
+    async def party_beat(self):
+        """(Dec 31, Jamie) party mode's Beat: a gentle pulse at party tempo (party_bpm, 120), new colors every 8 beats. It waits for
+        a show (your team's touchdown) and for the lights to be off or on hold."""
+        from kasa import Module
+        n = 0
+        while True:
+            g = self.game or {}
+            if self.mode_vibe() != 'party' or g.get('style') != 'beat' or not getattr(self, 'mode_lit', False) or self.off or self.held() or self.bulbs.busy:
+                await asyncio.sleep(1)
+                continue
+            beat = 60.0 / max(60, min(180, float(self.cfg.get('party_bpm', 120))))
+            t0 = time.time()
+            ips = list(self.cfg['bulbs'])
+            order = {ip: i for i, ip in enumerate(self.bulbs.ordered(ips))}
+            pb = max(5, min(100, int(self.cfg.get('party_brightness', 70))))
+            up, ph = n % 2 == 0, n // 8
+
+            async def pulse(d):
+                if Module.Light not in d.modules:
+                    return
+                hh, sat = led_hsv(PARTY_COLS[(order.get(d.host, 0) * 2 + ph) % len(PARTY_COLS)])
+                await d.modules[Module.Light].set_hsv(hh, sat, pb if up else max(3, pb // 3), transition=80 if up else int(beat * 700))
+
+            try:
+                await asyncio.wait_for(self.bulbs._each(pulse, ips), timeout=beat * 2)
+            except Exception:
+                pass
+            n += 1
+            await asyncio.sleep(max(0.05, beat - (time.time() - t0)))
+
+    def mode_vibe(self):
+        """'party' or 'tv' while one of those modes is on, else ''."""
+        g = self.game or {}
+        return g.get('vibe') if self.movie and time.time() < self.movie and g.get('vibe') in MODE_VIBES else ''
+
     def nye_go(self, at, label):
-        if self.movie and time.time() < self.movie:
+        if self.movie and time.time() < self.movie and not self.mode_vibe():   # (party and TV mode count down too)
             log('skipped (movie night / game mode):', label)
             return
         self.seq += 1
@@ -3677,11 +3724,30 @@ class Watcher:
         sports: the team you're playing as (picked on the remote); or a vibe from GAME_VIBES."""
         from kasa import Module
         g = self.game or {}
+        order = {ip: i for i, ip in enumerate(self.bulbs.ordered(list(ips)))}
+        if g.get('vibe') in MODE_VIBES:                               # (Dec 31, Jamie) party: each light its own party color, drifting to the next;
+            strip = set(self.bulbs.glow_ips())                        # TV mode: a low warm glow behind the TV, the bar lights warm and soft
+            pb = max(5, min(100, int(self.cfg.get('party_brightness', 70))))
+
+            async def mpaint(d):
+                if Module.Light not in d.modules:
+                    return
+                if g['vibe'] == 'party':
+                    c, b = PARTY_COLS[(order.get(d.host, 0) * 2 + phase) % len(PARTY_COLS)], pb
+                else:
+                    c, b = 'ffb070', int(self.cfg.get('tv_strip', 18)) if d.host in strip else int(self.cfg.get('tv_bar', 30))
+                hh, sat = led_hsv(c)
+                if not d.is_on:
+                    await d.modules[Module.Light].set_hsv(hh, sat, 1)
+                    await d.turn_on()
+                await d.modules[Module.Light].set_hsv(hh, sat, max(1, min(100, b)), transition=ms)
+
+            await self.bulbs._each(mpaint, ips)
+            return
         if g.get('vibe') == 'sports' and g.get('cols'):
             cols, bri = g['cols'], int(self.cfg.get('game_brightness', 40))
         else:
             cols, bri = GAME_VIBES.get(g.get('vibe'), GAME_VIBES['neon'])
-        order = {ip: i for i, ip in enumerate(self.bulbs.ordered(list(ips)))}
 
         async def paint(d):
             if Module.Light not in d.modules:
@@ -3819,23 +3885,25 @@ class Watcher:
                         self.kept('movie', gold)
                         if self.game:
                             await self.game_paint(ips, phase)
-                            log('game mode: the lights to', self.game['vibe'], self.game.get('name') or '')
+                            log(({'party': 'party mode', 'tv': 'TV mode'}.get(self.mode_vibe()) or 'game mode') + ': the lights to', self.game['vibe'] + (' (%s)' % self.game['style'] if self.game.get('style') else ''), self.game.get('name') or '')
                         else:
                             await self.movie_dim(ips)
                             log('movie night: the lights ease down to gold')
                         painted, drift_at = self.game_rev, now
-                elif mv and gold is not None and not self.off and not self.bulbs.busy and (painted != self.game_rev or (self.game and now - drift_at > 30)):
+                        self.mode_lit = True
+                elif mv and gold is not None and not self.off and not self.bulbs.busy and (painted != self.game_rev or (self.game and now - drift_at > self.drift_sec())):
                     ips = list(self.cfg['bulbs'])                     # game mode: a new pick, or the slow drift (the colors trade places)
                     if painted == self.game_rev:
-                        phase ^= 1
+                        phase += 1                                    # (Dec 31: a count, so party mode walks through its five colors)
                     if self.game:
-                        await self.game_paint(ips, phase, 8000 if painted == self.game_rev else 3000)
+                        await self.game_paint(ips, phase, (3500 if self.mode_vibe() == 'party' else 8000) if painted == self.game_rev else 3000)
                     else:
                         await self.movie_dim(ips)
                     if painted != self.game_rev:
                         log('game mode:' if self.game else 'movie night:', 'the lights to', (self.game or {}).get('vibe', 'gold'), (self.game or {}).get('name') or '')
                     painted, drift_at = self.game_rev, now
                 elif not mv and gold is not None and not self.off and not self.bulbs.busy:
+                    self.mode_lit = False
                     await self.bulbs.restore_all(gold, int(float(self.cfg.get('movie_fade', 10)) * 1000), list(gold))
                     gold = None
                     self.kept('movie', drop=True)
@@ -3901,8 +3969,8 @@ class Watcher:
         if said == 'td' and not simple and self.cfg.get('clips', True) and clip_file(lg, team.get('abbreviation', '')):
             kind, cols2 = 'clip', clip_file(lg, team.get('abbreviation', ''))   # your own video for this team: the lights to its beat (Dec 16)
         label = '%s %s %s' % (lg.upper(), team.get('abbreviation', ''), what)
-        if self.movie and now < self.movie:
-            log('skipped (movie night):', label)
+        if self.movie and now < self.movie and not (prio == 0 and self.mode_vibe()):
+            log('skipped (%s):' % ({'party': 'party mode', 'tv': 'TV mode'}.get(self.mode_vibe()) or 'movie night'), label)   # (Dec 31: party and TV mode let your teams through)
             return
         gid = key.split(':')[0]
         aw, hm = self.games.get(gid, ('', ''))
@@ -4328,7 +4396,7 @@ class Watcher:
                 g = None
                 if self.movie and m.get('kind') == 'game':                # game mode: the same quiet, its own lights and marquee
                     vibe = str(m.get('vibe') or 'neon')
-                    if vibe not in GAME_VIBES and vibe != 'sports':
+                    if vibe not in GAME_VIBES and vibe != 'sports' and vibe not in MODE_VIBES:
                         vibe = 'neon'
                     t = m.get('team') if isinstance(m.get('team'), dict) else {}
                     cols = [c.lstrip('#').lower() for c in (t.get('c') or []) if re.match(r'^#?[0-9a-fA-F]{6}$', str(c))][:2]
@@ -4336,6 +4404,8 @@ class Watcher:
                         vibe = 'neon'
                     g = {'vibe': vibe, 'name': str(t.get('name') or '')[:40] if vibe == 'sports' else '',
                          'short': str(t.get('short') or '')[:24] if vibe == 'sports' else '', 'cols': (cols * 2)[:2] if vibe == 'sports' else []}
+                    if vibe == 'party':                               # (Dec 31) Drift or Beat, picked on the remote
+                        g['style'] = 'beat' if m.get('style') == 'beat' else 'drift'
                 if g != self.game:
                     self.game = g
                     self.game_rev += 1
@@ -5332,7 +5402,7 @@ async def cmd_run():
         log('sound: on (%s, volume %s)%s' % (cfg.get('sound_mode', 'all'), cfg.get('sound_volume', 9), '' if w.sound.tools() else ' but the Termux:API tools are missing: pkg install termux-api'))
     jobs = [('the score checks', w.poll), ('the light shows', w.shows), ('records', w.records), ('updates', w.updates), ('the remote', w.remote), ('Ronaldo', w.cr7),
             ('fights', w.fights), ('Illinois', w.illinois), ('the NFL table', w.nfl_table), ('the glow', w.glow_loop), ('trackers', w.trackers),
-            ('milestones', w.milestones), ('New Year', w.nye), ('away hours', w.away_loop), ('2005 replay', w.replay_loop), ('sound', w.sound_loop), ('the health check', w.health), ('the bar switch', w.bar_switch), ('the TV checks', w.tvs_loop), ('the finder', w.finder), ('the dress rehearsal', w.reh_loop)]
+            ('milestones', w.milestones), ('New Year', w.nye), ('party beat', w.party_beat), ('away hours', w.away_loop), ('2005 replay', w.replay_loop), ('sound', w.sound_loop), ('the health check', w.health), ('the bar switch', w.bar_switch), ('the TV checks', w.tvs_loop), ('the finder', w.finder), ('the dress rehearsal', w.reh_loop)]
     await asyncio.gather(*[supervise(w, nm, fn) for nm, fn in jobs])
 
 

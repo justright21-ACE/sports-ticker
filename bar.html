@@ -97,6 +97,11 @@
   .rc .bc .w { font-size: 2.6rem; color: #e8dcc4; margin-top: .4rem; }
   .rc .bc .s { position: absolute; right: 3rem; top: 2.8rem; font-size: 2.8rem; font-weight: 700; color: #c9b597; }
   .mn { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #0b0a08; color: #f6e8c8; }
+  /* (Dec 31, Jamie) TV mode: dim and still */
+  .tvamb { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #05070d; color: #7f89a1; text-align: center; padding-top: 22vh; }
+  .tvamb .tc { font-size: 17vh; line-height: 1; font-weight: 800; color: #98a1b6; } .tvamb .td { margin-top: 1vh; font-size: 3vh; font-weight: 700; letter-spacing: .4vw; }
+  .tvamb .tw { margin-top: 2vh; font-size: 3.2vh; color: #8d97ad; } .tvamb .tg { margin-top: 4vh; font-size: 2.7vh; line-height: 4.4vh; font-weight: 600; color: #717c94; }
+  .tvamb .tg b { display: block; font-size: 2.1vh; letter-spacing: .45vw; color: #5d6880; margin-bottom: .6vh; } .tvamb .tg .me { color: #a7b0c4; }
   .mn .top { display: flex; align-items: baseline; padding: 4.4rem 7rem 0; }
   .mn .top h1 { font-size: 8.4rem; letter-spacing: .6rem; color: #f3d9a4; }
   .mn .top h1 small { display: block; font-family: Inter, sans-serif; font-size: 2.6rem; font-weight: 600; letter-spacing: .8rem; margin-bottom: .4rem; opacity: .85; }
@@ -984,9 +989,21 @@ function tdShotHTML() {
     (w ? '<div class="smk">Try it smoked &middot; ' + smokeName(w) + ' wood</div>' : '') +
     '<div class="why">For the ' + esc(T.nm) + ' touchdown, until ' + clock(T.until) + '.</div></div></div></div>';
 }
+function tvAmbHTML() {                                 // (Dec 31) TV mode: the clock, the date, the weather, tonight's games (yours first)
+  var d = new Date(), D = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'], M = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
+  var G = S.games.filter(function (g) { return g.state === 'in' || (g.state === 'pre' && g.t - now() < 12 * 3600000) || (g.state === 'post' && now() - g.t < 8 * 3600000); });
+  G.sort(function (a, b) { return ((b.fav ? 10 : 0) - (a.fav ? 10 : 0)) || ({ in: 0, pre: 1, post: 2 }[a.state] - { in: 0, pre: 1, post: 2 }[b.state]) || a.t - b.t; });
+  var rows = G.slice(0, 6).map(function (g) {
+    var tx = g.state === 'pre' ? g.a.ab + ' at ' + g.h.ab + ' \u00b7 ' + clock(g.t) : g.a.ab + ' ' + g.a.sc + ' \u00b7 ' + g.h.ab + ' ' + g.h.sc + ' ' + (g.state === 'post' ? 'FINAL' : String(g.detail || '').toUpperCase());
+    return '<div' + (g.fav ? ' class="me"' : '') + '>' + esc(tx) + '</div>'; }).join('');
+  return '<div class="tvamb"><div class="tc">' + clock(d.getTime()) + '</div><div class="td">' + D[d.getDay()] + ' \u00b7 ' + M[d.getMonth()] + ' ' + d.getDate() + '</div>' +
+    (S.wx ? '<div class="tw">' + S.wx.t + '\u00b0 \u00b7 ' + esc(S.wx.w) + '</div>' : '') + (rows ? '<div class="tg"><b>TONIGHT</b>' + rows + '</div>' : '') + '</div>';
+}
 function plan() {
   var sb = sbPages(), feat = featHTML() ? [{ key: 'feat', dur: 20, html: featHTML }] : [], menu = menuPages(), F = facts(), fact = [];
   var tds = tdShotHTML() ? [{ key: 'tdshot', dur: 15, html: tdShotHTML }] : [];   // (Dec 30) the touchdown shot leads, 5 minutes
+  if (MODE === 'tv') return [{ key: 'tvamb', dur: 60, html: tvAmbHTML }];   // (Dec 31) TV mode: dim and still (your team's touchdown still celebrates)
+  if (MODE === 'party') { var pm = [].concat(tds, barName() ? [{ key: 'sign', dur: 20, html: signHTML }] : [], feat, menu); if (pm.length) return pm; }   // party: the sign, the drinks, the menu
   if (held() && (feat.length || menu.length)) return [].concat(tds, feat, menu);
   var PK = packFacts();
   if (F.length || PK.length) fact.push({ key: 'fact', dur: 16, html: function () {        // (every other turn one from the fact pack, Dec 22)
@@ -1261,7 +1278,12 @@ function say() {
   try { var x = new XMLHttpRequest(); x.open('POST', NTFY + TOPIC, true); x.send(JSON.stringify({ cmd: 'here', from: ID, hp: hp, screen: 'bar', name: NAME, showing: held() ? 'Drink menu (held)' : show, held: hd, pour: pour })); } catch (e) {}
 }
 function onMsg(m) {
-  if (m && m.cmd === 'here' && m.from === 'lights' && m.away !== undefined) { var was = awayNow(); AWAY = { on: !!m.away, at: now() }; if (was && !m.away) refresh(); return; }   // (Dec 27) away hours
+  if (m && m.cmd === 'here' && m.from === 'lights' && m.away !== undefined) {
+    var was = awayNow(); AWAY = { on: !!m.away, at: now() }; if (was && !m.away) refresh();   // (Dec 27) away hours
+    var md = m.movie && m.movie > now() && m.game && (m.game.vibe === 'party' || m.game.vibe === 'tv') && (!m.mscreens || m.mscreens.indexOf('bar') >= 0) ? m.game.vibe : '';
+    if (md !== MODE) { MODE = md; cyc = []; ci = 0; next(); }        // (Dec 31) party / TV mode: the bar screen's own loop
+    return;
+  }
   if (!m || !m.cmd || m.cmd === 'here') return;
   if (m.cmd === 'ping') return setTimeout(say, 300 + Math.random() * 2000);
   if (m.cmd === 'reload' && (!m.to || m.to === 'all' || m.to === 'bar') && (!m.time || m.time > now() - 60000)) return window.location.reload();
@@ -1291,6 +1313,7 @@ setInterval(function () { if (TOPIC && S.heard && now() - S.heard > (HUB ? 70000
 /* ---------- go ---------- */
 /* (Dec 27, Jamie) Away hours (weekdays 1 AM to 6 PM, the tablet decides): scores every 5 minutes, not every 20-60 s. */
 var AWAY = { on: false, at: 0 }, refAt = 0;
+var MODE = '';                                        // (Dec 31, Jamie) 'party' or 'tv' from the tablet, or ''
 function awayNow() { return AWAY.on && now() - AWAY.at < 30 * 60000; }
 function refresh() { if (awayNow() && now() - refAt < 295000) return; refAt = now(); loadGames(redraw); }
 loadBar(); loadWx(); loadTrk(); loadPack(); loadStand(); loadNext(); loadRace(); listen();

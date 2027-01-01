@@ -288,6 +288,32 @@
   #movie { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2147483000; overflow: hidden; color: #b8974f; text-align: center;
            background: #040303; background: radial-gradient(ellipse at 50% 45%, #16110a 0%, #060504 60%, #030303 100%); font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; }
   #movie .A { font-family: 'Anton', Impact, 'Arial Narrow', sans-serif; font-weight: normal; }
+  /* (Dec 31, Jamie) party mode: drifting party colors, a big clock, the bar open, scores small along the bottom */
+  #movie .pty { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; background: #0b0618; }
+  #movie .pty i { position: absolute; width: 72vw; height: 72vw; border-radius: 50%; opacity: .6; -webkit-animation: ptyA 18s ease-in-out infinite alternate; animation: ptyA 18s ease-in-out infinite alternate; }
+  #movie .pty .p1 { left: -22vw; top: -34vw; background: radial-gradient(circle, rgba(177,76,255,.95) 0%, rgba(177,76,255,0) 66%); }
+  #movie .pty .p2 { right: -26vw; top: -12vw; background: radial-gradient(circle, rgba(255,63,164,.9) 0%, rgba(255,63,164,0) 66%); -webkit-animation-name: ptyB; animation-name: ptyB; -webkit-animation-duration: 23s; animation-duration: 23s; }
+  #movie .pty .p3 { left: 6vw; bottom: -46vw; background: radial-gradient(circle, rgba(63,123,255,.9) 0%, rgba(63,123,255,0) 66%); -webkit-animation-duration: 27s; animation-duration: 27s; }
+  #movie .pty .p4 { right: -4vw; bottom: -50vw; background: radial-gradient(circle, rgba(32,211,194,.7) 0%, rgba(32,211,194,0) 66%); -webkit-animation-name: ptyB; animation-name: ptyB; -webkit-animation-duration: 31s; animation-duration: 31s; }
+  #movie .pty .p5 { left: 34vw; top: 18vh; width: 36vw; height: 36vw; background: radial-gradient(circle, rgba(255,194,61,.45) 0%, rgba(255,194,61,0) 66%); -webkit-animation-duration: 15s; animation-duration: 15s; }
+  @-webkit-keyframes ptyA { from { -webkit-transform: translate(0,0) scale(1); } to { -webkit-transform: translate(13vw,9vh) scale(1.18); } }
+  @keyframes ptyA { from { transform: translate(0,0) scale(1); } to { transform: translate(13vw,9vh) scale(1.18); } }
+  @-webkit-keyframes ptyB { from { -webkit-transform: translate(0,0) scale(1); } to { -webkit-transform: translate(-15vw,11vh) scale(.88); } }
+  @keyframes ptyB { from { transform: translate(0,0) scale(1); } to { transform: translate(-15vw,11vh) scale(.88); } }
+  #movie .pmc { color: #fff; }
+  #movie .pmk { color: #ffc23d; }
+  #movie .pck { font-size: 24vh; line-height: 1; font-weight: 900; letter-spacing: -.3vw; text-shadow: 0 0 5vh rgba(255,255,255,.3); }
+  #movie .psub { margin-top: 1vh; font-size: 3.4vh; font-weight: 800; letter-spacing: .5vw; color: #ffd9f0; }
+  #movie .ppour { margin-top: 2.2vh; font-size: 2.8vh; font-weight: 700; letter-spacing: .35vw; color: #d4c6ff; } #movie .ppour b { color: #ffc23d; }
+  #movie .pscr { position: absolute; left: 3vw; right: 3vw; bottom: 3.2vh; font-size: 2.7vh; font-weight: 700; color: rgba(255,255,255,.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #movie .pscr i { font-style: normal; margin: 0 1.6vw; color: #ffc23d; }
+  /* (Dec 31, Jamie) TV mode: dim and still: the clock, the date, the weather, tonight's games */
+  #movie .tvc { color: #7f89a1; }
+  #movie .tck { font-size: 17vh; line-height: 1; font-weight: 800; color: #98a1b6; }
+  #movie .tsub { margin-top: 1vh; font-size: 3vh; font-weight: 700; letter-spacing: .4vw; }
+  #movie .twx { margin-top: 2vh; font-size: 3.2vh; font-weight: 600; color: #8d97ad; }
+  #movie .tgl { margin-top: 4vh; font-size: 2.7vh; line-height: 4.4vh; font-weight: 600; color: #717c94; }
+  #movie .tgl b { display: block; font-size: 2.1vh; letter-spacing: .45vw; color: #5d6880; margin-bottom: .6vh; } #movie .tgl .me { color: #a7b0c4; }
   /* game mode: a game about to start (Dec 24), over the marquee on the matchup screen */
   #kso { display: none; position: fixed; top: 6.5vh; left: 5vw; right: 5vw; z-index: 2147483100; font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; color: #fff;
          background: #0d0b16; border: 0.35vh solid #f5b800; border-radius: 2vh; box-shadow: 0 0 6vh rgba(245,184,0,.35); animation: ksp 1.6s ease-in-out infinite alternate; }
@@ -7407,6 +7433,7 @@ function lightsMsg(m) {
   lights.last = { m: m, at: new Date().getTime() };
   var x = lightsGame(m);
   if (!x || lightsBusy(x.g)) return;
+  if (modeOn()) { modeBreak = new Date().getTime() + (CONFIG.view === 'matchup' ? CONFIG.lightsHoldSec : CONFIG.lightsMainSec || 45) * 1000; movieDraw(); }   // (Dec 31)
   if (CONFIG.view === 'matchup') {
     if (CONFIG.muTeam) return;                                         // a screen pinned to one team (?team=) stays on it
     if (muRzSeason() && muOnBigTV(x)) return;                          // your team scored: it's on the big TV; the red zone screen keeps going
@@ -7722,9 +7749,75 @@ function gamePad(px, c1, c2) {
     '<path d="M50 44 L50 72 M36 58 L64 58" stroke-width="9"/><circle cx="142" cy="48" r="7" fill="' + c2 + '" stroke="' + c2 + '"/><circle cx="158" cy="64" r="7" fill="' + c2 + '" stroke="' + c2 + '"/><circle cx="126" cy="64" r="7" stroke="' + c2 + '"/><circle cx="142" cy="80" r="7" stroke="' + c2 + '"/>' +
     '<path d="M86 52 L96 52 M104 52 L114 52" stroke-width="5" stroke-opacity=".6"/></svg>';
 }
+/* (Dec 31, Jamie) party mode and TV mode: game mode's quiet (only your teams' moments get through), each with its own screen */
+var MODE_V = { party: 1, tv: 1 }, modeBreak = 0, modeWxAt = 0, MODE_WX = null;
+var MODE_WXW = { 0: 'Clear', 1: 'Mostly clear', 2: 'Partly cloudy', 3: 'Cloudy', 45: 'Fog', 48: 'Fog', 51: 'Drizzle', 53: 'Drizzle', 55: 'Drizzle', 61: 'Light rain', 63: 'Rain', 65: 'Heavy rain',
+  66: 'Freezing rain', 67: 'Freezing rain', 71: 'Light snow', 73: 'Snow', 75: 'Heavy snow', 77: 'Snow', 80: 'Showers', 81: 'Showers', 82: 'Heavy showers', 85: 'Snow showers', 86: 'Snow showers', 95: 'Thunderstorms', 96: 'Thunderstorms', 99: 'Thunderstorms' };
+function modeOn() { return !!(movie.on && movie.game && MODE_V[movie.game.vibe]); }
+function modeWx() {                                   // Chicago's weather (the city, as the bar screen uses), every 15 minutes while a mode is on
+  var now = new Date().getTime();
+  if (now - modeWxAt < 15 * 60000) return; modeWxAt = now;
+  getJSON('https://api.open-meteo.com/v1/forecast?latitude=41.88&longitude=-87.63&current=temperature_2m,weather_code&temperature_unit=fahrenheit&timezone=auto', function (err, d) {
+    var c = d && d.current; if (c) { var fresh = !MODE_WX; MODE_WX = { t: Math.round(c.temperature_2m), w: MODE_WXW[c.weather_code] || '' }; if (fresh && modeOn()) movieDraw(); }
+  });
+}
+function modeGames(n) {                               // your teams first, then what's on, then what's coming tonight, then tonight's finals
+  var L = ['nfl', 'ncaaf', 'nba', 'nhl', 'ncaab', 'mlb', 'wnba'], out = [], now = new Date().getTime(), i, j;
+  for (i = 0; i < L.length; i++) {
+    var G = (state.data[L[i]] && state.data[L[i]].games) || [], fv = favList(L[i]);
+    for (j = 0; j < G.length; j++) {
+      var g = G[j], t = parseDate(g.date).getTime(), fin = isFinal(g);
+      if (!g.live && !fin && (t - now > 12 * 3600000 || t < now - 6 * 3600000)) continue;
+      if (fin && now - t > 8 * 3600000) continue;
+      var me = inList(fv, String(g.teams.away.abbreviation).toUpperCase()) || inList(fv, String(g.teams.home.abbreviation).toUpperCase());
+      out.push({ g: g, me: me, k: (me ? 0 : 10) + (g.live ? 0 : (fin ? 6 : 3)), t: t });
+    }
+  }
+  out.sort(function (a, b) { return a.k - b.k || a.t - b.t; });
+  return out.slice(0, n);
+}
+function modeLine(x) {
+  var g = x.g, a = g.teams.away.abbreviation, h = g.teams.home.abbreviation;
+  if (g.live || isFinal(g)) return esc(a + ' ' + scoreOf(g, 'away') + ' \u00b7 ' + h + ' ' + scoreOf(g, 'home') + ' ' + (isFinal(g) ? 'FINAL' : String(g.detail || g.status || '').toUpperCase()));
+  return esc(a + ' at ' + h + ' \u00b7 ' + timeStr(parseDate(g.date)));
+}
+function modeSub(d) {                                 // party: New Year's Eve counts down to midnight; otherwise the day and date
+  if (d.getMonth() === 11 && d.getDate() === 31 && d.getHours() >= 18) {
+    var m = Math.ceil((new Date(d.getFullYear() + 1, 0, 1).getTime() - d.getTime()) / 60000), hh = Math.floor(m / 60);
+    return "NEW YEAR'S EVE \u00b7 " + (hh ? hh + (hh > 1 ? ' HOURS ' : ' HOUR ') : '') + (m % 60) + ' MIN TO ' + (d.getFullYear() + 1);
+  }
+  return (DAYS_FULL[d.getDay()] + ' \u00b7 ' + MONTHS_FULL[d.getMonth()] + ' ' + d.getDate()).toUpperCase();
+}
+var DAYS_FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function modeHTML(v) {
+  var d = new Date(), e = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }, G, i, h;
+  modeWx();
+  if (v === 'party') {
+    G = modeGames(6);
+    h = '<div class="pty"><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i><i class="p5"></i></div>' +
+      '<div class="mvc pmc" id="mvc"><div class="pmk">' + movieSVG(10) + '</div><div class="pck" id="mdclk">' + timeStr(d) + '</div><div class="psub" id="mdsub">' + modeSub(d) + '</div>' +
+      '<div class="ppour">' + (movie.pour ? 'NOW POURING <b>' + e(String(movie.pour).toUpperCase()) + '</b>' : 'THE BAR IS OPEN') + '</div></div>';
+    if (G.length) h += '<div class="pscr">' + G.map(modeLine).join('<i>\u2022</i>') + '</div>';
+    return h;
+  }
+  G = modeGames(6);
+  var rows = ''; for (i = 0; i < G.length; i++) rows += '<div' + (G[i].me ? ' class="me"' : '') + '>' + modeLine(G[i]) + '</div>';
+  return '<div class="mvc tvc" id="mvc"><div class="tck" id="mdclk">' + timeStr(d) + '</div><div class="tsub" id="mdsub">' + (DAYS_FULL[d.getDay()] + ' \u00b7 ' + MONTHS_FULL[d.getMonth()] + ' ' + d.getDate()).toUpperCase() + '</div>' +
+    (MODE_WX ? '<div class="twx">' + MODE_WX.t + '\u00b0 \u00b7 ' + e(MODE_WX.w) + ' in Chicago</div>' : '') + (rows ? '<div class="tgl"><b>TONIGHT</b>' + rows + '</div>' : '') + '</div>';
+}
+setInterval(function () {                             // the clock and the countdown line every 5 s; the rest (scores, weather) every minute
+  try {
+    if (!modeOn() || !$('movie') || $('movie').style.display !== 'block') return;
+    var d = new Date(), c = $('mdclk'), sb = $('mdsub');
+    if (c) c.innerHTML = timeStr(d);
+    if (sb && movie.game.vibe === 'party') sb.innerHTML = modeSub(d);
+    if (d.getTime() - (modeHTML.at || 0) > 60000) { modeHTML.at = d.getTime(); movieDraw(); }
+  } catch (e) {}
+}, 5000);
 function gameHTML() {
   var e = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
   var g = movie.game || {}, lk = GAME_LOOK[g.vibe] || GAME_LOOK.neon, c1 = lk[0], c2 = lk[1], sub = lk[2];
+  if (MODE_V[g.vibe]) return modeHTML(g.vibe);
   if (g.vibe === 'sports' && g.cols && g.cols.length) {
     var lum = function (x) { x = String(x || '000000').replace('#', ''); return 0.299 * parseInt(x.substr(0, 2), 16) + 0.587 * parseInt(x.substr(2, 2), 16) + 0.114 * parseInt(x.substr(4, 2), 16); };
     var A = g.cols[0], B = g.cols[1] || g.cols[0]; if (lum(B) > lum(A)) { var t = A; A = B; B = t; }   // the brighter team color leads (the Bears' orange, not the navy)
@@ -7773,10 +7866,11 @@ function movieDrift() {
    rotation, red zone and all) so nothing's missed; with nothing live it shows the GAME NIGHT marquee. Checked every 15 s.
    Silent either way (no touchdown video or sound, as before); the other screens keep the marquee. ?gmlive=0 off */
 function movieOut() {                // (Dec 29, Jamie) the sign steps aside: game mode's live games on the matchup screen, or a game you sent to this screen
-  return gmLive() || !!(movie.on && rm.pin && !rm.pin.reh && rmNow() < rm.pin.until && rmPinned());   // (Dec 30: only while the game you sent is still there to show)
+  return gmLive() || !!(movie.on && rm.pin && !rm.pin.reh && rmNow() < rm.pin.until && rmPinned()) ||   // (Dec 30: only while the game you sent is still there to show)
+    (modeOn() && new Date().getTime() < modeBreak);                  // (Dec 31) party / TV mode: your team's moment (the lights only send yours) gets the screen
 }
 function gmLive() {
-  if (CONFIG.view !== 'matchup' || CONFIG.statsView || !movie.on || !movie.game || /[?&]gmlive=0/.test(window.location.search)) return false;
+  if (CONFIG.view !== 'matchup' || CONFIG.statsView || !movie.on || !movie.game || MODE_V[movie.game.vibe] || /[?&]gmlive=0/.test(window.location.search)) return false;   // (party / TV mode: the visuals stay up)
   try { var A = muAll(); for (var i = 0; i < A.length; i++) { var g = A[i].g; if (g && g.live && !isFinal(g) && !g.reh) return true; } } catch (e) {}
   return false;
 }
@@ -20180,6 +20274,7 @@ if (CONFIG.recTest) setTimeout(function () {                    // ?rectest=<hea
   recNext();
 }, 7000);
 verCheck(); setInterval(verCheck, 5 * 60000);
+if (/[?&]game=(party|tv)\b/.test(window.location.search)) { movie.on = true; movie.game = { vibe: RegExp.$1, style: 'drift' }; movie.pour = 'Old Fashioned'; }   // (Dec 31) a preview
 if (/[?&]game=(neon|stealth|battle|sports)/.test(window.location.search)) { movie.pour = 'Old Fashioned'; movie.on = true; movie.game = { vibe: RegExp.$1, name: 'Chicago Bears', short: 'Bears', cols: ['0b162a', 'c83803'] }; movieDraw(); }
 if (/[?&]movie=1/.test(window.location.search)) { movie.name = 'The Den on Main'; movie.pour = 'Old Fashioned'; movie.on = true; movieDraw(); }
 if (CONFIG.fastRefreshSec) setInterval(fastRefresh, (CONFIG.view === 'matchup' && CONFIG.fastSideSec ? CONFIG.fastSideSec : CONFIG.fastRefreshSec) * 1000);   // Bears / USC live: every 10 s (the side screens, showing the game: every 5 s, Dec 17)
