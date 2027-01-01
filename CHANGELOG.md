@@ -7,6 +7,12 @@ The short guide is in [README.md](README.md); every option, always current, is o
 
 - Added TV crews for 20 games, Dec 30 2026 to Jan 4 2027 (NFL Week 17 and the College Football Playoff quarterfinals); dropped games before Dec 29.
 
+## Jan 01 2027: Eliminated teams marked on the standings
+
+Jamie: the standings should show which teams are eliminated.
+
+- Every standings page, every sport: an eliminated team gets a small red **e** after its name (ESPN's mark), and its name and numbers go gray, so the live teams stand out. The green clinch letters are unchanged.
+
 ## Jan 01 2027: College football award winners end with New Year's Eve
 
 Jamie: drop the 2026 award winners now; from here on the page goes away after New Year's Eve.

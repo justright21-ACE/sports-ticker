@@ -956,7 +956,9 @@
   .pic .strow.out { opacity: 0.62; }
   .pic .sc.pr { width: 7.5em; text-align: right; font-size: 0.8em; color: #9FA9BD; font-weight: 700; letter-spacing: 0.05vw; }
   .pic .strow .sn { width: 2.6em; }
-  .stand .clx { font-size: 0.7em; color: #4fd47f; margin-left: 0.4vw; vertical-align: 0.3em; }   /* (Jan 1 2027) the division pages too, every sport */
+  .stand .clx { font-size: 0.7em; color: #4fd47f; margin-left: 0.4vw; vertical-align: 0.3em; }
+  .stand .clx.cle { color: #ff6b6b; }
+  .stand .strow.elim .stt, .stand .strow.elim .scs .sc { color: #8d96ad; }   /* (Jan 1 2027) the division pages too, every sport */
   .pic .plv { font-size: 0.62em; margin-left: 0.6vw; padding: 0 0.4em; border-radius: 0.3em; vertical-align: 0.25em; background: #3a4254; color: #fff; }
   .pic .plv.w { background: #1f7a43; } .pic .plv.l { background: #8a2430; }
   .pic .pmv { font-size: 0.62em; margin-left: 0.5vw; vertical-align: 0.25em; } .pic .pmv.up { color: #4fd47f; } .pic .pmv.dn { color: #ff6b6b; }
@@ -18330,8 +18332,12 @@ function nflClinchLines() {
   return out;
 }
 /* (Jan 1 2027, Jamie) ESPN's clinch marks on every standings page in every sport, not just the playoff picture:
-   x playoff spot, y division, z bye / conference's best, * home field / league's best, w wild card (MLB), p Presidents' Trophy (NHL) */
-function clinchMark(r) { var c = String((r && r.clinch) || '').toLowerCase(); return /^[xyz*wp]$/.test(c) ? '<b class="clx">' + esc(c) + '</b>' : ''; }
+   x playoff spot, y division, z bye / conference's best, * home field / league's best, w wild card (MLB), p Presidents' Trophy (NHL), e eliminated */
+function clinchMark(r) {                              // (Jan 1 2027, Jamie: and the eliminated teams: a red e, the name dimmed)
+  var c = String((r && r.clinch) || '').toLowerCase();
+  return /^[xyz*wp]$/.test(c) ? '<b class="clx">' + esc(c) + '</b>' : (c === 'e' ? '<b class="clx cle">e</b>' : '');
+}
+function elimRow(r) { return String((r && r.clinch) || '').toLowerCase() === 'e'; }
 function standHTML(lg, scr) {
   var boxes = scr.boxes, cols = [], i, favs = favList(lg), head = STAND_HEAD[lg] || STAND_HEAD.nba;
   // lay out the tables: one table splits into two columns; 3 tables side by side; otherwise 2 columns
@@ -18362,7 +18368,7 @@ function standHTML(lg, scr) {
       for (var r = 0; r < bx.rows.length; r++) {
         var row = bx.rows[r], t = row.team, fav = inList(favs, String(t.abbreviation).toUpperCase()), rk = lg === 'ncaaf' ? apRank(t, lg) : 0, cc = '';
         for (var k2 = 0; k2 < row.cols.length; k2++) cc += '<span class="sc' + (k2 === 0 ? ' w' : (head[k2] === 'GP' || head[k2] === 'GB' ? ' n' : (head[k2] === 'OVERALL' ? ' x' : ''))) + '">' + esc(row.cols[k2]) + '</span>';
-        html += '<div class="strow' + (fav ? ' fav' : '') + '" style="height:' + em + ';line-height:' + em + '">' +
+        html += '<div class="strow' + (fav ? ' fav' : '') + (elimRow(row) ? ' elim' : '') + '" style="height:' + em + ';line-height:' + em + '">' +
           '<span class="sn">' + ((bx.start || 0) + r + 1) + '</span>' + logoHTML(t, lg) + (rk ? '<span class="srk">' + rk + '</span>' : '') +
           '<span class="stt">' + esc(t.name || t.abbreviation) + clinchMark(row) + '</span><span class="scs">' + cc + '</span></div>';
       }
