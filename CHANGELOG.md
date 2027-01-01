@@ -7,6 +7,12 @@ The short guide is in [README.md](README.md); every option, always current, is o
 
 - Added TV crews for 20 games, Dec 30 2026 to Jan 4 2027 (NFL Week 17 and the College Football Playoff quarterfinals); dropped games before Dec 29.
 
+## Jan 01 2027: College football award winners end with New Year's Eve
+
+Jamie: drop the 2026 award winners now; from here on the page goes away after New Year's Eve.
+
+- The award winners screens (THE BIG WINNERS and the rest) now run in December only, from the time 8 or more winners are in through Dec 31. They used to stay through the end of January. Nothing else in the college rotation changes. `?awards=0` still turns them off early.
+
 ## Jan 01 2027: Clinch marks on the division standings, every sport
 
 Jamie: the x / y marks only showed on the playoff picture; they belong on the division pages too, in every sport.

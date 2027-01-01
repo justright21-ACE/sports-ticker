@@ -3704,7 +3704,7 @@ var CONFIG = {
   cfpBracket: true,      // once the CFP rankings are out: a 12-team CFP bracket screen before the Top 25 (?cfpbracket=0 off)
   gameSkin: false,       // bowl season (Dec 13 - the title game): college football game screens in a video-game style: GAME DAY before kickoff, big team panels, momentum, a score bar, the scoring drive. Off since Dec 18 at Jamie's request: the usual football screens (?gameskin=1 on)
   postOnly: true,        // once a league's playoffs start: its playoff screens instead of the regular season's standings, Top 25, power rankings and stat leaders (?postonly=0 off)
-  cfbAwards: true,       // December and January: the season's college football award winners, with their pictures (?awards=0 off)
+  cfbAwards: true,       // December, through New Year's Eve: the season's college football award winners, with their pictures (?awards=0 off)
   hubScores: true,       // one trigger (Dec 14): whoever sees a football score first (the tablet or a TV) tells the others through the tablet, so the screens and the lights go together (?hubscores=0 off)
   sbParty: true,         // Super Bowl night (3 hours before kickoff to an hour after the final): the main TV stays on the Super Bowl, with its own screens and bigger scoring moments (?sbparty=0 off)
   sbHalftime: { 2027: 'Jay-Z' },   // the halftime show by the Super Bowl's year (NFL.com, Dec 2026), on the Super Bowl screens
@@ -9980,14 +9980,14 @@ function loadBowls(cb) {
    The season's award winners, from ESPN's own awards list (the Heisman, Maxwell, Walter Camp, Davey O'Brien, Doak Walker,
    Biletnikoff, Mackey, Rimington, Outland, Lombardi, Bednarik, Nagurski, Butkus, Thorpe, Lott, Unitas, Hornung, Groza,
    Ray Guy, Burlsworth, Campbell, Wuerffel, Coach of the Year...), each winner's ESPN photo and school. In the college
-   rotation from the time 8 or more are in until the end of January: THE BIG WINNERS (everyone who won two or more,
+   rotation from the time 8 or more are in through New Year's Eve (Jamie, Jan 1 2027; was the end of January): THE BIG WINNERS (everyone who won two or more,
    the Heisman winner first, with the Heisman photo when there is one), then the rest, 8 to a screen. Read twice a day
    (kept on the TV between). ?awards=0 off */
 var awd = { at: 0, season: 0, list: [] }, AWD_KEY = 'fcw_awards';
 try { var aw0 = JSON.parse(window.localStorage.getItem(AWD_KEY)); if (aw0 && aw0.list) awd = aw0; } catch (e) {}
 var AWD_ORDER = ['heisman', 'maxwell', 'walter camp', "davey o'brien", 'doak walker', 'biletnikoff', 'mackey', 'rimington', 'outland', 'lombardi', 'bednarik',
                  'nagurski', 'butkus', 'thorpe', 'lott', 'unitas', 'hornung', 'groza', 'ray guy', 'burlsworth', 'campbell', 'wuerffel', 'home depot', 'teevens'];
-function awdSeason() { var n = new Date(); return n.getMonth() === 11 ? n.getFullYear() : (n.getMonth() === 0 ? n.getFullYear() - 1 : 0); }
+function awdSeason() { var n = new Date(); return n.getMonth() === 11 ? n.getFullYear() : 0; }   // (Jan 1 2027, Jamie) December only: gone after New Year's Eve
 function awdRank(nm) { nm = String(nm).toLowerCase(); for (var i = 0; i < AWD_ORDER.length; i++) if (nm.indexOf(AWD_ORDER[i]) >= 0) return i; return 99; }
 function awdCoach(a) { return /coach|teevens|home depot/i.test(String(a.what || '') + ' ' + String(a.award || '')); }
 function awdWiki(name, cb) {                         // a coach's photo: his Wikipedia article's picture (a football coach's article only)
@@ -10072,7 +10072,7 @@ function awdPeople() {                             // one entry per person, thei
 }
 function awardPages() {
   var n = new Date(), P = [];
-  if (!CONFIG.cfbAwards || CONFIG.view === 'matchup' || awd.season !== awdSeason() || awd.list.length < 8 || (n.getMonth() === 0 && n.getDate() > 31)) return P;
+  if (!CONFIG.cfbAwards || CONFIG.view === 'matchup' || awd.season !== awdSeason() || awd.list.length < 8) return P;
   var ppl = awdPeople(), multi = [], rest = [], i;
   for (i = 0; i < ppl.length; i++) (ppl[i].aw.length > 1 && multi.length < 4 ? multi : rest).push(ppl[i]);
   var of = (multi.length ? 1 : 0) + Math.ceil(rest.length / 8);
