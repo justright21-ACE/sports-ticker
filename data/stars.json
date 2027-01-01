@@ -1,150 +1,6 @@
 {
- "updated": "2026-12-31T17:33:37.139013+00:00",
+ "updated": "2027-01-01T17:47:27.330407+00:00",
  "nfl": {
-  "401873156": {
-   "date": "2027-01-01T01:15Z",
-   "name": "BAL @ CIN",
-   "marquee": true,
-   "matchups": [
-    {
-     "kind": "QB VS QB",
-     "a": {
-      "id": "2578570",
-      "name": "Jacoby Brissett",
-      "pos": "QB",
-      "jersey": "11",
-      "team": "BAL",
-      "teamName": "Baltimore Ravens",
-      "teamNick": "Ravens",
-      "color": "29126f",
-      "alt": "000000",
-      "years": 10,
-      "age": 34,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/2578570.png",
-      "score": 1.51,
-      "star": 0.98,
-      "known": 0.53,
-      "ranks": {
-       "passingYards": 14,
-       "passingTouchdowns": 21
-      },
-      "season": {
-       "completions": "327",
-       "passingAttempts": "516",
-       "completionPct": "63.4",
-       "passingYards": "3,287",
-       "yardsPerPassAttempt": "6.4",
-       "passingTouchdowns": "16",
-       "interceptions": "12",
-       "longPassing": "75",
-       "sacks": "34",
-       "QBRating": "82.1",
-       "rushingAttempts": "48",
-       "rushingYards": "108",
-       "yardsPerRushAttempt": "2.3",
-       "rushingTouchdowns": "1",
-       "longRushing": "18"
-      },
-      "first": "Jacoby",
-      "last": "Brissett",
-      "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/2578570.png",
-       "kind": "head",
-       "credit": ""
-      }
-     },
-     "b": {
-      "id": "3915511",
-      "name": "Joe Burrow",
-      "pos": "QB",
-      "jersey": "9",
-      "team": "CIN",
-      "teamName": "Cincinnati Bengals",
-      "teamNick": "Bengals",
-      "color": "fb4f14",
-      "alt": "000000",
-      "years": 6,
-      "age": 30,
-      "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3915511.png",
-      "score": 2.01,
-      "star": 1.44,
-      "known": 0.58,
-      "ranks": {
-       "passingYards": 2,
-       "passingTouchdowns": 1,
-       "rushingTouchdowns": 26
-      },
-      "season": {
-       "completions": "376",
-       "passingAttempts": "536",
-       "completionPct": "70.1",
-       "passingYards": "4,133",
-       "yardsPerPassAttempt": "7.7",
-       "passingTouchdowns": "36",
-       "interceptions": "8",
-       "longPassing": "53",
-       "sacks": "30",
-       "QBRating": "108.8",
-       "rushingAttempts": "43",
-       "rushingYards": "146",
-       "yardsPerRushAttempt": "3.4",
-       "rushingTouchdowns": "5",
-       "longRushing": "12"
-      },
-      "first": "Joe",
-      "last": "Burrow",
-      "photo": {
-       "src": "https://a.espncdn.com/i/headshots/nfl/players/full/3915511.png",
-       "kind": "head",
-       "credit": ""
-      }
-     },
-     "rows": [
-      {
-       "k": "PASS YARDS",
-       "a": "3,287",
-       "b": "4,133",
-       "ra": "",
-       "rb": "2ND IN NFL",
-       "win": "b"
-      },
-      {
-       "k": "TOUCHDOWNS",
-       "a": "16",
-       "b": "36",
-       "ra": "",
-       "rb": "1ST IN NFL",
-       "win": "b"
-      },
-      {
-       "k": "INTERCEPTIONS",
-       "a": "12",
-       "b": "8",
-       "ra": "",
-       "rb": "",
-       "win": "b"
-      },
-      {
-       "k": "COMPLETION %",
-       "a": "63.4",
-       "b": "70.1",
-       "ra": "",
-       "rb": "",
-       "win": "b"
-      },
-      {
-       "k": "PASSER RATING",
-       "a": "82.1",
-       "b": "108.8",
-       "ra": "",
-       "rb": "",
-       "win": "b"
-      }
-     ],
-     "note": "Burrow leads the NFL in passing touchdowns (36)."
-    }
-   ]
-  },
   "401873160": {
    "date": "2027-01-02T21:30Z",
    "name": "WSH @ JAX",
@@ -166,11 +22,11 @@
       "age": 26,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4426348.png",
       "score": 1.12,
-      "star": 0.95,
+      "star": 0.94,
       "known": 0.17,
       "ranks": {
        "passingYards": 21,
-       "rushingYards": 42,
+       "rushingYards": 43,
        "passingTouchdowns": 23
       },
       "season": {
@@ -215,7 +71,7 @@
       "star": 1.07,
       "known": 0.49,
       "ranks": {
-       "passingYards": 13,
+       "passingYards": 14,
        "passingTouchdowns": 11
       },
       "season": {
@@ -458,11 +314,11 @@
       "years": 4,
       "age": 26,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4361370.png",
-      "score": 1.7,
-      "star": 1.22,
+      "score": 1.69,
+      "star": 1.21,
       "known": 0.48,
       "ranks": {
-       "receivingYards": 3,
+       "receivingYards": 4,
        "receptions": 7,
        "receivingTouchdowns": 35
       },
@@ -549,7 +405,7 @@
        "win": "",
        "ka": "REC YARDS",
        "a": "1,333",
-       "ra": "3RD IN NFL",
+       "ra": "4TH IN NFL",
        "kb": "RUSH TD",
        "b": "7",
        "rb": ""
@@ -585,7 +441,7 @@
        "rb": ""
       }
      ],
-     "note": "Olave is 3rd in the NFL in receiving yards (1,333). Robinson is 4th in the NFL in rushing yards (1,219)."
+     "note": "Olave is 4th in the NFL in receiving yards (1,333). Robinson is 4th in the NFL in rushing yards (1,219)."
     }
    ]
   },
@@ -909,11 +765,11 @@
       "years": 9,
       "age": 32,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/3045282.png",
-      "score": 1.62,
-      "star": 1.0,
+      "score": 1.6,
+      "star": 0.98,
       "known": 0.62,
       "ranks": {
-       "sacks": 1
+       "sacks": 2
       },
       "season": {
        "totalTackles": "44",
@@ -999,7 +855,7 @@
        "win": "",
        "ka": "SACKS",
        "a": "13.5",
-       "ra": "1ST IN NFL",
+       "ra": "2ND IN NFL",
        "kb": "RUSH TD",
        "b": "8",
        "rb": ""
@@ -1035,7 +891,7 @@
        "rb": ""
       }
      ],
-     "note": "Watt leads the NFL in sacks (13.5). Pollard is 5th in the NFL in rushing yards (1,174)."
+     "note": "Watt is 2nd in the NFL in sacks (13.5). Pollard is 5th in the NFL in rushing yards (1,174)."
     }
    ]
   },
@@ -1362,11 +1218,11 @@
       "years": 17,
       "age": 38,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/12483.png",
-      "score": 1.83,
-      "star": 1.08,
+      "score": 1.81,
+      "star": 1.06,
       "known": 0.75,
       "ranks": {
-       "passingYards": 11,
+       "passingYards": 12,
        "passingTouchdowns": 12
       },
       "season": {
@@ -1657,12 +1513,12 @@
       "years": 2,
       "age": 24,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4432665.png",
-      "score": 1.31,
-      "star": 0.96,
+      "score": 1.3,
+      "star": 0.95,
       "known": 0.35,
       "ranks": {
        "receivingYards": 19,
-       "receptions": 18,
+       "receptions": 19,
        "receivingTouchdowns": 28
       },
       "season": {
@@ -1702,12 +1558,12 @@
       "years": 4,
       "age": 27,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4361307.png",
-      "score": 1.67,
-      "star": 1.1,
+      "score": 1.65,
+      "star": 1.09,
       "known": 0.56,
       "ranks": {
        "receivingYards": 21,
-       "receptions": 3,
+       "receptions": 4,
        "receivingTouchdowns": 14
       },
       "season": {
@@ -1740,7 +1596,7 @@
        "a": "71",
        "b": "104",
        "ra": "",
-       "rb": "3RD IN NFL",
+       "rb": "4TH IN NFL",
        "win": "b"
       },
       {
@@ -1776,7 +1632,7 @@
        "win": "a"
       }
      ],
-     "note": "McBride is 3rd in the NFL in catches (104)."
+     "note": "McBride is 4th in the NFL in catches (104)."
     }
    ]
   },
@@ -2005,7 +1861,7 @@
        "rushingYards": 15,
        "receivingYards": 40,
        "rushingTouchdowns": 8,
-       "receptions": 23,
+       "receptions": 25,
        "receivingTouchdowns": 19
       },
       "season": {
@@ -2106,11 +1962,11 @@
       "years": 2,
       "age": 26,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4426338.png",
-      "score": 1.29,
-      "star": 1.05,
+      "score": 1.27,
+      "star": 1.03,
       "known": 0.24,
       "ranks": {
-       "passingYards": 12,
+       "passingYards": 13,
        "passingTouchdowns": 15
       },
       "season": {
@@ -2301,11 +2157,11 @@
       "years": 6,
       "age": 28,
       "head": "https://a.espncdn.com/i/headshots/nfl/players/full/4036378.png",
-      "score": 1.79,
-      "star": 1.39,
+      "score": 1.78,
+      "star": 1.37,
       "known": 0.41,
       "ranks": {
-       "passingYards": 1,
+       "passingYards": 2,
        "passingTouchdowns": 4,
        "rushingTouchdowns": 36
       },
@@ -2344,7 +2200,7 @@
        "a": "3,843",
        "b": "4,147",
        "ra": "7TH IN NFL",
-       "rb": "1ST IN NFL",
+       "rb": "2ND IN NFL",
        "win": "b"
       },
       {
@@ -2380,7 +2236,7 @@
        "win": "b"
       }
      ],
-     "note": "Stroud is 6th in the NFL in passing touchdowns (29). Love leads the NFL in passing yards (4,147)."
+     "note": "Stroud is 6th in the NFL in passing touchdowns (29). Love is 2nd in the NFL in passing yards (4,147)."
     }
    ]
   }
