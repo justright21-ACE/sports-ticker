@@ -1737,7 +1737,17 @@ def bar_mark(mk):
         sw = max(0.5, min(12.0, float(mk.get('sw') or 3)))
     except (TypeError, ValueError):
         sw = 3.0
-    return {'vb': vb, 'paths': out, 'sw': sw, 'name': str(mk.get('name') or '')[:40]}
+    res = {'vb': vb, 'paths': out, 'sw': sw, 'name': str(mk.get('name') or '')[:40]}
+    sp = mk.get('split')                                              # (Jan 1 2027) where the hand ends and the lips begin, for the shh animation
+    if isinstance(sp, dict):                                          # on the bar screen: two outlines, numbers only
+        ok = {}
+        for k in ('hand', 'shadow'):
+            v = str(sp.get(k) or '')
+            if v and len(v) <= 2000 and re.match(r'^[0-9 .,\-]+$', v):
+                ok[k] = v
+        if 'hand' in ok:
+            res['split'] = ok
+    return res
 
 
 def bar_change(m):

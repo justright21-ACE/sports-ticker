@@ -117,6 +117,16 @@
   .sg .fr { position: absolute; top: 4rem; left: 4rem; right: 4rem; bottom: 4rem; border: .4rem solid #8a6d32; }
   .sg .fr:after { content: ''; position: absolute; top: 1.4rem; left: 1.4rem; right: 1.4rem; bottom: 1.4rem; border: .15rem solid #5e4a22; }
   .sg .dm { color: #c9a75e; line-height: 0; }
+  /* the shh (Jan 1 2027): hand up 0-0.9 s, lips (the whole mark) in behind it 0.8-1.6 s, the hand layer away, a small pop */
+  .shanim .shh2 { -webkit-animation: shHand 1.8s cubic-bezier(.25,.8,.35,1) both; animation: shHand 1.8s cubic-bezier(.25,.8,.35,1) both; }
+  .shanim .shw { -webkit-animation: shWhole 2.4s ease both; animation: shWhole 2.4s ease both; }
+  .shanim .shr { -webkit-animation: shRise 1.2s cubic-bezier(.25,.8,.35,1) both; animation: shRise 1.2s cubic-bezier(.25,.8,.35,1) both; }
+  @-webkit-keyframes shHand { 0% { -webkit-transform: translateY(60px); opacity: 0; } 50% { -webkit-transform: none; opacity: 1; } 94% { opacity: 1; } 100% { -webkit-transform: none; opacity: 0; } }
+  @keyframes shHand { 0% { transform: translateY(60px); opacity: 0; } 50% { transform: none; opacity: 1; } 94% { opacity: 1; } 100% { transform: none; opacity: 0; } }
+  @-webkit-keyframes shWhole { 0%, 33% { opacity: 0; -webkit-transform: none; } 67% { opacity: 1; -webkit-transform: none; } 80% { -webkit-transform: scale(1.04); } 100% { opacity: 1; -webkit-transform: none; } }
+  @keyframes shWhole { 0%, 33% { opacity: 0; transform: none; } 67% { opacity: 1; transform: none; } 80% { transform: scale(1.04); } 100% { opacity: 1; transform: none; } }
+  @-webkit-keyframes shRise { from { -webkit-transform: translateY(40px); opacity: 0; } to { -webkit-transform: none; opacity: 1; } }
+  @keyframes shRise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
   .sg .the { font-size: 4.4rem; letter-spacing: 1.6rem; margin: .6rem 0 0; color: #c9a75e; }
   .sg h1 { font-size: 17rem; line-height: 1; letter-spacing: .8rem; color: #f0d48c; margin: .6rem 0; }
   .sg .on { font-size: 5.6rem; letter-spacing: 1.4rem; color: #c9a75e; }
@@ -895,12 +905,31 @@ function factHTML(f) {
 function barName() { return String((S.bar && S.bar.name) || '').trim(); }   // the bar's name (from the remote, kept on the tablet)
 /* the bar's mark (Dec 20, Jamie): a finger over the lips, "shh", in line art (drawn here, nobody's logo) */
 var SHH_N = 0;
+function markPath(p) { return '<path d="' + p.d + '"' + (p.fill != null ? ' fill="currentColor" fill-opacity="' + (+p.fill) + '"' : '') + (p.rule === 'evenodd' ? ' fill-rule="evenodd"' : '') + (p.stroke === false ? ' stroke="none"' : '') + (p.w ? ' stroke-width="' + (+p.w) + '"' : '') + '/>'; }
+/* (Jan 1 2027, Jamie picked it from the mockups) THE SHH: the hand rises into place, then the lips appear behind the finger,
+   then a small pop. Plays on the sign the first time it comes around after the page loads, after Open the bar, and for
+   Guests are here. Needs the mark file's "split" (the hand's outline, kept on the tablet with the mark); without it,
+   the whole mark rises in. ?shhanim=0 off. */
+var SHH_GO = true;
+function markAnim(mk, unit, size) {
+  var base = markSVG(mk, unit, size); if (!base) return '';
+  var i = base.indexOf('>') + 1, head = base.slice(0, i), v = String(mk.vb).split(' '), n = ++SHH_N, whole = '', hand = '', shad = '', k;
+  var x0 = +v[0], y0 = +v[1], W = +v[2], H = +v[3], org = (x0 + W / 2).toFixed(1) + 'px ' + (y0 + H * 0.35).toFixed(1) + 'px';
+  for (k = 0; k < mk.paths.length; k++) { var ph = markPath(mk.paths[k]); whole += ph; if (mk.paths[k].fill != null && +mk.paths[k].fill < 1) shad += ph; else hand += ph; }
+  var sp = mk.split && mk.split.hand ? mk.split : null, defs = '', h;
+  if (sp) {
+    defs = '<defs><clipPath id="shH' + n + '"><polygon points="' + sp.hand + '"/></clipPath><clipPath id="shS' + n + '"><polygon points="' + (sp.shadow || sp.hand) + '"/></clipPath></defs>';
+    h = defs + '<g class="shw" style="-webkit-transform-origin:' + org + ';transform-origin:' + org + '">' + whole + '</g>' +
+        '<g class="shh2"><g clip-path="url(#shS' + n + ')">' + shad + '</g><g clip-path="url(#shH' + n + ')">' + hand + '</g></g>';
+  } else h = '<g class="shr">' + whole + '</g>';
+  return head.replace('class="shh"', 'class="shh shanim"') + h + '</svg>';
+}
 function markSVG(mk, unit, size) {                   // the bar's own mark from the tablet (Dec 21; kept there, never in this file): {vb, paths, sw}
   var v = String(mk.vb).split(' '), ar = +v[3] / +v[2], w = Math.min(size * 1.7, size * 1.08 / ar), h = '';
   if (!(ar > 0)) return '';
   for (var i = 0; i < mk.paths.length; i++) {
     var p = mk.paths[i]; if (!p || !/^[MCLQSZmclqsz0-9 .,\-]+$/.test(String(p.d))) return '';
-    h += '<path d="' + p.d + '"' + (p.fill != null ? ' fill="currentColor" fill-opacity="' + (+p.fill) + '"' : '') + (p.rule === 'evenodd' ? ' fill-rule="evenodd"' : '') + (p.stroke === false ? ' stroke="none"' : '') + (p.w ? ' stroke-width="' + (+p.w) + '"' : '') + '/>';
+    h += markPath(p);
   }
   return '<svg class="shh" style="width:' + w.toFixed(1) + unit + ';height:' + (w * ar).toFixed(1) + unit + '" viewBox="' + String(mk.vb).replace(/[^0-9. \-]/g, '') + '" fill="none" stroke="currentColor" stroke-width="' + (+mk.sw || 3) + '" stroke-linecap="round" stroke-linejoin="round">' + h + '</svg>';
 }
@@ -1030,8 +1059,14 @@ function next() {
   curKey = p ? p.key : '';
   var el = $('pg');
   el.className = 'out';
-  setTimeout(function () { applyTheme(); el.innerHTML = html || el.innerHTML; el.className = ''; setWm(); }, 600);
+  setTimeout(function () { applyTheme(); el.innerHTML = html || el.innerHTML; el.className = ''; setWm(); if (curKey === 'sign') shhPlay(); }, 600);
   pageT = setTimeout(next, ((p && p.dur) || 20) * 1000);
+}
+function shhPlay() {                                 // the shh on the sign, when it's due (see markAnim)
+  var mk = S.bar && S.bar.mark, dm = document.querySelector('#pg .sg .dm');
+  if (!SHH_GO || !dm || !mk || !mk.paths || Q.shhanim === '0') return;
+  var h = markAnim(mk, 'rem', 22 * 1.6); if (!h) return;
+  SHH_GO = false; dm.innerHTML = h;
 }
 function redraw() {                                   // new data while a page is up (the scoreboard's scores, the board's countdown)
   if (/^sb-|^board$|^race$/.test(curKey) && cyc[ci - 1]) { var h = cyc[ci - 1].html(); if (h) { $('pg').innerHTML = h; setWm(); } }
@@ -1288,13 +1323,13 @@ function onMsg(m) {
   if (m.cmd === 'ping') return setTimeout(say, 300 + Math.random() * 2000);
   if (m.cmd === 'reload' && (!m.to || m.to === 'all' || m.to === 'bar') && (!m.time || m.time > now() - 60000)) return window.location.reload();
   if (m.cmd === 'bar') return loadBar();
-  if (m.cmd === 'closed') { $('closedv').style.display = m.on ? 'block' : 'none'; return; }   // Close the bar / Open the bar (Dec 21)
+  if (m.cmd === 'closed') { $('closedv').style.display = m.on ? 'block' : 'none'; if (!m.on && (!m.t || m.t > now() - 60000) && barName()) { SHH_GO = true; cyc = [{ key: 'sign', dur: 20, html: signHTML }]; ci = 0; next(); } return; }   // Close the bar / Open the bar (Dec 21; Open: the shh on the next sign)
   if (m.cmd === 'barhold') return setHold(!!m.on, +m.sec || 0);
   if (m.cmd === 'normal' && (!m.to || m.to === 'all' || m.to === 'bar') && held()) return setHold(false);
   if (m.cmd === 'score') return onScore(m);
   if (m.cmd === 'rehearsal') return HUB ? rehSet(!!m.on) : null;
   if (m.cmd === 'nyetest') { nyeTest(m.time); return; }
-  if (m.cmd === 'guests' && (!m.time || m.time > now() - 60000)) { var gs = [].concat(barName() ? [{ key: 'sign', dur: 30, html: signHTML }] : [], featHTML() ? [{ key: 'feat', dur: 25, html: featHTML }] : [], menuPages()); if (gs.length) { cyc = gs; ci = 0; next(); } return; }   // (Dec 30) Guests are here: the sign, the drinks, the menu, then the usual loop   // (Dec 29) the remote's Test midnight
+  if (m.cmd === 'guests' && (!m.time || m.time > now() - 60000)) { SHH_GO = true; var gs = [].concat(barName() ? [{ key: 'sign', dur: 30, html: signHTML }] : [], featHTML() ? [{ key: 'feat', dur: 25, html: featHTML }] : [], menuPages()); if (gs.length) { cyc = gs; ci = 0; next(); } return; }   // (Dec 30) Guests are here: the sign, the drinks, the menu, then the usual loop   // (Dec 29) the remote's Test midnight
   if (m.cmd === 'tdtest' && (!m.time || m.time > now() - 60000)) { var t = teamOf(m.lg || 'nfl', m.team || 'CHI') || {}; return celebrate(m.lg || 'nfl', m.team || 'CHI', t.color || '0b162a', t.alt || 'c83803'); }
 }
 function listen() {

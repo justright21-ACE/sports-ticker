@@ -7,6 +7,13 @@ The short guide is in [README.md](README.md); every option, always current, is o
 
 - Added TV crews for 20 games, Dec 30 2026 to Jan 4 2027 (NFL Week 17 and the College Football Playoff quarterfinals); dropped games before Dec 29.
 
+## Jan 01 2027: The shh: the bar's mark comes alive on the sign
+
+Jamie picked #3 from the mockups.
+
+- On the bar screen's sign, the hand rises into place, the lips appear behind the finger, then a small pop (about 2.5 s). It plays the first time the sign comes around after the page loads, right after Open the bar (the bar screen goes to the sign), and for Guests are here. The rest of the time the mark sits still.
+- It needs to know where the hand ends and the lips begin: the mark file now carries that outline ("split"), and the tablet keeps it with the mark (hub change). A mark without it just rises into place. `&shhanim=0` on the bar link turns it off.
+
 ## Jan 01 2027: Eliminated teams marked on the standings
 
 Jamie: the standings should show which teams are eliminated.
